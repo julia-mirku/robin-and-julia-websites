@@ -1668,9 +1668,9 @@ korbZeigen();
   pk.forEach(function(b){b.addEventListener("click",function(){setze(b.dataset.farbe,true);});});
 })();
 /* ==== IDEE 1: Tal im Tageslauf ==== */
-(function(){var sv=document.getElementById("talSvg");if(!sv||!window.matchMedia)return;var mq=window.matchMedia("(max-width:700px)"),mt=window.matchMedia("(max-width:1100px)");
-  function vb(){var v=mq.matches?["616 -300 410 600",[630,380]]:mt.matches?["300 -300 840 600",[330,780]]:["0 -300 1440 600",[160,1120]];sv.setAttribute("viewBox",v[0]);window.talBogen=v[1];if(window.talNeu)window.talNeu();}vb();
-  [mq,mt].forEach(function(m){if(m.addEventListener)m.addEventListener("change",vb);else if(m.addListener)m.addListener(vb);});})();
+(function(){var sv=document.getElementById("talSvg");if(!sv||!window.matchMedia)return;var mq=window.matchMedia("(max-width:700px)"),mt=window.matchMedia("(max-width:1100px)"),mw=window.matchMedia("(min-width:1180px)");
+  function vb(){var v=mq.matches?["616 -300 410 600",[630,380]]:mt.matches?["300 -300 840 600",[330,780]]:["0 -300 1440 600",mw.matches?[200,520]:[160,1120]];/* 28.11 Julia: ab 1180 px Bogen schmaler — Sonne/Mond immer links der Öffnungszeiten-Karte */sv.setAttribute("viewBox",v[0]);window.talBogen=v[1];if(window.talNeu)window.talNeu();}vb();
+  [mq,mt,mw].forEach(function(m){if(m.addEventListener)m.addEventListener("change",vb);else if(m.addListener)m.addListener(vb);});})();
 (function(){
   var tal=document.getElementById("tal");if(!tal)return;
   var txt=document.getElementById("talText"),btns=[].slice.call(tal.querySelectorAll(".tal-btn"));
