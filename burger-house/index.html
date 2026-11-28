@@ -402,6 +402,11 @@ h2.mit-umlaut{padding-top:.36em}
 .serviette::before{content:"";position:absolute;inset:8px;border:1.5px dashed rgba(33,26,20,.13);border-radius:2px;pointer-events:none}
 .serviette blockquote{position:relative;margin:0;font:700 17.5px/1.38 Figtree,sans-serif}
 .serviette figcaption{position:relative;margin-top:14px;font-weight:700;font-size:13.5px;color:var(--grau)}
+/* 28.11 englische Originale: «Übersetzen» zeigt die deutsche Übersetzung */
+.sv-uebersetzen{font:inherit;color:var(--ketchup);background:none;border:0;padding:2px 4px;margin:-2px -4px;border-radius:6px;cursor:pointer;text-decoration:underline;text-underline-offset:2px;transition:background-color .2s ease,color .2s ease}
+@media (hover:hover){.sv-uebersetzen:hover{background:var(--senf-blass);color:var(--grill)}}
+/* angehobene Karte bleibt unter dem Zeiger (kein Flackern am unteren Rand, z. B. über «Übersetzen») */
+.serviette::after{content:"";position:absolute;left:0;right:0;top:100%;height:10px}
 @media (hover:hover){.servietten-rahmen.live .serviette:hover{transform:rotate(0) translateY(-6px);box-shadow:0 1px 0 rgba(0,0,0,.08),0 16px 28px rgba(0,0,0,.34)}}
 .sv-pfeile{display:contents}
 .servietten-rahmen{padding:0 30px}
@@ -777,12 +782,12 @@ html body .abschnitt{padding:44px 0}
   <div class="wrap">
     <div class="note rv">
       <div class="zahl">4,8</div>
-      <div><div class="st" aria-label="4,8 von 5 Sternen">★★★★★</div><small>501 Bewertungen auf Google</small></div>
+      <div><div class="st" aria-label="4,8 von 5 Sternen">★★★★★</div><small>502 Bewertungen auf Google</small></div>
     </div>
     <div class="lob">
 <!-- IDEE 4: Gästestimmen als Servietten (echte Zitate, wörtlich: Google Maps / Restaurant Guru, 21.11.2026) — zum Entfernen diesen Block löschen -->
       <div class="servietten-rahmen rv">
-        <div class="servietten" id="servietten" tabindex="0" aria-label="Gästestimmen, zum Blättern wischen"><figure class="serviette" style="--dreh:1.6deg"><blockquote>«Wow, die Burger sind sehr gut! Frisch zubereitet, auf individuelle Wünsche wird&nbsp;eingegangen.»</blockquote><figcaption>Martin B. · Google</figcaption></figure><!-- 28.11 echte 5★-Google-Rezensionen im Originaltext (DE/EN, gekürzt mit …); Regel 22.11 beachtet --><figure class="serviette" style="--dreh:-1.2deg"><blockquote>«Unschlagbares Preisleistungsverhältnis. Sehr nette Männer! Vielen Dank fürs leckere Essen und die&nbsp;Freundlichkeit»</blockquote><figcaption>M G · Google</figcaption></figure><figure class="serviette" style="--dreh:2deg"><blockquote lang="en">«These are REAL burgers, none of that fast food stuff. Absolutely delicious. … Prices are very reasonable as well! Highly&nbsp;recommend!»</blockquote><figcaption>Liza Leone · Google</figcaption></figure><figure class="serviette" style="--dreh:1.2deg"><blockquote lang="en">«Simply incredible, service is always nice, I come here regularly, simply&nbsp;great»</blockquote><figcaption>Matej Chese · Google</figcaption></figure><figure class="serviette" style="--dreh:-1.6deg"><blockquote>«Richtig guter Burger. …&nbsp;Ich werde sicher einmal im Monat hier&nbsp;essen!»</blockquote><figcaption>Oguzhan Sahin · Google</figcaption></figure></div>
+        <div class="servietten" id="servietten" tabindex="0" aria-label="Gästestimmen, zum Blättern wischen"><figure class="serviette" style="--dreh:1.6deg"><blockquote>«Wow, die Burger sind sehr gut! Frisch zubereitet, auf individuelle Wünsche wird&nbsp;eingegangen.»</blockquote><figcaption>Martin B. · Google</figcaption></figure><!-- 28.11 echte 5★-Google-Rezensionen im Originaltext (DE/EN, gekürzt mit …); Regel 22.11 beachtet --><figure class="serviette" style="--dreh:-1.2deg"><blockquote>«Unschlagbares Preisleistungsverhältnis. Sehr nette Männer! Vielen Dank fürs leckere Essen und die&nbsp;Freundlichkeit»</blockquote><figcaption>M G · Google</figcaption></figure><figure class="serviette" style="--dreh:2deg"><blockquote lang="en" data-de="«Das sind ECHTE Burger, kein Fast-Food-Kram. Absolut köstlich. … Die Preise sind auch sehr fair! Sehr zu&nbsp;empfehlen!»">«These are REAL burgers, none of that fast food stuff. Absolutely delicious. … Prices are very reasonable as well! Highly&nbsp;recommend!»</blockquote><figcaption>Liza Leone · Google · <button class="sv-uebersetzen" type="button" aria-pressed="false">Übersetzen</button></figcaption></figure><figure class="serviette" style="--dreh:1.2deg"><blockquote lang="en" data-de="«Einfach unglaublich, der Service ist immer nett, ich komme regelmässig hierher, einfach&nbsp;super»">«Simply incredible, service is always nice, I come here regularly, simply&nbsp;great»</blockquote><figcaption>Matej Chese · Google · <button class="sv-uebersetzen" type="button" aria-pressed="false">Übersetzen</button></figcaption></figure><figure class="serviette" style="--dreh:-1.6deg"><blockquote>«Richtig guter Burger. …&nbsp;Ich werde sicher einmal im Monat hier&nbsp;essen!»</blockquote><figcaption>Oguzhan Sahin · Google</figcaption></figure></div>
         <div class="sv-pfeile"><button type="button" class="sv-pfeil" data-r="-1" aria-label="Zurück">‹</button><button type="button" class="sv-pfeil" data-r="1" aria-label="Weiter">›</button></div>
       </div>
 <!-- /IDEE 4 -->
@@ -1831,6 +1836,12 @@ korbZeigen();
     if(radFertig)return;radSumme+=dx;if(Math.abs(radSumme)<24)return;
     sv.scrollBy({left:(radSumme>0?1:-1)*schritt(),behavior:ruhig?"auto":"smooth"});radFertig=true;radBis=jetzt+650;
   },{passive:false});
+  /* 28.11 Übersetzen: Original ↔ deutsche Übersetzung, Karte bleibt gleich gross */
+  [].forEach.call(sv.querySelectorAll(".sv-uebersetzen"),function(b){var q=b.closest("figure").querySelector("blockquote"),orig=q.innerHTML;
+    b.addEventListener("click",function(e){if(bewegt){e.preventDefault();return;}var an=b.getAttribute("aria-pressed")!=="true",fg=b.closest("figure");
+      fg.style.minHeight=Math.max(fg.offsetHeight,parseFloat(fg.style.minHeight)||0)+"px";/* nichts wird kleiner oder rückt */
+      q.innerHTML=an?q.getAttribute("data-de"):orig;q.setAttribute("lang",an?"de":"en");b.textContent=an?"Original":"Übersetzen";b.setAttribute("aria-pressed",an?"true":"false");});});
+  window.addEventListener("resize",function(){[].forEach.call(sv.querySelectorAll(".serviette"),function(f){f.style.minHeight="";});});
   sv.addEventListener("keydown",function(e){if(e.key==="ArrowRight"){sv.scrollBy({left:schritt(),behavior:"smooth"});e.preventDefault();}if(e.key==="ArrowLeft"){sv.scrollBy({left:-schritt(),behavior:"smooth"});e.preventDefault();}});
 })();
 })();
