@@ -684,7 +684,7 @@ body:before{position:absolute!important;inset:0!important;z-index:-1;background:
     
   </div>
   <div class="wrap pgrid">
-    <div class="ptxt rv"><span class="kick">Aus unserem Käsekeller</span><h2>Bronze für unseren Appenzeller</h2><p>Gemacht in der Käserei Obersteinach – Appenzeller seit 1994.</p></div>
+    <div class="ptxt rv"><span class="kick">Aus unserem Käsekeller</span><h2 data-nonb>Bronze für unseren Appenzeller</h2><p>Gemacht in der Käserei Obersteinach – Appenzeller seit 1994.</p></div>
     <div class="medals">
       <div class="medal rv" data-swing><div class="disc b"><div class="in"><small>Bronze</small><b>2025</b><small>Appenzeller</small></div></div><h3>World Cheese Awards</h3><p>Bronze für den Appenzeller® Mild-Würzig, Bern 2025</p></div>
       <div class="medal rv" data-swing><div class="disc b"><div class="in"><small>Bronze</small><b>2012</b><small>Welt&shy;meisterschaft</small></div></div><h3>World Championship Cheese Contest</h3><p>Madison (USA), 3. Platz von 22 – Kategorie Appenzeller</p></div>
@@ -754,7 +754,7 @@ body:before{position:absolute!important;inset:0!important;z-index:-1;background:
         <div class="plank"><span class="yr">1994</span><p>Norbert Eberle beginnt, in Obersteinach <b>Appenzeller</b> zu käsen.</p></div>
         <div class="plank"><span class="yr">2012</span><p><b>Bronze</b> an der Käse-Weltmeisterschaft in Madison (USA): 3. Platz von 22.</p></div>
         <div class="plank"><span class="yr">2023</span><p><b>Silber</b> an der Käsiade in Hopfgarten (Tirol).</p></div>
-        <div class="plank"><span class="yr">2025</span><p><b>Bronze</b> an der Käsiade und an den World Cheese Awards in Bern.</p></div></div>
+        <div class="plank"><span class="yr">2025</span><p><b>Bronze</b> an der Käsiade in Hopfgarten (Tirol) und an den World Cheese Awards in Bern.</p></div></div>
       </div>
     </div>
   </div>
@@ -917,7 +917,7 @@ QA('.rv').forEach(e=>io.observe(e));
 const K=[
  {n:'Appenzeller',s:'Unser Medaillen-Käse – seit 1994 aus Obersteinach',t:'Appenzeller® Mild-Würzig, gepflegt mit Kräutersulz – das Rezept bleibt geheim',tag:'★ Bronze · World Cheese Awards 2025',img:'appenzeller_stueck'},
  {n:'Hauskäse',s:'Der Liebling unserer Kundschaft',t:'aus der eigenen Käserei – in den Bewertungen immer wieder gelobt',tag:'Hauskäse',img:'hauskaese2'},
- {n:'Rohmilchkäse',s:'Halbhart, mit Rotschmiere',t:'aus der Rohmilch der Bauern aus der Umgebung, gereift drei bis sechs Monate',tag:'3–6 Monate gereift',img:'rohmilch2'},
+ {n:'Rohmilchkäse',s:'Käse aus Rohmilch',t:'neben dem Appenzeller macht die Käserei Rohmilchkäse, halbharte Käse und Käse mit Rotschmiere',tag:'aus Rohmilch',img:'rohmilch2'},
  {n:'Raclette',s:'Auch fertig in Scheiben',t:'Raclettekäse gibt es im Laden auch schon in Scheiben',tag:'in Scheiben',img:'raclette3'},
  {n:'Fondue-Mischung',s:'Für den Caquelon',t:'die Fondue-Mischung aus dem Laden – wie viel es braucht, zeigt der Rechner unten',tag:'Fondue',img:'fondue'}
 ];
@@ -930,7 +930,7 @@ function show(i){ if(i===cur) return; cur=i; const k=K[i];
   Q('#knum').textContent='Sorte '+(i+1)+' von 5'; { /* Юля 26.11 «вписывать по ширине»: Sortenname einzeilig, nur wenn zu breit kleiner */ const kn=Q('#kname'); kn.textContent=k.n.replace(/ /g,'\u00a0'); kn.style.fontSize=''; kn.style.lineHeight=''; if(kn.scrollWidth>kn.clientWidth+1){ kn.style.lineHeight=kn.offsetHeight+'px'; kn.style.fontSize=(parseFloat(getComputedStyle(kn).fontSize)*kn.clientWidth/kn.scrollWidth*.98).toFixed(2)+'px'; } } Q('#ksub').textContent=k.s; Q('#ktag').textContent=k.tag;
   const hb=Q('#herbs'); hb.innerHTML='';
   if(k.herbs){ k.herbs.forEach(([h,txt],j)=>{ const b=document.createElement('button'); b.className='herb'+(j===herbI?' on':''); b.textContent=h; b.addEventListener('click',()=>{herbI=j; QA('.herb').forEach((x,q)=>x.classList.toggle('on',q===j)); Q('#ktaste').innerHTML='<b>Geschmack</b>'+k.t+(txt?'. '+txt.replace(/\.$/,''):'');}); hb.appendChild(b); }); Q('#ktaste').innerHTML='<b>Geschmack</b>'+k.t+(k.herbs[herbI][1]?'. '+k.herbs[herbI][1].replace(/\.$/,''):''); }
-  else Q('#ktaste').innerHTML='<b>Geschmack</b>'+k.t;
+  else Q('#ktaste').innerHTML='<b>Gut zu wissen</b>'+k.t;
   harp.setAttribute('aria-valuenow',i+1); }
 function go(i,anim){ i=Math.max(0,Math.min(K.length-1,i)); harp.classList.toggle('anim',!!anim); harp.style.left=pos(i)+'px'; show(i); }
 let drag=false;
@@ -947,7 +947,7 @@ go(0); addEventListener('resize',()=>go(cur));
   new IntersectionObserver((es,o)=>es.forEach(e=>{ if(e.isIntersecting){ o.disconnect(); setTimeout(play,500); } }),{threshold:.45}).observe(bg);
 }
 /* Юля 26.11: «анимация должна сама начинаться … человек, если что, может сам туда нажать, тогда она останавливается» – Käse wechseln von selbst, solange der Block sichtbar ist; Maus drüber = Pause, eigener Klick = stoppt */
-{ const sec=Q('#kaese'), kt=Q('#kaese .ktxt'); let vis=false, stop=false, t=0, first=true, hov=false;
+{ const sec=Q('#kaese'), kt=Q('#kaese .ktxt'); let vis=false, stop=true /* Prüfung 29.11 / Regel 28.11: kein Autolauf */, t=0, first=true, hov=false;
   /* Юля 26.11: «когда я мышкой листаю, она начинает со мной спорить» – Textblock immer gleich hoch (höchster Käse), damit die Seite beim Wechsel nicht springt */
   const lockH=()=>{ const c=cur; kt.style.minHeight=''; let m=0; for(let i=0;i<K.length;i++){ cur=-1; show(i); m=Math.max(m,kt.offsetHeight); } cur=-1; show(c); kt.style.minHeight=m+'px'; };
   lockH(); addEventListener('resize',lockH); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(lockH);
@@ -1037,7 +1037,7 @@ s();addEventListener('load',s);addEventListener('resize',s);if(document.fonts&&d
 <style>/* Юля 26.11: «когда я долистываю фото до самого низа, я видела всю картинку» – Schleier oben am Wiesenfoto wird am Seitenende schmal, weicher Übergang bleibt */
 .weg.weg:before{height:calc(170px - var(--wb,0) * 116px)!important}</style>
 <script>/* Юля 26.11: Wiesenfoto am Seitenende ganz sichtbar */(function(){var w=document.querySelector('#weg');if(!w)return;var t=0;function f(){t=0;var d=document.documentElement,rest=d.scrollHeight-(scrollY+innerHeight),r=220;w.style.setProperty('--wb',Math.min(1,Math.max(0,1-rest/r)).toFixed(3))}addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);addEventListener('load',f);f();})();/* JR 26.11 (Юля: «ни одного одинокого слова»): letztes Wortpaar jedes Textes mit festem Leerzeichen, auch bei wechselnden Texten */
-(()=>{const SEL='main p, main h1, main h2, main h3, main q, main li, footer p, .bub, .mbub';const NB=el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n,last=null;while(n=w.nextNode()){if(n.data.trim())last=n}if(!last)return;const t=last.data,e=t.replace(/\s+$/,'').length,i=Math.max(t.lastIndexOf(' ',e-1),t.lastIndexOf('\u00a0',e-1));if(i<0||t[i]==='\u00a0')return;if(!/\S/.test(t.slice(0,i))&&!last.previousSibling)return;last.data=t.slice(0,i)+'\u00a0'+t.slice(i+1)};const all=()=>document.querySelectorAll(SEL).forEach(NB);all();new MutationObserver(ms=>{for(const m of ms){const el=(m.target.nodeType===1?m.target:m.target.parentElement);const c=el&&el.closest&&el.closest(SEL);if(c)NB(c);else if(el)el.querySelectorAll&&el.querySelectorAll(SEL).forEach(NB)}}).observe(document.body,{childList:true,characterData:true,subtree:true})})();
+(()=>{const SEL='main p, main h1, main h2, main h3, main q, main li, footer p, .bub, .mbub';const NB=el=>{if(el.hasAttribute&&el.hasAttribute('data-nonb'))return;const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n,last=null;while(n=w.nextNode()){if(n.data.trim())last=n}if(!last)return;const t=last.data,e=t.replace(/\s+$/,'').length,i=Math.max(t.lastIndexOf(' ',e-1),t.lastIndexOf('\u00a0',e-1));if(i<0||t[i]==='\u00a0')return;if(!/\S/.test(t.slice(0,i))&&!last.previousSibling)return;last.data=t.slice(0,i)+'\u00a0'+t.slice(i+1)};const all=()=>document.querySelectorAll(SEL).forEach(NB);all();new MutationObserver(ms=>{for(const m of ms){const el=(m.target.nodeType===1?m.target:m.target.parentElement);const c=el&&el.closest&&el.closest(SEL);if(c)NB(c);else if(el)el.querySelectorAll&&el.querySelectorAll(SEL).forEach(NB)}}).observe(document.body,{childList:true,characterData:true,subtree:true})})();
 /* JR 26.11 (Юля: «чтобы не перескакивало на другой блок»): beim Drehen/Breite ändern gleicher Block */
 (()=>{const secs=()=>[...document.querySelectorAll('main > section[id], footer')];let A=null,busy=false,lw=innerWidth;const off=()=>{const t=document.getElementById('hdr');return t?t.getBoundingClientRect().bottom:0};const merk=()=>{if(busy)return;if(scrollY<=2){A={top:1};return}const y=scrollY+off()+1;for(const s of secs()){const t=s.getBoundingClientRect().top+scrollY,h=s.offsetHeight;if(h&&y>=t&&y<t+h){A={s,r:(y-t)/Math.max(1,h)};return}}A=null};let q=0;addEventListener('scroll',()=>{if(!q){q=requestAnimationFrame(()=>{q=0;merk()})}},{passive:true});const hin=()=>{if(!A)return;if(A.top){const de=document.documentElement,sb=de.style.scrollBehavior;de.style.scrollBehavior='auto';scrollTo(0,0);de.style.scrollBehavior=sb;return}const t=A.s.getBoundingClientRect().top+scrollY,h=A.s.offsetHeight,de=document.documentElement,sb=de.style.scrollBehavior;de.style.scrollBehavior='auto';scrollTo(0,Math.max(0,t+A.r*h-off()-1));de.style.scrollBehavior=sb};const neu=()=>{if(innerWidth===lw)return;lw=innerWidth;busy=true;hin();requestAnimationFrame(()=>{hin();setTimeout(hin,150);setTimeout(()=>{hin();busy=false;merk()},450)})};addEventListener('resize',neu);addEventListener('orientationchange',()=>setTimeout(neu,60));merk()})();
 </script>
