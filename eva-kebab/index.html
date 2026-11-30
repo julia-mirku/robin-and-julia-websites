@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de-CH" translate="no">
+<html lang="de-CH" translate="no" class="v-new">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -122,6 +122,26 @@ dialog.recht a{color:var(--ink);text-decoration-color:var(--red)}
 dialog.recht .zu{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .2s,background-color .2s}
 dialog.recht .zu svg{width:18px;height:18px}
 @media (hover:hover){dialog.recht .zu:hover{border-color:var(--red);background:var(--red-soft)}}
+/* ---------- Ausbau 29.11 (Gäste-Lieblinge, Nacht, Abschnitts-Leiste, Anruf-Knopf) ---------- */
+/* 3) Abschnitts-Leiste (nur Telefon/Tablet) */
+.secnav{display:none}
+@media (max-width:980px){html.v-new .secnav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:6px auto 0;padding:0 18px;max-width:720px;position:relative;z-index:1}
+  .secnav a{text-decoration:none;font-weight:600;font-size:15px;padding:9px 15px;border-radius:999px;background:var(--card-h);border:1px solid var(--line);transition:background-color .2s,border-color .2s}
+  .secnav a:active{border-color:var(--red)}}
+@media (max-width:640px){html.v-new .secnav{display:grid;grid-template-columns:1fr 1fr;max-width:360px}.secnav a{text-align:center}}
+/* 4) Weicher Rand rechts an den Tabs (Telefon) */
+@media (max-width:640px){html.v-new .tabs{-webkit-mask-image:linear-gradient(90deg,#000 78%,transparent);mask-image:linear-gradient(90deg,#000 78%,transparent)}
+  html.v-new .tabs.end{-webkit-mask-image:none;mask-image:none}}
+/* 2) Nacht-Marke in den Öffnungszeiten */
+.hrow .nacht{margin-left:10px;font:700 11px/1 "Spline Sans",sans-serif;letter-spacing:.06em;color:var(--red);border:1px solid color-mix(in srgb,var(--red) 60%,transparent);padding:4px 7px 3px;border-radius:999px;vertical-align:2px;white-space:nowrap}
+/* 7) «Heute Nacht bis 5 Uhr» im ersten Bildschirm */
+html.v-new .status.night{font-size:19px;color:var(--red);border-color:var(--red);background:#fff;padding:10px 20px 10px 15px}
+html.v-new .status.night i{background:var(--red);box-shadow:0 0 0 6px var(--red-soft)}
+/* 1) Schwebender Anruf-Knopf (nur Telefon) */
+.fab{display:none}
+@media (max-width:640px){html.v-new .fab{display:grid;place-items:center;position:fixed;right:16px;bottom:16px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--red);color:#fff8ec;box-shadow:0 10px 26px rgba(216,50,42,.45);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s}
+  html.v-new .fab.show{opacity:1;transform:none;pointer-events:auto}
+  .fab svg{width:24px;height:24px}}
 /* ---------- Speisekarte ---------- */
 .menu-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:34px}
@@ -194,7 +214,14 @@ dialog.recht .zu svg{width:18px;height:18px}
 .hrow.sel{border-color:var(--red);background:var(--card-h)}
 @media (hover:hover){.hrow:hover{border-color:color-mix(in srgb,var(--red) 60%,transparent);background:var(--card-h)}}
 .map{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card);aspect-ratio:16/10}
+.map{position:relative}
 .map iframe{width:100%;height:100%;border:0;display:block}
+.map iframe[hidden]{display:none}
+.map-facade{all:unset;display:block;position:absolute;inset:0;cursor:pointer}
+.map-facade img{width:100%;height:100%;object-fit:cover;display:block}
+.map-hint{position:absolute;left:12px;bottom:12px;background:#fff;color:var(--ink);font:600 14px/1 "Spline Sans",sans-serif;padding:10px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(30,23,19,.2);transition:background-color .2s,color .2s}
+@media (hover:hover){.map-facade:hover .map-hint{background:var(--red);color:#fff8ec}}
+.map-facade:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 .addr{margin-top:20px;font-size:17px}
 .addr strong{font-weight:600}
 .addr .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
@@ -299,6 +326,8 @@ footer .logo{font-size:22px;margin:0;color:var(--ink);font-weight:700}
   </div>
 </section>
 
+<nav class="secnav v-new-only" aria-label="Abschnitte"><a href="#karte">Speisekarte</a><a href="#bilder">Bilder</a><a href="#gaeste">Bewertungen</a><a href="#zeiten">Zeiten</a></nav>
+
 <!-- 2 · Speisekarte -->
 <section id="karte" aria-labelledby="karte-h">
   <div class="menu-head rv">
@@ -309,6 +338,7 @@ footer .logo{font-size:22px;margin:0;color:var(--ink);font-weight:700}
     </div>
   </div>
   <div class="tabs rv" role="tablist" aria-label="Kategorien">
+    <button class="tab v-new-only" role="tab" aria-selected="false" aria-controls="p0" id="t0">Gäste-Lieblinge</button>
     <button class="tab" role="tab" aria-selected="true" aria-controls="p1" id="t1">Kebab</button>
     <button class="tab" role="tab" aria-selected="false" aria-controls="p2" id="t2">Kebab Spezial</button>
     <button class="tab" role="tab" aria-selected="false" aria-controls="p3" id="t3">Pide</button>
@@ -317,6 +347,12 @@ footer .logo{font-size:22px;margin:0;color:var(--ink);font-weight:700}
     <button class="tab" role="tab" aria-selected="false" aria-controls="p6" id="t6">Box &amp; Pommes</button>
   </div>
   <div class="panels rv" id="panels">
+    <div class="panel" role="tabpanel" id="p0" aria-labelledby="t0">
+      <div class="item"><h3>Jumbo Kebab <span class="praise">Von Gästen gelobt</span></h3><p>Die grosse Portion, Kalb- oder Pouletfleisch</p><span class="price">18.00</span></div>
+      <div class="item"><h3>Gyros Kebab <span class="praise">Von Gästen gelobt</span></h3><p>Mit Gyrosfleisch</p><span class="price">14.50</span></div>
+      <div class="item"><h3>Mexican Kebab <span class="praise">Von Gästen gelobt</span></h3><p>Mit Jalapeños und Mais</p><span class="price">14.50</span></div>
+      <div class="item"><h3>Hamburger <span class="praise">Von Gästen gelobt</span></h3><p>120&nbsp;g, mit Salat, Zwiebeln, Tomaten und Haussauce</p><span class="price">11.00</span></div>
+    </div>
     <div class="panel on" role="tabpanel" id="p1" aria-labelledby="t1">
       <div class="item"><h3>Kebab Taschenbrot</h3><p>Im Taschenbrot, Kalb- oder Pouletfleisch</p><span class="price">13.00</span></div>
       <div class="item"><h3>Fladenbrot</h3><p>Gerollt im Fladenbrot, Kalb- oder Pouletfleisch</p><span class="price">13.00</span></div>
@@ -390,6 +426,7 @@ footer .logo{font-size:22px;margin:0;color:var(--ink);font-weight:700}
       <figure class="shot"><div class="f"><img src="img/teller-700.webp" data-full="img/teller.webp" alt="Kebab im Taschenbrot mit Karotten und Salat, dahinter Pommes" loading="lazy"></div><figcaption><b>Auf dem Teller</b> – mit Salat und Pommes</figcaption></figure>
       <figure class="shot"><div class="f"><img src="img/cheddar-700.webp" data-full="img/cheddar.webp" alt="Kebab mit Cheddar" loading="lazy"></div><figcaption><b>Mit Cheddar</b> – für Käse-Fans</figcaption></figure>
       <figure class="shot"><div class="f"><img src="img/pizza-700.webp" data-full="img/pizza.webp" alt="Pizza aus dem Ofen" loading="lazy"></div><figcaption><b>Pizza</b> – aus dem Ofen</figcaption></figure>
+      <figure class="shot v-new-only"><div class="f"><img src="img/haus-700.webp" data-full="img/haus.webp" alt="Terrasse vor dem Haus von EVA" loading="lazy"></div><figcaption><b>Draussen sitzen</b> – Terrasse vor dem Haus</figcaption></figure>
     </div>
     <button class="arrow r" type="button" aria-label="Nächstes Bild" data-dir="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
     <div class="dots" id="railDots"></div>
@@ -427,7 +464,7 @@ footer .logo{font-size:22px;margin:0;color:var(--ink);font-weight:700}
       <p class="lead" style="font-size:16px">Zum Mitnehmen oder vor Ort – drinnen und auf der Terrasse.</p>
     </div>
     <div class="rv">
-      <div class="map"><iframe data-src="https://www.google.com/maps?q=Eva+Kebab+Pizza,+Pilatusstrasse+46A,+6003+Luzern&amp;z=16&amp;output=embed" title="Karte: EVA Kebab Pizza, Pilatusstrasse 46A, Luzern" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+      <div class="map"><button class="map-facade" type="button" aria-label="Interaktive Karte öffnen"><img src="img/karte-700.webp" srcset="img/karte-700.webp 700w, img/karte.webp 1280w" sizes="(max-width:980px) 100vw, 600px" alt="Karte: EVA Kebab Pizza, Pilatusstrasse 46A, Luzern" loading="lazy" decoding="async"><span class="map-hint">Interaktive Karte öffnen</span></button><iframe hidden data-src="https://www.google.com/maps?q=Eva+Kebab+Pizza,+Pilatusstrasse+46A,+6003+Luzern&amp;z=16&amp;output=embed" title="Karte: EVA Kebab Pizza, Pilatusstrasse 46A, Luzern" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
       <div class="addr">
         <strong>EVA Kebab · Pizza</strong><br>Pilatusstrasse&nbsp;46A, 6003&nbsp;Luzern
         <div class="cta">
@@ -465,6 +502,8 @@ footer .logo{font-size:22px;margin:0;color:var(--ink);font-weight:700}
   <p>Fragen zum Datenschutz: <a href="tel:+41412401447">041 240 14 47</a></p>
 </dialog>
 
+<a class="fab v-new-only" href="tel:+41412401447" aria-label="Anrufen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+
 <div class="lb" id="lb" aria-hidden="true"><img alt=""><button type="button" aria-label="Schliessen">×</button></div>
 
 <script>
@@ -494,23 +533,21 @@ $$('.rv').forEach(el=>io.observe(el));
 let rvPend=false; function rvNet(){ if(rvPend) return; rvPend=true; requestAnimationFrame(()=>{rvPend=false; const left=$$('.rv:not(.in)');
   left.forEach(el=>{if(el.getBoundingClientRect().top<innerHeight)el.classList.add('in');}); if(!left.length) removeEventListener('scroll',rvNet);});}
 addEventListener('scroll',rvNet,{passive:true});
-/* Karte: laden, wenn sie nah ist und 250 ms nicht gescrollt wurde (kein Ruckeln beim Scrollen) */
-(function(){const f=$('.map iframe'); if(!f) return; let near=false, t=0;
-  const go=()=>{ if(near && !f.src){ f.src=f.dataset.src; removeEventListener('scroll',onS); } };
-  const onS=()=>{clearTimeout(t); t=setTimeout(go,250);};
-  new IntersectionObserver((es,o)=>es.forEach(e=>{ if(e.isIntersecting){ near=true; o.disconnect(); addEventListener('scroll',onS,{passive:true}); onS(); } }),{rootMargin:'900px 0px'}).observe(f);
+/* Karte: Vorschaubild; die Google-Karte lädt erst nach Antippen (beim Scrollen wird nichts Schweres gestartet) */
+(function(){const b=$('.map-facade'), f=$('.map iframe'); if(!b||!f) return;
+  b.addEventListener('click',()=>{ f.src=f.dataset.src; f.hidden=false; b.remove(); });
 })();
-
 /* ---------- Speisekarte: Tabs ---------- */
 const tabs=$$('.tab'), panels=$('#panels');
 function fixH(){ panels.style.minHeight=''; if(innerWidth<=640) return; let m=0; $$('.panel',panels).forEach(p=>{const was=p.classList.contains('on'); p.classList.add('on'); m=Math.max(m,p.offsetHeight); if(!was)p.classList.remove('on');}); panels.style.minHeight=m+'px'; }
 fixH(); addEventListener('resize',fixH); document.fonts&&document.fonts.ready.then(fixH);
-tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>x.setAttribute('aria-selected',x===t)); $$('.panel').forEach(p=>p.classList.toggle('on',p.id===t.getAttribute('aria-controls')));
-  t.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});}));
+function showTab(t){tabs.forEach(x=>x.setAttribute('aria-selected',x===t)); $$('.panel').forEach(p=>p.classList.toggle('on',p.id===t.getAttribute('aria-controls')));}
+tabs.forEach(t=>t.addEventListener('click',()=>{showTab(t); t.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});}));
 
 /* ---------- Galerie: je ein Bild weiter ---------- */
-const rail=$('#rail'), shots=$$('.shot',rail), dots=$('#railDots');
-shots.forEach(()=>dots.appendChild(document.createElement('i')));
+const rail=$('#rail'), dots=$('#railDots'); let shots=[];
+function refreshShots(){shots=$$('.shot',rail).filter(x=>getComputedStyle(x).display!=='none'); dots.innerHTML=''; shots.forEach(()=>dots.appendChild(document.createElement('i')));}
+refreshShots();
 function step(){return shots[1].offsetLeft-shots[0].offsetLeft;}
 function idx(){return Math.round(rail.scrollLeft/step());}
 function railUI(){const i=idx(); $$('i',dots).forEach((d,k)=>d.classList.toggle('on',k===i));
@@ -534,7 +571,7 @@ $$('.rail-wrap .arrow').forEach(a=>a.addEventListener('click',()=>rail.scrollTo(
 /* ---------- Lightbox (schliesst beim Scrollen, hält die Seite nie fest) ---------- */
 const lb=$('#lb'), lbImg=$('img',lb);
 function closeLb(){lb.classList.remove('on');lb.setAttribute('aria-hidden','true');}
-shots.forEach(s=>s.addEventListener('click',()=>{const im=$('img',s); lbImg.src=im.dataset.full; lbImg.alt=im.alt; lb.classList.add('on'); lb.setAttribute('aria-hidden','false');}));
+$$('.shot',rail).forEach(s=>s.addEventListener('click',()=>{const im=$('img',s); lbImg.src=im.dataset.full; lbImg.alt=im.alt; lb.classList.add('on'); lb.setAttribute('aria-hidden','false');}));
 lb.addEventListener('click',closeLb); addEventListener('keydown',e=>{if(e.key==='Escape')closeLb();});
 lb.addEventListener('wheel',closeLb,{passive:true}); lb.addEventListener('touchmove',closeLb,{passive:true});
 
@@ -560,15 +597,18 @@ function state(){const z=zurich(); const prev=(z.d+6)%7;
   if(z.t>=10 && z.t<CLOSE[z.d]) return {open:true,until:CLOSE[z.d]-z.t,close:CLOSE[z.d],day:z.d,z};
   return {open:false,z};}
 function dur(h){const m=Math.round(h*60), H=Math.floor(m/60), M=m%60; return [H?H+' Std.':'',M?M+' Min.':''].filter(Boolean).join(' ')||'1 Min.';}
-const st=state(), stEl=$('#status');
-if(st.open){stEl.classList.add('on'); $('span',stEl).textContent='Jetzt offen · bis '+fmtClose(st.close);}
-else {$('span',stEl).textContent='Geschlossen · öffnet um 10 Uhr';}
+const st=state(), stEl=$('#status'), forceNight=/[?&]nacht=1/.test(location.search);
+function isNight(){ if(forceNight) return true; if(!st.open||st.close<=24) return false; return st.z.t>=20 || st.z.d!==st.day; }
+function paintStatus(){ const en=document.documentElement.lang.indexOf('en')===0, nn=document.documentElement.classList.contains('v-new')&&isNight();
+  stEl.classList.toggle('on',st.open||nn); stEl.classList.toggle('night',nn);
+  const de=nn?'Heute Nacht bis 5 Uhr':st.open?'Jetzt offen · bis '+fmtClose(st.close):'Geschlossen · öffnet um 10 Uhr';
+  $('span',stEl).textContent=(en&&EN[de])?EN[de]:de; }
 
 // Öffnungszeiten als Liste: heute markiert, Klick wählt einen Tag
 const hours=$('#hours'), T=d=>CLOSE[d]>24?'10.00 – 05.00':'10.00 – 24.00';
 const today=st.open?st.day:st.z.d;
 [1,2,3,4,5,6,0].forEach(d=>{const li=document.createElement('li'); li.className='hrow'+(d===today?' today':''); li.tabIndex=0;
-  li.innerHTML='<span class="d">'+NAMES[d]+'</span><span class="t">'+T(d)+'</span>';
+  li.innerHTML='<span class="d">'+NAMES[d]+(CLOSE[d]>24?'<span class="nacht v-new-only">bis 5 Uhr früh</span>':'')+'</span><span class="t">'+T(d)+'</span>';
   const pick=()=>{$$('.hrow',hours).forEach(x=>x.classList.toggle('sel',x===li));};
   li.addEventListener('click',pick); li.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});
   hours.appendChild(li);});
@@ -578,11 +618,11 @@ $$('[data-dlg]').forEach(a=>a.addEventListener('click',e=>{const d=document.getE
 $$('dialog.recht').forEach(d=>{$('.zu',d).addEventListener('click',()=>d.close()); d.addEventListener('click',e=>{if(e.target===d)d.close();});});
 
 /* ---------- Sprache DE/EN (Auswahl wird gespeichert) ---------- */
-const EN={"Website-Entwurf von Julia & Robin Mirku": "Website draft by Julia & Robin Mirku", "· nur zur Ansicht – einige Links und Funktionen sind noch nicht aktiv.": "· preview only – some links and features are not active yet.", "Speisekarte": "Menu", "Bewertungen": "Reviews", "Bilder": "Photos", "Öffnungszeiten": "Opening hours", "Anrufen": "Call", "Kebab · Pizza · Luzern": "Kebab · Pizza · Lucerne", "Tag und Nacht an der Pilatusstrasse.": "Day and night on Pilatusstrasse.", "Öffnungszeiten werden geladen": "Loading opening hours", "Jetzt offen · bis 24 Uhr": "Open now · until midnight", "Jetzt offen · bis 5 Uhr früh": "Open now · until 5 am", "Geschlossen · öffnet um 10 Uhr": "Closed · opens at 10 am", "Route": "Directions", "4,7 · 1'202 Google-Bewertungen": "4.7 · 1,202 Google reviews", "Was auf den Tafeln steht": "What’s on the menu boards", "Kurz erklärt, was drin ist – Kebab wahlweise mit Kalb- oder Pouletfleisch vom Spiess.": "What’s in each dish at a glance – kebabs come with your choice of veal or chicken from the spit.", "Rot markiert:": "Marked in red:", "was Gäste in ihren Bewertungen besonders loben.": "what guests praise most in their reviews.", "Kebab Spezial": "Special kebabs", "Box & Pommes": "Boxes & chips", "Kebab Taschenbrot": "Kebab in Pitta", "Im Taschenbrot, Kalb- oder Pouletfleisch": "In pitta bread, veal or chicken", "Fladenbrot": "Flatbread Wrap", "Gerollt im Fladenbrot, Kalb- oder Pouletfleisch": "Rolled in flatbread, veal or chicken", "Kleiner Kebab": "Small Kebab", "Die kleine Portion, Kalb- oder Pouletfleisch": "Small portion, veal or chicken", "Von Gästen gelobt": "Guest favourite", "Die grosse Portion, Kalb- oder Pouletfleisch": "Large portion, veal or chicken", "Vegi Falafel": "Veggie Falafel", "Falafel mit Salat": "Falafel with salad", "Sucuk Taschenbrot": "Sucuk in Pitta", "Mit Sucuk, der türkischen Wurst": "With sucuk, a Turkish sausage", "Schnitzelbrot": "Schnitzel Sandwich", "Schnitzel im Brot, mit Salat": "Schnitzel in bread, with salad", "Lahmacun gerollt": "Lahmacun Wrap", "Mit Salat · mit Kebabfleisch + 3.00": "With salad · add kebab meat + 3.00", "Mit Gyrosfleisch": "With gyros meat", "Mit Jalapeños und Mais": "With jalapeños and sweetcorn", "Luzerner Kebab": "Lucerne Kebab", "Mit Mozzarella und Pommes frites": "With mozzarella and chips", "Schweizer Kebab": "Swiss Kebab", "Mit Raclettekäse und Speck": "With raclette cheese and bacon", "Mit Ei und Raclettekäse": "With egg and raclette cheese", "Mit Cheddarkäse": "With cheddar cheese", "Griechischer Kebab": "Greek Kebab", "Mit Fetakäse": "With feta cheese", "Mit Ananas": "With pineapple", "Vegi Kebab": "Veggie Kebab", "Falafel und Käse mit Salat": "Falafel and cheese with salad", "Pide – das türkische Schiffchen aus dem Ofen.": "Pide – the Turkish boat-shaped flatbread, baked in the oven.", "Mit Mozzarella": "With mozzarella", "Pide Feta & Spinat": "Pide Feta & Spinach", "Mit Fetakäse und Spinat": "With feta cheese and spinach", "Pide Hackfleisch": "Pide Minced Meat", "Mit Hackfleisch und Mozzarella": "With minced meat and mozzarella", "Pide Kalbfleisch": "Pide Veal", "Mit Kalbfleisch und Mozzarella": "With veal and mozzarella", "Pide Poulet": "Pide Chicken", "Mit Pouletfleisch, Spinat und Fetakäse": "With chicken, spinach and feta cheese", "Mit Sucuk, Fetakäse und Ei": "With sucuk, feta cheese and egg", "Pizza-Combo: jede Pizza mit einem Getränk (0,33 l).": "Pizza combo: every pizza comes with a drink (0.33 l).", "Die scharfe Pizza": "The spicy pizza", "Mit Salami": "With salami", "Rind-Salami": "Beef Salami", "Mit Rindssalami": "With beef salami", "Mit Schinken und Champignons": "With ham and mushrooms", "Mit Pouletfleisch": "With chicken", "120 g, mit Salat, Zwiebeln, Tomaten und Haussauce": "120 g, with lettuce, onions, tomatoes and house sauce", "120 g, mit Salat, Zwiebeln, Tomaten, Käse und Haussauce": "120 g, with lettuce, onions, tomatoes, cheese and house sauce", "120 g, mit grilliertem Poulet, Salat, Tomaten und Haussauce": "120 g, with grilled chicken, lettuce, tomatoes and house sauce", "120 g, mit Salat, Zwiebeln, Tomaten, Raclettekäse, Speck und Haussauce": "120 g, with lettuce, onions, tomatoes, raclette cheese, bacon and house sauce", "Haus Burger": "House Burger", "2 × 120 g, Doppelburger mit Speck, Salat, Zwiebeln, Tomaten, Raclettekäse, Ei und Haussauce": "2 × 120 g, double burger with bacon, lettuce, onions, tomatoes, raclette cheese, egg and house sauce", "Kebab-Box": "Kebab Box", "Mit Pommes frites, Kalb- oder Pouletfleisch": "With chips, veal or chicken", "Vegi-Box Käse": "Veggie Box with Cheese", "Mit Salat und Pommes frites": "With salad and chips", "Vegi-Box Falafel": "Veggie Box with Falafel", "Chicken-Nuggets": "Chicken Nuggets", "6 Stück, mit Pommes frites": "6 pieces, with chips", "Fischknusperli": "Crispy Fish Bites", "Mit Pommes frites": "With chips", "Portion Pommes klein": "Small Portion of Chips", "Pommes frites": "Chips", "Portion Pommes gross": "Large Portion of Chips", "Bei EVA": "At EVA", "Drinnen und auf dem Teller": "Inside and on the plate", "Gemütlich drinnen": "Cosy inside", "– Steinwand und Sofa": "– stone wall and sofa", "Die Theke": "The counter", "– Fleisch frisch vom Spiess": "– meat fresh from the spit", "Gerollt": "Rolled", "– im Fladenbrot": "– in flatbread", "Auf dem Teller": "On the plate", "– mit Salat und Pommes": "– with salad and chips", "Mit Cheddar": "With cheddar", "– für Käse-Fans": "– for cheese lovers", "– aus dem Ofen": "– fresh from the oven", "Was Gäste sagen": "What guests say", "Willkommen": "Welcome", "Google-Bewertung": "Google review · original in German", "Alle Bewertungen auf": "All reviews on", "Öffnungszeiten & Anfahrt": "Opening hours & directions", "Wann und wo": "When and where", "Montag": "Monday", "Dienstag": "Tuesday", "Mittwoch": "Wednesday", "Donnerstag": "Thursday", "Freitag": "Friday", "Samstag": "Saturday", "Sonntag": "Sunday", "10.00 – 24.00": "10 am – midnight", "10.00 – 05.00": "10 am – 5 am", "Zum Mitnehmen oder vor Ort – drinnen und auf der Terrasse.": "Takeaway or eat in – inside or on the terrace.", "Route planen": "Get directions", "EVA Kebab Pizza – nach oben": "EVA Kebab Pizza – back to top", "Hauptnavigation": "Main navigation", "EVA Kebab Pizza Luzern": "EVA Kebab Pizza Lucerne", "Kategorien": "Categories", "Vorheriges Bild": "Previous photo", "Nächstes Bild": "Next photo", "Sitzplätze vor der Steinwand mit braunem Sofa": "Seating in front of the stone wall with a brown sofa", "Theke mit den Menütafeln": "Counter with the menu boards", "Gerollter Dürüm": "Rolled dürüm", "Kebab mit Cheddar": "Kebab with cheddar", "Pizza aus dem Ofen": "Pizza fresh from the oven", "Vorherige Bewertung": "Previous review", "Nächste Bewertung": "Next review", "Bewertung 1": "Review 1", "Bewertung 2": "Review 2", "Bewertung 3": "Review 3", "Bewertung 4": "Review 4", "Bewertung 5": "Review 5", "Karte: EVA Kebab Pizza, Pilatusstrasse 46A, Luzern": "Map: EVA Kebab Pizza, Pilatusstrasse 46A, Lucerne", "Schliessen": "Close", "Sprache": "Language", "Kebab im Taschenbrot mit Karotten und Salat, dahinter Pommes": "Kebab in pitta with carrots and salad, chips behind", "Impressum": "Legal notice", "Datenschutz": "Privacy", "Rechtliches": "Legal", "Schweiz": "Switzerland", "Telefon:": "Phone:", "Handelsregister des Kantons Luzern · UID CHE-218.511.525": "Commercial register of the Canton of Lucerne · UID CHE-218.511.525", "Website-Entwurf von Julia & Robin Mirku, Flawil.": "Website draft by Julia & Robin Mirku, Flawil.", "Diese Website setzt keine Cookies und hat kein Kontaktformular. Persönliche Daten werden nicht gespeichert.": "This website sets no cookies and has no contact form. No personal data is stored.", "Beim Aufruf speichert der Webhoster technisch notwendige Zugriffsdaten (z. B. IP-Adresse, Zeitpunkt) für kurze Zeit. Schriften werden von Google Fonts geladen.": "When the site is visited, the web host briefly stores technically necessary access data (e.g. IP address, time). Fonts are loaded from Google Fonts.", "Die Karte und die Links «Route» stammen von Google Maps; dort gelten die Datenschutzbestimmungen von Google.": "The map and the “Directions” links come from Google Maps; Google’s privacy policy applies there.", "Die gewählte Sprache (DE/EN) wird nur im Browser gespeichert.": "The selected language (DE/EN) is stored only in the browser.", "Fragen zum Datenschutz:": "Privacy questions:"};
+const EN={"Website-Entwurf von Julia & Robin Mirku": "Website draft by Julia & Robin Mirku", "· nur zur Ansicht – einige Links und Funktionen sind noch nicht aktiv.": "· preview only – some links and features are not active yet.", "Speisekarte": "Menu", "Bewertungen": "Reviews", "Bilder": "Photos", "Öffnungszeiten": "Opening hours", "Anrufen": "Call", "Kebab · Pizza · Luzern": "Kebab · Pizza · Lucerne", "Tag und Nacht an der Pilatusstrasse.": "Day and night on Pilatusstrasse.", "Öffnungszeiten werden geladen": "Loading opening hours", "Jetzt offen · bis 24 Uhr": "Open now · until midnight", "Jetzt offen · bis 5 Uhr früh": "Open now · until 5 am", "Geschlossen · öffnet um 10 Uhr": "Closed · opens at 10 am", "Route": "Directions", "4,7 · 1'202 Google-Bewertungen": "4.7 · 1,202 Google reviews", "Was auf den Tafeln steht": "What’s on the menu boards", "Kurz erklärt, was drin ist – Kebab wahlweise mit Kalb- oder Pouletfleisch vom Spiess.": "What’s in each dish at a glance – kebabs come with your choice of veal or chicken from the spit.", "Rot markiert:": "Marked in red:", "was Gäste in ihren Bewertungen besonders loben.": "what guests praise most in their reviews.", "Kebab Spezial": "Special kebabs", "Box & Pommes": "Boxes & chips", "Kebab Taschenbrot": "Kebab in Pitta", "Im Taschenbrot, Kalb- oder Pouletfleisch": "In pitta bread, veal or chicken", "Fladenbrot": "Flatbread Wrap", "Gerollt im Fladenbrot, Kalb- oder Pouletfleisch": "Rolled in flatbread, veal or chicken", "Kleiner Kebab": "Small Kebab", "Die kleine Portion, Kalb- oder Pouletfleisch": "Small portion, veal or chicken", "Von Gästen gelobt": "Guest favourite", "Die grosse Portion, Kalb- oder Pouletfleisch": "Large portion, veal or chicken", "Vegi Falafel": "Veggie Falafel", "Falafel mit Salat": "Falafel with salad", "Sucuk Taschenbrot": "Sucuk in Pitta", "Mit Sucuk, der türkischen Wurst": "With sucuk, a Turkish sausage", "Schnitzelbrot": "Schnitzel Sandwich", "Schnitzel im Brot, mit Salat": "Schnitzel in bread, with salad", "Lahmacun gerollt": "Lahmacun Wrap", "Mit Salat · mit Kebabfleisch + 3.00": "With salad · add kebab meat + 3.00", "Mit Gyrosfleisch": "With gyros meat", "Mit Jalapeños und Mais": "With jalapeños and sweetcorn", "Luzerner Kebab": "Lucerne Kebab", "Mit Mozzarella und Pommes frites": "With mozzarella and chips", "Schweizer Kebab": "Swiss Kebab", "Mit Raclettekäse und Speck": "With raclette cheese and bacon", "Mit Ei und Raclettekäse": "With egg and raclette cheese", "Mit Cheddarkäse": "With cheddar cheese", "Griechischer Kebab": "Greek Kebab", "Mit Fetakäse": "With feta cheese", "Mit Ananas": "With pineapple", "Vegi Kebab": "Veggie Kebab", "Falafel und Käse mit Salat": "Falafel and cheese with salad", "Pide – das türkische Schiffchen aus dem Ofen.": "Pide – the Turkish boat-shaped flatbread, baked in the oven.", "Mit Mozzarella": "With mozzarella", "Pide Feta & Spinat": "Pide Feta & Spinach", "Mit Fetakäse und Spinat": "With feta cheese and spinach", "Pide Hackfleisch": "Pide Minced Meat", "Mit Hackfleisch und Mozzarella": "With minced meat and mozzarella", "Pide Kalbfleisch": "Pide Veal", "Mit Kalbfleisch und Mozzarella": "With veal and mozzarella", "Pide Poulet": "Pide Chicken", "Mit Pouletfleisch, Spinat und Fetakäse": "With chicken, spinach and feta cheese", "Mit Sucuk, Fetakäse und Ei": "With sucuk, feta cheese and egg", "Pizza-Combo: jede Pizza mit einem Getränk (0,33 l).": "Pizza combo: every pizza comes with a drink (0.33 l).", "Die scharfe Pizza": "The spicy pizza", "Mit Salami": "With salami", "Rind-Salami": "Beef Salami", "Mit Rindssalami": "With beef salami", "Mit Schinken und Champignons": "With ham and mushrooms", "Mit Pouletfleisch": "With chicken", "120 g, mit Salat, Zwiebeln, Tomaten und Haussauce": "120 g, with lettuce, onions, tomatoes and house sauce", "120 g, mit Salat, Zwiebeln, Tomaten, Käse und Haussauce": "120 g, with lettuce, onions, tomatoes, cheese and house sauce", "120 g, mit grilliertem Poulet, Salat, Tomaten und Haussauce": "120 g, with grilled chicken, lettuce, tomatoes and house sauce", "120 g, mit Salat, Zwiebeln, Tomaten, Raclettekäse, Speck und Haussauce": "120 g, with lettuce, onions, tomatoes, raclette cheese, bacon and house sauce", "Haus Burger": "House Burger", "2 × 120 g, Doppelburger mit Speck, Salat, Zwiebeln, Tomaten, Raclettekäse, Ei und Haussauce": "2 × 120 g, double burger with bacon, lettuce, onions, tomatoes, raclette cheese, egg and house sauce", "Kebab-Box": "Kebab Box", "Mit Pommes frites, Kalb- oder Pouletfleisch": "With chips, veal or chicken", "Vegi-Box Käse": "Veggie Box with Cheese", "Mit Salat und Pommes frites": "With salad and chips", "Vegi-Box Falafel": "Veggie Box with Falafel", "Chicken-Nuggets": "Chicken Nuggets", "6 Stück, mit Pommes frites": "6 pieces, with chips", "Fischknusperli": "Crispy Fish Bites", "Mit Pommes frites": "With chips", "Portion Pommes klein": "Small Portion of Chips", "Pommes frites": "Chips", "Portion Pommes gross": "Large Portion of Chips", "Bei EVA": "At EVA", "Drinnen und auf dem Teller": "Inside and on the plate", "Gemütlich drinnen": "Cosy inside", "– Steinwand und Sofa": "– stone wall and sofa", "Die Theke": "The counter", "– Fleisch frisch vom Spiess": "– meat fresh from the spit", "Gerollt": "Rolled", "– im Fladenbrot": "– in flatbread", "Auf dem Teller": "On the plate", "– mit Salat und Pommes": "– with salad and chips", "Mit Cheddar": "With cheddar", "– für Käse-Fans": "– for cheese lovers", "– aus dem Ofen": "– fresh from the oven", "Was Gäste sagen": "What guests say", "Willkommen": "Welcome", "Google-Bewertung": "Google review · original in German", "Alle Bewertungen auf": "All reviews on", "Öffnungszeiten & Anfahrt": "Opening hours & directions", "Wann und wo": "When and where", "Montag": "Monday", "Dienstag": "Tuesday", "Mittwoch": "Wednesday", "Donnerstag": "Thursday", "Freitag": "Friday", "Samstag": "Saturday", "Sonntag": "Sunday", "10.00 – 24.00": "10 am – midnight", "10.00 – 05.00": "10 am – 5 am", "Zum Mitnehmen oder vor Ort – drinnen und auf der Terrasse.": "Takeaway or eat in – inside or on the terrace.", "Route planen": "Get directions", "EVA Kebab Pizza – nach oben": "EVA Kebab Pizza – back to top", "Hauptnavigation": "Main navigation", "EVA Kebab Pizza Luzern": "EVA Kebab Pizza Lucerne", "Kategorien": "Categories", "Vorheriges Bild": "Previous photo", "Nächstes Bild": "Next photo", "Sitzplätze vor der Steinwand mit braunem Sofa": "Seating in front of the stone wall with a brown sofa", "Theke mit den Menütafeln": "Counter with the menu boards", "Gerollter Dürüm": "Rolled dürüm", "Kebab mit Cheddar": "Kebab with cheddar", "Pizza aus dem Ofen": "Pizza fresh from the oven", "Vorherige Bewertung": "Previous review", "Nächste Bewertung": "Next review", "Bewertung 1": "Review 1", "Bewertung 2": "Review 2", "Bewertung 3": "Review 3", "Bewertung 4": "Review 4", "Bewertung 5": "Review 5", "Karte: EVA Kebab Pizza, Pilatusstrasse 46A, Luzern": "Map: EVA Kebab Pizza, Pilatusstrasse 46A, Lucerne", "Schliessen": "Close", "Sprache": "Language", "Kebab im Taschenbrot mit Karotten und Salat, dahinter Pommes": "Kebab in pitta with carrots and salad, chips behind", "Impressum": "Legal notice", "Datenschutz": "Privacy", "Rechtliches": "Legal", "Schweiz": "Switzerland", "Telefon:": "Phone:", "Handelsregister des Kantons Luzern · UID CHE-218.511.525": "Commercial register of the Canton of Lucerne · UID CHE-218.511.525", "Website-Entwurf von Julia & Robin Mirku, Flawil.": "Website draft by Julia & Robin Mirku, Flawil.", "Diese Website setzt keine Cookies und hat kein Kontaktformular. Persönliche Daten werden nicht gespeichert.": "This website sets no cookies and has no contact form. No personal data is stored.", "Beim Aufruf speichert der Webhoster technisch notwendige Zugriffsdaten (z. B. IP-Adresse, Zeitpunkt) für kurze Zeit. Schriften werden von Google Fonts geladen.": "When the site is visited, the web host briefly stores technically necessary access data (e.g. IP address, time). Fonts are loaded from Google Fonts.", "Die Karte und die Links «Route» stammen von Google Maps; dort gelten die Datenschutzbestimmungen von Google.": "The map and the “Directions” links come from Google Maps; Google’s privacy policy applies there.", "Die gewählte Sprache (DE/EN) wird nur im Browser gespeichert.": "The selected language (DE/EN) is stored only in the browser.", "Fragen zum Datenschutz:": "Privacy questions:", "Heute Nacht bis 5 Uhr": "Tonight until 5 am", "bis 5 Uhr früh": "until 5 am", "Gäste-Lieblinge": "Guest favourites", "Zeiten": "Hours", "Abschnitte": "Sections", "Terrasse vor dem Haus von EVA": "Terrace in front of EVA", "Draussen sitzen": "Sitting outside", "– Terrasse vor dem Haus": "– the terrace out front", "Interaktive Karte öffnen": "Open interactive map"};
 const META={de:{title:document.title,desc:document.querySelector('meta[name=description]').content},
  en:{title:'EVA Kebab · Pizza – Pilatusstrasse 46A, Lucerne',desc:'EVA Kebab · Pizza on Pilatusstrasse 46A in Lucerne. Doner, dürüm, pide, pizza and burgers. Open until 5 am on Fridays and Saturdays.'}};
 const tnodes=[], anodes=[];
-(function collect(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement; if(!p||p.closest('script,style,blockquote,.price,.stars'))return 2; return EN[n.nodeValue.trim()]!==undefined?1:2;}});
+(function collect(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement; if(!p||p.closest('script,style,blockquote,.price,.stars,#status'))return 2; return EN[n.nodeValue.trim()]!==undefined?1:2;}});
   let n; while(n=w.nextNode()) tnodes.push([n,n.nodeValue]);
   $$('[alt],[aria-label],[title]').forEach(e=>['alt','aria-label','title'].forEach(a=>{const v=e.getAttribute(a); if(v&&EN[v]!==undefined) anodes.push([e,a,v]);}));})();
 function tr(de,l){const k=de.trim(); if(l!=='en'||EN[k]===undefined) return de; return de.replace(k,EN[k]);}
@@ -593,13 +633,20 @@ function setLang(l,keep){
   tnodes.forEach(([n,de])=>{n.nodeValue=tr(de,l);}); anodes.forEach(([e,a,de])=>e.setAttribute(a,tr(de,l)));
   document.title=META[l].title; document.querySelector('meta[name=description]').content=META[l].desc;
   $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
-  measure(); fixH(); railUI(); qUI();
+  measure(); fixH(); railUI(); qUI(); paintStatus();
   if(anchor){const d=anchor.getBoundingClientRect().top-before; if(Math.abs(d)>1) window.scrollBy(0,d);}
   try{localStorage.setItem('eva-lang',l);}catch(e){}
 }
 $$('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang,true)));
 let saved='de'; try{saved=localStorage.getItem('eva-lang')||'de';}catch(e){}
 if(saved==='en') setLang('en',false);
+
+/* ---------- Ausbau 29.11: Tabs-Rand, Anruf-Knopf, Start mit «Gäste-Lieblinge» ---------- */
+const tabsEl=$('.tabs'); function tabsFade(){tabsEl.classList.toggle('end',tabsEl.scrollLeft>tabsEl.scrollWidth-tabsEl.clientWidth-4);}
+tabsEl.addEventListener('scroll',tabsFade,{passive:true});
+const fab=$('.fab'); addEventListener('scroll',()=>fab.classList.toggle('show',scrollY>300),{passive:true});
+showTab($('#t0')); refreshShots(); railUI(); fixH(); tabsFade(); paintStatus(); fab.classList.toggle('show',scrollY>300);
+try{localStorage.removeItem('eva-variant');}catch(e){}
 })();
 </script>
 </body>
