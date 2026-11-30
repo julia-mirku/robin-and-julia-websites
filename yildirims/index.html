@@ -848,7 +848,7 @@ Grosse Empfehlung!</blockquote><button type="button" class="mehr2" hidden><span 
   var root=document.documentElement,still=/[?&]still/.test(location.search),reduce=still||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
   if(still) root.classList.add('still');
   function $(id){return document.getElementById(id)}
-  function fmt(m){m=m%1440;var h=Math.floor(m/60),mm=m%60;return (h<10?'0':'')+h+':'+(mm<10?'0':'')+mm}
+  function fmt(m){m=m%1440;var h=Math.floor(m/60),mm=m%60;return (h<10?'0':'')+h+'.'+(mm<10?'0':'')+mm}   // Schweizer Schreibweise 10.00 (Julia 30.11)
   function dual(de,en){return '<span class="l" data-l="de" lang="de">'+de+'</span><span class="l" data-l="en" lang="en">'+en+'</span>'}
   function zurichNow(){
     try{
