@@ -1096,7 +1096,7 @@ html body #bewertungen .haken{row-gap:22px}
       <div class="tafel rise">
         <span class="status" id="status-tafel"><i></i><span>Öffnungszeiten</span></span>
         <div class="tage" role="tablist" aria-label="Wochentag wählen" id="tage"></div>
-        <div class="zeit-anzeige" aria-live="polite"><span class="tn" id="tn">Montag</span><span class="zz" id="zz">09:00–12:00 · 13:30–19:00</span></div>
+        <div class="zeit-anzeige" aria-live="polite"><span class="tn" id="tn">Montag</span><span class="zz" id="zz">09.00–12.00 · 13.30–19.00</span></div>
         <p class="termin">Verkauf und Werkstatt · Probefahrt gerne nach kurzem Anruf.</p>
       </div>
       <div class="kontakt-karte rise">
@@ -1526,7 +1526,7 @@ var TAGE=[ // Mo..So (Google-Profil Aarauto, 28.11.2026)
  {k:'Mo',n:'Montag',z:[[540,720],[810,1140]]},{k:'Di',n:'Dienstag',z:[[540,720],[810,1140]]},
  {k:'Mi',n:'Mittwoch',z:[[540,720],[810,1140]]},{k:'Do',n:'Donnerstag',z:[[540,720],[810,1140]]},
  {k:'Fr',n:'Freitag',z:[[540,720],[810,1140]]},{k:'Sa',n:'Samstag',z:[[540,960]]},{k:'So',n:'Sonntag',z:[]}];
-function hm(m){return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
+function hm(m){return String(Math.floor(m/60)).padStart(2,'0')+'.'+String(m%60).padStart(2,'0')}
 function zeitText(t){return t.z.length? t.z.map(function(s){return hm(s[0])+'–'+hm(s[1])}).join(' · ') : 'geschlossen'}
 function jetztZH(){
   var p={}; new Intl.DateTimeFormat('de-CH',{timeZone:'Europe/Zurich',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
@@ -1543,7 +1543,7 @@ function status(){
 var st=status();
 ['status-hero','status-tafel','status-start'].forEach(function(id){ var el=D.getElementById(id); if(!el) return; el.classList.toggle('offen',st.offen); el.lastElementChild.textContent=st.txt; });
 var tageEl=D.getElementById('tage'), tn=D.getElementById('tn'), zz=D.getElementById('zz');
-tageEl.innerHTML=TAGE.map(function(t,i){return '<button type="button" role="tab" class="tag-k'+(t.z.length?'':' zu')+(i===J.tag?' heute':'')+'" data-i="'+i+'" aria-selected="'+(i===J.tag)+'" aria-label="'+t.n+'">'+t.k+'<small>'+(i===J.tag?'heute':(t.z.length?(t.z.length>1?'ganzer Tag':'bis '+hm(t.z[t.z.length-1][1]).replace(':00','')):'zu'))+'</small></button>'}).join('');
+tageEl.innerHTML=TAGE.map(function(t,i){return '<button type="button" role="tab" class="tag-k'+(t.z.length?'':' zu')+(i===J.tag?' heute':'')+'" data-i="'+i+'" aria-selected="'+(i===J.tag)+'" aria-label="'+t.n+'">'+t.k+'<small>'+(i===J.tag?'heute':(t.z.length?(t.z.length>1?'ganzer Tag':'bis '+hm(t.z[t.z.length-1][1]).replace('.00','')):'zu'))+'</small></button>'}).join('');
 function waehle(i){ tageEl.querySelectorAll('.tag-k').forEach(function(b){b.setAttribute('aria-selected', +b.dataset.i===i?'true':'false')}); tn.textContent=TAGE[i].n+(i===J.tag?' · heute':''); zz.textContent=zeitText(TAGE[i]); zz.classList.toggle('zu',!TAGE[i].z.length); }
 tageEl.addEventListener('click',function(e){ var b=e.target.closest('.tag-k'); if(b) waehle(+b.dataset.i); });
 waehle(J.tag);
