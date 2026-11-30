@@ -938,12 +938,64 @@ html body #bewertungen .haken{row-gap:22px}
   .va-schalter span{display:none}
   .va-schalter button{padding:8px 12px}
 }
+
+/* ===== OLD / NEW (Ideen 29.11) ===== */
+.nu-only{display:none}
+.nu .nu-only{display:block}
+.nu .alt-only{display:none}
+.ver-schalter{position:fixed;left:16px;bottom:16px;z-index:121;display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;background:rgba(12,12,13,.92);border:1px solid #3a3c41;font:600 13px/1 var(--body);color:#cfd2d6;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.ver-schalter span{padding:0 8px 0 10px}
+.ver-schalter button{font:800 13px/1 var(--body);letter-spacing:.08em;color:#fff;background:none;border:0;border-radius:999px;padding:9px 13px;cursor:pointer}
+.ver-schalter button[aria-pressed="true"]{background:#9B1B2A}
+.ver-schalter button:focus:not(:focus-visible){outline:none}
+@media (hover:hover){.ver-schalter button:hover{box-shadow:inset 0 0 0 1.5px #C2414E}}
+/* 3 Schleife */
+.schleife{background:var(--nacht);color:#fff;padding:clamp(56px,7vw,96px) 0;border-top:1px solid #2e3136}
+.schleife-kopf{max-width:640px;margin-bottom:32px}
+.schleife h2 em{font-style:normal;color:#C2414E}
+.schleife-kopf p{margin-top:12px;font-size:18px;line-height:1.55;color:#d6d8db}
+.schleife-fotos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.schleife-fotos figure{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3}
+.schleife-fotos img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+@media (hover:hover){.schleife-fotos figure:hover img{transform:scale(1.04)}}
+/* 4 Antwort des Inhabers */
+.antwort{margin-top:34px;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:1px solid #3a3d42;border-radius:16px;overflow:hidden;background:#1a1c1f}
+.antwort-k,.antwort-a{padding:22px 24px}
+.antwort-a{background:#202226;border-left:3px solid #9B1B2A}
+.antwort-wer{font-family:var(--kopf);font-weight:700;font-size:18px;letter-spacing:.04em;text-transform:uppercase;color:#fff;margin-bottom:8px}
+.antwort-wer span{font-family:var(--body);font-size:13px;font-weight:700;letter-spacing:.02em;color:#F5B301;margin-left:8px;text-transform:none}
+.antwort blockquote{font-size:17px;line-height:1.5;color:#e6e7e9}
+.antwort cite{display:block;margin-top:8px;font-style:normal;font-weight:700;font-size:14px;color:#9a9ea5}
+/* 6 Ankauf in drei Schritten */
+.schritte{list-style:none;margin:20px 0 0;padding:0;gap:12px;max-width:560px}
+.schritte li{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border:1px solid #2e3136;border-radius:14px;background:rgba(255,255,255,.03);transition:border-color .25s,transform .25s}
+@media (hover:hover){.schritte li:hover{border-color:#9B1B2A;transform:translateX(3px)}}
+.schritte svg{flex:0 0 32px;width:32px;height:32px;color:#C2414E}
+.schritte b{display:block;font-family:var(--kopf);font-weight:700;font-size:20px;letter-spacing:.03em;text-transform:uppercase;color:#fff}
+.schritte span{display:block;margin-top:3px;font-size:16px;line-height:1.45;color:#d6d8db}
+.nu .ankauf .schritte{display:grid}
+/* 7 Telefon: Kopfzeile weg -> Leisten rücken nach oben */
+@media (max-width:1020px){
+  .nu .kopf{transition:transform .35s cubic-bezier(.3,.7,.3,1)}
+  .nu .kopf.da.weg,.nu .kopf.weg{transform:translateY(-105%)}
+  .nu .mini,.nu .e-kopf{transition:top .35s cubic-bezier(.3,.7,.3,1)}
+  .nu.kopf-weg .mini,.nu.kopf-weg .e-kopf{top:0}
+}
+@media (max-width:700px){
+  .schleife-fotos{grid-template-columns:1fr 1fr;gap:10px}
+  .schleife-fotos figure:first-child{grid-column:1 / -1}
+  .antwort{grid-template-columns:1fr}
+  .antwort-a{border-left:0;border-top:3px solid #9B1B2A}
+  .antwort-k,.antwort-a{padding:18px}
+  .ver-schalter{left:10px;bottom:10px;font-size:12px}
+  .ver-schalter span{display:none}
+}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 </head>
 <body>
 <div class="mk-hinweis" id="mk-hinweis" role="note" lang="de" data-jr onclick="if(!event.target.closest('a'))window.open('https://webstudio-mirku.ch/','_blank','noopener')"><i aria-hidden="true"></i>Website-Entwurf von <a class="jr-link" href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · nur zur Ansicht – einige Links und Funktionen sind noch nicht aktiv.</div>
-<script>document.documentElement.classList.replace('no-js','js');document.documentElement.classList.add('erst-neu');document.documentElement.classList.add('va-3');</script>
+<script>document.documentElement.classList.replace('no-js','js');document.documentElement.classList.add('erst-neu');window.NU=true;document.documentElement.classList.add('nu');document.documentElement.classList.add('va-3');</script>
 
 <header class="kopf">
   <div class="wrap">
@@ -1091,7 +1143,12 @@ html body #bewertungen .haken{row-gap:22px}
   <div class="wrap">
     <div class="rise">
       <h2>Wir kaufen <em>Ihr Auto.</em></h2>
-      <p>Verkaufen oder eintauschen: Schicken Sie uns ein paar Fotos per WhatsApp oder kommen Sie vorbei. Wir machen Ihnen ein faires Angebot.</p>
+      <ol class="nu-only schritte">
+        <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="9" width="24" height="17" rx="3"/><path d="M11 9l2-3h6l2 3"/><circle cx="16" cy="17.5" r="4.5"/></svg><div><b>1 · Fotos senden</b><span>Ein paar Bilder per WhatsApp – oder Sie kommen direkt vorbei.</span></div></li>
+        <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 17V6h11l11 11-11 11z"/><circle cx="11" cy="11.5" r="2"/></svg><div><b>2 · Faires Angebot</b><span>Wir schauen uns Ihr Auto an und machen Ihnen ein faires Angebot.</span></div></li>
+        <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 12h18l-5-5M26 20H8l5 5"/></svg><div><b>3 · Verkaufen oder eintauschen</b><span>Sie entscheiden: verkaufen oder beim Kauf einer Occasion anrechnen lassen.</span></div></li>
+      </ol>
+      <p class="alt-only">Verkaufen oder eintauschen: Schicken Sie uns ein paar Fotos per WhatsApp oder kommen Sie vorbei. Wir machen Ihnen ein faires Angebot.</p>
       <a class="btn btn-o" href="tel:+41798992269">Unverbindlich anfragen</a>
     </div>
     <div class="foto rise"><img src="img/ankauf.jpg" alt="Die roten Tore von Aarauto an der Neumattstrasse, davor Autos und die Aarauto-Fahne" loading="lazy" width="1800" height="1125"></div>
@@ -1181,6 +1238,22 @@ html body #bewertungen .haken{row-gap:22px}
   </div>
 </section>
 
+<!-- ============ NEU: ÜBERGABE MIT SCHLEIFE ============ -->
+<section class="nu-only schleife" aria-label="Übergabe mit Schleife">
+  <div class="wrap">
+    <div class="schleife-kopf rise">
+      <div class="kicker">Übergabe</div>
+      <h2>Mit roter <em>Schleife.</em></h2>
+      <p>So sieht es bei uns aus, wenn ein Auto seinen neuen Besitzer findet.</p>
+    </div>
+    <div class="schleife-fotos">
+      <figure class="rise"><img src="img/halle_7.jpg" alt="SUV mit roter Schleife im Showroom von Aarauto" loading="lazy" width="1200" height="900"></figure>
+      <figure class="rise"><img src="img/halle_9.jpg" alt="Blauer Škoda mit roter Schleife auf dem Parkett" loading="lazy" width="1200" height="900"></figure>
+      <figure class="rise"><img src="img/halle_8.jpg" alt="Roter Range Rover Evoque mit Schleife und Blumen" loading="lazy" width="1200" height="900"></figure>
+    </div>
+  </div>
+</section>
+
 <!-- ============ BEWERTUNGEN ============ -->
 <section class="brett" id="bewertungen">
   <div class="wrap">
@@ -1198,6 +1271,12 @@ html body #bewertungen .haken{row-gap:22px}
       <div class="anh" style="--rest:1deg"><div class="tag t3"><div class="auto-n">Eintausch</div><blockquote>«Freundliche Beratung, hat mein Fahrzeug zu einem Toppreis als Eintausch genommen. Kann ich zu 100% weiterempfehlen. Danke Talha, komme gerne wieder!»</blockquote><div class="wer">Marius S. <span>Google ★★★★★</span></div></div></div>
       <div class="anh" style="--rest:-1.3deg"><div class="tag t1"><div class="auto-n">Occasion</div><blockquote>«Bei Aarauto stehen ausnahmslos sehr schöne, gepflegte Autos. Ich wurde sehr nett und zuvorkommend bedient.»</blockquote><div class="wer">Sandra S. <span>Google ★★★★★</span></div></div></div>
       <div class="anh" style="--rest:1.5deg"><div class="tag t2"><div class="auto-n">Zweites Auto</div><blockquote>«Mein Mann und ich haben bereits das zweite Auto hier gekauft und sind jedes Mal sehr zufrieden gewesen. Ehrliche Beratung, toller Service und ein wirklich unkomplizierter Ablauf.»</blockquote><div class="wer">E. G. <span>Google ★★★★★</span></div></div></div>
+    </div>
+    <div class="nu-only antwort rise">
+      <div class="antwort-k"><div class="antwort-wer">Kesia B. <span>Google ★★★★★</span></div>
+        <blockquote>«Wir wurden mit viel Geduld und Fachwissen beraten, wobei auf jedes Detail eingegangen wurde. […] Eine klare Empfehlung!»</blockquote></div>
+      <div class="antwort-a"><div class="antwort-wer">Antwort vom Inhaber</div>
+        <blockquote>«Als Familienbetrieb ist es uns wichtig, uns genügend Zeit für unsere Kundinnen und Kunden zu nehmen und auf individuelle Wünsche und Fragen einzugehen.»<cite>Ihr Aarauto-Team</cite></blockquote></div>
     </div>
   </div>
 </section>
@@ -1290,7 +1369,7 @@ box.innerHTML=AUTOS.map(function(a){
     (badges?'<div class="marken">'+badges+'</div>':'')+
     '<div class="info"><div class="marke">'+a.m+'</div><h3><a class="ganz" href="'+KONTAKT.link(a)+'"'+(KONTAKT.extern?' target="_blank" rel="noopener"':'')+'>'+a.t+'</a></h3><div class="daten">'+daten+'</div>'+
     '<div class="preis"><b>CHF '+chf(a.p)+'.–</b>'+(a.alt?'<s>CHF '+chf(a.alt)+'.–</s>':'')+'<span class="ps">'+(a.ps?a.ps+' PS':'PS k. A.')+'</span></div>'+
-    '<div class="aktion"><a class="anruf" href="tel:'+KONTAKT.tel+'" aria-label="Anrufen für eine Probefahrt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>Probefahrt</a><span class="inserat">'+(KONTAKT.extern?'Inserat':'Details')+'&nbsp;→</span></div></div></article>';
+    '<div class="aktion"><a class="anruf" href="'+(window.NU?'https://wa.me/'+KONTAKT.wa+'?text='+encodeURIComponent(KONTAKT.anrede+', ich interessiere mich für eine Probefahrt mit dem '+a.m+' '+a.t+' (CHF '+chf(a.p)+'.–). Wann würde es Ihnen passen?'):'tel:'+KONTAKT.tel)+'"'+(window.NU?' target="_blank" rel="noopener" aria-label="Probefahrt per WhatsApp anfragen: '+a.m+' '+a.t+'"':' aria-label="Anrufen für eine Probefahrt"')+'>'+(window.NU?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.6 19z"/><path d="M9 10.5h6M9 13.5h4"/></svg>Probefahrt</a>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>Probefahrt</a>')+'<span class="inserat">'+(KONTAKT.extern?'Inserat':'Details')+'&nbsp;→</span></div></div></article>';
 }).join('');
 
 /* ---------- Erscheinen (einmal), danach "live" für Hover ---------- */
@@ -1423,7 +1502,7 @@ var wertT=D.getElementById('wert'), wertK=D.getElementById('wert-k'), wertU=D.ge
 var schieber=D.getElementById('schieber'), preisW=D.getElementById('preis-w'), autosEl=D.getElementById('autos');
 var trefferEl=D.getElementById('treffer'), chipsEl=D.getElementById('e-chips'), leer=D.getElementById('leer'), anfrage=D.getElementById('anfrage');
 var karten={}; AUTOS.forEach(function(a){ karten[a.id]=D.getElementById('auto-'+a.id); });
-var MAX=KONTAKT.max||200000, MINP=5000, STEP=1000, CX=200, CY=200, R=160, A0=135, SW=270, anzeigeWert=MAX, animId=0, zieht=false;
+var MAX=KONTAKT.max||(window.NU?50000:200000), MINP=5000, STEP=1000, CX=200, CY=200, R=160, A0=135, SW=270, anzeigeWert=MAX, animId=0, zieht=false;
 var leerF={preis:MAX,marke:'',km:'',jahr:'',ps:'',getriebe:'',treib:[],karo:[]};
 var F=JSON.parse(JSON.stringify(leerF)), sortierung='neu';
 var TREIB=['Benzin','Diesel','Hybrid','Elektro'], KARO=['Limousine','Kombi','SUV','Coupé','Cabrio','Kleinwagen','Van / Bus','Pick-up'];
@@ -1698,8 +1777,8 @@ setInterval(zeigen,30000);
   if(!reduce) setTimeout(function(){ if(!v.classList.contains('beruehrt')) v.classList.add('lupft'); }, 700); })();
 /* Kopfzeile: beim Runterscrollen gleitet sie weich nach oben weg, beim Hochscrollen kommt sie zurück */
 (function(){ var k=D.querySelector('.kopf'), mq=window.matchMedia('(min-width:1021px)'), y0=scrollY;
-  window.addEventListener('scroll',function(){ var y=scrollY; if(!mq.matches){ k.classList.remove('weg'); y0=y; return; }
-    if(y>innerHeight*0.9 && y>y0+6) k.classList.add('weg'); else if(y<y0-6 || y<innerHeight*0.9) k.classList.remove('weg'); y0=y; },{passive:true}); })();
+  window.addEventListener('scroll',function(){ var y=scrollY; if(!mq.matches && !window.NU){ k.classList.remove('weg'); y0=y; return; }
+    if(y>innerHeight*0.9 && y>y0+6) k.classList.add('weg'); else if(y<y0-6 || y<innerHeight*0.9) k.classList.remove('weg'); D.documentElement.classList.toggle('kopf-weg',k.classList.contains('weg')); y0=y; },{passive:true}); })();
 /* Neu: Kopfzeile gleitet erst nach dem ersten Block weich herein */
 (function(){ var mk=D.getElementById('mk-hinweis'); function mh(){ D.documentElement.style.setProperty('--mkh',(mk?mk.offsetHeight:0)+'px'); } mh(); window.addEventListener('resize',mh); })();
 (function(){ if(ERST!=='neu') return; var k=D.querySelector('.kopf'), st=D.getElementById('start');
