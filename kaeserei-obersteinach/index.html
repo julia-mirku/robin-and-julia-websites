@@ -684,9 +684,9 @@ body:before{position:absolute!important;inset:0!important;z-index:-1;background:
     
   </div>
   <div class="wrap pgrid">
-    <div class="ptxt rv"><span class="kick">Aus unserem Käsekeller</span><h2 data-nonb>Bronze für unseren Appenzeller</h2><p>Gemacht in der Käserei Obersteinach – Appenzeller seit 1994.</p></div>
+    <div class="ptxt rv"><span class="kick">Aus unserem Käsekeller</span><h2 data-nonb>Bronze für unseren Appenzeller</h2><p>3. Platz von 22 an der Weltmeisterschaft in Madison – und zweimal Bronze in Bern.</p></div>
     <div class="medals">
-      <div class="medal rv" data-swing><div class="disc b"><div class="in"><small>Bronze</small><b>2025</b><small>Appenzeller</small></div></div><h3>World Cheese Awards</h3><p>Bronze für den Appenzeller® Mild-Würzig, Bern 2025</p></div>
+      <div class="medal rv" data-swing><div class="disc b"><div class="in"><small>Bronze</small><b>2025</b><small>Appenzeller</small></div></div><h3>World Cheese Awards</h3><p>Zweimal Bronze in Bern: Appenzeller® Mild-Würzig und Extra-Würzig</p></div>
       <div class="medal rv" data-swing><div class="disc b"><div class="in"><small>Bronze</small><b>2012</b><small>Welt&shy;meisterschaft</small></div></div><h3>World Championship Cheese Contest</h3><p>Madison (USA), 3. Platz von 22 – Kategorie Appenzeller</p></div>
     </div>
   </div>
@@ -745,7 +745,7 @@ body:before{position:absolute!important;inset:0!important;z-index:-1;background:
 <!-- FAMILIE -->
 <section class="familie sec fade-top" id="familie">
   <div class="wrap famgrid">
-    <div class="famcol"><div class="famimg"><img src="img/kaeser_formen_v3.webp" alt="In der Käserei Obersteinach: Käsebruch wird in die Formen gefüllt"><small class="fcap">Foto: Google-Profil</small></div><div class="famimg"><img src="img/kaeser_formen2_v3.webp" alt="Norbert Eberle-Kälin an den Käseformen"><small class="fcap">Foto: Google-Profil</small></div></div>
+    <div class="famcol"><div class="famimg"><img src="img/kaeser_formen_v3.webp" alt="In der Käserei Obersteinach: Käsebruch wird in die Formen gefüllt"><small class="fcap">Käsebruch in die Formen · Foto: Google-Profil</small></div><div class="famimg"><img src="img/kaeser_formen2_v3.webp" alt="Norbert Eberle-Kälin an den Käseformen"><small class="fcap">Foto: Google-Profil</small></div></div>
     <div class="rv">
       <span class="kick">Käserei Obersteinach</span>
       <h2>Seit&nbsp;1994 Appenzeller aus&nbsp;Obersteinach</h2>
@@ -754,7 +754,8 @@ body:before{position:absolute!important;inset:0!important;z-index:-1;background:
         <div class="plank"><span class="yr">1994</span><p>Norbert Eberle beginnt, in Obersteinach <b>Appenzeller</b> zu käsen.</p></div>
         <div class="plank"><span class="yr">2012</span><p><b>Bronze</b> an der Käse-Weltmeisterschaft in Madison (USA): 3. Platz von 22.</p></div>
         <div class="plank"><span class="yr">2023</span><p><b>Silber</b> an der Käsiade in Hopfgarten (Tirol).</p></div>
-        <div class="plank"><span class="yr">2025</span><p><b>Bronze</b> an der Käsiade in Hopfgarten (Tirol) und an den World Cheese Awards in Bern.</p></div></div>
+        <div class="plank"><span class="yr">2025</span><p><b>Bronze</b> an der Käsiade in Hopfgarten (Tirol) und <b>zweimal Bronze</b> an den World Cheese Awards in Bern.</p></div>
+        <div class="plank"><span class="yr">Heute</span><p><b>Laden</b> an der <span style="white-space:nowrap">Rorschacherstrasse 11</span> – Montag bis Samstag <span style="white-space:nowrap">7–11 Uhr</span>.</p></div></div>
       </div>
     </div>
   </div>
@@ -844,7 +845,7 @@ const zh=()=>{const p=new Intl.DateTimeFormat('de-CH',{timeZone:'Europe/Zurich',
   return {d:wd[g('weekday').replace('.','').slice(0,2)], m:(+g('hour')%24)*60+(+g('minute'))};};
 function state(){
   const {d,m}=zh(); const sl=HOURS[d];
-  for(const [a,b] of sl){ if(m>=a&&m<b){ const left=b-m; return {open:true,txt:'Jetzt offen',sub:'bis '+fmt(b)+' Uhr'+(left<=60?' – noch '+left+' Min.':'')}; } }
+  for(const [a,b] of sl){ if(m>=a&&m<b){ const left=b-m; return {open:true,txt:'Jetzt offen',sub:'noch '+(left>=60?Math.floor(left/60)+' Std. ':'')+(left%60?left%60+' Min.':'')}; } }
   for(const [a] of sl){ if(m<a) return {open:false,txt:'Jetzt geschlossen',sub:'heute wieder ab '+fmt(a)+' Uhr'}; }
   for(let i=1;i<=7;i++){ const dd=(d+i)%7; if(HOURS[dd].length) return {open:false,txt:'Jetzt geschlossen',sub:'Wieder offen: '+(i===1?'morgen':NAMES[dd])+' ab '+fmt(HOURS[dd][0][0])+' Uhr'}; }
 }
@@ -915,7 +916,7 @@ QA('.rv').forEach(e=>io.observe(e));
 
 /* --- Käse-Regler (Angaben: appenzeller.ch, chaes-chaeller.ch, Google-Bewertungen) --- */
 const K=[
- {n:'Appenzeller',s:'Unser Medaillen-Käse – seit 1994 aus Obersteinach',t:'Appenzeller® Mild-Würzig, gepflegt mit Kräutersulz – das Rezept bleibt geheim',tag:'★ Bronze · World Cheese Awards 2025',img:'appenzeller_stueck'},
+ {n:'Appenzeller',s:'Unser Medaillen-Käse – seit 1994 aus Obersteinach',t:'Mild-Würzig: mindestens 3 Monate gereift · Extra-Würzig: mindestens 6 Monate – gepflegt mit Kräutersulz, das Rezept bleibt geheim',tag:'★ 2× Bronze · World Cheese Awards 2025',img:'appenzeller_stueck'},
  {n:'Hauskäse',s:'Der Liebling unserer Kundschaft',t:'aus der eigenen Käserei – in den Bewertungen immer wieder gelobt',tag:'Hauskäse',img:'hauskaese2'},
  {n:'Rohmilchkäse',s:'Käse aus Rohmilch',t:'neben dem Appenzeller macht die Käserei Rohmilchkäse, halbharte Käse und Käse mit Rotschmiere',tag:'aus Rohmilch',img:'rohmilch2'},
  {n:'Raclette',s:'Auch fertig in Scheiben',t:'Raclettekäse gibt es im Laden auch schon in Scheiben',tag:'in Scheiben',img:'raclette3'},
@@ -969,7 +970,7 @@ function calc(){ Q('#gnum').textContent=n; Q('.gl').innerHTML=(n===1?'Person':'P
   const w=g=>g>=1000?String(g/1000).replace('.',','):g, u=g=>g>=1000?'kg':'g';
   if(mode==='f'){ const g=n*200; Q('#gres').innerHTML=w(g)+' <small>'+u(g)+'</small>'; }
   else { const a=n*200,b=n*250; Q('#gres').innerHTML=w(a)+(u(a)===u(b)?'':' <small>'+u(a)+'</small>')+'–'+w(b)+' <small>'+u(b)+'</small>'; }
-  Q('#gtxt').textContent= mode==='f' ? 'Pro Person rechnet man mit rund 200 g Käse. Die Fondue-Mischung gibt es bei uns im Laden.' : 'Für Raclette rechnet man mit 200 bis 250 g Käse pro Person – im Laden gibt es Raclette auch in Scheiben.'; }
+  Q('#gtxt').textContent= (mode==='f' ? 'Pro Person rechnet man mit rund 200 g Käse. Die Fondue-Mischung gibt es bei uns im Laden.' : 'Für Raclette rechnet man mit 200 bis 250 g Käse pro Person – im Laden gibt es Raclette auch in Scheiben.')+' Bis 11 Uhr im Laden abholen.'; }
 Q('#plus').addEventListener('click',()=>{n=Math.min(12,n+1);calc();}); Q('#minus').addEventListener('click',()=>{n=Math.max(1,n-1);calc();});
 QA('.mode button').forEach(b=>b.addEventListener('click',()=>{ mode=b.dataset.m; QA('.mode button').forEach(x=>x.classList.toggle('on',x===b)); Q('#pimgF').classList.toggle('on',mode==='f'); Q('#pimgR').classList.toggle('on',mode==='r'); Q('#calckick').style.visibility=mode==='r'?'hidden':''; calc(); }));
 
