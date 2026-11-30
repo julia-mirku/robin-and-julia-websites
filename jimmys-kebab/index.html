@@ -472,7 +472,8 @@ html[data-v="new"] .alt-only{display:none!important}
 
 
 /* LEISTEN_STICKY (Juli 30.11): Leisten fahren bei langer Karte mit (nur Computer) */
-@media (min-width:1101px){.leisten{height:auto;min-height:470px;align-self:stretch}}
+/* LEISTEN_MIT (Juli 30.11 ~19:05): Leisten wie früher (470px), fahren beim Scrollen der Liste mit */
+@media (min-width:1101px){.leisten{position:sticky;top:calc(var(--kopf) + var(--hinweis) + 18px);align-self:start}}
 
 
 /* LAG30 (30.11): feste Hintergrundebenen auf eigene GPU-Ebene, damit beim Scrollen nichts neu gemalt wird */
