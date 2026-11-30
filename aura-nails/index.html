@@ -556,6 +556,77 @@ main>section::before{-webkit-mask-image:linear-gradient(to bottom,transparent 0,
 .fenster .bg{filter:none!important;background-image:url(https://julia-mirku.github.io/aura-nails-muster/img/front_blur.webp)!important}
 /* weicher Rand der Farbschleier als Farbverlauf statt Live-Maske (Pixelunterschied ≤4/255) */
 .pearl:before{-webkit-mask-image:none!important;mask-image:none!important;background:linear-gradient(180deg,#FAF8F8 0,rgba(250,248,248,0) 170px,rgba(250,248,248,0) calc(100% - 170px),#FAF8F8 100%),radial-gradient(900px 520px at 80% 10%,rgba(190,170,232,.20),transparent 70%),radial-gradient(700px 460px at 10% 90%,rgba(205,190,240,.16),transparent 70%),conic-gradient(from 210deg at 70% 30%,rgba(201,166,232,.10),rgba(241,226,191,.14),rgba(201,166,232,.10))!important}
+
+/* ===== Variante A (30.11): Fond-Textur + Farb-Block ===== */
+body{background:radial-gradient(1200px 900px at 88% 6%,rgba(201,166,232,.22),transparent 70%),radial-gradient(1100px 1000px at 6% 28%,rgba(241,226,191,.40),transparent 70%),radial-gradient(1200px 900px at 92% 52%,rgba(190,170,232,.18),transparent 70%),radial-gradient(1100px 1000px at 8% 78%,rgba(205,190,240,.17),transparent 70%),radial-gradient(1000px 800px at 85% 96%,rgba(241,226,191,.35),transparent 70%),var(--pearl) url(https://julia-mirku.github.io/aura-nails-muster/img/tex_twill.webp) repeat 0 0/512px 512px}
+.top.scrolled{background:var(--pearl) url(https://julia-mirku.github.io/aura-nails-muster/img/tex_twill.webp) repeat 0 0/512px 512px!important}
+.top.scrolled::after{display:none}
+.pearl:before{display:none!important}
+.fenster{background:linear-gradient(180deg,rgba(237,231,223,0) 0,rgba(237,231,223,.85) 30%,rgba(237,231,223,.85) 70%,rgba(237,231,223,0) 100%)!important}
+.fenster::after{display:none!important}
+.farben{padding-top:0}
+.fb-band{position:relative;margin-bottom:clamp(20px,3svh,32px);padding:clamp(70px,13svh,130px) 0 clamp(26px,5svh,46px);background:linear-gradient(180deg,rgba(28,22,20,.52),rgba(28,22,20,.76)),url(https://julia-mirku.github.io/aura-nails-muster/img/farbwand.webp) center 40%/cover;color:#fff}
+.fb-band h2{color:#fff}.fb-band h2 em{color:#F1E2BF}
+.fb-band .lead{color:rgba(255,255,255,.88);margin-top:10px;max-width:none}
+.fb-chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:clamp(16px,2.6svh,26px)}
+.fbc{display:inline-flex;align-items:center;gap:9px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font:inherit;font-size:15px;color:var(--ink-2);cursor:pointer;transition:border-color .2s,box-shadow .2s,color .2s,background .2s}
+.fbc i{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+.fbc.on{border-color:var(--gold);color:var(--ink);background:#FFFBF3;box-shadow:inset 0 0 0 1px var(--gold)}
+@media (hover:hover){.fbc:not(.on):hover{border-color:var(--gold-2);box-shadow:0 0 0 4px rgba(241,226,191,.55);color:var(--ink)}}
+.fb-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.fb-grid figure{position:relative;margin:0;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:var(--pearl-2);cursor:zoom-in;transition:opacity .4s var(--ease),transform .4s var(--ease),box-shadow .4s}
+.fb-grid img{width:100%;height:112%;object-fit:cover;object-position:50% 0;transition:transform .6s var(--ease)}
+.fb-grid figcaption{position:absolute;inset:auto 0 0;padding:34px 14px 12px;color:#fff;font:italic 17px/1.25 "Instrument Serif";background:linear-gradient(transparent,rgba(30,22,18,.62));opacity:0;transition:opacity .3s}
+@media (hover:hover){.fb-grid figure:hover img{transform:scale(1.04)}.fb-grid figure:hover figcaption{opacity:1}}
+.fb-grid.sel figure:not(.hit){opacity:.22;transform:scale(.97)}
+.fb-grid.sel figure.hit{box-shadow:0 0 0 3px var(--gold-2),0 24px 40px -26px rgba(43,35,32,.55)}
+.farben .gal-price{margin-top:clamp(18px,3svh,30px)}
+@media (max-width:820px){.fb-grid{grid-template-columns:1fr 1fr;gap:12px}.fb-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:2px 16px 6px}.fb-chips::-webkit-scrollbar{display:none}.fbc{flex:none}.fb-grid figcaption{opacity:1;font-size:15px}}
+
+/* Julia 30.11: nur passende Arbeiten zeigen, volle Breite, weicher Höhenwechsel */
+.fb-stage{overflow:hidden;transition:height .45s var(--ease)}
+.fb-grid.sel figure:not(.hit){display:none}
+.fb-grid.sel figure.hit{opacity:1;transform:none;box-shadow:none;aspect-ratio:auto;height:var(--rowh,354px)}
+.fb-grid.sel{grid-template-columns:repeat(var(--n),1fr)}
+.fb-grid.sel.n1{grid-template-columns:var(--colw,283px) 1fr}
+.fb-grid figure.show{animation:fbIn .45s var(--ease) both}
+@keyframes fbIn{from{opacity:0;transform:translateY(8px)}}
+.fb-card{display:flex;flex-direction:column;justify-content:center;gap:12px;padding:clamp(20px,3vw,40px);border-radius:var(--r);background:#fff;border:1px solid var(--line);height:var(--rowh,354px)}
+.fb-card[hidden]{display:none}
+.fb-ccap{font:italic clamp(22px,2.2vw,30px)/1.2 "Instrument Serif";color:var(--ink)}
+.fb-cprice{font-size:16px;color:var(--ink-2)}.fb-cprice b{color:var(--gold)}
+.fb-cbtn{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:6px}
+.fb-call{font-weight:600;color:var(--gold);border-bottom:1px solid var(--gold-2)}
+@media (max-width:820px){.fb-grid.sel{grid-template-columns:repeat(min(var(--n),2),1fr)}.fb-grid.sel.n1{grid-template-columns:1fr}.fb-grid.sel.n1 figure.hit{height:calc(var(--rowh) * 1.6)}.fb-grid.sel.n1 figure.hit figcaption{display:none}.fb-grid.sel.n1 .fb-card{height:auto}.fb-grid.sel.n3 figure.hit:first-of-type{grid-column:1/-1;height:calc(var(--rowh) * 1.1)}.fb-card{padding:16px;gap:8px}.fb-ccap{font-size:19px}.fb-cprice{font-size:14px}.fb-cbtn .btn{padding:0 14px;height:40px;font-size:14px}}
+.fb-band h2,.fb-band .lead{text-shadow:0 2px 14px rgba(0,0,0,.45)}
+
+/* Julia 30.11: Farbwelt als Menü links, Pinselstrich, Arbeiten rechts */
+.fb-wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.fb-menu{display:flex;flex-direction:column;gap:4px;position:sticky;top:96px}
+.fb-menu .fbc{display:flex;align-items:center;gap:12px;width:100%;padding:9px 14px;border:1px solid transparent;border-radius:14px;background:transparent;font:inherit;font-size:16px;color:var(--ink-2);text-align:left;cursor:pointer;box-shadow:none;transition:background .25s,border-color .25s,color .25s}
+.fb-menu .fbc svg{width:22px;height:31px;flex:none;transition:transform .35s var(--ease)}
+.fb-menu .fbc small{margin-left:auto;font-size:13px;color:var(--ink-2);opacity:.7}
+.fb-menu .fbc.on{background:#fff;border-color:var(--gold-2);color:var(--ink);box-shadow:0 14px 30px -24px rgba(43,35,32,.5)}
+.fb-menu .fbc.on svg{transform:rotate(-14deg) translateY(-2px)}
+@media (hover:hover){.fb-menu .fbc:not(.on):hover{background:rgba(255,255,255,.7);color:var(--ink)}.fb-menu .fbc:hover svg{transform:rotate(-14deg) translateY(-2px)}}
+.fb-stroke{position:relative;height:54px;margin-bottom:12px}
+.fb-stroke svg{position:absolute;left:0;bottom:2px;width:min(100%,520px);height:30px;overflow:visible}
+#fbBrush{fill:none;stroke:var(--bc,#C99A4B);stroke-width:20;stroke-linecap:round;opacity:var(--bo,.55);stroke-dasharray:640;stroke-dashoffset:0}
+#fbBrush.go{animation:fbBrush .7s cubic-bezier(.3,.7,.2,1) both}
+@keyframes fbBrush{from{stroke-dashoffset:640}to{stroke-dashoffset:0}}
+#fbSel{position:absolute;left:16px;bottom:8px;font:italic 400 clamp(24px,2.4vw,32px)/1 "Instrument Serif";color:var(--ink)}
+#fbSel small{font:500 14px "Urbanist";font-style:normal;color:var(--ink-2)}
+.fb-grid figure.show{animation-delay:.25s}
+.fb-grid.sel figure.hit img{height:100%;object-position:50% 62%}
+@media (max-width:820px){
+ .fb-wrap{grid-template-columns:1fr;gap:10px}
+ .fb-menu{position:static;flex-direction:row;overflow-x:auto;gap:6px;margin-inline:-16px;padding:2px 16px 8px;scrollbar-width:none}
+ .fb-menu::-webkit-scrollbar{display:none}
+ .fb-menu .fbc{flex:none;width:auto;padding:8px 12px;font-size:14px;gap:8px;border-color:var(--line);background:rgba(255,255,255,.75)}
+ .fb-menu .fbc small{display:none}
+ .fb-menu .fbc svg{width:17px;height:24px}
+ .fb-stroke{height:46px}#fbSel{font-size:24px}
+}
 </style>
 <style id="jr-link-css">[data-jr]{cursor:pointer;pointer-events:auto!important}.jr-link{color:inherit;font:inherit;text-decoration:none;cursor:pointer}.jr-link:hover,.jr-link:focus-visible{text-decoration:underline;text-underline-offset:2px}</style><script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 </head>
@@ -606,33 +677,16 @@ main>section::before{-webkit-mask-image:linear-gradient(to bottom,transparent 0,
   </div>
 </section>
 
-<!-- FARBWAND (ersetzt den Konfigurator, 24.11) -->
-<section class="sec" id="farbwand">
+<!-- FARBEN (Julia 30.11): Farbwelt wählen → unsere Arbeiten dazu -->
+<section class="sec farben" id="farbwand">
+  <div class="fb-band"><div class="wrap"><h2>Hunderte Farben. <em>Welche ist Ihre?</em></h2><p class="lead">Wählen Sie Ihre Farbwelt – wir zeigen Ihnen unsere Arbeiten dazu.</p></div></div>
   <div class="wrap">
-    <div class="sec-head reveal">
-      <h2>Hunderte Farben. <em>Welche ist Ihre?</em></h2>
-      <p class="lead"><span class="fw-hint-m">Fahren Sie über ein Regal – rechts erscheint ein Set aus diesen Farben.</span><span class="fw-hint-t">Tippen Sie auf ein Regal – darunter erscheint ein Set aus diesen Farben.</span></p>
-    </div>
-    <div class="fw-grid reveal">
-      <div class="fw-wall" id="fwWall">
-        <img src="https://julia-mirku.github.io/aura-nails-muster/img/farbwand.webp" alt="Die Farbwand im Studio: Gellacke in dreieckigen Regalen" loading="lazy" width="1280" height="800">
-        <svg viewBox="0 0 1280 800" preserveAspectRatio="xMidYMid slice" aria-hidden="false" role="group" aria-label="Regale der Farbwand">
-          <defs><mask id="fwMask"><rect width="1280" height="800" fill="#fff"/><path id="fwHole" d="M864,252 L992,500 L745,500 Z" fill="#000"/></mask></defs>
-          <rect class="fw-dim" width="1280" height="800" mask="url(#fwMask)"/>
-          <path class="fw-ring" id="fwRing" d="M864,252 L992,500 L745,500 Z"/>
-          <path class="fw-p" data-i="0" d="M80,220 L345,220 L222,510 Z M952,226 L1206,226 L1075,508 Z"><title>Pastell &amp; Nude</title></path><path class="fw-p" data-i="1" d="M436,252 L556,505 L305,505 Z M528,228 L772,228 L650,508 Z"><title>Bunt &amp; Rot</title></path><path class="fw-p" data-i="2" d="M864,252 L992,500 L745,500 Z"><title>Türkis &amp; Grün</title></path>
-        </svg>
-        <span class="fw-lbl" id="fwLbl">Türkis &amp; Grün</span>
-      </div>
-      <figure class="fw-set" id="fwSet">
-        <img id="fwImgA" src="https://julia-mirku.github.io/aura-nails-muster/img/work_ocean_aqua.webp" alt="Ein Stück Meer an den Fingerspitzen." loading="lazy">
-        <img id="fwImgB" alt="" aria-hidden="true">
-        <figcaption><b id="fwName">Türkis &amp; Grün</b><span id="fwText">Ein Stück Meer an den Fingerspitzen.</span></figcaption>
-      </figure>
-      <div class="fw-chips" id="fwChips" role="tablist" aria-label="Farbgruppen"><button type="button" class="fw-chip" data-i="0">Pastell &amp; Nude</button><button type="button" class="fw-chip" data-i="1">Bunt &amp; Rot</button><button type="button" class="fw-chip" data-i="2">Türkis &amp; Grün</button></div>
-    </div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="fbBunt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E2475A"/><stop offset=".35" stop-color="#F2A33A"/><stop offset=".65" stop-color="#5FBF7A"/><stop offset="1" stop-color="#5C8DE0"/></linearGradient></defs></svg><div class="fb-wrap"><div class="fb-menu" role="group" aria-label="Farbwelt wählen"><button type="button" class="fbc on" data-c="alle" data-col="#C99A4B" aria-pressed="true"><svg viewBox="0 0 24 34" aria-hidden="true"><rect x="8.5" y="1" width="7" height="9" rx="1.6" fill="#2B2320"/><rect x="9.5" y="10" width="5" height="3" fill="#4A3F3A"/><rect x="3.5" y="13" width="17" height="19" rx="5.5" fill="#C99A4B" stroke="rgba(43,35,32,.18)"/><path d="M7 17c0 3 0 7 .5 10" stroke="#fff" stroke-opacity=".45" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><span>Alle Arbeiten</span><small>8</small></button><button type="button" class="fbc" data-c="nude" data-col="#E2B3A8" aria-pressed="false"><svg viewBox="0 0 24 34" aria-hidden="true"><rect x="8.5" y="1" width="7" height="9" rx="1.6" fill="#2B2320"/><rect x="9.5" y="10" width="5" height="3" fill="#4A3F3A"/><rect x="3.5" y="13" width="17" height="19" rx="5.5" fill="#E2B3A8" stroke="rgba(43,35,32,.18)"/><path d="M7 17c0 3 0 7 .5 10" stroke="#fff" stroke-opacity=".45" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><span>Nude &amp; Rosa</span><small>3</small></button><button type="button" class="fbc" data-c="weiss" data-col="#F6F2EC" aria-pressed="false"><svg viewBox="0 0 24 34" aria-hidden="true"><rect x="8.5" y="1" width="7" height="9" rx="1.6" fill="#2B2320"/><rect x="9.5" y="10" width="5" height="3" fill="#4A3F3A"/><rect x="3.5" y="13" width="17" height="19" rx="5.5" fill="#F6F2EC" stroke="rgba(43,35,32,.18)"/><path d="M7 17c0 3 0 7 .5 10" stroke="#fff" stroke-opacity=".45" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><span>Weiss &amp; French</span><small>4</small></button><button type="button" class="fbc" data-c="tuerkis" data-col="#3FB2A6" aria-pressed="false"><svg viewBox="0 0 24 34" aria-hidden="true"><rect x="8.5" y="1" width="7" height="9" rx="1.6" fill="#2B2320"/><rect x="9.5" y="10" width="5" height="3" fill="#4A3F3A"/><rect x="3.5" y="13" width="17" height="19" rx="5.5" fill="#3FB2A6" stroke="rgba(43,35,32,.18)"/><path d="M7 17c0 3 0 7 .5 10" stroke="#fff" stroke-opacity=".45" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><span>Türkis</span><small>1</small></button><button type="button" class="fbc" data-c="gold" data-col="#9A6A3A" aria-pressed="false"><svg viewBox="0 0 24 34" aria-hidden="true"><rect x="8.5" y="1" width="7" height="9" rx="1.6" fill="#2B2320"/><rect x="9.5" y="10" width="5" height="3" fill="#4A3F3A"/><rect x="3.5" y="13" width="17" height="19" rx="5.5" fill="#9A6A3A" stroke="rgba(43,35,32,.18)"/><path d="M7 17c0 3 0 7 .5 10" stroke="#fff" stroke-opacity=".45" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><span>Braun &amp; Gold</span><small>1</small></button><button type="button" class="fbc" data-c="schwarz" data-col="#231C1C" aria-pressed="false"><svg viewBox="0 0 24 34" aria-hidden="true"><rect x="8.5" y="1" width="7" height="9" rx="1.6" fill="#2B2320"/><rect x="9.5" y="10" width="5" height="3" fill="#4A3F3A"/><rect x="3.5" y="13" width="17" height="19" rx="5.5" fill="#231C1C" stroke="rgba(43,35,32,.18)"/><path d="M7 17c0 3 0 7 .5 10" stroke="#fff" stroke-opacity=".45" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><span>Schwarz</span><small>2</small></button><button type="button" class="fbc" data-c="bunt" data-col="url(#fbBunt)" aria-pressed="false"><svg viewBox="0 0 24 34" aria-hidden="true"><rect x="8.5" y="1" width="7" height="9" rx="1.6" fill="#2B2320"/><rect x="9.5" y="10" width="5" height="3" fill="#4A3F3A"/><rect x="3.5" y="13" width="17" height="19" rx="5.5" fill="url(#fbBunt)" stroke="rgba(43,35,32,.18)"/><path d="M7 17c0 3 0 7 .5 10" stroke="#fff" stroke-opacity=".45" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><span>Bunt</span><small>1</small></button></div><div class="fb-panel"><div class="fb-stroke" id="fbStroke"><svg viewBox="0 0 620 44" preserveAspectRatio="none" aria-hidden="true"><path id="fbBrush" d="M8 30 C 110 16, 220 36, 330 24 S 540 18, 612 22"/></svg><span id="fbSel">Alle Arbeiten <small>· 8 Sets</small></span></div><div class="fb-grid" id="fbGrid"><figure data-lb="6" data-c="nude weiss"><img loading="lazy" src="https://julia-mirku.github.io/aura-nails-muster/img/work_french_floral_soft.webp" alt="Zarter French mit Blüten"><figcaption>Sometimes less really is more.</figcaption></figure><figure data-lb="0" data-c="nude weiss"><img loading="lazy" src="https://julia-mirku.github.io/aura-nails-muster/img/work_french_almond.webp" alt="French-Manicure auf Mandelnägeln"><figcaption>A French manicure never goes out of style.</figcaption></figure><figure data-lb="7" data-c="nude schwarz"><img loading="lazy" src="https://julia-mirku.github.io/aura-nails-muster/img/work_halloween_lace.webp" alt="Schwarze Spitze auf Nude"><figcaption>Halloween, but make it elegant.</figcaption></figure><figure data-lb="4" data-c="weiss"><img loading="lazy" src="https://julia-mirku.github.io/aura-nails-muster/img/work_silver_leopard.webp" alt="Milky White mit Silber und Leopard"><figcaption>Ice cold, but make it classy.</figcaption></figure><figure data-lb="1" data-c="tuerkis"><img loading="lazy" src="https://julia-mirku.github.io/aura-nails-muster/img/work_ocean_aqua.webp" alt="Türkis mit Blüten"><figcaption>A little piece of the ocean, right at your fingertips.</figcaption></figure><figure data-lb="2" data-c="gold"><img loading="lazy" src="https://julia-mirku.github.io/aura-nails-muster/img/work_tortoise_gold.webp" alt="Schildpatt, Schokobraun und Gold"><figcaption>Tortoiseshell, chocolate brown &amp; gold.</figcaption></figure><figure data-lb="5" data-c="weiss"><img loading="lazy" src="https://julia-mirku.github.io/aura-nails-muster/img/work_french_square.webp" alt="Eckige Nägel mit weissem French"><figcaption>Some classics don’t need an introduction.</figcaption></figure><figure data-lb="8" data-c="bunt schwarz"><img loading="lazy" src="https://julia-mirku.github.io/aura-nails-muster/img/work_halloween_cute.webp" alt="Verspielte Halloween-Nägel"><figcaption>Too cute to spook, too pretty to scare.</figcaption></figure><div class="fb-card" id="fbCard" hidden><p class="fb-ccap" id="fbCap"></p><p class="fb-cprice" id="fbPrice"></p><div class="fb-cbtn"><a class="btn btn-gold" href="https://buchung.treatwell.ch/ort/500506/menue/" target="_blank" rel="noopener">Termin buchen</a><a class="fb-call openPrices" href="#preise">Alle Preise ansehen <span aria-hidden="true">→</span></a></div></div></div></div></div></div>
+    
+    <p class="gal-price reveal"><a href="#preise" class="openPrices">Was kostet mein Set? <b>Alle Preise ansehen</b> <span aria-hidden="true">→</span></a></p>
   </div>
 </section>
+<!-- GALERIE: in den Farb-Block übernommen -->
 
 <!-- PREISE -->
 <div class="drawer-bg" id="drawerBg"></div>
@@ -722,30 +776,7 @@ main>section::before{-webkit-mask-image:linear-gradient(to bottom,transparent 0,
   </div>
 </aside>
 
-<!-- GALERIE -->
-<section class="sec pearl" id="galerie">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <h2>Frisch aus <em>dem Studio</em></h2>
-      <p class="lead">Aktuelle Sets aus unserem Instagram-Profil.</p>
-    </div>
-    <div class="carousel reveal" id="galCar">
-    <div class="gal track" id="gal">
-      <figure data-lb="4"><img loading="lazy" src="https://julia-mirku.github.io/aura-nails-muster/img/work_silver_leopard.webp" alt="Milky White mit Silber und Leopard"><figcaption>Ice cold, but make it classy.</figcaption></figure>
-      <figure data-lb="5"><img loading="lazy" src="https://julia-mirku.github.io/aura-nails-muster/img/work_french_square.webp" alt="Eckige Nägel mit weissem French"><figcaption>Some classics don’t need an introduction.</figcaption></figure>
-      <figure data-lb="0"><img loading="lazy" src="https://julia-mirku.github.io/aura-nails-muster/img/work_french_almond.webp" alt="French-Manicure auf Mandelnägeln"><figcaption>A French manicure never goes out of style.</figcaption></figure>
-      <figure data-lb="7"><img loading="lazy" src="https://julia-mirku.github.io/aura-nails-muster/img/work_halloween_lace.webp" alt="Schwarze Spitze auf Nude"><figcaption>Halloween, but make it elegant.</figcaption></figure>
-      <figure data-lb="2"><img loading="lazy" src="https://julia-mirku.github.io/aura-nails-muster/img/work_tortoise_gold.webp" alt="Schildpatt, Schokobraun und Gold"><figcaption>Tortoiseshell, chocolate brown &amp; gold.</figcaption></figure>
-    </div>
-      <div class="car-nav">
-        <button class="car-btn prev" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <div class="dots"></div>
-        <button class="car-btn next" aria-label="Weiter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5l7 7-7 7"/></svg></button>
-      </div>
-    </div>
-    <p class="gal-price reveal"><a href="#preise" class="openPrices">Was kostet mein Set? <b>Alle Preise ansehen</b> <span aria-hidden="true">→</span></a></p>
-  </div>
-</section>
+
 
 <!-- TEAM -->
 <section class="sec" id="team">
@@ -845,16 +876,7 @@ main>section::before{-webkit-mask-image:linear-gradient(to bottom,transparent 0,
       <span class="sheen"></span>
       <div class="pane-grid">
         <div class="pane-left">
-        <svg class="route" viewBox="0 0 420 240" role="img" aria-label="Weg vom Bahnhof Wil zum Studio, 4 Minuten zu Fuss">
- <path class="rt-base" d="M58 190 C130 190 140 146 198 136 S292 120 304 98 S346 82 360 82"/>
- <path class="rt-line" d="M58 190 C130 190 140 146 198 136 S292 120 304 98 S346 82 360 82"/>
- <g class="rt-a"><rect x="40" y="170" width="36" height="34" rx="9"/><rect class="rt-w" x="46" y="176" width="24" height="11" rx="3"/><circle cx="49" cy="196" r="2.4"/><circle cx="67" cy="196" r="2.4"/><path d="M46 212l-5 7M70 212l5 7"/></g>
- <text class="rt-l" x="58" y="234" text-anchor="middle">Bahnhof Wil</text>
- <g class="rt-b"><circle cx="360" cy="82" r="17"/><circle class="rt-dot" cx="360" cy="82" r="6"/></g>
- <text class="rt-l rt-strong" x="360" y="30" text-anchor="middle">Aura Nail Salon</text>
- <text class="rt-l rt-s" x="360" y="52" text-anchor="middle">Untere Bahnhofstrasse 12</text>
- <g class="rt-m"><rect x="168" y="150" width="112" height="34" rx="17"/><text x="224" y="172" text-anchor="middle">4 Min. zu Fuss</text></g>
-</svg>
+        
         <a class="ig-card" href="https://www.instagram.com/auranailsalon.wilsg/" target="_blank" rel="noopener">
             <span class="ig-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></span>
             <span class="ig-txt"><b>@auranailsalon.wilsg</b><small>Aktuelle Sets aus dem Studio</small></span>
@@ -864,7 +886,7 @@ main>section::before{-webkit-mask-image:linear-gradient(to bottom,transparent 0,
         </div>
         <div class="glass">
           <h2>Wir freuen uns <em>auf Sie.</em></h2>
-          <p class="walk">Untere Bahnhofstrasse 12, 9500 Wil</p>
+          <p class="walk">Untere Bahnhofstrasse 12, 9500 Wil · <b>4 Min.</b> zu Fuss vom Bahnhof Wil</p>
           <p class="etched"><a href="tel:+41793528888">079 352 88 88</a></p>
           <div class="days" id="days" role="tablist" aria-label="Wochentag wählen"></div>
           <div class="day-info" id="dayInfo"></div>
@@ -956,15 +978,15 @@ function carousel(root){const tr=root.querySelector('.track'),qs=[...tr.children
   /* Trackpad/Maus quer: Einrasten während des Wischens aus, danach sanft aufs nächste Bild (auch kleine Wischer) */
   /* Julia 28.11: senkrecht scrollt immer die Seite (auch mit kleinem Querschub); quer = genau ein Element pro Geste */
   let wt=0,wsum=0,w0=0,done=false;root.addEventListener('wheel',e=>{
-    if(e.deltaX&&!e.shiftKey&&Math.abs(e.deltaY)>=Math.abs(e.deltaX)){e.preventDefault();scrollBy(0,e.deltaY*(e.deltaMode===1?40:e.deltaMode===2?innerHeight:1));return}
-    const dx=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:(e.shiftKey?e.deltaY:0);if(!dx)return;e.preventDefault();
+    if(e.deltaX&&!e.shiftKey&&Math.abs(e.deltaX)<=Math.abs(e.deltaY)*1.5){e.preventDefault();scrollBy(0,e.deltaY*(e.deltaMode===1?40:e.deltaMode===2?innerHeight:1));return}
+    const dx=Math.abs(e.deltaX)>Math.abs(e.deltaY)*1.5?e.deltaX:(e.shiftKey?e.deltaY:0);if(!dx)return;e.preventDefault();
     /* eine Geste (auch mit Nachlauf) = ein Schritt; frei erst nach 0,7 s Ruhe */
     if(!wt){wsum=0;w0=idx();done=false}wsum+=dx;clearTimeout(wt);wt=setTimeout(()=>{wt=0},700);
     if(!done&&Math.abs(wsum)>24){done=true;go(Math.max(0,Math.min(pages()-1,w0+(wsum>0?1:-1))))}},{passive:false});
   let t;tr.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(sync,60)},{passive:true});
   addEventListener('resize',build);build();
   return {go,idx,root,tr,prev,next}}
-const revCar=carousel($('#carousel'));carousel($('#galCar'));
+const revCar=carousel($('#carousel'));$('#galCar')&&carousel($('#galCar'));
 /* Julia 28.11: Karussells blättern nie von selbst */
 
 /* ---------- Preise: Schublade ---------- */
@@ -1030,6 +1052,33 @@ if(matchMedia('(hover:hover)').matches){
      b.addEventListener('click',e=>{e.stopPropagation();const o=q.classList.toggle('open');b.textContent=o?'weniger':'weiterlesen'});p.after(b)}
    else if(!cut&&b)b.remove()})}
  addEventListener('load',mark);addEventListener('resize',()=>{clearTimeout(mark.t);mark.t=setTimeout(mark,150)});mark()})();
+</script>
+
+<script>
+/* Julia 30.11: Farbwelt → nur passende Arbeiten; eine Arbeit → Karte mit Preis und Termin daneben; Höhe gleitet */
+(()=>{const g=document.getElementById('fbGrid');if(!g)return;const F=[...g.querySelectorAll('figure')],card=document.getElementById('fbCard');
+ const stage=document.createElement('div');stage.className='fb-stage';g.parentNode.insertBefore(stage,g);stage.appendChild(g);
+ const P={0:'French ab <b>CHF 90.–</b>',1:'Mit Farbe ab <b>CHF 80.–</b> + Design',2:'Mit Farbe ab <b>CHF 80.–</b> + Design',4:'Milky ab <b>CHF 80.–</b> + Design',5:'French ab <b>CHF 90.–</b>',6:'French ab <b>CHF 90.–</b> + Design',7:'Mit Farbe ab <b>CHF 80.–</b> + Design',8:'Mit Farbe ab <b>CHF 80.–</b> + Design'};
+ function sizes(){const cs=getComputedStyle(g),gap=parseFloat(cs.columnGap)||16,cols=innerWidth<=820?2:4,w=(g.clientWidth-gap*(cols-1))/cols;g.style.setProperty('--colw',w+'px');g.style.setProperty('--rowh',(w*1.25)+'px')}
+ function setH(fn){const h0=stage.offsetHeight;stage.style.height=h0+'px';fn();const h1=g.offsetHeight;requestAnimationFrame(()=>{stage.style.height=h1+'px'});clearTimeout(setH.t);setH.t=setTimeout(()=>{stage.style.height=''},500)}
+ function pick(c){setH(()=>{sizes();const hit=F.filter(f=>c==='alle'||f.dataset.c.split(' ').includes(c));
+   g.classList.toggle('sel',c!=='alle');F.forEach(f=>{const on=c!=='alle'&&hit.includes(f);f.classList.toggle('hit',on);f.classList.remove('show')});
+   hit.forEach(f=>{void f.offsetWidth;f.classList.add('show')});
+   const n=hit.length;g.style.setProperty('--n',c==='alle'?4:n);g.classList.toggle('n1',c!=='alle'&&n===1);g.classList.toggle('n3',c!=='alle'&&n===3);
+   if(c!=='alle'&&n===1){const f=hit[0];card.hidden=false;document.getElementById('fbCap').textContent=f.querySelector('figcaption').textContent;document.getElementById('fbPrice').innerHTML='Ähnliches Set: '+(P[+f.dataset.lb]||'');g.appendChild(card)}
+   else card.hidden=true})}
+ document.querySelectorAll('.fbc').forEach(b=>b.addEventListener('click',e=>{const c=b.dataset.c;
+   document.querySelectorAll('.fbc').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});pick(c)},true));
+ addEventListener('resize',()=>{sizes()});sizes()})();
+</script>
+<script>
+/* Pinselstrich in der Farbe der gewählten Farbwelt */
+(()=>{const br=document.getElementById('fbBrush'),sel=document.getElementById('fbSel');if(!br)return;
+ document.querySelectorAll('.fb-menu .fbc').forEach(b=>b.addEventListener('click',()=>{let c=b.dataset.col;const dark=['#231C1C','#9A6A3A'].includes(c);
+   if(c.startsWith('url'))c='url(#fbBunt)';br.style.setProperty('--bc',c);br.style.setProperty('--bo',dark?'.42':(c==='#F6F2EC'?'1':'.6'));
+   if(c==='#F6F2EC')br.style.filter='drop-shadow(0 1px 0 rgba(43,35,32,.25))';else br.style.filter='';
+   sel.innerHTML=b.querySelector('span').innerHTML+' <small>· '+b.querySelector('small').textContent+(b.querySelector('small').textContent==='1'?' Set':' Sets')+'</small>';
+   br.classList.remove('go');void br.getBoundingClientRect();br.classList.add('go')}))})();
 </script>
 </body>
 </html>
