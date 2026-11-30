@@ -1331,6 +1331,10 @@ html .tools .mark-alt{grid-row:auto;grid-column:auto;min-height:0;cursor:default
 
 /* Galerie Computer: 1 Foto pro Klick und pro Trackpad-Geste (Prüfung 29.11, Julia «Да, всё важное»; Telefon unverändert) */
 @media (min-width:900px){html .strip-x .crop{scroll-snap-stop:always}}
+
+/* Lag 30.11: Glanz pausiert beim Scrollen, animierte Teile auf eigener Ebene (Aussehen unverändert) */
+.arch,.hexcall,.btn[href^="tel:"],.close .wrap,html body .contact .c-btns .btn{will-change:transform}
+html body .about::before,html body .about::after,html body .crops::before,html body .crops::after,html body .reviews::before,html body .reviews::after,html body .hours::before,html body .hours::after,html body .contact::before,html body .contact::after,html body footer.foot::before,html body footer.foot::after{will-change:transform}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 </head>
@@ -1764,5 +1768,9 @@ html .tools .mark-alt{grid-row:auto;grid-column:auto;min-height:0;cursor:default
   }
 })();
 </script>
+<script id="lag-30-11">(function(){if(!document.getAnimations){return;}var t=0,on=false,L=null;
+function list(){return L||[];}function grab(){L=document.getAnimations().filter(function(a){try{return a.effect&&a.effect.getTiming().iterations===Infinity&&a.playState==="running";}catch(e){return false;}});return L;}
+function end(){on=false;list().forEach(function(a){try{a.play();}catch(e){}});}
+addEventListener("scroll",function(){if(!on){on=true;grab().forEach(function(a){try{a.pause();}catch(e){}});}clearTimeout(t);t=setTimeout(end,180);},{passive:true});})();</script>
 </body>
 </html>
