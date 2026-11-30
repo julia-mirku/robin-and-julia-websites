@@ -1097,11 +1097,6 @@ html[data-drip="e"] .drips svg.shim .dr{fill:url(#lackGlG2)!important}
     <button class="burger" id="burger" aria-label="Menü"><span></span></button>
   </div>
 </header>
-<div class="opt-bar opt-top" id="optBar">
-      
-      <div class="opt-g" role="group" aria-label="Version"><span data-en="Version:">Version:</span><button type="button" data-ver="old">OLD</button><button type="button" data-ver="new" class="on">NEW</button></div>
-    </div>
-
 <div class="sheet" id="sheet" aria-hidden="true">
   <button class="x" id="sheetX" aria-label="Schliessen">×</button>
   <a href="#salons"><small>I</small><span data-en="Salon">Salon</span></a>
@@ -4548,7 +4543,7 @@ if(document.documentElement.lang==='en')window.__konfLang('en');
 </script>
 <script>/* v6 P1/P8: Entwurf-Optionen (Lackfarbe, Textur) */
 (()=>{const H=document.documentElement,V={a:['#0B4B33','#2E8C63'],b:['#D9A0A8','#F4D3D6'],c:['#AEB3BC','#F4F5F8'],d:['#D98FA6','#F8D3DE'],e:['#0B4B33','#2E8C63'],f:['#B5463F','#E79A92']};
- const ob=document.getElementById('optBar');const setOb=()=>H.style.setProperty('--ob',ob.offsetHeight+'px');setOb();addEventListener('resize',setOb);
+ const ob=document.getElementById('optBar');const setOb=()=>H.style.setProperty('--ob',(ob?ob.offsetHeight:0)+'px');setOb();addEventListener('resize',setOb);
  const d=document.getElementById('drips');let io=null;
  const play=()=>{d.classList.remove('reset');void d.offsetWidth;requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('flow')))};
  const vis=()=>{const r=d.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight};
