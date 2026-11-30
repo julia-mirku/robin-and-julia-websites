@@ -1369,6 +1369,16 @@ html.v-new .nw-prog i::after{content:"";position:absolute;right:-6px;top:-4px;wi
 /* Lag 30.11: Glanz pausiert beim Scrollen, animierte Teile auf eigener Ebene (Aussehen unverändert) */
 .arch,.hexcall,.btn[href^="tel:"],.close .wrap,html body .contact .c-btns .btn{will-change:transform}
 html body .about::before,html body .about::after,html body .crops::before,html body .crops::after,html body .reviews::before,html body .reviews::after,html body .hours::before,html body .hours::after,html body .contact::before,html body .contact::after,html body footer.foot::before,html body footer.foot::after{will-change:transform}
+
+/* 30.11: «Bart-Paket» auf voller Breite unter beiden Tafeln (Regel Julia 24.11 «пустое место» ≤120), ab 600 px; Telefon unverändert */
+@media (min-width:600px){
+  html.v-new #leistungen .side{display:contents}
+  html.v-new #leistungen .boards{grid-template-rows:auto 1fr auto}
+  html.v-new #leistungen .boards>.board:first-child{grid-column:1;grid-row:1 / span 2}
+  html.v-new #leistungen .side>.board:not(.nw-bart){grid-column:2;grid-row:1}
+  html.v-new #leistungen .side>.ask{grid-column:2;grid-row:2;align-self:start}
+  html.v-new #leistungen .nw-bart{grid-column:1 / -1;grid-row:3;margin-top:0}
+}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 </head>
