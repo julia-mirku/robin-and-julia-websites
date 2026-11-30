@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de-CH" translate="no">
+<html lang="de-CH" translate="no" class="v-new">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1332,6 +1332,40 @@ html .tools .mark-alt{grid-row:auto;grid-column:auto;min-height:0;cursor:default
 /* Galerie Computer: 1 Foto pro Klick und pro Trackpad-Geste (Prüfung 29.11, Julia «Да, всё важное»; Telefon unverändert) */
 @media (min-width:900px){html .strip-x .crop{scroll-snap-stop:always}}
 
+/* ===== Ideen 29.11: nur in NEW (html.v-new) ===== */
+html:not(.v-new) .nw,html:not(.v-new) .nw-prog{display:none!important}
+html.v-new .nw{display:revert}
+html.v-new li.nw{display:flex}
+html.v-new .nw-sub{display:block;font-style:normal;font-size:.82em;color:var(--muted);margin-top:2px}
+html.v-new .nw-fam{align-items:flex-end}
+/* Bart-Paket */
+html.v-new .nw-bart{display:block;margin-top:18px}
+html.v-new .nw-bart-l{margin:6px 0 14px;font-size:15px}
+html.v-new .nw-bart-f{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+html.v-new .nw-bart .big b{font-size:44px}
+html.v-new .nw-bart .big small{margin-right:8px}
+/* Klick auf Preiszeile = WhatsApp */
+html.v-new #leistungen .menu li[data-wa],html.v-new #leistungen .feat[data-wa]{cursor:pointer;border-radius:4px;transition:background-color .2s ease,box-shadow .2s ease}
+@media (hover:hover){html.v-new #leistungen .menu li[data-wa]:hover,html.v-new #leistungen .feat[data-wa]:hover{background:rgba(214,176,98,.16);box-shadow:0 0 0 6px rgba(214,176,98,.16)}}
+html.v-new #leistungen .menu li[data-wa]:focus-visible,html.v-new #leistungen .feat[data-wa]:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+html.v-new .nw-wa-hint{display:block;margin-top:10px;font-size:14px;color:var(--muted)}
+/* Heute: weisses LED-Licht statt goldener Strichrahmen */
+html.v-new .tile.is-today{border:1px solid #fff!important;border-style:solid!important;outline:none!important;box-shadow:0 0 0 1px rgba(255,255,255,.9),0 0 18px rgba(255,255,255,.45),0 0 46px rgba(255,255,255,.18)!important}
+html.v-new .tile.is-today .now{color:#fff;text-shadow:0 0 8px rgba(255,255,255,.7)}
+/* Grosses Zitat, drei Bewertungen in gleicher Reihe */
+html.v-new .nw-big{display:block;margin:0 0 26px;font-size:clamp(30px,3.2vw,44px);line-height:1.1;font-weight:800;color:var(--acc-text,#d6b062)}
+html.v-new .nw-big q{quotes:"«" "»"}
+html.v-new .nw-big .who{display:block;margin-top:10px;font-size:13px;font-weight:500}
+.rv-right{display:contents}
+html.v-new .rv-right{display:block;align-self:center;min-width:0}
+html.v-new .reviews .quotes{grid-template-columns:1fr!important}
+html.v-new .reviews .quotes li{grid-column:auto!important;border-bottom:0!important}
+html.v-new .reviews .quotes li:last-child{border-bottom:1px solid var(--line)!important}
+/* Leuchtlinie: Fortschritt der Seite */
+html.v-new .nw-prog{display:block;position:fixed;left:0;top:0;height:3px;width:100%;z-index:60;pointer-events:none;overflow:visible}
+html.v-new .nw-prog i{position:absolute;left:0;top:0;height:3px;width:100%;transform:translateX(calc(var(--p,0%) - 100%));will-change:transform;background:#fff;box-shadow:0 0 6px #fff,0 0 14px rgba(255,255,255,.7)}
+html.v-new .nw-prog i::after{content:"";position:absolute;right:-6px;top:-4px;width:11px;height:12px;background:#fff;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);box-shadow:0 0 10px #fff}
+
 /* Lag 30.11: Glanz pausiert beim Scrollen, animierte Teile auf eigener Ebene (Aussehen unverändert) */
 .arch,.hexcall,.btn[href^="tel:"],.close .wrap,html body .contact .c-btns .btn{will-change:transform}
 html body .about::before,html body .about::after,html body .crops::before,html body .crops::after,html body .reviews::before,html body .reviews::after,html body .hours::before,html body .hours::after,html body .contact::before,html body .contact::after,html body footer.foot::before,html body footer.foot::after{will-change:transform}
@@ -1434,7 +1468,9 @@ html body .about::before,html body .about::after,html body .crops::before,html b
             <li style="--i:4"><span>Föhnen</span><span class="lead" aria-hidden="true"></span><span class="pr"><small>CHF</small>&nbsp;10.–</span></li>
             <li style="--i:5"><span>Bartschnitt</span><span class="lead" aria-hidden="true"></span><span class="pr"><small>CHF</small>&nbsp;15.–</span></li>
             <li style="--i:6"><span>Augenbrauen zupfen</span><span class="lead" aria-hidden="true"></span><span class="pr"><small>CHF</small>&nbsp;10.–</span></li>
+            <li class="nw nw-fam" style="--i:7"><span>Vater &amp; Sohn <em class="nw-sub">Herrenhaarschnitt +&nbsp;Kind&nbsp;bis&nbsp;12&nbsp;J.</em></span><span class="lead" aria-hidden="true"></span><span class="pr"><small>CHF</small>&nbsp;40.–</span></li>
           </ul>
+          <p class="nw nw-wa-hint">Auf eine Leistung tippen – die Terminanfrage öffnet sich in WhatsApp.</p>
         </article>
         <div class="side">
           <article class="board r" aria-labelledby="h-g2" style="--d:.12s">
@@ -1444,6 +1480,12 @@ html body .about::before,html body .about::after,html body .crops::before,html b
               <li style="--i:2"><span>Bart färben</span><span class="lead" aria-hidden="true"></span><span class="pr"><small>CHF</small>&nbsp;20.–</span></li>
               <li style="--i:3"><span>Haare färben</span><span class="lead" aria-hidden="true"></span><span class="pr"><small>CHF</small>&nbsp;20.–</span></li>
             </ul>
+          </article>
+          <article class="board nw nw-bart" aria-labelledby="h-bart">
+            <h3 id="h-bart">Bart-Paket <svg viewBox="0 0 100 112" aria-hidden="true" focusable="false"><path d="M50 4 L95 30 L95 82 L50 108 L5 82 L5 30 Z"/></svg></h3>
+            <p class="nw-bart-l">Bartschnitt · Bart färben · Black&nbsp;Mask</p>
+            <div class="nw-bart-f"><span class="big"><small>CHF</small><b>45.–</b></span>
+            <a class="btn" href="https://wa.me/41767204868?text=Gr%C3%BCezi%2C%20ich%20m%C3%B6chte%20einen%20Termin%20f%C3%BCr%20das%20Bart-Paket%20(Bartschnitt%2C%20Bart%20f%C3%A4rben%2C%20Black%20Mask)." rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg> WhatsApp</a></div>
           </article>
           <div class="ask r" style="--d:.2s">
             <p class="ask-t">Fragen zu den Preisen oder zu einem Termin? Schreiben Sie uns.</p>
@@ -1485,11 +1527,12 @@ html body .about::before,html body .about::after,html body .crops::before,html b
         </div>
         <a class="btn ghost more r" href="https://www.google.com/maps/place/Coiffeurking1/data=!4m3!3m2!1s0x479ae70043742479:0xaf05808fa431fb20!9m1!1b1" rel="noopener"><span>Auf Google ansehen</span> <span aria-hidden="true">→</span></a>
       </div>
+      <div class="rv-right"><p class="nw nw-big"><q>Er geht die Extrameile.</q><span class="who">Marco</span></p>
       <ul class="quotes">
         <li class="r"><q>Guter Mann, er geht auf Wünsche ein, ist schnell und professionell. Gerne wieder.</q><span class="who">Stefan</span></li>
         <li class="r" style="--d:.08s"><q>Sehr flotter Service, kinderfreundlich, müssen nie lange warten&nbsp;– er geht die Extrameile.</q><span class="who">Marco</span></li>
         <li class="r" style="--d:.16s"><q>Sehr netter Herr, sehr ruhig und zuvorkommend, 5&nbsp;Sterne mehr als verdient.</q><span class="who">David</span></li>
-      </ul>
+      </ul></div>
     </div>
   </section>
 
@@ -1550,6 +1593,7 @@ html body .about::before,html body .about::after,html body .crops::before,html b
   </nav>
 </footer>
 
+<div class="nw-prog" aria-hidden="true"><i></i></div>
 <div class="ribbon" aria-hidden="true">Entwurf – nur zur Ansicht</div>
 </div>
 
@@ -1766,6 +1810,34 @@ html body .about::before,html body .about::after,html body .crops::before,html b
       addEventListener("scroll",onSc,{passive:true});addEventListener("scrollend",catchUp,{passive:true});
     }catch(e){root.classList.add("rv-all");}
   }
+})();
+</script>
+
+<script id="ideen-29-11">
+(function(){
+  /* Julia 30.11: «Оставляем новую версию везде» – NEW ist die einzige Version, kein Umschalter mehr */
+  var d=document.documentElement;d.classList.add("v-new");
+  /* Leuchtlinie */
+  var bar=document.querySelector(".nw-prog i"),tk=false;
+  function prog(){if(!bar){return;}var m=document.documentElement.scrollHeight-innerHeight;bar.style.setProperty("--p",(m>0?Math.min(100,scrollY/m*100):0)+"%");}
+  addEventListener("scroll",function(){if(!tk){tk=true;requestAnimationFrame(function(){tk=false;prog();});}},{passive:true});
+  addEventListener("resize",prog);
+  /* Klick auf Preiszeile = WhatsApp mit Text (nur NEW) */
+  var WA="https://wa.me/41767204868?text=";
+  function nameOf(el){var sp=el.matches(".feat")?el.querySelector(".lbl"):el.querySelector("span");var t="";
+    [].forEach.call(sp.childNodes,function(n){if(n.nodeType===3){t+=n.textContent;}else if(n.nodeType===1&&!n.classList.contains("nw-sub")&&!n.classList.contains("sw2")){t+=n.textContent;}});
+    if(el.classList.contains("nw-fam")){t="Vater & Sohn (Herrenhaarschnitt + Kind bis 12 J.)";}
+    return t.replace(/\s+/g," ").trim();}
+  [].forEach.call(document.querySelectorAll("#leistungen .menu li, #leistungen .feat"),function(el){
+    el.setAttribute("data-wa","");
+    function go(){if(!d.classList.contains("v-new")){return;}window.open(WA+encodeURIComponent("Grüezi, ich möchte einen Termin für "+nameOf(el)+"."),"_blank","noopener");}
+    el.addEventListener("click",go);
+    el.addEventListener("keydown",function(e){if(d.classList.contains("v-new")&&(e.key==="Enter"||e.key===" ")){e.preventDefault();go();}});
+  });
+  function a11y(){var on=d.classList.contains("v-new");[].forEach.call(document.querySelectorAll("#leistungen [data-wa]"),function(el){if(on){el.setAttribute("tabindex","0");el.setAttribute("role","link");el.setAttribute("aria-label","Termin per WhatsApp: "+nameOf(el));}else{el.removeAttribute("tabindex");el.removeAttribute("role");el.removeAttribute("aria-label");}});}
+  new MutationObserver(a11y).observe(d,{attributes:true,attributeFilter:["class"]});
+  window.__k1wa=function(i){var els=document.querySelectorAll("#leistungen [data-wa]");return WA+encodeURIComponent("Grüezi, ich möchte einen Termin für "+nameOf(els[i])+".");};
+  prog();a11y();
 })();
 </script>
 <script id="lag-30-11">(function(){if(!document.getAnimations){return;}var t=0,on=false,L=null;
