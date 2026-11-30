@@ -660,6 +660,11 @@ body:before{position:absolute!important;inset:0!important;z-index:-1;background:
 .hdr:not(.solid) .nav a:after{background:var(--gold)}
 @media (hover:hover){.hdr:not(.solid) .nav a:hover{color:var(--ink)}}
 </style>
+<style>/* Юля 30.11: «верхний блок перешел в нижний … картинкой перетекал … натуралистично … по цвету» – Higgsfield-Übergang: Kellerboden wird zur Käse-Schnittfläche des Fon; Teil A im Hero, Teil B oben in Preise, beide 100 % Breite wie der Fon */
+.hseam{position:absolute;left:0;right:0;pointer-events:none;background:url(img/hero_uebergang.webp) no-repeat;background-size:100% auto}
+.hseam-a{bottom:0;aspect-ratio:2752/230.25;background-position:center top;z-index:1}
+.hseam-b{top:0;aspect-ratio:2752/690.75;background-position:center bottom;z-index:0}
+</style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 </head>
 <body>
@@ -679,6 +684,7 @@ body:before{position:absolute!important;inset:0!important;z-index:-1;background:
 <section class="hero" id="hero">
   <div class="ph"><picture><source media="(max-aspect-ratio:3/4)" srcset="img/keller_beige_hero_m.webp"><img src="img/keller_beige_hero_l.webp" alt="Käsekeller mit einem angeschnittenen Laib"></picture></div>
   <div class="shade"></div>
+  <div class="hseam hseam-a" aria-hidden="true"></div>
   <div class="hero-in"><div class="wrap">
     <span class="kick h-line">Appenzeller-Käserei seit 1994 · Steinach SG</span>
     <h1 class="h-line d1">Grüezi im <em>Chäsilädeli</em></h1>
@@ -695,6 +701,7 @@ body:before{position:absolute!important;inset:0!important;z-index:-1;background:
 
 <!-- MEDAILLEN über dem Käsekeller -->
 <section class="preise" id="preise">
+  <div class="hseam hseam-b" aria-hidden="true"></div>
   <div class="kbg" aria-hidden="true">
     <picture><source media="(max-aspect-ratio:3/4)" srcset="img/keller_ohne_messer_m.webp"><img class="cut" src="img/keller_ohne_messer_l.webp" alt="" loading="lazy"></picture>
     <div class="whole"><picture><source media="(max-aspect-ratio:3/4)" srcset="img/keller_laib_m.webp"><img src="img/keller_laib_l.webp" alt="" loading="lazy"></picture></div>
