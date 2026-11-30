@@ -305,7 +305,7 @@ html{scroll-padding-top:76px}
 @media (max-width:1020px){
   .occ-grid{grid-template-columns:minmax(0,1fr)}
   .instrument{position:relative;top:0;max-width:440px;margin-inline:auto;width:100%}
-  .mini{display:flex;position:sticky;top:112px;z-index:20;align-items:center;gap:14px;background:rgba(18,19,21,.94);backdrop-filter:blur(8px);border:1px solid #33363b;border-radius:14px;padding:10px 14px;margin:0 0 16px;
+  .mini{display:flex;position:sticky;top:112px;z-index:20;align-items:center;gap:14px;background:rgba(18,19,21,.94);border:1px solid #33363b;border-radius:14px;padding:10px 14px;margin:0 0 16px;
     opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .25s, transform .25s}
   .mini.zeigen{opacity:1;transform:none;pointer-events:auto}
   .mini .mw{font-family:var(--kopf);font-weight:800;font-size:20px;white-space:nowrap;min-width:118px}
@@ -541,7 +541,7 @@ html{scroll-padding-top:76px}
   .f-zeigen{display:flex;position:sticky;bottom:0;width:calc(100% + 36px);margin:18px -18px 0;border-radius:0;justify-content:center;min-height:58px;z-index:2}
   .filter .anfrage,.filter .anfrage-info,.filter .hinweis{display:none}
   .f-oeffnen{display:inline-flex}
-  .e-kopf{position:sticky;top:112px;z-index:20;background:rgba(28,30,33,.94);backdrop-filter:blur(8px);margin:0 -20px 10px;padding:10px 20px}
+  .e-kopf{position:sticky;top:112px;z-index:20;background:rgba(28,30,33,.94);margin:0 -20px 10px;padding:10px 20px}
   .e-zahl{font-size:18px}
   .e-sort{margin-left:0;width:100%}
   .e-sort select{flex:1;min-width:0}
@@ -1183,14 +1183,14 @@ var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
 D.querySelectorAll('.rise').forEach(function(el){ if(io) io.observe(el); else {el.classList.add('shown','live');} });
 /* nie hängen bleiben: alles oberhalb des Sichtfelds sofort zeigen */
 function nachholen(){ D.querySelectorAll('.rise:not(.shown)').forEach(function(el){ if(el.getBoundingClientRect().bottom<0){el.classList.add('shown','live'); if(io) io.unobserve(el);} }); }
-window.addEventListener('scroll',nachholen,{passive:true});
+var _nhT=0; window.addEventListener('scroll',function(){ if(_nhT) return; _nhT=requestAnimationFrame(function(){ _nhT=0; nachholen(); }); },{passive:true});
 
 /* Schlüsselanhänger: einmal pendeln */
 var ioA=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
   es.forEach(function(e){ if(e.isIntersecting){ var el=e.target, i=[].indexOf.call(el.parentNode.children,el); setTimeout(function(){el.classList.add('schwingt'); liveSpaeter(el, reduce?0:1650);}, reduce?0:i%3*140); ioA.unobserve(el);} });
 },{threshold:0.15}):null;
 D.querySelectorAll('.anh').forEach(function(el){ if(ioA) ioA.observe(el); else el.classList.add('schwingt','live'); });
-window.addEventListener('scroll',function(){ D.querySelectorAll('.anh:not(.schwingt)').forEach(function(el){ if(el.getBoundingClientRect().bottom<0){el.classList.add('schwingt','live');} }); },{passive:true});
+var _anT=0; window.addEventListener('scroll',function(){ if(_anT) return; _anT=requestAnimationFrame(function(){ _anT=0; D.querySelectorAll('.anh:not(.schwingt)').forEach(function(el){ if(el.getBoundingClientRect().bottom<0){el.classList.add('schwingt','live');} }); }); },{passive:true});
 
 /* ---------- Tor auf ---------- */
 var tor=D.getElementById('tor'), himg=D.getElementById('hero-img');
@@ -1215,7 +1215,7 @@ function torZiel(){ /* Geste zu Ende: ab einem Drittel fährt das Tor von selbst
   (function schritt(){ var k=Math.min(1,(jetzt()-t0)/420); torG=von+(1-von)*(1-Math.pow(1-k,3)); if(k>=1){ torAuf(); return; } torSetz(); animT=requestAnimationFrame(schritt); })();
 }
 var radT=0;
-window.addEventListener('wheel',function(e){
+if(ERST!=='neu') window.addEventListener('wheel',function(e){
   if(e.ctrlKey) return;
   var t=jetzt();
   if(torZu){
@@ -1231,7 +1231,7 @@ window.addEventListener('wheel',function(e){
   }
 },{passive:false});
 window.addEventListener('touchstart',function(e){ fSperre=false; if(torZu && e.touches.length===1){ fZiehen=true; fY=e.touches[0].clientY; } },{passive:true});
-window.addEventListener('touchmove',function(e){
+if(ERST!=='neu') window.addEventListener('touchmove',function(e){
   if(torZu){ e.preventDefault(); if(fZiehen && e.touches.length===1){ var y=e.touches[0].clientY; torNach((fY-y)/(innerHeight*.6)); fY=y; if(!torZu) fSperre=true; } return; }
   if(fSperre) e.preventDefault();   /* der Finger, der das Tor geöffnet hat, schiebt die Seite nicht weiter */
 },{passive:false});
