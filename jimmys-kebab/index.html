@@ -8,7 +8,7 @@
 <title>JIMMYS Kebab &amp; Co · Winterthur</title>
 <meta name="description" content="Knusprig gebacken, mit Sorgfalt gefüllt: Jimmys Kebab &amp; Co an der Technikumstrasse 12 in Winterthur. Holz, Leder, warmes Licht – Freitag und Samstag bis 01:00.">
 <meta name="theme-color" content="#25272a">
-<script>(function(){var d=document.documentElement;d.setAttribute("data-bg","c");d.setAttribute("data-v","old");d.setAttribute("data-stein","b")})();</script>
+<script>/*FINAL30*/(function(){var d=document.documentElement;d.setAttribute("data-bg","c");d.setAttribute("data-v","new");d.setAttribute("data-stil","1");d.setAttribute("data-stein","a")})();</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2325272a'/%3E%3Cpath d='M38 14v24c0 8-5 12-12 12-4 0-7-1-9-3' fill='none' stroke='%23F4F1EA' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -485,6 +485,92 @@ html[data-bg="c"][data-stein="b"] body::after{background-image:linear-gradient(r
 .ansicht .trenn{width:1px;height:18px;background:#3d3f43;margin:0 6px}
 @media (max-width:860px){html[data-bg="c"][data-stein="b"] body::after{background-position:84% 40%}}
 
+/* ===== STIL30 (30.11): drei Stile, nur github.io ===== */
+@media (max-width:760px){.ansicht button{min-width:34px;padding:0 8px}}
+html.st-js[data-stil="1"] .st-auf,html.st-js[data-stil="2"] .st-auf,html.st-js[data-stil="3"] .st-auf{transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+
+/* --- Stil 1: Schieferplatten, Glut-Kante, grosse Nummern --- */
+html[data-stil="1"] main{counter-reset:abs}
+html[data-stil="1"] main > .abschnitt{padding:22px 0;counter-increment:abs}
+html[data-stil="1"] main > .abschnitt:first-of-type{padding-top:44px}
+html[data-stil="1"] main > .abschnitt > .wrap{position:relative;background:#121314;border-radius:30px;padding:72px 60px 64px;box-shadow:0 50px 90px -50px rgba(0,0,0,.95),inset 0 0 0 1px rgba(255,255,255,.05)}
+html[data-stil="1"] main > .abschnitt > .wrap::after{content:"";position:absolute;left:60px;top:0;width:140px;height:4px;border-radius:0 0 4px 4px;background:#c4452f;box-shadow:0 0 22px 2px rgba(214,90,50,.55)}
+html[data-stil="1"] .kick{display:inline-flex;align-items:center;gap:10px}
+html[data-stil="1"] .kick::before{content:"";width:8px;height:8px;border-radius:50%;background:#e0703a;box-shadow:0 0 10px 2px rgba(224,112,58,.7)}
+html[data-stil="1"] .tafel,html[data-stil="1"] .fragen,html[data-stil="1"] .rv,html[data-stil="1"] .tagkarte{background:#1c1d20;border:0;border-radius:20px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);transition:box-shadow .3s,transform .3s}
+html[data-stil="1"] .tafel{box-shadow:inset 0 0 0 1px rgba(184,137,90,.25)}
+@media (hover:hover){html[data-stil="1"] .fragen:hover,html[data-stil="1"] .tagkarte:hover,html[data-stil="1"] .rv:hover{box-shadow:inset 0 0 0 1px rgba(224,140,80,.55),0 24px 60px -24px rgba(196,69,47,.55)}}
+html[data-stil="1"] .opt,html[data-stil="1"] .tag{border-radius:14px;border-color:#33353a;background:#232428}
+@media (hover:hover){html[data-stil="1"] .opt:hover{background:#3a1c1f;border-color:#c4452f;transform:translateY(-2px)}}
+html[data-stil="1"] .dish em{background:rgba(196,69,47,.16);color:#f0b48a;padding:5px 9px;border-radius:999px}
+html[data-stil="1"] .weg img{border-radius:20px}
+html[data-stil="1"] .mosaik{border-radius:20px;overflow:hidden}
+html.st-js[data-stil="1"] main > .abschnitt > .wrap.st-auf:not(.st-da){opacity:0;transform:translateY(46px) scale(.975)}
+@media (max-width:760px){
+  html[data-stil="1"] main > .abschnitt{padding:12px 0}
+  html[data-stil="1"] main > .abschnitt > .wrap{border-radius:22px;padding:48px 18px 36px;margin:0 8px;width:auto}
+  html[data-stil="1"] main > .abschnitt > .wrap::after{left:18px;width:90px}
+}
+
+/* --- Stil 2: Papier-Menükarten auf dem Stein --- */
+html[data-stil="2"] .kick{display:inline-block;padding:6px 11px 5px;border:1.5px solid var(--eiche);border-radius:3px;transform:rotate(-2deg);transform-origin:left center}
+html[data-stil="2"] .tafel,html[data-stil="2"] .fragen,html[data-stil="2"] .rv,html[data-stil="2"] .tagkarte{--licht:#1f1b16;--text:#2b261f;--leise:#62584a;--eiche:#7A1F2B;color:#2b261f;background:#EEE5D2;border:0;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 2px 0 #d8ccb3,0 34px 50px -26px rgba(0,0,0,.85)}
+html[data-stil="2"] .tafel{position:relative;transform:rotate(-.6deg)}
+html[data-stil="2"] .fragen{transform:rotate(.7deg)}
+html[data-stil="2"] .tagkarte{transform:rotate(-.5deg)}
+html[data-stil="2"] .tafel::before,html[data-stil="2"] .fragen::before{content:"";position:absolute;left:50%;top:-14px;width:120px;height:28px;margin-left:-60px;background:rgba(236,226,200,.78);box-shadow:0 1px 3px rgba(0,0,0,.25);transform:rotate(-3deg);pointer-events:none;z-index:2}
+html[data-stil="2"] .panel h3{color:#7A1F2B}
+html[data-stil="2"] .dish b{color:#1f1b16}
+html[data-stil="2"] .dish em{color:#7A1F2B}
+html[data-stil="2"] .dish::after{border-bottom:2px dotted rgba(122,31,43,.35)}
+@media (hover:hover){html[data-stil="2"] .dish:hover{background:rgba(122,31,43,.07)} html[data-stil="2"] .dish:hover b{color:#000}}
+html[data-stil="2"] .dish.mark{background:rgba(122,31,43,.12);box-shadow:inset 0 0 0 1px rgba(122,31,43,.5)}
+html[data-stil="2"] .opt,html[data-stil="2"] .tag{background:#F7F1E3;border:1px solid #d3c6ab;color:#1f1b16}
+html[data-stil="2"] .opt small{color:#6a604f}
+@media (hover:hover){html[data-stil="2"] .opt:hover{background:#7A1F2B;border-color:#7A1F2B;color:#fff}html[data-stil="2"] .opt:hover small{color:#f0dcdc}}
+html[data-stil="2"] .tag.an{background:#7A1F2B;color:#fff;border-color:#7A1F2B}
+html[data-stil="2"] .tag.an *{color:#fff}
+html[data-stil="2"] .rv{border-left:6px solid #7A1F2B}
+html[data-stil="2"] .rv blockquote{color:#1f1b16}
+html[data-stil="2"] .rv .stars{color:#b9822a}
+html[data-stil="2"] .rv::before{color:rgba(122,31,43,.25)}
+html[data-stil="2"] .tage{--licht:#1f1b16;--leise:#62584a}
+html[data-stil="2"] .tag.spaet small{color:#7A1F2B}
+html[data-stil="2"] .weg{border:10px solid #EEE5D2;border-radius:3px;transform:rotate(.8deg);box-shadow:0 34px 50px -26px rgba(0,0,0,.85)}
+html.st-js[data-stil="2"] .tafel.st-auf:not(.st-da),html.st-js[data-stil="2"] .fragen.st-auf:not(.st-da),html.st-js[data-stil="2"] .tagkarte.st-auf:not(.st-da),html.st-js[data-stil="2"] .stimmen .lauf.st-auf:not(.st-da){opacity:0;transform:translateY(-28px) rotate(-3deg)}
+
+/* --- Stil 3: Farbbänder Bordeaux und Eiche, harte Kanten --- */
+html[data-stil="3"] h2{text-transform:uppercase;letter-spacing:-.01em}
+html[data-stil="3"] h2 em{text-transform:none}
+html[data-stil="3"] .kick{display:inline-block;background:var(--bordo2);color:#fff;padding:7px 10px 6px;border-radius:2px}
+html[data-stil="3"] .tafel,html[data-stil="3"] .fragen,html[data-stil="3"] .rv,html[data-stil="3"] .tagkarte{background:#141516;border:2px solid #E9E5DC;border-radius:0;box-shadow:10px 10px 0 #93283A}
+html[data-stil="3"] .opt,html[data-stil="3"] .tag{border-radius:0;border:2px solid #4a4c51;transition:transform .15s,box-shadow .15s,background .15s}
+@media (hover:hover){html[data-stil="3"] .opt:hover{transform:translate(-3px,-3px);box-shadow:4px 4px 0 #B8895A;border-color:#E9E5DC}}
+html[data-stil="3"] #wahl{background:#7A1F2B!important;--eiche:#F2C9A0}
+html[data-stil="3"] #wahl .kick{background:#141516}
+html[data-stil="3"] #wahl .fragen{box-shadow:10px 10px 0 #141516}
+html[data-stil="3"] #wahl .wahl-text p{color:#f3e3e0}
+html[data-stil="3"] #wahl .mini .m{stroke:#F2C9A0}
+html[data-stil="3"] #stimmen{background:#B8895A!important;--licht:#17120d;--text:#1f1811;--leise:#3b2c1e;--eiche:#5a1620}
+html[data-stil="3"] #stimmen .zahl-gross i{color:#17120d}
+html[data-stil="3"] #stimmen .rv{--licht:#F4F1EA;--text:#E9E5DC;--leise:#A9A59C;--eiche:#B8895A;box-shadow:10px 10px 0 #17120d;border-color:#17120d}
+html[data-stil="3"] #stimmen .antwort{color:#17120d;border-color:#5a1620}
+html[data-stil="3"] #stimmen .antwort span{color:#3b2c1e}
+html[data-stil="3"] #stimmen .pfeil{background:#17120d;color:#F4F1EA;border-color:#17120d}
+html[data-stil="3"] #stimmen .punkte i,html[data-stil="3"] #stimmen .punkte button{background:rgba(23,18,13,.35)}
+html[data-stil="3"] .weg{border:2px solid #E9E5DC;box-shadow:10px 10px 0 #93283A;border-radius:0}
+html[data-stil="3"] .weg img{border-radius:0}
+html[data-stil="3"] .btn{border-radius:2px}
+html.st-js[data-stil="3"] .kopfzeile.st-auf:not(.st-da){opacity:0}
+html.st-js[data-stil="3"] .tafel.st-auf:not(.st-da),html.st-js[data-stil="3"] .fragen.st-auf:not(.st-da),html.st-js[data-stil="3"] .tagkarte.st-auf:not(.st-da),html.st-js[data-stil="3"] .weg.st-auf:not(.st-da),html.st-js[data-stil="3"] .stimmen .lauf.st-auf:not(.st-da){opacity:0;transform:translate(12px,12px)}
+@media (max-width:760px){
+  html[data-stil="1"] main > .abschnitt > .wrap{padding:44px 14px 30px;margin:0 6px}
+  html[data-stil="3"] .tafel,html[data-stil="3"] .fragen,html[data-stil="3"] .rv,html[data-stil="3"] .tagkarte,html[data-stil="3"] .weg{box-shadow:6px 6px 0 #93283A;margin-right:6px}
+  html[data-stil="3"] #wahl .fragen{box-shadow:6px 6px 0 #141516}
+  html[data-stil="3"] #stimmen .rv{box-shadow:6px 6px 0 #17120d}
+}
+@media (prefers-reduced-motion:reduce){html.st-js .st-auf{opacity:1!important;transform:none!important;transition:none!important}}
+
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
@@ -882,6 +968,17 @@ offenMal(); setInterval(offenMal,60000);
   bs.forEach(function(b){b.addEventListener('click',function(){h.setAttribute('data-v',b.dataset.a);try{localStorage.setItem('jimmys-ansicht',b.dataset.a)}catch(e){};wahl=[];stufe(0);mal()})});mal();})();
 
 
+
+
+/* STIL30 Umschalter + Auftritt der Blöcke */
+(function(){var h=document.documentElement, ss=$$('.ansicht button[data-st]');
+  function mal(){var v=h.getAttribute('data-stil')||'0';ss.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.st===v?'true':'false')})}
+  ss.forEach(function(b){b.addEventListener('click',function(){var v=b.dataset.st;h.setAttribute('data-stil',v);h.setAttribute('data-stein',v==='0'?'b':'a');try{localStorage.setItem('jimmys-stil',v)}catch(e){};mal()})});mal();
+  var bl=$$('main > .abschnitt > .wrap, .tafel, .fragen, .stimmen .lauf, .tagkarte, .weg');
+  bl.forEach(function(x){x.classList.add('st-auf')});
+  if('IntersectionObserver' in window){h.classList.add('st-js');var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('st-da');o.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});bl.forEach(function(x){o.observe(x)});
+    setTimeout(function(){bl.forEach(function(x){if(x.getBoundingClientRect().top<innerHeight)x.classList.add('st-da')})},300)}
+})();
 
 /* Auftritt einmal, unabhängig vom Tempo */
 var au=$$('.auftritt');
