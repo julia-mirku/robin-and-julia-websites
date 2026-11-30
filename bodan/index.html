@@ -649,7 +649,7 @@ footer .logo{width:86px;height:26px;color:var(--creme)}
     </div>
     <div class="abschied">
       <figure class="pk-vorn rise" data-big="img/terrasse.webp">
-        <img src="img/terrasse.webp" srcset="img/terrasse_m.webp 900w, img/terrasse.webp 1600w" sizes="(min-width:900px) 45vw, 100vw" alt="Die Terrasse des Bodan an der Bahnhofstrasse in Romanshorn" loading="lazy">
+        <img src="img/terrasse.webp" srcset="img/terrasse_m.webp 900w, img/terrasse.webp 1600w" sizes="(min-width:900px) 45vw, 100vw" alt="Die Terrasse des Bodan in Romanshorn" loading="lazy">
         <figcaption>Unsere Terrasse</figcaption>
       </figure>
       <article class="pk-hinten rise">
@@ -870,7 +870,7 @@ function sterne(n){return '★★★★★'.slice(0,n)}
 karten.innerHTML=POST.map(function(p){
   return '<article class="pk"><div class="links"><p class="anrede">Liebes Bodan,</p><div class="text">'+p[3]+'</div><p class="gez">– '+p[0]+'</p></div>'+
    '<div class="rechts"><span class="mk"><div><b>'+sterne(p[2])+'</b>GOOGLE</div></span><span class="pm"><span>'+p[1].toUpperCase()+'</span><b>Romanshorn</b><span>8590</span></span>'+
-   '<span class="adr">Bodan<br>Bahnhofstrasse 1<br>8590 Romanshorn</span></div></article>';
+   '<span class="adr">Bodan<br>8590 Romanshorn</span></div></article>';
 }).join('');
 POST.forEach(function(_,i){var b=D.createElement('button');b.type='button';b.setAttribute('aria-label','Karte '+(i+1));b.dataset.i=i;punkte.appendChild(b)});
 function schritt(){var c=karten.querySelector('.pk');var g=parseFloat(getComputedStyle(karten).columnGap)||16;return c?c.getBoundingClientRect().width+g:300}
