@@ -1530,13 +1530,13 @@ const SAL={icon:ICON,icon2:ICON,icon3:ICON};
 let lang='de',cur='icon',selDay=new Date().getDay();
 const tt=(de,en)=>lang==='en'?en:de;
 function stat(s){const n=new Date(),h=SAL[s].hours[n.getDay()],t=n.getHours()+n.getMinutes()/60;
-  if(h&&t>=h[0]&&t<h[1])return {open:true,txt:tt('Heute geöffnet bis '+h[1]+':00','Open today until '+(h[1]-12)+' pm')};
-  for(let i=0;i<8;i++){const d=(n.getDay()+i)%7,hh=SAL[s].hours[d];if(hh&&(i>0||t<hh[0]))return {open:false,txt:tt('Öffnet '+(i===0?'heute':i===1?'morgen':DAYS[d])+' um '+hh[0]+':00','Opens '+(i===0?'today':i===1?'tomorrow':DAYS_EN[d])+' at '+hh[0]+' am')}}}
+  if(h&&t>=h[0]&&t<h[1])return {open:true,txt:tt('Heute geöffnet bis '+h[1]+'.00','Open today until '+(h[1]-12)+' pm')};
+  for(let i=0;i<8;i++){const d=(n.getDay()+i)%7,hh=SAL[s].hours[d];if(hh&&(i>0||t<hh[0]))return {open:false,txt:tt('Öffnet '+(i===0?'heute':i===1?'morgen':DAYS[d])+' um '+hh[0]+'.00','Opens '+(i===0?'today':i===1?'tomorrow':DAYS_EN[d])+' at '+hh[0]+' am')}}}
 function renderDays(){const box=$('#days');box.innerHTML='';[1,2,3,4,5,6,0].forEach(d=>{const b=document.createElement('button');const h=SAL[cur].hours[d];
   b.innerHTML=(lang==='en'?DAYS_EN:DAYS)[d]+'<small>'+(h?h[0]+'–'+h[1]:'–')+'</small>';b.className=(d===selDay?'on ':'')+(h?'':'zu');b.setAttribute('role','tab');b.setAttribute('aria-selected',d===selDay);
   b.onclick=()=>{selDay=d;renderDays()};box.appendChild(b)});
   const h=SAL[cur].hours[selDay],today=selDay===new Date().getDay();
-  $('#dayInfo').innerHTML=(h?h[0]+':00 – '+h[1]+':00':tt('Geschlossen','Closed'))+'<small>'+(today?stat(cur).txt:(lang==='en'?DAYS_EN:['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'])[selDay])+''+'</small>'}
+  $('#dayInfo').innerHTML=(h?h[0]+'.00 – '+h[1]+'.00':tt('Geschlossen','Closed'))+'<small>'+(today?stat(cur).txt:(lang==='en'?DAYS_EN:['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'])[selDay])+''+'</small>'}
 function renderSalon(){const s=SAL[cur];
   $$('.stagecard').forEach(c=>{const on=c.dataset.s===cur;c.classList.toggle('on',on);c.setAttribute('aria-selected',on);c.querySelector('.sel').textContent=on?tt('Im Blick','In view'):tt('Ansehen','View')});
   $('#siName').textContent=lang==='en'&&s.name_en?s.name_en:s.name;$('#siAddr').textContent=lang==='en'&&s.addr_en?s.addr_en:s.addr;
