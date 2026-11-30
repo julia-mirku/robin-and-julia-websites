@@ -805,12 +805,145 @@ html body #bewertungen .haken{row-gap:22px}
   .erst-alt .erst-schalter{top:168px}
   .erst-schalter a{padding:7px 11px}
 }
+
+/* ===== Varianten erster Block – hell (nur Entwurf) ===== */
+.va{display:none}
+.va-1 .va1,.va-2 .va2,.va-3 .va3{display:flex}
+.erst-neu .start>picture,.erst-neu .start>.start-wrap{display:none}
+.start::after{display:none}
+.erst-neu .start{background:#F4F1EC}
+.va{position:absolute;inset:0;color:#16171a}
+.vb-logo{font-family:var(--kopf);font-weight:800;font-size:38px;letter-spacing:-.01em;color:#16171a;line-height:1;display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-bottom:min(20px,2.4vh)}
+.vb-logo span{font-family:var(--body);font-weight:700;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#6b6f76}
+.va h1{font-family:var(--kopf);font-weight:800;line-height:.98;text-transform:uppercase;color:#16171a}
+.va h1 em{font-style:normal;color:#9B1B2A}
+.vb-lead{margin-top:16px;font-size:clamp(17px,1.3vw,20px);line-height:1.5;color:#3d4046;max-width:33em}
+.vb-knoepfe{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.vb-btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font-family:var(--kopf);font-weight:700;font-size:18px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:transform .2s,box-shadow .2s,background-color .2s,color .2s}
+.vb-btn svg{width:20px;height:20px}
+.vb-voll{background:#9B1B2A;color:#fff}
+.vb-rand{border:2px solid #16171a;color:#16171a}
+.vb-weiss{background:#fff;color:#9B1B2A}
+.vb-rand-w{border:2px solid rgba(255,255,255,.85);color:#fff}
+@media (hover:hover){.vb-btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.18)}.vb-rand:hover{background:#16171a;color:#fff}.vb-rand-w:hover{background:#fff;color:#9B1B2A}}
+.vb-btn:focus:not(:focus-visible){outline:none}
+.vb-fakten{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:18px;font-size:16px;font-weight:600;color:#3d4046}
+.vb-fakten a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.vb-fakten b{font-family:var(--kopf);font-size:22px;color:#16171a}
+.va .sterne{color:#E3A008;letter-spacing:.06em}
+.va1 .status,.va3 .status{color:#16171a}.va1 .status i,.va3 .status i{background:#9a9ea5;box-shadow:0 0 0 4px rgba(0,0,0,.06)}.va1 .status.offen i,.va3 .status.offen i{background:#2f9e62}
+@media (hover:hover){.ready .vb-fakten a:hover{text-decoration:underline;text-underline-offset:3px}}
+/* --- 1: Heller Salon --- */
+.va1{align-items:center;background:radial-gradient(90% 120% at 100% 0%,#ffffff 0%,#F4F1EC 60%)}
+.vb1-wrap{width:min(1360px,100% - 64px);margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,3.6vw,60px);align-items:center;height:100%;padding:clamp(18px,3vh,34px) 0}
+.va1 h1{font-size:clamp(40px,min(4.4vw,8.4vh),74px)}
+.vb1-suche{margin-top:20px;background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 10px 30px rgba(22,23,26,.08);max-width:560px}
+.vb1-suche>span{display:block;font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#8a8e95;margin-bottom:10px}
+.va-chips{display:flex;flex-wrap:wrap;gap:8px}
+.va-chip{font:700 15px/1 var(--body);color:#16171a;background:#F4F1EC;border:1px solid #e2ddd5;border-radius:999px;padding:10px 15px;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s,transform .2s}
+@media (hover:hover){.va-chip:hover{background:#9B1B2A;border-color:#9B1B2A;color:#fff;transform:translateY(-1px)}}
+.va-chip:focus:not(:focus-visible){outline:none}
+.vb1-foto{position:relative;height:100%;max-height:min(80vh,820px);border-radius:28px;overflow:hidden;box-shadow:0 24px 60px rgba(22,23,26,.18)}
+.vb1-foto picture,.vb1-foto img{display:block;width:100%;height:100%}
+.vb1-foto img{object-fit:cover;object-position:45% 62%;transition:transform .8s}
+@media (hover:hover){.vb1-foto:hover img{transform:scale(1.03)}}
+.vb1-preis{position:absolute;left:18px;bottom:18px;background:#fff;border-radius:16px;padding:12px 16px;display:flex;flex-direction:column;gap:2px;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.vb1-preis small{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#6b6f76}
+.vb1-preis b{font-family:var(--kopf);font-size:28px;color:#9B1B2A;line-height:1.05}
+.vb1-preis span{font-size:13px;color:#6b6f76}
+@media (max-height:700px) and (min-width:701px){.va1 .vb-lead{display:none}.vb1-suche{margin-top:14px;padding:12px 14px}.vb-knoepfe{margin-top:18px}}
+/* --- 2: Markenrot --- */
+.va2{background:#9B1B2A;color:#fff}
+.vb2-text{position:relative;z-index:2;flex:0 0 47%;display:flex;flex-direction:column;justify-content:center;padding:0 clamp(28px,4vw,64px) 0 max(32px,calc((100vw - 1360px)/2))}
+.va2 .vb-logo,.va2 h1{color:#fff}
+.va2 .vb-logo span{color:rgba(255,255,255,.78)}
+.va2 h1{font-size:clamp(40px,min(4.5vw,8.6vh),76px)}
+.va2 h1 em.vb2-em{color:#fff;text-decoration:underline;text-decoration-thickness:5px;text-underline-offset:8px;text-decoration-color:rgba(255,255,255,.55)}
+.va2 .vb-lead{color:rgba(255,255,255,.92)}
+.vb2-stimme{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;max-width:560px;transition:background-color .25s}
+@media (hover:hover){.vb2-stimme:hover{background:rgba(255,255,255,.2)}}
+.vb2-stimme b{font-family:var(--kopf);font-size:32px;line-height:1}
+.vb2-stimme .sterne{color:#FFD166}
+.vb2-stimme span:last-child{flex:1 1 260px;font-size:15px;line-height:1.45;font-style:italic}
+.vb2-stimme cite{font-style:normal;font-weight:700;opacity:.8;margin-left:4px}
+.vb2-fakten{color:rgba(255,255,255,.92)}
+.vb2-fakten a:first-child{display:none}
+.vb2-foto{position:relative;flex:1;overflow:hidden}
+.vb2-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 50%}
+.vb2-foto span{position:absolute;left:22px;bottom:22px;font:800 13px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:#9B1B2A;background:#fff;padding:11px 15px;border-radius:999px}
+@media (max-height:700px) and (min-width:701px){.va2 .vb-lead{display:none}.vb2-stimme{margin-top:16px;padding:10px 14px}}
+/* --- 3: Kacheln --- */
+.va3{background:#F4F1EC}
+.vb3-wrap{width:min(1360px,100% - 64px);margin-inline:auto;display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,2.6vh,28px);height:100%;padding:clamp(14px,2.4vh,28px) 0}
+.vb3-kopf{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.va3 h1{font-size:clamp(40px,min(4.4vw,7.6vh),72px)}
+.va3 .vb-lead{margin-top:0}
+.vb3-kacheln{flex:1;min-height:0;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:14px}
+.vb3-k{position:relative;border-radius:22px;overflow:hidden;color:#fff;text-decoration:none;min-height:160px;box-shadow:0 12px 30px rgba(22,23,26,.12)}
+.vb3-k img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.vb3-k::after{content:"";position:absolute;inset:auto 0 0 0;height:56%;background:linear-gradient(0deg,rgba(0,0,0,.62),rgba(0,0,0,0))}
+.vb3-k span{position:absolute;left:18px;bottom:16px;z-index:2;display:flex;flex-direction:column;gap:2px}
+.vb3-k b{font-family:var(--kopf);font-size:28px;letter-spacing:.03em;text-transform:uppercase;line-height:1}
+.vb3-k small{font-size:14px;font-weight:600;opacity:.92}
+.vb3-k i{position:absolute;right:14px;bottom:14px;z-index:2;width:40px;height:40px;border-radius:50%;background:#fff;color:#9B1B2A;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:20px;transition:transform .25s,background-color .25s,color .25s}
+@media (hover:hover){.vb3-k:hover img{transform:scale(1.05)}.vb3-k:hover i{transform:translateX(3px);background:#9B1B2A;color:#fff}}
+.vb3-k1 img{object-position:45% 60%}
+@media (max-height:700px) and (min-width:701px){.va3 .vb-lead{display:none}.vb3-kopf{align-items:center}}
+/* --- Umschalter --- */
+.va-schalter{position:fixed;right:16px;bottom:16px;z-index:120;display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;background:rgba(12,12,13,.92);border:1px solid #3a3c41;font:600 13px/1 var(--body);color:#cfd2d6;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.va-schalter span{padding:0 8px 0 10px}
+.va-schalter button{font:700 14px/1 var(--body);color:#fff;background:none;border:0;border-radius:999px;padding:9px 14px;cursor:pointer}
+.va-schalter button[aria-pressed="true"]{background:#9B1B2A}
+.va-schalter button:focus:not(:focus-visible){outline:none}
+@media (hover:hover){.va-schalter button:hover{box-shadow:inset 0 0 0 1.5px #C2414E}}
+/* --- Tablet --- */
+@media (min-width:701px) and (max-width:1100px){
+  .vb1-wrap{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:20px}
+  .vb1-foto{max-height:none}
+  .va2{flex-direction:column-reverse}
+  .vb2-foto{flex:0 0 36%}
+  .vb2-text{flex:1;padding:0 40px}
+  .vb3-kopf{grid-template-columns:1fr;gap:12px}
+  .vb3-kacheln{grid-template-columns:1fr 1fr}
+}
+/* --- Telefon --- */
+@media (max-width:700px){
+  .va{position:relative;inset:auto;flex-direction:column;width:100%}
+  .vb-logo{font-size:30px;margin-bottom:12px}
+  .vb-lead{font-size:16px;margin-top:10px}
+  .vb-knoepfe .vb-btn{flex:1 1 auto;justify-content:center}
+  .vb-fakten{font-size:15px}
+  .va1{padding:0 0 30px}
+  .vb1-wrap{display:flex;flex-direction:column-reverse;width:calc(100% - 28px);gap:18px;padding-top:14px;height:auto}
+  .vb1-foto{height:auto;aspect-ratio:4/3;border-radius:22px}
+  .vb1-preis{left:12px;bottom:12px;padding:9px 12px}.vb1-preis b{font-size:22px}
+  .vb1-text{padding:0 4px}
+  .va1 h1,.va2 h1,.va3 h1{font-size:36px}
+  .va1 .vb-lead{display:none}
+  .va-chips{display:grid;grid-template-columns:1fr 1fr}.va-chip{text-align:center}
+  .va2{flex-direction:column-reverse}
+  .vb2-foto{flex:none;height:34svh;min-height:220px}
+  .vb2-foto span{left:14px;bottom:14px;font-size:11px;padding:8px 11px}
+  .vb2-text{flex:none;padding:24px 18px 32px}
+  .vb2-stimme{padding:12px 14px}
+  .va3{padding:18px 0 30px}
+  .vb3-wrap{width:calc(100% - 28px);height:auto;padding:0}
+  .vb3-kopf{grid-template-columns:1fr;gap:10px}
+  .vb3-kacheln{grid-template-columns:1fr 1fr;gap:10px}
+  .vb3-k{min-height:0;aspect-ratio:1/1;border-radius:18px}
+  .vb3-k b{font-size:20px}.vb3-k small{font-size:12px}
+  .vb3-k span{left:12px;bottom:12px}
+  .vb3-k i{width:30px;height:30px;font-size:16px;right:10px;bottom:auto;top:10px}
+  .va-schalter{right:10px;bottom:10px;font-size:12px}
+  .va-schalter span{display:none}
+  .va-schalter button{padding:8px 12px}
+}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 </head>
 <body>
 <div class="mk-hinweis" id="mk-hinweis" role="note" lang="de" data-jr onclick="if(!event.target.closest('a'))window.open('https://webstudio-mirku.ch/','_blank','noopener')"><i aria-hidden="true"></i>Website-Entwurf von <a class="jr-link" href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · nur zur Ansicht – einige Links und Funktionen sind noch nicht aktiv.</div>
-<script>document.documentElement.classList.replace('no-js','js');document.documentElement.classList.add('erst-neu');</script>
+<script>document.documentElement.classList.replace('no-js','js');document.documentElement.classList.add('erst-neu');document.documentElement.classList.add('va-3');</script>
 
 <header class="kopf">
   <div class="wrap">
@@ -831,22 +964,7 @@ html body #bewertungen .haken{row-gap:22px}
 <!-- ============ HERO ============ -->
 <!-- ============ START (neu) ============ -->
 <section class="start" id="start" aria-label="Aarauto – Karadeniz">
-  <picture><source media="(max-width:700px)" srcset="img/car_1.jpg"><img class="start-bild" src="img/start_2.jpg" alt="Schwarzer Mercedes-AMG GLB vor den roten Toren von Aarauto" width="3600" height="1200" fetchpriority="high"></picture>
-  <div class="start-wrap">
-    <div class="start-karte">
-      <div class="start-logo">aarauto<span>Karadeniz · Aarau</span></div>
-      <h1>Occasionen mit <em>ehrlicher Beratung.</em></h1>
-      <p class="start-lead">Talha Karadeniz verkauft gepflegte Occasionen und betreut Ihr Auto in der eigenen Werkstatt – an der Neumattstrasse 36 in Aarau.</p>
-      <div class="start-knoepfe">
-        <a class="btn btn-o" href="tel:+41798992269"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>079 899 22 69</a>
-        <a class="btn btn-r" href="#occasionen">12 Occasionen ansehen</a>
-      </div>
-      <div class="start-fakten">
-        <a href="#bewertungen"><b>5,0</b> <span class="sterne">★★★★★</span> 271 Google-Bewertungen</a>
-        <a href="#zeiten"><span class="status" id="status-start"><i></i><span>Öffnungszeiten</span></span></a>
-      </div>
-    </div>
-  </div>
+<div class="va va3"><div class="vb3-wrap"><div class="vb3-kopf"><div><div class="vb-logo">aarauto<span>Karadeniz · Aarau</span></div><h1>Occasionen mit <em>ehrlicher Beratung.</em></h1></div><div class="vb3-rechts"><p class="vb-lead">Talha Karadeniz verkauft gepflegte Occasionen und betreut Ihr Auto in der eigenen Werkstatt.</p><div class="vb-knoepfe"><a class="vb-btn vb-voll" href="tel:+41798992269"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>079 899 22 69</a><a class="vb-btn vb-rand" href="#occasionen">12 Occasionen ansehen</a></div><div class="vb-fakten "><a href="#bewertungen"><b>5,0</b> <span class="sterne">★★★★★</span> 271 Google-Bewertungen</a><a href="#zeiten"><span class="status" id="status-v3"><i></i><span>Öffnungszeiten</span></span></a></div></div></div><div class="vb3-kacheln"><a class="vb3-k vb3-k1" href="#occasionen"><img src="img/vb_mercedes_q.jpg" alt="Schwarzer Mercedes-AMG GLB vor den roten Toren"><span><b>Occasionen</b><small>12 Autos auf dem Platz</small></span><i>→</i></a><a class="vb3-k vb3-k2" href="#galerie"><img src="img/v2_halle.jpg" alt="Showroom von Aarauto mit Occasionen auf dem Parkett"><span><b>Showroom</b><small>Neumattstrasse 36</small></span><i>→</i></a><a class="vb3-k vb3-k3" href="#bewertungen"><img src="img/halle_9.jpg" alt="Blauer Škoda mit roter Schleife im Showroom"><span><b>Übergabe</b><small>mit roter Schleife</small></span><i>→</i></a><a class="vb3-k vb3-k4" href="#werkstatt"><img src="img/werkstatt.jpg" alt="Werkstatt von Aarauto mit Hebebühne"><span><b>Werkstatt</b><small>Service & Reparaturen</small></span><i>→</i></a></div></div></div>
 </section>
 <div class="tor-lauf">
 <section class="hero" aria-label="Aarauto">
@@ -1541,7 +1659,7 @@ function status(){
   for(var d=1;d<=7;d++){ var n=TAGE[(J.tag+d)%7]; if(n.z.length) return {offen:false,txt:'Geschlossen · öffnet '+(d===1?'morgen':n.n)+' '+hm(n.z[0][0])}; }
 }
 var st=status();
-['status-hero','status-tafel','status-start'].forEach(function(id){ var el=D.getElementById(id); if(!el) return; el.classList.toggle('offen',st.offen); el.lastElementChild.textContent=st.txt; });
+['status-hero','status-tafel','status-start','status-v3'].forEach(function(id){ var el=D.getElementById(id); if(!el) return; el.classList.toggle('offen',st.offen); el.lastElementChild.textContent=st.txt; });
 var tageEl=D.getElementById('tage'), tn=D.getElementById('tn'), zz=D.getElementById('zz');
 tageEl.innerHTML=TAGE.map(function(t,i){return '<button type="button" role="tab" class="tag-k'+(t.z.length?'':' zu')+(i===J.tag?' heute':'')+'" data-i="'+i+'" aria-selected="'+(i===J.tag)+'" aria-label="'+t.n+'">'+t.k+'<small>'+(i===J.tag?'heute':(t.z.length?(t.z.length>1?'ganzer Tag':'bis '+hm(t.z[t.z.length-1][1]).replace('.00','')):'zu'))+'</small></button>'}).join('');
 function waehle(i){ tageEl.querySelectorAll('.tag-k').forEach(function(b){b.setAttribute('aria-selected', +b.dataset.i===i?'true':'false')}); tn.textContent=TAGE[i].n+(i===J.tag?' · heute':''); zz.textContent=zeitText(TAGE[i]); zz.classList.toggle('zu',!TAGE[i].z.length); }
