@@ -19,7 +19,7 @@
 <meta property="og:locale" content="de_CH">
 <meta name="twitter:card" content="summary_large_image">
 <script>
-(function(){var h=document.documentElement;h.setAttribute('data-theme','dark');h.classList.add('js');})();
+(function(){var h=document.documentElement;h.setAttribute('data-theme','dark');h.classList.add('js');h.classList.add('v-new');})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -818,6 +818,33 @@ html body .gx-team,html body .gx-info{padding-top:40px;padding-bottom:40px}
 @media (min-width:900px){html body .hero .wrap{padding-bottom:24px;min-height:0}}
 @media (max-width:899px){html body .hero .wrap{gap:14px}html body .cuts{padding:24px 0 22px}html body .voices{padding:24px 0}html body .gx-team,html body .gx-info{padding-top:24px;padding-bottom:24px}}
 
+/* Julia 30.11: «Оставляем новую версию везде» – nur NEW, ohne Umschalter */
+/* 1 Jetzt offen auf dem Bon */
+.t-now{margin:8px 0 0;text-align:center;font-weight:600;font-size:12.5px;color:var(--paper-ink);letter-spacing:.02em}
+.t-now i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#2F7448;margin-right:7px;vertical-align:1px;box-shadow:0 0 0 3px rgba(47,116,72,.18)}
+/* 2 Anrufen auf dem Abschnitt */
+html.v-new .stub{flex-wrap:wrap}
+.stub-call{flex:1 0 100%;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;min-height:42px;border-radius:6px;background:#1E2328;color:#F4F6F8!important;text-decoration:none;font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:700;font-size:15px;transition:background-color .2s ease,box-shadow .2s ease}
+.stub-call svg{width:16px;height:16px}
+html.v-new .stub:not(.picked) .stub-call{display:none!important}
+@media (hover:hover) and (pointer:fine){.stub-call:hover{background:#2A3038;box-shadow:0 0 0 2px rgba(176,138,62,.7),0 10px 22px -12px rgba(176,138,62,.8)}}
+/* 3 Mehrere Leistungen + Total */
+.pm{flex:none;width:1.05em;text-align:center;font-weight:700;color:#B08A3E}
+.pm::before{content:"+"}
+html.v-new .plist li.sel{background-color:rgba(176,138,62,.24);color:var(--paper-ink)}
+html.v-new .plist li.sel .pm::before{content:"−"}
+html.v-new .plist li.sel .p{font-weight:700}
+.t-total{display:flex;align-items:baseline;gap:6px;margin:8px 0 0;padding-top:8px;border-top:1.5px solid var(--paper-ink);font-weight:700;color:var(--paper-ink)}
+.t-total .d{flex:1 1 12px;border-bottom:1.5px dotted var(--paper-rule);transform:translateY(-4px)}
+.t-total[hidden]{display:none!important}
+/* 5 Weg von der Haltestelle */
+.wk-walk{display:flex;align-items:center;gap:7px;margin-top:8px;font-size:14px;color:var(--muted)}
+.wk-walk i{flex:none;width:9px;height:9px;border-radius:50%;border:2px solid #CFA95C}
+.wk-walk i.b{background:#CFA95C}
+.wk-walk b{flex:none;width:34px;border-top:2px dotted rgba(207,169,92,.8)}
+/* 7 Schnell dran */
+.topics .tp-fast{background:#CFA95C;color:#111A24;border-color:#CFA95C}
+
 /* Julia 30.11: Logo auf dem Telefon in der Mitte des Bildschirms */
 @media (max-width:899px) and (orientation:portrait){.hero .h1logo{text-align:center}.hero .h1logo img{display:block;margin-left:auto;margin-right:auto}}
 </style>
@@ -867,22 +894,24 @@ html body .gx-team,html body .gx-info{padding-top:40px;padding-bottom:40px}
                 <p class="t-name">Coiffeur Sindi</p>
                 <div class="t-small">Gossau</div>
                 <div class="t-meta"><span id="t-date">Preisliste</span></div>
+                <p class="t-now nv" id="t-now" hidden><i aria-hidden="true"></i>Jetzt offen – ohne Termin vorbeikommen</p>
               </div>
               <hr class="rule">
               <h2 class="t-title"><span>Preisliste</span><span>CHF</span></h2>
               <ul class="plist">
-                <li data-k="0" tabindex="0"><span class="n">Haarschnitt</span><span class="d"></span><span class="p">28.–</span></li>
-                <li data-k="1" tabindex="0"><span class="n">Knaben bis 15 Jahre</span><span class="d"></span><span class="p">25.–</span></li>
-                <li data-k="2" tabindex="0"><span class="n">Bart</span><span class="d"></span><span class="p">20.–</span></li>
-                <li data-k="3" tabindex="0"><span class="n">Augenbrauen zupfen</span><span class="d"></span><span class="p">15.–</span></li>
-                <li data-k="4" tabindex="0"><span class="n">Kinder bis 12 Jahre</span><span class="d"></span><span class="p">20.–</span></li>
-                <li data-k="5" tabindex="0"><span class="n">Haare + Bart + Augenbrauen zupfen</span><span class="d"></span><span class="p">55.–</span></li>
-                <li data-k="6" tabindex="0"><span class="n">Haare + Bart</span><span class="d"></span><span class="p">45.–</span></li>
-                <li data-k="7" tabindex="0"><span class="n">Haare + Augenbrauen zupfen</span><span class="d"></span><span class="p">40.–</span></li>
-                <li data-k="8" tabindex="0"><span class="n">Waschen</span><span class="d"></span><span class="p">10.–</span></li>
-                <li data-k="9" tabindex="0"><span class="n">Waxing Nase + Ohren</span><span class="d"></span><span class="p">15.–</span></li>
-                <li data-k="10" tabindex="0"><span class="n">Haare + Bart färben</span><span class="d"></span><span class="p">50.–</span></li>
+                <li data-k="0" tabindex="0"><span class="pm nv" aria-hidden="true"></span><span class="n">Haarschnitt</span><span class="d"></span><span class="p">28.–</span></li>
+                <li data-k="1" tabindex="0"><span class="pm nv" aria-hidden="true"></span><span class="n">Knaben bis 15 Jahre</span><span class="d"></span><span class="p">25.–</span></li>
+                <li data-k="2" tabindex="0"><span class="pm nv" aria-hidden="true"></span><span class="n">Bart</span><span class="d"></span><span class="p">20.–</span></li>
+                <li data-k="3" tabindex="0"><span class="pm nv" aria-hidden="true"></span><span class="n">Augenbrauen zupfen</span><span class="d"></span><span class="p">15.–</span></li>
+                <li data-k="4" tabindex="0"><span class="pm nv" aria-hidden="true"></span><span class="n">Kinder bis 12 Jahre</span><span class="d"></span><span class="p">20.–</span></li>
+                <li data-k="5" tabindex="0"><span class="pm nv" aria-hidden="true"></span><span class="n">Haare + Bart + Augenbrauen zupfen</span><span class="d"></span><span class="p">55.–</span></li>
+                <li data-k="6" tabindex="0"><span class="pm nv" aria-hidden="true"></span><span class="n">Haare + Bart</span><span class="d"></span><span class="p">45.–</span></li>
+                <li data-k="7" tabindex="0"><span class="pm nv" aria-hidden="true"></span><span class="n">Haare + Augenbrauen zupfen</span><span class="d"></span><span class="p">40.–</span></li>
+                <li data-k="8" tabindex="0"><span class="pm nv" aria-hidden="true"></span><span class="n">Waschen</span><span class="d"></span><span class="p">10.–</span></li>
+                <li data-k="9" tabindex="0"><span class="pm nv" aria-hidden="true"></span><span class="n">Waxing Nase + Ohren</span><span class="d"></span><span class="p">15.–</span></li>
+                <li data-k="10" tabindex="0"><span class="pm nv" aria-hidden="true"></span><span class="n">Haare + Bart färben</span><span class="d"></span><span class="p">50.–</span></li>
               </ul>
+              <p class="t-total nv" id="t-total" hidden><span>Total CHF</span><span class="d"></span><span id="t-total-v">0.–</span></p>
               <hr class="rule">
               <div class="t-foot">
                 <p class="big">Wir freuen uns auf Sie</p>
@@ -894,6 +923,7 @@ html body .gx-team,html body .gx-info{padding-top:40px;padding-bottom:40px}
             <div class="stub">
               <b class="pick-n" id="pick-n">Haarschnitt</b>
               <b class="pick-p" id="pick-p">28.–</b>
+              <a class="stub-call nv" id="stub-call" href="tel:+41713850303" aria-label="Anrufen: Haarschnitt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Anrufen</a>
             </div>
           </div>
         </div>
@@ -927,7 +957,7 @@ html body .gx-team,html body .gx-info{padding-top:40px;padding-bottom:40px}
         <div><span class="sc-of">von 5 auf Google</span><span class="sc-line"><span class="nw">231 Bewertungen</span> · <span class="nw">220 davon mit 5 Sternen</span></span></div>
       </div>
     </div>
-    <p class="topics"><b class="tp-l">Häufig gelobt:</b> <span>Freundlichkeit</span><span>Viele Stammkunden – seit Jahren</span><span>faire Preise</span></p>
+    <p class="topics"><b class="tp-l">Häufig gelobt:</b> <span>Freundlichkeit</span><span>Viele Stammkunden – seit Jahren</span><span>faire Preise</span><span class="tp-fast nv">Schnell dran</span></p>
     <ul class="vlist">
       <li><blockquote><p>«Sehr netter Coiffeur, habe rasch einen Termin bekommen. Freundlich, professionell und faire Preise – absolut empfehlenswert!»</p><footer>Zorana</footer></blockquote></li>
       <li><blockquote><p>«Bester Coiffeur weit herum! […] weiss genau was man will, da sitzt alles perfekt, dazu noch schnell und zu einem super Preis!»</p><footer>Daniel</footer></blockquote></li>
@@ -971,7 +1001,7 @@ html body .gx-team,html body .gx-info{padding-top:40px;padding-bottom:40px}
       <ul class="wk-info">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Herisauerstrasse&nbsp;22<br>9200&nbsp;Gossau</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><a href="tel:+41713850303">071 385 03 03</a></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 18v3M16 18v3"/><circle cx="8.5" cy="14.5" r=".6" fill="currentColor"/><circle cx="15.5" cy="14.5" r=".6" fill="currentColor"/></svg><span>Bus 151 · Postauto 727<br>Haltestelle Herisauerstrasse</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 18v3M16 18v3"/><circle cx="8.5" cy="14.5" r=".6" fill="currentColor"/><circle cx="15.5" cy="14.5" r=".6" fill="currentColor"/></svg><span>Bus 151 · Postauto 727<br>Haltestelle Herisauerstrasse<span class="wk-walk nv"><i aria-hidden="true"></i><b aria-hidden="true"></b><i class="b" aria-hidden="true"></i>ca. 1 Min. zu Fuss</span></span></li>
       </ul>
       <a class="btn wk-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=Herisauerstrasse+22,+9200+Gossau" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Route planen</a>
     </div>
@@ -1032,6 +1062,7 @@ html body .gx-team,html body .gx-info{padding-top:40px;padding-bottom:40px}
   var pr=document.getElementById('preise');
   var rm=false;try{rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
   function go(){if(pr.classList.contains('printing')||pr.classList.contains('printed'))return;
+    try{if(h.classList.contains('v-new')&&navigator.vibrate&&matchMedia('(pointer:coarse)').matches)navigator.vibrate([5,70,5,70,5,70,5,70,5,70,5]);}catch(e){}
     pr.classList.add('printing');
     setTimeout(function(){pr.classList.add('printed');pr.classList.remove('printing');},2650);}
   if(rm||!('IntersectionObserver' in window)){pr.classList.add('static');}
@@ -1045,7 +1076,7 @@ html body .gx-team,html body .gx-info{padding-top:40px;padding-bottom:40px}
   var ks=[].slice.call(document.querySelectorAll('[data-k]')),pickN=document.getElementById('pick-n'),pickP=document.getElementById('pick-p'),stub=document.querySelector('.stub');
   function mark(k,on){ks.forEach(function(e){if(e.getAttribute('data-k')===k)e.classList.toggle('on',on);});}
   function choose(k){var r=document.querySelector('.plist li[data-k="'+k+'"]');if(!r)return;
-    pickN.removeAttribute('data-full');pickN.textContent=r.querySelector('.n').getAttribute('data-full')||r.querySelector('.n').textContent;pickP.textContent=r.querySelector('.p').textContent;stub.classList.add('picked');}
+    pickN.removeAttribute('data-full');pickN.textContent=r.querySelector('.n').getAttribute('data-full')||r.querySelector('.n').textContent;pickP.textContent=r.querySelector('.p').textContent;stub.classList.add('picked');var sc=document.getElementById('stub-call');if(sc)sc.setAttribute('aria-label','Anrufen: '+pickN.textContent);}
   var canHover=!!(window.matchMedia&&matchMedia('(hover:hover)').matches),tapped=null;
   ks.forEach(function(e){var k=e.getAttribute('data-k');
     e.addEventListener('mouseenter',function(){if(canHover){mark(k,true);choose(k);}});
@@ -1098,6 +1129,17 @@ html body .gx-team,html body .gx-info{padding-top:40px;padding-bottom:40px}
   else{var io2=new IntersectionObserver(function(es){var j=0;es.forEach(function(e){if(e.isIntersecting){var x=e.target,im=x.querySelector('img'),dl=(j++)*0.18;
       im.style.transitionDelay=dl+'s';x.classList.add('in');io2.unobserve(x);setTimeout(function(){im.style.transitionDelay='';x.classList.add('done');},(dl+1.45)*1000);}});},{threshold:0.55});
     ph.forEach(function(p){io2.observe(p);});}
+})();
+</script>
+<script>
+(function(){var h=document.documentElement;
+  /* 1 Jetzt offen */
+  var st=document.getElementById('status'),tn=document.getElementById('t-now');if(st&&tn&&st.classList.contains('is-open'))tn.hidden=false;
+  /* 3 Mehrere Leistungen, Total; + fügt hinzu, − nimmt wieder weg */
+  var rows=[].slice.call(document.querySelectorAll('.plist li')),tt=document.getElementById('t-total'),tv=document.getElementById('t-total-v');
+  function total(){var sum=0,c=0;rows.forEach(function(r){if(r.classList.contains('sel')){c++;sum+=parseInt(r.querySelector('.p').textContent,10)||0;}});tt.hidden=c===0;tv.textContent=sum+'.–';}
+  function tog(r){if(!h.classList.contains('v-new'))return;r.classList.toggle('sel');r.setAttribute('aria-pressed',r.classList.contains('sel')?'true':'false');total();}
+  rows.forEach(function(r){r.addEventListener('click',function(){tog(r);});r.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tog(r);}});});
 })();
 </script>
 </body>
