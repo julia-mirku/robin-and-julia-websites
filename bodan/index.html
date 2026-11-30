@@ -545,7 +545,7 @@ footer .logo{width:86px;height:26px;color:var(--creme)}
     </div>
     <div class="tag-reihe">
       <figure class="stunde rise" style="margin:0"><img src="img/zmorge.webp" srcset="img/zmorge_600.webp 600w, img/zmorge.webp 1200w" sizes="(min-width:900px) 300px, 50vw" alt="Holztresen mit Kuchenvitrine" loading="lazy"><div><small>AB 08:00</small><b>Zmorge</b><p>Cappuccino und Gipfeli am Holztresen.</p></div></figure>
-      <figure class="stunde rise" style="margin:0"><img src="img/saal.webp" srcset="img/saal_600.webp 600w, img/saal.webp 1600w" sizes="(min-width:900px) 300px, 50vw" alt="Heller Saal mit Holzdecke" loading="lazy" style="object-position:30% 50%"><div><small>AB 11:30</small><b>Mittag</b><p>Ein Teller, ein Kaffee, Licht von der Bahnhofstrasse.</p></div></figure>
+      <figure class="stunde rise" style="margin:0"><img src="img/saal.webp" srcset="img/saal_600.webp 600w, img/saal.webp 1600w" sizes="(min-width:900px) 300px, 50vw" alt="Heller Saal mit Holzdecke" loading="lazy" style="object-position:30% 50%"><div><small>AB 11:30</small><b>Mittag</b><p>Ein Teller, ein Kaffee, Licht durch die grossen Fenster.</p></div></figure>
       <figure class="stunde rise" style="margin:0"><img src="img/sushi.webp" alt="Sushi-Rollen mit essbaren Blüten" loading="lazy" style="object-position:50% 45%"><div><small>AB 17:00</small><b>Abend</b><p>Sushi, Steaks und Pizza aus dem Ofen.</p></div></figure>
       <figure class="stunde rise" style="margin:0"><img src="img/bar.webp" srcset="img/bar_600.webp 600w, img/bar.webp 1000w" sizes="(min-width:900px) 300px, 50vw" alt="Barkeeper mixt einen Cocktail" loading="lazy" style="object-position:50% 35%"><div><small>BIS 01:00</small><b>Lounge</b><p>Cocktails, Whisky, Dart. Fr &amp; Sa bis 1 Uhr.</p></div></figure>
     </div>
@@ -649,7 +649,7 @@ footer .logo{width:86px;height:26px;color:var(--creme)}
     </div>
     <div class="abschied">
       <figure class="pk-vorn rise" data-big="img/terrasse.webp">
-        <img src="img/terrasse.webp" srcset="img/terrasse_m.webp 900w, img/terrasse.webp 1600w" sizes="(min-width:900px) 45vw, 100vw" alt="Die Terrasse des Bodan an der Bahnhofstrasse in Romanshorn" loading="lazy">
+        <img src="img/terrasse.webp" srcset="img/terrasse_m.webp 900w, img/terrasse.webp 1600w" sizes="(min-width:900px) 45vw, 100vw" alt="Die Terrasse des Bodan in Romanshorn" loading="lazy">
         <figcaption>Unsere Terrasse</figcaption>
       </figure>
       <article class="pk-hinten rise">
@@ -695,7 +695,7 @@ footer .logo{width:86px;height:26px;color:var(--creme)}
     </picture>
   </div>
   <div class="vorhang"></div>
-  <div class="eintritt"><b>Treten Sie ein.</b><span>Bahnhofstrasse 1 · Romanshorn</span></div>
+  <div class="eintritt"><b>Treten Sie ein.</b><span>Romanshorn</span></div>
 </template>
 <template id="tGemeinsam">
   <div class="schleier"></div>
@@ -870,7 +870,7 @@ function sterne(n){return '★★★★★'.slice(0,n)}
 karten.innerHTML=POST.map(function(p){
   return '<article class="pk"><div class="links"><p class="anrede">Liebes Bodan,</p><div class="text">'+p[3]+'</div><p class="gez">– '+p[0]+'</p></div>'+
    '<div class="rechts"><span class="mk"><div><b>'+sterne(p[2])+'</b>GOOGLE</div></span><span class="pm"><span>'+p[1].toUpperCase()+'</span><b>Romanshorn</b><span>8590</span></span>'+
-   '<span class="adr">Bodan<br>Bahnhofstrasse 1<br>8590 Romanshorn</span></div></article>';
+   '<span class="adr">Bodan<br>8590 Romanshorn</span></div></article>';
 }).join('');
 POST.forEach(function(_,i){var b=D.createElement('button');b.type='button';b.setAttribute('aria-label','Karte '+(i+1));b.dataset.i=i;punkte.appendChild(b)});
 function schritt(){var c=karten.querySelector('.pk');var g=parseFloat(getComputedStyle(karten).columnGap)||16;return c?c.getBoundingClientRect().width+g:300}
