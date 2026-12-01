@@ -681,6 +681,13 @@ html.kh .hseam:after{content:"";position:absolute;inset:0;pointer-events:none}
 html.kh .kswitch{background:rgba(251,245,232,.94);border-color:#E3A72F;box-shadow:0 10px 30px rgba(74,46,22,.25)}html.kh .kswitch .kslab{color:#6F604D}html.kh .kswitch button{color:#4A2E16}html.kh .kswitch button[aria-pressed="true"]{background:#4A2E16;color:#FBF5E8}
 @media (max-width:700px){.kswitch{left:12px;right:12px;transform:none;bottom:14px;border-radius:22px;padding:6px 6px 6px 14px}.kswitch .kslab{font-size:13px;max-width:none;flex:1}.kswitch button{padding:9px 14px;font-size:14px}}
 </style>
+<style>/* Юля 01.12: «Как на фейке, в смысле сырная корочка по бокам, вот эта темненькая» – nur dunkle Variante des ersten Bereichs: dunkle Käserinde links und rechts */
+.krinde{position:absolute;top:0;bottom:0;width:calc(100% * 124 / 2400);z-index:1;pointer-events:none;background-repeat:repeat-y;background-size:100% auto;display:none}
+.krinde-l{left:0;background-image:url(img/rinde_dunkel_links.webp)}
+.krinde-r{right:0;background-image:url(img/rinde_dunkel_rechts.webp)}
+html:not(.kh) .krinde{display:block}
+@media (max-width:700px){.krinde{width:18px}}
+</style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 </head>
 <body>
@@ -699,6 +706,7 @@ html.kh .kswitch{background:rgba(251,245,232,.94);border-color:#E3A72F;box-shado
 <!-- HERO: Käsekeller (Юля 28.11: Foto aus dem 2. Block nach oben) -->
 <section class="hero" id="hero">
   <div class="ph"><picture class="ph-dunkel"><source media="(max-aspect-ratio:3/4)" srcset="img/keller_anschnitt_hero_m.webp"><img src="img/keller_anschnitt_hero_l.webp" alt="Käsekeller mit einem angeschnittenen Laib" loading="lazy"></picture><picture class="ph-hell"><source media="(max-aspect-ratio:3/4)" srcset="img/keller_beige_hero2_m.webp"><img src="img/keller_beige_hero2_l.webp" alt="Heller Käsekeller mit einem angeschnittenen Laib"></picture></div>
+  <div class="krinde krinde-l" aria-hidden="true"></div><div class="krinde krinde-r" aria-hidden="true"></div>
   <div class="kswitch" role="group" aria-label="Erster Bereich: hell oder dunkel"><span class="kslab">Den ersten Bereich zeigen wir als Beispiel hell und dunkel.</span><button type="button" data-k="h" aria-pressed="true">Hell</button><button type="button" data-k="d" aria-pressed="false">Dunkel</button></div>
   <div class="shade"></div>
   <div class="hero-in"><div class="wrap">
