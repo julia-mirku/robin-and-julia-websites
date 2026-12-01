@@ -1785,7 +1785,11 @@ html body .about::before,html body .about::after,html body .crops::before,html b
     /* Computer: eine seitliche Trackpad-Geste = genau 1 Foto (Pruefung 29.11); senkrecht bleibt die Seite frei, Telefon unveraendert */
     var gLast=0;
     st.addEventListener("wheel",function(e){
-      if(innerWidth<900||Math.abs(e.deltaX)<=Math.abs(e.deltaY)){return;}
+      if(innerWidth<900){return;}
+      if(Math.abs(e.deltaX)<=Math.abs(e.deltaY)){
+        /* 01.12: Chromium haengt bei leicht schraegem Trackpad (dx klein, dy gross) an der Galerie fest -> Seite selbst scrollen, sofort (ohne smooth) */
+        if(e.deltaX!==0&&e.deltaY!==0){e.preventDefault();var u=e.deltaMode===1?16:(e.deltaMode===2?innerHeight:1);window.scrollBy({top:e.deltaY*u,left:0,behavior:"instant"});}
+        return;}
       e.preventDefault();var now=Date.now();
       if(now-gLast>350){st.scrollBy({left:(e.deltaX>0?1:-1)*step(),behavior:"smooth"});}
       gLast=now;
