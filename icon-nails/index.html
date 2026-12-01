@@ -4530,7 +4530,7 @@ if(document.documentElement.lang==='en')window.__konfLang('en');
 
 <script>/* 28.11 patch35 strip-wheel: diagonale Touchpad-Geste über horizontalen Leisten hält die Seite nicht fest */
 (()=>{const L=document.querySelectorAll('.strip');L.forEach(el=>el.addEventListener('wheel',e=>{if(e.ctrlKey)return;const k=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1,dy=e.deltaY*k,dx=e.deltaX*k;
-  if(Math.abs(dy)>Math.abs(dx)&&dx!==0){e.preventDefault();window.scrollBy(0,dy);el.scrollLeft+=dx}},{passive:false}))})();
+  if(Math.abs(dy)>Math.abs(dx)&&dx!==0){e.preventDefault();window.scrollBy({top:dy,behavior:'instant'});el.scrollBy({left:dx,behavior:'instant'})}},{passive:false}))})();
 </script>
 
 <script>/* 28.11 patch36 kundin: Linie-Gruppe in die French-Titelzeile */
