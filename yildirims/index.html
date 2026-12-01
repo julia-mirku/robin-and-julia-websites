@@ -1186,9 +1186,9 @@ Grosse Empfehlung!</blockquote><button type="button" class="mehr2" hidden><span 
       links.forEach(function(a,i){ a.classList.toggle('cur',i===cur); if(i===cur) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); }); }
     window.addEventListener('scroll',function(){ if(!tick){tick=true;requestAnimationFrame(spy)} },{passive:true}); spy();
   })();
-  // ---- Tüten-Reihe: schräges Wischen auf dem Touchpad bleibt nicht in der Reihe hängen – der senkrechte Anteil scrollt die Seite
-  (function(){var tt=$('tueten');if(!tt)return;tt.addEventListener('wheel',function(e){if(e.ctrlKey)return;var dx=e.deltaX,dy=e.deltaY;if(e.deltaMode===1){dx*=16;dy*=16}
-    if(Math.abs(dy)>Math.abs(dx)){e.preventDefault();window.scrollBy({top:dy,left:0,behavior:'instant'});if(dx)tt.scrollLeft+=dx}},{passive:false})})();
+  // ---- Tüten-Reihe: senkrechtes Rad gehört ganz dem Browser; nur schräges Wischen (senkrecht überwiegt) wird selbst verteilt, und nur wenn abbrechbar
+  (function(){var tt=$('tueten');if(!tt)return;tt.addEventListener('wheel',function(e){if(e.ctrlKey||!e.cancelable)return;var dx=e.deltaX,dy=e.deltaY;if(!dx||Math.abs(dy)<=Math.abs(dx))return;if(e.deltaMode===1){dx*=16;dy*=16}
+    e.preventDefault();window.scrollBy({top:dy,left:0,behavior:'instant'});tt.scrollLeft+=dx},{passive:false})})();
   // ---- Lichtstreif im Schriftzug nur, solange der erste Bildschirm sichtbar ist (spart Zeichnen beim Scrollen)
   (function(){var lg=document.querySelector('.hero .logo'),hero=document.querySelector('.hero');if(!lg||!hero||!window.IntersectionObserver)return;
     new IntersectionObserver(function(e){lg.classList.toggle('ruhe',!e[0].isIntersecting)}).observe(hero);})();
