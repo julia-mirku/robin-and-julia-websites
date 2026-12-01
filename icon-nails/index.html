@@ -1077,11 +1077,15 @@ html[data-drip="e"] .drips svg.shim .dr{fill:url(#lackGlG2)!important}
 @keyframes shimG{0%,100%{opacity:0}50%{opacity:.55}}
 @media (prefers-reduced-motion:reduce){.drips svg.shim{display:none}}
 .drips.reset .band,.drips.reset .dr{transition:none!important;transform:scaleY(0)!important}
+/* 01.12 Hinweis: Umzug auf die bestehende Adresse */
+.mk-hinweis .mk-adr{display:block;margin-top:2px}
+.mk-hinweis .mk-kurz{display:none}
+@media (max-width:600px){.mk-hinweis .mk-lang{display:none}.mk-hinweis .mk-kurz{display:block;margin-top:2px}.mk-hinweis .mk-adr:not(.mk-lang):not(.mk-kurz){display:block;margin-top:2px}}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 </head>
 <body>
-<div class="mk-hinweis" id="mkHinweis" data-en="Website draft by Julia &amp; Robin Mirku · preview only." data-jr onclick="if(!event.target.closest('a'))window.open('https://webstudio-mirku.ch/','_blank','noopener')">Website-Entwurf von <a class="jr-link" href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · nur zur Ansicht.</div>
+<div class="mk-hinweis" id="mkHinweis" data-en="Website draft by Julia &amp; Robin Mirku · preview only. <span class=&quot;mk-adr&quot;>Like this draft? If you already have a website, we can put it on your existing address – the link stays the same, only the look changes.</span>" data-jr onclick="if(!event.target.closest('a'))window.open('https://webstudio-mirku.ch/','_blank','noopener')">Website-Entwurf von <a class="jr-link" href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · nur zur Ansicht. <span class="mk-adr mk-lang">Gefällt Ihnen der Entwurf? Haben Sie schon eine Website, setzen wir ihn auf Wunsch auf Ihre bestehende Adresse – der Link bleibt gleich, nur das Aussehen ändert sich.</span><span class="mk-adr mk-kurz">Gefällt er Ihnen? Auf Wunsch setzen wir ihn auf Ihre bestehende Adresse – der Link bleibt, nur das Aussehen ändert sich.</span></div>
 
 <header class="top" id="top">
   <div class="wrap">
@@ -1494,7 +1498,7 @@ html[data-drip="e"] .drips svg.shim .dr{fill:url(#lackGlG2)!important}
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const H=document.documentElement;
 /* Regel 22: Hinweis-Band misst sich, verschwindet beim ersten Scroll */
-(()=>{const b=$('#mkHinweis');const setH=()=>{if(!H.classList.contains('nb-off'))H.style.setProperty('--nb',b.offsetHeight+'px')};setH();addEventListener('resize',setH);
+(()=>{const b=$('#mkHinweis');const setH=()=>{if(!H.classList.contains('nb-off'))H.style.setProperty('--nb',b.offsetHeight+'px')};setH();addEventListener('resize',setH);if(window.ResizeObserver)new ResizeObserver(setH).observe(b);
  const off=()=>{if(scrollY>8){H.classList.add('nb-off');removeEventListener('scroll',off)}};addEventListener('scroll',off,{passive:true});off()})();
 const top=$('#top');const onS=()=>top.classList.toggle('scrolled',scrollY>30);addEventListener('scroll',onS,{passive:true});onS();
 /* Menü Telefon */
