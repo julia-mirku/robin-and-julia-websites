@@ -635,6 +635,7 @@ main>section::before{-webkit-mask-image:linear-gradient(to bottom,transparent 0,
 .aura-bg .a1{width:1280px;height:1280px;right:-410px;top:-290px;background-image:url(https://julia-mirku.github.io/aura-nails-muster/img/aura_a1.webp)!important}
 .aura-bg .a2{width:880px;height:880px;right:70px;bottom:-370px;background-image:url(https://julia-mirku.github.io/aura-nails-muster/img/aura_a2.webp)!important}
 .aura-bg .a3{width:840px;height:840px;left:-390px;top:calc(20% - 230px);background-image:url(https://julia-mirku.github.io/aura-nails-muster/img/aura_a3.webp)!important}
+@media (max-width:620px){.entwurf-band{font-size:12px;line-height:1.4;padding:5px 12px}}
 </style>
 <style id="jr-link-css">[data-jr]{cursor:pointer;pointer-events:auto!important}.jr-link{color:inherit;font:inherit;text-decoration:none;cursor:pointer}.jr-link:hover,.jr-link:focus-visible{text-decoration:underline;text-underline-offset:2px}</style><script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 </head>
@@ -647,7 +648,7 @@ main>section::before{-webkit-mask-image:linear-gradient(to bottom,transparent 0,
   </defs>
 </svg>
 
-<div class="entwurf-band" id="entwurfBand" role="note" data-jr onclick="if(!event.target.closest('a'))window.open('https://webstudio-mirku.ch/','_blank','noopener')"><b>Website-Entwurf</b> von <a class="jr-link" href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a><i aria-hidden="true"></i>nur zur Ansicht – einige Links und Funktionen sind noch nicht aktiv.</div>
+<div class="entwurf-band" id="entwurfBand" role="note" data-jr onclick="if(!event.target.closest('a'))window.open('https://webstudio-mirku.ch/','_blank','noopener')"><b>Website-Entwurf</b> von <a class="jr-link" href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a><i aria-hidden="true"></i>nur zur Ansicht – einige Links und Funktionen sind noch nicht aktiv.<i aria-hidden="true"></i>Gefällt Ihnen der Entwurf? Haben Sie schon eine Website, setzen wir ihn auf Wunsch auf Ihre bestehende Adresse – der Link bleibt gleich, nur das Aussehen ändert sich.</div>
 <header class="top" id="top">
   <div class="wrap">
     <a href="#start" class="logo" aria-label="Aura Nail Salon – zum Seitenanfang"><b>Aura</b><small>NAIL SALON</small></a>
@@ -1097,5 +1098,6 @@ if(matchMedia('(hover:hover)').matches){
    sel.innerHTML=b.querySelector('span').innerHTML+' <small>· '+b.querySelector('small').textContent+(b.querySelector('small').textContent==='1'?' Set':' Sets')+'</small>';
    br.classList.remove('go');void br.getBoundingClientRect();br.classList.add('go')}))})();
 </script>
+<script>/* Höhe der Entwurf-Zeile nachmessen, wenn Schrift geladen / Breite ändert – nichts wird verdeckt */(()=>{const b=document.getElementById("entwurfBand"),h=document.documentElement;if(!b||!window.ResizeObserver)return;new ResizeObserver(()=>{if(!h.classList.contains("nb-off"))h.style.setProperty("--nb",b.offsetHeight+"px")}).observe(b)})();</script>
 </body>
 </html>
