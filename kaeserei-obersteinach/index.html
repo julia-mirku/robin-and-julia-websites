@@ -643,31 +643,6 @@ body:before{position:absolute!important;inset:0!important;z-index:-1;background:
 <style id="jr-link-css">[data-jr]{cursor:pointer;pointer-events:auto!important}.jr-link{color:inherit;font:inherit;text-decoration:none;cursor:pointer}.jr-link:hover,.jr-link:focus-visible{text-decoration:underline;text-underline-offset:2px}</style><style>/* Юля 26.11: «я про полосу с адресом и телефоном над блоком сыров» – Leiste weg; Höhe bleibt, Foto geht weich in den Hintergrund über (nichts verschiebt sich) */
 .hero-bar>.wrap{visibility:hidden}.hero-bar:before{display:none!important}.hero-bar .ftex{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 92%);mask-image:linear-gradient(180deg,transparent 0,#000 92%)}
 </style>
-<style>/* Юля 30.11: «красивой, бежевой, но не чёрной … не белой» + «сырный погреб … более светлый, чтобы … блок в сыроварне был первый светлый, а не темный. Плюс-минус такая же картинка …, но красивый светлый блок» */
-.hero{background:#E9D8B8;color:var(--ink)}
-.hero .shade{background:linear-gradient(90deg,rgba(251,245,232,.92) 0%,rgba(251,245,232,.72) 30%,rgba(251,245,232,0) 50%),linear-gradient(180deg,rgba(251,245,232,.6) 0%,rgba(251,245,232,0) 22%)!important}
-@media (max-aspect-ratio:3/4){.hero .shade{background:linear-gradient(180deg,rgba(251,245,232,.94) 0%,rgba(251,245,232,.8) 30%,rgba(251,245,232,.2) 50%,rgba(251,245,232,0) 60%)!important}}
-@media (max-aspect-ratio:3/2) and (min-aspect-ratio:3/4){.hero .shade{background:linear-gradient(180deg,rgba(251,245,232,.92) 0%,rgba(251,245,232,.76) 32%,rgba(251,245,232,0) 54%)!important}}
-.hero h1{color:var(--ink)}
-.hero h1 em{color:var(--red)}
-.hero .kick{color:var(--red)}
-.hero p.lead{color:var(--rind2)}
-.hero .btn-line{color:var(--rind2)}
-.hdr:not(.solid):before{background:linear-gradient(180deg,rgba(251,245,232,.7),rgba(251,245,232,.25) 75%,rgba(251,245,232,0))!important}
-.hdr:not(.solid){color:var(--ink)}
-.hdr:not(.solid) .brand span{color:var(--red)}
-.hdr:not(.solid) .nav a{color:var(--ink);text-shadow:none}
-.hdr:not(.solid) .nav a:after{background:var(--gold)}
-@media (hover:hover){.hdr:not(.solid) .nav a:hover{color:var(--ink)}}
-</style>
-<style>/* Юля 30.11: «верхний блок перешел в нижний … картинкой перетекал … натуралистично … по цвету» + «стол дорисовать справа, не обрубать» –
-   Hero-Foto unten bündig, darunter Higgsfield-Übergang ab exakt der Bild-Unterkante (Tisch mit Beinen, Boden wird zur Käse-Schnittfläche des Fon). Breite = angezeigte Bildbreite (JS). */
-.hero .ph img{object-position:50% 100%!important}
-.hseam{position:absolute;top:0;left:50%;transform:translateX(-50%);pointer-events:none;z-index:0;background:url(img/hero_uebergang2_l.webp) center top/100% 100% no-repeat;width:var(--sw,100%);height:var(--sh,33vw)}
-@media (max-aspect-ratio:3/4){.hseam{background-image:url(img/hero_uebergang2_m.webp);-webkit-mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.55) 9%,rgba(0,0,0,.12) 18%,transparent 30%);mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.55) 9%,rgba(0,0,0,.12) 18%,transparent 30%)}}
-.hseam:after{content:"";position:absolute;inset:0;pointer-events:none}
-@media (min-aspect-ratio:3/2){.hseam:after{background:linear-gradient(90deg,rgba(251,245,232,.92) 0%,rgba(251,245,232,.72) 30%,rgba(251,245,232,0) 50%);-webkit-mask-image:linear-gradient(180deg,#000 0,transparent 55%);mask-image:linear-gradient(180deg,#000 0,transparent 55%)}}
-</style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 </head>
 <body>
@@ -685,7 +660,7 @@ body:before{position:absolute!important;inset:0!important;z-index:-1;background:
 <main id="top">
 <!-- HERO: Käsekeller (Юля 28.11: Foto aus dem 2. Block nach oben) -->
 <section class="hero" id="hero">
-  <div class="ph"><picture><source media="(max-aspect-ratio:3/4)" srcset="img/keller_beige_hero_m.webp"><img src="img/keller_beige_hero_l.webp" alt="Käsekeller mit einem angeschnittenen Laib"></picture></div>
+  <div class="ph"><picture><source media="(max-aspect-ratio:3/4)" srcset="img/keller_anschnitt_hero_m.webp"><img src="img/keller_anschnitt_hero_l.webp" alt="Käsekeller mit einem angeschnittenen Laib"></picture></div>
   <div class="shade"></div>
   <div class="hero-in"><div class="wrap">
     <span class="kick h-line">Appenzeller-Käserei seit 1994 · Steinach SG</span>
@@ -703,7 +678,6 @@ body:before{position:absolute!important;inset:0!important;z-index:-1;background:
 
 <!-- MEDAILLEN über dem Käsekeller -->
 <section class="preise" id="preise">
-  <div class="hseam hseam-b" aria-hidden="true"></div>
   <div class="kbg" aria-hidden="true">
     <picture><source media="(max-aspect-ratio:3/4)" srcset="img/keller_ohne_messer_m.webp"><img class="cut" src="img/keller_ohne_messer_l.webp" alt="" loading="lazy"></picture>
     <div class="whole"><picture><source media="(max-aspect-ratio:3/4)" srcset="img/keller_laib_m.webp"><img src="img/keller_laib_l.webp" alt="" loading="lazy"></picture></div>
@@ -1068,9 +1042,5 @@ s();addEventListener('load',s);addEventListener('resize',s);if(document.fonts&&d
 /* JR 26.11 (Юля: «чтобы не перескакивало на другой блок»): beim Drehen/Breite ändern gleicher Block */
 (()=>{const secs=()=>[...document.querySelectorAll('main > section[id], footer')];let A=null,busy=false,lw=innerWidth;const off=()=>{const t=document.getElementById('hdr');return t?t.getBoundingClientRect().bottom:0};const merk=()=>{if(busy)return;if(scrollY<=2){A={top:1};return}const y=scrollY+off()+1;for(const s of secs()){const t=s.getBoundingClientRect().top+scrollY,h=s.offsetHeight;if(h&&y>=t&&y<t+h){A={s,r:(y-t)/Math.max(1,h)};return}}A=null};let q=0;addEventListener('scroll',()=>{if(!q){q=requestAnimationFrame(()=>{q=0;merk()})}},{passive:true});const hin=()=>{if(!A)return;if(A.top){const de=document.documentElement,sb=de.style.scrollBehavior;de.style.scrollBehavior='auto';scrollTo(0,0);de.style.scrollBehavior=sb;return}const t=A.s.getBoundingClientRect().top+scrollY,h=A.s.offsetHeight,de=document.documentElement,sb=de.style.scrollBehavior;de.style.scrollBehavior='auto';scrollTo(0,Math.max(0,t+A.r*h-off()-1));de.style.scrollBehavior=sb};const neu=()=>{if(innerWidth===lw)return;lw=innerWidth;busy=true;hin();requestAnimationFrame(()=>{hin();setTimeout(hin,150);setTimeout(()=>{hin();busy=false;merk()},450)})};addEventListener('resize',neu);addEventListener('orientationchange',()=>setTimeout(neu,60));merk()})();
 </script>
-<script>/* Übergang Hero→Preise: Streifen so breit wie das angezeigte Hero-Bild (cover), damit Tisch und Boden genau anschliessen */
-(function(){var h=document.getElementById('hero'),q=document.querySelector('.hseam');if(!h||!q)return;var mq=matchMedia('(max-aspect-ratio:3/4)');
-function f(){var ar=mq.matches?864/1536:2752/1536,W=h.clientWidth,H=h.clientHeight,w=Math.max(W,H*ar);q.style.setProperty('--sw',w+'px');q.style.setProperty('--sh',(w*922/(mq.matches?864:2752))+'px')}
-f();addEventListener('resize',f);addEventListener('load',f);if(window.ResizeObserver)new ResizeObserver(f).observe(h)})();</script>
 </body>
 </html>
