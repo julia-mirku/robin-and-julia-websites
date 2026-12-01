@@ -643,6 +643,7 @@ body:before{position:absolute!important;inset:0!important;z-index:-1;background:
 <style id="jr-link-css">[data-jr]{cursor:pointer;pointer-events:auto!important}.jr-link{color:inherit;font:inherit;text-decoration:none;cursor:pointer}.jr-link:hover,.jr-link:focus-visible{text-decoration:underline;text-underline-offset:2px}</style><style>/* Юля 26.11: «я про полосу с адресом и телефоном над блоком сыров» – Leiste weg; Höhe bleibt, Foto geht weich in den Hintergrund über (nichts verschiebt sich) */
 .hero-bar>.wrap{visibility:hidden}.hero-bar:before{display:none!important}.hero-bar .ftex{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 92%);mask-image:linear-gradient(180deg,transparent 0,#000 92%)}
 </style>
+<script>document.documentElement.classList.add('kh')/* Юля 01.12: «светлый фон первым, а темный фон вторым» */</script>
 <style>/* Юля 01.12: «Ставь там на этом блоке для них переключалку темный-светлый» – helle Version nur mit html.kh */
 /* Юля 30.11: «красивой, бежевой, но не чёрной … не белой» + «сырный погреб … более светлый, чтобы … блок в сыроварне был первый светлый, а не темный. Плюс-минус такая же картинка …, но красивый светлый блок» */
 html.kh .hero{background:#E9D8B8;color:var(--ink)}
@@ -672,10 +673,13 @@ html.kh .hseam:after{content:"";position:absolute;inset:0;pointer-events:none}
 <style>/* Umschalter Dunkel/Hell im ersten Block (Юля 01.12), Standard dunkel */
 .hseam{display:none}html.kh .hseam{display:block}
 .ph picture{display:contents}.ph .ph-hell{display:none}html.kh .ph .ph-dunkel{display:none}html.kh .ph .ph-hell{display:contents}
-.kswitch{position:absolute;right:clamp(16px,3vw,40px);bottom:clamp(16px,3vh,32px);z-index:4;display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(27,23,18,.72);box-shadow:0 8px 24px rgba(0,0,0,.25)}
-.kswitch button{border:0;cursor:pointer;border-radius:999px;padding:8px 14px;font:700 13px/1 var(--f-body,system-ui);letter-spacing:.03em;background:transparent;color:#F2C766}
+.kswitch{position:absolute;right:clamp(16px,3vw,44px);bottom:clamp(18px,4vh,40px);z-index:4;display:flex;align-items:center;gap:4px;padding:5px 5px 5px 16px;border-radius:999px;background:rgba(27,23,18,.82);border:1.5px solid rgba(242,199,102,.75);box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.kswitch .kslab{font:600 13px/1 var(--f-body,system-ui);color:rgba(251,245,232,.85);margin-right:8px;letter-spacing:.02em}
+.kswitch button{border:0;cursor:pointer;border-radius:999px;padding:10px 18px;font:700 15px/1 var(--f-body,system-ui);letter-spacing:.02em;background:transparent;color:#F2C766;transition:background-color .2s,color .2s}
 .kswitch button[aria-pressed="true"]{background:#F2C766;color:#2a1a08}
-html.kh .kswitch{background:rgba(251,245,232,.9);box-shadow:0 8px 24px rgba(74,46,22,.2)}html.kh .kswitch button{color:#4A2E16}html.kh .kswitch button[aria-pressed="true"]{background:#4A2E16;color:#FBF5E8}
+@media (hover:hover){.kswitch button[aria-pressed="false"]:hover{background:rgba(242,199,102,.18)}html.kh .kswitch button[aria-pressed="false"]:hover{background:rgba(227,167,47,.18)}}
+html.kh .kswitch{background:rgba(251,245,232,.94);border-color:#E3A72F;box-shadow:0 10px 30px rgba(74,46,22,.25)}html.kh .kswitch .kslab{color:#6F604D}html.kh .kswitch button{color:#4A2E16}html.kh .kswitch button[aria-pressed="true"]{background:#4A2E16;color:#FBF5E8}
+@media (max-width:700px){.kswitch{left:50%;right:auto;transform:translateX(-50%);bottom:16px}.kswitch button{padding:9px 16px;font-size:14px}}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 </head>
@@ -694,8 +698,8 @@ html.kh .kswitch{background:rgba(251,245,232,.9);box-shadow:0 8px 24px rgba(74,4
 <main id="top">
 <!-- HERO: Käsekeller (Юля 28.11: Foto aus dem 2. Block nach oben) -->
 <section class="hero" id="hero">
-  <div class="ph"><picture class="ph-dunkel"><source media="(max-aspect-ratio:3/4)" srcset="img/keller_anschnitt_hero_m.webp"><img src="img/keller_anschnitt_hero_l.webp" alt="Käsekeller mit einem angeschnittenen Laib"></picture><picture class="ph-hell"><source media="(max-aspect-ratio:3/4)" srcset="img/keller_beige_hero_m.webp"><img src="img/keller_beige_hero_l.webp" alt="Heller Käsekeller mit einem angeschnittenen Laib" loading="lazy"></picture></div>
-  <div class="kswitch" role="group" aria-label="Keller dunkel oder hell"><button type="button" data-k="d" aria-pressed="true">Dunkel</button><button type="button" data-k="h" aria-pressed="false">Hell</button></div>
+  <div class="ph"><picture class="ph-dunkel"><source media="(max-aspect-ratio:3/4)" srcset="img/keller_anschnitt_hero_m.webp"><img src="img/keller_anschnitt_hero_l.webp" alt="Käsekeller mit einem angeschnittenen Laib" loading="lazy"></picture><picture class="ph-hell"><source media="(max-aspect-ratio:3/4)" srcset="img/keller_beige_hero_m.webp"><img src="img/keller_beige_hero_l.webp" alt="Heller Käsekeller mit einem angeschnittenen Laib"></picture></div>
+  <div class="kswitch" role="group" aria-label="Hintergrund: Keller hell oder dunkel"><span class="kslab">Hintergrund</span><button type="button" data-k="h" aria-pressed="true">Hell</button><button type="button" data-k="d" aria-pressed="false">Dunkel</button></div>
   <div class="shade"></div>
   <div class="hero-in"><div class="wrap">
     <span class="kick h-line">Appenzeller-Käserei seit 1994 · Steinach SG</span>
