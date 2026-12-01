@@ -990,6 +990,10 @@ html body #bewertungen .haken{row-gap:22px}
   .ver-schalter{left:10px;bottom:10px;font-size:12px}
   .ver-schalter span{display:none}
 }
+
+/* Scroll-Prüfung 01.12 */
+.occ.f-offen{z-index:300}
+@media (hover:hover) and (pointer:fine){.rollt .autos{pointer-events:none}}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 </head>
@@ -1655,9 +1659,10 @@ svg.addEventListener('pointerdown',function(e){ if(!ausZeiger(e,true)) return; z
 svg.addEventListener('pointermove',function(e){ if(zieht) ausZeiger(e); });
 ['pointerup','pointercancel','lostpointercapture'].forEach(function(t){ svg.addEventListener(t,function(){ if(!zieht) return; zieht=false; svg.classList.remove('zieht'); anwenden(); }); });
 /* Auto zeigen: Nadel zeigt den Preis des Autos (nur mit Maus) */
+(function(){ var H=D.documentElement, rt=0; window.addEventListener('scroll',function(){ if(!rt) H.classList.add('rollt'); clearTimeout(rt); rt=setTimeout(function(){ rt=0; H.classList.remove('rollt'); },160); },{passive:true}); })();
 if(window.matchMedia('(hover:hover)').matches){
   AUTOS.forEach(function(a){ var k=karten[a.id];
-    k.addEventListener('mouseenter',function(){ if(zieht) return; k.classList.add('zeigt');
+    k.addEventListener('mouseenter',function(){ if(zieht || D.documentElement.classList.contains('rollt')) return; k.classList.add('zeigt');
       fahre(Math.min(a.p,MAX),420,function(){ zeige(Math.min(a.p,MAX),{k:(a.m+' '+a.t).toUpperCase(), w:chf(a.p), u:'CHF Kaufpreis'}); }); });
     k.addEventListener('mouseleave',function(){ k.classList.remove('zeigt'); if(zieht) return; fahre(F.preis,420); });
   });
@@ -1669,12 +1674,20 @@ if('IntersectionObserver' in window && !reduce){
   var ioS=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ ioS.disconnect(); setTimeout(function(){ zeige(0); fahre(F.preis,1100); },150);} }); },{threshold:.6});
   ioS.observe(svg);
 }
+/* Wischen ist kein Tippen: Karten-Link nur ohne Fingerbewegung */
+(function(){ var x0=0,y0=0,bew=false,tEnde=0;
+  D.addEventListener('touchstart',function(e){ var t=e.touches[0]; x0=t.clientX; y0=t.clientY; bew=e.touches.length>1; },{passive:true});
+  D.addEventListener('touchmove',function(e){ if(bew) return; var t=e.touches[0]; if(Math.abs(t.clientX-x0)>4||Math.abs(t.clientY-y0)>4) bew=true; },{passive:true});
+  D.addEventListener('touchend',function(e){ tEnde=Date.now(); var t=e.changedTouches&&e.changedTouches[0]; if(t && (Math.abs(t.clientX-x0)>4||Math.abs(t.clientY-y0)>4)) bew=true; },{passive:true});
+  D.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('.auto .ganz'); if(a && bew && Date.now()-tEnde<800){ e.preventDefault(); e.stopPropagation(); } },true);
+})();
 /* Telefon: Filter als Schublade */
 var huelle=D.getElementById('f-huelle'), oeffner=D.getElementById('f-oeffnen'), inst=D.getElementById('instrument'), mqD=window.matchMedia('(min-width:1021px)');
 function inertSetzen(){ var mob=!mqD.matches, auf=huelle.classList.contains('offen');
   if(mob && !auf){ inst.setAttribute('inert',''); inst.setAttribute('aria-hidden','true'); } else { inst.removeAttribute('inert'); inst.removeAttribute('aria-hidden'); }
   if(mob){ inst.setAttribute('role','dialog'); inst.setAttribute('aria-modal','true'); } else { inst.removeAttribute('role'); inst.removeAttribute('aria-modal'); } }
-function schublade(auf,fokusZurueck){ huelle.classList.toggle('offen',auf); oeffner.setAttribute('aria-expanded',auf?'true':'false'); D.documentElement.style.overflow=auf?'hidden':''; inertSetzen();
+var sbY=0, sbFest=false; function seiteFest(an){ var B=D.body, H=D.documentElement; if(an===sbFest) return; sbFest=an; if(an){ sbY=scrollY; B.style.position='fixed'; B.style.top=(-sbY)+'px'; B.style.left='0'; B.style.right='0'; B.style.width='100%'; } else { B.style.position=B.style.top=B.style.left=B.style.right=B.style.width=''; var sb=H.style.scrollBehavior; H.style.scrollBehavior='auto'; scrollTo(0,sbY); H.style.scrollBehavior=sb; } }
+function schublade(auf,fokusZurueck){ huelle.classList.toggle('offen',auf); D.getElementById('occasionen').classList.toggle('f-offen',auf); seiteFest(auf && !mqD.matches); oeffner.setAttribute('aria-expanded',auf?'true':'false'); D.documentElement.style.overflow=auf?'hidden':''; inertSetzen();
   if(auf) setTimeout(function(){ D.getElementById('f-zu').focus({preventScroll:true}); },60); else if(fokusZurueck!==false && !mqD.matches) oeffner.focus({preventScroll:true}); }
 oeffner.addEventListener('click',function(){ schublade(true); });
 D.getElementById('f-zu').addEventListener('click',function(){ schublade(false); });
