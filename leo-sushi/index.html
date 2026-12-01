@@ -798,13 +798,15 @@ footer.foot{background:url(img/leinen.png) 0 0/256px 256px,linear-gradient(180de
 .board li .n small{display:inline;margin-left:8px;font-size:.82em;opacity:.7;white-space:nowrap}
 .lcol .muster{margin-top:4px}
 @media (max-width:760px){.board li .n small{display:block;margin-left:0}}
+/* Entwurf-Leiste (Juli 01.12): Angebot, den Entwurf auf die bestehende Adresse zu setzen – auch auf dem Telefon ganz, mind. 12 px */
+@media (max-width:760px){.draftbar{font-size:12px;line-height:1.32;padding:6px 10px}}
 </style>
 <style id="jr-link-css">[data-jr]{cursor:pointer;pointer-events:auto!important}.jr-link{color:inherit;font:inherit;text-decoration:none;cursor:pointer}.jr-link:hover,.jr-link:focus-visible{text-decoration:underline;text-underline-offset:2px}</style><script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 </head>
 <body>
 
 <!-- ENTWURF-LEISTE (nur Leo, Kiku entfernt sie beim Bauen) -->
-<div class="draftbar" id="draftbar" role="note" data-jr onclick="if(!event.target.closest('a'))window.open('https://webstudio-mirku.ch/','_blank','noopener')">Website-Entwurf von <a class="jr-link" href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · nur zur Ansicht – einige Links und Funktionen sind noch nicht aktiv.</div>
+<div class="draftbar" id="draftbar" role="note" data-jr onclick="if(!event.target.closest('a'))window.open('https://webstudio-mirku.ch/','_blank','noopener')">Website-Entwurf von <a class="jr-link" href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · nur zur Ansicht – einige Links und Funktionen sind noch nicht aktiv. <span class="jr-more">Gefällt Ihnen der Entwurf? Haben Sie schon eine Website, setzen wir ihn auf Wunsch auf Ihre bestehende Adresse – der Link bleibt gleich, nur das Aussehen ändert sich.</span></div>
 <!-- /ENTWURF-LEISTE -->
 <header class="hdr" id="hdr">
   <div class="wrap">
@@ -1108,7 +1110,7 @@ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ================= Entwurf-Leiste: Hoehe messen, beim ersten Scrollen/Wischen/Taste weg ================= */
 (function(){ const b=document.getElementById("draftbar"), H=document.documentElement; if(!b) return;
-  const set=()=>{ if(!H.classList.contains("nb-off")) H.style.setProperty("--nb",b.offsetHeight+"px"); }; set(); addEventListener("resize",set);
+  const set=()=>{ if(!H.classList.contains("nb-off")) H.style.setProperty("--nb",b.offsetHeight+"px"); }; set(); addEventListener("resize",set); if(window.ResizeObserver) new ResizeObserver(set).observe(b);
   const off=()=>{ H.classList.add("nb-off"); H.style.setProperty("--nb","0px"); ["wheel","touchmove","scroll","keydown"].forEach(e=>removeEventListener(e,off)); };
   if(scrollY>10) off(); else ["wheel","touchmove","scroll","keydown"].forEach(e=>addEventListener(e,off,{passive:true}));
 })();
@@ -1522,7 +1524,8 @@ $$(".reveal,#moved").forEach(el=>io.observe(el));
   "Fr.":"CHF","≈ Fr.":"≈ CHF",
   "Folgen Sie uns – aktuelle News":"Follow us – latest news",
   "Vorheriges Foto":"Previous photo","Nächstes Foto":"Next photo",
-  "Unser":"Our","Salon":"Salon"
+  "Unser":"Our","Salon":"Salon",
+  "Gefällt Ihnen der Entwurf? Haben Sie schon eine Website, setzen wir ihn auf Wunsch auf Ihre bestehende Adresse – der Link bleibt gleich, nur das Aussehen ändert sich.":"Like this draft? If you already have a website, we can put it on your existing address – the link stays the same, only the look changes."
   };
   const ING={"Paprikapaste":"paprika paste","eingelegter Kürbis":"pickled pumpkin","eingelegter Rettich":"pickled radish","mariniertes Gemüse":"marinated vegetables","marinierter Bambus":"marinated bamboo shoots","Schweinefleisch (Chashu)":"pork (chashu)","Narutomaki (Fischkuchen)":"narutomaki (fish cake)",
 "1 Stück":"1 piece","5 Stück":"5 pieces","5 Calamari":"5 calamari","5 Crevetten":"5 prawns","8 Teigtaschen":"8 dumplings","Aal in Tempura":"tempura eel","Ajitama-Ei":"ajitama egg",
