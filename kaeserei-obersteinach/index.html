@@ -688,6 +688,9 @@ html.kh .kswitch{background:rgba(251,245,232,.94);border-color:#E3A72F;box-shado
 html:not(.kh) .krinde{display:block}
 @media (max-width:700px){.krinde{width:18px}}
 </style>
+<style>/* Prüfer Scroll 01.12 (Regel 28.11 «скролл не перехватывать»): Käse-Regler – senkrechter Wisch vom Regler scrollt die Seite */
+.harp{touch-action:pan-y!important}
+</style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 </head>
 <body>
@@ -1096,5 +1099,7 @@ function f(){var ar=mq.matches?864/1536:2752/1536,W=h.clientWidth,H=h.clientHeig
 f();addEventListener('resize',f);addEventListener('load',f);if(window.ResizeObserver)new ResizeObserver(f).observe(h)})();</script>
 <script>/* Umschalter Dunkel/Hell (Юля 01.12), Standard dunkel */
 (function(){var H=document.documentElement,bs=document.querySelectorAll('.kswitch button');bs.forEach(function(b){b.addEventListener('click',function(){var h=b.dataset.k==='h';H.classList.toggle('kh',h);bs.forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});dispatchEvent(new Event('resize'))})})})();</script>
+<script>/* Prüfer Scroll 01.12: Bewertungs-Band – nur waagrechte Gesten blättern das Band, senkrechter Anteil (|dY|>|dX|) geht immer an die Seite */
+(function(){var r=document.getElementById('rail');if(!r)return;r.addEventListener('wheel',function(e){if(e.ctrlKey)return;var dx=e.deltaX,dy=e.deltaY;if(Math.abs(dy)<=Math.abs(dx))return;e.preventDefault();var k=e.deltaMode===1?16:(e.deltaMode===2?innerHeight:1);window.scrollBy({top:dy*k,left:0,behavior:'instant'})},{passive:false})})();</script>
 </body>
 </html>
