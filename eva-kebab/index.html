@@ -575,6 +575,9 @@ $$('.shot',rail).forEach(s=>s.addEventListener('click',()=>{const im=$('img',s);
 lb.addEventListener('click',closeLb); addEventListener('keydown',e=>{if(e.key==='Escape')closeLb();});
 lb.addEventListener('wheel',closeLb,{passive:true}); lb.addEventListener('touchmove',closeLb,{passive:true});
 
+/* schraeg-02-12: Rad/Touchpad schräg über der Kategorien-Reihe (Telefonbreite) = die Seite scrollt */
+document.querySelectorAll('.tabs').forEach(el=>el.addEventListener('wheel',e=>{const k=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;if(e.ctrlKey||e.deltaX===0||Math.abs(e.deltaY)<Math.abs(e.deltaX))return;e.preventDefault();window.scrollBy(0,e.deltaY*k);},{passive:false}));
+
 /* ---------- Bewertungen: je eine ---------- */
 const qt=$('#qtrack'), qs=$$('.q',qt), qd=$('#qdots');
 qs.forEach((_,i)=>{const b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label','Bewertung '+(i+1)); b.addEventListener('click',()=>qt.scrollTo({left:i*qt.clientWidth,behavior:'smooth'})); qd.appendChild(b);});
