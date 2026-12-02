@@ -1099,5 +1099,6 @@ if(matchMedia('(hover:hover)').matches){
    br.classList.remove('go');void br.getBoundingClientRect();br.classList.add('go')}))})();
 </script>
 <script>/* Höhe der Entwurf-Zeile nachmessen, wenn Schrift geladen / Breite ändert – nichts wird verdeckt */(()=>{const b=document.getElementById("entwurfBand"),h=document.documentElement;if(!b||!window.ResizeObserver)return;new ResizeObserver(()=>{if(!h.classList.contains("nb-off"))h.style.setProperty("--nb",b.offsetHeight+"px")}).observe(b)})();</script>
+<script>/* schraeg-02-12: Rad/Touchpad schräg über der Formen-Reihe (Telefonbreite) = die Seite scrollt */document.querySelectorAll('.fb-menu').forEach(function(el){el.addEventListener('wheel',function(e){var k=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;if(e.ctrlKey||e.deltaX===0||Math.abs(e.deltaY)<Math.abs(e.deltaX))return;e.preventDefault();window.scrollBy(0,e.deltaY*k);},{passive:false});});</script>
 </body>
 </html>
