@@ -1252,5 +1252,6 @@ Grosse Empfehlung!</blockquote><button type="button" class="mehr2" hidden><span 
   initDual(); buildDays(); setStatus(); setPlate(false); apply(); check();
 })();
 </script>
+<script>/* schraeg-02-12: Rad/Touchpad schräg über der Menü-Reiter (Telefonbreite) = die Seite scrollt */document.querySelectorAll('#mtabs').forEach(function(el){el.addEventListener('wheel',function(e){var k=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;if(e.ctrlKey||e.deltaX===0||Math.abs(e.deltaY)<Math.abs(e.deltaX))return;e.preventDefault();window.scrollBy(0,e.deltaY*k);},{passive:false});});</script>
 </body>
 </html>
