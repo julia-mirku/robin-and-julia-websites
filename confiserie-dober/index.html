@@ -48,6 +48,8 @@ section{padding:34px 0;scroll-margin-top:70px}
 /* Entwurf-Hinweis */
 .draft{background:var(--kakao);color:#EADFD2;font-size:13px;text-align:center;padding:7px 16px;line-height:1.35}
 .draft b{color:#F6C3D9;font-weight:600}
+/* Julia 01.12: Umzug auf die bestehende Adresse – eigene Zeile, auch am Telefon der volle Satz */
+.draft .uz{display:block}
 
 /* Header */
 header.top{position:sticky;top:0;z-index:50;background:var(--creme);box-shadow:0 1px 0 rgba(58,37,34,.06)}
@@ -667,7 +669,7 @@ a[href^="mailto:"]{white-space:nowrap}
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 </head>
 <body>
-<div class="draft" id="draft" data-jr onclick="if(!event.target.closest('a'))window.open('https://webstudio-mirku.ch/','_blank','noopener')">Website-Entwurf von <b><a class="jr-link" href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b> · nur zur Ansicht.</div>
+<div class="draft" id="draft" data-jr onclick="if(!event.target.closest('a'))window.open('https://webstudio-mirku.ch/','_blank','noopener')">Website-Entwurf von <b><a class="jr-link" href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b> · nur zur Ansicht. <span class="uz">Gefällt Ihnen der Entwurf? Haben Sie schon eine Website, setzen wir ihn auf Wunsch auf Ihre bestehende Adresse – der Link bleibt gleich, nur das Aussehen ändert sich.</span></div>
 
 <header class="top">
   <div class="wrap">
@@ -1096,6 +1098,8 @@ const sl=document.getElementById('stimmenListe'),sn=document.getElementById('sNa
 [...sl.children].forEach(()=>sn.appendChild(document.createElement('i')));
 function sDot(){const c=[...sl.children];const x=sl.scrollLeft+sl.clientWidth/2;let k=0,b=1e9;c.forEach((e,i)=>{const m=e.offsetLeft+e.offsetWidth/2-sl.offsetLeft;const d=Math.abs(m-x);if(d<b){b=d;k=i}});[...sn.children].forEach((e,i)=>e.classList.toggle('on',i===k))}
 sl.addEventListener('scroll',()=>requestAnimationFrame(sDot),{passive:true});sDot();
+/* 02.12 Prokrutka: schräg über der Stimmen-Reihe (senkrecht überwiegt) scrollt die Seite – Safari hielt sie sonst fest */
+sl.addEventListener('wheel',e=>{if(e.ctrlKey||!e.cancelable||sl.scrollWidth<=sl.clientWidth+1)return;let dx=e.deltaX,dy=e.deltaY;if(!dx||Math.abs(dy)<=Math.abs(dx))return;if(e.deltaMode===1)dy*=16;e.preventDefault();window.scrollBy({top:dy,left:0,behavior:'instant'})},{passive:false});
 
 /* Karte (OSM) erst bei Sicht laden */
 const kb=document.getElementById('karteBox');let kl=false;
