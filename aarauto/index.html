@@ -997,6 +997,18 @@ html body #bewertungen .haken{row-gap:22px}
 
 /* Hinweis-Leiste: Satz zur bestehenden Adresse (01.12) */
 @media (max-width:600px){.mk-hinweis{font-size:12px;line-height:1.35;padding:6px 10px;max-height:170px}.mk-lang{display:block;margin-top:3px}}
+/* 04.12: Jalousie über dem ersten Block – wie Kalvaro: Scrollen hebt nur sie, die Seite steht, danach läuft die Seite normal */
+.start-vorhang{position:absolute;left:0;right:0;top:0;height:min(100%,calc(100svh - var(--mkh,0px)));z-index:30;pointer-events:auto;
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.35),transparent 5%,transparent 95%,rgba(0,0,0,.35)),
+    repeating-linear-gradient(180deg,#4a4e54 0 3px,#3a3d42 3px 30px,#2b2e32 30px 34px,#55595f 34px 35px);
+  border-left:10px solid var(--orange);border-right:10px solid var(--orange);will-change:transform}
+.start-vorhang::after{content:"";position:absolute;left:0;right:0;bottom:0;height:44px;background:linear-gradient(#2a2c30,#1b1c1f);border-top:2px solid #5a5e64}
+.start-vorhang b{position:absolute;bottom:15px;left:50%;width:140px;height:12px;margin-left:-70px;border-radius:6px;background:#8b9097;box-shadow:inset 0 -2px 0 rgba(0,0,0,.35);z-index:1}
+.start-vorhang.offen{pointer-events:none;visibility:hidden}
+.no-js .start-vorhang{display:none}
+@media (max-width:860px){.start-vorhang{border-width:0 5px}}
+@media (prefers-reduced-motion:reduce){.start-vorhang{display:none}}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 </head>
@@ -1024,6 +1036,7 @@ html body #bewertungen .haken{row-gap:22px}
 <!-- ============ START (neu) ============ -->
 <section class="start" id="start" aria-label="Aarauto – Karadeniz">
 <div class="va va3"><div class="vb3-wrap"><div class="vb3-kopf"><div><div class="vb-logo">aarauto<span>Karadeniz · Aarau</span></div><h1>Occasionen mit <em>ehrlicher Beratung.</em></h1></div><div class="vb3-rechts"><p class="vb-lead">Talha Karadeniz verkauft gepflegte Occasionen und betreut Ihr Auto in der eigenen Werkstatt.</p><div class="vb-knoepfe"><a class="vb-btn vb-voll" href="tel:+41798992269"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>079 899 22 69</a><a class="vb-btn vb-rand" href="#occasionen">12 Occasionen ansehen</a></div><div class="vb-fakten "><a href="#bewertungen"><b>5,0</b> <span class="sterne">★★★★★</span> 271 Google-Bewertungen</a><a href="#zeiten"><span class="status" id="status-v3"><i></i><span>Öffnungszeiten</span></span></a></div></div></div><div class="vb3-kacheln"><a class="vb3-k vb3-k1" href="#occasionen"><img src="img/vb_mercedes_q.jpg" alt="Schwarzer Mercedes-AMG GLB vor den roten Toren"><span><b>Occasionen</b><small>12 Autos auf dem Platz</small></span><i>→</i></a><a class="vb3-k vb3-k2" href="#band"><img src="img/v2_halle.jpg" alt="Showroom von Aarauto mit Occasionen auf dem Parkett"><span><b>Showroom</b><small>Bei uns in Aarau</small></span><i>→</i></a><a class="vb3-k vb3-k3" href="#bewertungen"><img src="img/halle_9.jpg" alt="Blauer Škoda mit roter Schleife im Showroom"><span><b>Übergabe</b><small>mit roter Schleife</small></span><i>→</i></a><a class="vb3-k vb3-k4" href="#werkstatt"><img src="img/werkstatt.jpg" alt="Werkstatt von Aarauto mit Hebebühne"><span><b>Werkstatt</b><small>Service & Reparaturen</small></span><i>→</i></a></div></div></div>
+<div class="vorhang start-vorhang" id="start-vorhang" aria-hidden="true"><b></b></div>
 </section>
 <div class="tor-lauf">
 <section class="hero" aria-label="Aarauto">
@@ -1399,10 +1412,10 @@ var _anT=0; window.addEventListener('scroll',function(){ if(_anT) return; _anT=r
 /* ---------- Tor auf ---------- */
 var tor=D.getElementById('tor'), himg=D.getElementById('hero-img');
 /* 23.11: Tor öffnet sich nur durch Scrollen; Autos wechseln nur per Pfeil, Punkt oder Wischen quer */
-var lam=D.getElementById('vorhang'), laufWeg=D.getElementById('lauf-weg'), torDias=tor.querySelector('.dias');
+var lam=D.getElementById(ERST==='neu'?'start-vorhang':'vorhang'), laufWeg=D.getElementById('lauf-weg'), torDias=ERST==='neu'?D.querySelector('#start .va3'):tor.querySelector('.dias');   /* 04.12: im neuen Modus hebt sich die Jalousie über dem ersten Block (wie Kalvaro) */
 /* 23.11 (4): Solange das Tor nicht ganz offen ist, steht die Seite still. Rad, Trackpad und Finger heben nur das Tor;
    der Rest der Geste (Trägheit) wird geschluckt. Danach scrollt die Seite normal, beginnend mit dem Auto. */
-var torG=(reduce||ERST==='neu')?1:0, torZu=!(reduce||ERST==='neu'), nachlauf=false, wLetzt=0, offenZeit=0, animT=0, fZiehen=false, fY=0, fSperre=false;
+var torG=reduce?1:0, torZu=!reduce, nachlauf=false, wLetzt=0, offenZeit=0, animT=0, fZiehen=false, fY=0, fSperre=false;
 function jetzt(){ return (window.performance&&performance.now)?performance.now():Date.now(); }
 function torSetz(){
   var p=torG, e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
@@ -1410,6 +1423,7 @@ function torSetz(){
   torDias.style.transform='scale('+(1.06-.06*e).toFixed(4)+')';
   torDias.style.filter='brightness('+(.45+.55*e).toFixed(3)+') saturate('+(.8+.2*e).toFixed(3)+')';
   tor.classList.toggle('auf',p>=1); lam.classList.toggle('offen',p>=1);
+  if(p>=1 && ERST==='neu'){ torDias.style.transform=''; torDias.style.filter=''; }
 }
 function torAuf(){ torG=1; torZu=false; offenZeit=jetzt(); nachlauf=true; wLetzt=offenZeit; torSetz(); }   /* jede Öffnung (auch Einrasten) schluckt den Rest derselben Geste */
 function torNach(d){ if(!torZu) return; lam.classList.add('beruehrt'); cancelAnimationFrame(animT); torG=Math.min(1,Math.max(0,torG+d)); if(torG>=1){ torAuf(); nachlauf=true; wLetzt=jetzt(); } else torSetz(); }
@@ -1419,7 +1433,7 @@ function torZiel(){ /* Geste zu Ende: ab einem Drittel fährt das Tor von selbst
   (function schritt(){ var k=Math.min(1,(jetzt()-t0)/420); torG=von+(1-von)*(1-Math.pow(1-k,3)); if(k>=1){ torAuf(); return; } torSetz(); animT=requestAnimationFrame(schritt); })();
 }
 var radT=0;
-if(ERST!=='neu') window.addEventListener('wheel',function(e){
+window.addEventListener('wheel',function(e){
   if(e.ctrlKey) return;
   var t=jetzt();
   if(torZu){
@@ -1430,12 +1444,11 @@ if(ERST!=='neu') window.addEventListener('wheel',function(e){
     return;
   }
   if(nachlauf){
-    if(t-wLetzt<400 && t-offenZeit<3000){ e.preventDefault(); wLetzt=t; return; }
     nachlauf=false;
   }
 },{passive:false});
 window.addEventListener('touchstart',function(e){ fSperre=false; if(torZu && e.touches.length===1){ fZiehen=true; fY=e.touches[0].clientY; } },{passive:true});
-if(ERST!=='neu') window.addEventListener('touchmove',function(e){
+window.addEventListener('touchmove',function(e){
   if(torZu){ e.preventDefault(); if(fZiehen && e.touches.length===1){ var y=e.touches[0].clientY; torNach((fY-y)/(innerHeight*.6)); fY=y; if(!torZu) fSperre=true; } return; }
   if(fSperre) e.preventDefault();   /* der Finger, der das Tor geöffnet hat, schiebt die Seite nicht weiter */
 },{passive:false});
