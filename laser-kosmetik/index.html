@@ -1057,7 +1057,17 @@ footer{padding:18px 0 30px}
   addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on')});
 })();
 </script>
-<style id="rosa-hover">
+<style id="rosa-hover">html.rosa body .row.act:not(#zz) h3,html.rosa body .row:focus-visible:not(#zz) h3{color:#2A2420}
+html.rosa body .row.act:not(#zz) .no{color:#B7776A}
+@media (hover:hover){html.rosa body .row:hover:not(#zz) h3,html.rosa body .row:hover:not(#zz) .pr b,html.rosa body .pi:hover:not(#zz) b,html.rosa body .pi:hover:not(#zz) span{color:#2A2420}}
+html.rosa body .row:not(#zz),html.rosa body .pi:not(#zz){overflow:hidden;position:relative}
+html.rosa body .row:not(#zz)::before,html.rosa body .pi:not(#zz)::before{content:"";position:absolute;top:0;bottom:0;left:-40%;width:35%;pointer-events:none;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.75),rgba(255,255,255,0));transform:skewX(-18deg);opacity:0}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){html.rosa body .row:hover:not(#zz)::before,html.rosa body .pi:hover:not(#zz)::before{animation:rosaSheen .9s ease-out 1}
+html.rosa body .btn-gold:not(#zz){position:relative;overflow:hidden}
+html.rosa body .btn-gold:not(#zz)::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;pointer-events:none;background:linear-gradient(100deg,rgba(246,232,226,0),rgba(246,232,226,.45),rgba(246,232,226,0));transform:skewX(-18deg)}
+html.rosa body .btn-gold:hover:not(#zz)::after{animation:rosaSheen 1s ease-out 1}}
+@keyframes rosaSheen{0%{left:-40%;opacity:0}20%{opacity:1}100%{left:120%;opacity:0}}
+
 html.rosa body .row.act:not(#zz),html.rosa body .row:focus-visible:not(#zz){background:linear-gradient(90deg,#F6E8E2,rgba(246,232,226,0))}
 @media (hover:hover){html.rosa body .row:hover:not(#zz){background:linear-gradient(90deg,#F6E8E2,rgba(246,232,226,0))}
 html.rosa body .pi:hover:not(#zz){background:#F6E8E2}
