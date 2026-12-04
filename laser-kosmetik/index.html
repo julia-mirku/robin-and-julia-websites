@@ -1057,5 +1057,17 @@ footer{padding:18px 0 30px}
   addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on')});
 })();
 </script>
+<style id="rosa-hover">
+html.rosa body .row.act:not(#zz),html.rosa body .row:focus-visible:not(#zz){background:linear-gradient(90deg,#F6E8E2,rgba(246,232,226,0))}
+@media (hover:hover){html.rosa body .row:hover:not(#zz){background:linear-gradient(90deg,#F6E8E2,rgba(246,232,226,0))}
+html.rosa body .pi:hover:not(#zz){background:#F6E8E2}
+html.rosa body .pi:hover:not(#zz) i{border-bottom-color:#EFD9D0}
+html.rosa body .tabs .tab:not([aria-selected="true"]):hover:not(#zz){background:#F6E8E2}}
+#rosa-sw{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;border-radius:0 10px 10px 0;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.25);font:600 12.5px/1 var(--sans,system-ui)}
+#rosa-sw button{border:0;cursor:pointer;padding:12px 8px;writing-mode:vertical-rl;transform:rotate(180deg);background:#FBF6EC;color:#2A2420;font:inherit}
+#rosa-sw button[aria-pressed="true"]{background:#2A2420;color:#F6E8E2}
+</style>
+<div id="rosa-sw" role="group" aria-label="Old / New"><button type="button" data-v="old" aria-pressed="false">Old</button><button type="button" data-v="new" aria-pressed="true">New</button></div>
+<script>(function(){var h=document.documentElement;h.classList.add('rosa');document.querySelectorAll('#rosa-sw button').forEach(function(b){b.addEventListener('click',function(){var n=b.dataset.v==='new';h.classList.toggle('rosa',n);document.querySelectorAll('#rosa-sw button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})})})})();</script>
 </body>
 </html>
