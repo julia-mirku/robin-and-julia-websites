@@ -1124,8 +1124,8 @@ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 })();
 
 /* ================= Licht an (Seite steht, bis das Licht ganz an ist) ================= */
-/* Sobald das Licht 100 % ist: Sperre sofort weg. Nur 650 ms ab diesem Moment wird
-   der Schwung geschluckt (zeitbasiert, nicht verlaengert, ohne Timer/rAF-Abhaengigkeit). */
+/* Sobald das Licht ganz an ist: Sperre sofort weg, die naechste Bewegung scrollt direkt weiter
+   (Julia 04.12: «закончилась анимация, все, и следующее уже идет»). */
 (function(){
   const hero=$("#hero"), cord=$("#cord"), html=document.documentElement, now=()=>performance.now();
   let p=0,target=0,done=false,doneAt=0,tFull=0,raf=0,extra=0,pass=false;
@@ -1134,11 +1134,11 @@ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
   function finish(){ if(done) return; done=true; doneAt=now(); p=1; set(1); cancelAnimationFrame(raf); raf=0;
     hero.classList.remove("off"); cord.tabIndex=-1; html.classList.remove("locked");
     setTimeout(()=>{ L.forEach(([t,f,o])=>removeEventListener(t,f,o)); L.length=0; },700); }
-  const check=()=>{ if(!done && target>=1 && tFull && (p>=0.99 || now()-tFull>900)) finish(); };
+  const check=()=>{ if(!done && target>=1 && tFull && (p>=0.97 || now()-tFull>900)) finish(); };
   function loop(){ raf=0; if(done) return; p+=(target-p)*0.085; if(Math.abs(target-p)<0.002) p=target; set(p); check(); if(!done) raf=requestAnimationFrame(loop); }
   const go=()=>{ if(!raf && !done) raf=requestAnimationFrame(loop); };
   const push=d=>{ if(target>=1&&d>0) extra+=d; target=Math.max(0,Math.min(1,target+d)); if(target>.985) target=1; if(target>=1 && !tFull){ tFull=now(); setTimeout(check,950); } go(); check(); };
-  const swallow=e=>{ if(done){ if(!pass && now()-doneAt<650) e.preventDefault(); return true; } e.preventDefault(); return false; };
+  const swallow=e=>{ if(done) return true; e.preventDefault(); return false; };
   if(reduce || scrollY>10 || location.hash){ target=1; p=1; set(1); done=true; hero.classList.remove("off"); return; }
   html.classList.add("locked"); scrollTo(0,0);
   /* Ohne overflow:hidden – Bildlaufleiste bleibt sichtbar, Breite aendert sich nie. Ziehen an der Leiste wird zurueckgesetzt. */
