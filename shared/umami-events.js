@@ -5,7 +5,7 @@
   window.__wsEvents = 1;
 
   // Scrolltiefe und Verweildauer: erst einschalten, wenn freigegeben
-  var SCROLL = false, TIME = false;
+  var SCROLL = true, TIME = true;
 
   var path = location.pathname;
   var seg = path.split('/').filter(Boolean);
