@@ -1135,8 +1135,11 @@ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
     hero.classList.remove("off"); cord.tabIndex=-1; html.classList.remove("locked");
     setTimeout(()=>{ L.forEach(([t,f,o])=>removeEventListener(t,f,o)); L.length=0; },700); }
   const check=()=>{ if(!done && target>=1 && tFull && (p>=0.97 || now()-tFull>900)) finish(); };
-  function loop(){ raf=0; if(done) return; p+=(target-p)*0.085; if(Math.abs(target-p)<0.002) p=target; set(p); check(); if(!done) raf=requestAnimationFrame(loop); }
-  const go=()=>{ if(!raf && !done) raf=requestAnimationFrame(loop); };
+  function loop(){ raf=0; p+=(target-p)*(done?0.16:0.085); if(Math.abs(target-p)<0.002) p=target; set(p); if(!done) check(); if(p<target) raf=requestAnimationFrame(loop); }
+  const go=()=>{ if(!raf) raf=requestAnimationFrame(loop); };
+  /* Juli 04.12 «у Лео 3 прокрутки, а у них одна»: ein Radklick nach unten – Licht geht an (kurze Animation laeuft weiter), die Seite ist sofort frei, der naechste Klick scrollt */
+  const soft=()=>{ if(done) return; target=1; done=true; pass=true; doneAt=now(); hero.classList.remove("off"); cord.tabIndex=-1; html.classList.remove("locked");
+    setTimeout(()=>{ L.forEach(([t,f,o])=>removeEventListener(t,f,o)); L.length=0; },700); go(); };
   const push=d=>{ if(target>=1&&d>0) extra+=d; target=Math.max(0,Math.min(1,target+d)); if(target>.985) target=1; if(target>=1 && !tFull){ tFull=now(); setTimeout(check,950); } go(); check(); };
   const swallow=e=>{ if(done) return true; e.preventDefault(); return false; };
   if(reduce || scrollY>10 || location.hash){ target=1; p=1; set(1); done=true; hero.classList.remove("off"); return; }
@@ -1144,7 +1147,7 @@ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
   /* Ohne overflow:hidden – Bildlaufleiste bleibt sichtbar, Breite aendert sich nie. Ziehen an der Leiste wird zurueckgesetzt. */
   on("scroll",()=>{ if(!done && scrollY>0) scrollTo(0,0); },{passive:true});
   on("wheel",e=>{ if(swallow(e)) return;
-    const dy=e.deltaMode===1?e.deltaY*32:e.deltaMode===2?e.deltaY*600:e.deltaY; push(Math.max(-.34,Math.min(.34,dy/700)));
+    const dy=e.deltaMode===1?e.deltaY*32:e.deltaMode===2?e.deltaY*600:e.deltaY; if(dy>0){ soft(); return; } push(Math.max(-.34,Math.min(.34,dy/700)));
     /* kraeftiges Weiterdrehen nach vollem Licht: sofort fertig, der Rest der Bewegung scrollt die Seite weiter */
     if(!done && extra>.15){ pass=true; const rest=extra*700; finish(); requestAnimationFrame(()=>scrollBy(0,rest)); } },{passive:false});
   let ty=null;
