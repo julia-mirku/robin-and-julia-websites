@@ -1860,5 +1860,12 @@ korbZeigen();
 </script>
 <style id="rollt-02-12">@media (hover:hover){html.rollt .gericht.live:not(.halt):hover{transform:none;box-shadow:none;background:var(--weiss)}html.rollt .gericht.star.live:not(.halt):hover{background:var(--papier)}html.rollt .gericht.live:not(.halt):hover .mini .schicht:not(:first-child){margin-top:var(--zug,-3px)}}@media (hover:hover){.gericht.live.halt{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 8px 0 var(--grill);background:#FFF1CF}.gericht.live.halt .mini .schicht:not(:first-child){margin-top:4px}}</style>
 <script>/* 02.12: Safari – nach dem Scrollen bleibt der Hover der Menükarten, wie er war, bis die Maus sich bewegt (Kartenhöhe springt sonst) */(function(){var h=document.documentElement,an=false,g=null,mx=-1,my=-1,sx=-1,sy=-1;addEventListener("mousemove",function(e){mx=e.screenX;my=e.screenY;if(an&&(mx!==sx||my!==sy)){an=false;h.classList.remove("rollt");if(g){g.classList.remove("halt");g=null;}}},{passive:true});addEventListener("scroll",function(){if(an)return;an=true;sx=mx;sy=my;g=document.querySelector(".gericht.live:hover");if(g)g.classList.add("halt");h.classList.add("rollt");},{passive:true});})();</script>
+<style id="bau-fest">/* Юля 04.12: «при добавлении продуктов блок ни в коем случае не должен делаться шире. Там дохера места для бургера.» – Knöpfe behalten ihre Breite (× immer reserviert), Liste hat feste Höhe */
+html body .zutat:not(#zz)::after{content:"×";font-weight:800;font-size:18px;margin-left:2px;line-height:1;visibility:hidden}
+html body .zutat.drin:not(#zz)::after{visibility:visible}
+html body .bau-zeile .bau-liste:not(#zz){flex:1 1 100%;min-height:var(--blh,auto)}
+</style>
+<script>/* Höhe der Liste = Höhe mit allen Zutaten, damit nichts wächst */
+(function(){var l=document.getElementById("bauListe");if(!l)return;function f(){var t=l.innerHTML;l.style.minHeight="0";l.textContent="Dein Burger: Brot · Rösti · Käse · Speck · Salat · Tomate · Zwiebeln · Gurken · Fleisch · Extra Fleisch · Käse · Speck · Brot";var h=l.offsetHeight;l.innerHTML=t;l.style.minHeight=h+"px"}f();addEventListener("resize",f);addEventListener("load",f);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f)})();</script>
 </body>
 </html>
