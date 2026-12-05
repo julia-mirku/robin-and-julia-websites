@@ -1135,11 +1135,17 @@ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
     hero.classList.remove("off"); cord.tabIndex=-1; html.classList.remove("locked");
     setTimeout(()=>{ L.forEach(([t,f,o])=>removeEventListener(t,f,o)); L.length=0; },700); }
   const check=()=>{ if(!done && target>=1 && tFull && (p>=0.97 || now()-tFull>900)) finish(); };
-  function loop(){ raf=0; p+=(target-p)*(done?0.16:0.085); if(Math.abs(target-p)<0.002) p=target; set(p); if(!done) check(); if(p<target) raf=requestAnimationFrame(loop); }
+  function loop(){ raf=0; p+=(target-p)*(done?0.16:0.085); if(Math.abs(target-p)<0.002) p=target; set(p); if(!done && !lit) check(); if(p<target) raf=requestAnimationFrame(loop); }
   const go=()=>{ if(!raf) raf=requestAnimationFrame(loop); };
-  /* Juli 04.12 «у Лео 3 прокрутки, а у них одна»: ein Radklick nach unten – Licht geht an (kurze Animation laeuft weiter), die Seite ist sofort frei, der naechste Klick scrollt */
-  const soft=()=>{ if(done) return; target=1; done=true; pass=true; doneAt=now(); hero.classList.remove("off"); cord.tabIndex=-1; html.classList.remove("locked");
-    setTimeout(()=>{ L.forEach(([t,f,o])=>removeEventListener(t,f,o)); L.length=0; },700); go(); };
+  /* Julia 05.12 «я просто промотала, и сразу первый блок улетел»: die erste Bewegung nach unten zuendet das Licht,
+     der erste Block bleibt stehen, bis das Licht ganz an ist UND die Bewegung (Trackpad-Schwung, Finger) vorbei ist.
+     Erst die naechste Bewegung scrollt. Die Dunkel-Ebene bleibt bis zum Schluss, sonst sieht man das Licht nicht wandern. */
+  let lit=false,litAt=0,lastIn=0,touching=false,ty0=null,lowDy=1e9,fresh=false;
+  const open=()=>{ if(done) return; p=1; set(1); target=1; done=true; pass=true; doneAt=now(); hero.classList.remove("off"); cord.tabIndex=-1; html.classList.remove("locked");
+    setTimeout(()=>{ L.forEach(([t,f,o])=>removeEventListener(t,f,o)); L.length=0; },700); };
+  const wait=()=>{ if(done) return; const t=now();
+    if(p>=0.985 && !touching && (t-lastIn>220 || fresh || t-litAt>4000)) open(); else requestAnimationFrame(wait); };
+  const light=()=>{ if(lit||done) return; lit=true; litAt=now(); target=1; go(); requestAnimationFrame(wait); };
   const push=d=>{ if(target>=1&&d>0) extra+=d; target=Math.max(0,Math.min(1,target+d)); if(target>.985) target=1; if(target>=1 && !tFull){ tFull=now(); setTimeout(check,950); } go(); check(); };
   const swallow=e=>{ if(done) return true; e.preventDefault(); return false; };
   if(reduce || scrollY>10 || location.hash){ target=1; p=1; set(1); done=true; hero.classList.remove("off"); return; }
@@ -1147,12 +1153,15 @@ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
   /* Ohne overflow:hidden – Bildlaufleiste bleibt sichtbar, Breite aendert sich nie. Ziehen an der Leiste wird zurueckgesetzt. */
   on("scroll",()=>{ if(!done && scrollY>0) scrollTo(0,0); },{passive:true});
   on("wheel",e=>{ if(swallow(e)) return;
-    const dy=e.deltaMode===1?e.deltaY*32:e.deltaMode===2?e.deltaY*600:e.deltaY; if(dy>0){ soft(); return; } push(Math.max(-.34,Math.min(.34,dy/700)));
+    lastIn=now(); if(lit){ /* Schwung klingt ab; steigt der Ausschlag deutlich wieder an, ist das eine neue Bewegung */
+      const a=Math.abs(e.deltaY)*(e.deltaMode?32:1); if(p>=0.985){ if(a<lowDy) lowDy=a; else if(a>=24 && a>lowDy*2.5) fresh=true; } return; }
+    const dy=e.deltaMode===1?e.deltaY*32:e.deltaMode===2?e.deltaY*600:e.deltaY; if(dy>0){ light(); return; } push(Math.max(-.34,Math.min(.34,dy/700)));
     /* kraeftiges Weiterdrehen nach vollem Licht: sofort fertig, der Rest der Bewegung scrollt die Seite weiter */
     if(!done && extra>.15){ pass=true; const rest=extra*700; finish(); requestAnimationFrame(()=>scrollBy(0,rest)); } },{passive:false});
   let ty=null;
-  on("touchstart",e=>{ ty=e.touches[0].clientY; if(!done){ pass=true; finish(); } },{passive:true});
-  on("touchmove",e=>{ if(swallow(e)||ty==null) return; const y=e.touches[0].clientY; push((ty-y)/420); ty=y; },{passive:false});
+  on("touchstart",e=>{ if(done) return; touching=true; ty=ty0=e.touches[0].clientY; },{passive:true});
+  on("touchmove",e=>{ if(swallow(e)||ty==null) return; lastIn=now(); const y=e.touches[0].clientY; ty=y; if(!lit && ty0-y>8) light(); },{passive:false});
+  const tEnd=()=>{ touching=false; lastIn=now(); ty=null; }; on("touchend",tEnd,{passive:true}); on("touchcancel",tEnd,{passive:true});
   on("keydown",e=>{ if(done) return; if(["ArrowDown","PageDown"," ","End","Enter"].includes(e.key)){ e.preventDefault(); push(.34); } if(["ArrowUp","PageUp"].includes(e.key)){ e.preventDefault(); push(-.34); } });
   cord.addEventListener("click",()=>{ cord.classList.add("pull"); setTimeout(()=>cord.classList.remove("pull"),300); push(1); });
   $$('a[href^="#"]').forEach(a=>a.addEventListener("click",()=>{ if(!done){ target=1; finish(); doneAt=0; } }));
