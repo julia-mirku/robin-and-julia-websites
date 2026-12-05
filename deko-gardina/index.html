@@ -310,18 +310,21 @@ a.row:hover{color:var(--brass-d)}
 .maplink:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
 .maplink svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8}
 
-footer{background:linear-gradient(rgba(236,234,228,0),rgba(232,230,224,.85) 90px);color:var(--ink2);padding:44px 0;font-size:14px}
-footer .wrap{display:flex;align-items:center;justify-content:center;gap:10px 28px;flex-wrap:wrap;max-width:430px;text-align:center}
-footer img{height:52px;width:auto}
-footer .flegal a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;color:var(--ink2);text-decoration:none;transition:color .2s}
+footer{background:linear-gradient(rgba(236,234,228,.4),rgba(232,230,224,.85));color:var(--ink2);padding:12px 0;font-size:13px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:4px 24px;flex-wrap:wrap}
+footer img{height:34px;width:auto}
+footer .flegal a{display:inline-flex;align-items:center;min-height:36px;padding:0 4px;color:var(--ink2);text-decoration:none;transition:color .2s}
 footer .flegal a:hover{color:var(--brass-d)}
 footer .legal{display:block;text-align:left}
 footer .legal>div{display:none;margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
 footer .legal>div:target{display:block}
 footer .legal h3{color:var(--ink);font-size:18px;margin-bottom:6px}
 footer .legal a{color:var(--brass-d)}
-footer .flangs button{color:var(--mute);min-height:44px;padding:4px 8px;font-size:14px;transition:color .2s}
+footer .flangs button{color:var(--mute);min-height:36px;padding:2px 8px;font-size:13px;transition:color .2s}
 footer .flangs button:hover,footer .flangs button.on{color:var(--ink)}
+@media (max-width:1180px){footer{font-size:12px}footer .wrap{gap:4px 10px}footer .flangs button{padding:2px 4px;font-size:12px}}
+@media (max-width:980px){footer .wrap{justify-content:center;text-align:center}}
+@media (max-width:600px){footer{padding:8px 0;font-size:12px}footer .wrap{gap:0 10px}footer img{height:26px}footer .wrap>span:first-of-type{flex:1 1 calc(100% - 52px);text-align:left}footer .flegal a{min-height:32px}footer .flangs button{min-height:32px;padding:2px 5px;font-size:12px}}
 
 /* Hover/Tap überall */
 .who span{transition:transform .25s,border-color .25s,box-shadow .25s}
