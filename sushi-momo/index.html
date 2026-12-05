@@ -1311,29 +1311,7 @@ html:not(.t-alt) .tw-logo2{display:block;order:2;height:26px;width:auto;border-r
 <style id="jr-link-css">[data-jr]{cursor:pointer;pointer-events:auto!important}.jr-link{color:inherit;font:inherit;text-decoration:none;cursor:pointer}.jr-link:hover,.jr-link:focus-visible{text-decoration:underline;text-underline-offset:2px}</style><script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
 <script>/* Bloecke: feste Fassung (27.11 Julia) */(function(){var h=document.documentElement;h.setAttribute("data-theke","fotos");h.setAttribute("data-stuehle","an");h.setAttribute("data-sterne","ast");h.setAttribute("data-schild","schild")})();</script>
-<style>/* volle Zeile auch am Telefon 02-12 */.ew-lang{display:inline!important}.ew-kurz{display:none!important}</style><style>/* 05.12 Julia: alles reagiert auf Hover (Telefon: Antippen) */
-#besuch .card,.antwort,.karte-q,.score,.status,.dayinfo,.twint ol li,.schild .hinten li{transition:transform .25s var(--ease,ease),box-shadow .25s,background-color .2s,color .2s}
-@media (hover:hover){
- #besuch .card:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px rgba(246,240,229,.16),0 14px 30px rgba(0,0,0,.28)}
- .antwort:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px rgba(243,163,181,.28),0 12px 26px rgba(0,0,0,.25)}
- .karte-q:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 3px rgba(122,34,50,.3),0 16px 34px rgba(0,0,0,.32)}
- .score:hover{transform:translateY(-2px)}
- .status:hover{background:rgba(246,240,229,.14)}
- .dayinfo:hover span{color:var(--sakura)}
- .twint ol li:hover{transform:translateX(4px)}
- .schild .hinten li:hover{background:rgba(122,34,50,.08)}
-}
-#besuch .card:active,.antwort:active,.karte-q:active{transform:translateY(-2px)}
-.status:active{background:rgba(246,240,229,.14)}
-.twint ol li:active{transform:translateX(3px)}
-.boxquote cite{white-space:nowrap}
-</style>
-<style>/* 05.12 abends Julia: keine Schrittnummern, schmaler Fuss */
-.twint ol li b{display:none}
-footer.ft{padding:10px 0 calc(10px + env(safe-area-inset-bottom));font-size:13px;line-height:1.4}
-footer.ft .wrap{gap:2px 24px}
-</style>
-</head>
+<style>/* volle Zeile auch am Telefon 02-12 */.ew-lang{display:inline!important}.ew-kurz{display:none!important}</style></head>
 <body>
 
 <div class="entwurf" id="entwurf" role="note" data-jr onclick="if(!event.target.closest('a'))window.open('https://webstudio-mirku.ch/','_blank','noopener')"><i aria-hidden="true"></i><b>Website-Entwurf von <a class="jr-link" href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b> · nur zur Ansicht&nbsp;– einige Links und Funktionen sind noch nicht aktiv.<span class="ew-app"><span class="ew-lang">Auf Wunsch überarbeiten wir auch Ihre App – teilweise oder komplett. Sagen Sie uns Bescheid, der Entwurf ist kostenlos.</span><span class="ew-kurz">Ihre App überarbeiten wir gern – teilweise oder komplett, Entwurf kostenlos.</span></span><span class="ew-adr"><span class="ew-lang">Gefällt Ihnen der Entwurf? Haben Sie schon eine Website, setzen wir ihn auf Wunsch auf Ihre bestehende Adresse – der Link bleibt gleich, nur das Aussehen ändert sich.</span><span class="ew-kurz">Gefällt er Ihnen? Auf Wunsch setzen wir ihn auf Ihre bestehende Adresse – der Link bleibt, nur das Aussehen ändert sich.</span></span></div>
@@ -2341,16 +2319,5 @@ upd();
   addEventListener("scroll",()=>{ if(performance.now()<ruhe) return; if(d.hidden) d.hidden=false; clearTimeout(t); t=setTimeout(weg,140); },{passive:true});
   d.addEventListener("mousedown",weg); d.addEventListener("mousemove",frei,{passive:true});
   d.addEventListener("wheel",e=>{ if(Math.abs(e.deltaX)>2*Math.abs(e.deltaY)) frei(); },{passive:true}); })();</script>
-<script>/* 05.12 Julia: neuer Satz beginnt nicht mit 1–2 Woertern am Zeilenende */
-(function(){var SEL="p,blockquote,li,figcaption,cite,small,h2,h3,.lead,.ew-lang,.ew-app span";
-var RE=/([.!?…»:])( )([«–A-ZÄÖÜ0-9][^\s]*)( )([^\s]+)( )/g;
-function fix(n){var p=n.parentElement;if(!p||!p.closest(SEL)||p.closest("script,style,h1,#lang"))return;var d=n.data;
- var v=d.replace(RE,function(m,a,s1,w1,s2,w2,s3){var j=function(x){return x.replace(/-(?=\S)/g,"-\u2060");};return a+s1+j(w1)+"\u00a0"+j(w2)+((w1+w2).length<24?"\u00a0":" ");});
- v=v.replace(/([.!?…»:]) ([«–A-ZÄÖÜ0-9][^\s]*) ([^\s]+)$/,function(m,a,w1,w2){return a+" "+w1+"\u00a0"+w2;});
- if(v!==d)n.data=v;}
-function all(r){var w=document.createTreeWalker(r||document.body,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode())fix(n);}
-var q=false;function later(){if(q)return;q=true;requestAnimationFrame(function(){q=false;all();});}
-function go(){all();new MutationObserver(later).observe(document.body,{subtree:true,childList:true,characterData:true});}
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();</script>
 </body>
 </html>
