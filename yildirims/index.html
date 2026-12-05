@@ -596,6 +596,7 @@ html.neu .mbild img.on{opacity:1;transform:none;position:relative}
 /* 3 Nacht-Plakette */
 .nacht{align-items:center;gap:8px;font-weight:700;color:#FBF3E4;background:#3A2A22;border:1.5px solid var(--sun);border-radius:999px;padding:4px 12px 4px 10px;font-size:14.5px}
 .nacht i{font-style:normal}
+html[lang="de"] .nacht .l[data-l="en"],html[lang="en"] .nacht .l[data-l="de"]{display:none}
 /* 4 Gäste von weit her + 6 Platz am Bach */
 .weit{margin-top:34px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:26px;align-items:center}
 .weit .gkarte{width:100%;height:auto;border:2px solid var(--gold);border-radius:14px}
@@ -1201,11 +1202,10 @@ Grosse Empfehlung!</blockquote><button type="button" class="mehr2" hidden><span 
     zeig();
     // 3 Nacht-Plakette Fr/Sa
     function nacht(){var el=$('nacht');if(!el)return;var z=zurichNow(),day=H[z.d],end=day[day.length-1][1];
-      if(end<1440){el.setAttribute('hidden','');return}el.removeAttribute('hidden');
       var m=z.m,open=m>=day[0][0]&&m<end,rest=end-m,t='';
-      if(open){var h=Math.floor(rest/60),mi=rest%60;t=h>0?(h+' Std.'+(mi?' '+mi+' Min.':'')):(mi+' Min.');
-        el.querySelector('i').innerHTML=dual('Heute bis Mitternacht · noch '+t+' offen','Tonight until midnight · open for '+t.replace('Std.','h').replace('Min.','min')+' more');}
-      else el.querySelector('i').innerHTML=dual('Heute bis Mitternacht offen','Open until midnight today');}
+      if(end<1440||!open){el.setAttribute('hidden','');return}el.removeAttribute('hidden');
+      {var h=Math.floor(rest/60),mi=rest%60;t=h>0?(h+' Std.'+(mi?' '+mi+' Min.':'')):(mi+' Min.');
+        el.querySelector('i').innerHTML=dual('Heute bis Mitternacht · noch '+t+' offen','Tonight until midnight · open for '+t.replace('Std.','h').replace('Min.','min')+' more');}}
     nacht(); setInterval(nacht,60000);
     // 5 Stichworte filtern die Tüten
     var RX={'Döner':/d[öo]ner/i,'Dürüm':/d[üu]r[üu]m/i,'freundlich':/freundlich|friendly/i,'Team':/\bteam\b/i};
