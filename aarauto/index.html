@@ -1009,6 +1009,11 @@ html body #bewertungen .haken{row-gap:22px}
 .no-js .start-vorhang{display:none}
 @media (max-width:860px){.start-vorhang{border-width:0 5px}}
 @media (prefers-reduced-motion:reduce){.start-vorhang{display:none}}
+/* 05.12: Abdunklung als eigene Ebene (nur opacity), Block nur transform – flüssig wie Kalvaro */
+.start-dunkel{position:absolute;left:0;right:0;top:0;height:min(100%,calc(100svh - var(--mkh,0px)));z-index:29;background:#000;opacity:0;pointer-events:none;will-change:opacity}
+.start.vh-zu .va3{will-change:transform;transform-origin:50% 40%}
+.no-js .start-dunkel{display:none}
+@media (prefers-reduced-motion:reduce){.start-dunkel{display:none}}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
@@ -1037,7 +1042,7 @@ html body #bewertungen .haken{row-gap:22px}
 <!-- ============ START (neu) ============ -->
 <section class="start" id="start" aria-label="Aarauto – Karadeniz">
 <div class="va va3"><div class="vb3-wrap"><div class="vb3-kopf"><div><div class="vb-logo">aarauto<span>Karadeniz · Aarau</span></div><h1>Occasionen mit <em>ehrlicher Beratung.</em></h1></div><div class="vb3-rechts"><p class="vb-lead">Talha Karadeniz verkauft gepflegte Occasionen und betreut Ihr Auto in der eigenen Werkstatt.</p><div class="vb-knoepfe"><a class="vb-btn vb-voll" href="tel:+41798992269"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>079 899 22 69</a><a class="vb-btn vb-rand" href="#occasionen">12 Occasionen ansehen</a></div><div class="vb-fakten "><a href="#bewertungen"><b>5,0</b> <span class="sterne">★★★★★</span> 271 Google-Bewertungen</a><a href="#zeiten"><span class="status" id="status-v3"><i></i><span>Öffnungszeiten</span></span></a></div></div></div><div class="vb3-kacheln"><a class="vb3-k vb3-k1" href="#occasionen"><img src="img/vb_mercedes_q.jpg" alt="Schwarzer Mercedes-AMG GLB vor den roten Toren"><span><b>Occasionen</b><small>12 Autos auf dem Platz</small></span><i>→</i></a><a class="vb3-k vb3-k2" href="#band"><img src="img/v2_halle.jpg" alt="Showroom von Aarauto mit Occasionen auf dem Parkett"><span><b>Showroom</b><small>Bei uns in Aarau</small></span><i>→</i></a><a class="vb3-k vb3-k3" href="#bewertungen"><img src="img/halle_9.jpg" alt="Blauer Škoda mit roter Schleife im Showroom"><span><b>Übergabe</b><small>mit roter Schleife</small></span><i>→</i></a><a class="vb3-k vb3-k4" href="#werkstatt"><img src="img/werkstatt.jpg" alt="Werkstatt von Aarauto mit Hebebühne"><span><b>Werkstatt</b><small>Service & Reparaturen</small></span><i>→</i></a></div></div></div>
-<div class="vorhang start-vorhang" id="start-vorhang" aria-hidden="true"><b></b></div>
+<div class="start-dunkel" id="start-dunkel" aria-hidden="true"></div><div class="vorhang start-vorhang" id="start-vorhang" aria-hidden="true"><b></b></div>
 </section>
 <div class="tor-lauf">
 <section class="hero" aria-label="Aarauto">
@@ -1421,11 +1426,13 @@ function jetzt(){ return (window.performance&&performance.now)?performance.now()
 function torSetz(){
   var p=torG, e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
   lam.style.transform='translateY('+(-102*e).toFixed(2)+'%)';
-  torDias.style.transform='scale('+(1.06-.06*e).toFixed(4)+')';
-  torDias.style.filter='brightness('+(.45+.55*e).toFixed(3)+') saturate('+(.8+.2*e).toFixed(3)+')';
+  if(ERST==='neu'){ torDias.style.transform=p>=1?'':'scale('+(1.06-.06*e).toFixed(4)+')'; if(vhDunkel) vhDunkel.style.opacity=p>=1?'0':(.55*(1-e)).toFixed(3); D.getElementById('start').classList.toggle('vh-zu',p<1); }
+  else { torDias.style.transform='scale('+(1.06-.06*e).toFixed(4)+')';
+  torDias.style.filter='brightness('+(.45+.55*e).toFixed(3)+') saturate('+(.8+.2*e).toFixed(3)+')'; }
   tor.classList.toggle('auf',p>=1); lam.classList.toggle('offen',p>=1);
   if(p>=1 && ERST==='neu'){ torDias.style.transform=''; torDias.style.filter=''; }
 }
+var vhDunkel=D.getElementById('start-dunkel'); if(ERST==='neu' && torZu) torSetz();
 function torAuf(){ torG=1; torZu=false; offenZeit=jetzt(); nachlauf=true; wLetzt=offenZeit; torSetz(); }   /* jede Öffnung (auch Einrasten) schluckt den Rest derselben Geste */
 function torNach(d){ if(!torZu) return; lam.classList.add('beruehrt'); cancelAnimationFrame(animT); torG=Math.min(1,Math.max(0,torG+d)); if(torG>=1){ torAuf(); nachlauf=true; wLetzt=jetzt(); } else torSetz(); }
 function torZiel(){ /* Geste zu Ende: ab einem Drittel fährt das Tor von selbst ganz auf */
@@ -1445,6 +1452,7 @@ window.addEventListener('wheel',function(e){
     return;
   }
   if(nachlauf){
+    if(t-wLetzt<400 && t-offenZeit<3000){ e.preventDefault(); wLetzt=t; return; }   /* 05.12: Rest derselben Geste schlucken – erster Block bleibt stehen */
     nachlauf=false;
   }
 },{passive:false});
