@@ -1017,6 +1017,41 @@ html body #bewertungen .haken{row-gap:22px}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
+<style id="regeln-05-12">
+/* 05.12: hover везде, карта -> Google Maps, мягкие переходы, без полос */
+.ankauf .foto img,.mensch img{transition:transform .5s ease}
+.antwort,.tafel,.kontakt-karte .adr,.navi,.zeit-anzeige{transition:box-shadow .25s,border-color .25s,background-color .25s}
+.fuss a,.kontakt-karte .adr a{transition:color .2s}
+.navi-schirm{cursor:pointer}
+@media (hover:hover){
+  .ready .ankauf .foto:hover{box-shadow:0 0 0 4px rgba(155,27,42,.25)}
+  .ready .ankauf .foto:hover img{transform:scale(1.03)}
+  .ready .mensch:hover img{transform:scale(1.04)}
+  .ready .antwort:hover{border-color:rgba(155,27,42,.6);box-shadow:0 0 0 4px rgba(155,27,42,.12),0 16px 36px rgba(0,0,0,.35)}
+  .ready .tafel:hover,.ready .kontakt-karte .adr:hover{border-color:rgba(155,27,42,.55);box-shadow:0 0 0 4px rgba(155,27,42,.12)}
+  .ready .zeit-anzeige:hover{background:#25282c}
+  .ready .kontakt-karte .adr a:not(.btn):hover{color:#FFD2BF;text-decoration:underline;text-underline-offset:3px}
+  .ready .navi:hover{border-color:rgba(155,27,42,.55);box-shadow:inset 0 0 0 6px #16191d,0 0 0 4px rgba(155,27,42,.14),0 24px 50px rgba(0,0,0,.3)}
+  .ready .navi-schirm:hover .ziel .ziel-ring{stroke:rgba(194,65,78,.9)}
+  .ready .fuss a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+}
+@media (hover:none){
+  .ankauf .foto:active img{transform:scale(1.03)}
+  .mensch:active img{transform:scale(1.04)}
+  .antwort:active,.tafel:active,.kontakt-karte .adr:active,.navi:active{border-color:rgba(155,27,42,.6);box-shadow:0 0 0 4px rgba(155,27,42,.14)}
+  .zeit-anzeige:active{background:#25282c}
+  .kontakt-karte .adr a:not(.btn):active,.fuss a:active{color:#fff;text-decoration:underline}
+  .punkt:active,.dienst:active{border-color:rgba(155,27,42,.5);box-shadow:0 0 0 4px rgba(155,27,42,.10)}
+  .schritte li:active{border-color:#9B1B2A}
+  .tag-k:active{border-color:rgba(194,65,78,.8)}
+}
+/* мягкие переходы одной палитры, без линий-полос */
+.ankauf{border-top:0;background:linear-gradient(var(--anthrazit),var(--nacht) 180px)}
+.galerie.nacht + .brett{border-top:0}
+.schleife{border-top:0}
+.brett{background:linear-gradient(var(--nacht),var(--stahl) 200px)}
+.kontakt{background:linear-gradient(var(--stahl) calc(100% - 180px),#000)}
+</style>
 </head>
 <body>
 <div class="mk-hinweis" id="mk-hinweis" role="note" lang="de" data-jr onclick="if(!event.target.closest('a'))window.open('https://webstudio-mirku.ch/','_blank','noopener')"><i aria-hidden="true"></i>Website-Entwurf von <a class="jr-link" href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · nur zur Ansicht – einige Links und Funktionen sind noch nicht aktiv. <span class="mk-lang">Gefällt Ihnen der Entwurf? Haben Sie schon eine Website, setzen wir ihn auf Wunsch auf Ihre bestehende Adresse – der Link bleibt gleich, nur das Aussehen ändert sich.</span></div>
@@ -1361,6 +1396,11 @@ html body #bewertungen .haken{row-gap:22px}
   </div>
 </footer>
 
+<script id="umbruch-05-12">
+(function(){var sel='p,li,blockquote,small,figcaption,h1,h2,h3,.zitat,.termin',re=/([.!?\u2026][\u00bb"\u201d)]?) +(\S+)(?: +(\S+))?(?: +(\S+))?/g;
+document.querySelectorAll(sel).forEach(function(el){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n,a=[];while(n=w.nextNode())a.push(n);
+a.forEach(function(t){var v=t.data.replace(re,function(m,p,x,y,z){return p+' '+[x,y,z].filter(Boolean).join('\u00a0')});if(v!==t.data)t.data=v;});});})();
+</script>
 <script>
 (function(){
 "use strict";
@@ -1827,5 +1867,10 @@ setInterval(zeigen,30000);
 <script>/* Plaschke: beim ersten Scrollversuch fährt sie weg (die Seite steht hier, bis das Tor offen ist) */
 /* Hinweis-Leiste klappt nicht mehr zu: das Zuklappen hat das Autobild beim Öffnen der Jalousie verschoben (PД3) */</script>
 <style id="crop-fix">.vb3-k1 img:not(#zz){object-position:55% 60%}.vb3-k3 img:not(#zz){object-position:64% 50%}</style>
+<script id="regeln-05-12-js">
+(function(){var s=document.querySelector('#navi .navi-schirm');if(!s)return;
+s.addEventListener('click',function(e){if(e.target.closest('.ort-k,button,a'))return;
+window.open('https://www.google.com/maps/search/?api=1&query=Aarauto%2C+Neumattstrasse+36%2C+5000+Aarau','_blank','noopener');});})();
+</script>
 </body>
 </html>
