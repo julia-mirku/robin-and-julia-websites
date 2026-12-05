@@ -530,12 +530,33 @@ footer{padding:18px 0 30px}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
 
 </style>
+<style id="hover-alle-05-12">/* Julia 05.12: «Все должно быть интерактивное при наведении» – mit Maus beim Hover, auf dem Telefon beim Antippen */
+.stage img{transition:transform 1.2s var(--ease)}
+.dev li,.pros li,.tech-note span,.qbox,.year,.tat-box,.logo,.ft-k img,.m .cell,.m{transition:background .25s,color .25s,transform .3s var(--ease),box-shadow .3s,border-color .25s,opacity .25s}
+.pros li{border-radius:10px}
+@media (hover:hover){
+ .stage:hover img.on{transform:scale(1.03)}
+ .dev li:hover{color:var(--ink);transform:translateX(4px)}
+ .dev li:hover::before{background:var(--rose,#B7776A);width:12px}
+ .tech-note span:hover{color:var(--ink);transform:translateY(-2px)}
+ .tech-note span:hover b{color:var(--gold)}
+ .m:hover .cell:not(#zz){background:#F6E8E2;box-shadow:inset 0 0 0 1px #EFD9D0}
+ .m:hover{color:var(--ink)}
+ .pros li:hover:not(#zz){background:#F6E8E2;transform:translateX(4px)}
+ .toggle button:not([aria-pressed="true"]):hover:not(#zz){background:#fff;color:var(--ink);box-shadow:0 6px 16px -10px rgba(74,56,38,.5)}
+ .qbox:hover,.year:hover,.tat-box:hover{transform:translateY(-3px);box-shadow:0 28px 60px -34px rgba(74,56,38,.55);border-color:var(--gold2)}
+ .logo:hover,.ft-k img:hover{opacity:.72}
+}
+.stage:active img.on,.dev li:active,.tech-note span:active,.pros li:active,.qbox:active,.year:active,.tat-box:active{transform:translateY(-2px)}
+.m:active .cell{background:#F6E8E2}
+.pros li:active{background:#F6E8E2}
+</style>
 <style id="jr-link-css">[data-jr]{cursor:pointer;pointer-events:auto!important}.jr-link{color:inherit;font:inherit;text-decoration:none;cursor:pointer}.jr-link:hover,.jr-link:focus-visible{text-decoration:underline;text-underline-offset:2px}</style><script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
 </head>
 <body>
 
-<div class="entwurf" id="band" data-jr onclick="if(!event.target.closest('a'))window.open('https://webstudio-mirku.ch/','_blank','noopener')"><b>Website-Entwurf</b> von <a class="jr-link" href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · nur zur Ansicht – einige Links und Funktionen sind noch nicht aktiv. · Gefällt Ihnen der Entwurf? Haben Sie schon eine Website, setzen wir ihn auf Wunsch auf Ihre bestehende Adresse – der Link bleibt gleich, nur das Aussehen ändert sich.</div>
+<div class="entwurf" id="band" data-jr onclick="if(!event.target.closest('a'))window.open('https://webstudio-mirku.ch/','_blank','noopener')"><b>Website-Entwurf</b> von <a class="jr-link" href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · nur zur Ansicht – einige Links und Funktionen sind noch nicht aktiv. · Gefällt Ihnen der Entwurf? Haben Sie schon eine Website, setzen wir ihn auf Wunsch auf Ihre bestehende Adresse – der Link bleibt gleich, nur das Aussehen ändert sich.</div>
 
 <header class="hdr">
   <div class="wrap">
@@ -563,7 +584,7 @@ footer{padding:18px 0 30px}
   <div class="hx-veil" aria-hidden="true"></div>
   <div class="wrap hx-in">
     <div class="hx-txt">
-      <div class="eyebrow">Laser-Studio in St. Gallen · seit 2011</div>
+      <div class="eyebrow">Laser-Studio in St. Gallen · seit 2011</div>
       <h1>Makellose,<br><em>strahlende</em> Haut.</h1>
       <p class="lead">Dauerhafte Haarentfernung, Tattooentfernung und Hautbehandlungen mit Cynosure-Systemen – wie sie weltweit auch in Arztpraxen und Kliniken eingesetzt werden.</p>
       <div class="hero-cta">
@@ -586,7 +607,7 @@ footer{padding:18px 0 30px}
       <div class="rows inview" id="rows">
         <a class="row act" href="#preise" data-img="0" data-tab="haar">
           <span class="no">01</span>
-          <div><h3>Dauerhafte Haarentfernung</h3><p>Diodenlaser Palomar Vectus mit Skintel-Melaninmessung. Behandlungen nur alle 2–4 Monate.</p></div>
+          <div><h3>Dauerhafte Haarentfernung</h3><p>Diodenlaser Palomar Vectus mit Skintel-Melaninmessung. Behandlungen nur alle 2–4 Monate.</p></div>
           <span class="pr">z. B. Achseln<b>CHF 66</b></span>
           <div class="thumb"><img src="img/vectus_arm_900.webp" alt="" loading="lazy" decoding="async"></div>
         </a>
@@ -598,7 +619,7 @@ footer{padding:18px 0 30px}
         </a>
         <a class="row" href="#preise" data-img="2" data-tab="haut">
           <span class="no">03</span>
-          <div><h3>Haut &amp; Gesicht</h3><p>Falten, Poren, Narben, Pigmentflecken, Couperose – mit Palomar Icon 1540, PicoSure und IPL. Dazu Peelings und Tiefenreinigung.</p></div>
+          <div><h3>Haut &amp; Gesicht</h3><p>Falten, Poren, Narben, Pigmentflecken, Couperose – mit Palomar Icon 1540, PicoSure und IPL. Dazu Peelings und Tiefenreinigung.</p></div>
           <span class="pr">ab<b>CHF 60</b></span>
           <div class="thumb"><img src="img/pico_gesicht_1400.webp" alt="" loading="lazy" decoding="async"></div>
         </a>
@@ -625,7 +646,7 @@ footer{padding:18px 0 30px}
   <div class="wrap">
     <div class="sec-head inview">
       <div><div class="eyebrow">Technologie</div><h2>Jedes Licht hat <em>seine</em> Aufgabe.</h2></div>
-      <p class="lead">Wir arbeiten nicht mit klassischen Studio-Geräten, sondern mit Cynosure-Systemen. Jede Wellenlänge trifft ein anderes Ziel – Haarwurzel, Farbpigment oder Kollagen.</p>
+      <p class="lead">Wir arbeiten nicht mit klassischen Studio-Geräten, sondern mit Cynosure-Systemen. Jede Wellenlänge trifft ein anderes Ziel – Haarwurzel, Farbpigment oder Kollagen.</p>
     </div>
     <div class="scale inview" id="scale">
       <div class="scale-in">
@@ -660,7 +681,7 @@ footer{padding:18px 0 30px}
     <div class="inview">
       <div class="eyebrow">Haarentfernung</div>
       <h2>Weniger Termine. <em>Kein</em> Dauer-Abo.</h2>
-      <p class="lead" style="margin-top:16px">Wir richten uns nach den Wachstums- und Ruhephasen der Haare – und die dauern nicht vier Wochen. Darum sind bei uns Behandlungen nur alle 2–4 Monate nötig.</p>
+      <p class="lead" style="margin-top:16px">Wir richten uns nach den Wachstums- und Ruhephasen der Haare – und die dauern nicht vier Wochen. Darum sind bei uns Behandlungen nur alle 2–4 Monate nötig.</p>
       <div class="toggle" role="group" aria-label="Rhythmus vergleichen">
         <button type="button" data-r="std" aria-pressed="false">Alle 4–6 Wochen</button>
         <button type="button" data-r="lk" aria-pressed="true">Bei uns: alle 2–4 Monate</button>
@@ -684,7 +705,7 @@ footer{padding:18px 0 30px}
   <div class="wrap">
     <div class="sec-head inview">
       <div><div class="eyebrow">Preise</div><h2>Klar. <em>Pro</em> Behandlung.</h2></div>
-      <p class="lead">Kein Abo, keine Pakete, die man abarbeiten muss. Sie bezahlen jede Behandlung einzeln.</p>
+      <p class="lead">Kein Abo, keine Pakete, die man abarbeiten muss. Sie bezahlen jede Behandlung einzeln.</p>
     </div>
     <div class="tabs inview" role="tablist" aria-label="Preiskategorien"><span class="tab-ind" aria-hidden="true"></span>
       <button class="tab" role="tab" aria-selected="true" data-p="haar">Haarentfernung</button>
@@ -718,7 +739,7 @@ footer{padding:18px 0 30px}
         <div class="tat">
           <div>
             <h3 style="font-size:30px;margin-bottom:12px">Wie gross ist Ihr Tattoo?</h3>
-            <p class="lead" style="font-size:15.5px">Schieben Sie den Regler auf die Grösse – der Preis gilt pro Sitzung. Zwischen den Sitzungen liegen 6–8 Wochen, damit die Haut die Farbpartikel abtransportieren kann. Auch Permanent Make-up entfernen wir mit PicoSure.</p>
+            <p class="lead" style="font-size:15.5px">Schieben Sie den Regler auf die Grösse – der Preis gilt pro Sitzung. Zwischen den Sitzungen liegen 6–8 Wochen, damit die Haut die Farbpartikel abtransportieren kann. Auch Permanent Make-up entfernen wir mit PicoSure.</p>
             <p class="free" style="margin-top:20px">Erstberatung kostenlos · 30 Min.</p>
           </div>
           <div class="tat-box">
@@ -757,7 +778,7 @@ footer{padding:18px 0 30px}
           <div class="pi"><span>2 Körperzonen</span><i></i><b>CHF 360</b></div>
           <div class="pi"><span>Erstberatung</span><i></i><b>kostenlos</b></div>
         </div>
-        <p class="lead" style="margin-top:22px;font-size:15px">Geeignet für Bauch, Flanken und Rücken. Das Resultat zeigt sich nach etwa zwei bis drei Monaten – natürlich, ohne Ausfallzeit.</p>
+        <p class="lead" style="margin-top:22px;font-size:15px">Geeignet für Bauch, Flanken und Rücken. Das Resultat zeigt sich nach etwa zwei bis drei Monaten – natürlich, ohne Ausfallzeit.</p>
       </div>
     </div>
     <div class="pnote inview">
@@ -778,7 +799,7 @@ footer{padding:18px 0 30px}
       <div class="eyebrow">Über uns</div>
       <h2>Olivera <em>&amp;</em> Team</h2>
       <p class="quote-ol">«Besonders am Herzen liegt mir, jede Kundin und jeden Kunden individuell zu beraten – mit höchster Sorgfalt und einem besonderen Augenmerk auf Sicherheit und Qualität.»</p>
-      <p style="color:var(--ink2);font-size:15px">Olivera Ivkovic führt das Studio seit 2011. Ihre Schwerpunkte: Tattooentfernung, Haut- und Narbenbehandlungen, dauerhafte Haarentfernung und apparative Körperbehandlungen – mit medizinischer Grundausbildung und zahlreichen Weiterbildungen.</p>
+      <p style="color:var(--ink2);font-size:15px">Olivera Ivkovic führt das Studio seit 2011. Ihre Schwerpunkte: Tattooentfernung, Haut- und Narbenbehandlungen, dauerhafte Haarentfernung und apparative Körperbehandlungen – mit medizinischer Grundausbildung und zahlreichen Weiterbildungen.</p>
       <div class="badges"><span class="badge">15+ Jahre Erfahrung</span><span class="badge">50'000+ Behandlungen</span><span class="badge">Sachkundenachweis V-NISSG (BAG)</span></div>
       <div class="crew" id="crew">
         <div class="mate"><div class="mono">O</div><b>Olga</b><span>Diplomierte Pflegefachfrau · Laser-Narbenbehandlung, Hautbild, Tattoo, Haarentfernung</span></div>
@@ -796,7 +817,7 @@ footer{padding:18px 0 30px}
   <div class="wrap">
     <div class="sec-head inview">
       <div><div class="eyebrow">Bewertungen</div><h2>Gesagt. <em>Bestätigt.</em></h2></div>
-      <p class="lead">Was wir versprechen – und was unsere Kundinnen auf Google darüber schreiben. Tippen Sie auf ein Thema.</p>
+      <p class="lead">Was wir versprechen – und was unsere Kundinnen auf Google darüber schreiben. Tippen Sie auf ein Thema.</p>
     </div>
     <div class="proof inview">
       <div class="score">
@@ -825,10 +846,10 @@ footer{padding:18px 0 30px}
       <div class="eyebrow">Gut zu wissen</div>
       <h2 style="margin-bottom:26px">Ehrliche Antworten.</h2>
       <div class="acc">
-        <details open><summary>Wie viele Behandlungen brauche ich für die Haarentfernung?</summary><p>Das hängt von Zone, Haar und Haut ab. Bei uns liegen 2–4 Monate zwischen den Terminen, und sichtbare Erfolge zeigen sich oft schon nach der ersten Behandlung. Vor jeder Behandlung misst das Skintel-Gerät den Melaningehalt Ihrer Haut, damit der Laser genau eingestellt ist.</p></details>
-        <details><summary>Lässt sich jedes Tattoo entfernen?</summary><p>PicoSure entfernt eine breite Farbpalette – Schwarz, Blau, Grün, Rot, Orange und Gelb. Weiss lässt sich nicht entfernen. Bei überstochenen Tattoos (Cover-ups) braucht es mehr Sitzungen.</p></details>
-        <details><summary>Geht eine Laserbehandlung auch im Sommer?</summary><p>Ja. Die behandelte Stelle muss aber vor UV-Strahlung geschützt werden – abdecken oder Sonnenschutz mit hohem Lichtschutzfaktor.</p></details>
-        <details><summary>Kann ich die Stelle später neu tätowieren lassen?</summary><p>Ja. Wir empfehlen, mindestens sechs Monate nach der letzten Laserbehandlung zu warten, damit sich die Haut vollständig regenerieren kann.</p></details>
+        <details open><summary>Wie viele Behandlungen brauche ich für die Haarentfernung?</summary><p>Das hängt von Zone, Haar und Haut ab. Bei uns liegen 2–4 Monate zwischen den Terminen, und sichtbare Erfolge zeigen sich oft schon nach der ersten Behandlung. Vor jeder Behandlung misst das Skintel-Gerät den Melaningehalt Ihrer Haut, damit der Laser genau eingestellt ist.</p></details>
+        <details><summary>Lässt sich jedes Tattoo entfernen?</summary><p>PicoSure entfernt eine breite Farbpalette – Schwarz, Blau, Grün, Rot, Orange und Gelb. Weiss lässt sich nicht entfernen. Bei überstochenen Tattoos (Cover-ups) braucht es mehr Sitzungen.</p></details>
+        <details><summary>Geht eine Laserbehandlung auch im Sommer?</summary><p>Ja. Die behandelte Stelle muss aber vor UV-Strahlung geschützt werden – abdecken oder Sonnenschutz mit hohem Lichtschutzfaktor.</p></details>
+        <details><summary>Kann ich die Stelle später neu tätowieren lassen?</summary><p>Ja. Wir empfehlen, mindestens sechs Monate nach der letzten Laserbehandlung zu warten, damit sich die Haut vollständig regenerieren kann.</p></details>
       </div>
     </div>
     <div class="care inview">
@@ -904,12 +925,12 @@ footer{padding:18px 0 30px}
     </div>
     <a class="mapcard inview" href="https://www.google.com/maps/search/?api=1&amp;query=Laser+Kosmetik+GmbH+Ullmannstrasse+18a+9014+St.+Gallen" target="_blank" rel="noopener" style="text-decoration:none">
       <img src="img/kontakt_empfang_1200.webp" srcset="img/kontakt_empfang_700.webp 700w, img/kontakt_empfang_1200.webp 1200w" sizes="(max-width:900px) 100vw, 420px" alt="Empfang im Studio Laser Kosmetik an der Ullmannstrasse" width="1200" height="1800" loading="lazy" decoding="async" style="object-position:50% 30%">
-      <div class="over"><div><b>Ullmannstrasse 18a</b><span>9014 St. Gallen · Besucherparkplätze</span></div><span class="btn btn-gold btn-sm"><i></i>Route</span></div>
+      <div class="over"><div><b>Ullmannstrasse 18a</b><span>9014 St. Gallen · Besucherparkplätze</span></div><span class="btn btn-gold btn-sm"><i></i>Route</span></div>
     </a>
     <div class="ft ft-k">
       <div>
         <img src="img/logo_900.png" alt="Laser-Kosmetik Professional">
-        <p>Laser Kosmetik GmbH &amp; SHR Haarentfernung GmbH – ein Studio, eine Adresse, ein Team. Ullmannstrasse 18a, 9014 St. Gallen.</p>
+        <p>Laser Kosmetik GmbH &amp; SHR Haarentfernung GmbH – ein Studio, eine Adresse, ein Team. Ullmannstrasse 18a, 9014 St. Gallen.</p>
       </div>
       <nav aria-label="Fusszeile"><a href="#behandlungen">Behandlungen</a><a href="#preise">Preise</a><a href="#gutschein">Gutscheine</a><a href="#kontakt">Kontakt</a><a href="#top">Impressum</a><a href="#top">Datenschutz</a></nav>
     </div>
@@ -954,9 +975,9 @@ footer{padding:18px 0 30px}
 
   // Technologie
   var D=[
-    {n:'Cynosure Palomar Icon · IPL',t:'Couperose, Rosazea & Äderchen',img:'img/gesicht_ruhe_900.webp',alt:'Gesichtsbehandlung',p:'Intensive Lichtimpulse werden vom Blutfarbstoff in erweiterten Gefässen aufgenommen. Die Wärme verödet die Gefässe gezielt – das umliegende Gewebe bleibt geschont, der Körper baut sie natürlich ab.',l:['Couperose & Rosazea im Anfangsstadium','Blutschwämme & Spinnennävi','Diffuse Rötungen an Wangen und Nase','Meist 2–4 Sitzungen im Abstand von ca. 4 Wochen'],b:1},
-    {n:'Cynosure PicoSure · Pikosekundenlaser',t:'Tattoos, Pigment & frische Haut',img:'img/gesicht_markierung_900.webp',alt:'Vorbereitung einer Gesichtsbehandlung',p:'Ultrakurze Lichtimpulse im Pikosekundenbereich zertrümmern Farbpigmente in winzige Teilchen, die der Körper abtransportiert. Das schont die umliegende Haut und braucht weniger Sitzungen als herkömmliche Laser.',l:['Tattoos & Permanent Make-up','Auch Blau und Grün','Postinflammatorische Pigmentflecken','Hautverjüngung & Narben']},
-    {n:'Cynosure Palomar Vectus · Diodenlaser',t:'Dauerhafte Haarentfernung',img:'img/laser_detail_900.webp',alt:'Handstück des Vectus-Diodenlasers',p:'Der Diodenlaser zerstört gezielt die Zellen, die für das Haarwachstum verantwortlich sind – ohne die umgebende Haut zu schädigen. Vor jeder Behandlung misst das Skintel-Gerät den Melaningehalt der Haut und überträgt ihn an den Laser.',l:['Grosser Spot 23 × 38 mm für schnelle Behandlungen','Zweiter Spot 12 × 12 mm für feine Zonen','Contact Cooling für mehr Komfort','Wirksam auch bei helleren Haaren']},
+    {n:'Cynosure Palomar Icon · IPL',t:'Couperose, Rosazea & Äderchen',img:'img/gesicht_ruhe_900.webp',alt:'Gesichtsbehandlung',p:'Intensive Lichtimpulse werden vom Blutfarbstoff in erweiterten Gefässen aufgenommen. Die Wärme verödet die Gefässe gezielt – das umliegende Gewebe bleibt geschont, der Körper baut sie natürlich ab.',l:['Couperose & Rosazea im Anfangsstadium','Blutschwämme & Spinnennävi','Diffuse Rötungen an Wangen und Nase','Meist 2–4 Sitzungen im Abstand von ca. 4 Wochen'],b:1},
+    {n:'Cynosure PicoSure · Pikosekundenlaser',t:'Tattoos, Pigment & frische Haut',img:'img/gesicht_markierung_900.webp',alt:'Vorbereitung einer Gesichtsbehandlung',p:'Ultrakurze Lichtimpulse im Pikosekundenbereich zertrümmern Farbpigmente in winzige Teilchen, die der Körper abtransportiert. Das schont die umliegende Haut und braucht weniger Sitzungen als herkömmliche Laser.',l:['Tattoos & Permanent Make-up','Auch Blau und Grün','Postinflammatorische Pigmentflecken','Hautverjüngung & Narben']},
+    {n:'Cynosure Palomar Vectus · Diodenlaser',t:'Dauerhafte Haarentfernung',img:'img/laser_detail_900.webp',alt:'Handstück des Vectus-Diodenlasers',p:'Der Diodenlaser zerstört gezielt die Zellen, die für das Haarwachstum verantwortlich sind – ohne die umgebende Haut zu schädigen. Vor jeder Behandlung misst das Skintel-Gerät den Melaningehalt der Haut und überträgt ihn an den Laser.',l:['Grosser Spot 23 × 38 mm für schnelle Behandlungen','Zweiter Spot 12 × 12 mm für feine Zonen','Contact Cooling für mehr Komfort','Wirksam auch bei helleren Haaren']},
     {n:'Cynosure Palomar Icon 1540 · fraktioniert',t:'Falten, Poren & Narben',img:'img/needling_900.webp',alt:'Hautbehandlung im Gesicht',p:'Fraktionierte, nicht-ablative Laserenergie dringt in feinen Säulen in die Haut ein und regt die körpereigene Kollagenbildung an – ganz ohne Operation, mit kurzer Erholungszeit.',l:['Feine Linien & tiefere Falten','Aknenarben & Narben, auch Kaiserschnitt','Poren & erschlaffte Haut','Empfohlen: 4 Behandlungen im Abstand von 4 Wochen']}
   ];
   var mks=[].slice.call(document.querySelectorAll('.mk')),body=document.getElementById('devBody'),dimg=document.getElementById('devImg'),b1=document.getElementById('band1');
@@ -1017,12 +1038,12 @@ footer{padding:18px 0 30px}
   sel(today);
 
   // ===== Bewertungen: Beleg zu jedem Versprechen =====
-  var Q=[['Auch finde ich es super, dass ich nur alle 3 Monate zur Haarentfernung muss.','Z. · Google, vor einem Monat'],
-    ['Es wird ganz klar kommuniziert, was machbar ist und was nicht.','Z. · Google, vor einem Monat'],
-    ['Gar nicht schmerzhaft und würde ich auf jeden Fall weiter empfehlen.','Evelina B. · Google, vor 4 Monaten'],
-    ['Die bisherigen Ergebnisse sind super und ich frage mich, warum ich das Ganze nicht eher gemacht habe.','Claudia W. · Google, vor einer Woche'],
+  var Q=[['Auch finde ich es super, dass ich nur alle 3 Monate zur Haarentfernung muss.','Z. · Google, vor einem Monat'],
+    ['Es wird ganz klar kommuniziert, was machbar ist und was nicht.','Z. · Google, vor einem Monat'],
+    ['Gar nicht schmerzhaft und würde ich auf jeden Fall weiter empfehlen.','Evelina B. · Google, vor 4 Monaten'],
+    ['Die bisherigen Ergebnisse sind super und ich frage mich, warum ich das Ganze nicht eher gemacht habe.','Claudia W. · Google, vor einer Woche'],
     ['Vielen Dank an das gesamte Team für die tolle Betreuung und die herzliche Art!','Sandra · Google, vor einem Monat'],
-    ['Die Geräte sind modern, auf dem neuesten Stand und machen einen sehr hochwertigen Eindruck.','Cindy T. · Google, vor 4 Wochen']];
+    ['Die Geräte sind modern, auf dem neuesten Stand und machen einen sehr hochwertigen Eindruck.','Cindy T. · Google, vor 4 Wochen']];
   var cl=[].slice.call(document.querySelectorAll('.claim')),qb=document.getElementById('qbox'),qt=document.getElementById('qtx'),qy=document.getElementById('qby');
   function q(i,first){cl.forEach(function(c,k){c.setAttribute('aria-selected',k==i?'true':'false')});
     function f(){qt.textContent=Q[i][0];qy.textContent=Q[i][1];qb.classList.remove('sw')}
