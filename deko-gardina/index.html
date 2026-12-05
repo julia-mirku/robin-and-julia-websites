@@ -7,7 +7,7 @@
 <meta name="description" id="mdesc" content="Vorhänge, Gardinen, Plissees und Faltrollos nach Mass: Beratung bei Ihnen zu Hause, eigene Fertigung, saubere Montage.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="img/logo.png">
-<link rel="preload" as="image" href="img/wohnzimmer.jpg">
+<link rel="preload" as="image" href="img/atelier.webp">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -430,6 +430,39 @@ footer .flangs button:hover,footer .flangs button.on{color:var(--ink)}
   .kit{padding:20px}
   .kit .btn{width:100%;justify-content:center}
 }
+
+/* Atelier-Bühne (Kopfbild wie Icon Nails) */
+.hero{background:#1B252D}
+.hero>img{object-position:62% 50%}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(23,32,39,.95) 0%,rgba(23,32,39,.93) 27%,rgba(23,32,39,.78) 33%,rgba(23,32,39,.42) 46%,rgba(23,32,39,.12) 60%,rgba(23,32,39,0) 70%),linear-gradient(0deg,rgba(23,32,39,.45),rgba(23,32,39,0) 30%)}
+.hero .wrap{z-index:2}
+.hero-card{background:none;box-shadow:none;padding:0 0 8px;max-width:560px}
+.hero-card .eyebrow{display:flex;align-items:center;gap:16px;font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#D9D4CA;margin-bottom:26px}
+.hero-card .eyebrow::before{content:"";width:44px;height:1px;background:var(--pop);flex:none}
+.hero h1{color:#F6F3EE;font-weight:400;letter-spacing:-.005em}
+.hero h1 em{color:#E7B497}
+.hero p{color:rgba(246,243,238,.84)}
+.hero .hnote{color:rgba(246,243,238,.62);border-top:1px solid rgba(246,243,238,.16);padding-top:16px;margin-top:26px}
+.hero .btn-dark{background:#F6F3EE;color:var(--ink)}
+.hero .btn-dark:hover{background:#fff;color:var(--ink)}
+.hero .btn-line{border-color:rgba(246,243,238,.55);color:#F6F3EE}
+.hero .btn-line:hover{background:#F6F3EE;color:var(--ink)}
+.proj-cta{background:linear-gradient(120deg,#22303A,#2E434F);border-color:transparent;color:#F6F3EE;box-shadow:inset 3px 0 0 var(--pop)}
+.proj-cta p{color:#F6F3EE}
+.proj-cta .btn-dark{background:#F6F3EE;color:var(--ink)}
+.proj-cta .btn-dark:hover{background:#fff}
+.proj-cta:hover{border-color:transparent}
+@media (min-width:981px){.proj-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}}
+@media (max-width:640px){
+  .hero{background:#1B252D}
+  .hero::before{display:none}
+  .hero>img{height:44svh;object-position:68% 50%;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+  .drape{height:44svh}
+  .hero .wrap{margin-top:-40px;padding:0 20px 36px}
+  .hero-card{background:none;padding:0}
+  .hero-card .eyebrow{font-size:11px;letter-spacing:.18em;margin-bottom:16px}
+  .proj-cta{flex-direction:column;align-items:flex-start}
+}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
@@ -456,9 +489,8 @@ footer .flangs button:hover,footer .flangs button.on{color:var(--ink)}
 
 <main>
 <section class="hero" id="start">
-  <img src="img/wohnzimmer.jpg" alt="Wohnzimmer mit deckenhohen Vorhängen in Wellenform" data-ta="alt1" width="1800" height="1350">
+  <img src="img/atelier.webp" alt="" width="2400" height="1340" fetchpriority="high">
   <div class="drape l"></div><div class="drape r"></div>
-  <div class="hero-tag" data-t="htag">Projekt: Wohnzimmer · Vorhänge in Wellenform an der Deckenschiene</div>
   <div class="wrap">
     <div class="hero-card">
       <div class="eyebrow" data-t="heye">Vorhänge, Plissees &amp; Faltrollos nach Mass</div>
@@ -597,6 +629,12 @@ footer .flangs button:hover,footer .flangs button.on{color:var(--ink)}
     <div class="who"><b data-t="who_h">Für wen?</b><span data-t="who1">Privatkunden</span><span data-t="who2">Architekten &amp; Innenarchitekten</span><span data-t="who3">Gewerbe- &amp; Objektprojekte</span></div>
     <p class="who-p" data-t="who_p">Vom einzelnen Wohnzimmerfenster bis zur kompletten Büroausstattung.</p>
     <div class="proj-grid">
+      <article class="proj reveal" id="p-wohnzimmer">
+        <figure>
+          <div class="ph"><img src="img/wohnzimmer.jpg" alt="Wohnzimmer mit deckenhohen Vorhängen in Wellenform" data-ta="alt1" loading="lazy" width="1800" height="1350"></div>
+          <figcaption><h3 data-t="p3h">Wohnzimmer</h3><p data-t="p3p">Deckenhohe Vorhänge in Wellenform an der Deckenschiene.</p><div class="tags"><span data-t="c1h">Vorhänge</span><span data-t="p3t">Deckenschiene</span></div></figcaption>
+        </figure>
+      </article>
       <article class="proj reveal" id="p-erker">
         <figure>
           <div class="ph"><img src="img/erker_bucht.jpg" alt="Erker mit hellen, deckenhohen Vorhängen" data-ta="alt2" loading="lazy" width="890" height="650"></div>
@@ -687,9 +725,9 @@ footer .flangs button:hover,footer .flangs button.on{color:var(--ink)}
 const T={
 en:{fo8:"This is a website draft: enquiries and links don’t work yet.<br>If you take on the website, everything will work fully.",hnote:"Advice in your home or at our workroom · A clear quote with no hidden costs",mq:"Fitting you can see – and fitting you don’t notice, because it simply works.",who_h:"Who we work for",who1:"Private clients",who2:"Architects &amp; interior designers",who3:"Commercial &amp; contract projects",who_p:"From a single living-room window to fitting out an entire office.",mapst:"station",
 draft1:"Website draft by",draft2:"for preview only.",n1:"Planning",n2:"What we make",n3:"Projects",n5:"Fitting",n6:"Contact",
-htag:"Project: living room · wave curtains on a ceiling track",heye:"Made-to-measure curtains, pleated and Roman blinds",
+p3h:"Living room",p3p:"Floor-to-ceiling wave curtains on a ceiling track.",p3t:"Ceiling track",heye:"Made-to-measure curtains, pleated and Roman blinds",
 h1:"From the first fabric sample to the last screw – <em>one team, one thread.</em>",
-hp:"Olena visits you at home, gives advice and plans every window. We sew everything in-house, and Philip does the fitting. No middlemen, no off-the-shelf curtains.",
+hp:"Olena visits you at home, gives advice and plans every window. We sew everything in-house, and Philip does the fitting. No middlemen, no off‑the‑shelf curtains.",
 hb1:"Book a consultation",hb2:"See how it works",
 k1:"How it works",fl_h:"Your curtains come together in three steps – and we handle all three ourselves.",s1h:"<b>Olena</b> plans",s1p:"She brings fabric samples to your home, measures precisely and recommends the right system for your light, your ceiling height and how you use the room.",
 s2h:"<b>We</b> sew",s2p:"Your curtains are made in our own workroom – exactly to your measurements, with no compromises.",
@@ -735,7 +773,7 @@ lg2:"Privacy",
 ds_p:"We use your details only to answer your enquiry and do not pass them on. The map is an image based on OpenStreetMap data and loads nothing from third parties; Google Maps opens only after you click."},
 ru:{fo8:"Это образец сайта: заявки и ссылки пока не работают.<br>Если сайт будет ваш, всё будет полностью работать.",hnote:"Консультация у вас дома или у нас · Понятная смета без скрытых расходов",mq:"Монтаж, который видно, – и который не замечаешь, потому что всё просто работает.",who_h:"Для кого",who1:"Частные клиенты",who2:"Архитекторы и дизайнеры интерьера",who3:"Коммерческие и корпоративные проекты",who_p:"От одного окна в гостиной до оснащения целого офиса.",mapst:"станция",
 draft1:"Проект сайта от",draft2:"только для просмотра.",n1:"Планирование",n2:"Пошив",n3:"Проекты",n5:"Монтаж",n6:"Контакты",
-htag:"Проект: гостиная · шторы «волной» на потолочной шине",heye:"Шторы, плиссе и римские шторы на заказ",
+p3h:"Гостиная",p3p:"Шторы «волной» от потолка до пола на потолочной шине.",p3t:"Потолочная шина",heye:"Шторы, плиссе и римские шторы на заказ",
 h1:"От первого образца ткани до последнего шурупа – <em>всё делает одна команда.</em>",
 hp:"Олена приедет к вам домой на консультацию и продумает каждое окно. Шьём сами, монтирует Филипп. Без посредников и без готовых штор из магазина.",
 hb1:"Записаться на консультацию",hb2:"Как мы работаем",
@@ -783,7 +821,7 @@ lg2:"Защита данных",
 ds_p:"Ваши данные мы используем только для ответа на запрос и никому не передаём. Карта – это изображение на основе данных OpenStreetMap, она ничего не загружает у третьих лиц; Google Maps открывается только после вашего клика."},
 uk:{fo8:"Це зразок сайту: заявки й посилання поки не працюють.<br>Якщо сайт буде ваш, усе повністю працюватиме.",hnote:"Консультація у вас удома або в нас · Зрозумілий кошторис без прихованих витрат",mq:"Монтаж, який видно, – і який не помічаєш, бо все просто працює.",who_h:"Для кого",who1:"Приватні клієнти",who2:"Архітектори й дизайнери інтер’єру",who3:"Комерційні та корпоративні проєкти",who_p:"Від одного вікна у вітальні до оснащення цілого офісу.",mapst:"станція",
 draft1:"Макет сайту від",draft2:"лише для перегляду.",n1:"Планування",n2:"Пошиття",n3:"Проєкти",n5:"Монтаж",n6:"Контакти",
-htag:"Проєкт: вітальня · штори «хвилею» на стельовій шині",heye:"Штори, плісе та римські штори на замовлення",
+p3h:"Вітальня",p3p:"Штори «хвилею» від підлоги до стелі на стельовій шині.",p3t:"Стельова шина",heye:"Штори, плісе та римські штори на замовлення",
 h1:"Від першого зразка тканини до останнього шурупа – <em>одна команда, від початку до кінця.</em>",
 hp:"Олена приїде до вас додому на консультацію й продумає кожне вікно. Шиємо самі, монтує Філіп. Без посередників і без готових штор із магазину.",
 hb1:"Записатися на консультацію",hb2:"Як ми працюємо",
