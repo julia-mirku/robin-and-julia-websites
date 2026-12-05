@@ -11,6 +11,8 @@
 <meta property="og:description" content="Glutenfreier Onlineshop, zwei Bäckercafés und Catering aus dem Appenzellerland.">
 <meta property="og:image" content="img/og.jpg">
 <link rel="icon" href="img/favicon.png">
+<link rel="preload" as="image" href="img/hero_brot_m.webp" media="(max-width:767px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero_brot_l.webp" media="(min-width:768px)" fetchpriority="high">
 <style id="schrift-fb-26-11">
 @font-face{font-family:AlegreyaFB;src:local('Times New Roman'),local('TimesNewRomanPSMT');font-weight:100 649;size-adjust:96%}
 @font-face{font-family:AlegreyaFB;src:local('Times New Roman Bold'),local('TimesNewRomanPS-BoldMT');font-weight:650 1000;size-adjust:95.5%}
@@ -83,6 +85,9 @@ nav.main a{text-decoration:none;font-weight:600;font-size:15px;padding:8px 12px;
 .heroA .bg{position:absolute;inset:0;overflow:hidden}
 .heroA .bg img{width:100%;height:100%;object-fit:cover;object-position:55% 50%;transform:scale(1.04);animation:hz 1.6s var(--ease) forwards}
 @keyframes hz{to{transform:scale(1)}}
+/* Ladeplatzhalter: winzige unscharfe Kopie des Hero-Fotos statt flachem Braun (05.12) */
+.heroA .bg{background:#2a1a10 url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QBMRXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAIKADAAQAAAABAAAAFQAAAAD/7QA4UGhvdG9zaG9wIDMuMAA4QklNBAQAAAAAAAA4QklNBCUAAAAAABDUHYzZjwCyBOmACZjs+EJ+/8AAEQgAFQAgAwEiAAIRAQMRAf/EAB8AAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYHCAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz9PX29/j5+v/bAEMABAQEBAQEBgQEBgkGBgYJDAkJCQkMDwwMDAwMDxIPDw8PDw8SEhISEhISEhUVFRUVFRkZGRkZHBwcHBwcHBwcHP/bAEMBBAUFBwcHDAcHDB0UEBQdHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHf/dAAQAAv/aAAwDAQACEQMRAD8A6OxvLbS08mzt5rqNYxhYQAmQTjcSR+Zz1rD8QXniGaAX90k9uCpUx2mx8KOmSQc8dyPoBWRa+M7WKYJogCxwDa8kiAbgTxwegz0459K7l/G3hYxb767VHjVS+VJAYjopAOfwr4rCOE4+zlLkkvM+pxUJwl7SK5ovyPmTV9Z1SSO3srZ3S0sZC0CuAGBJzl8AZPOM/pXQ+HfGurvOItagiubcNgAxAbvlI2GTB6cHGc8ZzXq+s3vg7xLpz21jqVsJuNjSfKAR/Cd4GAfavDBHLpmrAxj/AEhHGEU7lLH7pTBKtnt613zpunBxpvpujOniOf3Zx631P//Q77VvDujLoF5cNaxmZVOJAoD8HHUcn6Hivl3xVAJNV1BVbYLSZUUDof3aDJHrX19rP/It330b+Yr5I8S/8hfW/wDr4X/0Fa+JqQjGqnFdF+LZ9bRlKVOSk+r/ACPPvMcShVO3a23jvmvQ9A0SzuL7S7o5IkkwyNhl429OmPve+CM15z/y2P8A10H8q9e8L/f0j/rqf5JWuNqShy8jsbYGnCbfOrn/2Q==) 55% 50%/cover no-repeat}
+@media (scripting:enabled){.heroA .bg img{opacity:0;transition:opacity .45s ease}.heroA .bg img.ok{opacity:1}}
 .heroA .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(30,17,10,.5) 0%,rgba(30,17,10,.25) 32%,rgba(30,17,10,0) 46%),linear-gradient(0deg,rgba(30,17,10,.25),rgba(30,17,10,0) 26%)}
 .heroA h1,.heroA p.lead,.heroA .kick,.heroA .adr{text-shadow:0 1px 3px rgba(30,17,10,.35),0 1px 18px rgba(30,17,10,.5)}
 /* Buchstaben auf hellem Foto nicht verlieren (Julia Nr. 136, 25.11): dichter Schatten/Hof, kleiner Text etwas kräftiger, Glas-Knopf mit Unterlage */
@@ -727,7 +732,7 @@ body.paketauf{overflow:hidden}
 <main id="top">
 <!-- HERO A -->
 <section class="heroA" id="heroA">
-  <div class="bg"><picture><source media="(max-width:767px)" srcset="img/hero_brot_m.webp"><img decoding="async" src="img/hero_brot_l.webp" alt="Glutenfreie Brote der Bäckerei Gerig, in Mehl geschrieben «Gerig»" fetchpriority="high"></picture></div>
+  <div class="bg"><picture><source media="(max-width:767px)" srcset="img/hero_brot_m.webp"><img src="img/hero_brot_l.webp" alt="Glutenfreie Brote der Bäckerei Gerig, in Mehl geschrieben «Gerig»" fetchpriority="high" onload="this.classList.add('ok')" onerror="this.classList.add('ok')"></picture></div>
   <div class="in">
     <div>
       <span class="kick"><i></i><span class="nw">Familienbetrieb seit 1987 ·</span><span class="nw">Urnäsch seit 2014</span></span>
