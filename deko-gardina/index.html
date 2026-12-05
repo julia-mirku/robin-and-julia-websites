@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Deko Gardina · Vorhänge nach Mass</title>
-<meta name="description" content="Vorhänge, Gardinen, Plissees und Faltrollos nach Mass: Beratung bei Ihnen zu Hause, eigene Fertigung, saubere Montage.">
+<title data-tt="ttl">Deko Gardina · Vorhänge nach Mass</title>
+<meta name="description" id="mdesc" content="Vorhänge, Gardinen, Plissees und Faltrollos nach Mass: Beratung bei Ihnen zu Hause, eigene Fertigung, saubere Montage.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="img/logo.png">
 <link rel="preload" as="image" href="img/wohnzimmer.jpg">
@@ -29,7 +29,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.15;letter-spacing:-.01em;text-wrap:balance}
 p,li,.info span{text-wrap:pretty}
 .sw small,.tool span,.mount-list li{text-wrap:balance}
-.chip,.btn,label,.kick,.tags span,.sw b,.tool b,.maplink,nav.main a,.rk,.info b{white-space:nowrap}
+.chip,.btn,label,.kick,.tags span,.sw b,.maplink,nav.main a,.rk,.info b{white-space:nowrap}
 h2{font-size:clamp(30px,3.6vw,46px);margin-bottom:18px}
 h3{font-size:24px}
 .kick{font-size:14px;font-weight:600;color:var(--brass-d);margin-bottom:14px;display:flex;align-items:center;gap:12px}
@@ -43,20 +43,24 @@ section{padding:80px 0}
 .btn-line:hover{background:var(--ink);color:#fff;transform:translateY(-2px)}
 
 /* Entwurf-Leiste */
-.draft{background:var(--ink);color:#E7DED2;font-size:13px;text-align:center;padding:7px 16px;line-height:1.35;cursor:pointer}
+.draft{background:var(--ink);color:#E7DED2;font-size:13px;text-align:center;padding:6px 16px;line-height:1.35;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center}
+.draft>span.d2w{margin-left:.3em}
 .jr-link{color:inherit;text-decoration:none}
 
 /* Kopf */
 header.top{position:sticky;top:0;z-index:50;background:rgba(251,248,243,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);transition:transform .45s cubic-bezier(.4,0,.2,1)}
 header.top.hide{transform:translateY(-100%)}
 .top .wrap{display:flex;align-items:center;gap:26px;height:76px;max-width:1320px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
 .logo img{height:60px;width:auto}
+.lname{font:500 20px/1 var(--serif);color:var(--ink);white-space:nowrap}
+.nlangs{display:none}
 nav.main{display:flex;gap:24px;margin-left:auto}
 nav.main a{text-decoration:none;font-size:15px;font-weight:500;position:relative;padding:4px 0}
 nav.main a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;border-top:2px dashed var(--brass);transform:scaleX(0);transform-origin:left;transition:transform .3s}
 nav.main a:hover::after{transform:scaleX(1)}
 .langs{display:flex;gap:2px;font-size:13px;font-weight:600}
-.langs button{padding:6px 7px;border-radius:3px;color:var(--mute);transition:background .2s,color .2s}
+.langs button{min-width:40px;min-height:44px;padding:6px 7px;border-radius:3px;color:var(--mute);transition:background .2s,color .2s}
 .langs button:hover{background:var(--linen);color:var(--ink)}
 .langs button.on{color:var(--ink);background:var(--linen)}
 .top .call{padding:11px 18px;font-size:15px}
@@ -78,6 +82,7 @@ nav.main a:hover::after{transform:scaleX(1)}
 .hero h1 em{font-style:italic;color:var(--taupe)}
 .hero p{font-size:18px;color:var(--ink2);margin-bottom:26px}
 .hero .btns{display:flex;gap:12px;flex-wrap:wrap}
+.hero .hnote{margin:18px 0 0;font-size:14px;color:var(--mute)}
 .hero-tag{position:absolute;right:28px;bottom:24px;background:rgba(34,48,58,.78);color:#F3EEE6;font-size:13px;padding:8px 14px;border-radius:3px;max-width:300px}
 /* Vorhang-Öffnung beim Laden */
 .drape{display:none;position:absolute;top:0;bottom:0;width:50.5%;z-index:3;pointer-events:none;
@@ -104,8 +109,8 @@ nav.main a:hover::after{transform:scaleX(1)}
 .step h3{margin-bottom:10px}
 .step h3 b{color:var(--taupe);font-weight:500}
 .step p{color:var(--ink2);font-size:16px}
-.step{display:block;text-decoration:none;color:inherit}
-.step .go{display:inline-block;margin-top:14px;font-size:14px;font-weight:700;color:var(--brass-d);transition:transform .25s}
+.step{display:flex;flex-direction:column;text-decoration:none;color:inherit}
+.step .go{display:inline-block;margin-top:auto;padding-top:14px;align-self:flex-start;font-size:14px;font-weight:700;color:var(--brass-d);transition:transform .25s}
 .step:hover .go{transform:translateX(5px)}
 .chk::before{display:none}
 .chn{width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:inline-grid;place-items:center;font:600 15px/1 var(--sans);box-shadow:0 0 0 5px var(--paper)}
@@ -116,11 +121,11 @@ nav.main a:hover::after{transform:scaleX(1)}
 .flow-note{margin-top:38px;font-family:var(--serif);font-size:22px;font-style:italic;color:var(--taupe);text-align:center}
 
 /* Angebot */
-.offer-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:48px}
+.offer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:48px}
 .card{display:grid;grid-template-columns:84px 1fr;grid-template-rows:auto 1fr;column-gap:24px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:24px 26px;transition:transform .3s,box-shadow .3s,border-color .3s;cursor:default}
 .card svg{width:84px;height:84px;stroke:var(--ink);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;grid-row:1/3;transition:stroke .3s,transform .4s}
 .card h3{margin-top:6px}
-@media (min-width:641px){.card h3{white-space:nowrap}}
+@media (min-width:981px){.card h3{white-space:nowrap}}
 .card h3{font-size:21px;margin-bottom:8px}
 .card p{font-size:15px;color:var(--ink2)}
 .card:hover{transform:translateY(-5px);box-shadow:0 18px 38px rgba(34,48,58,.1);border-color:var(--brass)}
@@ -186,7 +191,7 @@ nav.main a:hover::after{transform:scaleX(1)}
 .f-leinen{background:repeating-linear-gradient(0deg,rgba(120,98,70,.2) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,rgba(120,98,70,.18) 0 1px,transparent 1px 3px),#D9CBB4}
 .f-voile{background:repeating-linear-gradient(90deg,rgba(255,255,255,.7) 0 26px,rgba(255,255,255,.35) 26px 44px,rgba(255,255,255,.6) 44px 70px),#E2E7E2}
 .f-voile::after{opacity:.45}
-.f-samt{background:radial-gradient(90% 70% at 25% 15%,#4F6574,#24333E 55%,#17212A)}
+.f-samt{background:#2A3843}
 .f-samt::after{background:repeating-linear-gradient(90deg,rgba(0,0,0,.28) 0,rgba(255,255,255,.12) 70px,rgba(0,0,0,.12) 125px,rgba(255,255,255,.06) 165px,rgba(0,0,0,.28) 220px)!important}
 .f-baumwolle{background:repeating-linear-gradient(45deg,rgba(0,0,0,.05) 0 2px,transparent 2px 5px),#ECE5D8}
 .f-blackout{background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 2px,transparent 2px 6px),#3E3B38}
@@ -204,24 +209,26 @@ nav.main a:hover::after{transform:scaleX(1)}
 .sw:hover{transform:translateY(-5px) rotate(-.6deg);box-shadow:0 18px 34px rgba(34,48,58,.12)}
 .sw.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
 .sw .tex{height:150px;position:relative}
-.sw .tick{position:absolute;right:10px;top:10px;width:30px;height:30px;border-radius:50%;background:var(--paper);border:1.5px solid var(--ink);display:grid;place-items:center;font-size:16px;font-weight:700;color:transparent;transition:background .2s,color .2s}
+.sw .tick{position:absolute;right:10px;top:10px;width:30px;height:30px;border-radius:50%;background:var(--paper);border:1.5px solid var(--ink);display:grid;place-items:center;font-size:18px;font-weight:600;line-height:1;color:var(--ink);transition:background .2s,color .2s}
+.sw .tick::before{content:"+"}
+.sw.on .tick::before{content:"\2713";font-size:16px}
 .sw.on .tick{background:var(--ink);color:#fff}
 .sw b{display:block;padding:14px 14px 4px;font-size:16px}
-.sw small{display:block;padding:0 14px;font-size:13px;color:var(--ink2);line-height:1.45;min-height:56px}
-.meter{display:flex;gap:3px;padding:10px 14px 0;align-items:center;font-size:12px;color:var(--mute)}
+.sw small{display:block;padding:0 14px;font-size:14px;color:var(--ink2);line-height:1.45;min-height:56px}
+.meter{display:flex;gap:3px;padding:10px 14px 0;align-items:center;font-size:13px;color:var(--mute)}
 .meter i{width:12px;height:6px;border-radius:2px;background:var(--line)}
 .meter i.f{background:var(--brass)}
 .meter em{font-style:normal;margin-right:6px}
 .t-leinen{background:repeating-linear-gradient(0deg,rgba(120,98,70,.18) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,rgba(120,98,70,.16) 0 1px,transparent 1px 3px),#D9CBB4}
 .t-voile{background:repeating-linear-gradient(90deg,rgba(255,255,255,.75) 0 14px,rgba(255,255,255,.55) 14px 26px),#E4E8E3}
-.t-samt{background:radial-gradient(120% 80% at 30% 20%,#4C6170,#22303A 60%,#1A252D)}
+.t-samt{background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 3px,transparent 3px 9px),#2A3843}
 .t-baumwolle{background:repeating-linear-gradient(45deg,rgba(0,0,0,.04) 0 2px,transparent 2px 5px),#ECE5D8}
 .t-blackout{background:repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 2px,transparent 2px 6px),#3E3B38}
 .t-outdoor{background:repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px),#F7F4EE}
 .kit{margin-top:32px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:rgba(251,248,243,.94);color:var(--ink2);border:1.5px solid var(--brass);border-radius:var(--r);padding:22px 28px}
 .kit .cnt{font-size:17px}
 .kit .nw{white-space:nowrap}
-.kit .cnt b{font-family:var(--serif);font-size:28px;color:var(--ink);margin:0 4px}
+.kit .cnt b{font:700 22px/1 var(--sans);color:var(--ink);margin:0 4px}
 .kit .names{color:var(--brass-d);font-weight:600;margin-left:8px}
 .kit .btn{background:var(--brass);color:#fff}
 .kit .btn:hover{background:var(--brass-d);color:#fff}
@@ -230,19 +237,21 @@ nav.main a:hover::after{transform:scaleX(1)}
 .mount-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:40px;align-items:stretch}
 .tl{list-style:none;position:relative;display:flex;flex-direction:column;justify-content:space-between}
 .tl li:last-child{padding-bottom:0}
-.tl::before{content:"";position:absolute;left:21px;top:10px;bottom:10px;border-left:2px dashed var(--brass)}
+.tl li{flex:1 1 auto}
+.tl li:not(:last-child)::after{content:"";position:absolute;left:21px;top:44px;bottom:0;border-left:2px dashed var(--brass)}
 .tl li{position:relative;padding:0 0 30px 66px;transition:transform .25s}
 .tl li:hover{transform:translateX(4px)}
 .tl .n{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;background:var(--paper);border:2px solid var(--ink);font:600 17px/40px var(--sans);text-align:center;transition:background .25s,color .25s}
 .tl li:hover .n{background:var(--ink);color:#fff}
 .tl h3{font-size:22px;margin-bottom:4px}
 .tl p{color:var(--ink2);font-size:16px}
-.tools{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px}
-.tool{background:var(--linen);border-radius:var(--r);padding:22px 20px;transition:transform .3s,background .3s}
-.tool:hover{transform:translateY(-4px);background:#EBE3D6}
-.tool svg{width:40px;height:40px;stroke:var(--brass-d);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:10px}
-.tool b{display:block;font-size:17px;margin-bottom:4px}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:28px}
+.tool{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:22px 20px;transition:transform .3s,box-shadow .3s,border-color .3s}
+.tool:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(34,48,58,.1);border-color:var(--brass)}
+.tool svg{width:52px;height:52px;stroke:var(--brass-d);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:10px}
+.tool b{display:block;font-size:17px;margin-bottom:4px;text-wrap:balance}
 .tool span{font-size:14px;color:var(--ink2)}
+.mq{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--taupe);margin:0 0 24px}
 .mount-list{border:1px solid var(--line);border-radius:var(--r);padding:24px 26px}
 .mount-list h3{font-size:20px;margin-bottom:12px}
 .mount-list ul{list-style:none}
@@ -252,6 +261,10 @@ nav.main a:hover::after{transform:scaleX(1)}
 .mount-list li:hover{color:var(--brass-d)}
 
 /* Für wen */
+.who{margin-top:30px;display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:12px;align-items:stretch}
+.who b{align-self:center;font-size:15px;color:var(--brass-d);padding-right:6px;white-space:nowrap}
+.who span{display:flex;align-items:center;justify-content:center;text-align:center;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper);font-size:15px;font-weight:600;text-wrap:balance}
+.who-p{margin-top:12px;font-size:15px;color:var(--ink2)}
 
 /* Kontakt */
 .contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;margin-top:40px;align-items:stretch}
@@ -288,24 +301,25 @@ a.row:hover{color:var(--brass-d)}
 @media (prefers-reduced-motion:reduce){.mpulse{animation:none}}
 .mapcopy{position:absolute;left:8px;bottom:6px;font-size:10px;color:var(--mute);text-decoration:none;background:rgba(251,248,243,.8);padding:1px 5px;border-radius:3px}
 .mapcopy:hover{color:var(--ink)}
-.maplink{position:absolute;right:12px;bottom:12px;display:inline-flex;align-items:center;gap:6px;background:rgba(251,248,243,.95);border:1px solid var(--line);border-radius:30px;padding:7px 13px;font-size:13px;font-weight:600;color:var(--ink);text-decoration:none;transition:background .2s,color .2s,border-color .2s}
+.maplink{position:absolute;right:12px;bottom:12px;display:inline-flex;align-items:center;gap:6px;background:rgba(251,248,243,.95);border:1px solid var(--line);border-radius:30px;min-height:44px;padding:7px 15px;font-size:13px;font-weight:600;color:var(--ink);text-decoration:none;transition:background .2s,color .2s,border-color .2s}
 .maplink:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
 .maplink svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8}
 
 footer{background:rgba(176,138,82,.09);color:var(--ink2);padding:44px 0;font-size:14px}
 footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer img{height:52px;width:auto}
-footer .flegal a{color:var(--ink2);text-decoration:none;transition:color .2s}
+footer .flegal a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;color:var(--ink2);text-decoration:none;transition:color .2s}
 footer .flegal a:hover{color:var(--brass-d)}
 footer .legal{display:block}
 footer .legal>div{display:none;margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
 footer .legal>div:target{display:block}
 footer .legal h3{color:var(--ink);font-size:18px;margin-bottom:6px}
 footer .legal a{color:var(--brass-d)}
-footer .flangs button{color:var(--mute);padding:4px 6px;font-size:14px;transition:color .2s}
+footer .flangs button{color:var(--mute);min-height:44px;padding:4px 8px;font-size:14px;transition:color .2s}
 footer .flangs button:hover,footer .flangs button.on{color:var(--ink)}
 
-.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s}
+.js .reveal{opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}
 .js .reveal.in{opacity:1;transform:none}
 
 /* Tablet */
@@ -322,6 +336,10 @@ footer .flangs button:hover,footer .flangs button.on{color:var(--ink)}
   .langs{margin-left:auto}
   .burger{margin-left:0}
   .finder-grid,.contact-grid,.mount-grid{grid-template-columns:1fr;gap:40px}
+  .hero-tag{display:none}
+  .map{min-height:300px}
+  .card{grid-template-columns:56px 1fr;column-gap:16px;padding:20px 20px}
+  .card svg{width:56px;height:56px}
   .result{position:relative;top:0}
   .proj-grid{grid-template-columns:1fr;gap:48px}
   .flow-steps{grid-template-columns:1fr;gap:56px}
@@ -337,21 +355,32 @@ footer .flangs button:hover,footer .flangs button.on{color:var(--ink)}
   .top .wrap{height:66px;gap:10px}
   .logo img{height:42px}
   nav.main{padding:8px 16px 20px}
-  .top .call{display:none}
-  .langs button{padding:6px 5px}
+  .top .call{width:44px;height:44px;padding:0;justify-content:center;margin-left:auto}
+  .top .langs{display:none}
+  .nlangs{display:flex;gap:6px;padding:14px 0 0}
+  .nlangs button{min-width:52px;min-height:44px;border:1px solid var(--line);border-radius:3px;font-weight:600;font-size:15px;color:var(--mute)}
+  .nlangs button.on{color:var(--ink);background:var(--linen);border-color:var(--ink)}
+  .lname{font-size:18px}
+  .draft .d2w{display:none}
   .hero{min-height:auto;max-height:none;flex-direction:column;align-items:stretch;background:transparent}
-  .hero>img{position:relative;height:56svh;min-height:320px}
-  .drape{height:56svh;min-height:320px;bottom:auto}
-  .hero .wrap{padding:0 16px;margin-top:-56px}
-  .hero-card{padding:28px 22px 26px;background:var(--paper)}
-  .hero h1{font-size:31px}
-  .hero p{font-size:16px}
+  .hero>img{position:relative;height:40svh;min-height:250px}
+  .drape{height:40svh;min-height:250px;bottom:auto}
+  .hero .wrap{padding:0 16px;margin-top:-44px}
+  .hero-card{padding:22px 20px 22px;background:var(--paper)}
+  .hero-card .eyebrow{font-size:13px;margin-bottom:10px}
+  .hero h1{font-size:28px;margin-bottom:12px}
+  .hero p{font-size:15px;margin-bottom:18px}
+  .hero .hnote{font-size:13px;margin-top:14px}
   .hero .btn{flex:1;justify-content:center}
   .hero-tag{display:none}
   html[lang=ru] .hero h1,html[lang=uk] .hero h1{font-size:26px}
-  .offer-grid{grid-template-columns:1fr}
-  .card{display:grid;grid-template-columns:64px 1fr;gap:0 16px;align-items:start}
-  .card svg{width:64px;height:64px;grid-row:span 2;margin:0}
+  .offer-grid{grid-template-columns:1fr;gap:10px;margin-top:32px}
+  .card{display:grid;grid-template-columns:48px 1fr;gap:0 14px;align-items:start;padding:14px 16px}
+  .card svg{width:48px;height:48px;grid-row:span 2;margin:0}
+  .card h3{font-size:18px;margin:2px 0 4px}
+  .card p{font-size:14px;line-height:1.45}
+  .who{grid-template-columns:1fr;gap:8px}
+  .who b{padding:0}
   .sw-grid{grid-template-columns:1fr;gap:12px}
   .sw{display:grid;grid-template-columns:96px 1fr;grid-template-rows:auto 1fr auto;padding:0}
   .sw .tex{grid-row:1/4;height:auto;min-height:104px}
@@ -359,8 +388,8 @@ footer .flangs button:hover,footer .flangs button.on{color:var(--ink)}
   .sw small{min-height:0}
   .sw .meter{padding:6px 14px 12px}
   .sw:hover{transform:translateY(-3px)}
-  .chips{grid-template-columns:1fr}
-  .chip{font-size:14px;padding:12px 8px}
+  .chips,#rooms{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr}
+  .chip{font-size:14px;padding:10px 8px;white-space:normal;text-wrap:balance;min-height:48px}
   .result{padding:26px 20px}
   .result h3{font-size:24px}
   .result svg{width:76px;height:76px}
@@ -369,6 +398,7 @@ footer .flangs button:hover,footer .flangs button.on{color:var(--ink)}
   .tools{grid-template-columns:1fr}
   form{grid-template-columns:1fr}
   .info{padding:24px 20px}
+  .map{min-height:190px}
   .kit{padding:20px}
   .kit .btn{width:100%;justify-content:center}
 }
@@ -377,58 +407,60 @@ footer .flangs button:hover,footer .flangs button.on{color:var(--ink)}
 <script defer src="/shared/umami-events.js"></script>
 </head>
 <body>
-<div class="draft" id="draft" onclick="if(!event.target.closest('a'))window.open('https://webstudio-mirku.ch/','_blank','noopener')"><span data-t="draft1">Website-Entwurf von</span> <b><a class="jr-link" href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b> · <span data-t="draft2">nur zur Ansicht.</span></div>
+<div class="draft" id="draft" onclick="if(!event.target.closest('a'))window.open('https://webstudio-mirku.ch/','_blank','noopener')"><span data-t="draft1">Website-Entwurf von</span>&nbsp;<b><a class="jr-link" href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b><span class="d2w">·&nbsp;<span data-t="draft2">nur zur Ansicht.</span></span></div>
 
 <header class="top" id="top">
   <div class="wrap">
-    <a href="#start" class="logo" aria-label="Deko Gardina"><img src="img/logo.png" alt="Deko Gardina" width="344" height="216"></a>
+    <a href="#start" class="logo" aria-label="Deko Gardina"><img src="img/logo.png" alt="" width="344" height="216"><span class="lname">Deko Gardina</span></a>
     <nav class="main" id="nav">
       <a href="#finder" data-t="n1">Planung</a>
       <a href="#angebot" data-t="n2">Fertigung</a>
       <a href="#montage" data-t="n5">Montage</a>
       <a href="#projekte" data-t="n3">Projekte</a>
       <a href="#kontakt" data-t="n6">Kontakt</a>
+      <div class="nlangs"><button data-l="de">DE</button><button data-l="uk">UA</button><button data-l="ru">RU</button><button data-l="en">EN</button></div>
     </nav>
     <div class="langs" id="langs"><button data-l="de">DE</button><button data-l="uk">UA</button><button data-l="ru">RU</button><button data-l="en">EN</button></div>
-    <a class="btn btn-dark call" href="tel:+41766981098"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg><span>076 698 10 98</span></a>
-    <button class="burger" id="burger" aria-label="Menü"><span></span></button>
+    <a class="btn btn-dark call" href="tel:+41766981098" aria-label="076 698 10 98"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg><span>076 698 10 98</span></a>
+    <button class="burger" id="burger" aria-label="Menü" data-tl="menu"><span></span></button>
   </div>
 </header>
 
 <main>
 <section class="hero" id="start">
-  <img src="img/wohnzimmer.jpg" alt="Wohnzimmer mit deckenhohen Vorhängen in Wellenform" width="1800" height="1350">
+  <img src="img/wohnzimmer.jpg" alt="Wohnzimmer mit deckenhohen Vorhängen in Wellenform" data-ta="alt1" width="1800" height="1350">
   <div class="drape l"></div><div class="drape r"></div>
   <div class="hero-tag" data-t="htag">Projekt: Wohnzimmer · Vorhänge in Wellenform an der Deckenschiene</div>
   <div class="wrap">
     <div class="hero-card">
       <div class="eyebrow" data-t="heye">Vorhänge, Plissees &amp; Faltrollos nach Mass</div>
       <h1 data-t="h1">Vom ersten Stoffmuster bis zur letzten Schraube – <em>ein Team, ein Faden.</em></h1>
-      <p data-t="hp">Olena berät Sie bei Ihnen zu Hause und plant jedes Fenster. Genäht wird bei uns, montiert von Philip. Ohne Zwischenhändler, ohne Vorhänge von der Stange.</p>
-      <div class="btns"><a class="btn btn-dark" href="#kontakt" data-t="hb1">Beratung anfragen</a><a class="btn btn-line" href="#ablauf" data-t="hb2">Dem Faden folgen</a></div>
+      <p data-t="hp">Olena berät Sie bei Ihnen zu Hause und plant jedes Fenster. Wir nähen selbst, Philip montiert. Ohne Zwischenhändler, ohne Vorhänge von der Stange.</p>
+      <div class="btns"><a class="btn btn-dark" href="#kontakt" data-t="hb1">Beratung anfragen</a><a class="btn btn-line" href="#ablauf" data-t="hb2">So arbeiten wir</a></div>
+      <p class="hnote" data-t="hnote">Beratung bei Ihnen zu Hause oder in unseren Räumen · Transparente Offerte ohne versteckte Kosten</p>
     </div>
   </div>
 </section>
 
 <section class="flow" id="ablauf">
   <div class="wrap">
-    <div class="kick" data-t="k1">Ein Kreislauf, der funktioniert</div>
-    <h2 data-t="fl_h">Ihr Vorhang entsteht in drei Kapiteln – und alle drei bleiben bei uns.</h2>
+    <div class="kick" data-t="k1">Alles aus einer Hand</div>
+    <h2 data-t="fl_h">Ihr Vorhang entsteht in drei Schritten – und alle drei bleiben bei uns.</h2>
     <div class="flow-steps">
       <div class="stitch"></div>
-      <a class="step reveal" href="#finder"><div class="no">1</div><h3 data-t="s1h"><b>Olena</b> plant</h3><p data-t="s1p">Sie kommt mit Stoffmustern zu Ihnen, misst exakt aus und empfiehlt das passende System – nach Licht, Raumhöhe, Nutzung und Pflegeaufwand.</p><span class="go" data-t="go">Zu Kapitel 1 →</span></a>
-      <a class="step reveal" href="#angebot"><div class="no">2</div><h3 data-t="s2h"><b>Wir</b> nähen</h3><p data-t="s2p">Ihre Vorhänge werden bei uns gefertigt – genau auf Ihre Masse, ohne Zwischenhändler und ohne Kompromisse.</p><span class="go" data-t="go2">Zu Kapitel 2 →</span></a>
-      <a class="step reveal" href="#montage"><div class="no">3</div><h3 data-t="s3h"><b>Philip</b> montiert</h3><p data-t="s3p">Gerade, leise und zuverlässig. Zum Schluss testen Sie alles, und wir nehmen das Verpackungsmaterial mit.</p><span class="go" data-t="go3">Zu Kapitel 3 →</span></a>
+      <a class="step reveal" href="#finder"><div class="no">1</div><h3 data-t="s1h"><b>Olena</b> plant</h3><p data-t="s1p">Sie kommt mit Stoffmustern zu Ihnen, misst exakt aus und empfiehlt das passende System – nach Licht, Raumhöhe, Nutzung und Pflegeaufwand.</p><span class="go" data-t="go">Zu Schritt 1 →</span></a>
+      <a class="step reveal" href="#angebot"><div class="no">2</div><h3 data-t="s2h"><b>Wir</b> nähen</h3><p data-t="s2p">Ihre Vorhänge werden bei uns gefertigt – genau auf Ihre Masse und ohne Kompromisse.</p><span class="go" data-t="go2">Zu Schritt 2 →</span></a>
+      <a class="step reveal" href="#montage"><div class="no">3</div><h3 data-t="s3h"><b>Philip</b> montiert</h3><p data-t="s3p">Exakt ausgerichtet, sauber und leise montiert. Zum Schluss testen Sie alles, und wir nehmen das Verpackungsmaterial mit.</p><span class="go" data-t="go3">Zu Schritt 3 →</span></a>
     </div>
-    <p class="flow-note" data-t="fl_n">Keine Zwischenhändler, keine Übergaben: Sie müssen nichts zweimal erklären.</p>
+    <p class="flow-note" data-t="fl_n">Keine Zwischenhändler, kein Weiterreichen: Sie müssen nichts zweimal erklären.</p>
   </div>
 </section>
 
 <section class="finder ch" id="finder">
   <div class="wrap">
-    <div class="kick chk"><span class="chn">1</span><span data-t="k3">Kapitel 1 · Olena plant</span></div>
+    <div class="kick chk"><span class="chn">1</span><span data-t="k3">Schritt 1 · Olena plant</span></div>
     <h2 data-t="fi_h">Welche Lösung passt zu Ihrem Fenster?</h2>
-    <p class="lead" data-t="fi_p">Olena fragt zuerst nach Raum und Licht. Mit zwei Klicks sehen Sie, welche Lösung dafür in Frage kommt.</p>
+    <p class="lead" data-t="fi_p">Ob Neubau, Renovation oder ein einzelnes Fenster: Olena plant passend zu Raum, Stil und Budget. Mit zwei Klicks sehen Sie, welche Lösung in Frage kommt.</p>
     <div class="finder-grid">
       <div class="qs">
         <div class="q"><h3 data-t="q1">1 · Wo ist das Fenster?</h3>
@@ -463,51 +495,51 @@ footer .flangs button:hover,footer .flangs button.on{color:var(--ink)}
   <div class="fab-bg" aria-hidden="true"><i class="f-leinen"></i><i class="f-voile"></i><i class="f-samt"></i><i class="f-baumwolle"></i><i class="f-blackout"></i><i class="f-outdoor"></i></div>
   <div class="wrap">
     <div class="kick" data-t="k5">Olena bringt Muster mit</div>
-    <h2 data-t="st_h">Stoff wählt man bei Ihrem Licht, nicht im Katalog.</h2>
-    <p class="lead" data-t="st_p">Wir bringen die Muster zu Ihnen nach Hause. Merken Sie hier bis zu drei Stoffarten vor – Olena bringt passende Muster aus unserer aktuellen Auswahl mit.</p>
+    <h2 data-t="st_h">Stoff wählt man im eigenen Licht, nicht im Katalog.</h2>
+    <p class="lead" data-t="st_p">Merken Sie hier bis zu drei Stoffarten vor – Olena bringt passende Muster aus unserer laufend aktualisierten Stoffauswahl zu Ihnen nach Hause.</p>
     <div class="sw-grid" id="swatches">
-      <button class="sw" data-s="leinen"><div class="tex t-leinen"><span class="tick">✓</span></div><b data-t="sw1">Leinen</b><small data-t="sw1p">Natürliche Struktur, lässt Licht gedämpft durch.</small><div class="meter"><em data-t="li">Licht</em><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></div></button>
-      <button class="sw" data-s="voile"><div class="tex t-voile"><span class="tick">✓</span></div><b data-t="sw2">Voile</b><small data-t="sw2p">Leicht und transparent, Sichtschutz am Tag.</small><div class="meter"><em data-t="li">Licht</em><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></div></button>
-      <button class="sw" data-s="samt"><div class="tex t-samt"><span class="tick">✓</span></div><b data-t="sw3">Samt</b><small data-t="sw3p">Schwer und edel, macht den Raum ruhiger.</small><div class="meter"><em data-t="li">Licht</em><i class="f"></i><i></i><i></i><i></i><i></i></div></button>
-      <button class="sw" data-s="baumwolle"><div class="tex t-baumwolle"><span class="tick">✓</span></div><b data-t="sw4">Baumwolle</b><small data-t="sw4p">Matt, vielseitig und pflegeleicht.</small><div class="meter"><em data-t="li">Licht</em><i class="f"></i><i class="f"></i><i></i><i></i><i></i></div></button>
-      <button class="sw" data-s="blackout"><div class="tex t-blackout"><span class="tick">✓</span></div><b data-t="sw5">Blackout</b><small data-t="sw5p">Dunkelt den Raum fast vollständig ab.</small><div class="meter"><em data-t="li">Licht</em><i></i><i></i><i></i><i></i><i></i></div></button>
-      <button class="sw" data-s="outdoor"><div class="tex t-outdoor"><span class="tick">✓</span></div><b data-t="sw6">Outdoor-Stoff</b><small data-t="sw6p">Für draussen gemacht: Sonne, Wind und Wetter.</small><div class="meter"><em data-t="li">Licht</em><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></div></button>
+      <button class="sw" data-s="leinen"><div class="tex t-leinen"><span class="tick" aria-hidden="true"></span></div><b data-t="sw1">Leinen</b><small data-t="sw1p">Natürliche Struktur, lässt Licht gedämpft durch.</small><div class="meter"><em data-t="li">Lichtdurchlass</em><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></div></button>
+      <button class="sw" data-s="voile"><div class="tex t-voile"><span class="tick" aria-hidden="true"></span></div><b data-t="sw2">Voile</b><small data-t="sw2p">Leicht und transparent, Sichtschutz am Tag.</small><div class="meter"><em data-t="li">Lichtdurchlass</em><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></div></button>
+      <button class="sw" data-s="samt"><div class="tex t-samt"><span class="tick" aria-hidden="true"></span></div><b data-t="sw3">Samt</b><small data-t="sw3p">Schwer und edel, macht den Raum ruhiger.</small><div class="meter"><em data-t="li">Lichtdurchlass</em><i class="f"></i><i></i><i></i><i></i><i></i></div></button>
+      <button class="sw" data-s="baumwolle"><div class="tex t-baumwolle"><span class="tick" aria-hidden="true"></span></div><b data-t="sw4">Baumwolle</b><small data-t="sw4p">Matt, vielseitig und pflegeleicht.</small><div class="meter"><em data-t="li">Lichtdurchlass</em><i class="f"></i><i class="f"></i><i></i><i></i><i></i></div></button>
+      <button class="sw" data-s="blackout"><div class="tex t-blackout"><span class="tick" aria-hidden="true"></span></div><b data-t="sw5">Blackout</b><small data-t="sw5p">Dunkelt den Raum fast vollständig ab.</small><div class="meter"><em data-t="li">Lichtdurchlass</em><i></i><i></i><i></i><i></i><i></i></div></button>
+      <button class="sw" data-s="outdoor"><div class="tex t-outdoor"><span class="tick" aria-hidden="true"></span></div><b data-t="sw6">Outdoor-Stoff</b><small data-t="sw6p">Für draussen gemacht – hält Sonne, Wind und Wetter stand.</small><div class="meter"><em data-t="li">Lichtdurchlass</em><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></div></button>
     </div>
     <div class="kit">
       <div class="cnt"><span data-t="kit1">Ihr Musterkoffer:</span> <span class="nw"><b id="kitN">0</b> <span data-t="kit2">von 3</span></span><span class="names" id="kitNames"></span></div>
-      <a class="btn" href="#kontakt" id="kitBtn" data-t="kitb">Muster-Besuch anfragen</a>
+      <a class="btn" href="#kontakt" id="kitBtn" data-t="kitb">Musterbesuch anfragen</a>
     </div>
   </div>
 </section>
 
 <section class="ch" id="angebot">
   <div class="wrap">
-    <div class="kick chk"><span class="chn">2</span><span data-t="k2">Kapitel 2 · Wir nähen</span></div>
+    <div class="kick chk"><span class="chn">2</span><span data-t="k2">Schritt 2 · Wir nähen</span></div>
     <h2 data-t="of_h">Was bei uns für Ihre Fenster entsteht</h2>
     <p class="lead" data-t="of_p">Nichts von der Stange: Alles wird bei uns genau auf Ihre Masse gefertigt.</p>
     <div class="offer-grid">
       <div class="card reveal"><svg viewBox="0 0 84 84" id="ic-vorhang"><path d="M8 10h68"/><path class="fold" d="M14 12c-3 20 3 40 0 62M22 12c3 20-3 40 0 62M30 12c-3 20 3 40 0 62M38 12c3 20-3 40 0 62M46 12c-3 20 3 40 0 62M54 12c3 20-3 40 0 62M62 12c-3 20 3 40 0 62M70 12c3 20-3 40 0 62"/></svg><h3 data-t="c1h">Vorhänge</h3><p data-t="c1p">Blickdicht bis verdunkelnd, deckenhoch und in Wellen- oder Faltenform.</p></div>
       <div class="card reveal"><svg viewBox="0 0 84 84" id="ic-gardine"><path d="M8 10h68"/><rect x="12" y="16" width="60" height="58" rx="1" stroke-dasharray="3 4"/><path class="fold" d="M16 12c4 22-4 40 2 62M30 12c-4 22 4 40-2 62M44 12c4 22-4 40 2 62M58 12c-4 22 4 40-2 62"/></svg><h3 data-t="c2h">Gardinen</h3><p data-t="c2p">Leichte Stoffe, die Licht weich machen und tagsüber Sichtschutz geben.</p></div>
       <div class="card reveal"><svg viewBox="0 0 84 84" id="ic-faltrollo"><rect x="12" y="8" width="60" height="68" rx="1"/><path class="fold" d="M12 16h60M14 16c0 6 56 6 56 0M14 24c0 6 56 6 56 0M14 32c0 6 56 6 56 0M14 40c0 6 56 6 56 0"/><path d="M42 48v10"/></svg><h3 data-t="c3h">Faltrollos</h3><p data-t="c3p">Elegant und platzsparend – auch für grosse Fensterflächen.</p></div>
-      <div class="card reveal"><svg viewBox="0 0 84 84" id="ic-plissee"><rect x="12" y="8" width="60" height="68" rx="1"/><path class="fold" d="M14 18l56 4-56 4 56 4-56 4 56 4-56 4 56 4-56 4 56 4"/><path d="M42 58v10"/></svg><h3 data-t="c4h">Plissees</h3><p data-t="c4p">Flexibel in Licht und Privatsphäre, auch für Sonderformen und Dachfenster.</p></div>
+      <div class="card reveal"><svg viewBox="0 0 84 84" id="ic-plissee"><rect x="12" y="8" width="60" height="68" rx="1"/><path class="fold" d="M14 18l56 4-56 4 56 4-56 4 56 4-56 4 56 4-56 4 56 4"/><path d="M42 58v10"/></svg><h3 data-t="c4h">Plissees</h3><p data-t="c4p">Licht und Sichtschutz stufenlos regulierbar – auch für Sonderformen und Dachfenster.</p></div>
       <div class="card reveal"><svg viewBox="0 0 84 84" id="ic-schiene"><path d="M4 12h76"/><path d="M10 20h64"/><path d="M14 12v8M70 12v8"/><g class="fold"><circle cx="20" cy="24" r="3"/><circle cx="32" cy="24" r="3"/><circle cx="44" cy="24" r="3"/><circle cx="56" cy="24" r="3"/></g><path d="M20 27c-3 16 3 30 0 46M32 27c3 16-3 30 0 46M44 27c-3 16 3 30 0 46M56 27c3 16-3 30 0 46"/></svg><h3 data-t="c5h">Schienen &amp; Systeme</h3><p data-t="c5p">Decken-, Wand- und Nischenmontage – gerade oder dem Erker folgend.</p></div>
-      <div class="card reveal"><svg viewBox="0 0 84 84" id="ic-motor"><path d="M6 14h56"/><rect x="62" y="9" width="14" height="10" rx="2"/><path d="M14 16c-3 18 3 36 0 56M24 16c3 18-3 36 0 56M34 16c-3 18 3 36 0 56"/><g class="fold"><path d="M52 40a8 8 0 018 8M52 32a16 16 0 0116 16M52 24a24 24 0 0124 24"/></g><circle cx="52" cy="48" r="2"/></svg><h3 data-t="c6h">Motorisierung &amp; Smart Home</h3><p data-t="c6p">Per Knopfdruck, Sprachbefehl oder Zeitautomatik – inklusive Verkabelung.</p></div>
+      <div class="card reveal"><svg viewBox="0 0 84 84" id="ic-motor"><path d="M6 14h56"/><rect x="62" y="9" width="14" height="10" rx="2"/><path d="M14 16c-3 18 3 36 0 56M24 16c3 18-3 36 0 56M34 16c-3 18 3 36 0 56"/><g class="fold"><path d="M52 40a8 8 0 018 8M52 32a16 16 0 0116 16M52 24a24 24 0 0124 24"/></g><circle cx="52" cy="48" r="2"/></svg><h3 data-t="c6h">Motorisierung &amp; Smart Home</h3><p data-t="c6p">Per Knopfdruck, Sprachbefehl oder Zeitschaltuhr – inklusive Verkabelung.</p></div>
       <div class="card reveal"><svg viewBox="0 0 84 84" id="ic-outdoor"><path d="M6 12h72M10 8h64"/><path d="M12 12v64M72 12v64"/><path class="fold" d="M16 14c2 14 6 24 10 30-4 8-6 18-8 32M68 14c-2 14-6 24-10 30 4 8 6 18 8 32"/><path d="M22 44h8M54 44h8"/><path d="M4 76h76"/></svg><h3 data-t="c7h">Outdoor-Vorhänge</h3><p data-t="c7p">Für Pergola, Pavillon und Terrasse – Schatten und Rückzug im Freien.</p></div>
-      <div class="card reveal"><svg viewBox="0 0 84 84" id="ic-kissen"><path class="fold" d="M14 22c10 4 46 4 56 0 4 10 4 30 0 40-10-4-46-4-56 0-4-10-4-30 0-40z"/><path d="M14 22l-4-4M70 22l4-4M14 62l-4 4M70 62l4 4"/><path d="M30 42h24" stroke-dasharray="3 4"/></svg><h3 data-t="c8h">Kissen &amp; Deko</h3><p data-t="c8p">Kissen nach Mass, passend zu Ihren Vorhängen genäht.</p></div>
+      <div class="card reveal"><svg viewBox="0 0 84 84" id="ic-kissen"><path class="fold" d="M14 22c10 4 46 4 56 0 4 10 4 30 0 40-10-4-46-4-56 0-4-10-4-30 0-40z"/><path d="M14 22l-4-4M70 22l4-4M14 62l-4 4M70 62l4 4"/><path d="M30 42h24" stroke-dasharray="3 4"/></svg><h3 data-t="c8h">Kissen &amp; Deko</h3><p data-t="c8p">Kissen und Deko-Stoffe nach Mass – passend zu Ihren Vorhängen genäht.</p></div>
     </div>
   </div>
 </section>
 
 <section class="ch" id="montage">
   <div class="wrap">
-    <div class="kick chk"><span class="chn">3</span><span data-t="k6">Kapitel 3 · Philip montiert</span></div>
-    <h2 data-t="mo_h">Gut geplant ist halb montiert – gut montiert ist ganz gewonnen.</h2>
-    <p class="lead" data-t="mo_p">Der schönste Vorhang nützt nichts, wenn die Schiene klemmt oder das Rollo schief hängt. Philip sorgt dafür, dass alles sitzt.</p>
+    <div class="kick chk"><span class="chn">3</span><span data-t="k6">Schritt 3 · Philip montiert</span></div>
+    <h2 data-t="mo_h">Gut geplant ist halb montiert.</h2>
+    <p class="lead" data-t="mo_p">Der schönste Vorhang nützt nichts, wenn die Schiene klemmt, das Rollo schief hängt oder der Plisseerahmen wackelt. Philip sorgt dafür, dass alles sitzt.</p>
     <div class="mount-grid">
       <ol class="tl">
-        <li class="reveal"><span class="n">1</span><h3 data-t="m1h">Aufmass</h3><p data-t="m1p">Wir kommen zu Ihnen, nehmen Masse, prüfen den Untergrund und klären die Befestigungsart.</p></li>
+        <li class="reveal"><span class="n">1</span><h3 data-t="m1h">Aufmass</h3><p data-t="m1p">Wir kommen zu Ihnen, messen alles aus, prüfen den Untergrund und klären die Befestigungsart.</p></li>
         <li class="reveal"><span class="n">2</span><h3 data-t="m2h">Vorbereitung</h3><p data-t="m2p">Wir bringen alles mit: Dübel, Schrauben, Halterungen, Werkzeug. Sie müssen nichts besorgen.</p></li>
-        <li class="reveal"><span class="n">3</span><h3 data-t="m3h">Montage</h3><p data-t="m3p">Sauber, zügig und leise. Böden und Möbel sind geschützt.</p></li>
+        <li class="reveal"><span class="n">3</span><h3 data-t="m3h">Montage</h3><p data-t="m3p">Sauber, zügig und leise. Böden und Möbel decken wir vorher ab.</p></li>
         <li class="reveal"><span class="n">4</span><h3 data-t="m4h">Übergabe</h3><p data-t="m4p">Sie testen alles, wir erklären die Bedienung und entsorgen das Verpackungsmaterial.</p></li>
       </ol>
       <div>
@@ -515,6 +547,7 @@ footer .flangs button:hover,footer .flangs button.on{color:var(--ink)}
           <div class="tool"><svg viewBox="0 0 40 40"><path d="M6 30h14l6-8h8M20 30v-8a4 4 0 014-4h2"/><path d="M8 14c4-4 8-4 12 0"/><circle cx="31" cy="22" r="3"/></svg><b data-t="t1h">Staubabsaugung</b><span data-t="t1p">Direkt beim Bohren – kein Staub auf Ihren Möbeln.</span></div>
           <div class="tool"><svg viewBox="0 0 40 40"><rect x="6" y="14" width="14" height="12" rx="2"/><path d="M20 20h16" stroke-dasharray="2 3"/><circle cx="13" cy="20" r="2"/></svg><b data-t="t2h">Lasermessgerät</b><span data-t="t2p">Exakte Ausrichtung auf den Millimeter.</span></div>
         </div>
+        <p class="mq" data-t="mq">Montage, die man sieht – und die man nicht sieht, weil sie einfach funktioniert.</p>
         <div class="mount-list">
           <h3 data-t="ml_h">Was wir montieren</h3>
           <ul>
@@ -533,17 +566,19 @@ footer .flangs button:hover,footer .flangs button.on{color:var(--ink)}
   <div class="wrap">
     <div class="kick chk"><span class="chn">✓</span><span data-t="k4">Das Ergebnis</span></div>
     <h2 data-t="pr_h">Jedes Fenster ist anders. So sieht es bei unseren Kunden aus.</h2>
+    <div class="who"><b data-t="who_h">Für wen?</b><span data-t="who1">Privatkunden</span><span data-t="who2">Architekten &amp; Innenarchitekten</span><span data-t="who3">Gewerbe- &amp; Objektprojekte</span></div>
+    <p class="who-p" data-t="who_p">Vom einzelnen Wohnzimmerfenster bis zur kompletten Büroausstattung.</p>
     <div class="proj-grid">
       <article class="proj reveal" id="p-erker">
         <figure>
-          <div class="ph"><img src="img/erker_bucht.jpg" alt="Erker mit hellen, deckenhohen Vorhängen" loading="lazy" width="890" height="650"></div>
+          <div class="ph"><img src="img/erker_bucht.jpg" alt="Erker mit hellen, deckenhohen Vorhängen" data-ta="alt2" loading="lazy" width="890" height="650"></div>
           <figcaption><h3 data-t="p1h">Schlafzimmer mit Erker</h3><p data-t="p1p">Drei Fenstertüren im Bogen, eine durchgehende Linie: Die Schiene folgt dem Erker, die Vorhänge rahmen jede Tür und lassen tagsüber viel Licht herein.</p><div class="tags"><span data-t="c1h">Vorhänge</span><span data-t="p1t">Schiene im Bogen</span></div></figcaption>
         </figure>
       </article>
       <article class="proj reveal" id="p-pavillon">
         <figure>
-          <div class="ph"><img src="img/pavillon.jpg" alt="Pavillon im Garten mit weissen Outdoor-Vorhängen" loading="lazy" width="1800" height="1355"></div>
-          <figcaption><h3 data-t="p2h">Pavillon im Garten</h3><p data-t="p2p">Weisse Outdoor-Vorhänge zwischen den Balken: offen mit Raffhaltern gebunden, geschlossen ein Rückzugsort im Freien.</p><div class="tags"><span data-t="c7h">Outdoor-Vorhänge</span><span data-t="p2t">Raffhalter</span></div></figcaption>
+          <div class="ph"><img src="img/pavillon.jpg" alt="Pavillon im Garten mit weissen Outdoor-Vorhängen" data-ta="alt3" loading="lazy" width="1800" height="1355"></div>
+          <figcaption><h3 data-t="p2h">Pavillon im Garten</h3><p data-t="p2p">Weisse Outdoor-Vorhänge zwischen den Balken: Offen werden sie mit Raffhaltern zurückgebunden, geschlossen entsteht ein Rückzugsort im Freien.</p><div class="tags"><span data-t="c7h">Outdoor-Vorhänge</span><span data-t="p2t">Raffhalter</span></div></figcaption>
         </figure>
       </article>
     </div>
@@ -553,9 +588,9 @@ footer .flangs button:hover,footer .flangs button.on{color:var(--ink)}
 
 <section class="ch last" id="kontakt">
   <div class="wrap">
-    <div class="kick chk"><span class="chn">→</span><span data-t="k8">Der erste Stich</span></div>
-    <h2 data-t="ko_h">Der Faden beginnt bei Ihnen: Erzählen Sie uns von Ihrem Fenster.</h2>
-    <p class="lead" data-t="ko_p">Olena meldet sich bei Ihnen und vereinbart einen Termin – bei Ihnen zu Hause oder in unseren Räumen.</p>
+    <div class="kick chk"><span class="chn">→</span><span data-t="k8">Kontakt</span></div>
+    <h2 data-t="ko_h">Erzählen Sie uns von Ihrem Fenster.</h2>
+    <p class="lead" data-t="ko_p">Olena meldet sich und vereinbart mit Ihnen einen Termin – bei Ihnen zu Hause oder in unseren Räumen.</p>
     <div class="contact-grid">
       <form id="form">
         <div><label for="fn" data-t="fo1">Name</label><input id="fn" name="name" autocomplete="name" required></div>
@@ -590,7 +625,7 @@ footer .flangs button:hover,footer .flangs button.on{color:var(--ink)}
 <text transform="translate(352 124) rotate(17)">Schorenstrasse</text>
 
 <g transform="translate(398 84)"><rect x="-5" y="-5" width="10" height="10" rx="2" fill="#22303A"/><path d="M-2.5 2.5l2.5-5 2.5 5" stroke="#fff" stroke-width="1.2" fill="none"/></g>
-<text x="398" y="74" font-weight="600" fill="#3A4955">Bahnhof Schwerzenbach</text>
+<text x="422" y="58" font-weight="600" fill="#3A4955">Schwerzenbach</text><text x="422" y="71" fill="#3A4955" data-t="mapst">Bahnhof</text>
 </g>
 <g class="mpin" transform="translate(300 130)">
 <circle class="mpulse" r="16" fill="#B08A52" opacity=".22"/>
@@ -616,183 +651,193 @@ footer .flangs button:hover,footer .flangs button.on{color:var(--ink)}
   </div>
   <div class="wrap legal">
     <div id="impressum"><h3 data-t="lg1">Impressum</h3><p>Deko Gardina GmbH · Schorenstrasse&nbsp;13, 8603&nbsp;Schwerzenbach · <a href="tel:+41766981098">076 698 10 98</a> · <a href="mailto:info@deko-gardina.ch">info@deko-gardina.ch</a></p></div>
-    <div id="datenschutz"><h3 data-t="lg2">Datenschutz</h3><p data-t="ds_p">Ihre Angaben verwenden wir nur, um Ihre Anfrage zu beantworten. Wir geben sie nicht weiter. Die Karte ist eine eigene Zeichnung; Google Maps öffnet sich erst nach Ihrem Klick.</p></div>
+    <div id="datenschutz"><h3 data-t="lg2">Datenschutz</h3><p data-t="ds_p">Ihre Angaben verwenden wir nur, um Ihre Anfrage zu beantworten. Wir geben sie nicht weiter. Die Karte ist ein Bild auf Basis von OpenStreetMap-Daten und lädt nichts von Dritten; Google Maps öffnet sich erst nach Ihrem Klick.</p></div>
   </div>
 </footer>
 
 <script>
 const T={
-en:{draft1:"Website draft by",draft2:"for preview only.",n1:"Planning",n2:"Making",n3:"Projects",n5:"Fitting",n6:"Contact",
+en:{hnote:"Advice in your home or at our workroom · A clear quote with no hidden costs",mq:"Fitting you can see – and fitting you don’t notice, because it simply works.",who_h:"Who we work for",who1:"Private clients",who2:"Architects &amp; interior designers",who3:"Commercial &amp; contract projects",who_p:"From a single living-room window to fitting out an entire office.",mapst:"station",
+draft1:"Website draft by",draft2:"for preview only.",n1:"Planning",n2:"What we make",n3:"Projects",n5:"Fitting",n6:"Contact",
 htag:"Project: living room · wave curtains on a ceiling track",heye:"Made-to-measure curtains, pleated and Roman blinds",
 h1:"From the first fabric sample to the last screw – <em>one team, one thread.</em>",
-hp:"Olena advises you in your own home and plans every window. We sew in-house, and Philip does the fitting. No middlemen, no off-the-shelf curtains.",
-hb1:"Book a consultation",hb2:"Follow the thread",
-k1:"A cycle that works",fl_h:"Your curtain is made in three chapters – and all three stay with us.",s1h:"<b>Olena</b> plans",s1p:"She brings fabric samples to your home, measures precisely and recommends the right system for your light, ceiling height, use and care needs.",
-s2h:"<b>We</b> sew",s2p:"Your curtains are made in our own workroom – exactly to your measurements, with no middlemen and no compromises.",
-s3h:"<b>Philip</b> fits",s3p:"Straight, quiet and reliable. At the end you test everything, and we take the packaging away.",
-fl_n:"No middlemen, no hand-overs: you never have to explain anything twice.",
-k2:"Chapter 2 · We sew",of_h:"What we make for your windows",c1h:"Curtains",c1p:"From opaque to blackout, floor-to-ceiling, in wave or pleated headings.",
-c2h:"Sheers",c2p:"Light fabrics that soften daylight and give privacy during the day.",c3h:"Roman blinds",c3p:"Elegant and space-saving – also for large windows.",
-c4h:"Pleated blinds",c4p:"Flexible light and privacy, also for special shapes and roof windows.",c5h:"Tracks &amp; systems",c5p:"Ceiling, wall and recess fitting – straight or following a bay window.",
+hp:"Olena visits you at home, gives advice and plans every window. We sew everything in-house, and Philip does the fitting. No middlemen, no off-the-shelf curtains.",
+hb1:"Book a consultation",hb2:"See how it works",
+k1:"How it works",fl_h:"Your curtains come together in three steps – and we handle all three ourselves.",s1h:"<b>Olena</b> plans",s1p:"She brings fabric samples to your home, measures precisely and recommends the right system for your light, your ceiling height and how you use the room.",
+s2h:"<b>We</b> sew",s2p:"Your curtains are made in our own workroom – exactly to your measurements, with no compromises.",
+s3h:"<b>Philip</b> fits",s3p:"Everything hangs straight, runs quietly and works reliably. At the end you test it all, and we take the packaging away.",
+fl_n:"No middlemen, no passing you from person to person: you never have to explain anything twice.",
+k2:"Step 2 · We sew",of_h:"What we make for your windows",c1h:"Curtains",c1p:"From lightweight to full blackout, floor‑to‑ceiling, with wave or pinch‑pleat headings.",
+c2h:"Sheers",c2p:"Light fabrics that soften daylight and give privacy during the day.",c3h:"Roman blinds",c3p:"Elegant and space-saving – even for large windows.",
+c4h:"Pleated blinds",c4p:"Flexible light and privacy, including unusual shapes and roof windows.",c5h:"Tracks &amp; systems",c5p:"Ceiling, wall and recess fitting – straight or following a bay window.",
 c6h:"Motorisation &amp; smart home",c6p:"At the touch of a button, by voice or on a timer – wiring included.",c7h:"Outdoor curtains",c7p:"For pergolas, pavilions and terraces – shade and a private corner outdoors.",
-c8h:"Cushions &amp; décor",c8p:"Made-to-measure cushions, sewn to match your curtains.",
-k3:"Chapter 1 · Olena plans",fi_h:"Which solution suits your window?",fi_p:"Olena starts by asking about the room and the light. Two clicks show you which solution could work.",
-q1:"1 · Where is the window?",q2:"2 · What matters most to you?",r1:"Living room",r2:"Bedroom &amp; children’s room",r4:"Kitchen &amp; bathroom",r5:"Roof window",r6:"Bay &amp; glass front",r7:"Terrace &amp; pergola",
+c8h:"Cushions &amp; décor",c8p:"Made-to-measure cushions and décor fabrics, sewn to match your curtains.",
+k3:"Step 1 · Olena plans",fi_h:"Which solution suits your window?",fi_p:"Whether it’s a new build, a renovation or a single window, Olena plans to suit the room, your style and your budget. Two clicks show you which solution could work.",
+q1:"1 · Where is the window?",q2:"2 · What matters most to you?",r1:"Living room",r2:"Bedroom &amp; children’s room",r4:"Kitchen &amp; bathroom",r5:"Roof window",r6:"Bay window &amp; glass wall",r7:"Terrace &amp; pergola",
 w1:"Blackout",w2:"Daytime privacy",w3:"Soft light",w4:"At the touch of a button",rk:"Our recommendation",rcta:"Bring samples to my home",
-k4:"The result",pr_h:"Every window is different. This is how it looks at our clients’ homes.",
+k4:"The result",pr_h:"Every window is different. Here’s how it looks in our clients’ homes.",
 p1h:"Bedroom with a bay window",p1p:"Three French windows in a curve, one continuous line: the track follows the bay, the curtains frame each door and let plenty of light in during the day.",p1t:"Curved track",
 p2h:"Garden pavilion",p2p:"White outdoor curtains between the beams: tied back with holdbacks when open, a private retreat outdoors when closed.",p2t:"Holdbacks",
 pc:"Could your window be our next project?",
-k5:"Olena brings samples",st_h:"You choose fabric in your own light, not from a catalogue.",st_p:"We bring the samples to your home. Mark up to three fabric types here, and Olena will bring matching samples from our current range.",
-sw1:"Linen",sw1p:"Natural texture, lets light through softly.",sw2:"Voile",sw2p:"Light and sheer, privacy during the day.",sw3:"Velvet",sw3p:"Heavy and elegant, makes a room feel calmer.",
-sw4:"Cotton",sw4p:"Matt, versatile and easy to care for.",sw5:"Blackout",sw5p:"Darkens the room almost completely.",sw6:"Outdoor fabric",sw6p:"Made for outside: sun, wind and weather.",li:"Light",
+k5:"Olena brings samples",st_h:"You choose fabric in your own light, not from a catalogue.",st_p:"Choose up to three fabrics here, and Olena will bring matching samples from our constantly updated range to your home.",
+sw1:"Linen",sw1p:"Natural texture, lets light through softly.",sw2:"Voile",sw2p:"Light and sheer, privacy during the day.",sw3:"Velvet",sw3p:"Heavy and elegant, makes a room feel cosy.",
+sw4:"Cotton",sw4p:"Matt, versatile and easy to care for.",sw5:"Blackout",sw5p:"Darkens the room almost completely.",sw6:"Outdoor fabric",sw6p:"Made for outdoors: stands up to sun, wind and rain.",li:"Lets light through",
 kit1:"Your sample case:",kit2:"of 3",kitb:"Request a sample visit",
-k6:"Chapter 3 · Philip fits",mo_h:"Well planned is half fitted – well fitted is a job well done.",mo_p:"The most beautiful curtain is no use if the track sticks or the blind hangs crooked. Philip makes sure everything sits right.",
-m1h:"Measuring",m1p:"We come to you, take measurements, check the wall or ceiling and agree how everything will be fixed.",m2h:"Preparation",m2p:"We bring everything: plugs, screws, brackets and tools. You don’t need to buy anything.",
-m3h:"Fitting",m3p:"Clean, quick and quiet. Floors and furniture are protected.",m4h:"Handover",m4p:"You test everything, we explain how it works and take the packaging away.",
+k6:"Step 3 · Philip fits",mo_h:"Plan it well and the job is half done – fit it well and it’s done right.",mo_p:"The most beautiful curtain is no use if the track sticks, the blind hangs crooked or the pleated blind frame wobbles. Philip makes sure everything is fitted just right.",
+m1h:"Measuring",m1p:"We come to you, take measurements, check the wall or ceiling and agree how everything will be mounted.",m2h:"Preparation",m2p:"We bring everything: plugs, screws, brackets and tools. You don’t need to buy anything.",
+m3h:"Fitting",m3p:"Clean, quick and quiet. We cover floors and furniture first.",m4h:"Handover",m4p:"You test everything, we explain how it works and take the packaging away.",
 t1h:"Dust extraction",t1p:"Right at the drill – no dust on your furniture.",t2h:"Laser level",t2p:"Exact alignment to the millimetre.",
 ml_h:"What we fit",ml1:"Curtain tracks – ceiling, wall and recess",ml2:"Roman blinds, including large sizes",ml3:"Pleated blinds, including special shapes and roof windows",ml4:"Motorised systems, including wiring and setup",
 
 
-k8:"The first stitch",ko_h:"The thread starts with you: tell us about your window.",ko_p:"Olena will get back to you and arrange an appointment – at your home or at our premises.",
+k8:"Contact",ko_h:"Tell us about your window.",ko_p:"Olena will get back to you to arrange an appointment – at your home or at our workroom.",
 fo1:"Name",fo2:"Phone",fo3:"Email",fo4:"Your message",fo5:"Which room, how many windows, what would you like?",fo6:"Send enquiry",
-i1:"Call",i2:"Write an email",i3:"You receive a clear quote – with no hidden costs.",
-go:"To chapter 1 →",
-go2:"To chapter 2 →",
-go3:"To chapter 3 →",
+i1:"Call us",i2:"Email us",i3:"You’ll receive a clear quote with no hidden costs.",
+go:"More on step 1 →",
+go2:"More on step 2 →",
+go3:"More on step 3 →",
 of_p:"Nothing off the shelf: everything is made in-house, exactly to your measurements.",
-offn:"Outdoors we always recommend outdoor curtains.",
+offn:"For outdoor spaces we always recommend weather-resistant outdoor curtains.",
 fo7:"Your enquiry opens in your email program.",
 thx_h:"Thank you!",
 thx_p:"Your email program should now open with your enquiry. If it doesn’t, just call us: <a href=\"tel:+41766981098\">076 698 10 98</a>.",
 mapb:"Open in Google Maps",
 lg1:"Legal notice",
 lg2:"Privacy",
-ds_p:"We use your details only to answer your enquiry and do not pass them on. The map is our own drawing; Google Maps opens only after you click."},
-ru:{draft1:"Проект сайта от",draft2:"только для просмотра.",n1:"Планирование",n2:"Пошив",n3:"Проекты",n5:"Монтаж",n6:"Контакты",
+ds_p:"We use your details only to answer your enquiry and do not pass them on. The map is an image based on OpenStreetMap data and loads nothing from third parties; Google Maps opens only after you click."},
+ru:{hnote:"Консультация у вас дома или у нас · Понятная смета без скрытых расходов",mq:"Монтаж, который видно, – и который не замечаешь, потому что всё просто работает.",who_h:"Для кого",who1:"Частные клиенты",who2:"Архитекторы и дизайнеры интерьера",who3:"Коммерческие и корпоративные проекты",who_p:"От одного окна в гостиной до оснащения целого офиса.",mapst:"станция",
+draft1:"Проект сайта от",draft2:"только для просмотра.",n1:"Планирование",n2:"Пошив",n3:"Проекты",n5:"Монтаж",n6:"Контакты",
 htag:"Проект: гостиная · шторы «волной» на потолочной шине",heye:"Шторы, плиссе и римские шторы на заказ",
-h1:"От первого образца ткани до последнего шурупа – <em>одна команда, одна нить.</em>",
+h1:"От первого образца ткани до последнего шурупа – <em>всё делает одна команда.</em>",
 hp:"Олена приедет к вам домой на консультацию и продумает каждое окно. Шьём сами, монтирует Филипп. Без посредников и без готовых штор из магазина.",
-hb1:"Записаться на консультацию",hb2:"Следовать за нитью",
-k1:"Всё в одних руках",fl_h:"Ваши шторы проходят три главы – и все три остаются у нас.",s1h:"<b>Олена</b> планирует",s1p:"Приезжает к вам с образцами тканей, точно снимает мерки и советует подходящую систему – с учётом света, высоты потолка, назначения комнаты и ухода.",
-s2h:"<b>Мы</b> шьём",s2p:"Ваши шторы шьются у нас – точно по вашим размерам, без посредников и без компромиссов.",
+hb1:"Записаться на консультацию",hb2:"Как мы работаем",
+k1:"Всё в одних руках",fl_h:"Ваши шторы проходят три этапа – и все три в наших руках.",s1h:"<b>Олена</b> планирует",s1p:"Приезжает к вам с образцами тканей, точно снимает мерки и советует подходящую систему – с учётом света, высоты потолка, назначения комнаты и того, насколько легко ухаживать за тканью.",
+s2h:"<b>Мы</b> шьём",s2p:"Ваши шторы мы шьём сами – точно по вашим размерам.",
 s3h:"<b>Филипп</b> монтирует",s3p:"Ровно, тихо и надёжно. В конце вы всё проверяете сами, а упаковку мы забираем.",
-fl_n:"Без посредников и передач из рук в руки: ничего не нужно объяснять дважды.",
-k2:"Глава 2 · Мы шьём",of_h:"Что мы шьём для ваших окон",c1h:"Шторы",c1p:"От плотных до блэкаута, от пола до потолка, «волной» или в складку.",
-c2h:"Тюль",c2p:"Лёгкие ткани, которые смягчают свет и днём защищают от взглядов.",c3h:"Римские шторы",c3p:"Элегантно и компактно – и для больших окон.",
-c4h:"Плиссе",c4p:"Гибко регулируют свет и защиту от взглядов, подходят для нестандартных и мансардных окон.",c5h:"Карнизы и системы",c5p:"На потолок, на стену и в нишу – прямые или по форме эркера.",
-c6h:"Электропривод и умный дом",c6p:"Кнопкой, голосом или по таймеру – вместе с проводкой.",c7h:"Уличные шторы",c7p:"Для перголы, беседки и террасы – тень и уединение на улице.",
-c8h:"Подушки и декор",c8p:"Подушки на заказ, сшитые в тон вашим шторам.",
-k3:"Глава 1 · Олена планирует",fi_h:"Какое решение подойдёт вашему окну?",fi_p:"Олена сначала спрашивает о комнате и свете. Два клика – и видно, какое решение подойдёт.",
+fl_n:"Никаких посредников: вам не придётся ничего объяснять дважды.",
+k2:"Этап 2 · Мы шьём",of_h:"Что мы шьём для ваших окон",c1h:"Шторы",c1p:"Плотные и блэкаут, от потолка до пола, «волной» или в складку.",
+c2h:"Тюль",c2p:"Лёгкие ткани, которые смягчают свет и днём защищают от взглядов.",c3h:"Римские шторы",c3p:"Элегантные и компактные – подходят и для больших окон.",
+c4h:"Плиссе",c4p:"Позволяют гибко регулировать свет и закрываться от взглядов; подходят и для нестандартных, и для мансардных окон.",c5h:"Карнизы и системы",c5p:"На потолок, на стену и в нишу – прямые или по форме эркера.",
+c6h:"Электропривод и умный дом",c6p:"Управление кнопкой, голосом или по таймеру – проводку тоже делаем мы.",c7h:"Уличные шторы",c7p:"Для перголы, беседки и террасы – тень и уединение на улице.",
+c8h:"Подушки и декор",c8p:"Подушки и декоративные ткани на заказ, сшитые в тон вашим шторам.",
+k3:"Этап 1 · Олена планирует",fi_h:"Какое решение подойдёт вашему окну?",fi_p:"Новостройка, ремонт или одно‑единственное окно – Олена подберёт решение под комнату, стиль и бюджет. Два клика – и видно, что подойдёт.",
 q1:"1 · Где окно?",q2:"2 · Что для вас важно?",r1:"Гостиная",r2:"Спальня и детская",r4:"Кухня и ванная",r5:"Мансардное окно",r6:"Эркер и панорамные окна",r7:"Терраса и пергола",
-w1:"Затемнение",w2:"Днём скрыть от взглядов",w3:"Мягкий свет",w4:"Одной кнопкой",rk:"Наша рекомендация",rcta:"Привезите образцы ко мне домой",
+w1:"Затемнение",w2:"Защита от взглядов днём",w3:"Мягкий свет",w4:"Управление кнопкой",rk:"Наша рекомендация",rcta:"Привезите образцы ко мне домой",
 k4:"Результат",pr_h:"Каждое окно особенное. Вот как это выглядит у наших клиентов.",
-p1h:"Спальня с эркером",p1p:"Три французских окна полукругом, одна непрерывная линия: шина повторяет эркер, шторы обрамляют каждую дверь и днём пропускают много света.",p1t:"Изогнутая шина",
-p2h:"Беседка в саду",p2p:"Белые уличные шторы между балками: открытые – подвязаны подхватами, закрытые – уютный уголок на свежем воздухе.",p2t:"Подхваты",
+p1h:"Спальня с эркером",p1p:"Три французских окна полукругом – одна непрерывная линия: шина повторяет изгиб эркера, шторы обрамляют каждое окно и днём пропускают много света.",p1t:"Изогнутая шина",
+p2h:"Беседка в саду",p2p:"Белые уличные шторы между балками: открытые подвязаны подхватами, а закрытые превращают беседку в уютный уголок на свежем воздухе.",p2t:"Подхваты",
 pc:"Ваше окно – наш следующий проект?",
-k5:"Олена привозит образцы",st_h:"Ткань выбирают при вашем свете, а не по каталогу.",st_p:"Мы привозим образцы к вам домой. Отметьте здесь до трёх видов ткани – Олена привезёт подходящие образцы из нашей актуальной коллекции.",
-sw1:"Лён",sw1p:"Природная фактура, мягко пропускает свет.",sw2:"Вуаль",sw2p:"Лёгкая и прозрачная, днём скрывает от взглядов.",sw3:"Бархат",sw3p:"Тяжёлый и благородный, делает комнату спокойнее.",
-sw4:"Хлопок",sw4p:"Матовый, универсальный, лёгкий в уходе.",sw5:"Блэкаут",sw5p:"Почти полностью затемняет комнату.",sw6:"Уличная ткань",sw6p:"Создана для улицы: солнце, ветер и непогода.",li:"Свет",
+k5:"Олена привозит образцы",st_h:"Ткань лучше выбирать при свете вашей комнаты, а не по каталогу.",st_p:"Отметьте здесь до трёх видов ткани – Олена привезёт к вам домой подходящие образцы из нашей постоянно обновляемой коллекции.",
+sw1:"Лён",sw1p:"Природная фактура, мягко пропускает свет.",sw2:"Вуаль",sw2p:"Лёгкая и прозрачная, днём скрывает от взглядов.",sw3:"Бархат",sw3p:"Тяжёлый и благородный, приглушает свет и звук.",
+sw4:"Хлопок",sw4p:"Матовый, универсальный, лёгкий в уходе.",sw5:"Блэкаут",sw5p:"Почти полностью затемняет комнату.",sw6:"Уличная ткань",sw6p:"Создана для улицы: не боится солнца, ветра и непогоды.",li:"Пропускает свет",
 kit1:"Ваш чемоданчик с образцами:",kit2:"из 3",kitb:"Заказать визит с образцами",
-k6:"Глава 3 · Филипп монтирует",mo_h:"Хорошо спланировано – наполовину смонтировано. Хорошо смонтировано – дело сделано.",mo_p:"Самые красивые шторы не радуют, если карниз заедает или рулонная штора висит криво. Филипп следит, чтобы всё сидело идеально.",
-m1h:"Замер",m1p:"Приезжаем к вам, снимаем мерки, проверяем основание и решаем, как крепить.",m2h:"Подготовка",m2p:"Привозим всё с собой: дюбели, шурупы, кронштейны, инструмент. Вам ничего не нужно покупать.",
-m3h:"Монтаж",m3p:"Чисто, быстро и тихо. Полы и мебель защищены.",m4h:"Сдача",m4p:"Вы всё проверяете, мы объясняем управление и вывозим упаковку.",
+k6:"Этап 3 · Филипп монтирует",mo_h:"Хорошо спланировать – уже полдела. Хорошо смонтировать – и дело сделано.",mo_p:"Даже самые красивые шторы не порадуют, если карниз заедает, рулонная штора висит криво или шатается рамка плиссе. Филипп следит, чтобы всё висело ровно и работало как надо.",
+m1h:"Замер",m1p:"Приезжаем к вам, снимаем мерки, проверяем стены и потолок и решаем, как крепить.",m2h:"Подготовка",m2p:"Привозим всё с собой: дюбели, шурупы, кронштейны, инструмент. Вам ничего не нужно покупать.",
+m3h:"Монтаж",m3p:"Чисто, быстро и тихо. Полы и мебель накрываем.",m4h:"Сдача",m4p:"Вы всё проверяете, мы объясняем управление и вывозим упаковку.",
 t1h:"Пылесос при сверлении",t1p:"Прямо у сверла – никакой пыли на мебели.",t2h:"Лазерный уровень",t2p:"Точное выравнивание до миллиметра.",
-ml_h:"Что мы монтируем",ml1:"Карнизы – на потолок, на стену и в нишу",ml2:"Римские шторы, в том числе больших размеров",ml3:"Плиссе, включая нестандартные и мансардные окна",ml4:"Системы с электроприводом, включая проводку и запуск",
+ml_h:"Что мы монтируем",ml1:"Карнизы – на потолок, на стену и в нишу",ml2:"Римские шторы, в том числе больших размеров",ml3:"Плиссе, включая нестандартные и мансардные окна",ml4:"Системы с электроприводом, включая проводку, подключение и настройку",
 
 
-k8:"Первый стежок",ko_h:"Нить начинается с вас: расскажите нам о вашем окне.",ko_p:"Олена свяжется с вами и договорится о встрече – у вас дома или у нас.",
+k8:"Контакты",ko_h:"Всё начинается с вас: расскажите о своём окне.",ko_p:"Олена свяжется с вами и договорится о встрече – у вас дома или у нас.",
 fo1:"Имя",fo2:"Телефон",fo3:"E-mail",fo4:"Ваше сообщение",fo5:"Какая комната, сколько окон, что бы вы хотели?",fo6:"Отправить запрос",
 i1:"Позвонить",i2:"Написать e-mail",i3:"Вы получите понятную смету – без скрытых расходов.",
-go:"К главе 1 →",
-go2:"К главе 2 →",
-go3:"К главе 3 →",
+go:"Подробнее об этапе 1 →",
+go2:"Подробнее об этапе 2 →",
+go3:"Подробнее об этапе 3 →",
 of_p:"Ничего готового из магазина: всё шьётся у нас точно по вашим размерам.",
-offn:"Для улицы мы всегда советуем уличные шторы.",
+offn:"Для улицы подходят только шторы из всепогодной ткани.",
 fo7:"Запрос откроется в вашей почтовой программе.",
 thx_h:"Спасибо!",
 thx_p:"Сейчас должна открыться ваша почтовая программа с запросом. Если нет – просто позвоните нам: <a href=\"tel:+41766981098\">076 698 10 98</a>.",
 mapb:"Открыть в Google Maps",
-lg1:"Выходные данные",
+lg1:"Правовая информация",
 lg2:"Защита данных",
-ds_p:"Ваши данные мы используем только для ответа на запрос и никому не передаём. Карта нарисована нами; Google Maps открывается только после вашего клика."},
-uk:{draft1:"Проєкт сайту від",draft2:"лише для перегляду.",n1:"Планування",n2:"Пошиття",n3:"Проєкти",n5:"Монтаж",n6:"Контакти",
+ds_p:"Ваши данные мы используем только для ответа на запрос и никому не передаём. Карта – это изображение на основе данных OpenStreetMap, она ничего не загружает у третьих лиц; Google Maps открывается только после вашего клика."},
+uk:{hnote:"Консультація у вас удома або в нас · Зрозумілий кошторис без прихованих витрат",mq:"Монтаж, який видно, – і який не помічаєш, бо все просто працює.",who_h:"Для кого",who1:"Приватні клієнти",who2:"Архітектори й дизайнери інтер’єру",who3:"Комерційні та корпоративні проєкти",who_p:"Від одного вікна у вітальні до оснащення цілого офісу.",mapst:"станція",
+draft1:"Макет сайту від",draft2:"лише для перегляду.",n1:"Планування",n2:"Пошиття",n3:"Проєкти",n5:"Монтаж",n6:"Контакти",
 htag:"Проєкт: вітальня · штори «хвилею» на стельовій шині",heye:"Штори, плісе та римські штори на замовлення",
-h1:"Від першого зразка тканини до останнього шурупа – <em>одна команда, одна нитка.</em>",
+h1:"Від першого зразка тканини до останнього шурупа – <em>одна команда, від початку до кінця.</em>",
 hp:"Олена приїде до вас додому на консультацію й продумає кожне вікно. Шиємо самі, монтує Філіп. Без посередників і без готових штор із магазину.",
-hb1:"Записатися на консультацію",hb2:"Іти за ниткою",
-k1:"Усе в одних руках",fl_h:"Ваші штори проходять три розділи – і всі три залишаються в нас.",s1h:"<b>Олена</b> планує",s1p:"Приїжджає до вас зі зразками тканин, точно знімає мірки й радить відповідну систему – з огляду на світло, висоту стелі, призначення кімнати й догляд.",
-s2h:"<b>Ми</b> шиємо",s2p:"Ваші штори шиються в нас – точно за вашими розмірами, без посередників і без компромісів.",
+hb1:"Записатися на консультацію",hb2:"Як ми працюємо",
+k1:"Усе в одних руках",fl_h:"Ваші штори проходять три етапи – і всі три ми виконуємо самі.",s1h:"<b>Олена</b> планує",s1p:"Приїжджає до вас зі зразками тканин, точно знімає мірки й радить відповідну систему – з огляду на світло, висоту стелі, призначення кімнати й догляд.",
+s2h:"<b>Ми</b> шиємо",s2p:"Ми шиємо ваші штори самі – точно за вашими розмірами, без посередників і без компромісів.",
 s3h:"<b>Філіп</b> монтує",s3p:"Рівно, тихо й надійно. Наприкінці ви все перевіряєте самі, а пакування ми забираємо.",
-fl_n:"Без посередників і передач із рук у руки: нічого не треба пояснювати двічі.",
-k2:"Розділ 2 · Ми шиємо",of_h:"Що ми шиємо для ваших вікон",c1h:"Штори",c1p:"Від щільних до блекауту, від підлоги до стелі, «хвилею» або в складку.",
-c2h:"Тюль",c2p:"Легкі тканини, що пом’якшують світло й удень захищають від поглядів.",c3h:"Римські штори",c3p:"Елегантно й компактно – і для великих вікон.",
+fl_n:"Без посередників і без передавання з рук у руки: нічого не доводиться пояснювати двічі.",
+k2:"Етап 2 · Ми шиємо",of_h:"Що ми шиємо для ваших вікон",c1h:"Штори",c1p:"Від щільних тканин до блекауту, від підлоги до стелі, «хвилею» або в складку.",
+c2h:"Тюль",c2p:"Легкі тканини, що пом’якшують світло й удень захищають від поглядів.",c3h:"Римські штори",c3p:"Елегантні й компактні – навіть для великих вікон.",
 c4h:"Плісе",c4p:"Гнучко регулюють світло й захист від поглядів, підходять для нестандартних і мансардних вікон.",c5h:"Карнизи та системи",c5p:"На стелю, на стіну й у нішу – прямі або за формою еркера.",
-c6h:"Електропривід і розумний дім",c6p:"Кнопкою, голосом або за таймером – разом із проводкою.",c7h:"Вуличні штори",c7p:"Для перголи, альтанки й тераси – тінь і усамітнення просто неба.",
-c8h:"Подушки й декор",c8p:"Подушки на замовлення, пошиті в тон вашим шторам.",
-k3:"Розділ 1 · Олена планує",fi_h:"Яке рішення підійде вашому вікну?",fi_p:"Олена спершу питає про кімнату й світло. Два кліки – і видно, яке рішення підійде.",
+c6h:"Електропривід і розумний дім",c6p:"Кнопкою, голосом або за таймером – з прокладанням проводки.",c7h:"Вуличні штори",c7p:"Для перголи, альтанки й тераси – тінь і усамітнення просто неба.",
+c8h:"Подушки й декор",c8p:"Подушки й декоративні тканини на замовлення, пошиті в тон вашим шторам.",
+k3:"Етап 1 · Олена планує",fi_h:"Яке рішення підійде вашому вікну?",fi_p:"Новобудова, ремонт чи одне‑єдине вікно – Олена підбере рішення під кімнату, стиль і бюджет. Два кліки – і ви побачите, яке рішення підійде.",
 q1:"1 · Де вікно?",q2:"2 · Що для вас важливо?",r1:"Вітальня",r2:"Спальня й дитяча",r4:"Кухня й ванна",r5:"Мансардне вікно",r6:"Еркер і панорамні вікна",r7:"Тераса й пергола",
-w1:"Затемнення",w2:"Удень сховати від поглядів",w3:"М’яке світло",w4:"Однією кнопкою",rk:"Наша рекомендація",rcta:"Привезіть зразки до мене додому",
+w1:"Затемнення",w2:"Захист від поглядів удень",w3:"М’яке світло",w4:"Керування кнопкою",rk:"Наша рекомендація",rcta:"Привезіть зразки до мене додому",
 k4:"Результат",pr_h:"Кожне вікно особливе. Ось як це виглядає в наших клієнтів.",
-p1h:"Спальня з еркером",p1p:"Три французькі вікна півколом, одна безперервна лінія: шина повторює еркер, штори обрамлюють кожні двері й удень пропускають багато світла.",p1t:"Вигнута шина",
+p1h:"Спальня з еркером",p1p:"Три французькі вікна півколом – одна безперервна лінія: шина повторює еркер, штори обрамлюють кожне вікно й удень пропускають багато світла.",p1t:"Вигнута шина",
 p2h:"Альтанка в саду",p2p:"Білі вуличні штори між балками: відкриті – підв’язані підхватами, закриті – затишний куточок просто неба.",p2t:"Підхвати",
 pc:"Ваше вікно – наш наступний проєкт?",
-k5:"Олена привозить зразки",st_h:"Тканину обирають за вашого світла, а не за каталогом.",st_p:"Ми привозимо зразки до вас додому. Позначте тут до трьох видів тканини – Олена привезе відповідні зразки з нашої актуальної колекції.",
-sw1:"Льон",sw1p:"Природна фактура, м’яко пропускає світло.",sw2:"Вуаль",sw2p:"Легка й прозора, удень ховає від поглядів.",sw3:"Оксамит",sw3p:"Важкий і шляхетний, робить кімнату спокійнішою.",
-sw4:"Бавовна",sw4p:"Матова, універсальна, легка в догляді.",sw5:"Блекаут",sw5p:"Майже повністю затемнює кімнату.",sw6:"Вулична тканина",sw6p:"Створена для вулиці: сонце, вітер і негода.",li:"Світло",
+k5:"Олена привозить зразки",st_h:"Тканину обирають за вашого світла, а не за каталогом.",st_p:"Позначте тут до трьох видів тканини – Олена привезе до вас додому відповідні зразки з нашої колекції, яку ми постійно оновлюємо.",
+sw1:"Льон",sw1p:"Природна фактура, м’яко пропускає світло.",sw2:"Вуаль",sw2p:"Легка й прозора, удень ховає від поглядів.",sw3:"Оксамит",sw3p:"Важкий і шляхетний, додає кімнаті затишку.",
+sw4:"Бавовна",sw4p:"Матова, універсальна, невибаглива в догляді.",sw5:"Блекаут",sw5p:"Майже повністю затемнює кімнату.",sw6:"Вулична тканина",sw6p:"Створена для вулиці: сонце, вітер і негода.",li:"Пропускає світло",
 kit1:"Ваша валізка зі зразками:",kit2:"з 3",kitb:"Замовити візит зі зразками",
-k6:"Розділ 3 · Філіп монтує",mo_h:"Добре сплановано – наполовину змонтовано. Добре змонтовано – справу зроблено.",mo_p:"Найгарніші штори не тішать, якщо карниз заїдає або рулонна штора висить криво. Філіп стежить, щоб усе сиділо ідеально.",
-m1h:"Замір",m1p:"Приїжджаємо до вас, знімаємо мірки, перевіряємо основу й вирішуємо, як кріпити.",m2h:"Підготовка",m2p:"Привозимо все із собою: дюбелі, шурупи, кронштейни, інструмент. Вам нічого не треба купувати.",
-m3h:"Монтаж",m3p:"Чисто, швидко й тихо. Підлога й меблі захищені.",m4h:"Здача",m4p:"Ви все перевіряєте, ми пояснюємо керування й вивозимо пакування.",
+k6:"Етап 3 · Філіп монтує",mo_h:"Добре сплановано – вже наполовину змонтовано.",mo_p:"Найгарніші штори не тішать, якщо карниз заїдає, рулонна штора висить криво або хитається рамка плісе. Філіп стежить, щоб усе трималося рівно й працювало бездоганно.",
+m1h:"Замір",m1p:"Приїжджаємо до вас, знімаємо мірки, перевіряємо стіну чи стелю й вирішуємо, як кріпити.",m2h:"Підготовка",m2p:"Привозимо все із собою: дюбелі, шурупи, кронштейни, інструмент. Вам нічого не треба купувати.",
+m3h:"Монтаж",m3p:"Чисто, швидко й тихо. Підлога й меблі захищені.",m4h:"Приймання роботи",m4p:"Ви все перевіряєте, ми пояснюємо керування й вивозимо пакування.",
 t1h:"Пилосос під час свердління",t1p:"Просто біля свердла – жодного пилу на меблях.",t2h:"Лазерний рівень",t2p:"Точне вирівнювання до міліметра.",
-ml_h:"Що ми монтуємо",ml1:"Карнизи – на стелю, на стіну й у нішу",ml2:"Римські штори, зокрема великих розмірів",ml3:"Плісе, зокрема нестандартні й мансардні вікна",ml4:"Системи з електроприводом, разом із проводкою та запуском",
+ml_h:"Що ми монтуємо",ml1:"Карнизи – на стелю, на стіну й у нішу",ml2:"Римські штори, зокрема великих розмірів",ml3:"Плісе, зокрема для нестандартних і мансардних вікон",ml4:"Системи з електроприводом – з прокладанням проводки й налаштуванням",
 
 
-k8:"Перший стібок",ko_h:"Нитка починається з вас: розкажіть нам про ваше вікно.",ko_p:"Олена зв’яжеться з вами й домовиться про зустріч – у вас удома або в нас.",
+k8:"Контакти",ko_h:"Усе починається з вас: розкажіть про своє вікно.",ko_p:"Олена зв’яжеться з вами й домовиться про зустріч – у вас удома або в нас.",
 fo1:"Ім’я",fo2:"Телефон",fo3:"E-mail",fo4:"Ваше повідомлення",fo5:"Яка кімната, скільки вікон, чого б ви хотіли?",fo6:"Надіслати запит",
-i1:"Зателефонувати",i2:"Написати e-mail",i3:"Ви отримаєте зрозумілий кошторис – без прихованих витрат.",
-go:"До розділу 1 →",
-go2:"До розділу 2 →",
-go3:"До розділу 3 →",
+i1:"Зателефонувати",i2:"Написати листа",i3:"Ви отримаєте зрозумілий кошторис – без прихованих витрат.",
+go:"Детальніше про етап 1 →",
+go2:"Детальніше про етап 2 →",
+go3:"Детальніше про етап 3 →",
 of_p:"Нічого готового з магазину: усе шиється в нас точно за вашими розмірами.",
 offn:"Для вулиці ми завжди радимо вуличні штори.",
 fo7:"Запит відкриється у вашій поштовій програмі.",
 thx_h:"Дякуємо!",
 thx_p:"Зараз має відкритися ваша поштова програма із запитом. Якщо ні – просто зателефонуйте нам: <a href=\"tel:+41766981098\">076 698 10 98</a>.",
 mapb:"Відкрити в Google Maps",
-lg1:"Вихідні дані",
+lg1:"Правова інформація",
 lg2:"Захист даних",
-ds_p:"Ваші дані ми використовуємо лише для відповіді на запит і нікому не передаємо. Карту намалювали ми; Google Maps відкривається лише після вашого кліку."}
+ds_p:"Ваші дані ми використовуємо лише для відповіді на запит і нікому не передаємо. Карта – це зображення на основі даних OpenStreetMap, вона нічого не завантажує від третіх сторін; Google Maps відкривається лише після вашого кліку."}
 };
 /* Fenster-Finder */
 const R={
- de:{prod:{vorhang:"Vorhänge",gardine:"Gardinen",faltrollo:"Faltrollo",plissee:"Plissee",schiene:"Vorhänge an gebogener Schiene",motor:"Motorisierte Vorhänge oder Rollos",outdoor:"Outdoor-Vorhänge",plisseeMotor:"Plissee mit Motor",faltrolloMotor:"Faltrollo mit Motor"},
-  why:{dark:"Dichter Stoff, der Licht zuverlässig abhält – damit Sie auch im Sommer ausschlafen.",privacy:"Tagsüber sieht niemand hinein, und der Raum bleibt trotzdem hell.",soft:"Ein leichter Stoff macht hartes Licht weich und den Raum ruhiger.",motor:"Öffnen und schliessen per Knopfdruck, Sprachbefehl oder Zeitautomatik."},
-  tip:{sleep:"Tipp: Im Schlafzimmer zählt der Schlaf – Vorhang aus Blackout-Stoff, auf Wunsch mit einer Gardine davor für den Tag.",living:"Tipp: zwei Lagen an einer Doppelschiene – Gardine für den Tag, Vorhang für den Abend.",wet:"Tipp: In Küche und Bad zählt der Pflegeaufwand – Olena zeigt Ihnen Stoffe, die dazu passen.",roof:"Tipp: Für Dachfenster und Sonderformen fertigen wir Plissees genau nach Mass.",bay:"Tipp: Die Schiene folgt dem Bogen des Erkers – wie in <a href='#p-erker'>unserem Projekt</a>.",outdoor:"Tipp: Offen werden die Vorhänge mit Raffhaltern gebunden – wie im <a href='#p-pavillon'>Pavillon-Projekt</a>."},
+ de:{prod:{vorhang:"Vorhänge",gardine:"Gardinen",faltrollo:"Faltrollos",plissee:"Plissees",schiene:"Vorhänge an gebogener Schiene",motor:"Motorisierte Vorhänge oder Rollos",outdoor:"Outdoor-Vorhänge",plisseeMotor:"Plissees mit Motor",faltrolloMotor:"Faltrollos mit Motor"},
+  why:{dark:"Dichter Stoff, der Licht zuverlässig abhält – damit Sie auch im Sommer ausschlafen.",privacy:"Tagsüber sieht niemand hinein, und der Raum bleibt trotzdem hell.",soft:"Ein leichter Stoff macht hartes Licht weich und den Raum ruhiger.",motor:"Öffnen und schliessen per Knopfdruck, Sprachbefehl oder Zeitschaltuhr."},
+  tip:{sleep:"Tipp: Im Schlafzimmer zählt der Schlaf – Vorhang aus Blackout-Stoff, auf Wunsch mit einer Gardine davor für den Tag.",living:"Tipp: zwei Lagen an einer Doppelschiene – Gardine für den Tag, Vorhang für den Abend.",wet:"Tipp: In Küche und Bad zählt der Pflegeaufwand – Olena zeigt Ihnen Stoffe, die dazu passen.",roof:"Tipp: Für Dachfenster und Sonderformen fertigen wir Plissees genau nach Mass.",bay:"Tipp: Die Schiene folgt dem Bogen des Erkers – wie in <a href='#p-erker'>unserem Projekt</a>.",outdoor:"Tipp: Offen werden die Vorhänge mit Raffhaltern zurückgebunden – wie im <a href='#p-pavillon'>Pavillon-Projekt</a>."},
   outWhy:"Wetterfester Stoff für draussen – Schatten am Tag, Rückzug am Abend."},
  en:{prod:{vorhang:"Curtains",gardine:"Sheers",faltrollo:"Roman blind",plissee:"Pleated blind",schiene:"Curtains on a curved track",motor:"Motorised curtains or blinds",outdoor:"Outdoor curtains",plisseeMotor:"Pleated blind with motor",faltrolloMotor:"Roman blind with motor"},
-  why:{dark:"Dense fabric that reliably keeps the light out – so you can sleep in, even in summer.",privacy:"Nobody can see in during the day, and the room still stays bright.",soft:"A light fabric softens harsh light and makes the room feel calmer.",motor:"Open and close at the touch of a button, by voice or on a timer."},
+  why:{dark:"Dense fabric that reliably keeps the light out – so you can sleep in, even in summer.",privacy:"Nobody can see in during the day, and the room stays bright.",soft:"A light fabric softens harsh light and makes the room feel calmer.",motor:"Open and close at the touch of a button, by voice or on a timer."},
   tip:{sleep:"Tip: in the bedroom, sleep comes first – blackout curtains, with sheers in front for the day if you like.",living:"Tip: two layers on a double track – sheers for the day, curtains for the evening.",wet:"Tip: in kitchens and bathrooms easy care matters – Olena will show you fabrics that suit.",roof:"Tip: for roof windows and special shapes we make pleated blinds exactly to measure.",bay:"Tip: the track follows the curve of the bay – as in <a href='#p-erker'>our project</a>.",outdoor:"Tip: when open, the curtains are tied back with holdbacks – as in the <a href='#p-pavillon'>pavilion project</a>."},
   outWhy:"Weather-resistant fabric for outdoors – shade by day, privacy in the evening."},
  ru:{prod:{vorhang:"Шторы",gardine:"Тюль",faltrollo:"Римская штора",plissee:"Плиссе",schiene:"Шторы на изогнутой шине",motor:"Шторы или рулонные системы с электроприводом",outdoor:"Уличные шторы",plisseeMotor:"Плиссе с электроприводом",faltrolloMotor:"Римская штора с электроприводом"},
-  why:{dark:"Плотная ткань надёжно не пропускает свет – можно выспаться даже летом.",privacy:"Днём никто не видит, что внутри, а в комнате всё равно светло.",soft:"Лёгкая ткань смягчает резкий свет, и в комнате становится спокойнее.",motor:"Открывать и закрывать кнопкой, голосом или по таймеру."},
-  tip:{sleep:"Совет: в спальне главное – сон. Шторы из блэкаута, а перед ними по желанию тюль на день.",living:"Совет: два слоя на двойном карнизе – тюль на день, шторы на вечер.",wet:"Совет: на кухне и в ванной важен уход – Олена покажет подходящие ткани.",roof:"Совет: для мансардных и нестандартных окон шьём плиссе точно по размеру.",bay:"Совет: шина повторяет изгиб эркера – как в <a href='#p-erker'>нашем проекте</a>.",outdoor:"Совет: открытые шторы подвязываются подхватами – как в <a href='#p-pavillon'>проекте с беседкой</a>."},
+  why:{dark:"Плотная ткань почти не пропускает свет – можно выспаться даже летом.",privacy:"Днём с улицы ничего не видно, а в комнате при этом светло.",soft:"Лёгкая ткань смягчает резкий свет, и в комнате становится спокойнее.",motor:"Открываются и закрываются кнопкой, голосом или по таймеру."},
+  tip:{sleep:"Совет: в спальне главное – сон. Шторы из блэкаута, а перед ними по желанию тюль на день.",living:"Совет: два слоя на двойном карнизе – тюль на день, шторы на вечер.",wet:"Совет: на кухне и в ванной важно, чтобы ткань легко стиралась – Олена покажет подходящие.",roof:"Совет: для мансардных и нестандартных окон шьём плиссе точно по размеру.",bay:"Совет: шина повторяет изгиб эркера – как в <a href='#p-erker'>нашем проекте</a>.",outdoor:"Совет: открытые шторы подвязываются подхватами – как в <a href='#p-pavillon'>проекте с беседкой</a>."},
   outWhy:"Всепогодная ткань для улицы – тень днём, уединение вечером."},
  uk:{prod:{vorhang:"Штори",gardine:"Тюль",faltrollo:"Римська штора",plissee:"Плісе",schiene:"Штори на вигнутій шині",motor:"Штори або рулонні системи з електроприводом",outdoor:"Вуличні штори",plisseeMotor:"Плісе з електроприводом",faltrolloMotor:"Римська штора з електроприводом"},
-  why:{dark:"Щільна тканина надійно не пропускає світло – можна виспатися навіть улітку.",privacy:"Удень ніхто не бачить, що всередині, а в кімнаті все одно світло.",soft:"Легка тканина пом’якшує різке світло, і в кімнаті стає спокійніше.",motor:"Відчиняти й зачиняти кнопкою, голосом або за таймером."},
-  tip:{sleep:"Порада: у спальні головне – сон. Штори з блекауту, а перед ними за бажанням тюль на день.",living:"Порада: два шари на подвійному карнизі – тюль на день, штори на вечір.",wet:"Порада: на кухні й у ванній важливий догляд – Олена покаже відповідні тканини.",roof:"Порада: для мансардних і нестандартних вікон шиємо плісе точно за розміром.",bay:"Порада: шина повторює вигин еркера – як у <a href='#p-erker'>нашому проєкті</a>.",outdoor:"Порада: відкриті штори підв’язуються підхватами – як у <a href='#p-pavillon'>проєкті з альтанкою</a>."},
+  why:{dark:"Щільна тканина надійно не пропускає світло – можна виспатися навіть улітку.",privacy:"Удень ніхто не бачить, що всередині, а в кімнаті все одно світло.",soft:"Легка тканина пом’якшує різке світло, і в кімнаті стає спокійніше.",motor:"Розсувати й засувати штори кнопкою, голосом або за таймером."},
+  tip:{sleep:"Порада: у спальні головне – сон. Штори з блекауту, а перед ними за бажанням тюль на день.",living:"Порада: два шари на подвійному карнизі – тюль на день, штори на вечір.",wet:"Порада: на кухні й у ванній важливо, щоб тканину було легко доглядати – Олена покаже відповідні варіанти.",roof:"Порада: для мансардних і нестандартних вікон шиємо плісе точно за розміром.",bay:"Порада: шина повторює вигин еркера – як у <a href='#p-erker'>нашому проєкті</a>.",outdoor:"Порада: відкриті штори підв’язуються підхватами – як у <a href='#p-pavillon'>проєкті з альтанкою</a>."},
   outWhy:"Всепогодна тканина для вулиці – тінь удень, усамітнення ввечері."}
 };
 const MAP={living:{dark:"vorhang",privacy:"gardine",soft:"gardine",motor:"motor"},sleep:{dark:"vorhang",privacy:"gardine",soft:"gardine",motor:"motor"},wet:{dark:"faltrollo",privacy:"plissee",soft:"faltrollo",motor:"faltrolloMotor"},
  roof:{dark:"plissee",privacy:"plissee",soft:"plissee",motor:"plisseeMotor"},bay:{dark:"schiene",privacy:"gardine",soft:"gardine",motor:"motor"},
  outdoor:{dark:"outdoor",privacy:"outdoor",soft:"outdoor",motor:"outdoor"}};
 const ICON={vorhang:"ic-vorhang",gardine:"ic-gardine",faltrollo:"ic-faltrollo",plissee:"ic-plissee",schiene:"ic-schiene",motor:"ic-motor",outdoor:"ic-outdoor",plisseeMotor:"ic-plissee",faltrolloMotor:"ic-faltrollo"};
-const PREFILL={de:"Ich interessiere mich für: ",en:"I am interested in: ",ru:"Меня интересует: ",uk:"Мене цікавить: "};
+const PREFILL={de:"Ich interessiere mich für: ",en:"I’m interested in: ",ru:"Меня интересует: ",uk:"Мене цікавить: "};
 const SAMPLES={de:"Stoffmuster: ",en:"Fabric samples: ",ru:"Образцы тканей: ",uk:"Зразки тканин: "};
 
 let lang="de", room="living", roomBtn=null, wish="dark";
 const DE={}; document.querySelectorAll('[data-t]').forEach(e=>{if(!(e.dataset.t in DE))DE[e.dataset.t]=e.innerHTML});
 const DEP={}; document.querySelectorAll('[data-tp]').forEach(e=>DEP[e.dataset.tp]=e.placeholder);
+const DEA={}; document.querySelectorAll('[data-ta]').forEach(e=>DEA[e.dataset.ta]=e.alt);
+const DEL={}; document.querySelectorAll('[data-tl]').forEach(e=>DEL[e.dataset.tl]=e.getAttribute('aria-label'));
+const MD=document.getElementById('mdesc'); const DEM={ttl:document.title,dsc:MD.content};
+const META={en:{ttl:"Deko Gardina · Made-to-measure curtains",dsc:"Made-to-measure curtains, sheers, pleated and Roman blinds: advice in your home, made in our own workroom, clean fitting."},ru:{ttl:"Deko Gardina · Шторы на заказ",dsc:"Шторы, тюль, плиссе и римские шторы на заказ: консультация у вас дома, собственный пошив, аккуратный монтаж."},uk:{ttl:"Deko Gardina · Штори на замовлення",dsc:"Штори, тюль, плісе та римські штори на замовлення: консультація у вас удома, власне пошиття, акуратний монтаж."}};
+const SUBJ={de:"Anfrage über die Website",en:"Website enquiry",ru:"Запрос с сайта",uk:"Запит із сайту"};
+const ALT={en:{alt1:"Living room with floor-to-ceiling wave curtains",alt2:"Bay window with light, floor-to-ceiling curtains",alt3:"Garden pavilion with white outdoor curtains",menu:"Menu"},ru:{alt1:"Гостиная со шторами «волной» от потолка до пола",alt2:"Эркер со светлыми шторами от потолка до пола",alt3:"Беседка в саду с белыми уличными шторами",menu:"Меню"},uk:{alt1:"Вітальня зі шторами «хвилею» від підлоги до стелі",alt2:"Еркер зі світлими шторами від підлоги до стелі",alt3:"Альтанка в саду з білими вуличними шторами",menu:"Меню"}};
+let pickSubj="";
 const DOC_LANG={de:"de",en:"en-GB",ru:"ru",uk:"uk"};
 
 function setLang(l){
@@ -800,6 +845,9 @@ function setLang(l){
   document.documentElement.lang=DOC_LANG[lang];
   document.querySelectorAll('[data-t]').forEach(e=>{const k=e.dataset.t;const v=lang==="de"?DE[k]:T[lang][k];if(v!==undefined)e.innerHTML=v});
   document.querySelectorAll('[data-tp]').forEach(e=>{const k=e.dataset.tp;e.placeholder=lang==="de"?DEP[k]:T[lang][k]});
+  document.querySelectorAll('[data-ta]').forEach(e=>{const k=e.dataset.ta;e.alt=lang==="de"?DEA[k]:ALT[lang][k]});
+  document.querySelectorAll('[data-tl]').forEach(e=>{const k=e.dataset.tl;e.setAttribute('aria-label',lang==="de"?DEL[k]:ALT[lang][k])});
+  document.title=lang==="de"?DEM.ttl:META[lang].ttl; MD.content=lang==="de"?DEM.dsc:META[lang].dsc;
   document.querySelectorAll('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
   const u=new URL(location.href); if(lang==="de")u.searchParams.delete('lang'); else u.searchParams.set('lang',lang); history.replaceState(null,'',u);
   renderResult(false); renderKit(); glueAll(); fitResult();
@@ -809,9 +857,8 @@ const GLUE='h1,h2,h3,p,li,small,.tool span,.info span,.offn,.thx span,.hero-tag,
 function glue(el){
   const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n,last=null;
   while(n=w.nextNode()){let t=n.textContent;
-    t=t.replace(/(^|[\s («„"])([^\s ]{1,3})\s(?=\S)/g,'$1$2 ').replace(/(^|[\s («„"])([^\s ]{1,3})\s(?=\S)/g,'$1$2 ');
+    t=t.replace(/(^|[\s («„"])(?![–—])([^\s ]{1,3})\s(?=\S)/g,'$1$2 ').replace(/(^|[\s («„"])(?![–—])([^\s ]{1,3})\s(?=\S)/g,'$1$2 ');
     t=t.replace(/\s([–—])/g,' $1');
-    if(el.tagName==='H1')t=t.replace(/([–—])[ \t\n\r]/g,'$1 ');
     if(t!==n.textContent)n.textContent=t; if(/[ \t\n\r]/.test(t.trim()))last=n}
   const words=el.textContent.trim().split(/[\s\u00a0]+/);
   if(words.length<=6&&words[0].length<=7){const f=document.createTreeWalker(el,NodeFilter.SHOW_TEXT).nextNode();if(f)f.textContent=f.textContent.replace(/^(\s*\S+)[ \t\n\r]/,'$1\u00a0')}
@@ -848,7 +895,7 @@ pick('rooms','r',c=>{room=c.dataset.r;roomBtn=c;document.getElementById('q2').cl
 pick('wishes','w',c=>{wish=c.dataset.w});
 roomBtn=document.querySelector('#rooms .chip.on');
 document.getElementById('rCta').addEventListener('click',()=>{
-  const m=document.getElementById('fm'); const txt=PREFILL[lang]+document.getElementById('rTitle').textContent+" ("+roomBtn.textContent.trim()+")";
+  const m=document.getElementById('fm'); const pk=document.getElementById('rTitle').textContent+" ("+roomBtn.textContent.trim()+")"; const txt=PREFILL[lang]+pk; pickSubj=pk;
   if(!m.value.includes(txt)) m.value=(m.value?m.value+"\n":"")+txt;
 });
 
@@ -885,7 +932,7 @@ document.getElementById('form').addEventListener('submit',e=>{
   e.preventDefault(); const f=e.target;
   const body=`${f.msg.value}\n\n${f.name.value}\n${f.tel.value}\n${f.email.value}`;
   document.getElementById('thx').hidden=false;
-  location.href='mailto:info@deko-gardina.ch?subject='+encodeURIComponent('Anfrage über die Website')+'&body='+encodeURIComponent(body);
+  location.href='mailto:info@deko-gardina.ch?subject='+encodeURIComponent(SUBJ[lang]+(pickSubj?': '+pickSubj:''))+'&body='+encodeURIComponent(body);
 });
 
 
@@ -895,11 +942,12 @@ const hdr=document.getElementById('top'); let lastY=scrollY;
 addEventListener('scroll',()=>{const y=scrollY; if(document.body.classList.contains('menu-open')){lastY=y;return}
   hdr.classList.toggle('hide',y>lastY&&y>160); lastY=y;},{passive:true});
 document.getElementById('burger').addEventListener('click',()=>document.body.classList.toggle('menu-open'));
-document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('menu-open')));
+document.querySelectorAll('#nav a,.nlangs button').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('menu-open')));
 
 /* Einblenden */
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add(en.target.classList.contains('flow')?'seen':'in');io.unobserve(en.target)}}),{threshold:.15});
 document.querySelectorAll('.reveal,.flow,.ch').forEach(el=>io.observe(el));
+setTimeout(()=>document.querySelectorAll('.reveal,.flow,.ch').forEach(el=>{el.classList.add(el.classList.contains('flow')?'seen':'in');io.unobserve(el)}),1500);
 
 /* Start */
 let start="de"; const qp=new URLSearchParams(location.search).get('lang');
