@@ -1387,6 +1387,13 @@ html body .about::before,html body .about::after,html body .crops::before,html b
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
 <style id="bar-font">/* 04.12: Leiste in der Schrift der Seite */html body .mk-hinweis:not(#zz){font-family:var(--sans)}</style>
+<style id="tage-hover-05-12">/* 05.12: alle Tagesbloecke (Mo–Fr, Sa, So) reagieren beim Zeigen – leichte Aufhellung */
+html body .tile{transition:border-color .2s ease,box-shadow .2s ease,background-color .2s ease}
+@media (hover:hover){
+  html body .tile.done:hover{background-color:color-mix(in srgb,var(--raised) 90%,var(--acc))}
+  html body .tile.done.off:hover{background-color:color-mix(in srgb,transparent 92%,var(--acc))}
+  html body .tile.done.wk:not(.is-sel):not(.is-today):hover{border-color:var(--acc)}
+}</style>
 </head>
 <body>
 <div class="mk-hinweis" id="mk-hinweis" role="note" lang="de" data-jr onclick="if(!event.target.closest('a'))window.open('https://webstudio-mirku.ch/','_blank','noopener')"><i aria-hidden="true"></i>Website-Entwurf von <a class="jr-link" href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · nur zur Ansicht. <span class="mk-adr">Gefällt Ihnen der Entwurf? Haben Sie schon eine Website, setzen wir ihn auf Wunsch auf Ihre bestehende Adresse – der Link bleibt gleich, nur das Aussehen ändert sich.</span></div>
