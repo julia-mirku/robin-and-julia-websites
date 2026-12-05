@@ -89,8 +89,8 @@ nav.main a:hover::after{transform:scaleX(1)}
 .open .drape.l{transform:translateX(-101%)}
 .open .drape.r{transform:translateX(101%)}
 @media (prefers-reduced-motion:reduce){.drape{display:none!important}}
-@media (min-width:981px){html[lang=ru] .hero-card{max-width:700px}}
-@media (min-width:981px) and (min-height:761px){html[lang=ru] .hero h1{font-size:46px}}
+@media (min-width:981px){html[lang=ru] .hero-card,html[lang=uk] .hero-card{max-width:700px}}
+@media (min-width:981px) and (min-height:761px){html[lang=ru] .hero h1,html[lang=uk] .hero h1{font-size:46px}}
 
 
 /* Kreislauf */
@@ -348,7 +348,7 @@ footer .flangs button:hover,footer .flangs button.on{color:var(--ink)}
   .hero p{font-size:16px}
   .hero .btn{flex:1;justify-content:center}
   .hero-tag{display:none}
-  html[lang=ru] .hero h1{font-size:26px}
+  html[lang=ru] .hero h1,html[lang=uk] .hero h1{font-size:26px}
   .offer-grid{grid-template-columns:1fr}
   .card{display:grid;grid-template-columns:64px 1fr;gap:0 16px;align-items:start}
   .card svg{width:64px;height:64px;grid-row:span 2;margin:0}
@@ -389,7 +389,7 @@ footer .flangs button:hover,footer .flangs button.on{color:var(--ink)}
       <a href="#projekte" data-t="n3">Projekte</a>
       <a href="#kontakt" data-t="n6">Kontakt</a>
     </nav>
-    <div class="langs" id="langs"><button data-l="de">DE</button><button data-l="en">EN</button><button data-l="ru">RU</button></div>
+    <div class="langs" id="langs"><button data-l="de">DE</button><button data-l="uk">UA</button><button data-l="ru">RU</button><button data-l="en">EN</button></div>
     <a class="btn btn-dark call" href="tel:+41766981098"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg><span>076 698 10 98</span></a>
     <button class="burger" id="burger" aria-label="Menü"><span></span></button>
   </div>
@@ -612,7 +612,7 @@ footer .flangs button:hover,footer .flangs button.on{color:var(--ink)}
     <img src="img/logo.png" alt="Deko Gardina" width="344" height="216">
     <span>© 2026 Deko Gardina GmbH · Schorenstrasse&nbsp;13, 8603&nbsp;Schwerzenbach</span>
     <span class="flegal"><a href="#impressum" data-t="lg1">Impressum</a> · <a href="#datenschutz" data-t="lg2">Datenschutz</a></span>
-    <span class="flangs" id="flangs"><button data-l="de">Deutsch</button><button data-l="en">English</button><button data-l="ru">Русский</button></span>
+    <span class="flangs" id="flangs"><button data-l="de">Deutsch</button><button data-l="uk">Українська</button><button data-l="ru">Русский</button><button data-l="en">English</button></span>
   </div>
   <div class="wrap legal">
     <div id="impressum"><h3 data-t="lg1">Impressum</h3><p>Deko Gardina GmbH · Schorenstrasse&nbsp;13, 8603&nbsp;Schwerzenbach · <a href="tel:+41766981098">076 698 10 98</a> · <a href="mailto:info@deko-gardina.ch">info@deko-gardina.ch</a></p></div>
@@ -716,6 +716,53 @@ mapb:"Открыть в Google Maps",
 lg1:"Выходные данные",
 lg2:"Защита данных",
 ds_p:"Ваши данные мы используем только для ответа на запрос и никому не передаём. Карта нарисована нами; Google Maps открывается только после вашего клика."},
+uk:{draft1:"Проєкт сайту від",draft2:"лише для перегляду.",n1:"Планування",n2:"Пошиття",n3:"Проєкти",n5:"Монтаж",n6:"Контакти",
+htag:"Проєкт: вітальня · штори «хвилею» на стельовій шині",heye:"Штори, плісе та римські штори на замовлення",
+h1:"Від першого зразка тканини до останнього шурупа – <em>одна команда, одна нитка.</em>",
+hp:"Олена приїде до вас додому на консультацію й продумає кожне вікно. Шиємо самі, монтує Філіп. Без посередників і без готових штор із магазину.",
+hb1:"Записатися на консультацію",hb2:"Іти за ниткою",
+k1:"Усе в одних руках",fl_h:"Ваші штори проходять три розділи – і всі три залишаються в нас.",s1h:"<b>Олена</b> планує",s1p:"Приїжджає до вас зі зразками тканин, точно знімає мірки й радить відповідну систему – з огляду на світло, висоту стелі, призначення кімнати й догляд.",
+s2h:"<b>Ми</b> шиємо",s2p:"Ваші штори шиються в нас – точно за вашими розмірами, без посередників і без компромісів.",
+s3h:"<b>Філіп</b> монтує",s3p:"Рівно, тихо й надійно. Наприкінці ви все перевіряєте самі, а пакування ми забираємо.",
+fl_n:"Без посередників і передач із рук у руки: нічого не треба пояснювати двічі.",
+k2:"Розділ 2 · Ми шиємо",of_h:"Що ми шиємо для ваших вікон",c1h:"Штори",c1p:"Від щільних до блекауту, від підлоги до стелі, «хвилею» або в складку.",
+c2h:"Тюль",c2p:"Легкі тканини, що пом’якшують світло й удень захищають від поглядів.",c3h:"Римські штори",c3p:"Елегантно й компактно – і для великих вікон.",
+c4h:"Плісе",c4p:"Гнучко регулюють світло й захист від поглядів, підходять для нестандартних і мансардних вікон.",c5h:"Карнизи та системи",c5p:"На стелю, на стіну й у нішу – прямі або за формою еркера.",
+c6h:"Електропривід і розумний дім",c6p:"Кнопкою, голосом або за таймером – разом із проводкою.",c7h:"Вуличні штори",c7p:"Для перголи, альтанки й тераси – тінь і усамітнення просто неба.",
+c8h:"Подушки й декор",c8p:"Подушки на замовлення, пошиті в тон вашим шторам.",
+k3:"Розділ 1 · Олена планує",fi_h:"Яке рішення підійде вашому вікну?",fi_p:"Олена спершу питає про кімнату й світло. Два кліки – і видно, яке рішення підійде.",
+q1:"1 · Де вікно?",q2:"2 · Що для вас важливо?",r1:"Вітальня",r2:"Спальня й дитяча",r4:"Кухня й ванна",r5:"Мансардне вікно",r6:"Еркер і панорамні вікна",r7:"Тераса й пергола",
+w1:"Затемнення",w2:"Удень сховати від поглядів",w3:"М’яке світло",w4:"Однією кнопкою",rk:"Наша рекомендація",rcta:"Привезіть зразки до мене додому",
+k4:"Результат",pr_h:"Кожне вікно особливе. Ось як це виглядає в наших клієнтів.",
+p1h:"Спальня з еркером",p1p:"Три французькі вікна півколом, одна безперервна лінія: шина повторює еркер, штори обрамлюють кожні двері й удень пропускають багато світла.",p1t:"Вигнута шина",
+p2h:"Альтанка в саду",p2p:"Білі вуличні штори між балками: відкриті – підв’язані підхватами, закриті – затишний куточок просто неба.",p2t:"Підхвати",
+pc:"Ваше вікно – наш наступний проєкт?",
+k5:"Олена привозить зразки",st_h:"Тканину обирають за вашого світла, а не за каталогом.",st_p:"Ми привозимо зразки до вас додому. Позначте тут до трьох видів тканини – Олена привезе відповідні зразки з нашої актуальної колекції.",
+sw1:"Льон",sw1p:"Природна фактура, м’яко пропускає світло.",sw2:"Вуаль",sw2p:"Легка й прозора, удень ховає від поглядів.",sw3:"Оксамит",sw3p:"Важкий і шляхетний, робить кімнату спокійнішою.",
+sw4:"Бавовна",sw4p:"Матова, універсальна, легка в догляді.",sw5:"Блекаут",sw5p:"Майже повністю затемнює кімнату.",sw6:"Вулична тканина",sw6p:"Створена для вулиці: сонце, вітер і негода.",li:"Світло",
+kit1:"Ваша валізка зі зразками:",kit2:"з 3",kitb:"Замовити візит зі зразками",
+k6:"Розділ 3 · Філіп монтує",mo_h:"Добре сплановано – наполовину змонтовано. Добре змонтовано – справу зроблено.",mo_p:"Найгарніші штори не тішать, якщо карниз заїдає або рулонна штора висить криво. Філіп стежить, щоб усе сиділо ідеально.",
+m1h:"Замір",m1p:"Приїжджаємо до вас, знімаємо мірки, перевіряємо основу й вирішуємо, як кріпити.",m2h:"Підготовка",m2p:"Привозимо все із собою: дюбелі, шурупи, кронштейни, інструмент. Вам нічого не треба купувати.",
+m3h:"Монтаж",m3p:"Чисто, швидко й тихо. Підлога й меблі захищені.",m4h:"Здача",m4p:"Ви все перевіряєте, ми пояснюємо керування й вивозимо пакування.",
+t1h:"Пилосос під час свердління",t1p:"Просто біля свердла – жодного пилу на меблях.",t2h:"Лазерний рівень",t2p:"Точне вирівнювання до міліметра.",
+ml_h:"Що ми монтуємо",ml1:"Карнизи – на стелю, на стіну й у нішу",ml2:"Римські штори, зокрема великих розмірів",ml3:"Плісе, зокрема нестандартні й мансардні вікна",ml4:"Системи з електроприводом, разом із проводкою та запуском",
+
+
+k8:"Перший стібок",ko_h:"Нитка починається з вас: розкажіть нам про ваше вікно.",ko_p:"Олена зв’яжеться з вами й домовиться про зустріч – у вас удома або в нас.",
+fo1:"Ім’я",fo2:"Телефон",fo3:"E-mail",fo4:"Ваше повідомлення",fo5:"Яка кімната, скільки вікон, чого б ви хотіли?",fo6:"Надіслати запит",
+i1:"Зателефонувати",i2:"Написати e-mail",i3:"Ви отримаєте зрозумілий кошторис – без прихованих витрат.",
+go:"До розділу 1 →",
+go2:"До розділу 2 →",
+go3:"До розділу 3 →",
+of_p:"Нічого готового з магазину: усе шиється в нас точно за вашими розмірами.",
+offn:"Для вулиці ми завжди радимо вуличні штори.",
+fo7:"Запит відкриється у вашій поштовій програмі.",
+thx_h:"Дякуємо!",
+thx_p:"Зараз має відкритися ваша поштова програма із запитом. Якщо ні – просто зателефонуйте нам: <a href=\"tel:+41766981098\">076 698 10 98</a>.",
+mapb:"Відкрити в Google Maps",
+lg1:"Вихідні дані",
+lg2:"Захист даних",
+ds_p:"Ваші дані ми використовуємо лише для відповіді на запит і нікому не передаємо. Карту намалювали ми; Google Maps відкривається лише після вашого кліку."}
 };
 /* Fenster-Finder */
 const R={
@@ -731,18 +778,22 @@ const R={
   why:{dark:"Плотная ткань надёжно не пропускает свет – можно выспаться даже летом.",privacy:"Днём никто не видит, что внутри, а в комнате всё равно светло.",soft:"Лёгкая ткань смягчает резкий свет, и в комнате становится спокойнее.",motor:"Открывать и закрывать кнопкой, голосом или по таймеру."},
   tip:{sleep:"Совет: в спальне главное – сон. Шторы из блэкаута, а перед ними по желанию тюль на день.",living:"Совет: два слоя на двойном карнизе – тюль на день, шторы на вечер.",wet:"Совет: на кухне и в ванной важен уход – Олена покажет подходящие ткани.",roof:"Совет: для мансардных и нестандартных окон шьём плиссе точно по размеру.",bay:"Совет: шина повторяет изгиб эркера – как в <a href='#p-erker'>нашем проекте</a>.",outdoor:"Совет: открытые шторы подвязываются подхватами – как в <a href='#p-pavillon'>проекте с беседкой</a>."},
   outWhy:"Всепогодная ткань для улицы – тень днём, уединение вечером."},
+ uk:{prod:{vorhang:"Штори",gardine:"Тюль",faltrollo:"Римська штора",plissee:"Плісе",schiene:"Штори на вигнутій шині",motor:"Штори або рулонні системи з електроприводом",outdoor:"Вуличні штори",plisseeMotor:"Плісе з електроприводом",faltrolloMotor:"Римська штора з електроприводом"},
+  why:{dark:"Щільна тканина надійно не пропускає світло – можна виспатися навіть улітку.",privacy:"Удень ніхто не бачить, що всередині, а в кімнаті все одно світло.",soft:"Легка тканина пом’якшує різке світло, і в кімнаті стає спокійніше.",motor:"Відчиняти й зачиняти кнопкою, голосом або за таймером."},
+  tip:{sleep:"Порада: у спальні головне – сон. Штори з блекауту, а перед ними за бажанням тюль на день.",living:"Порада: два шари на подвійному карнизі – тюль на день, штори на вечір.",wet:"Порада: на кухні й у ванній важливий догляд – Олена покаже відповідні тканини.",roof:"Порада: для мансардних і нестандартних вікон шиємо плісе точно за розміром.",bay:"Порада: шина повторює вигин еркера – як у <a href='#p-erker'>нашому проєкті</a>.",outdoor:"Порада: відкриті штори підв’язуються підхватами – як у <a href='#p-pavillon'>проєкті з альтанкою</a>."},
+  outWhy:"Всепогодна тканина для вулиці – тінь удень, усамітнення ввечері."}
 };
 const MAP={living:{dark:"vorhang",privacy:"gardine",soft:"gardine",motor:"motor"},sleep:{dark:"vorhang",privacy:"gardine",soft:"gardine",motor:"motor"},wet:{dark:"faltrollo",privacy:"plissee",soft:"faltrollo",motor:"faltrolloMotor"},
  roof:{dark:"plissee",privacy:"plissee",soft:"plissee",motor:"plisseeMotor"},bay:{dark:"schiene",privacy:"gardine",soft:"gardine",motor:"motor"},
  outdoor:{dark:"outdoor",privacy:"outdoor",soft:"outdoor",motor:"outdoor"}};
 const ICON={vorhang:"ic-vorhang",gardine:"ic-gardine",faltrollo:"ic-faltrollo",plissee:"ic-plissee",schiene:"ic-schiene",motor:"ic-motor",outdoor:"ic-outdoor",plisseeMotor:"ic-plissee",faltrolloMotor:"ic-faltrollo"};
-const PREFILL={de:"Ich interessiere mich für: ",en:"I am interested in: ",ru:"Меня интересует: "};
-const SAMPLES={de:"Stoffmuster: ",en:"Fabric samples: ",ru:"Образцы тканей: "};
+const PREFILL={de:"Ich interessiere mich für: ",en:"I am interested in: ",ru:"Меня интересует: ",uk:"Мене цікавить: "};
+const SAMPLES={de:"Stoffmuster: ",en:"Fabric samples: ",ru:"Образцы тканей: ",uk:"Зразки тканин: "};
 
 let lang="de", room="living", roomBtn=null, wish="dark";
 const DE={}; document.querySelectorAll('[data-t]').forEach(e=>{if(!(e.dataset.t in DE))DE[e.dataset.t]=e.innerHTML});
 const DEP={}; document.querySelectorAll('[data-tp]').forEach(e=>DEP[e.dataset.tp]=e.placeholder);
-const DOC_LANG={de:"de",en:"en-GB",ru:"ru"};
+const DOC_LANG={de:"de",en:"en-GB",ru:"ru",uk:"uk"};
 
 function setLang(l){
   lang=T[l]||l==="de"?l:"de";
