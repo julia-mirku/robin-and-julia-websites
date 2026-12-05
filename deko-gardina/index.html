@@ -146,7 +146,7 @@ nav.main a:hover::after{transform:scaleX(1)}
 .chip{padding:12px 14px;text-align:center;line-height:1.3;border:1.5px solid var(--line);background:var(--paper);border-radius:40px;font-size:15px;font-weight:500;transition:border-color .2s,background .2s,color .2s,transform .2s}
 .chip:hover{border-color:var(--brass);transform:translateY(-2px)}
 .chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
-#q2.off .chips{opacity:.35;pointer-events:none}
+#q2.off .chips{display:none}
 #q2 .offn{display:none;font-size:14px;color:var(--brass-d);margin-top:10px}
 #q2.off .offn{display:block}
 .result{background:var(--paper);border-radius:var(--r);border:1px solid var(--line);padding:34px 34px 30px;box-shadow:0 20px 48px rgba(34,48,58,.08)}
@@ -244,6 +244,10 @@ nav.main a:hover::after{transform:scaleX(1)}
 .tl li:hover{transform:translateX(4px)}
 .tl .n{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;background:var(--paper);border:2px solid var(--ink);font:600 17px/40px var(--sans);text-align:center;transition:background .25s,color .25s}
 .tl li:hover .n{background:var(--ink);color:#fff}
+.no svg,.chn svg,.tl .n svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block}
+.step .no{display:grid;place-items:center}.step .no svg{width:30px;height:30px}
+.chn svg{width:17px;height:17px}
+.tl .n{display:grid;place-items:center}.tl .n svg{width:21px;height:21px}
 .tl h3{font-size:22px;margin-bottom:4px}
 .tl p{color:var(--ink2);font-size:16px}
 .tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:28px}
@@ -472,9 +476,9 @@ footer .flangs button:hover,footer .flangs button.on{color:var(--ink)}
     <h2 data-t="fl_h">Ihr Vorhang entsteht in drei Schritten – und alle drei bleiben bei uns.</h2>
     <div class="flow-steps">
       <div class="stitch"></div>
-      <a class="step reveal" href="#finder"><div class="no">1</div><h3 data-t="s1h"><b>Olena</b> plant</h3><p data-t="s1p">Sie kommt mit Stoffmustern zu Ihnen, misst exakt aus und empfiehlt das passende System – nach Licht, Raumhöhe, Nutzung und Pflegeaufwand.</p><span class="go" data-t="go">Zu Schritt 1 →</span></a>
-      <a class="step reveal" href="#angebot"><div class="no">2</div><h3 data-t="s2h"><b>Wir</b> nähen</h3><p data-t="s2p">Ihre Vorhänge werden bei uns gefertigt – genau auf Ihre Masse und ohne Kompromisse.</p><span class="go" data-t="go2">Zu Schritt 2 →</span></a>
-      <a class="step reveal" href="#montage"><div class="no">3</div><h3 data-t="s3h"><b>Philip</b> montiert</h3><p data-t="s3p">Exakt ausgerichtet, sauber und leise montiert. Zum Schluss testen Sie alles, und wir nehmen das Verpackungsmaterial mit.</p><span class="go" data-t="go3">Zu Schritt 3 →</span></a>
+      <a class="step reveal" href="#finder"><div class="no"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4.8L15.6 4.8a2 2 0 0 1 2.8 0l.8.8a2 2 0 0 1 0 2.8L8.8 18.8z"/><path d="M14 6.5l3.5 3.5"/></svg></div><h3 data-t="s1h"><b>Olena</b> plant</h3><p data-t="s1p">Sie kommt mit Stoffmustern zu Ihnen, misst exakt aus und empfiehlt das passende System – nach Licht, Raumhöhe, Nutzung und Pflegeaufwand.</p><span class="go" data-t="go">Mehr zur Planung →</span></a>
+      <a class="step reveal" href="#angebot"><div class="no"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.2 16 19 4M15.8 16 5 4"/></svg></div><h3 data-t="s2h"><b>Wir</b> nähen</h3><p data-t="s2p">Ihre Vorhänge werden bei uns gefertigt – genau auf Ihre Masse und ohne Kompromisse.</p><span class="go" data-t="go2">Mehr zur Fertigung →</span></a>
+      <a class="step reveal" href="#montage"><div class="no"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3.5l6 6-3.5 3.5-6-6z"/><path d="M12.8 11.2 4.5 19.5"/></svg></div><h3 data-t="s3h"><b>Philip</b> montiert</h3><p data-t="s3p">Exakt ausgerichtet, sauber und leise montiert. Zum Schluss testen Sie alles, und wir nehmen das Verpackungsmaterial mit.</p><span class="go" data-t="go3">Mehr zur Montage →</span></a>
     </div>
     <p class="flow-note" data-t="fl_n">Keine Zwischenhändler, kein Weiterreichen: Sie müssen nichts zweimal erklären.</p>
   </div>
@@ -482,12 +486,12 @@ footer .flangs button:hover,footer .flangs button.on{color:var(--ink)}
 
 <section class="finder ch" id="finder">
   <div class="wrap">
-    <div class="kick chk"><span class="chn">1</span><span data-t="k3">Schritt 1 · Olena plant</span></div>
+    <div class="kick chk"><span class="chn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4.8L15.6 4.8a2 2 0 0 1 2.8 0l.8.8a2 2 0 0 1 0 2.8L8.8 18.8z"/><path d="M14 6.5l3.5 3.5"/></svg></span><span data-t="k3">Olena plant</span></div>
     <h2 data-t="fi_h">Welche Lösung passt zu Ihrem Fenster?</h2>
     <p class="lead" data-t="fi_p">Ob Neubau, Renovation oder ein einzelnes Fenster: Olena plant passend zu Raum, Stil und Budget. Mit zwei Klicks sehen Sie, welche Lösung in Frage kommt.</p>
     <div class="finder-grid">
       <div class="qs">
-        <div class="q"><h3 data-t="q1">1 · Wo ist das Fenster?</h3>
+        <div class="q"><h3 data-t="q1">Wo ist das Fenster?</h3>
           <div class="chips" id="rooms">
             <button class="chip on" data-r="living" data-t="r1">Wohnzimmer</button>
             <button class="chip" data-r="sleep" data-t="r2">Schlaf- &amp; Kinderzimmer</button>
@@ -496,7 +500,7 @@ footer .flangs button:hover,footer .flangs button.on{color:var(--ink)}
             <button class="chip" data-r="bay" data-t="r6">Erker &amp; Fensterfront</button>
             <button class="chip" data-r="outdoor" data-t="r7">Terrasse &amp; Pergola</button>
           </div></div>
-        <div class="q" id="q2"><h3 data-t="q2">2 · Was ist Ihnen wichtig?</h3>
+        <div class="q" id="q2"><h3 data-t="q2">Was ist Ihnen wichtig?</h3>
           <div class="chips" id="wishes">
             <button class="chip on" data-w="dark" data-t="w1">Verdunkeln</button>
             <button class="chip" data-w="privacy" data-t="w2">Sichtschutz am Tag</button>
@@ -538,7 +542,7 @@ footer .flangs button:hover,footer .flangs button.on{color:var(--ink)}
 
 <section class="ch" id="angebot">
   <div class="wrap">
-    <div class="kick chk"><span class="chn">2</span><span data-t="k2">Schritt 2 · Wir nähen</span></div>
+    <div class="kick chk"><span class="chn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.2 16 19 4M15.8 16 5 4"/></svg></span><span data-t="k2">Wir nähen</span></div>
     <h2 data-t="of_h">Was bei uns für Ihre Fenster entsteht</h2>
     <p class="lead" data-t="of_p">Nichts von der Stange: Alles wird bei uns genau auf Ihre Masse gefertigt.</p>
     <div class="offer-grid">
@@ -556,15 +560,15 @@ footer .flangs button:hover,footer .flangs button.on{color:var(--ink)}
 
 <section class="ch" id="montage">
   <div class="wrap">
-    <div class="kick chk"><span class="chn">3</span><span data-t="k6">Schritt 3 · Philip montiert</span></div>
+    <div class="kick chk"><span class="chn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3.5l6 6-3.5 3.5-6-6z"/><path d="M12.8 11.2 4.5 19.5"/></svg></span><span data-t="k6">Philip montiert</span></div>
     <h2 data-t="mo_h">Gut geplant ist halb montiert.</h2>
     <p class="lead" data-t="mo_p">Der schönste Vorhang nützt nichts, wenn die Schiene klemmt, das Rollo schief hängt oder der Plisseerahmen wackelt. Philip sorgt dafür, dass alles sitzt.</p>
     <div class="mount-grid">
       <ol class="tl">
-        <li class="reveal"><span class="n">1</span><h3 data-t="m1h">Aufmass</h3><p data-t="m1p">Wir kommen zu Ihnen, messen alles aus, prüfen den Untergrund und klären die Befestigungsart.</p></li>
-        <li class="reveal"><span class="n">2</span><h3 data-t="m2h">Vorbereitung</h3><p data-t="m2p">Wir bringen alles mit: Dübel, Schrauben, Halterungen, Werkzeug. Sie müssen nichts besorgen.</p></li>
-        <li class="reveal"><span class="n">3</span><h3 data-t="m3h">Montage</h3><p data-t="m3p">Sauber, zügig und leise. Böden und Möbel decken wir vorher ab.</p></li>
-        <li class="reveal"><span class="n">4</span><h3 data-t="m4h">Übergabe</h3><p data-t="m4p">Sie testen alles, wir erklären die Bedienung und entsorgen das Verpackungsmaterial.</p></li>
+        <li class="reveal"><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="8" width="19" height="8" rx="1"/><path d="M6.5 8v3M10.5 8v4M14.5 8v3M18.5 8v4"/></svg></span><h3 data-t="m1h">Aufmass</h3><p data-t="m1p">Wir kommen zu Ihnen, messen alles aus, prüfen den Untergrund und klären die Befestigungsart.</p></li>
+        <li class="reveal"><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="11" rx="1"/><path d="M9 9V6h6v3M3 14h18"/></svg></span><h3 data-t="m2h">Vorbereitung</h3><p data-t="m2p">Wir bringen alles mit: Dübel, Schrauben, Halterungen, Werkzeug. Sie müssen nichts besorgen.</p></li>
+        <li class="reveal"><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3.5l6 6-3.5 3.5-6-6z"/><path d="M12.8 11.2 4.5 19.5"/></svg></span><h3 data-t="m3h">Montage</h3><p data-t="m3p">Sauber, zügig und leise. Böden und Möbel decken wir vorher ab.</p></li>
+        <li class="reveal"><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h3 data-t="m4h">Übergabe</h3><p data-t="m4p">Sie testen alles, wir erklären die Bedienung und entsorgen das Verpackungsmaterial.</p></li>
       </ol>
       <div>
         <div class="tools">
@@ -691,13 +695,13 @@ k1:"How it works",fl_h:"Your curtains come together in three steps – and we ha
 s2h:"<b>We</b> sew",s2p:"Your curtains are made in our own workroom – exactly to your measurements, with no compromises.",
 s3h:"<b>Philip</b> fits",s3p:"Everything hangs straight, runs quietly and works reliably. At the end you test it all, and we take the packaging away.",
 fl_n:"No middlemen, no passing you from person to person: you never have to explain anything twice.",
-k2:"Step 2 · We sew",of_h:"What we make for your windows",c1h:"Curtains",c1p:"From lightweight to full blackout, floor‑to‑ceiling, with wave or pinch‑pleat headings.",
+k2:"We sew",of_h:"What we make for your windows",c1h:"Curtains",c1p:"From lightweight to full blackout, floor‑to‑ceiling, with wave or pinch‑pleat headings.",
 c2h:"Sheers",c2p:"Light fabrics that soften daylight and give privacy during the day.",c3h:"Roman blinds",c3p:"Elegant and space-saving – even for large windows.",
 c4h:"Pleated blinds",c4p:"Flexible light and privacy, including unusual shapes and roof windows.",c5h:"Tracks &amp; systems",c5p:"Ceiling, wall and recess fitting – straight or following a bay window.",
 c6h:"Motorisation &amp; smart home",c6p:"At the touch of a button, by voice or on a timer – wiring included.",c7h:"Outdoor curtains",c7p:"For pergolas, pavilions and terraces – shade and a private corner outdoors.",
 c8h:"Cushions &amp; décor",c8p:"Made-to-measure cushions and décor fabrics, sewn to match your curtains.",
-k3:"Step 1 · Olena plans",fi_h:"Which solution suits your window?",fi_p:"Whether it’s a new build, a renovation or a single window, Olena plans to suit the room, your style and your budget. Two clicks show you which solution could work.",
-q1:"1 · Where is the window?",q2:"2 · What matters most to you?",r1:"Living room",r2:"Bedroom &amp; children’s room",r4:"Kitchen &amp; bathroom",r5:"Roof window",r6:"Bay window &amp; glass wall",r7:"Terrace &amp; pergola",
+k3:"Olena plans",fi_h:"Which solution suits your window?",fi_p:"Whether it’s a new build, a renovation or a single window, Olena plans to suit the room, your style and your budget. Two clicks show you which solution could work.",
+q1:"Where is the window?",q2:"What matters most to you?",r1:"Living room",r2:"Bedroom &amp; children’s room",r4:"Kitchen &amp; bathroom",r5:"Roof window",r6:"Bay window &amp; glass wall",r7:"Terrace &amp; pergola",
 w1:"Blackout",w2:"Daytime privacy",w3:"Soft light",w4:"At the touch of a button",rk:"Our recommendation",rcta:"Bring samples to my home",
 k4:"The result",pr_h:"Every window is different. Here’s how it looks in our clients’ homes.",
 p1h:"Bedroom with a bay window",p1p:"Three French windows in a curve, one continuous line: the track follows the bay, the curtains frame each door and let plenty of light in during the day.",p1t:"Curved track",
@@ -707,7 +711,7 @@ k5:"Olena brings samples",st_h:"You choose fabric in your own light, not from a 
 sw1:"Linen",sw1p:"Natural texture, lets light through softly.",sw2:"Voile",sw2p:"Light and sheer, privacy during the day.",sw3:"Velvet",sw3p:"Heavy and elegant, makes a room feel cosy.",
 sw4:"Cotton",sw4p:"Matt, versatile and easy to care for.",sw5:"Blackout",sw5p:"Darkens the room almost completely.",sw6:"Outdoor fabric",sw6p:"Made for outdoors: stands up to sun, wind and rain.",li:"Lets light through",
 kit1:"Your sample case:",kit2:"of 3",kitb:"Request a sample visit",
-k6:"Step 3 · Philip fits",mo_h:"Plan it well and the job is half done – fit it well and it’s done right.",mo_p:"The most beautiful curtain is no use if the track sticks, the blind hangs crooked or the pleated blind frame wobbles. Philip makes sure everything is fitted just right.",
+k6:"Philip fits",mo_h:"Plan it well and the job is half done – fit it well and it’s done right.",mo_p:"The most beautiful curtain is no use if the track sticks, the blind hangs crooked or the pleated blind frame wobbles. Philip makes sure everything is fitted just right.",
 m1h:"Measuring",m1p:"We come to you, take measurements, check the wall or ceiling and agree how everything will be mounted.",m2h:"Preparation",m2p:"We bring everything: plugs, screws, brackets and tools. You don’t need to buy anything.",
 m3h:"Fitting",m3p:"Clean, quick and quiet. We cover floors and furniture first.",m4h:"Handover",m4p:"You test everything, we explain how it works and take the packaging away.",
 t1h:"Dust extraction",t1p:"Right at the drill – no dust on your furniture.",t2h:"Laser level",t2p:"Exact alignment to the millimetre.",
@@ -717,9 +721,9 @@ ml_h:"What we fit",ml1:"Curtain tracks – ceiling, wall and recess",ml2:"Roman 
 k8:"Contact",ko_h:"Tell us about your window.",ko_p:"Olena will get back to you to arrange an appointment – at your home or at our workroom.",
 fo1:"Name",fo2:"Phone",fo3:"Email",fo4:"Your message",fo5:"Which room, how many windows, what would you like?",fo6:"Send enquiry",
 i1:"Call us",i2:"Email us",i3:"You’ll receive a clear quote with no hidden costs.",
-go:"More on step 1 →",
-go2:"More on step 2 →",
-go3:"More on step 3 →",
+go:"More on planning →",
+go2:"More on what we make →",
+go3:"More on fitting →",
 of_p:"Nothing off the shelf: everything is made in-house, exactly to your measurements.",
 offn:"For outdoor spaces we always recommend weather-resistant outdoor curtains.",
 fo7:"Your enquiry opens in your email program.",
@@ -739,13 +743,13 @@ k1:"Всё в одних руках",fl_h:"Ваши шторы проходят 
 s2h:"<b>Мы</b> шьём",s2p:"Ваши шторы мы шьём сами – точно по вашим размерам.",
 s3h:"<b>Филипп</b> монтирует",s3p:"Ровно, тихо и надёжно. В конце вы всё проверяете сами, а упаковку мы забираем.",
 fl_n:"Никаких посредников: вам не придётся ничего объяснять дважды.",
-k2:"Этап 2 · Мы шьём",of_h:"Что мы шьём для ваших окон",c1h:"Шторы",c1p:"Плотные и блэкаут, от потолка до пола, «волной» или в складку.",
+k2:"Мы шьём",of_h:"Что мы шьём для ваших окон",c1h:"Шторы",c1p:"Плотные и блэкаут, от потолка до пола, «волной» или в складку.",
 c2h:"Тюль",c2p:"Лёгкие ткани, которые смягчают свет и днём защищают от взглядов.",c3h:"Римские шторы",c3p:"Элегантные и компактные – подходят и для больших окон.",
 c4h:"Плиссе",c4p:"Позволяют гибко регулировать свет и закрываться от взглядов; подходят и для нестандартных, и для мансардных окон.",c5h:"Карнизы и системы",c5p:"На потолок, на стену и в нишу – прямые или по форме эркера.",
 c6h:"Электропривод и умный дом",c6p:"Управление кнопкой, голосом или по таймеру – проводку тоже делаем мы.",c7h:"Уличные шторы",c7p:"Для перголы, беседки и террасы – тень и уединение на улице.",
 c8h:"Подушки и декор",c8p:"Подушки и декоративные ткани на заказ, сшитые в тон вашим шторам.",
-k3:"Этап 1 · Олена планирует",fi_h:"Какое решение подойдёт вашему окну?",fi_p:"Новостройка, ремонт или одно‑единственное окно – Олена подберёт решение под комнату, стиль и бюджет. Два клика – и видно, что подойдёт.",
-q1:"1 · Где окно?",q2:"2 · Что для вас важно?",r1:"Гостиная",r2:"Спальня и детская",r4:"Кухня и ванная",r5:"Мансардное окно",r6:"Эркер и панорамные окна",r7:"Терраса и пергола",
+k3:"Олена планирует",fi_h:"Какое решение подойдёт вашему окну?",fi_p:"Новостройка, ремонт или одно‑единственное окно – Олена подберёт решение под комнату, стиль и бюджет. Два клика – и видно, что подойдёт.",
+q1:"Где окно?",q2:"Что для вас важно?",r1:"Гостиная",r2:"Спальня и детская",r4:"Кухня и ванная",r5:"Мансардное окно",r6:"Эркер и панорамные окна",r7:"Терраса и пергола",
 w1:"Затемнение",w2:"Защита от взглядов днём",w3:"Мягкий свет",w4:"Управление кнопкой",rk:"Наша рекомендация",rcta:"Привезите образцы ко мне домой",
 k4:"Результат",pr_h:"Каждое окно особенное. Вот как это выглядит у наших клиентов.",
 p1h:"Спальня с эркером",p1p:"Три французских окна полукругом – одна непрерывная линия: шина повторяет изгиб эркера, шторы обрамляют каждое окно и днём пропускают много света.",p1t:"Изогнутая шина",
@@ -755,7 +759,7 @@ k5:"Олена привозит образцы",st_h:"Ткань лучше вы
 sw1:"Лён",sw1p:"Природная фактура, мягко пропускает свет.",sw2:"Вуаль",sw2p:"Лёгкая и прозрачная, днём скрывает от взглядов.",sw3:"Бархат",sw3p:"Тяжёлый и благородный, приглушает свет и звук.",
 sw4:"Хлопок",sw4p:"Матовый, универсальный, лёгкий в уходе.",sw5:"Блэкаут",sw5p:"Почти полностью затемняет комнату.",sw6:"Уличная ткань",sw6p:"Создана для улицы: не боится солнца, ветра и непогоды.",li:"Пропускает свет",
 kit1:"Ваш чемоданчик с образцами:",kit2:"из 3",kitb:"Заказать визит с образцами",
-k6:"Этап 3 · Филипп монтирует",mo_h:"Хорошо спланировать – уже полдела. Хорошо смонтировать – и дело сделано.",mo_p:"Даже самые красивые шторы не порадуют, если карниз заедает, рулонная штора висит криво или шатается рамка плиссе. Филипп следит, чтобы всё висело ровно и работало как надо.",
+k6:"Филипп монтирует",mo_h:"Хорошо спланировать – уже полдела. Хорошо смонтировать – и дело сделано.",mo_p:"Даже самые красивые шторы не порадуют, если карниз заедает, рулонная штора висит криво или шатается рамка плиссе. Филипп следит, чтобы всё висело ровно и работало как надо.",
 m1h:"Замер",m1p:"Приезжаем к вам, снимаем мерки, проверяем стены и потолок и решаем, как крепить.",m2h:"Подготовка",m2p:"Привозим всё с собой: дюбели, шурупы, кронштейны, инструмент. Вам ничего не нужно покупать.",
 m3h:"Монтаж",m3p:"Чисто, быстро и тихо. Полы и мебель накрываем.",m4h:"Сдача",m4p:"Вы всё проверяете, мы объясняем управление и вывозим упаковку.",
 t1h:"Пылесос при сверлении",t1p:"Прямо у сверла – никакой пыли на мебели.",t2h:"Лазерный уровень",t2p:"Точное выравнивание до миллиметра.",
@@ -765,9 +769,9 @@ ml_h:"Что мы монтируем",ml1:"Карнизы – на потоло�
 k8:"Контакты",ko_h:"Всё начинается с вас: расскажите о своём окне.",ko_p:"Олена свяжется с вами и договорится о встрече – у вас дома или у нас.",
 fo1:"Имя",fo2:"Телефон",fo3:"E-mail",fo4:"Ваше сообщение",fo5:"Какая комната, сколько окон, что бы вы хотели?",fo6:"Отправить запрос",
 i1:"Позвонить",i2:"Написать e-mail",i3:"Вы получите понятную смету – без скрытых расходов.",
-go:"Подробнее об этапе 1 →",
-go2:"Подробнее об этапе 2 →",
-go3:"Подробнее об этапе 3 →",
+go:"Подробнее о планировании →",
+go2:"Подробнее о пошиве →",
+go3:"Подробнее о монтаже →",
 of_p:"Ничего готового из магазина: всё шьётся у нас точно по вашим размерам.",
 offn:"Для улицы подходят только шторы из всепогодной ткани.",
 fo7:"Запрос откроется в вашей почтовой программе.",
@@ -787,13 +791,13 @@ k1:"Усе в одних руках",fl_h:"Ваші штори проходят�
 s2h:"<b>Ми</b> шиємо",s2p:"Ми шиємо ваші штори самі – точно за вашими розмірами, без посередників і без компромісів.",
 s3h:"<b>Філіп</b> монтує",s3p:"Рівно, тихо й надійно. Наприкінці ви все перевіряєте самі, а пакування ми забираємо.",
 fl_n:"Без посередників і без передавання з рук у руки: нічого не доводиться пояснювати двічі.",
-k2:"Етап 2 · Ми шиємо",of_h:"Що ми шиємо для ваших вікон",c1h:"Штори",c1p:"Від щільних тканин до блекауту, від підлоги до стелі, «хвилею» або в складку.",
+k2:"Ми шиємо",of_h:"Що ми шиємо для ваших вікон",c1h:"Штори",c1p:"Від щільних тканин до блекауту, від підлоги до стелі, «хвилею» або в складку.",
 c2h:"Тюль",c2p:"Легкі тканини, що пом’якшують світло й удень захищають від поглядів.",c3h:"Римські штори",c3p:"Елегантні й компактні – навіть для великих вікон.",
 c4h:"Плісе",c4p:"Гнучко регулюють світло й захист від поглядів, підходять для нестандартних і мансардних вікон.",c5h:"Карнизи та системи",c5p:"На стелю, на стіну й у нішу – прямі або за формою еркера.",
 c6h:"Електропривід і розумний дім",c6p:"Кнопкою, голосом або за таймером – з прокладанням проводки.",c7h:"Вуличні штори",c7p:"Для перголи, альтанки й тераси – тінь і усамітнення просто неба.",
 c8h:"Подушки й декор",c8p:"Подушки й декоративні тканини на замовлення, пошиті в тон вашим шторам.",
-k3:"Етап 1 · Олена планує",fi_h:"Яке рішення підійде вашому вікну?",fi_p:"Новобудова, ремонт чи одне‑єдине вікно – Олена підбере рішення під кімнату, стиль і бюджет. Два кліки – і ви побачите, яке рішення підійде.",
-q1:"1 · Де вікно?",q2:"2 · Що для вас важливо?",r1:"Вітальня",r2:"Спальня й дитяча",r4:"Кухня й ванна",r5:"Мансардне вікно",r6:"Еркер і панорамні вікна",r7:"Тераса й пергола",
+k3:"Олена планує",fi_h:"Яке рішення підійде вашому вікну?",fi_p:"Новобудова, ремонт чи одне‑єдине вікно – Олена підбере рішення під кімнату, стиль і бюджет. Два кліки – і ви побачите, яке рішення підійде.",
+q1:"Де вікно?",q2:"Що для вас важливо?",r1:"Вітальня",r2:"Спальня й дитяча",r4:"Кухня й ванна",r5:"Мансардне вікно",r6:"Еркер і панорамні вікна",r7:"Тераса й пергола",
 w1:"Затемнення",w2:"Захист від поглядів удень",w3:"М’яке світло",w4:"Керування кнопкою",rk:"Наша рекомендація",rcta:"Привезіть зразки до мене додому",
 k4:"Результат",pr_h:"Кожне вікно особливе. Ось як це виглядає в наших клієнтів.",
 p1h:"Спальня з еркером",p1p:"Три французькі вікна півколом – одна безперервна лінія: шина повторює еркер, штори обрамлюють кожне вікно й удень пропускають багато світла.",p1t:"Вигнута шина",
@@ -803,7 +807,7 @@ k5:"Олена привозить зразки",st_h:"Тканину обира�
 sw1:"Льон",sw1p:"Природна фактура, м’яко пропускає світло.",sw2:"Вуаль",sw2p:"Легка й прозора, удень ховає від поглядів.",sw3:"Оксамит",sw3p:"Важкий і шляхетний, додає кімнаті затишку.",
 sw4:"Бавовна",sw4p:"Матова, універсальна, невибаглива в догляді.",sw5:"Блекаут",sw5p:"Майже повністю затемнює кімнату.",sw6:"Вулична тканина",sw6p:"Створена для вулиці: сонце, вітер і негода.",li:"Пропускає світло",
 kit1:"Ваша валізка зі зразками:",kit2:"з 3",kitb:"Замовити візит зі зразками",
-k6:"Етап 3 · Філіп монтує",mo_h:"Добре сплановано – вже наполовину змонтовано.",mo_p:"Найгарніші штори не тішать, якщо карниз заїдає, рулонна штора висить криво або хитається рамка плісе. Філіп стежить, щоб усе трималося рівно й працювало бездоганно.",
+k6:"Філіп монтує",mo_h:"Добре сплановано – вже наполовину змонтовано.",mo_p:"Найгарніші штори не тішать, якщо карниз заїдає, рулонна штора висить криво або хитається рамка плісе. Філіп стежить, щоб усе трималося рівно й працювало бездоганно.",
 m1h:"Замір",m1p:"Приїжджаємо до вас, знімаємо мірки, перевіряємо стіну чи стелю й вирішуємо, як кріпити.",m2h:"Підготовка",m2p:"Привозимо все із собою: дюбелі, шурупи, кронштейни, інструмент. Вам нічого не треба купувати.",
 m3h:"Монтаж",m3p:"Чисто, швидко й тихо. Підлога й меблі захищені.",m4h:"Приймання роботи",m4p:"Ви все перевіряєте, ми пояснюємо керування й вивозимо пакування.",
 t1h:"Пилосос під час свердління",t1p:"Просто біля свердла – жодного пилу на меблях.",t2h:"Лазерний рівень",t2p:"Точне вирівнювання до міліметра.",
@@ -813,9 +817,9 @@ ml_h:"Що ми монтуємо",ml1:"Карнизи – на стелю, на 
 k8:"Контакти",ko_h:"Усе починається з вас: розкажіть про своє вікно.",ko_p:"Олена зв’яжеться з вами й домовиться про зустріч – у вас удома або в нас.",
 fo1:"Ім’я",fo2:"Телефон",fo3:"E-mail",fo4:"Ваше повідомлення",fo5:"Яка кімната, скільки вікон, чого б ви хотіли?",fo6:"Надіслати запит",
 i1:"Зателефонувати",i2:"Написати листа",i3:"Ви отримаєте зрозумілий кошторис – без прихованих витрат.",
-go:"Детальніше про етап 1 →",
-go2:"Детальніше про етап 2 →",
-go3:"Детальніше про етап 3 →",
+go:"Детальніше про планування →",
+go2:"Детальніше про пошиття →",
+go3:"Детальніше про монтаж →",
 of_p:"Нічого готового з магазину: усе шиється в нас точно за вашими розмірами.",
 offn:"Для вулиці ми завжди радимо вуличні штори.",
 fo7:"Запит відкриється у вашій поштовій програмі.",
