@@ -70,6 +70,12 @@ body{position:relative}
 .mk-hinweis{position:fixed;left:0;right:0;top:0;z-index:45;display:flex;align-items:center;justify-content:center;padding:7px 16px;padding-top:calc(7px + env(safe-area-inset-top));text-align:center;font:500 12.5px/1.35 var(--text);letter-spacing:.02em;color:rgba(247,241,231,.92);background:#26303a;border-bottom:1px solid rgba(227,179,162,.4);transition:transform .5s cubic-bezier(.22,.61,.36,1)}
 .mk-hinweis span::before{content:"";display:inline-block;width:6px;height:6px;margin:0 9px 1px 0;border-radius:50%;background:var(--gold-l);vertical-align:middle}
 .mk-hinweis.weg{transform:translateY(-100%)}
+/* 05.12: alles reagiert beim Darueberfahren, am Telefon beim Tippen */
+.fbild img,.zimmer figure img{transition:transform .5s cubic-bezier(.22,.61,.36,1)}
+.pos,.zeiten li{transition:background .2s ease,transform .2s ease,border-color .2s ease}
+@media (hover:hover){.fbild:hover img,.zimmer figure:hover img{transform:scale(1.04)}.pos:hover{background:rgba(227,179,162,.1)}.zeiten li:hover{transform:translateX(3px)}.ph-adr:hover{color:var(--tinte)}}
+@media (hover:none){.stunde:active,.fk:active,.pk:active,.pk-vorn:active,.pk-hinten:active{transform:translateY(-3px)}.knopf:active,.rt:active,.tage button:active,.seiten button:active,.weiter button:active,.pfeil:active{box-shadow:0 0 0 4px rgba(227,179,162,.3)}.pos:active,.weg li:active,.bar-liste li:active,.zeiten li:active{background:rgba(227,179,162,.12)}.fbild:active img,.zimmer figure:active img,.detail:active img,.mini button:active img,.weg .see:active img{transform:scale(1.04)}}
+
 .kopf{transition:background-color .35s,color .35s,box-shadow .35s,transform .5s cubic-bezier(.22,.61,.36,1)}
 /* Kopf */
 .kopf{position:fixed;inset:0 0 auto;z-index:40;height:calc(var(--hh) + env(safe-area-inset-top));padding:env(safe-area-inset-top) 16px 0;display:flex;align-items:center;gap:12px;color:var(--creme);transition:background-color .35s,color .35s,box-shadow .35s}
@@ -920,5 +926,10 @@ setz();W.addEventListener('load',setz);W.addEventListener('resize',setz);if(D.fo
 const mass=()=>{on=innerWidth>=900;if(!on){z.style.translate='';g.style.paddingBottom='';return}sh=Math.max(0,Math.round(r.offsetTop-z.offsetTop));const res=Math.max(0,z.offsetHeight+sh-L.offsetHeight)+'px';if(g.style.paddingBottom!==res){g.style.paddingBottom=res;dispatchEvent(new Event('resize'))}lauf()};
 const lauf=()=>{q=0;if(!on)return;const hh=(k?k.getBoundingClientRect().bottom:0)+18;const gt=g.getBoundingClientRect().top;sh=Math.max(0,Math.round(r.offsetTop-z.offsetTop));const past=hh-gt;const ty=Math.max(0,Math.min(sh,past));z.style.translate='0 '+ty+'px'};
 addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(lauf)},{passive:true});addEventListener('resize',mass);addEventListener('load',mass);new ResizeObserver(mass).observe(z);mass()})()</script>
+<script>/* 05.12: neuer Satz nicht mit 1-2 Woertern am Zeilenende: die ersten drei Woerter eines Satzes zusammenhalten */
+(()=>{const RE=/([.!?…]["»“)]?\s+)(\S+) (\S+) (?=\S)/g,NB='\u00a0';
+function fix(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&!n.parentElement.closest('script,style,textarea,input')?1:2});const a=[];let n;while(n=w.nextNode())a.push(n);for(const t of a){const v=t.nodeValue;if(!/[.!?…]/.test(v))continue;const nv=v.replace(RE,(m,p,x,y)=>p+x+NB+y+NB);if(nv!==v)t.nodeValue=nv}}
+const go=()=>fix(document.body);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+new MutationObserver(ms=>{for(const m of ms)for(const nd of m.addedNodes){if(nd.nodeType===1)fix(nd)}}).observe(document.body,{childList:true,subtree:true})})()</script>
 </body>
 </html>
