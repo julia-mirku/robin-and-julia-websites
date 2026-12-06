@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" translate="no">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Naomi Derma: Dermokosmetologie in Zürich</title>
 <meta name="description" content="Tetiana Shevchuk, Dermokosmetologin in Zürich: Akne, Rosazea, Couperose, Pigmentflecken, Peelings und Gesichtsmassage. Hautqualität ohne Injektionen.">
@@ -123,7 +124,8 @@ section{position:relative}
 .sec{padding-block:var(--section-gap)}
 .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap-columns);align-items:end;margin-bottom:var(--space-2xl)}
 h2{font-size:var(--text-section);line-height:1.08}
-.lead{font-size:var(--text-lead);color:var(--color-ink-2);max-width:36em;font-family:"Raleway",var(--font-body);font-variant-numeric:lining-nums}
+.lead{font-size:var(--text-lead);color:var(--color-ink-2);max-width:36em}
+.result-txt .lead{font-family:"Raleway",var(--font-body);font-variant-numeric:lining-nums}
 
 /* treatments over gel scene */
 .finder{padding-block:var(--space-3xl) var(--space-2xl);isolation:isolate}
@@ -583,6 +585,9 @@ main>section+section{margin-top:-1px}
 .book-grid[data-kv^="a"] .addr{grid-column:2;grid-row:3}
 @media (max-width:900px){.book-grid[data-kv^="a"] .panel{display:flex}.book-grid[data-kv^="a"] .kv-strip{order:1}.book-grid[data-kv^="a"] .addr{order:2}.book-grid[data-kv^="a"] .kv-strip{min-height:0;aspect-ratio:16/9}}
 @media (max-width:640px){.kv-strip .kv-card{left:10px;right:10px;bottom:10px;flex-direction:row;align-items:center}.kv-strip .kv-card b{font-size:1.05rem}.kv-strip .kv-card{padding:8px 8px 8px 14px;gap:10px}.kv-strip .kv-card span{font-size:12.5px;line-height:1.35}.kv-dot{display:none}.kv-walk{display:block}.kv-ki{font-size:11px;left:10px;top:10px}.kv-strip .kv-route{align-self:center;padding:0 14px}.book-grid[data-kv^="a"] .kv-strip{aspect-ratio:4/3}}
+/* v3.26: mic hover ring */
+.talks svg{box-sizing:content-box;padding:5px;margin:-5px;border-radius:50%;box-shadow:0 0 0 0 transparent;transition:box-shadow .35s ease,background-color .35s ease}
+.talks:hover svg{box-shadow:0 0 0 1.5px currentColor}
 /* v3.8: water photo darkens smoothly into deep green, footer lies on it (no flat band) */
 footer{position:relative;z-index:3;background:transparent;margin-top:calc(-1 * var(--fh,0px))}
 @media (max-width:640px){html body{padding-bottom:0}html footer{padding-bottom:calc(var(--space-lg) + 80px)}}
