@@ -534,6 +534,8 @@ main>section+section{margin-top:-1px}
 @media (hover:none) and (pointer:coarse){.tex::after,.finder::after,.book::after,.about::after{background-attachment:scroll!important;background-position:0 var(--ty,0px)!important}}
 /* v3.12: heading of «Was braucht Ihre Haut gerade?» ~half a centimetre lower, onto the light part */
 .finder>.wrap>.head{margin-top:24px}
+/* v3.17: header hides on scroll down, returns on any scroll up */
+.top{transition:transform .5s var(--ease-out)}html .top.hide{transform:translateY(-100%)}
 /* v3.8: water photo darkens smoothly into deep green, footer lies on it (no flat band) */
 footer{position:relative;z-index:3;background:transparent;margin-top:calc(-1 * var(--fh,0px))}
 @media (max-width:640px){html body{padding-bottom:0}html footer{padding-bottom:calc(var(--space-lg) + 80px)}}
@@ -1040,6 +1042,8 @@ PH.addEventListener('change',render);
 {const F=document.querySelector('footer');if(F){const set=()=>document.documentElement.style.setProperty('--fh',F.offsetHeight+'px');set();if('ResizeObserver' in window)new ResizeObserver(set).observe(F);addEventListener('resize',set)}}
 /* v3.11: on touch screens (no fixed backgrounds) keep the texture tile continuous across blocks */
 {if(matchMedia('(hover:none) and (pointer:coarse)').matches){const els=[...document.querySelectorAll('.tex,.finder,.book,.about')];const al=()=>els.forEach(e=>{const y=Math.round(e.getBoundingClientRect().top+scrollY);e.style.setProperty('--ty',(-(y%640))+'px')});al();addEventListener('load',al);addEventListener('resize',al);if('ResizeObserver' in window)new ResizeObserver(al).observe(document.body)}}
+/* header: hide on scroll down, show on any scroll up (passive, scrolling itself untouched) */
+{const T=$('.top'),D=$('.draft');if(T){let ly=scrollY;addEventListener('scroll',()=>{const y=scrollY,m=document.querySelector('.menu[open]');if(y<ly||m||y<=(D?D.offsetHeight:0)+T.offsetHeight)T.classList.remove('hide');else if(y>ly)T.classList.add('hide');ly=y},{passive:true})}}
 </script>
 
 </body>
