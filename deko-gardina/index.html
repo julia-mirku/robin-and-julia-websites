@@ -43,9 +43,6 @@ section{padding:80px 0}
 .btn-line{border:1.5px solid var(--ink);color:var(--ink)}
 .btn-line:hover{background:var(--ink);color:#fff;transform:translateY(-2px)}
 
-/* Entwurf-Leiste */
-.draft{background:var(--ink);color:#E3E8EB;font-size:13px;text-align:center;padding:6px 16px;line-height:1.35;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center}
-.draft>span.d2w{margin-left:.3em}
 .jr-link{color:inherit;text-decoration:none}
 
 /* Kopf */
@@ -322,6 +319,9 @@ footer .legal>div{display:none;margin-top:26px;padding-top:20px;border-top:1px s
 footer .legal>div:target{display:block}
 footer .legal h3{color:var(--ink);font-size:18px;margin-bottom:6px}
 footer .legal a{color:var(--brass-d)}
+footer .jrc{order:9;flex-basis:100%;text-align:center;font-size:12px;line-height:1.3;padding:0 0 4px}
+footer .jrc a{color:var(--ink2);text-decoration:underline;text-decoration-color:rgba(200,100,59,.45);text-underline-offset:3px;border-radius:4px;transition:color .25s ease,text-decoration-color .25s ease}
+footer .jrc a:hover{color:var(--ink);text-decoration-color:var(--pop)}
 footer .flangs button{color:var(--mute);min-height:36px;padding:2px 8px;font-size:13px;transition:color .2s}
 footer .flangs button:hover,footer .flangs button.on{color:var(--ink)}
 @media (max-width:1180px){footer{font-size:12px}footer .wrap{gap:4px 10px}footer .flangs button{padding:2px 4px;font-size:12px}}
@@ -394,7 +394,6 @@ footer .flangs button:hover,footer .flangs button.on{color:var(--ink)}
   .nlangs button{min-width:48px;min-height:48px;border:1.5px solid transparent;border-radius:3px;font-weight:600;font-size:15px;color:var(--mute)}
   .nlangs button.on{color:var(--ink);background:transparent;border-color:var(--pop)}
   .lname{font-size:18px}
-  .draft .d2w{display:none}
   .hero{min-height:auto;max-height:none;flex-direction:column;align-items:stretch;background:transparent}
   .hero>img{position:relative;height:40svh;min-height:250px}
   .drape{height:40svh;min-height:250px;bottom:auto}
@@ -440,7 +439,6 @@ footer .flangs button:hover,footer .flangs button.on{color:var(--ink)}
 <script defer src="/shared/umami-events.js"></script>
 </head>
 <body>
-<div class="draft" id="draft" onclick="if(!event.target.closest('a'))window.open('https://webstudio-mirku.ch/','_blank','noopener')"><span data-t="draft1">Website-Entwurf von</span>&nbsp;<b><a class="jr-link" href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b><span class="d2w">·&nbsp;<span data-t="draft2">nur zur Ansicht.</span></span></div>
 
 <header class="top" id="top">
   <div class="wrap">
@@ -658,6 +656,7 @@ footer .flangs button:hover,footer .flangs button.on{color:var(--ink)}
     <img src="img/logo.png" alt="Deko Gardina" width="344" height="216">
     <span>© 2026 Deko Gardina GmbH · Schorenstrasse&nbsp;13, 8603&nbsp;Schwerzenbach</span>
     <span class="flegal"><a href="#impressum" data-t="lg1">Impressum</a> · <a href="#datenschutz" data-t="lg2">Datenschutz</a></span>
+    <span class="jrc"><span data-t="cr1">Website von</span> <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener" data-t="cr2">Besuchen Sie unsere Website</a></span>
     <span class="flangs" id="flangs"><button data-l="de">Deutsch</button><button data-l="uk">Українська</button><button data-l="ru">Русский</button><button data-l="en">English</button></span>
   </div>
   <div class="wrap legal">
@@ -669,7 +668,7 @@ footer .flangs button:hover,footer .flangs button.on{color:var(--ink)}
 <script>
 const T={
 en:{hnote:"Advice in your home or at our workroom · A clear quote with no hidden costs",mq:"Fitting you can see – and fitting you don’t notice, because it simply works.",who_h:"Who we work for",who1:"Private clients",who2:"Architects &amp; interior designers",who3:"Commercial &amp; contract projects",who_p:"From a single living-room window to fitting out an entire office.",mapst:"station",
-draft1:"Website draft by",draft2:"for preview only.",n1:"Planning",n2:"What we make",n3:"Projects",n5:"Fitting",n6:"Contact",
+cr1:"Website by",cr2:"Visit our website",n1:"Planning",n2:"What we make",n3:"Projects",n5:"Fitting",n6:"Contact",
 p3h:"Living room",p3p:"Floor-to-ceiling wave curtains on a ceiling track.",p3t:"Ceiling track",htag:"Project: living room · wave curtains on a ceiling track",heye:"Made-to-measure curtains, pleated and Roman blinds",
 h1:"From the first fabric sample to the last screw – <em>one team, one thread</em>",
 hp:"Olena visits you at home, gives advice and plans every window. We sew everything in-house, and Philip does the fitting. No middlemen, no off-the-shelf curtains.",
@@ -717,7 +716,7 @@ lg1:"Legal notice",
 lg2:"Privacy",
 ds_p:"We use your details only to answer your enquiry and do not pass them on. Google Maps opens only after you click."},
 ru:{hnote:"Консультация у вас дома или у нас · Понятная смета без скрытых расходов",mq:"Монтаж, который видно, – и который не замечаешь, потому что всё просто работает.",who_h:"Для кого",who1:"Частные клиенты",who2:"Архитекторы и дизайнеры интерьера",who3:"Коммерческие и корпоративные проекты",who_p:"От одного окна в гостиной до оснащения целого офиса.",mapst:"станция",
-draft1:"Проект сайта от",draft2:"только для просмотра.",n1:"Планирование",n2:"Пошив",n3:"Проекты",n5:"Монтаж",n6:"Контакты",
+cr1:"Сайт сделали",cr2:"Посетите наш сайт",n1:"Планирование",n2:"Пошив",n3:"Проекты",n5:"Монтаж",n6:"Контакты",
 p3h:"Гостиная",p3p:"Шторы «волной» от потолка до пола на потолочной шине.",p3t:"Потолочная шина",htag:"Проект: гостиная · шторы «волной» на потолочной шине",heye:"Шторы, плиссе и римские шторы на заказ",
 h1:"От первого образца ткани до последнего шурупа – <em>всё делает одна команда</em>",
 hp:"Олена приедет к вам домой на консультацию и продумает каждое окно. Шьём сами, монтирует Филипп. Без посредников и без готовых штор из магазина.",
@@ -765,7 +764,7 @@ lg1:"Правовая информация",
 lg2:"Защита данных",
 ds_p:"Ваши данные мы используем только для ответа на запрос и никому не передаём. Google Maps открывается только после вашего клика."},
 uk:{hnote:"Консультація у вас удома або в нас · Зрозумілий кошторис без прихованих витрат",mq:"Монтаж, який видно, – і який не помічаєш, бо все просто працює.",who_h:"Для кого",who1:"Приватні клієнти",who2:"Архітектори й дизайнери інтер’єру",who3:"Комерційні та корпоративні проєкти",who_p:"Від одного вікна у вітальні до оснащення цілого офісу.",mapst:"станція",
-draft1:"Макет сайту від",draft2:"лише для перегляду.",n1:"Планування",n2:"Пошиття",n3:"Проєкти",n5:"Монтаж",n6:"Контакти",
+cr1:"Сайт зробили",cr2:"Відвідайте наш сайт",n1:"Планування",n2:"Пошиття",n3:"Проєкти",n5:"Монтаж",n6:"Контакти",
 p3h:"Вітальня",p3p:"Штори «хвилею» від підлоги до стелі на стельовій шині.",p3t:"Стельова шина",htag:"Проєкт: вітальня · штори «хвилею» на стельовій шині",heye:"Штори, плісе та римські штори на замовлення",
 h1:"Від першого зразка тканини до останнього шурупа – <em>одна команда, від початку до кінця</em>",
 hp:"Олена приїде до вас додому на консультацію й продумає кожне вікно. Шиємо самі, монтує Філіп. Без посередників і без готових штор із магазину.",
@@ -864,7 +863,7 @@ function setLang(l){
   renderResult(false); renderKit(); glueAll(); fitResult(); sbAll();
 }
 /* keine einzelnen Wörter am Zeilenende/-anfang */
-const GLUE='h1,h2,h3,p,li,small,.tool span,.info span,.offn,.thx span,.hero-tag,.draft span,.flegal a';
+const GLUE='h1,h2,h3,p,li,small,.tool span,.info span,.offn,.thx span,.hero-tag,.jrc,.flegal a';
 function glue(el){
   const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n,last=null;
   while(n=w.nextNode()){let t=n.textContent;
