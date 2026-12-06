@@ -48,10 +48,6 @@ html:not(.ru) .ru{display:none!important}
 html:not(.uk) .uk{display:none!important}
 html.en .de,html.ru .de,html.uk .de{display:none!important}
 
-/* draft band */
-.band{background:var(--ink);color:var(--on-dark);font-size:14px;line-height:1.45;padding:9px 24px;text-align:center}
-.band b{color:#fff;font-weight:600}
-.band a{color:#fff;text-decoration-color:var(--mark)}
 
 /* header */
 .hdr{position:sticky;top:0;z-index:50;background:rgba(240,244,243,.94);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--rule);transition:transform .45s var(--ease)}
@@ -333,9 +329,8 @@ dialog iframe{width:100%;height:calc(100% - 44px);border:0;display:block}
 .cblock > div:hover b,.cblock > div.is-tap b,footer .wrap > div:hover b,footer .wrap > div.is-tap b{color:var(--accent-hi)}
 .hero-facts > div:hover strong,.hero-facts > div.is-tap strong{color:var(--accent-hi)}
 blockquote:hover,blockquote.is-tap{border-left-color:var(--accent-hi)}
-footer a,.band a,.linkbtn{transition:text-decoration-color .2s,color .2s}
+footer a,.linkbtn{transition:text-decoration-color .2s,color .2s}
 footer a:hover,.linkbtn:hover{text-decoration-color:var(--ink);color:var(--accent-hi)}
-.band a:hover{text-decoration-color:#fff}
 .mbar a{transition:background-color .2s,color .2s}
 .mbar a:hover,.mbar a:active{background:var(--paper-2)}
 .mbar a:first-child:hover,.mbar a:first-child:active{background:var(--accent-hi)}
@@ -464,9 +459,6 @@ p,li,blockquote,.lead,.geb-q,.head p,.fact p,.route p{text-wrap:pretty}
   .geb-list li{padding:14px 16px}
   .legal-dlg{padding:22px 18px}
   body{font-size:16.5px}
-  .band{padding:8px 16px;font-size:14px}
-  .band a{display:inline-block;padding:6px 0}
-  .band .long{display:none}
   .hdr .wrap{gap:8px;min-height:62px}
   .mark b{font-size:.98rem}
   .mark span{display:none}
@@ -655,17 +647,16 @@ footer .fm::after{content:"";display:block;width:44px;height:1px;background:var(
 /* v26: address pin as a drop, like Naomi (Julia 06.12) */
 .m-pin path{fill:var(--accent);stroke:#fff;stroke-width:1.7;stroke-linejoin:round}
 .m-pin circle{fill:#fff}
+/* v28: our credit line in the footer, top band removed (Julia 06.12) */
+footer .legal .mk a{display:inline;min-height:0;text-decoration:underline;text-underline-offset:3px}
+footer .legal .mk{line-height:1.6;padding:12px 0}
+footer .legal .mk-dot{margin:0 .5em}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
 </head>
 <body>
 
-<div class="band" id="band">
-  <span class="de"><b>Website-Entwurf</b> von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a><span class="long">, nur zur Ansicht: einige Links und Funktionen sind noch nicht aktiv.<br>Gefällt Ihnen der Entwurf?<br>Auf Wunsch schalten wir ihn unter Ihrer bestehenden Adresse auf – der Link bleibt gleich, nur das Aussehen ändert sich.</span></span>
-  <span class="en"><b>Website draft</b> by <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a><span class="long">, for viewing only: some links and features are not active yet.<br>Like the draft?<br>We can put it live on your existing domain – your web address stays the same, only the look changes.</span></span>
-  <span class="ru"><b>Образец сайта</b> от <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a><span class="long">, только для просмотра: некоторые ссылки и функции ещё не работают.<br>Нравится образец?<br>По желанию перенесём его на ваш нынешний адрес — ссылка останется прежней, изменится только внешний вид.</span></span><span class="uk"><b>Зразок сайту</b> від <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a><span class="long">, лише для перегляду: деякі посилання та функції ще не працюють.<br>Подобається зразок?<br>За бажанням перенесемо його на вашу нинішню адресу — посилання залишиться тим самим, зміниться лише вигляд.</span></span>
-</div>
 
 <header class="hdr" id="hdr">
   <div class="wrap">
@@ -1035,7 +1026,7 @@ footer .fm::after{content:"";display:block;width:44px;height:1px;background:var(
     <div class="legal">
       <button type="button" class="linkbtn" data-legal="imp"><span class="de">Impressum</span><span class="en">Legal notice</span><span class="ru">Выходные данные</span><span class="uk">Вихідні дані</span></button>
       <button type="button" class="linkbtn" data-legal="ds"><span class="de">Datenschutz</span><span class="en">Privacy</span><span class="ru">Защита данных</span><span class="uk">Захист даних</span></button>
-      <span><span class="de">Entwurf: </span><span class="en">Draft: </span><span class="ru">Образец: </span><span class="uk">Зразок: </span><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></span>
+      <span class="mk"><span class="de">Website von </span><span class="en">Website by </span><span class="ru">Сайт сделали </span><span class="uk">Сайт зробили </span><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a><span class="mk-dot" aria-hidden="true">·</span><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener"><span class="de">Besuchen Sie unsere Website</span><span class="en">Visit our website</span><span class="ru">Посетите наш сайт</span><span class="uk">Відвідайте наш сайт</span></a></span>
     </div>
   </div>
 </footer>
