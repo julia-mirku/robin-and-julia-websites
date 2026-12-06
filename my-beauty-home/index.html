@@ -34,10 +34,6 @@ html[data-lang="de"] [data-l="en"],html[data-lang="en"] [data-l="de"]{display:no
 ::selection{background:var(--plum);color:#fff}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
 
-/* Entwurf-Leiste */
-.draftbar{position:relative;z-index:80;padding:7px 16px;text-align:center;font:600 12.5px/1.35 var(--sans);letter-spacing:.02em;color:var(--plum);background:#f1e4e6;cursor:pointer}
-.draftbar a{font-weight:700}
-.draftbar:hover{background:#ecdbdf}
 
 /* Header */
 .hdr{position:sticky;top:0;z-index:60;background:rgba(46,30,33,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:transform .55s cubic-bezier(.4,0,.2,1),border-color .3s,box-shadow .3s}
@@ -542,6 +538,9 @@ footer .wrap>div:last-child a{display:inline-block;padding:8px 4px}
 .imp[hidden]{display:none}
 .imp b{color:var(--plum-dd)}
 .imp a{display:inline!important;padding:0!important;text-decoration:underline}
+.fby{flex-basis:100%;margin-top:-10px;font-size:13px;line-height:1.5}
+footer .wrap>div.fby a{display:inline;padding:0;color:inherit;text-decoration:underline;text-underline-offset:2px;text-decoration-color:rgba(90,28,62,.35)}
+footer .wrap>div.fby a:hover{color:var(--plum);text-decoration-color:currentColor}
 
 .mbar{display:none}
 
@@ -612,7 +611,6 @@ footer{background:linear-gradient(180deg,transparent 0,rgba(243,233,235,.95) 90p
   :root{--hdr:64px}
   body{font-size:16px}
   .wrap{width:calc(100% - 32px)}
-  .draftbar{font-size:11.5px;padding:6px 10px}
   .hdr .btn{display:none}
   .logo small{display:none}
   .logo b{font-size:13px;letter-spacing:.18em}
@@ -712,11 +710,6 @@ footer{background:linear-gradient(180deg,transparent 0,rgba(243,233,235,.95) 90p
 <script defer src="/shared/umami-events.js"></script>
 </head>
 <body>
-
-<div class="draftbar" role="note" onclick="if(!event.target.closest('a'))window.open('https://webstudio-mirku.ch/','_blank','noopener')">
-  <span data-l="de">Website-Entwurf von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · nur zur Ansicht.</span>
-  <span data-l="en">Website draft by <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · preview only.</span>
-</div>
 
 <header class="hdr" id="hdr">
   <div class="wrap">
@@ -1045,6 +1038,7 @@ footer{background:linear-gradient(180deg,transparent 0,rgba(243,233,235,.95) 90p
     <div><a href="#impressum" id="impBtn" aria-expanded="false" aria-controls="impressum"><span data-l="de">Impressum</span><span data-l="en">Legal notice</span></a> · <a href="#datenschutz" id="dsBtn" aria-expanded="false" aria-controls="datenschutz"><span data-l="de">Datenschutz</span><span data-l="en">Privacy</span></a> · © 2026</div>
     <div class="imp" id="impressum" hidden><b>My Beauty Home GmbH</b><br>Wiesenbachstrasse&nbsp;9, 9030&nbsp;Abtwil<br><span data-l="de">Telefon</span><span data-l="en">Phone</span>: <a href="tel:+41713111818">071 311 18 18</a><br><span data-l="de">E-Mail</span><span data-l="en">Email</span>: <a href="mailto:info@mybeautyhome.ch">info@mybeautyhome.ch</a></div>
     <div class="imp" id="datenschutz" hidden><span data-l="de"><b>Datenschutz</b><br>Verantwortlich: My Beauty Home GmbH, Wiesenbachstrasse&nbsp;9, 9030&nbsp;Abtwil, <a href="mailto:info@mybeautyhome.ch">info@mybeautyhome.ch</a><br>Beim Besuch der Website werden technisch notwendige Zugriffsdaten (z.&nbsp;B. IP-Adresse, Zeitpunkt) verarbeitet. Schriften werden über Google Fonts geladen.<br>Wir setzen keine Cookies. Ihre Sprachwahl wird nur in Ihrem Browser gespeichert.<br>Anfragen per Formular, WhatsApp, E-Mail oder Telefon nutzen wir nur für Ihren Termin.<br>Für Google Maps, WhatsApp und Instagram gelten deren eigene Datenschutzbestimmungen.<br>Auskunft, Berichtigung oder Löschung Ihrer Daten: <a href="mailto:info@mybeautyhome.ch">info@mybeautyhome.ch</a></span><span data-l="en"><b>Privacy</b><br>Controller: My Beauty Home GmbH, Wiesenbachstrasse&nbsp;9, 9030&nbsp;Abtwil, <a href="mailto:info@mybeautyhome.ch">info@mybeautyhome.ch</a><br>When you visit this website, technically necessary access data (e.g. IP address, time) is processed. Fonts are loaded via Google Fonts.<br>We do not use cookies. Your language choice is only stored in your browser.<br>We use requests sent via the form, WhatsApp, email or phone only for your appointment.<br>Google Maps, WhatsApp and Instagram are subject to their own privacy policies.<br>Access, correction or deletion of your data: <a href="mailto:info@mybeautyhome.ch">info@mybeautyhome.ch</a></span></div>
+    <div class="fby"><span data-l="de">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></span><span data-l="en">Website by <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Visit our website</a></span></div>
   </div>
 </footer>
 
