@@ -802,8 +802,8 @@ header{background-color:#E6E9D2;background-image:linear-gradient(rgba(230,233,21
 <body>
 
 <div class="draft" id="draft">
-  <span data-l="de">Website-Entwurf von Julia &amp; Robin Mirku · nur zur Ansicht – einige Links und Funktionen sind noch nicht aktiv.</span>
-  <span data-l="en">Website draft by Julia &amp; Robin Mirku · preview only – some links and features are not active yet.</span><span data-l="ru">Черновик сайта от Julia &amp; Robin Mirku · только для просмотра — некоторые ссылки и функции пока не работают.</span>
+  <span data-l="de">Website-Entwurf von Julia &amp; Robin Mirku · nur zur Ansicht.</span>
+  <span data-l="en">Website draft by Julia &amp; Robin Mirku · preview only.</span><span data-l="ru">Черновик сайта от Julia &amp; Robin Mirku · только для просмотра.</span>
 </div>
 
 <header id="hd">
@@ -1425,13 +1425,14 @@ function fitHero(){
 }
 addEventListener('resize',fitHero);addEventListener('load',fitHero);document.fonts&&document.fonts.ready.then(fitHero);fitHero();
 /* ---------- HEADER / DRAFT BAR ---------- */
-const hd=document.getElementById('hd'),dr=document.getElementById('draft');let lastY=scrollY;
+const hd=document.getElementById('hd'),dr=document.getElementById('draft');let lastY=scrollY,downAcc=0;
 addEventListener('scroll',()=>{
   const y=scrollY;
   if(y>10)dr.classList.add('gone');
   hd.classList.toggle('scrolled',y>10);
-  if(y>lastY+6&&y>220&&!document.getElementById('mnav').classList.contains('on'))hd.classList.add('hide');
-  else if(y<lastY-6)hd.classList.remove('hide');
+  const d=y-lastY;
+  if(d>0){downAcc+=d;if(downAcc>6&&y>220&&!document.getElementById('mnav').classList.contains('on'))hd.classList.add('hide')}
+  else if(d<0){downAcc=0;hd.classList.remove('hide')}
   lastY=y;
 },{passive:true});
 const mn=document.getElementById('mnav');
