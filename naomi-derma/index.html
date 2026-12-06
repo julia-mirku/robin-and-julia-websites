@@ -9,7 +9,7 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,600&family=Golos+Text:wght@400;500;600;700&family=Raleway:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,600&family=Raleway:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/pflege.jpg" fetchpriority="high">
 <style>
 /* Hallmark · shape: river scene, then a skin finder, then the person · genre: editorial · theme: custom · job: book · idea: "A skin practice that sits on the Limmat, so the page is built from its water, stone and morning light" · vibe: "clear, cool, exact, caring, river light"
@@ -31,7 +31,7 @@
   --color-rule:oklch(29% .045 190 / .12);
   --color-river:#0A3F3D;--color-river-2:oklch(39% .058 190);--color-on-river:oklch(96% .012 185);--color-on-river-2:oklch(82% .03 185);
   --color-accent:#E8A181;--color-accent-2:oklch(72% .105 45);--color-accent-ink:#A85A3A;--color-focus:oklch(50% .12 40);
-  --font-display:"Cormorant Garamond",Georgia,serif;--font-body:"Golos Text",ui-sans-serif,system-ui,sans-serif;
+  --font-display:"Cormorant Garamond",Georgia,serif;--font-body:"Raleway",ui-sans-serif,system-ui,sans-serif;
   --radius-card:14px;--radius-ctl:10px;--radius-pill:999px;
   --shadow-card:0 1px 2px oklch(29% .045 190 / .06),0 8px 24px oklch(29% .045 190 / .08);
   --tracking-display:-.006em;--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.2 0 0 0 0 0.2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");--map-land:#eef3f1;--map-green:#d9e8dc;--map-water:#a9d3cf;--map-bld:#dfe7e5;--map-bld-line:#cbd8d5;--map-foot:#c9d6d3;--map-case:#c3d2cf;--map-road:#ffffff;--map-tram:#9fb6b2;--map-label:#4b6664;--map-river:#3f7f79;--map-small:#5f7775;--color-scrim:oklch(20% .04 190 / .55);--color-wa:oklch(93% .05 150);--header-h:68px;
@@ -39,7 +39,7 @@
 *,*::before,*::after{box-sizing:border-box}
 html,body{overflow-x:clip}
 html{scrollbar-color:var(--color-muted) var(--color-paper);scroll-padding-top:calc(var(--header-h) + 16px);scroll-behavior:smooth}
-body{margin:0;background:var(--color-paper) var(--grain);background-size:180px 180px;color:var(--color-ink);font-family:var(--font-body);font-size:var(--text-md);line-height:1.6;-webkit-font-smoothing:antialiased;caret-color:var(--color-accent-ink)}
+body{margin:0;background:var(--color-paper) var(--grain);background-size:180px 180px;color:var(--color-ink);font-family:var(--font-body);font-size:var(--text-md);line-height:1.6;-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums;caret-color:var(--color-accent-ink)}
 ::selection{background:var(--tint-7)}
 :focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
 a{color:inherit;text-underline-offset:.16em;text-decoration-thickness:1px}
@@ -139,7 +139,7 @@ h2{font-size:var(--text-section);line-height:1.08}
 .legend button{display:flex;align-items:center;gap:var(--space-2xs);min-height:44px;padding:var(--space-xs) var(--space-xs);font-size:var(--text-sm);border:0;background:transparent;border-radius:var(--radius-ctl);text-align:left;font-weight:500;cursor:pointer;transition:background-color var(--dur-short) var(--ease-out)}
 .legend button:hover{background:var(--color-paper-2)}
 .legend button.on{background:var(--color-river);color:var(--color-on-river)}
-.legend button span{font-size:var(--text-xs);font-variant-numeric:tabular-nums;color:var(--color-muted)}
+.legend button span{font-size:var(--text-xs);font-variant-numeric:lining-nums tabular-nums;color:var(--color-muted)}
 .legend button.on span{color:var(--color-on-river-2)}
 .note-row{display:flex;align-items:center;justify-content:space-between;gap:var(--space-md);flex-wrap:wrap;background:var(--color-card);border-radius:var(--radius-card);padding:var(--space-sm) 20px;box-shadow:var(--shadow-card)}
 .note-row .hint{font-size:var(--text-sm);color:var(--color-ink-2)}
@@ -161,14 +161,14 @@ h2{font-size:var(--text-section);line-height:1.08}
 .kur s{width:8px;height:8px;border-radius:50%;background:var(--color-river-2);opacity:.85}
 .card .foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:var(--space-xs)}
 .price{font-family:var(--font-display);font-weight:600;font-size:2.05rem;font-variant-numeric:tabular-nums;line-height:1}
-.price small{font-variant-numeric:tabular-nums;font-family:var(--font-body);font-size:var(--text-xs);color:var(--color-muted);margin-right:var(--space-xs);font-weight:600}
+.price small{font-variant-numeric:lining-nums tabular-nums;font-family:var(--font-body);font-size:var(--text-xs);color:var(--color-muted);margin-right:var(--space-xs);font-weight:600}
 .ask{border:0;background:var(--color-paper-2);border-radius:var(--radius-pill);min-height:44px;padding:0 var(--space-md);font-weight:600;font-size:var(--text-sm);cursor:pointer;transition:background-color var(--dur-short) var(--ease-out)}
 .ask:hover{background:var(--color-accent)}
 .plist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-2xs) 32px;background:var(--color-card);border-radius:var(--radius-card);box-shadow:var(--shadow-card);padding:var(--space-md) var(--space-lg)}
 .plist button{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:var(--space-sm);align-items:baseline;border:0;background:transparent;text-align:left;padding:var(--space-sm) 0;border-bottom:1px solid var(--color-rule);cursor:pointer}
 .plist button:hover b{color:var(--color-accent-ink)}
 .plist b{font-weight:500;font-size:var(--text-sm)}
-.plist em{font-style:normal;font-size:var(--text-xs);color:var(--color-muted);font-variant-numeric:tabular-nums}
+.plist em{font-style:normal;font-size:var(--text-xs);color:var(--color-muted);font-variant-numeric:lining-nums tabular-nums}
 .plist strong{font-family:var(--font-display);font-weight:600;font-size:1.2rem;font-variant-numeric:tabular-nums}
 
 /* result */
@@ -255,11 +255,11 @@ h2{font-size:var(--text-section);line-height:1.08}
 .call a{display:inline-block;padding:var(--space-xs) var(--space-2xs);font-weight:600;color:var(--color-accent-ink)}
 .direct svg{width:18px;height:18px;flex:none;margin-top:var(--space-3xs);color:var(--color-river-2)}
 .hours-h{display:flex;align-items:center;justify-content:space-between;gap:var(--space-sm);flex-wrap:wrap}
-.state{font-variant-numeric:tabular-nums;font-size:var(--text-sm);font-weight:600;color:var(--color-ink-2)}
+.state{font-variant-numeric:lining-nums tabular-nums;font-size:var(--text-sm);font-weight:600;color:var(--color-ink-2)}
 .state.open{color:var(--color-success,var(--tint-6))}
-table{font-variant-numeric:tabular-nums;width:100%;border-collapse:collapse;font-size:var(--text-sm)}
+table{font-variant-numeric:lining-nums tabular-nums;width:100%;border-collapse:collapse;font-size:var(--text-sm)}
 td{padding:var(--space-xs) 0;border-bottom:1px solid var(--color-rule)}
-td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+td:last-child{text-align:right;font-variant-numeric:lining-nums tabular-nums}
 tr.today td{font-weight:700}
 .addr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-xs)}
 .addr a{display:flex;flex-direction:column;gap:var(--space-3xs);text-decoration:none;font-size:var(--text-xs);color:var(--color-muted);background:var(--color-paper);border-radius:var(--radius-ctl);padding:var(--space-xs) var(--space-sm);transition:background-color var(--dur-short) var(--ease-out)}
