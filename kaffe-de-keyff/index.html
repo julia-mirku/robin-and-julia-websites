@@ -858,11 +858,6 @@ address .nm{color:var(--gold)}
 .foot nav a{color:var(--muted)}
 .foot nav a + a::before{content:"";width:5px;height:5px;margin:0 16px;background:var(--amber);transform:rotate(45deg);flex:none}
 
-/* ---------- Entwurf-Marke: schmaler Streifen ganz oben im Fluss der Seite, liegt nie über einem Knopf ---------- */
-.ribbon{
-  display:block;padding:4px 12px;background:var(--cream);color:#140e0a;text-align:center;
-  font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.5;
-}
 
 /* ---------- Bewegung (nur wenn erwünscht; ohne JS ist alles sichtbar) ---------- */
 @media (prefers-reduced-motion:no-preference){
@@ -1997,12 +1992,7 @@ span.bk-endx{cursor:default}
 /* Julia 01.12/02.12: Satz «auf Ihre bestehende Adresse» in der Leiste, auch am Telefon vollständig */
 @media (min-width:700px){.vw-n{max-width:640px!important}}
 </style>
-<style id="jr-entwurf">/* 04.12: Entwurf-Leiste wie auf den anderen Seiten */
-[data-jr]{cursor:pointer}
-.jr-link{color:inherit;font:inherit;text-decoration:none;cursor:pointer}
-.jr-link:hover,.jr-link:focus-visible{text-decoration:underline;text-underline-offset:2px}
-html body .ribbon.entwurf:not(#zz){font-family:var(--body);font-size:13px;font-weight:400;letter-spacing:0;text-transform:none;line-height:1.4;padding:6px 16px}
-html body .ribbon.entwurf:not(#zz) b{font-weight:700}
+<style id="jr-entwurf">
 html body .vw-n .vw-lang:not(#zz){display:none}
 </style>
 <script>document.documentElement.classList.add('tx1');try{localStorage.removeItem('keyff-tx')}catch(e){}</script>
@@ -2018,7 +2008,7 @@ html.tx1{background-color:#1E140E!important}
   html.tx1 .hero-photo .main{background-color:transparent!important;object-fit:cover!important;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 58%,rgba(0,0,0,.55) 78%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 58%,rgba(0,0,0,.55) 78%,transparent 100%)}
 }
 </style>
-</head>
+<style id="jr-fuss-css">/* 06.12 Julia: Fusszeile mit Link zu uns statt Entwurf-Leiste */.jr-fuss a{color:inherit!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:2px!important;border:0!important;background:none!important;box-shadow:none!important}.jr-fuss a{white-space:nowrap}.jr-fuss a:hover{opacity:.75}.jr-fuss-z{display:block;width:100%;flex-basis:100%;text-align:center;font-size:13px;line-height:1.5;padding:10px 16px 12px}</style></head>
 <body>
 <div class="vw-bar" role="region" aria-label="Variante wählen, nur im Entwurf sichtbar" lang="de">
 <span class="vw-l">Variante wählen</span>
@@ -2026,7 +2016,6 @@ html.tx1{background-color:#1E140E!important}
 <span class="vw-n">Zwei Varianten zur Wahl: Sie können eine wählen oder beide behalten – am Preis ändert das nichts. <span class="vw-lang">Gefällt Ihnen der Entwurf? Haben Sie schon eine Website, setzen wir ihn auf Wunsch auf Ihre bestehende Adresse – der Link bleibt gleich, nur das Aussehen ändert sich.</span></span>
 </div>
 
-<div class="ribbon entwurf" id="entwurf" role="note" lang="de" data-jr onclick="if(!event.target.closest('a'))window.open('https://webstudio-mirku.ch/','_blank','noopener')"><b>Website-Entwurf von <a class="jr-link" href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b> · nur zur Ansicht. Gefällt Ihnen der Entwurf? Haben Sie schon eine Website, setzen wir ihn auf Wunsch auf Ihre bestehende Adresse – der Link bleibt gleich, nur das Aussehen ändert&nbsp;sich.</div>
 
 <!-- Stern-Symbol für Bewertungen -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -3841,6 +3830,7 @@ html.tx1{background-color:#1E140E!important}
       <a href="datenschutz.html">Datenschutz</a>
     </nav>
   </div>
+  <div class="jr-fuss jr-fuss-z">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></div>
 </footer>
 
 
