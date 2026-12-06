@@ -366,7 +366,7 @@ h2 sup,h3 sup{font-size:.42em;vertical-align:.95em;line-height:0;margin-left:1px
 .etable td+td,.etable th+th{padding-left:14px}
 .etable td:first-child{text-align:left;font-weight:500;color:#5a4450;white-space:normal}
 .etable tr{transition:background .2s}
-.etable tbody tr:hover{background:rgba(242,223,224,.4)}
+.etable tbody tr:hover{background:#ecd5db;box-shadow:inset 0 1px 0 rgba(90,28,62,.28),inset 0 -1px 0 rgba(90,28,62,.28)}
 .etable small{display:block;color:var(--gold);font-weight:500;font-size:12px}
 
 
@@ -583,7 +583,7 @@ footer .wrap>div:last-child a{display:inline-block;padding:8px 4px}
 .map-s:hover{box-shadow:0 16px 34px -20px rgba(58,16,40,.35)}
 .mpin{transition:transform .3s}
 .map:hover .mcard rect{filter:drop-shadow(0 14px 24px rgba(58,16,40,.24))}
-@media (hover:none){.tcard:active,.pcard:active,.fact:active{transform:translateY(-3px)}.chip:active,.cbtn:active,.way li:active{background:var(--rose)}.plist li:active,.etable tbody tr:active{background:rgba(242,223,224,.4)}}
+@media (hover:none){.tcard:active,.pcard:active,.fact:active{transform:translateY(-3px)}.chip:active,.cbtn:active,.way li:active{background:var(--rose)}.plist li:active,.etable tbody tr:active{background:#ecd5db}}
 footer{background:linear-gradient(180deg,transparent 0,rgba(243,233,235,.95) 90px)}
 
 @media (max-width:1100px){
@@ -675,16 +675,28 @@ footer{background:linear-gradient(180deg,transparent 0,rgba(243,233,235,.95) 90p
 .video .snd .s-on,.video .snd.on .s-off{display:none}
 .video .snd.on .s-on{display:inline}
 .video .snd.on svg.s-on{display:block}
-/* Termin-Block: Fakturen 2, mittleres Pflaume */
-.book{background-color:#9a5c76;background-image:url(img/putz2_mbh.webp),radial-gradient(700px 500px at 0% 0%,rgba(255,255,255,.10),transparent 70%),radial-gradient(700px 500px at 100% 100%,rgba(58,16,40,.14),transparent 70%);background-size:1024px 1024px,auto,auto;background-blend-mode:normal,normal,normal}
-.book-r{background:rgba(58,16,40,.12)}
-.book-l p{color:#fbeef3}
-.book-c a{border-color:rgba(255,255,255,.32);background:rgba(255,255,255,.06)}
-.book-c small{color:#f3e1e8}
-.book-r label{color:#fbe9ef}
-.book-r select,.book-r input{border-color:rgba(255,255,255,.38);background:rgba(255,255,255,.12)}
-.book-r input::placeholder{color:#ecd7e0}
-.days button{border-color:rgba(255,255,255,.38)}
+/* Termin-Block: hell wie WhatsApp-Knopf (#ecd5db) + Faktur 2, Schrift dunkel */
+.book{background-color:#ecd5db;background-image:url(img/putz2_mbh.webp),radial-gradient(700px 500px at 0% 0%,rgba(255,255,255,.22),transparent 70%),radial-gradient(700px 500px at 100% 100%,rgba(90,28,62,.05),transparent 70%);background-size:1024px 1024px,auto,auto;color:var(--plum-dd);box-shadow:0 30px 60px -34px rgba(58,16,40,.35)}
+.book-r{background:rgba(90,28,62,.04);border-left:1px solid rgba(90,28,62,.12)}
+.book-l h3{color:var(--plum-dd)}
+.book-l h3 em{color:var(--plum)}
+.book-l p{color:#5a4450}
+.book-c a{color:var(--plum-dd);border-color:rgba(90,28,62,.22);background:rgba(255,253,252,.45)}
+.book-c a:hover{background:rgba(255,253,252,.8);border-color:var(--plum)}
+.book-c svg{color:var(--plum)}
+.book-c small{color:#6e5562}
+.book-r label{color:var(--plum)}
+.book-r select,.book-r input{color:var(--plum-dd);border-color:rgba(90,28,62,.3);background:rgba(255,253,252,.6)}
+.book-r select:hover,.book-r input:hover,.book-r select:focus,.book-r input:focus{border-color:var(--plum)}
+.book-r input::placeholder{color:#8a7480}
+.days button{color:var(--plum-dd);border-color:rgba(90,28,62,.3)}
+.days button:hover{border-color:var(--plum)}
+.days button[aria-pressed="true"]{background:var(--plum);border-color:var(--plum);color:#fff}
+.book #bWa{background:var(--plum);color:#fff}
+.book #bWa:hover{background:var(--plum-d)}
+.book #bMail{border-color:var(--plum)!important;color:var(--plum)!important}
+.book #bMail:hover{background:var(--plum);color:#fff!important}
+@media (max-width:960px){.book-r{border-left:0;border-top:1px solid rgba(90,28,62,.12)}}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
