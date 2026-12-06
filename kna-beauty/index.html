@@ -467,6 +467,13 @@ header.hide{transform:none}
  .hero-note{position:absolute;top:12px;right:12px;bottom:auto;background:rgba(247,244,245,.82);padding:3px 8px;border-radius:8px;font-size:11px}
 }
 @media (max-width:340px){.hero .kicker{letter-spacing:.1em}}
+
+/* v24: список услуг Brauen & Wimpern — строки-карточки с лёгкой рамкой; наведение и выбранная — светлее фона + обводка */
+.svc{border-top:0;display:grid;gap:6px}
+.svc li{border:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.45);padding:15px 16px}
+.svc li.on{background:var(--card);border-color:var(--plum);box-shadow:0 0 0 1px var(--plum),0 10px 24px -16px rgba(85,44,70,.45)}
+@media (hover:hover){.svc li:hover{background:var(--card);border-color:rgba(110,60,92,.45)}.svc li.on:hover{background:var(--card);border-color:var(--plum)}}
+.svc li:active{background:var(--card)}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
@@ -545,7 +552,7 @@ header.hide{transform:none}
 <section id="planer">
   <div class="wrap">
     <div class="rv"><span class="kicker"><span data-l="de">Waxing-Planer</span><span data-l="en">Waxing planner</span><span data-l="ru">Калькулятор эпиляции</span></span>
-    <h2><span data-l="de"><span class="nw">Wähle deine Zonen</span> <span class="nw">– wir rechnen mit.</span></span><span data-l="en"><span class="nw">Pick your areas</span> <span class="nw">– we'll do the maths.</span></span><span data-l="ru"><span class="nw">Выберите зоны</span> <span class="nw">– мы всё посчитаем.</span></span></h2>
+    <h2><span data-l="de"><span class="nw">Wähle deine Zonen</span> <span class="nw">– wir rechnen mit</span></span><span data-l="en"><span class="nw">Pick your areas</span> <span class="nw">– we'll do the maths</span></span><span data-l="ru"><span class="nw">Выберите зоны</span> <span class="nw">– мы всё посчитаем</span></span></h2>
     <p class="lead"><span data-l="de">Preis und Dauer sofort sehen. Passt ein Paket, zeigen wir dir, wie viel du sparst.</span><span data-l="en">See the price and duration instantly. If a package fits, we'll show you how much you save.</span><span data-l="ru">Цена и время видны сразу. Если подходит пакет, покажем, сколько вы экономите.</span></p>
     <div class="seg" role="tablist"><button class="on" data-mode="w"><span data-l="de">Für Frauen</span><span data-l="en">For women</span><span data-l="ru">Для женщин</span></button><button data-mode="m"><span data-l="de">Für Männer</span><span data-l="en">For men</span><span data-l="ru">Для мужчин</span></button></div>
     </div>
@@ -568,7 +575,7 @@ header.hide{transform:none}
 <section id="brauen">
   <div class="wrap">
     <div class="rv"><span class="kicker"><span data-l="de">Brauen &amp; Wimpern</span><span data-l="en">Brows &amp; lashes</span><span data-l="ru">Брови и ресницы</span></span>
-    <h2><span data-l="de">Brauen &amp; Wimpern – vorher und nachher.</span><span data-l="en">Brows &amp; lashes, before and after.</span><span data-l="ru">Брови и ресницы до и после.</span></h2></div>
+    <h2><span data-l="de">Brauen &amp; Wimpern – vorher und nachher</span><span data-l="en">Brows &amp; lashes, before and after</span><span data-l="ru">Брови и ресницы до и после</span></h2></div>
     <div class="bl">
       <ul class="svc rv" id="svc"></ul>
       <div class="bl-pic rv">
@@ -618,7 +625,7 @@ header.hide{transform:none}
     <div class="ek-ph rv" data-zoom="img/ekaterina.jpg"><img src="img/ekaterina.jpg" alt="Ekaterina, Inhaberin von Kn’A Beauty" data-alt="Ekaterina, Inhaberin von Kn’A Beauty|Ekaterina, owner of Kn’A Beauty|Екатерина, хозяйка Kn’A Beauty" loading="lazy"></div>
     <div class="rv">
       <span class="kicker"><span data-l="de">Die Inhaberin</span><span data-l="en">The owner</span><span data-l="ru">Хозяйка салона</span></span>
-      <h2><span data-l="de">Ekaterina nimmt sich Zeit.</span><span data-l="en">Ekaterina takes her time.</span><span data-l="ru">Екатерина не торопится.</span></h2>
+      <h2><span data-l="de">Ekaterina nimmt sich Zeit</span><span data-l="en">Ekaterina takes her time</span><span data-l="ru">Екатерина не торопится</span></h2>
       <p class="lead"><span data-l="de">Sie erklärt dir jeden Schritt und arbeitet präzise und besonders sanft. Viele nennen sie einfach Katya.</span><span data-l="en">She explains every step and works as precisely and gently as possible. Many simply call her Katya.</span><span data-l="ru">Она объясняет каждый шаг и работает очень точно и бережно. Многие зовут её просто Катя.</span></p>
       <ul>
         <li><b><span data-l="de">Sprachen</span><span data-l="en">Languages</span><span data-l="ru">Языки</span></b><span data-l="de">Deutsch · Englisch · Russisch</span><span data-l="en">German · English · Russian</span><span data-l="ru">Немецкий · английский · русский</span></li>
@@ -658,7 +665,7 @@ header.hide{transform:none}
 <section id="studio">
   <div class="wrap">
     <div class="rv"><span class="kicker"><span data-l="de">Das Studio</span><span data-l="en">The studio</span><span data-l="ru">Студия</span></span>
-    <h2><span data-l="de">Ruhig, warm, privat.</span><span data-l="en">Quiet, warm, private.</span><span data-l="ru">Тихо, тепло, уединённо.</span></h2></div>
+    <h2><span data-l="de">Ruhig, warm, privat</span><span data-l="en">Quiet, warm, private</span><span data-l="ru">Тихо, тепло, уединённо</span></h2></div>
     <div class="gal rv">
       <button data-zoom="img/room-1.jpg"><img src="img/room-1.jpg" alt="Behandlungsliege am Fenster" data-alt="Behandlungsliege am Fenster|Treatment bed by the window|Кушетка у окна" loading="lazy"></button>
       <button data-zoom="img/lounge.jpg"><img src="img/lounge.jpg" alt="Empfang mit Samtsofa" data-alt="Empfang mit Samtsofa|Reception with velvet sofa|Ресепшен с бархатным диваном" loading="lazy"></button>
@@ -672,7 +679,7 @@ header.hide{transform:none}
 <section id="anfahrt">
   <div class="wrap">
     <div class="rv"><span class="kicker"><span data-l="de">Anfahrt</span><span data-l="en">Getting here</span><span data-l="ru">Как добраться</span></span>
-    <h2><span data-l="de">So findest du uns auf Anhieb.</span><span data-l="en">Find us first time, every time.</span><span data-l="ru">Найдёте с первого раза.</span></h2>
+    <h2><span data-l="de">So findest du uns auf Anhieb</span><span data-l="en">Find us first time, every time</span><span data-l="ru">Найдёте с первого раза</span></h2>
     <p class="lead"><span data-l="de">Das Studio liegt ruhig in einer Wohnsiedlung in Zürich, Kreis 12. Diese vier Bilder zeigen dir den Weg.</span><span data-l="en">The studio is tucked away in a quiet residential area of Zurich, District 12. These four photos show you the way.</span><span data-l="ru">Студия спряталась в тихом жилом квартале Цюриха (район 12). Эти четыре фото покажут дорогу.</span></p></div>
     <div class="way">
       <div class="step rv"><button class="crop" data-zoom="img/way-parking.jpg"><img src="img/way-parking.jpg" alt="Besucherparkplätze" data-alt="Besucherparkplätze|Visitor parking|Гостевая парковка" loading="lazy"></button><div><b><span data-l="de">Mit Bus &amp; Tram oder Auto</span><span data-l="en">By bus, tram or car</span><span data-l="ru">Автобусом, трамваем или на машине</span></b><span data-l="de">Die Haltestelle Altried ist ganz nah.<br>Besucherparkplätze für Nr.&nbsp;1 und&nbsp;3.</span><span data-l="en">The Altried stop is just round the corner.<br>Visitor parking for Nos.&nbsp;1 and&nbsp;3.</span><span data-l="ru">Остановка Altried совсем рядом.<br>Гостевая парковка для домов №&nbsp;1 и&nbsp;3.</span></div></div>
@@ -854,8 +861,8 @@ const S=[
  ['Augenbrauenkorrektur inkl. Färben','Brow shaping incl. tint','45 Min.','45 min',60,0,'brows-1',0],
  ['Augenbrauen färben','Brow tint','35 Min.','35 min',20,0,'face.jpg',1,'p'],
  ['Wimpern färben','Lash tint','15 Min.','15 min',20,0,'lash-2-al',0],
- ['Augenbrauenkorrektur ohne Färben','Brow shaping without tint','40 Min.','40 min',40,0,'men-brows',1,'p'],
- ['Augenbrauenlifting ohne Färben','Brow lift without tint','30 Min.','30 min',35,0,'brows-3.jpg',1,'p','tb'],
+ ['Augenbrauenkorrektur ohne Färben','Brow shaping without tint','40 Min.','40 min',40,0,'men-brows2',1,'p'],
+ ['Augenbrauenlifting ohne Färben','Brow lift without tint','30 Min.','30 min',35,0,'brows-3s',0,'p'],
  ['Augenbrauen aufhellen','Brow lightening','35 Min.','35 min',30,50,'brow-light-ki.jpg',0,'ai']
 ];
 let selS=0;
