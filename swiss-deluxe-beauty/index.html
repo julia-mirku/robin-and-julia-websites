@@ -22,7 +22,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font-family:var(--sans);font-weight:300;color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .42 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-main,header,footer,.draft{position:relative;z-index:1}
+main,header,footer{position:relative;z-index:1}
 img{display:block;max-width:100%}
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -54,9 +54,6 @@ html[data-tex="3"] .tx::before{background:url(img/tex_paper.svg) 0 0/300px auto 
 }
 .btn:active{transform:scale(.98)}
 
-/* draft bar */
-.draft{background:var(--sapL);color:var(--sap2);font-size:13.5px;text-align:center;padding:9px 16px;overflow:hidden;transition:max-height .6s var(--ease),padding .6s var(--ease),opacity .4s;max-height:80px}
-.draft.gone{max-height:0;padding-top:0;padding-bottom:0;opacity:0}
 
 /* header */
 header{position:sticky;top:0;z-index:50;background:rgba(246,245,235,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:transform .55s var(--ease),border-color .3s}
@@ -806,6 +803,9 @@ header{background-color:#E6E9D2;background-image:linear-gradient(rgba(230,233,21
 .mv-route{background:var(--sap);color:#fff;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600;white-space:nowrap}
 .mv-ki{position:absolute;left:14px;top:12px;font-size:11.5px;color:var(--ink2);background:rgba(255,254,249,.8);border-radius:999px;padding:3px 10px}
 @media (max-width:640px){.mv-card{left:12px;right:12px;bottom:12px;justify-content:space-between}}
+.ft-by{flex-basis:100%;margin:4px 0 0;font-size:13px;opacity:.85}
+.ft .ft-by a{margin-left:0;color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.ft .ft-by a:hover{color:var(--sap)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv-in{opacity:1;transform:none}}
 </style>
 <script>(function(){var t=new URLSearchParams(location.search).get("tex");document.documentElement.dataset.tex=/^[123]$/.test(t)?t:"1"})()</script>
@@ -814,10 +814,6 @@ header{background-color:#E6E9D2;background-image:linear-gradient(rgba(230,233,21
 </head>
 <body>
 
-<div class="draft" id="draft">
-  <span data-l="de">Website-Entwurf von Julia &amp; Robin Mirku · nur zur Ansicht.</span>
-  <span data-l="en">Website draft by Julia &amp; Robin Mirku · preview only.</span><span data-l="ru">Черновик сайта от Julia &amp; Robin Mirku · только для просмотра.</span>
-</div>
 
 <header id="hd">
   <div class="wrap hd">
@@ -1119,6 +1115,7 @@ header{background-color:#E6E9D2;background-image:linear-gradient(rgba(230,233,21
   <div class="wrap">
     <span>© 2026 Swiss Deluxe Beauty GmbH</span>
     <span class="legal"><span data-l="de">Impressum</span><span data-l="en">Impressum</span><span data-l="ru">Правовая информация</span><span data-l="de">Datenschutz</span><span data-l="en">Privacy</span><span data-l="ru">Защита данных</span></span>
+    <p class="ft-by"><span data-l="de">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></span><span data-l="en">Website by <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Visit our website</a></span><span data-l="ru">Сайт сделали <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Посетите наш сайт</a></span></p>
   </div>
 </footer>
 
@@ -1438,11 +1435,10 @@ function fitHero(){
   f.style.height=Math.max(200,Math.min(420,300+(z.bottom-a.top)-card))+'px';
 }
 addEventListener('resize',fitHero);addEventListener('load',fitHero);document.fonts&&document.fonts.ready.then(fitHero);fitHero();
-/* ---------- HEADER / DRAFT BAR ---------- */
-const hd=document.getElementById('hd'),dr=document.getElementById('draft');let lastY=scrollY,downAcc=0;
+/* ---------- HEADER ---------- */
+const hd=document.getElementById('hd');let lastY=scrollY,downAcc=0;
 addEventListener('scroll',()=>{
   const y=scrollY;
-  if(y>10)dr.classList.add('gone');
   hd.classList.toggle('scrolled',y>10);
   const d=y-lastY;
   if(d>0){downAcc+=d;if(downAcc>6&&y>220&&!document.getElementById('mnav').classList.contains('on'))hd.classList.add('hide')}
