@@ -651,6 +651,11 @@ footer .fm::after{content:"";display:block;width:44px;height:1px;background:var(
 footer .legal .mk a{display:inline;min-height:0;text-decoration:underline;text-underline-offset:3px}
 footer .legal .mk{line-height:1.6;padding:12px 0}
 footer .legal .mk-dot{margin:0 .5em}
+/* v29: header button same width in every language, so the language switch never shifts under the cursor (Julia 07.12) */
+.hdr .btn-sm{min-width:130px;justify-content:center}
+.mark span.ru,.mark span.uk{line-height:1.15}
+html.ru .hdr .nav a,html.uk .hdr .nav a{padding-left:7px;padding-right:7px}
+.hdr .menu-btn{min-width:66px;justify-content:center;text-align:center}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
@@ -660,7 +665,7 @@ footer .legal .mk-dot{margin:0 .5em}
 
 <header class="hdr" id="hdr">
   <div class="wrap">
-    <a class="mark" href="#top"><b>Dr. med. Svitlana Filin</b><span class="de">Frauenarztpraxis St.&nbsp;Gallen</span><span class="en">Gynaecology practice, St.&nbsp;Gallen</span><span class="ru">Гинекологическая практика,&nbsp;Санкт-Галлен</span><span class="uk">Гінекологічна практика,&nbsp;Санкт-Галлен</span></a>
+    <a class="mark" href="#top"><b>Dr. med. Svitlana Filin</b><span class="de">Frauenarztpraxis St.&nbsp;Gallen</span><span class="en">Gynaecology practice, St.&nbsp;Gallen</span><span class="ru">Гинекологическая практика,<br>Санкт-Галлен</span><span class="uk">Гінекологічна практика,<br>Санкт-Галлен</span></a>
     <nav class="nav" id="nav" aria-label="Navigation" data-aria="nav">
       <a href="#leistungen"><span class="de">Leistungen</span><span class="en">Services</span><span class="ru">Услуги</span><span class="uk">Послуги</span></a>
       <a href="#rundgang"><span class="de">Praxis</span><span class="en">Practice</span><span class="ru">Практика</span><span class="uk">Практика</span></a>
@@ -1111,11 +1116,21 @@ footer .legal .mk-dot{margin:0 .5em}
   var saved=null;try{saved=localStorage.getItem('filin-lang')}catch(e){}
   if(q==='ua')q='uk';
   setLang(q==='en'||q==='de'||q==='ru'||q==='uk'?q:(saved==='en'||saved==='ru'||saved==='uk'?saved:'de'));
-  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang)})});
+  var curLang=document.querySelector('.lang button[aria-pressed="true"]');curLang=curLang?curLang.dataset.lang:null;
+  var langHold=0; /* v29: page shift after a language switch is not a scroll (Julia 07.12) */
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){
+    if(b.dataset.lang===curLang)return;
+    curLang=b.dataset.lang;setLang(curLang);last=scrollY;langHold=Date.now()+400;hdr.classList.remove('up');
+  })});
 
-  var hdr=document.getElementById('hdr'),last=scrollY;
+  var hdr=document.getElementById('hdr'),last=scrollY,hdrHover=false;
+  var canHover=matchMedia('(hover:hover)');
+  hdr.addEventListener('mouseenter',function(){if(!canHover.matches)return;hdrHover=true;hdr.classList.remove('up')});
+  hdr.addEventListener('mouseleave',function(){hdrHover=false;last=scrollY});
+  hdr.addEventListener('focusin',function(){if(hdr.querySelector(':focus-visible'))hdr.classList.remove('up')});
   addEventListener('scroll',function(){
     var y=scrollY;
+    if(hdrHover||hdr.querySelector(':focus-visible')||Date.now()<langHold){last=y;return}
     if(y>160&&y>last+4){hdr.classList.add('up');closeNav()}
     else if(y<last-4||y<160){hdr.classList.remove('up')}
     last=y;
