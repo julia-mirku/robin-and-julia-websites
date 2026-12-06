@@ -1054,13 +1054,6 @@ html .name .one{filter:drop-shadow(0 0 6px var(--stage-glow)) drop-shadow(0 0 14
 /* Juli 23.11: Galerie scrollt nicht nach oben/unten, Rahmen immer ganz sichtbar; Mausrad blaettert die Seite */
 html .strip-x{overflow-y:hidden!important;padding-top:10px!important;padding-bottom:14px!important;overscroll-behavior-y:auto}
 
-/* 24.11 Plaschke «Entwurf» über der Kopfzeile (Regel 22) */
-.mk-hinweis{position:relative;z-index:60;display:block;background:var(--band,#1F3A2E);color:var(--band-ink,#F1ECE2);border-bottom:1px solid var(--band-line,rgba(241,236,226,.28));font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:500;font-size:13px;line-height:1.4;text-align:center;padding:7px 16px;max-height:90px;overflow:hidden;transition:max-height .5s cubic-bezier(.2,.7,.2,1),padding .5s cubic-bezier(.2,.7,.2,1),opacity .35s}
-.mk-hinweis i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc,#C8A15A);margin-right:8px;vertical-align:1px}
-.mk-hinweis.weg{max-height:0;padding-top:0;padding-bottom:0;opacity:0;border-bottom-width:0}
-@media (max-width:600px){.mk-hinweis{font-size:11px;line-height:1.35;padding:6px 10px;letter-spacing:0}}
-@media (prefers-reduced-motion:reduce){.mk-hinweis{transition:none}}
-@media (min-width:601px){.mk-hinweis{font-size:12px;letter-spacing:.02em}} @media (max-width:600px){.mk-hinweis{font-family:'Archivo',system-ui,sans-serif}}
 
 /* 24.11 Abstände enger; Salon-Fotostreifen über der Preisliste kürzer */
 html body .prices{background:radial-gradient(ellipse 70% 38% at 50% 55%,rgba(222,186,112,.22),rgba(222,186,112,0) 72%),linear-gradient(to bottom,var(--bg) 0,#14120E 54px,#3A332A 90px,#8E8066 111px,#CFC2A4 126px,rgba(242,234,218,0) 140px,rgba(242,234,218,0) calc(100% - 60px),#CFC2A4 calc(100% - 44px),#6E614B calc(100% - 26px),#1E1A15 calc(100% - 9px),var(--bg) 100%),url(bg_putz_king_beige.webp) 0 0/640px 640px repeat}
@@ -1166,7 +1159,7 @@ document.addEventListener("click",function(e){
   setTimeout(function(){var d=h.getBoundingClientRect().top-hb-18;if(Math.abs(d)>3){window.scrollBy({top:d,behavior:"auto"});}},rm?60:900);
 });
 </script>
-<style id="jr-link-css">[data-jr]{cursor:pointer;pointer-events:auto!important}.jr-link{color:inherit;font:inherit;text-decoration:none;cursor:pointer}.jr-link:hover,.jr-link:focus-visible{text-decoration:underline;text-underline-offset:2px}</style><style id="telefon-25-11">
+<style id="telefon-25-11">
 /* 25.11 (Telefon-Prüfung): Knöpfe im ersten Bildschirm ganz im Bild (360 px), Menü passt ohne Wischen, Kopf im Querformat kompakt */
 @media (max-width:480px){
   html body .cta{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;width:100%!important;max-width:100%!important}
@@ -1381,12 +1374,9 @@ html body .about::before,html body .about::after,html body .crops::before,html b
 }
 
 /* 01.12 Hinweis: Umzug auf die bestehende Adresse (Julia 01.12) */
-.mk-hinweis .mk-adr{display:block;margin-top:2px}
-@media (max-width:600px){.mk-hinweis .mk-adr{font-size:12px;line-height:1.35}}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
-<style id="bar-font">/* 04.12: Leiste in der Schrift der Seite */html body .mk-hinweis:not(#zz){font-family:var(--sans)}</style>
 <style id="tage-hover-05-12">/* 05.12: alle Tagesbloecke (Mo–Fr, Sa, So) reagieren beim Zeigen – leichte Aufhellung */
 html body .tile{transition:border-color .2s ease,box-shadow .2s ease,background-color .2s ease}
 @media (hover:hover){
@@ -1399,9 +1389,8 @@ html body .page{background:#121110 url(bg_putz_king_dunkel.webp) 0 0/640px 640px
 html body .crops,html body .reviews,html body .contact,html body footer.foot{background-color:transparent!important}
 html body .hours{background:linear-gradient(to bottom,rgba(33,30,25,0) 0,rgba(33,30,25,.5) 56px,rgba(33,30,25,.5) calc(100% - 56px),rgba(33,30,25,0) 100%)!important}
 </style>
-</head>
+<style id="jr-fuss-css">/* 06.12 Julia: Fusszeile mit Link zu uns statt Entwurf-Leiste */.jr-fuss a{color:inherit!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:2px!important;border:0!important;background:none!important;box-shadow:none!important}.jr-fuss a{white-space:nowrap}.jr-fuss a:hover{opacity:.75}.jr-fuss-z{display:block;width:100%;flex-basis:100%;text-align:center;font-size:13px;line-height:1.5;padding:10px 16px 12px}</style></head>
 <body>
-<div class="mk-hinweis" id="mk-hinweis" role="note" lang="de" data-jr onclick="if(!event.target.closest('a'))window.open('https://webstudio-mirku.ch/','_blank','noopener')"><i aria-hidden="true"></i>Website-Entwurf von <a class="jr-link" href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · nur zur Ansicht. <span class="mk-adr">Gefällt Ihnen der Entwurf? Haben Sie schon eine Website, setzen wir ihn auf Wunsch auf Ihre bestehende Adresse – der Link bleibt gleich, nur das Aussehen ändert sich.</span></div>
 <div class="page" id="top">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="gold-metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A6828"/><stop offset=".22" stop-color="#EBCB82"/><stop offset=".42" stop-color="#A97F36"/><stop offset=".58" stop-color="#F7E4AA"/><stop offset=".78" stop-color="#B98F45"/><stop offset="1" stop-color="#E5C57C"/></linearGradient></defs></svg>
 
@@ -1619,6 +1608,7 @@ html body .hours{background:linear-gradient(to bottom,rgba(33,30,25,0) 0,rgba(33
     <a href="https://sites.google.com/view/coiffeur-king-1/impressum" target="_blank" rel="noopener">Impressum</a>
     <a href="https://sites.google.com/view/coiffeur-king-1/datenschutz" target="_blank" rel="noopener">Datenschutz</a>
   </nav>
+  <div class="jr-fuss jr-fuss-z">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></div>
 </footer>
 
 <div class="nw-prog" aria-hidden="true"><i></i></div>
