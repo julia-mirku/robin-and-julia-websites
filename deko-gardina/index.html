@@ -901,7 +901,8 @@ function fitResult(){
 }
 let fitT; addEventListener('resize',()=>{clearTimeout(fitT);fitT=setTimeout(fitResult,150)});
 if(document.fonts)document.fonts.ready.then(fitResult);
-document.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+let langAt=0;
+document.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.l===lang)return;langAt=Date.now();setLang(b.dataset.l);langAt=Date.now();if(window.hdr){hdr.classList.remove('hide');}requestAnimationFrame(()=>{window.__lastYReset&&window.__lastYReset();});}));
 
 function renderResult(anim){
   const key=MAP[room][wish], d=R[lang];
@@ -968,8 +969,13 @@ document.getElementById('map').addEventListener('click',e=>{if(e.target.closest(
 document.addEventListener('touchstart',()=>{},{passive:true});
 
 /* Kopf: gleitet beim Runterscrollen weg, beim Hochscrollen zurück */
-const hdr=document.getElementById('top'); let lastY=scrollY;
-addEventListener('scroll',()=>{const y=scrollY; if(document.body.classList.contains('menu-open')){lastY=y;return}
+const hdr=document.getElementById('top'); let lastY=scrollY; window.hdr=hdr;
+let hdrHold=false; window.__lastYReset=()=>{lastY=scrollY};
+hdr.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hdrHold=true;hdr.classList.remove('hide')}});
+hdr.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hdrHold=false;lastY=scrollY}});
+hdr.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible')){hdrHold=true;hdr.classList.remove('hide')}});
+hdr.addEventListener('focusout',()=>{if(!hdr.matches(':hover')){hdrHold=false;lastY=scrollY}});
+addEventListener('scroll',()=>{const y=scrollY; if(document.body.classList.contains('menu-open')||hdrHold||Date.now()-langAt<400){lastY=y;return}
   hdr.classList.toggle('hide',y>lastY&&y>160); lastY=y;},{passive:true});
 document.getElementById('burger').addEventListener('click',()=>document.body.classList.toggle('menu-open'));
 document.querySelectorAll('#nav a,.nlangs button').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('menu-open')));
