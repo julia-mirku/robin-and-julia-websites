@@ -1149,8 +1149,12 @@ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
     if(k<1) anim=requestAnimationFrame(play); else { p=1; set(1); hero.classList.remove("off"); cord.tabIndex=-1; } };
   const open=()=>{ if(done) return; target=1; done=true; pass=true; doneAt=now(); html.classList.remove("locked");
     setTimeout(()=>{ L.forEach(([t,f,o])=>removeEventListener(t,f,o)); L.length=0; },700); };
-  const wait=()=>{ if(done) return; const t=now();
-    if(!touching && (p>=0.985 || fresh || t-litAt>4000)) open(); else requestAnimationFrame(wait); };
+  /* Julia 06.12 «анимация прошла, буквально одно пролистывание, стоит она, и потом она идет»: nach vollem Licht
+     bleibt GENAU EINE Bewegung (Rad/Trackpad, samt Nachlauf) ohne Wirkung; Bewegung = Ereignisse ohne Pause >= 180 ms.
+     Sobald diese Bewegung zu Ende ist, ist die Seite frei – die naechste scrollt sofort. Keine 4-s-Sicherung. */
+  let gest=0;
+  const wait=()=>{ if(done) return;
+    if(fresh || (gest && now()-lastIn>=180)) open(); else requestAnimationFrame(wait); };
   const light=()=>{ if(lit||done) return; lit=true; litAt=now(); target=1; cancelAnimationFrame(raf); raf=0;
     cord.classList.add("pull"); setTimeout(()=>cord.classList.remove("pull"),260); anim=requestAnimationFrame(play); requestAnimationFrame(wait); };
   const push=d=>{ if(target>=1&&d>0) extra+=d; target=Math.max(0,Math.min(1,target+d)); if(target>.985) target=1; if(target>=1 && !tFull){ tFull=now(); setTimeout(check,950); } go(); check(); };
@@ -1158,12 +1162,11 @@ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
   if(reduce || scrollY>10 || location.hash){ target=1; p=1; set(1); done=true; hero.classList.remove("off"); return; }
   html.classList.add("locked"); scrollTo(0,0);
   /* Ohne overflow:hidden – Bildlaufleiste bleibt sichtbar, Breite aendert sich nie. Ziehen an der Leiste wird zurueckgesetzt. */
-  on("scroll",()=>{ if(!done && scrollY>0) scrollTo(0,0); },{passive:true});
+  on("scroll",()=>{ if(!done && scrollY>0){ if(lit && p>=0.985) open(); else scrollTo(0,0); } },{passive:true}); /* nach vollem Licht: Leiste, Tasten, Sprungmarken frei */
   on("wheel",e=>{ if(done) return;
-    if(lit){ /* Schwung klingt ab; Pause oder deutlich steigender Ausschlag = neue Bewegung -> Seite sofort frei */
-      const t=now(), a=Math.abs(e.deltaY)*(e.deltaMode?32:1), gap=t-lastIn; lastIn=t;
-      if(e.deltaY>0 && (p>=0.985 || gap>200 || (a>=24 && a>lowDy*2.5))){ fresh=true; open(); return; }
-      if(a<lowDy) lowDy=a; e.preventDefault(); return; }
+    if(lit){ /* waehrend des Aufgehens steht alles; die erste Bewegung, die nach vollem Licht BEGINNT, wird ganz geschluckt */
+      const t=now(), gap=t-lastIn; lastIn=t; e.preventDefault();
+      if(p>=0.985 && !gest && gap>=180) gest=1; return; }
     if(swallow(e)) return; lastIn=now();
     const dy=e.deltaMode===1?e.deltaY*32:e.deltaMode===2?e.deltaY*600:e.deltaY; if(dy>0){ light(); return; } push(Math.max(-.34,Math.min(.34,dy/700)));
     /* kraeftiges Weiterdrehen nach vollem Licht: sofort fertig, der Rest der Bewegung scrollt die Seite weiter */
@@ -1172,7 +1175,7 @@ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
   on("touchstart",e=>{ if(done) return; if(lit){ fresh=true; open(); return; } touching=true; ty=ty0=e.touches[0].clientY; },{passive:true});
   on("touchmove",e=>{ if(swallow(e)||ty==null) return; lastIn=now(); const y=e.touches[0].clientY; ty=y; if(!lit && ty0-y>8) light(); },{passive:false});
   const tEnd=()=>{ touching=false; lastIn=now(); ty=null; if(lit && p>=0.985) open(); }; on("touchend",tEnd,{passive:true}); on("touchcancel",tEnd,{passive:true});
-  on("keydown",e=>{ if(done) return; if(["ArrowDown","PageDown"," ","End","Enter"].includes(e.key)){ e.preventDefault(); light(); } if(["ArrowUp","PageUp"].includes(e.key)){ e.preventDefault(); push(-.34); } });
+  on("keydown",e=>{ if(done) return; if(["ArrowDown","PageDown"," ","End","Enter"].includes(e.key)){ if(lit && p>=0.985){ open(); return; } e.preventDefault(); light(); } if(["ArrowUp","PageUp"].includes(e.key)){ e.preventDefault(); push(-.34); } });
   cord.addEventListener("click",()=>{ light(); });
   $$('a[href^="#"]').forEach(a=>a.addEventListener("click",()=>{ if(!done){ cancelAnimationFrame(anim); target=1; finish(); doneAt=0; } }));
 })();
