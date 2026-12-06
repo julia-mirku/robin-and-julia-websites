@@ -1008,28 +1008,5 @@ const hero=document.querySelector('.hero');
 const img=hero.querySelector('img'); const go=()=>hero.classList.add('open');
 img.complete?setTimeout(go,120):img.addEventListener('load',go); setTimeout(go,800);
 </script>
-<style id="fon-schalter">/* 06.12 Юля: «Деку Гордина… этот фон поставить. С переключателем дайте мне, я сравню.» Фактура 1 (штукатурка MBH) в тоне Deko; по умолчанию «Сейчас» */
-html body.bgn{background-color:#F3F1EC;background-blend-mode:normal;background-image:
-  radial-gradient(900px 700px at 0% 6%,rgba(236,230,220,.55),transparent 70%),
-  radial-gradient(800px 700px at 100% 24%,rgba(34,48,58,.035),transparent 70%),
-  radial-gradient(1000px 800px at 0% 46%,rgba(236,230,220,.6),transparent 70%),
-  radial-gradient(900px 700px at 100% 66%,rgba(200,100,59,.03),transparent 70%),
-  radial-gradient(900px 700px at 0% 86%,rgba(34,48,58,.03),transparent 70%),
-  url(img/bg_putz_deko.webp);
-  background-size:auto,auto,auto,auto,auto,640px 640px;background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,repeat;background-position:0 0}
-.fon-sw{position:fixed;right:16px;top:118px;z-index:55;display:flex;align-items:center;gap:4px;padding:4px 4px 4px 12px;border-radius:99px;background:rgba(251,250,248,.96);border:1px solid var(--line);box-shadow:0 12px 30px -18px rgba(34,48,58,.55);font:500 13px/1 var(--sans);color:var(--ink2)}
-.fon-sw span{margin-right:4px}
-.fon-sw button{border:1px solid transparent;background:transparent;border-radius:99px;padding:8px 13px;cursor:pointer;font:inherit;color:var(--ink2);transition:background .25s,border-color .25s}
-.fon-sw button:hover{background:rgba(220,216,208,.6)}
-.fon-sw button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
-@media(max-width:900px){.fon-sw{right:10px;font-size:12.5px}.fon-sw button{padding:7px 11px}}
-</style>
-<div class="fon-sw" id="fonSw" role="group" aria-label="Фон"><span>Фон:</span><button type="button" data-bg="now" aria-pressed="true">Сейчас</button><button type="button" data-bg="new" aria-pressed="false">Фактура 1</button></div>
-<script>(function(){var b=document.body,w=document.getElementById('fonSw'),h=document.querySelector('header.top');
-function set(v){b.classList.toggle('bgn',v==='new');w.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.bg===v?'true':'false')})}
-set(/[?&]bg=new/.test(location.search)?'new':'now');
-w.addEventListener('click',function(e){var x=e.target.closest('button');if(x)set(x.dataset.bg)});
-function pos(){if(h)w.style.top=(Math.max(0,h.getBoundingClientRect().bottom)+10)+'px'}
-pos();addEventListener('scroll',pos,{passive:true});addEventListener('resize',pos);setInterval(pos,400)})();</script>
 </body>
 </html>
