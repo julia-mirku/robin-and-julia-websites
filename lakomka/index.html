@@ -1136,9 +1136,13 @@ $('#send').onclick=()=>{const t=T[L];if(!list.length){$('#items').animate([{tran
  $('#bubble').textContent=t.msg1.replace('{s}',shop==='z'?t.cz:t.cs)+'\n'+list.map(x=>'• '+x.q+' × '+nm(x)).join('\n')+'\n'+t.msg2;$('#modal').classList.add('open')};
 $('#mclose').onclick=()=>$('#modal').classList.remove('open');$('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.remove('open')};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').classList.remove('open')});
-$$('.langs button').forEach(b=>b.onclick=()=>lang(b.dataset.l));
+
 // header slides up on scroll down
-let ly=0;const hdr=$('#top');addEventListener('scroll',()=>{const y=scrollY;hdr.classList.toggle('scrolled',y>10);if(y>ly&&y>260&&!$('#mmenu').classList.contains('open'))hdr.classList.add('hide');else if(y<ly)hdr.classList.remove('hide');ly=y},{passive:true});
+let ly=0,hLock=0,hHov=false;const hdr=$('#top');
+/* v34: header never hides while the mouse is on it or keyboard focus is in it; a language switch shifts the page, that shift is not a scroll */
+hdr.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hHov=true;hdr.classList.remove('hide')}});hdr.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hHov=false});
+addEventListener('scroll',()=>{const y=scrollY;hdr.classList.toggle('scrolled',y>10);const hold=hHov||Date.now()<hLock||!!hdr.querySelector(':focus-visible');if(hold){hdr.classList.remove('hide')}else if(y>ly&&y>260&&!$('#mmenu').classList.contains('open'))hdr.classList.add('hide');else if(y<ly)hdr.classList.remove('hide');ly=y},{passive:true});
+$$('.langs button').forEach(b=>b.onclick=()=>{hLock=Date.now()+1600;hdr.classList.remove('hide');if(b.dataset.l!==L)lang(b.dataset.l)});
 $('#burger').onclick=()=>{$('#burger').classList.toggle('x',$('#mmenu').classList.toggle('open'))};$$('#mmenu a').forEach(a=>a.onclick=()=>{$('#mmenu').classList.remove('open');$('#burger').classList.remove('x')});
 // tap highlight on phones
 $$('.cat').forEach(c=>c.addEventListener('click',()=>{if(matchMedia('(hover:none)').matches){$$('.cat').forEach(x=>x!==c&&x.classList.remove('tap'));c.classList.toggle('tap')}}));
