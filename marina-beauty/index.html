@@ -654,6 +654,22 @@ footer::before{content:"";position:absolute;inset:-28px 0 0;z-index:-1;pointer-e
 
 /* 06.12 Julia: one font family for DE/EN/RU (Cyrillic): Oranienbaum (single weight, no faux bold) + Commissioner */
 :root{font-synthesis-weight:none}
+
+/* 07.12: Handy-Kopfzeile in 2 Zeilen; Zeile 2 (Menü) eigener zarter Ton (Julia) */
+@media (max-width:620px){
+  .top .hbar{width:calc(100% - 28px);gap:0 6px;min-height:0}
+  .top .logo{font-size:20px;min-height:56px;display:inline-flex;align-items:center}
+  .top .langs button{min-width:35px;height:38px;font-size:13.5px}
+  .top .btn.wa{padding:0 11px;min-height:40px;font-size:14.5px;white-space:nowrap}
+  .top nav.main{order:10;flex:1 1 calc(100% - 46px);min-width:0;height:42px;margin:0;padding:0;gap:8px;justify-content:space-between;font-size:14px}
+  .top nav.main a{min-height:42px;white-space:nowrap}
+  .top .ig{order:11;height:42px;min-height:42px;width:36px;margin-left:4px}
+  .top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42px;z-index:-1;background:rgba(226,173,163,.26);border-top:1px solid rgba(176,120,108,.16)}
+}
+@media (max-width:374px){
+  .top .langs button{min-width:33px}
+  .top .btn.wa{padding:0 9px;font-size:14px}
+}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
