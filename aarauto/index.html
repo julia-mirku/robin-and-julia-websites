@@ -1428,7 +1428,7 @@ var _anT=0; window.addEventListener('scroll',function(){ if(_anT) return; _anT=r
 /* ---------- Tor auf ---------- */
 var tor=D.getElementById('tor'), himg=D.getElementById('hero-img');
 /* 23.11: Tor öffnet sich nur durch Scrollen; Autos wechseln nur per Pfeil, Punkt oder Wischen quer */
-var lam=D.getElementById(ERST==='neu'?'start-vorhang':'vorhang'), laufWeg=D.getElementById('lauf-weg'), torDias=ERST==='neu'?D.querySelector('#start .va3'):tor.querySelector('.dias');   /* 04.12: im neuen Modus hebt sich die Jalousie über dem ersten Block (wie Kalvaro) */
+var lam=D.getElementById(ERST==='neu'?'start-vorhang':'vorhang'), laufWeg=D.getElementById('lauf-weg'), torDias=tor.querySelector('.dias');   /* 06.12: Jalousie-Skript 1:1 wie Kalvaro; im neuen Modus hebt sich nur #start-vorhang */
 /* 23.11 (4): Solange das Tor nicht ganz offen ist, steht die Seite still. Rad, Trackpad und Finger heben nur das Tor;
    der Rest der Geste (Trägheit) wird geschluckt. Danach scrollt die Seite normal, beginnend mit dem Auto. */
 var torG=reduce?1:0, torZu=!reduce, nachlauf=false, wLetzt=0, offenZeit=0, animT=0, fZiehen=false, fY=0, fSperre=false;
@@ -1436,15 +1436,12 @@ function jetzt(){ return (window.performance&&performance.now)?performance.now()
 function torSetz(){
   var p=torG, e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
   lam.style.transform='translateY('+(-102*e).toFixed(2)+'%)';
-  if(ERST==='neu'){ torDias.style.transform=p>=1?'':'scale('+(1.06-.06*e).toFixed(4)+')'; if(vhDunkel) vhDunkel.style.opacity=p>=1?'0':(.55*(1-e)).toFixed(3); D.getElementById('start').classList.toggle('vh-zu',p<1); }
-  else { torDias.style.transform='scale('+(1.06-.06*e).toFixed(4)+')';
-  torDias.style.filter='brightness('+(.45+.55*e).toFixed(3)+') saturate('+(.8+.2*e).toFixed(3)+')'; }
+  torDias.style.transform='scale('+(1.06-.06*e).toFixed(4)+')';
+  torDias.style.filter='brightness('+(.45+.55*e).toFixed(3)+') saturate('+(.8+.2*e).toFixed(3)+')';
   tor.classList.toggle('auf',p>=1); lam.classList.toggle('offen',p>=1);
-  if(p>=1 && ERST==='neu'){ torDias.style.transform=''; torDias.style.filter=''; }
 }
-var vhDunkel=D.getElementById('start-dunkel'); if(ERST==='neu' && torZu) torSetz();
 function torAuf(){ torG=1; torZu=false; offenZeit=jetzt(); nachlauf=true; wLetzt=offenZeit; torSetz(); }   /* jede Öffnung (auch Einrasten) schluckt den Rest derselben Geste */
-function torNach(d){ if(!torZu) return; lam.classList.add('beruehrt'); cancelAnimationFrame(animT); torG=Math.min(1,Math.max(0,torG+d)); if(torG>=1){ torAuf(); nachlauf=true; wLetzt=jetzt(); } else torSetz(); }
+function torNach(d){ if(!torZu) return; cancelAnimationFrame(animT); torG=Math.min(1,Math.max(0,torG+d)); if(torG>=1){ torAuf(); nachlauf=true; wLetzt=jetzt(); } else torSetz(); }
 function torZiel(){ /* Geste zu Ende: ab einem Drittel fährt das Tor von selbst ganz auf */
   if(!torZu || torG<.3) return; var von=torG, t0=jetzt();
   cancelAnimationFrame(animT);
@@ -1462,7 +1459,6 @@ window.addEventListener('wheel',function(e){
     return;
   }
   if(nachlauf){
-    if(t-wLetzt<400 && t-offenZeit<3000){ e.preventDefault(); wLetzt=t; return; }   /* 05.12: Rest derselben Geste schlucken – erster Block bleibt stehen */
     nachlauf=false;
   }
 },{passive:false});
@@ -1842,8 +1838,9 @@ setInterval(zeigen,30000);
 function s(){w.style.setProperty('--putz-y',(-(w.getBoundingClientRect().top-v.getBoundingClientRect().top)%640)+'px')}
 s();if(window.ResizeObserver)new ResizeObserver(s).observe(v);addEventListener('resize',s);
 function an(){if(R.classList.contains('putz-an'))return;var i=new Image();i.onload=i.onerror=function(){R.classList.add('putz-an')};i.src='img/bg_putz_aarauto.webp'}
-function chk(){if(!st||!st.classList.contains('vh-zu')||getComputedStyle(st).display==='none'){if(mo)mo.disconnect();setTimeout(an,250);return true}}
-var mo=null;if(!chk()&&window.MutationObserver){mo=new MutationObserver(chk);mo.observe(st,{attributes:true,attributeFilter:['class']})}})();
+var vh=document.getElementById('start-vorhang');
+function chk(){if(!st||!vh||vh.classList.contains('offen')||getComputedStyle(st).display==='none'||getComputedStyle(vh).display==='none'){if(mo)mo.disconnect();setTimeout(an,250);return true}}
+var mo=null;if(!chk()&&window.MutationObserver){mo=new MutationObserver(chk);mo.observe(vh,{attributes:true,attributeFilter:['class']})}})();
 </script>
 </body>
 </html>
