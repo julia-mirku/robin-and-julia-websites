@@ -628,12 +628,7 @@ footer{position:relative;z-index:3;background:transparent;margin-top:calc(-1 * v
 <script defer src="/shared/umami-events.js"></script>
 </head>
 <body>
-<div class="draft"><span lang="de">Website-Entwurf von <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, nur zur Ansicht. Gefällt er Ihnen? Wir stellen ihn unter Ihrer eigenen Adresse online.</span><span lang="en">Website draft by <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, preview only. Like it? We’ll put it online at your own web address.</span><span lang="ru">Черновик сайта от <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, только для просмотра. Нравится? Разместим его в интернете под вашим собственным адресом.</span>
-<div class="variants" role="group" aria-label="Varianten zum Vergleichen" data-a="aria-label" data-en="Variants to compare" data-ru="Варианты для сравнения">
-  <div class="vs"><span class="vs-k"><span lang="de">Hintergrund oben</span><span lang="en">Top background</span><span lang="ru">Фон первого экрана</span></span><button type="button" data-v="bg" data-val="raum"><span lang="de">Kabinett</span><span lang="en">Treatment room</span><span lang="ru">Кабинет</span></button><button type="button" data-v="bg" data-val="care"><span lang="de">Hautpflege</span><span lang="en">Skincare</span><span lang="ru">Уход за кожей</span></button><button type="button" data-v="bg" data-val="river"><span lang="de">Fluss</span><span lang="en">River</span><span lang="ru">Река</span></button></div>
-  <div class="vs"><span class="vs-k"><span lang="de">Vorher/Nachher-Regler</span><span lang="en">Before/after slider</span><span lang="ru">Ползунок до/после</span></span><button type="button" data-v="scrub" data-val="on"><span lang="de">an</span><span lang="en">on</span><span lang="ru">вкл</span></button><button type="button" data-v="scrub" data-val="off"><span lang="de">aus</span><span lang="en">off</span><span lang="ru">выкл</span></button></div>
-  <div class="vs"><span class="vs-k"><span lang="de">Gesichtskarte</span><span lang="en">Face map</span><span lang="ru">Схема лица</span></span><button type="button" data-v="face" data-val="on"><span lang="de">an</span><span lang="en">on</span><span lang="ru">вкл</span></button><button type="button" data-v="face" data-val="off"><span lang="de">aus</span><span lang="en">off</span><span lang="ru">выкл</span></button></div>
-</div></div>
+<div class="draft"><span lang="de">Website-Entwurf von <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, nur zur Ansicht. Gefällt er Ihnen? Wir stellen ihn unter Ihrer eigenen Adresse online.</span><span lang="en">Website draft by <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, preview only. Like it? We’ll put it online at your own web address.</span><span lang="ru">Черновик сайта от <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, только для просмотра. Нравится? Разместим его в интернете под вашим собственным адресом.</span></div>
 
 <header class="top">
   <div class="wrap">
@@ -1018,10 +1013,8 @@ $('#send').onclick=()=>{const id=$('#fTreat').value;const t=T.find(x=>x.id===id)
 $('#close').onclick=()=>$('#modal').classList.remove('on');$('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.remove('on')};
 document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 /* variants for Julia to compare: hero background, skin on scroll, face map */
-const V={bg:'raum',scrub:'on',face:'on',photo:'block'};try{Object.assign(V,JSON.parse(localStorage.getItem('nd-v3')||'{}'))}catch(e){}
-{const q=new URLSearchParams(location.search);['bg','scrub','face','photo'].forEach(k=>{if(q.get(k))V[k]=q.get(k)})}
-V.photo='block';
-function applyV(){const h=document.documentElement;Object.keys(V).forEach(k=>h.dataset[k]=V[k]);document.querySelectorAll('.vs button').forEach(b=>b.classList.toggle('on',V[b.dataset.v]===b.dataset.val));try{localStorage.setItem('nd-v3',JSON.stringify(V))}catch(e){};if(V.face!=='on'&&cur.startsWith('z:'))select('all')}
+const V={bg:'raum',scrub:'on',face:'on',photo:'block'};try{localStorage.removeItem('nd-v3')}catch(e){}
+function applyV(){const h=document.documentElement;Object.keys(V).forEach(k=>h.dataset[k]=V[k]);document.querySelectorAll('.vs button').forEach(b=>b.classList.toggle('on',V[b.dataset.v]===b.dataset.val));if(V.face!=='on'&&cur.startsWith('z:'))select('all')}
 document.querySelectorAll('.vs button').forEach(b=>b.onclick=()=>{V[b.dataset.v]=b.dataset.val;applyV()});
 /* skin on scroll: CSS scroll-driven where supported; elsewhere a passive listener only sets a CSS variable, scrolling itself is never touched */
 {const SP=$('.scrub-pic'),R=$('.ba-range');if(SP&&R){const f=()=>SP.style.setProperty('--x',R.value+'%');R.addEventListener('input',f);f()}}
