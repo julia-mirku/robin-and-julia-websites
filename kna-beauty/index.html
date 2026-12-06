@@ -431,7 +431,6 @@ section[id]{scroll-margin-top:12px}
 /* v17: фактура как у My Beauty Home — тот же файл bg_putz.webp, 640px, те же мягкие пятна (сливовые — в тоне K&A) */body{background-image:radial-gradient(900px 700px at 0% 4%,rgba(236,213,219,.6),transparent 70%),radial-gradient(800px 700px at 100% 20%,rgba(85,44,70,.07),transparent 70%),radial-gradient(1000px 800px at 0% 42%,rgba(236,213,219,.65),transparent 70%),radial-gradient(900px 700px at 100% 62%,rgba(236,213,219,.7),transparent 70%),radial-gradient(900px 700px at 0% 82%,rgba(85,44,70,.06),transparent 70%),linear-gradient(rgba(247,244,245,.25),rgba(247,244,245,.25)),url(img/bg_putz.webp);background-size:auto,auto,auto,auto,auto,auto,640px 640px}
 /* v18: фактура 1 на 75% (вуаль 25% цвета фона); шапка одна всё время — та же фактура, не меняется при прокрутке */
 header,header.solid{background-color:var(--plaster);background-image:linear-gradient(rgba(247,244,245,.25),rgba(247,244,245,.25)),url(img/bg_putz.webp);background-size:auto,640px 640px;background-position:0 0,0 calc(-1 * var(--dh,0px));background-repeat:repeat,repeat;box-shadow:none}
-header.hide{transform:none}
 .ek-ph{padding:14px;background:#fff;box-shadow:var(--sh)}
 .ek-ph img{border-radius:calc(var(--r) - 8px)}
 .kicker::before{width:30px}
@@ -468,19 +467,35 @@ header.hide{transform:none}
 }
 @media (max-width:340px){.hero .kicker{letter-spacing:.1em}}
 
+/* калькулятор женщин: сетка */
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.chip.tile{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;column-gap:6px;row-gap:2px;padding:8px 11px 10px;line-height:1.25}.chip.tile .tn{grid-column:1/-1;overflow-wrap:break-word}.chip.tile{font-size:14.5px}
+.chip.tile em{font:600 11.5px var(--sans);font-style:normal;color:var(--plum);min-height:14px;letter-spacing:.01em}
+.chip.tile small{margin-left:0}
+.chip.tile.on::before{content:none}.chip.tile{position:relative}
+@media (max-width:900px){.planner{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.tiles{grid-template-columns:1fr 1fr}}
+
 /* v24: список услуг Brauen & Wimpern — строки-карточки с лёгкой рамкой; наведение и выбранная — светлее фона + обводка */
 .svc{border-top:0;display:grid;gap:6px}
 .svc li{border:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.45);padding:15px 16px}
 .svc li.on{background:var(--card);border-color:var(--plum);box-shadow:0 0 0 1px var(--plum),0 10px 24px -16px rgba(85,44,70,.45)}
 @media (hover:hover){.svc li:hover{background:var(--card);border-color:rgba(110,60,92,.45)}.svc li.on:hover{background:var(--card);border-color:var(--plum)}}
 .svc li:active{background:var(--card)}
+.visit>*{min-width:0}
+@media (max-width:900px){.visit{grid-template-columns:minmax(0,1fr)}}
+.days{grid-template-columns:repeat(7,minmax(0,1fr))}
+.days button{min-width:0}
+@media (max-width:380px){.days{gap:4px}}
+@media (max-width:420px){.visit .box{padding:24px 22px}.wknd{padding:12px;font-size:14px}}
+header{transition:transform .5s ease}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
 </head>
 <body>
 
-<div class="draft" id="draft"><span data-l="de">Website-Entwurf von Julia &amp; Robin Mirku · nur zur Ansicht – einige Links und Funktionen sind noch nicht aktiv.</span><span data-l="en">Website draft by Julia &amp; Robin Mirku · preview only – some links and features are not active yet.</span><span data-l="ru">Черновик сайта от Julia &amp; Robin Mirku · только для просмотра – некоторые ссылки и функции пока не работают.</span></div>
+<div class="draft" id="draft"><span data-l="de">Website-Entwurf von Julia &amp; Robin Mirku · nur zur Ansicht</span><span data-l="en">Website draft by Julia &amp; Robin Mirku · preview only</span><span data-l="ru">Черновик сайта от Julia &amp; Robin Mirku · только для просмотра</span></div>
 
 <header id="hdr">
   <div class="wrap hdr">
@@ -717,7 +732,7 @@ header.hide{transform:none}
 <text class="map-st"><textPath href="#st2" startOffset="50%" text-anchor="middle">Otto-Jaag-Strasse</textPath></text>
 <text class="map-st"><textPath href="#st3" startOffset="50%" text-anchor="middle">Im Altried</textPath></text>
 <g class="map-stop"><circle cx="534" cy="181" r="9" fill="#3A2433"/><path d="M530.5 177h7M534 177v8" stroke="#F6F2F4" stroke-width="1.8" stroke-linecap="round"/><text x="549" y="171" class="map-lb">Altried</text><text x="549" y="187" class="map-sm"><tspan data-l="de">Tram &amp; Bus</tspan><tspan data-l="en">Tram &amp; bus</tspan><tspan data-l="ru">Трамвай и автобус</tspan></text></g>
-<g class="map-pin"><circle cx="500" cy="291" r="22" fill="#6E3C5C" opacity=".13"/><path d="M500 287 c0 0 -15 -13 -15 -25 a15 15 0 0 1 30 0 c0 12 -15 25 -15 25z" fill="#6E3C5C" stroke="#F6F3EF" stroke-width="2.5"/><circle cx="500" cy="262" r="5.5" fill="#F6F3EF"/><g transform="translate(526 289)"><rect x="0" y="-27" width="150" height="50" rx="12" fill="#F6F3EF" stroke="#E8C9D7" stroke-width="1.5"/><text x="14" y="-6" class="map-nm">Kn’A Beauty</text><text x="14" y="12" class="map-sm">Im Altried 1A</text></g></g>
+<g class="map-pin"><circle cx="500" cy="291" r="22" fill="#6E3C5C" opacity=".13"/><path d="M500 289 L486.87 265.25 A15 15 0 1 1 513.13 265.25 Z" fill="#6E3C5C" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><circle cx="500" cy="258" r="5.5" fill="#FFFFFF"/><g transform="translate(526 289)"><rect x="0" y="-27" width="150" height="50" rx="12" fill="#F6F3EF" stroke="#E8C9D7" stroke-width="1.5"/><text x="14" y="-6" class="map-nm">Kn’A Beauty</text><text x="14" y="12" class="map-sm">Im Altried 1A</text></g></g>
 </svg>
       <figcaption>© OpenStreetMap</figcaption>
       <a class="map-a" href="https://www.google.com/maps/search/?api=1&amp;query=Im+Altried+1A,+8051+Z%C3%BCrich" target="_blank" rel="noopener" aria-label="Google Maps: Im Altried 1A, 8051 Zürich"></a>
@@ -753,10 +768,10 @@ header.hide{transform:none}
 
 <script>
 (function(){
-(function(){const m=document.querySelector('.map-svg');if(!m)return;const f=()=>m.setAttribute('viewBox',m.parentNode.clientWidth<700?'270 115 460 350':'0 0 1000 560');f();addEventListener('resize',f);})();
+(function(){const m=document.querySelector('.map-svg');if(!m)return;const f=()=>m.setAttribute('viewBox',(w=>w<370?'270 68 460 350':w<700?'270 115 460 350':'0 0 1000 560')(m.parentNode.clientWidth));f();addEventListener('resize',f);})();
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 let L='de';
-const RUD={"Nachpflege": "После процедуры", "Brazilian & SPA-Ritual": "Бразильское бикини и SPA-ритуал", "Gesicht": "Лицо", "Augenbrauen": "Брови", "Oberlippe": "Верхняя губа", "Kinn": "Подбородок", "Wangen": "Щёки", "Nase": "Нос", "Oberkörper": "Верх тела", "Achseln": "Подмышки", "Arme ganz": "Руки полностью", "Arme halb": "Руки до локтя", "Bauchlinie": "Линия живота", "Brustwarzen": "Ареолы", "Rücken ganz": "Спина полностью", "Rücken halb": "Половина спины", "Intimbereich": "Интимная зона", "Brazilian inkl. Pofalte": "Бразильское бикини (вкл. межъяго\u00adдичную зону)", "Bikinizone": "Линия бикини", "Po": "Ягодицы", "Pofalte": "Межъягодичная зона", "Beine & Füsse": "Ноги и стопы", "Beine komplett": "Ноги полностью", "Beine halb": "Ноги до колена", "Zehen": "Пальцы ног", "Danach": "После процедуры", "SPA-Ritual": "SPA-ритуал", "Brust": "Грудь", "Bauch": "Живот", "Schultern": "Плечи", "Intimbereich & Beine": "Интимная зона и ноги", "Intimbereich ": "", "Brazilian": "Бразильское бикини", "Kopf": "Голова", "Nacken": "Шея", "Ohren": "Уши", "Pakete": "Пакеты", "Geschlossen": "Закрыто", "Heute · ": "Сегодня · ", "ca. ": "около ", "Noch keine Zone gewählt": "Пока ничего не выбрано", "Noch keine Zone gewählt.": "Пока ничего не выбрано.", "Vorher/Nachher": "До/после", "Vorher": "До", "Nachher": "После", "Wimpernlifting inkl. Färben": "Ламинирование ресниц с окрашиванием", "Wimpern & Brauen: Lifting, Färben, Korrektur": "Ресницы и брови: ламинирование, окрашивание, коррекция", "Augenbrauenlifting – alles inklusive": "Ламинирование бровей – всё включено", "Augenbrauenkorrektur inkl. Färben": "Коррекция бровей с окрашиванием", "Augenbrauen färben": "Окрашивание бровей", "Wimpern färben": "Окрашивание ресниц", "Augenbrauenkorrektur ohne Färben": "Коррекция бровей без окрашивания", "Augenbrauenlifting ohne Färben": "Ламинирование бровей без окрашивания", "Augenbrauen aufhellen": "Осветление бровей", "1 Std. 20 Min.": "1 ч 20 мин", "1 Std. 35 Min.": "1 ч 35 мин", "1 Std. 15 Min.": "1 ч 15 мин", "45 Min.": "45 мин", "35 Min.": "35 мин", "15 Min.": "15 мин", "40 Min.": "40 мин", "30 Min.": "30 мин", "_": ""};
+const RUD={"Nachpflege": "После процедуры", "Brazilian & SPA-Ritual": "Бразильское бикини и SPA-ритуал", "Gesicht": "Лицо", "Augenbrauen": "Брови", "Oberlippe": "Верхняя губа", "Kinn": "Подбородок", "Wangen": "Щёки", "Nase": "Нос", "Oberkörper": "Верх тела", "Achseln": "Подмышки", "Arme ganz": "Руки полностью", "Arme halb": "Руки до локтя", "Bauchlinie": "Линия живота", "Brustwarzen": "Ареолы", "Rücken ganz": "Спина полностью", "Rücken halb": "Половина спины", "Intimbereich": "Интимная зона", "Brazilian inkl. Pofalte": "Бразильское бикини (вкл. межъяго\u00adдичную зону)", "Bikinizone": "Линия бикини", "Po": "Ягодицы", "Pofalte": "Межъяго\u00adдичная зона", "Beine & Füsse": "Ноги и стопы", "Beine komplett": "Ноги полностью", "Beine halb": "Ноги до колена", "Zehen": "Пальцы ног", "Danach": "После процедуры", "SPA-Ritual": "SPA-ритуал", "Brust": "Грудь", "Bauch": "Живот", "Schultern": "Плечи", "Intimbereich & Beine": "Интимная зона и ноги", "Intimbereich ": "", "Brazilian": "Бразильское бикини", "Kopf": "Голова", "Nacken": "Шея", "Ohren": "Уши", "Pakete": "Пакеты", "Geschlossen": "Закрыто", "Heute · ": "Сегодня · ", "ca. ": "около ", "Noch keine Zone gewählt": "Пока ничего не выбрано", "Noch keine Zone gewählt.": "Пока ничего не выбрано.", "Vorher/Nachher": "До/после", "Vorher": "До", "Nachher": "После", "Wimpernlifting inkl. Färben": "Ламинирование ресниц с окрашиванием", "Wimpern & Brauen: Lifting, Färben, Korrektur": "Ресницы и брови: ламинирование, окрашивание, коррекция", "Augenbrauenlifting – alles inklusive": "Ламинирование бровей – всё включено", "Augenbrauenkorrektur inkl. Färben": "Коррекция бровей с окрашиванием", "Augenbrauen färben": "Окрашивание бровей", "Wimpern färben": "Окрашивание ресниц", "Augenbrauenkorrektur ohne Färben": "Коррекция бровей без окрашивания", "Augenbrauenlifting ohne Färben": "Ламинирование бровей без окрашивания", "Augenbrauen aufhellen": "Осветление бровей", "1 Std. 20 Min.": "1 ч 20 мин", "1 Std. 35 Min.": "1 ч 35 мин", "1 Std. 15 Min.": "1 ч 15 мин", "45 Min.": "45 мин", "35 Min.": "35 мин", "15 Min.": "15 мин", "40 Min.": "40 мин", "30 Min.": "30 мин", "_": ""};
 const T=(de,en,ru)=>L==='de'?de:L==='en'?en:(ru!==undefined?ru:(RUD[de]!==undefined?RUD[de]:en));
 
 /* language */
@@ -769,8 +784,8 @@ const hdr=$('#hdr'),draft=$('#draft');document.documentElement.style.setProperty
 addEventListener('scroll',()=>{const y=scrollY;
   if(!draftGone&&y>20){draftGone=true;draft.style.marginTop=-draft.offsetHeight+'px';draft.classList.add('gone')}
   
-  const keep=false;
-  if(false);else if(keep)hdr.classList.remove('hide');else if(y<lastY-6||y<400)hdr.classList.remove('hide');document.body.classList.toggle('hh',hdr.classList.contains('hide'));
+  /* v26: вниз — шапка плавно уходит; чуть вверх с любого места — плавно возвращается */
+  if(y<=hdr.offsetHeight)hdr.classList.remove('hide');else if(y>lastY+2)hdr.classList.add('hide');else if(y<lastY-1)hdr.classList.remove('hide');document.body.classList.toggle('hh',hdr.classList.contains('hide'));
   lastY=y},{passive:true});
 
 /* hours */
@@ -833,10 +848,16 @@ function renderZones(){const box=$('#zones');box.innerHTML='';const data=mode===
       const b=document.createElement('button');b.className='pkg'+(on?' on':'');b.innerHTML='<b>'+p.n+'</b><span>'+desc+'</span><i>CHF '+p.p+'</i><s>CHF '+base+'</s>';
       b.addEventListener('click',()=>{if(on)p.need.forEach(k=>sel.m.delete(k));else p.need.forEach(k=>{const z=zl.find(x=>x[0]===k);if(!sel.m.has(k))toggleZone(z)});renderZones();renderSum()});c.appendChild(b)});
     d.appendChild(c);box.appendChild(d)}
-  data.forEach(gr=>{const d=document.createElement('div');d.className='zgroup';d.innerHTML='<h4>'+T(gr.g[0],gr.g[1])+'</h4>';const c=document.createElement('div');c.className='chips';
-    gr.z.forEach(z=>{const b=document.createElement('button');b.className='chip'+(sel[mode].has(z[0])?' on':'');b.innerHTML=T(z[1],z[2]).replace(/ (\S+)$/,'\u00a0$1')+' <small>'+z[3]+'.–</small>';
-      b.addEventListener('click',()=>{toggleZone(z);renderZones();renderSum()});c.appendChild(b)});
-    d.appendChild(c);box.appendChild(d)})}
+  if(mode==='w'){wGrid(box,data);return}
+  data.forEach(gr=>box.appendChild(zGroup(gr)))}
+function zChip(z){const b=document.createElement('button');b.className='chip'+(sel[mode].has(z[0])?' on':'');b.innerHTML=T(z[1],z[2]).replace(/ (\S+)$/,'\u00a0$1')+' <small>'+z[3]+'.–</small>';
+  b.addEventListener('click',()=>{toggleZone(z);renderZones();renderSum()});return b}
+function zGroup(gr){const d=document.createElement('div');d.className='zgroup';d.innerHTML='<h4>'+T(gr.g[0],gr.g[1])+'</h4>';const c=document.createElement('div');c.className='chips';
+  gr.z.forEach(z=>c.appendChild(zChip(z)));d.appendChild(c);return d}
+/* калькулятор женщин: плотная сетка по 4 (телефон 2) */
+function wGrid(box,data){const c=document.createElement('div');c.className='tiles';
+  data.forEach(gr=>gr.z.forEach((z,i)=>{const b=zChip(z);b.classList.add('tile');b.innerHTML='<em>'+(i===0?T(gr.g[0],gr.g[1]):'')+'</em><small>'+z[3]+'.–</small><span class="tn">'+T(z[1],z[2]).replace(/ (\S+)$/,'\u00a0$1')+'</span>';if(i===0)b.classList.add('first');c.appendChild(b)}));
+  box.appendChild(c)}
 function renderSum(){const list=$('#sum-list');list.innerHTML='';let price=0,time=0;const s=sel[mode];const data=zoneList();const save=$('#save');save.classList.remove('show');save.innerHTML='';const rows=[],notes=[];
   const pk=bestPkgs(s);const inPk=new Set(pk.flatMap(x=>x.p.need));
   pk.forEach(x=>{rows.push([pname(x.p),x.p.p,x.p.need.map(k=>{const z=data.find(o=>o[0]===k);return T(z[1],z[2])}).join(' + ')]);price+=x.p.p;time+=x.p.t;
@@ -923,10 +944,13 @@ function glueEnd(root){const T='[data-l],p,h1,h2,h3,h4,li,.chip,.tr,.lead,.who,.
     if(m){let h=m[1];if(/[–—]$/.test(h))h=h+'\u2060';t.data=h+'\u00a0'+m[3];return}
     if(ns.length>1&&/^\s*\S+\s*$/.test(t.data)){const pv=ns[ns.length-2];if(/\S +$/.test(pv.data)&&!/^\s/.test(t.data))pv.data=pv.data.replace(/ +$/,'\u00a0')}})}
 function glueWho(){document.querySelectorAll('.who').forEach(w=>w.childNodes.forEach(n=>{if(n.nodeType===3&&/^ · $/.test(n.data))n.data='\u00a0·\u00a0'}))}
-function renderAll(){renderToday();renderDays();renderZones();renderSum();renderMen();renderSvc();relabel();glue(document.body);glueEnd(document.body);glueWho();chipFit()}
+function renderAll(){renderToday();renderDays();renderZones();renderSum();renderMen();renderSvc();relabel();glue(document.body);glueEnd(document.body);glueWho();chipFit();wkFit()}
+const WK=new WeakMap();
+function wkFit(){if(document.fonts&&document.fonts.status!=='loaded')return;document.querySelectorAll('.wknd').forEach(e=>{if(!e.offsetParent)return;const tw=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);let n;const ns=[];while(n=tw.nextNode())ns.push(n);ns.forEach(t=>{if(WK.has(t)){t.data=WK.get(t);WK.delete(t)}});const r=document.createRange();r.selectNodeContents(e);const k=e.getBoundingClientRect();if(r.getBoundingClientRect().right>k.right-parseFloat(getComputedStyle(e).paddingRight)+1)ns.forEach(t=>{const d=t.data.replace(/\u00a0(?![–—])/g,' ');if(d!==t.data){WK.set(t,t.data);t.data=d}})})}
 function chipFit(){document.querySelectorAll('.chip').forEach(c=>{if(c.scrollWidth>c.clientWidth+1&&c.textContent.trim().split(/[\s\u00a0]+/).length<=3){const tw=document.createTreeWalker(c,NodeFilter.SHOW_TEXT);let n;while(n=tw.nextNode())if(n.data.includes('\u00a0')&&n.parentElement.tagName!=='SMALL')n.data=n.data.replace(/\u00a0/g,' ')}})}
 const qp=new URLSearchParams(location.search).get('lang');
 setLang(qp==='en'||qp==='ru'?qp:'de');
+if(document.fonts)document.fonts.ready.then(wkFit);addEventListener('resize',wkFit);
 })();
 </script>
 </body>
