@@ -50,3 +50,6 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&lb){lb.classList.remove('ope
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
 $$('.rv,.himg,.pimg').forEach(el=>io.observe(el));
+
+/* fon-06-12: Schalter entfernt, alte Wahl löschen */
+try{localStorage.removeItem('saleh_bg')}catch(e){}
