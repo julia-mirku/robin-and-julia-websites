@@ -629,6 +629,8 @@ html body .toner.fitd .scene{bottom:calc(-1 * var(--tl,0px));-webkit-mask-image:
 html body .toner.fitd .scene img{height:var(--ih2);-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 20%,#000 26%),linear-gradient(180deg,transparent 0,#000 calc(var(--ih) * .09),#000 calc(var(--ih) + var(--tl) * .45),transparent var(--ih2));-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,transparent 20%,#000 26%),linear-gradient(180deg,transparent 0,#000 calc(var(--ih) * .09),#000 calc(var(--ih) + var(--tl) * .45),transparent var(--ih2));mask-composite:intersect}
 html body .toner.fitd .sheen{-webkit-mask-size:var(--iw) var(--ih2);mask-size:var(--iw) var(--ih2)}
 html body .toner+.ba{position:relative;z-index:1}
+html body .toner.fitd .sheen{-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+html body .toner.fitd .sheen i{-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent calc(var(--x,0px) + var(--iw,0px) * .38 + 14.2857%),#000 calc(var(--x,0px) + var(--iw,0px) * .47 + 14.2857%));mask-image:linear-gradient(90deg,transparent 0,transparent calc(var(--x,0px) + var(--iw,0px) * .38 + 14.2857%),#000 calc(var(--x,0px) + var(--iw,0px) * .47 + 14.2857%))}
 }
 /* v33: «Send a photo / Get a price / Book your appointment» cards — Фактура 1 (bg_putz) in their rose tone, like the rose sheets */
 html body .steps .scard{background:linear-gradient(165deg,#e8d7d9,#d8c2c5),url(img/bg_putz.webp) 0 0/640px 640px repeat,#dfcacc;background-blend-mode:multiply,normal}
@@ -647,6 +649,12 @@ header.top.pearl{-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom
 @media (max-width:380px){.top .ig{display:none}}
 @media (min-width:398px) and (max-width:418px){html[lang=ru] .top .ig{display:none}}
 @media (max-width:345px){.top .btn.hbook{padding:0 12px;letter-spacing:.08em}html[lang=ru] .top .logo b{letter-spacing:.1em}}
+</style>
+<style id="v35">
+/* v35: шапка плавно уходит после первого блока и плавно возвращается над ним */
+header.top{transition:transform .5s cubic-bezier(.4,0,.2,1),opacity .5s cubic-bezier(.4,0,.2,1);will-change:transform}
+header.top.away{transform:translateY(-100%);opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){header.top{transition:opacity .3s linear}header.top.away{transform:none}}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
@@ -955,5 +963,8 @@ html:not(.tex0) .sheet.rose{background:radial-gradient(900px 520px at 0% 0%,rgba
 @media(max-width:900px){.fon-sw{right:10px;font-size:12.5px}.fon-sw button{padding:7px 11px}}
 </style>
 
+<script>(function(){var h=document.querySelector('header.top'),e=document.querySelector('.hero');if(!h||!e)return;var q=0;
+function u(){q=0;var a=e.getBoundingClientRect().bottom<=h.offsetHeight;if(a&&h.contains(document.activeElement))a=false;h.classList.toggle('away',a)}
+function r(){if(!q){q=1;requestAnimationFrame(u)}}addEventListener('scroll',r,{passive:true});addEventListener('resize',r);h.addEventListener('focusin',r);u()})();</script>
 </body>
 </html>
