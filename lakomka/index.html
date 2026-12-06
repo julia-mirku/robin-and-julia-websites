@@ -33,11 +33,6 @@ h2 em,h1 em{font-style:normal;color:var(--beet)}
 .sub b{color:var(--ink)}
 section{padding:96px 0}
 
-/* draft bar */
-.draft{background:var(--ink);color:#d9cfbd;font-size:13px;text-align:center;padding:7px 16px;line-height:1.35;cursor:pointer}
-.draft b{color:var(--mustard);font-weight:700}
-.draft a{color:inherit;text-decoration:none}
-.draft a:hover{text-decoration:underline;text-underline-offset:2px}
 
 /* header */
 .top{position:sticky;top:0;z-index:50;background:rgba(247,241,229,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:transform .45s var(--ease),border-color .3s,box-shadow .3s}
@@ -302,7 +297,6 @@ footer .cols{display:flex;flex-wrap:wrap;gap:8px 28px}
   .brand .nm small{display:none}
   .brand .mk{width:36px;height:36px;font-size:18px}
   .langs button{padding:6px 9px}
-  .draft{font-size:12px;padding:6px 12px}
   .hero{padding:34px 0 64px}
   .hero .lead{font-size:17px}
   .hero .acts .btn{flex:1 1 100%;justify-content:center}
@@ -715,13 +709,14 @@ h1,h2,h3{font-family:"Dela Gothic One",Unbounded,Manrope,sans-serif;font-synthes
 .top .soc{box-shadow:inset 0 0 0 1.5px var(--beet)}
 .top .langs{background:#fffaf2;box-shadow:inset 0 0 0 1px var(--line)}
 .top .langs button:not(.on){color:var(--ink)}
+/* v32: Julia 06.12 — top draft bar removed, footer credit links to our site */
+footer .jr a{text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;white-space:nowrap}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
 </head>
 <body>
 
-<div class="draft" id="draft" onclick="if(!event.target.closest('a'))window.open('https://webstudio-mirku.ch/','_blank','noopener')"><span data-t="draft"></span></div>
 
 <header class="top" id="top">
   <div class="wrap">
@@ -946,7 +941,6 @@ nto:'EMPFÄNGER',
 nfromv:'Polen · Slowakei',
 nfrom:'ABSENDER',
 nt:'Lieferschein',
-draft:'Website-Entwurf von <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b> · nur zur Ansicht – Nachrichten und Bestellungen sind noch nicht aktiv.',
 brandsub:'Osteuropäische Spezialitäten',n1:'Sortiment',n2:'Länderreise',n3:'Feste',n4:'Vorbestellen',n5:'Läden',
 hk:'Osteuropäische Spezialitäten · seit 2019',
 h1:'Frisch aus <em>der Heimat</em>.',
@@ -987,7 +981,7 @@ q4:'Ein schöner, freundlicher Laden mit grosser Auswahl an osteuropäischen Pro
 ak:'Unsere Läden',ah:'Zwei Läden, <em>ein Geschmack</em>',mapon:'Karte aktivieren',gm:'In Google Maps öffnen',route:'Route',
 zo:'Seit September 2019',zf1:'Haltestelle Waldgarten',zf2:'Parkplätze vor dem Laden',zf3:'Sonntagsverkauf im Advent',
 so:'Seit Oktober 2021',sf1:'170 m² Verkaufsfläche',sf2:'Parkplatz am Eingang',sf3:'Manche Neuheiten gibt es nur hier',
-foot:'Entwurf von Julia &amp; Robin Mirku · nur zur Ansicht'},
+foot:'<span class="jr">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></span>'},
 en:{
 pos:'NO.',mpl:'Poland',msk:'Slovakia',w1:'Acidko',w2:'Hamé Kečup',w3:'Pierogi ruskie',zin:'Entrance in the inner courtyard – just follow the route',aMenu:'Menu',aLang:'Language',aFb:'Lakomka on Facebook',aMinus:'Decrease quantity',aPlus:'Increase quantity',aDel:'Remove',aMz:'Map: Lakomka Zurich',aMs:'Map: Lakomka Stansstad',dsg:'Privacy',dsgp:'This site stores no personal data and sets no advertising cookies. If you write to us on WhatsApp, we use your details only to handle your order.',desc:'Eastern European specialities from Poland, Slovakia, Czechia, Ukraine and the Caucasus – in Zurich-Schwamendingen and Stansstad.',
 r44:'4.4',r47:'4.7',cz:'Zurich',cs:'Stansstad',hz:'Zurich',hs:'Stansstad',today:'today',sunz:'Sunday · open on selected Sundays only',sunfb:'Sunday: see Facebook',sunrow:'selected Sundays only, <span class="nw">10:00 – 18:00</span>',ot:["", "On Fat Thursday we have pączki.", "Reviewers single out the Slovak mustard.", "Pribináček – the classic for kids and grown-ups.", "Varenyky and Kyiv cake – for a celebration or just because.", "Borjomi from Georgia and Caucasian sauces."],
@@ -1002,7 +996,6 @@ nto:'TO',
 nfromv:'Poland · Slovakia',
 nfrom:'FROM',
 nt:'Delivery note',
-draft:'Website draft by <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b> · preview only – messages and orders are not active yet.',
 brandsub:'Eastern European specialities',n1:'Just in',n2:'By country',n3:'Celebrations',n4:'Pre-order',n5:'Shops',
 hk:'Eastern European specialities · since 2019',
 h1:'Fresh from <em>home</em>.',
@@ -1043,7 +1036,7 @@ q4:'Nice friendly shop with a wide variety of Eastern European products. I like 
 ak:'Our shops',ah:'Two shops, <em>one taste</em>',mapon:'Show map',gm:'Open in Google Maps',route:'Directions',
 zo:'Open since September 2019',zf1:'Near the Waldgarten stop',zf2:'Parking out front',zf3:'Sunday opening in Advent',
 so:'Open since October 2021',sf1:'170 m² of shop space',sf2:'Parking at the entrance',sf3:'Some new products available only here',
-foot:'Draft by Julia &amp; Robin Mirku · preview only'},
+foot:'<span class="jr">Website by <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Visit our website</a></span>'},
 ru:{
 pos:'№',mpl:'Польша',msk:'Словакия',w1:'Acidko',w2:'Кетчуп Hamé',w3:'Вареники (pierogi ruskie)',zin:'Вход со двора — просто следуйте маршруту',aMenu:'Меню',aLang:'Язык',aFb:'Lakomka в Facebook',aMinus:'Уменьшить количество',aPlus:'Увеличить количество',aDel:'Удалить',aMz:'Карта: Лакомка, Цюрих',aMs:'Карта: Лакомка, Штансштад',dsg:'Конфиденциальность',dsgp:'Этот сайт не сохраняет персональные данные и не ставит рекламные cookie. Если вы пишете нам в WhatsApp, мы используем ваши данные только для обработки заказа.',desc:'Восточноевропейские продукты из Польши, Словакии, Чехии, Украины и с Кавказа — в Цюрихе (Шваммендинген) и Штансштаде.',
 r44:'4,4',r47:'4,7',cz:'Цюрих',cs:'Штансштад',hz:'Цюрих',hs:'Штансштад',today:'сегодня',sunz:'воскресенье · открыто только в отдельные воскресенья',sunfb:'воскресенье: см. Facebook',sunrow:'в отдельные воскресенья, <span class="nw">10:00–18:00</span>',ot:["", "В Жирный четверг у нас польские пончики — pączki.", "Словацкую горчицу особенно хвалят в отзывах.", "Pribináček — классика для детей и взрослых.", "Вареники и Киевский торт — к празднику или просто так.", "Боржоми из Грузии и кавказские соусы."],
@@ -1058,7 +1051,6 @@ nto:'КУДА',
 nfromv:'Польша · Словакия',
 nfrom:'ОТКУДА',
 nt:'Накладная',
-draft:'Черновик сайта от <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b> · только для просмотра — сообщения и заказы пока не работают.',
 brandsub:'Восточноевропейские продукты',n1:'Что привезли',n2:'По странам',n3:'Праздники',n4:'Предзаказ',n5:'Магазины',
 hk:'Восточноевропейские продукты · с 2019 года',
 h1:'Свежее — <em>с родины</em>.',
@@ -1099,7 +1091,7 @@ q4:'Приятный, дружелюбный магазин с большим в
 ak:'Наши магазины',ah:'Два магазина — <em>один вкус</em>',mapon:'Включить карту',gm:'Открыть в Google Картах',route:'Маршрут',
 zo:'С сентября 2019 года',zf1:'Остановка Waldgarten',zf2:'Парковка у входа',zf3:'Открыто в воскресенья перед Рождеством',
 so:'С октября 2021 года',sf1:'170 м² торгового зала',sf2:'Парковка у входа',sf3:'Некоторые новинки — только здесь',
-foot:'Черновик от Julia &amp; Robin Mirku · только для просмотра'}
+foot:'<span class="jr">Сайт сделали <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Посетите наш сайт</a></span>'}
 };
 // hours: [open,close] minutes per weekday Mon..Sun
 const SPECIAL={s:{'2026-12-08':null}};
