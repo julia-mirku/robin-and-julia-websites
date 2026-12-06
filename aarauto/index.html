@@ -1017,6 +1017,15 @@ html body #bewertungen .haken{row-gap:22px}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
+<style id="fakt1-06-12">
+/* 06.12 Фактура 1 (штукатурка) на два светлых блока: «Darauf zählen Sie» и Werkstatt. Тон Aarauto: luminosity на #ECEBE7. */
+.versprechen,.werk{background-color:#ECEBE7;
+  background-image:radial-gradient(800px 600px at 100% 30%,rgba(255,255,255,.45),transparent 70%),radial-gradient(800px 600px at 0% 75%,rgba(120,112,100,.06),transparent 70%),url(img/bg_putz.webp);
+  background-size:auto,auto,640px 640px;background-blend-mode:normal,normal,luminosity}
+.werk{background-image:linear-gradient(rgba(236,235,231,0) calc(100% - 180px),#ECEBE7),radial-gradient(800px 600px at 100% 30%,rgba(255,255,255,.45),transparent 70%),radial-gradient(800px 600px at 0% 75%,rgba(120,112,100,.06),transparent 70%),url(img/bg_putz.webp);
+  background-size:auto,auto,auto,640px 640px;background-blend-mode:normal,normal,normal,luminosity;
+  background-position:0 0,0 0,0 0,0 var(--putz-y,0px)}
+</style>
 </head>
 <body>
 <div class="mk-hinweis" id="mk-hinweis" role="note" lang="de" data-jr onclick="if(!event.target.closest('a'))window.open('https://webstudio-mirku.ch/','_blank','noopener')"><i aria-hidden="true"></i>Website-Entwurf von <a class="jr-link" href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · nur zur Ansicht – einige Links und Funktionen sind noch nicht aktiv. <span class="mk-lang">Gefällt Ihnen der Entwurf? Haben Sie schon eine Website, setzen wir ihn auf Wunsch auf Ihre bestehende Adresse – der Link bleibt gleich, nur das Aussehen ändert sich.</span></div>
@@ -1827,5 +1836,10 @@ setInterval(zeigen,30000);
 <script>/* Plaschke: beim ersten Scrollversuch fährt sie weg (die Seite steht hier, bis das Tor offen ist) */
 /* Hinweis-Leiste klappt nicht mehr zu: das Zuklappen hat das Autobild beim Öffnen der Jalousie verschoben (PД3) */</script>
 <style id="crop-fix">.vb3-k1 img:not(#zz){object-position:55% 60%}.vb3-k3 img:not(#zz){object-position:64% 50%}</style>
+<script id="fakt1-06-12-js">
+(function(){var v=document.querySelector('.versprechen'),w=document.querySelector('.werk');if(!v||!w)return;
+function s(){w.style.setProperty('--putz-y',(-(w.getBoundingClientRect().top-v.getBoundingClientRect().top)%640)+'px')}
+s();if(window.ResizeObserver)new ResizeObserver(s).observe(v);addEventListener('resize',s);})();
+</script>
 </body>
 </html>
