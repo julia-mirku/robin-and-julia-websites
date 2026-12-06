@@ -929,7 +929,7 @@ function L_(){return root.dataset.l}
 function T3(de,en,ru){var l=L_();return l==='ru'?ru:(l==='en'?en:de)}
 function setLang(l){root.dataset.l=l;root.lang=l;document.title=T3('Marina Beauty – Permanent-Make-up in Zürich, Schwyz und Lugano','Marina Beauty – Permanent Make-up in Zürich, Schwyz and Lugano','Marina Beauty – перманентный макияж в Цюрихе, Швице и Лугано');var md=document.querySelector('meta[name=description]');if(md)md.content=T3('Permanent-Make-up, Laminierung und Gesichtsbehandlungen bei Marina in Zürich, Schwyz und Lugano.','Permanent make-up, lamination and facial treatments with Marina in Zürich, Schwyz and Lugano.','Перманентный макияж, ламинирование и уход за лицом у Марины в Цюрихе, Швице и Лугано.');document.querySelectorAll('[data-a-'+l+']').forEach(function(e){e.setAttribute('aria-label',e.getAttribute('data-a-'+l))});document.querySelectorAll('[data-alt-'+l+']').forEach(function(e){e.alt=e.getAttribute('data-alt-'+l)});document.querySelectorAll('.langs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l)});try{localStorage.setItem('mb_lang',l)}catch(e){}renderBA();renderRev();renderHeal();renderWax();updateWa();if(window._pins)_pins.forEach(function(p){p.setIcon(p._mk())});}
 var q=new URLSearchParams(location.search).get('lang');var saved=null;try{saved=localStorage.getItem('mb_lang')}catch(e){}
-document.querySelectorAll('.langs button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang)})});
+document.querySelectorAll('.langs button').forEach(function(b){b.addEventListener('click',function(){if(b.dataset.lang===root.dataset.l)return;setLang(b.dataset.lang);if(window._topReset)_topReset()})});
 
 function gmUrl(k){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(CITY[k].q)}
 function gmOpen(k){window.open(gmUrl(k),'_blank','noopener')}
@@ -1072,9 +1072,15 @@ var tq=false;addEventListener('scroll',function(){if(!tq){tq=true;requestAnimati
 document.querySelectorAll('.drop').forEach(function(b){b.addEventListener('click',function(){picked=true;lipTop.src='img/lips/'+b.dataset.shade+'.webp';lipTop.style.opacity=1;document.querySelectorAll('.drop').forEach(function(x){x.setAttribute('aria-pressed',x===b)})})});
 ['rose','berry','coral','nude'].forEach(function(k){new Image().src='img/lips/'+k+'.webp'});
 paintFx();
-(function(){var t=document.getElementById('top'),ly=scrollY,q=false;
+(function(){var t=document.getElementById('top'),ly=scrollY,q=false,hov=false,quiet=0;
+/* 07.12: Kopfzeile bleibt, solange Maus/Fokus drauf; Sprung nach Sprachwechsel zählt nicht als Scroll */
+window._topReset=function(){ly=Math.max(0,scrollY);quiet=Date.now()+400;t.classList.remove('hide')};
+t.addEventListener('mouseenter',function(){hov=true;t.classList.remove('hide')});
+t.addEventListener('mouseleave',function(){hov=false;ly=Math.max(0,scrollY);var a=document.activeElement;if(a&&t.contains(a)&&!a.matches(':focus-visible'))a.blur()});
+t.addEventListener('focusout',function(){ly=Math.max(0,scrollY)});
 function upd(){q=false;var y=Math.max(0,scrollY),d=y-ly,lim=t.offsetHeight;
- if(y<=lim||t.contains(document.activeElement)){t.classList.remove('hide')}
+ if(Date.now()<quiet){ly=y;return}
+ if(y<=lim||hov||t.contains(document.activeElement)){t.classList.remove('hide')}
  else if(d>2){t.classList.add('hide')}
  else if(d<0){t.classList.remove('hide')}
  ly=y}
