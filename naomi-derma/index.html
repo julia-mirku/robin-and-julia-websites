@@ -61,9 +61,6 @@ html[data-l="de"] [lang]:not([lang="de"]):not(html),html[data-l="en"] [lang]:not
 .btn-soft{background:var(--color-paper-2);color:var(--color-ink)}
 .btn-soft:hover{background:var(--color-paper-3)}
 
-/* draft bar */
-.draft{background:var(--color-river-2);color:var(--color-on-river-2);font-size:var(--text-xs);text-align:center;padding:var(--space-xs) var(--space-md);line-height:1.45}
-.draft a{color:var(--color-on-river)}
 
 /* header */
 .top{position:sticky;top:0;z-index:var(--z-sticky-nav);background:var(--tint-5);color:var(--color-on-river);backdrop-filter:blur(10px)}
@@ -296,7 +293,7 @@ footer{background:var(--color-river);color:var(--color-on-river-2);padding-block
 footer .wrap{display:flex;justify-content:space-between;gap:var(--gap-columns);align-items:flex-start;flex-wrap:wrap}
 footer .logo b{color:var(--color-on-river)}
 footer .small{margin-top:var(--space-xs);font-size:var(--text-xs)}
-footer .small a,.draft a{display:inline-block;padding:var(--space-2xs) var(--space-3xs)}
+footer .small a{display:inline-block;padding:var(--space-2xs) var(--space-3xs)}
 .f-name{display:flex;align-items:center;gap:var(--space-md);flex-wrap:wrap;margin-bottom:var(--space-xs)}
 .legal{display:flex;flex-direction:column;gap:var(--space-xs);min-width:260px}
 .legal summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--color-on-river);font-weight:600}
@@ -682,7 +679,6 @@ footer{position:relative;z-index:3;background:transparent;margin-top:calc(-1 * v
 <script defer src="/shared/umami-events.js"></script>
 </head>
 <body>
-<div class="draft"><span lang="de">Website-Entwurf von <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, nur zur Ansicht. Gefällt er Ihnen? Wir stellen ihn unter Ihrer eigenen Adresse online.</span><span lang="en">Website draft by <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, preview only. Like it? We’ll put it online at your own web address.</span><span lang="ru">Черновик сайта от <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, только для просмотра. Нравится? Разместим его в интернете под вашим собственным адресом.</span></div>
 
 <header class="top">
   <div class="wrap">
@@ -903,7 +899,7 @@ footer{position:relative;z-index:3;background:transparent;margin-top:calc(-1 * v
     <div class="f-main">
       <div class="f-name"><a class="logo" href="#top"><b>Naomi Derma</b></a><a class="ig" href="https://www.instagram.com/naomi_derma.ch/" target="_blank" rel="noopener" aria-label="Instagram @naomi_derma.ch"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg><span class="t">@naomi_derma.ch</span></a></div>
       <div><span lang="de">Tetiana Shevchuk, Dermokosmetologie, Limmatquai 118, 8001 Zürich</span><span lang="en">Tetiana Shevchuk, dermo-cosmetology, Limmatquai 118, 8001 Zurich</span><span lang="ru">Татьяна Шевчук, дермокосметология, Limmatquai 118, 8001 Zürich</span></div>
-      <div class="small"><span lang="de">Website-Entwurf von</span><span lang="en">Website draft by</span><span lang="ru">Черновик сайта от</span> <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></div>
+      <div class="small"><span lang="de">Website von</span><span lang="en">Website by</span><span lang="ru">Сайт сделали</span> <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener"><span lang="de">Besuchen Sie unsere Website</span><span lang="en">Visit our website</span><span lang="ru">Посетите наш сайт</span></a></div>
     </div>
     <div class="legal">
       <details><summary><span lang="de">Impressum</span><span lang="en">Legal notice</span><span lang="ru">Выходные данные</span></summary><p>Naomi Derma, Tetiana Shevchuk<br>Limmatquai 118, 8001 Zürich<br><a href="tel:+41795502962">079 550 29 62</a></p></details>
@@ -1093,7 +1089,7 @@ PH.addEventListener('change',render);
 /* v3.11: on touch screens (no fixed backgrounds) keep the texture tile continuous across blocks */
 {if(matchMedia('(hover:none) and (pointer:coarse)').matches){const els=[...document.querySelectorAll('.tex,.finder,.book,.about')];const al=()=>els.forEach(e=>{const y=Math.round(e.getBoundingClientRect().top+scrollY);e.style.setProperty('--ty',(-(y%640))+'px')});al();addEventListener('load',al);addEventListener('resize',al);if('ResizeObserver' in window)new ResizeObserver(al).observe(document.body)}}
 /* header: hide on scroll down, show on any scroll up (passive, scrolling itself untouched) */
-{const T=$('.top'),D=$('.draft');if(T){let ly=scrollY;addEventListener('scroll',()=>{const y=scrollY,m=document.querySelector('.menu[open]');if(y<ly||m||y<=(D?D.offsetHeight:0)+T.offsetHeight)T.classList.remove('hide');else if(y>ly)T.classList.add('hide');ly=y},{passive:true})}}
+{const T=$('.top');if(T){let ly=scrollY;addEventListener('scroll',()=>{const y=scrollY,m=document.querySelector('.menu[open]');if(y<ly||m||y<=T.offsetHeight)T.classList.remove('hide');else if(y>ly)T.classList.add('hide');ly=y},{passive:true})}}
 /* map variants Jetzt | A | B */
 </script>
 
