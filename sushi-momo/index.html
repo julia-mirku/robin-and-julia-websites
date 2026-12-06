@@ -1318,6 +1318,13 @@ html:not(.t-alt) .tw-logo2{display:block;order:2;height:26px;width:auto;border-r
  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 14%,#000 86%,transparent 100%);
  mask-image:linear-gradient(to bottom,transparent 0,#000 14%,#000 86%,transparent 100%)}
 </style>
+<style>/* 06.12 Julia: Faktur 1 auf allen Bloecken bis zum Fuss, wie bei Karte und Sushi oder Momo */
+#theke.pad,#galerie.pad,#boxen.pad,#stimmen.pad,#besuch.pad,footer.ft{isolation:isolate}
+footer.ft{position:relative}
+#theke.pad::before,#galerie.pad::before,#boxen.pad::before,#stimmen.pad::before,#besuch.pad::before,footer.ft::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:url(img/bg_putz.webp) 0 0/640px 640px repeat;mix-blend-mode:soft-light;opacity:.9;filter:grayscale(1) brightness(.533) contrast(6)}
+#beides.pad::before{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 14%);mask-image:linear-gradient(to bottom,transparent 0,#000 14%)}
+</style>
 </head>
 <body>
 
