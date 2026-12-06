@@ -39,9 +39,6 @@ h2 em,h1 em{font-style:italic;font-weight:500;color:var(--tile)}
 section{padding:80px 0}
 .nb{white-space:nowrap}
 
-/* draft bar */
-#draft{background:var(--ink);color:#EDE6DA;font-size:14px;text-align:center;padding:7px 16px;line-height:1.35;transition:margin-top .6s ease, opacity .6s ease}
-#draft.gone{opacity:0}
 
 /* header */
 header{position:sticky;top:0;z-index:50;background:rgba(246,248,242,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:transform .45s cubic-bezier(.2,.7,.2,1), border-color .3s}
@@ -257,28 +254,6 @@ footer a{text-decoration:none;transition:color .2s}
 footer a:hover{color:var(--tile)}
 footer nav{display:flex;gap:20px}
 
-
-/* story in four pictures */
-.story{padding:40px 0 80px}
-.story-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:36px}
-.story-head h2{margin-bottom:0;flex:1 1 62%}
-.story-head p{color:var(--ink2);max-width:40ch;font-size:17.5px}
-.frames{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:fr}
-.frame{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 12px 18px;transition:transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s, border-color .25s;cursor:default}
-.frame:nth-child(odd){transform:rotate(-1.2deg)}
-.frame:nth-child(even){transform:rotate(1deg) translateY(14px)}
-.frame:hover{transform:rotate(0) translateY(-6px);box-shadow:0 26px 50px -28px rgba(65,67,69,.55);border-color:var(--tile);z-index:2}
-.frame .pic{border-radius:12px;overflow:hidden;aspect-ratio:4/3;background:var(--plaster2)}
-.frame .pic img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
-.frame:hover .pic img{transform:scale(1.05)}
-.frame .no{position:absolute;top:-12px;left:-10px;width:38px;height:38px;border-radius:50%;background:var(--tile);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-weight:600;font-size:18px;box-shadow:0 6px 14px -6px rgba(85,112,10,.7);transition:transform .3s}
-.frame:nth-child(1) .no{background:var(--sky)}
-.frame:nth-child(2) .no{background:var(--sun);color:var(--ink)}
-.frame:nth-child(3) .no{background:var(--coral)}
-.frame:nth-child(4) .no{background:var(--lime);color:var(--ink)}
-.frame:hover .no{transform:rotate(-12deg) scale(1.08)}
-.frame .say{font-family:var(--serif);font-style:italic;font-size:20px;line-height:1.25;margin:14px 6px 6px}
-.frame .fact{font-size:15.5px;color:var(--ink2);margin:0 6px;line-height:1.45}
 
 /* nervousness dial */
 .dial{margin-top:30px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 22px 20px}
@@ -614,7 +589,6 @@ main>section{position:relative;isolation:isolate}
 #leistungen::before,#praxis::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(circle,color-mix(in srgb,var(--ink) 9%,transparent) 1px,transparent 1.6px) 0 0/22px 22px;
   -webkit-mask:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent)}
-#geschichte{background:radial-gradient(60% 70% at 100% 50%,color-mix(in srgb,var(--sage-soft) 60%,transparent),transparent 70%)}
 #kosten{background:radial-gradient(55% 70% at 0% 40%,color-mix(in srgb,var(--tile-soft) 65%,transparent),transparent 70%),radial-gradient(50% 60% at 100% 90%,color-mix(in srgb,var(--sage-soft) 55%,transparent),transparent 70%)}
 #kontakt{background:radial-gradient(60% 60% at 85% 20%,color-mix(in srgb,var(--sage-soft) 70%,transparent),transparent 70%),radial-gradient(45% 50% at 5% 85%,color-mix(in srgb,var(--tile-soft) 55%,transparent),transparent 70%)}
 
@@ -778,13 +752,19 @@ form.req>.btn{min-height:48px;padding-top:12px;padding-bottom:12px}
 .qa .ans .go{display:inline-flex;gap:6px;margin-top:8px;font-weight:700;color:var(--ink);text-decoration:none}
 .qa .ans .go:hover{text-decoration:underline}
 @media (max-width:420px){.qa summary{font-size:18px;padding:14px 16px}.qa .ans{padding:0 16px 16px}}
+
+/* v37: no draft bar; our line at the very bottom; FAQ centred */
+.faq h2{text-align:center}
+.faq-list{margin-inline:auto}
+footer .byline{text-align:center;font-size:13px;color:var(--ink2);padding:2px 0 16px}
+footer .byline a{color:var(--ink2);text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--ink2) 45%,transparent)}
+footer .byline a:hover{color:var(--ink);text-decoration-color:currentColor}
+@media (max-width:640px){footer .byline{font-size:12.5px;padding:0 0 14px}}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
 </head>
 <body>
-
-<div id="draft"><span data-i18n="draft">Website-Entwurf von Julia &amp; Robin Mirku · nur zur Ansicht – einige Links und Funktionen sind noch nicht aktiv.</span></div>
 
 <header id="top">
   <div class="wrap hbar">
@@ -878,21 +858,6 @@ form.req>.btn{min-height:48px;padding-top:12px;padding-bottom:12px}
           <div class="item"><h3 data-i18n="s16h">Sport- &amp; Schutzschienen</h3><p data-i18n="s16p">Individuell angepasste Schienen für den Sport und gegen nächtliches Knirschen.</p></div>
         </div>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="story" id="geschichte">
-  <div class="wrap">
-    <div class="story-head">
-      <h2 class="rv" data-i18n-html="sth">Ein Zahnarztbesuch <em>in vier Bildern</em></h2>
-      <p class="rv" data-i18n="stp">So läuft ein Besuch bei uns ab – Schritt für Schritt.</p>
-    </div>
-    <div class="frames">
-      <figure class="frame rv"><div class="pic"><img src="img/photo1.jpg" data-i18n-alt="alt1" alt="Symbolbild: ein nachdenklicher Mann mit Telefon auf dem Sofa" loading="lazy"></div><figcaption><p class="say" data-i18n="st1">«Zahnarzt? Mir wird schon beim Gedanken mulmig.»</p><p class="fact" data-i18n="st1f">Das geht vielen so. Rufen Sie einfach an.</p></figcaption></figure>
-      <figure class="frame rv"><div class="pic"><img src="img/photo2.jpg" data-i18n-alt="alt2" alt="Symbolbild: Zahnärztin erklärt einem Patienten am Zahnmodell die Behandlung" loading="lazy"></div><figcaption><p class="say" data-i18n="st2">«Erst reden, dann behandeln.»</p><p class="fact" data-i18n="st2f">Wir erklären verständlich, was ansteht – und welche Alternativen es gibt.</p></figcaption></figure>
-      <figure class="frame rv"><div class="pic"><img src="img/photo3.jpg" data-i18n-alt="alt3" alt="Symbolbild: entspannter Patient unter einer Decke im Behandlungsstuhl, daneben die Zahnärztin" loading="lazy"></div><figcaption><p class="say" data-i18n="st3">«Hier bin ich in guten Händen.»</p><p class="fact" data-i18n="st3f">Ruhig und ohne Druck – Sie bestimmen das Tempo.</p></figcaption></figure>
-      <figure class="frame rv"><div class="pic"><img src="img/photo4.jpg" data-i18n-alt="alt4" alt="Symbolbild: Patient geht lächelnd durch die Altstadt" loading="lazy"></div><figcaption><p class="say" data-i18n="st4">«Gar nicht so schlimm.»</p><p class="fact" data-i18n="st4f">Auf Wunsch erinnern wir Sie rechtzeitig an die nächste Kontrolle und Dentalhygiene.</p></figcaption></figure>
     </div>
   </div>
 </section>
@@ -1015,13 +980,13 @@ form.req>.btn{min-height:48px;padding-top:12px;padding-bottom:12px}
     <div id="impressum"><h3 data-i18n="imp">Impressum</h3><p>Zahnarztpraxis Dr. med. dent. Svetlana Felk · Untertor&nbsp;4, 8400&nbsp;Winterthur · <a href="tel:+41522134466">+41&nbsp;52&nbsp;213&nbsp;44&nbsp;66</a> · <a href="mailto:zahnarztwinterthur@outlook.com">zahnarztwinterthur@outlook.com</a></p></div>
     <div id="datenschutz"><h3 data-i18n="dsg">Datenschutz</h3><p data-i18n="dsp">Ihre Angaben verwenden wir nur, um Ihre Anfrage zu beantworten, und geben sie nicht weiter. Google Maps öffnet sich erst nach Ihrem Klick.</p></div>
   </div>
+  <div class="wrap byline"><span data-i18n-html="by">Website von <a href='https://webstudio-mirku.ch/' target='_blank' rel='noopener'>Julia &amp; Robin Mirku</a> · <a href='https://webstudio-mirku.ch/' target='_blank' rel='noopener'>Besuchen Sie unsere Website</a></span></div>
 </footer>
 
 <script>
 const T={
 de:{altB:"Heller Behandlungsraum mit grünem Stuhl und Blick auf die Altstadt"},
 ru:{
-draft:"Черновик сайта от Julia & Robin Mirku · только для просмотра – некоторые ссылки и функции пока не работают.",
 brand:"Стоматология доктора Фельк",brandsub:"с 2008 года",
 nav1:"Услуги",nav2:"Если страшно",nav3:"Стоимость",nav4:"О нас",nav5:"Контакты",
 h1:"Без страха. <em>Без сюрпризов.</em>",
@@ -1077,15 +1042,14 @@ foot:"© 2026 Стоматология доктора Светланы Фель�
 altA:"Кабинет с деревянным полом и видом на старый город",altB:"Светлый кабинет с зелёным креслом и видом на старый город",
 alt1:"Символическое фото: задумчивый мужчина с телефоном на диване",alt2:"Символическое фото: стоматолог объясняет пациенту лечение на модели зубов",alt3:"Символическое фото: спокойный пациент под пледом в кресле, рядом стоматолог",alt4:"Символическое фото: пациент с улыбкой идёт по старому городу",
 altcare:"Зубные щётки, зеркало и зубная нить на льняной ткани",altal:"Прозрачная капа в футляре",altcalm:"Стоматологическое кресло с пледом, рядом стакан воды",altmap:"Карта старого города Винтертура с практикой и вокзалом",
-arnav:"Главное меню",arlang:"Язык",arcall:"Позвонить: 052 213 44 66",armenu:"Меню",ardoors:"Быстрый выбор",faqh:"Частые вопросы",arseg:"Тариф",svcl:"Услуги"
+arnav:"Главное меню",arlang:"Язык",arcall:"Позвонить: 052 213 44 66",armenu:"Меню",ardoors:"Быстрый выбор",faqh:"Частые вопросы",by:"Сайт сделали <a href='https://webstudio-mirku.ch/' target='_blank' rel='noopener'>Julia &amp; Robin Mirku</a> · <a href='https://webstudio-mirku.ch/' target='_blank' rel='noopener'>Посетите наш сайт</a>",arseg:"Тариф",svcl:"Услуги"
 },
 en:{mail:"E-mail",anr1:"5 min walk from the main station, in\u00a0the\u00a0pedestrian\u00a0zone",anr2:"Coop/Manor, Bahnhof and Archhöfe car parks nearby",
-draft:"Website draft by Julia & Robin Mirku · preview only – some links and features are not active yet.",
 brand:"Dr. Felk Dental Practice",brandsub:"since 2008",
 nav1:"Treatments",nav2:"Anxious patients",nav3:"Costs",nav4:"About",nav5:"Contact",
 h1:"No fear. <em>No surprises.</em>",
 lead:"Dr Svetlana Felk has been treating patients in Winterthur’s Old Town since 2008 – gently, with special care for anxious patients and with costs you know in advance. From check-ups to fast help in an emergency.",
-phh:"Just tell us <em>what’s wrong</em>",q1:"“I have toothache.”",q2:"“I’m scared of the treatment.”",q2p:"You’re not alone. We explain everything beforehand and take our time.",q3:"“I need a check-up.”",q3p:"Check-up and dental hygiene – we remind you when the next one is due.",q4:"“What will it cost?”",q4p:"Billing by the SSO tariff – with a cost estimate if you wish.",q4g:"See costs",faqh:"Frequently asked questions",
+phh:"Just tell us <em>what’s wrong</em>",q1:"“I have toothache.”",q2:"“I’m scared of the treatment.”",q2p:"You’re not alone. We explain everything beforehand and take our time.",q3:"“I need a check-up.”",q3p:"Check-up and dental hygiene – we remind you when the next one is due.",q4:"“What will it cost?”",q4p:"Billing by the SSO tariff – with a cost estimate if you wish.",q4g:"See costs",faqh:"Frequently asked questions",by:"Website by <a href='https://webstudio-mirku.ch/' target='_blank' rel='noopener'>Julia &amp; Robin Mirku</a> · <a href='https://webstudio-mirku.ch/' target='_blank' rel='noopener'>Visit our website</a>",
 cta1:"Request an appointment",near:"a few minutes’ walk from the station",mailshort:"Send an email",
 althero:"Treatment room overlooking the Old Town roofs",since:"own practice in Winterthur",
 d1h:"Toothache?",d1p:"Give us a call – emergencies get an appointment at short notice.",d1g:"Call",
@@ -1221,8 +1185,8 @@ document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{tpv=+b.datase
 document.querySelectorAll('.chips').forEach(g=>g.querySelectorAll('.chip:not(.solo)').forEach(c=>c.onclick=()=>{g.querySelectorAll('.chip:not(.solo)').forEach(x=>x.setAttribute('aria-pressed',x===c))}));
 document.getElementById('req').addEventListener('submit',e=>{e.preventDefault();document.getElementById('sent').classList.add('on')});
 
-// header + draft bar
-const hdr=document.querySelector('header'),draft=document.getElementById('draft');let lastY=scrollY,draftGone=false;
+// header
+const hdr=document.querySelector('header');let lastY=scrollY;
 addEventListener('scroll',()=>{const y=scrollY;
   hdr.classList.toggle('scrolled',y>10);
   if(!document.getElementById('mnav').classList.contains('open')){if(y>lastY+6&&y>300)hdr.classList.add('hide');else if(y<lastY-6)hdr.classList.remove('hide')}
