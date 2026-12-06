@@ -743,12 +743,24 @@ footer .legal a{color:var(--tile-d)}
 .c-grid .dayinfo .hrs{font-family:var(--sans);font-size:14.5px;color:var(--ink);font-weight:700;margin:0}
 .c-grid .dayinfo .nw{white-space:nowrap}
 @media (max-width:420px){.c-grid .dayinfo{padding:10px 14px;gap:2px 8px}.c-grid .dayinfo .dn,.c-grid .dayinfo .hrs{font-size:13.5px}}
-.c-grid .hm{flex:1 1 auto}
-.c-grid .hm .weekc{display:flex;flex-direction:column}
-.c-grid .hm .weekc .week{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-evenly;margin-bottom:4px;font-size:15px}
-.c-grid .hm .weekc .week li{align-items:center;padding-top:4px;padding-bottom:4px}
-.c-grid .hm .weekc .week li+li{border-top:1px solid var(--line)}
-@media (max-width:960px){.c-grid .hm .weekc .week li{padding-top:3px;padding-bottom:3px}}
+
+/* v35: form — reason as small select in the title row, no anxiety toggle, tighter spacing */
+form.req .rhead{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin-bottom:2px}
+form.req .rhead h3{margin:0}
+form.req .grund{appearance:none;-webkit-appearance:none;font:600 14px/1.2 var(--sans);color:var(--ink);background:var(--plaster) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23414345' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 12px center;border:1px solid var(--line);border-radius:999px;padding:9px 34px 9px 14px;min-height:40px;cursor:pointer;max-width:100%}
+form.req .grund:hover{border-color:var(--tile)}
+form.req .grund:focus{outline:none;border-color:var(--tile);box-shadow:0 0 0 3px var(--tile-soft)}
+form.req .sub{margin-bottom:12px}
+form.req .frow{gap:10px;margin-bottom:8px}
+form.req .field.mail{margin-bottom:8px}
+form.req .field label{margin-bottom:3px}
+form.req .field input{padding:8px 14px}
+form.req .when.chips{margin-bottom:10px}
+form.req .when .chip{min-height:40px}
+form.req .fmsg{margin-bottom:12px!important}
+form.req{padding:24px}
+.c-grid form.req .fmsg textarea{min-height:52px;height:52px;flex:1 1 auto}
+form.req>.btn{min-height:48px;padding-top:12px;padding-bottom:12px}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
@@ -972,16 +984,8 @@ footer .legal a{color:var(--tile-d)}
         </div>
       </div>
       <form class="req rv" id="req" novalidate>
-        <h3 data-i18n="fh">Termin anfragen</h3>
+        <div class="rhead"><h3 data-i18n="fh">Termin anfragen</h3><select id="grund" class="grund" data-i18n-aria="wsel" aria-label="Grund wählen"><option value="" selected disabled hidden data-i18n="wsel">Grund wählen</option><option data-i18n="w1">Kontrolle</option><option data-i18n="w2">Hygiene</option><option data-i18n="w3">Schmerzen</option><option data-i18n="w4">Aligner</option><option data-i18n="w5">Anderes</option></select></div>
         <p class="sub" data-i18n="fs">Wir rufen Sie so schnell wie möglich zurück.</p>
-        <div class="chips" id="why">
-          <button type="button" class="chip" aria-pressed="true" data-i18n="w1">Kontrolle</button>
-          <button type="button" class="chip" aria-pressed="false" data-i18n="w2">Hygiene</button>
-          <button type="button" class="chip" aria-pressed="false" data-i18n="w3">Schmerzen</button>
-          <button type="button" class="chip" aria-pressed="false" data-i18n="w4">Aligner</button>
-          <button type="button" class="chip" aria-pressed="false" data-i18n="w5">Anderes</button>
-        </div>
-        <div class="anxrow"><button type="button" class="chip solo" id="anx" aria-pressed="false" data-i18n="anx">Ich habe Angst vor der Behandlung</button></div>
         <div class="frow">
           <div class="field"><label for="fn" data-i18n="fn">Name</label><input id="fn" autocomplete="name"></div>
           <div class="field"><label for="ft" data-i18n="ft">Telefon</label><input id="ft" type="tel" autocomplete="tel"></div>
@@ -1060,7 +1064,7 @@ jobt:"ВАКАНСИЯ",jobh:"Мы ищем сотрудника",jobp:"В на�
 tl1h:"Учёба и госэкзамен",tl1p:"Гейдельбергский университет, Германия",tl2h:"Стоматолог-ассистент",tl2p:"в частной практике в Швейцарии",tl3h:"Своя практика",tl3p:"самостоятельно",tl4y:"сейчас",tl4h:"Особый подход к тем, кому страшно",tl4p:"и детская стоматология, в том числе школьная служба",
 ch:"Будем рады <em>вас видеть</em>",cp:"Пожалуйста, запишитесь заранее – по телефону, по почте или через форму.",
 ph:"Телефон",call:"Позвонить →",adr:"Адрес",route:"Маршрут →",mailgo:"Написать →",
-fh:"Записаться",fs:"Мы перезвоним вам как можно скорее.",w1:"Осмотр",w2:"Гигиена",w3:"Боль",w4:"Элайнеры",w5:"Другое",
+fh:"Записаться",fs:"Мы перезвоним вам как можно скорее.",wsel:"Причина визита",w1:"Осмотр",w2:"Гигиена",w3:"Боль",w4:"Элайнеры",w5:"Другое",
 fn:"Имя",ft:"Телефон",fw:"Когда вам удобно?",am:"Утром",pm:"После обеда",fm:"Сообщение (по желанию)",fb:"Отправить заявку",
 fsent:"Черновик: форма пока не работает – на готовом сайте заявка придёт прямо в практику.",
 imp:"Правовая информация",dsg:"Защита данных",altmva:"Кабинет для лечения в практике",dsp:"Ваши данные мы используем только для ответа на ваш запрос и никому не передаём. Google Maps открывается только после вашего клика.",
@@ -1119,7 +1123,7 @@ jobt:"NOW HIRING",jobh:"Join our practice",jobp:"There’s an open position in o
 tl1h:"Studies & state exam",tl1p:"Heidelberg University, Germany",tl2h:"Assistant dentist",tl2p:"in a private practice in Switzerland",tl3h:"Own practice",tl3p:"self-employed",tl4y:"today",tl4h:"Special care for anxious patients",tl4p:"and children’s dentistry, including the school dental service",
 ch:"We look forward <em>to seeing you</em>",cp:"Please book your appointment in advance – by phone, by email or with the form.",
 ph:"Phone",call:"Call →",adr:"Address",route:"Get directions →",mailgo:"Write →",
-fh:"Request an appointment",fs:"We’ll call you back as soon as possible.",w1:"Check-up",w2:"Hygiene",w3:"Pain",w4:"Aligners",w5:"Other",
+fh:"Request an appointment",fs:"We’ll call you back as soon as possible.",wsel:"Reason for visit",fe:"E-mail (optional)",w1:"Check-up",w2:"Hygiene",w3:"Pain",w4:"Aligners",w5:"Other",
 fn:"Name",ft:"Phone",fw:"When suits you?",am:"Morning",pm:"Afternoon",fm:"Message (optional)",fb:"Send request",
 fsent:"Draft: the form isn’t active yet – on the finished site your request goes straight to the practice.",
 imp:"Legal notice",dsg:"Privacy",altmva:"Treatment room at the practice",dsp:"We use your details only to answer your request and do not pass them on. Google Maps opens only after you click."
@@ -1214,7 +1218,6 @@ document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{tpv=+b.datase
 
 // chips
 document.querySelectorAll('.chips').forEach(g=>g.querySelectorAll('.chip:not(.solo)').forEach(c=>c.onclick=()=>{g.querySelectorAll('.chip:not(.solo)').forEach(x=>x.setAttribute('aria-pressed',x===c))}));
-const anx=document.getElementById('anx');anx.onclick=()=>anx.setAttribute('aria-pressed',anx.getAttribute('aria-pressed')!=='true');
 document.getElementById('req').addEventListener('submit',e=>{e.preventDefault();document.getElementById('sent').classList.add('on')});
 
 // header + draft bar
