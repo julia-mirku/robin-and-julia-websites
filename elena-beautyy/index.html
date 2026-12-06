@@ -60,13 +60,9 @@ body [lang="de"]{display:none}
 html[data-lang="de"] body [lang="en"]{display:none}
 html[data-lang="de"] body [lang="de"]{display:revert}
 :focus-visible{outline:2px solid var(--champ);outline-offset:3px;transition:none}
-.rating,.rv-score a,.addr a,.hcard .mapl,footer .fmeta a:not(.fig),footer .wrap > span:last-child a,.ba-note a,.draft a{position:relative}
+.rating,.rv-score a,.addr a,.hcard .mapl,footer .fmeta a:not(.fig),footer .wrap > span:last-child a,.ba-note a{position:relative}
 .rating::after,.rule a.lnk::after,.rv-score a::after,.addr a::after,.hcard .mapl::after,footer .fmeta a:not(.fig)::after,footer .wrap > span:last-child a::after,.ba-note a::after{content:"";position:absolute;left:-4px;right:-4px;top:-10px;bottom:-10px}
 
-/* draft bar */
-.draft{background:var(--porcelain);color:var(--ink-2);font-size:13px;text-align:center;padding:8px var(--gut);line-height:1.4}
-.draft b{font-weight:500}
-.draft a{color:var(--ink)}
 
 /* header */
 .hdr{position:sticky;top:0;z-index:50;background:url(img/bg_putz_elena.webp) 0 var(--hy,0px)/640px 640px repeat,var(--porcelain);background-blend-mode:multiply,normal;border-bottom:1px solid transparent;transition:transform .45s var(--ease),border-color .3s}
@@ -340,6 +336,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:space-betw
 footer .brand{color:var(--ink)}
 footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s}
 footer a:hover{border-color:var(--ink)}
+footer .madeby a{border-bottom-color:rgba(74,48,52,.35)}
+footer .madeby a:hover{border-color:var(--ink)}
 .fmeta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px}
 .fig{display:inline-grid;place-items:center;width:44px;height:44px;border:0!important}
 .fig svg{width:22px;height:22px;color:var(--champ)}
@@ -561,7 +559,6 @@ main > section::after{content:"";position:absolute;inset:0;z-index:-1;pointer-ev
 <script defer src="/shared/umami-events.js"></script>
 </head>
 <body>
-<div class="draft"><span lang="en">Website draft by <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, preview only. Like it? We can put it online under your own domain.</span><span lang="de">Website-Entwurf von <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, nur zur Ansicht. Gefällt er Ihnen? Wir stellen ihn unter Ihrer eigenen Adresse online.</span></div>
 <header class="hdr" id="hdr">
   <div class="wrap">
     <a class="brand" href="#top">Elena Beautyy</a>
@@ -848,7 +845,7 @@ main > section::after{content:"";position:absolute;inset:0;z-index:-1;pointer-ev
   <div class="wrap">
     <a class="brand" href="#top">Elena Beautyy</a>
     <span class="fmeta"><a href="https://www.google.com/maps/search/?api=1&amp;query=M%C3%BChlegasse%2019%2C%208001%20Z%C3%BCrich" target="_blank" rel="noopener">Mühlegasse 19, 8001 Zürich</a><a href="https://elenabeautyy.setmore.com/" target="_blank" rel="noopener"><span lang="en">Book now</span><span lang="de">Termin buchen</span></a><a class="fig" href="https://www.instagram.com/elena.beautyy.zh/" target="_blank" rel="noopener" aria-label="Instagram @elena.beautyy.zh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a></span>
-    <span><span lang="en">Website draft by</span><span lang="de">Website-Entwurf von</span> <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></span>
+    <span class="madeby"><span lang="en">Website by</span><span lang="de">Website von</span> <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener"><span lang="en">Visit our website</span><span lang="de">Besuchen Sie unsere Website</span></a></span>
   </div>
 </footer>
 
@@ -940,7 +937,8 @@ main > section::after{content:"";position:absolute;inset:0;z-index:-1;pointer-ev
     /* the cover opens once, when the book comes into view */
     if(!rm.matches&&'IntersectionObserver' in window){cv=document.createElement('div');cvWait=true;cv.className='leaf';cv.setAttribute('aria-hidden','true');if(per()===1){cv.style.left='0';cv.style.width='100%'}
       cv.innerHTML='<div class="face cover"><span class="ck">Elena Beautyy</span><span class="cl"></span><span class="cs">'+(root.getAttribute('data-lang')==='de'?'Preise':'Prices')+'</span></div><div class="face back bk"></div>';
-      stage.appendChild(cv);busy=true;var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){io2.disconnect();setTimeout(function(){cvWait=false;cv.classList.add('turn');setTimeout(function(){cv.style.transition='opacity .35s';cv.style.opacity='0';setTimeout(function(){cv.remove();cv=null;busy=false;relay()},380)},950)},250)}},{threshold:.45});io2.observe(stage)}
+      if(per()===2)cv.lastChild.appendChild(clone(i));
+      stage.appendChild(cv);busy=true;var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){io2.disconnect();setTimeout(function(){cvWait=false;cv.classList.add('turn');setTimeout(function(){function fin(){cv.remove();cv=null;busy=false;relay()}if(per()===2){fin();return}cv.style.transition='opacity .35s';cv.style.opacity='0';setTimeout(fin,380)},950)},250)}},{threshold:.45});io2.observe(stage)}
   })();
   setLang(q==='de'||q==='en'?q:(saved||'en'));
   requestAnimationFrame(function(){requestAnimationFrame(function(){document.getElementById('hero').classList.add('on')})});
