@@ -858,6 +858,14 @@ footer a{min-height:32px;display:inline-flex;align-items:center}
 
 /* v34: Kopfzeile kommt beim kleinsten Hochscrollen zurück, ~0,5 s */
 .top{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+
+/* v35 · Ganzkörper-Waxing als eigene Karte unter Gesicht (Gesicht endet nach Augenbrauen, gleicher Abstand wie zwischen den anderen Karten) */
+#zones .zcol .zgroup:first-child .chips{margin-bottom:0}
+#zones .zcol .z-full{margin:0;background:#F7F3F6;border:1px solid #E3DCE1;border-radius:10px;padding:14px 14px 16px;align-content:start}
+#zones .zcol .z-full:hover{border-color:var(--orchid)}
+#zones .zcol .z-full[aria-pressed="true"]{background:var(--orchid);border-color:var(--orchid)}
+@media (min-width:901px){#zones .zcol{grid-column:1;grid-row:1/3;display:flex;flex-direction:column;gap:14px;min-width:0}#zones .zcol .zgroup{flex:none}#zones .zcol .z-full{flex:1 1 auto}}
+@media (max-width:900px){#zones .zcol .z-full{margin:0 0 8px;padding:12px 14px}}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
@@ -1232,7 +1240,7 @@ function renderZones(){
       .map(o=>`<button type="button" class="chip" data-add="w:${o.id}" aria-pressed="${order.has('w:'+o.id)}">${L==='en'?o.z[1]:o.z[0]} <span>${o.z[2]||t({de:'auf Anfrage',en:'on request'})}</span></button>`).join('');
     const nsel=g.z.filter((z,zi)=>order.has('w:'+gi+'-'+zi)).length;
     return `<div class="zgroup${gi===openG?' open':''}"><h4><button type="button" class="zg-t" data-zg="${gi}" aria-expanded="${gi===openG}">${t(g.g)}${nsel?` <i>${nsel}</i>`:''}</button></h4><div class="chips">${chips}</div></div>`;}).join('');
-  const zf=window.__zf; const zz=Z[5].z[0]; const g0=document.querySelector('#zones .zgroup'); if(g0) g0.appendChild(zf);
+  const zf=window.__zf; const zz=Z[5].z[0]; const g0=document.querySelector('#zones .zgroup'); if(g0){const zc=document.createElement('div'); zc.className='zcol'; g0.before(zc); zc.append(g0,zf);}
   zf.innerHTML=`<b>${t({de:'Ganzkörper-Waxing',en:'Full-body wax'})}</b><span>${t({de:'alle Zonen in einem Termin',en:'every zone in one appointment'})}</span><strong>CHF ${zz[2]}</strong>`;
   zf.setAttribute('aria-pressed',order.has('w:5-0'));
 }
