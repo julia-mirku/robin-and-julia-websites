@@ -68,9 +68,6 @@ p{margin:0}
 /* grain, one texture family, light specks on the dark ground */
 body::after{content:"";position:fixed;inset:0;z-index:30;pointer-events:none;opacity:var(--texture-opacity);background-size:200px 200px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 9 -4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
 
-/* draft bar */
-.draft{background:var(--color-paper-3);color:var(--color-ink-2);font-size:14px;text-align:center;padding:8px var(--gutter)}
-.draft a{color:var(--color-accent-2);text-underline-offset:3px}
 
 /* header */
 .top{position:sticky;top:0;z-index:20;background:var(--color-scrim);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--color-rule)}
@@ -493,7 +490,6 @@ footer .logo small{font-size:12px;margin-top:0}
   .top .btn.hbook{padding:0 14px;min-height:44px;font-size:14px}
   .sixgrid,.agrid,.bagrid{grid-template-columns:minmax(0,1fr)}
   .six .ph,.aphoto{min-height:0;aspect-ratio:4/5;max-height:62svh}
-  .draft{font-size:12px;line-height:1.35;padding:6px 16px}
   .hero{min-height:0;display:block}
   .hero .scene{position:relative;inset:auto;height:min(42svh,92vw);min-height:250px}
   .hero .scene{-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,#000 82%,transparent 100%)}
@@ -615,17 +611,21 @@ nav.main a{font-size:13px;letter-spacing:.16em;text-transform:uppercase}
 @media (max-width:640px){.hero{display:flex;flex-direction:column;min-height:0}.hero .wrap{order:1}.hero .scene{order:2;width:100%;align-self:stretch;height:min(79vw,460px);min-height:0;margin-top:-8px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 24%,#000 calc(100% - 44px),transparent 100%)!important;mask-image:linear-gradient(180deg,transparent 0,#000 24%,#000 calc(100% - 44px),transparent 100%)!important}.hero .scene img{object-position:50% 100%}.hero .scene::after{display:none}.hero+.works{z-index:1;margin-top:-44px}}
 @media (max-width:380px){.vinfo h3{font-size:27px}body .visit h2{font-size:29px}.visit .vinfo .btn{font-size:15px;padding-left:16px;padding-right:16px}}
 @media (max-width:400px){html[lang=ru] .top .logo b{letter-spacing:.14em}html[lang=ru] .top .logo small{letter-spacing:.1em}html[lang=ru] .top .btn.hbook{padding:0 9px;letter-spacing:.04em}}
-p,li,blockquote,figcaption,small,dd,dt,label,.lead,.note,.note *,.scard p,.tline li>span,.vinfo *,.draft{text-wrap:pretty}
+p,li,blockquote,figcaption,small,dd,dt,label,.lead,.note,.note *,.scard p,.tline li>span,.vinfo *{text-wrap:pretty}
 h1,h2,h3,b,strong,.btn,.wcard b,.fanname b,.pname,.tline b{text-wrap:balance}
 /* v16: sizes so that the glued last two words always fit */
 @media (min-width:1101px){.hero h1{font-size:clamp(48px,6.4vw,78px)}}
 @media (min-width:641px) and (max-width:1100px){.scard{padding:24px 20px}.scard h3{font-size:20px}}
 @media (max-width:440px){.pcard .row{gap:10px}.pcard .row>span>span[lang]{font-size:15px}.pcard .row>b{font-size:15px;white-space:nowrap}.visit h2{font-size:32px}}
+.byus{margin:0 auto;font-size:12px;line-height:1.5;color:var(--color-muted);text-align:right}
+.byus a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.byus a:hover{color:var(--color-ink-2)}
+@media (max-width:640px){.byus{text-align:center;margin-top:4px}}
 </style>
 <style id="v33">
 /* v33: no seam under the hair — the photo background continues below the block and settles into the page colour */
 @media (min-width:1101px){
-html body .toner.fitd .scene{bottom:calc(-1 * var(--tl,0px));-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 calc(var(--th,800px) * .03));mask-image:linear-gradient(180deg,transparent 0,#000 calc(var(--th,800px) * .03))}
+html body .toner.fitd .scene{bottom:calc(-1 * var(--tl,0px));-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 calc(var(--th,800px) * .15),#000 var(--th,800px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 calc(var(--th,800px) * .15),#000 var(--th,800px),transparent 100%)}
 html body .toner.fitd .scene img{height:var(--ih2);-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 38%,#000 46%),linear-gradient(180deg,transparent 0,#000 calc(var(--ih) * .09),#000 calc(var(--ih) + var(--tl) * .45),transparent var(--ih2));-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,transparent 38%,#000 46%),linear-gradient(180deg,transparent 0,#000 calc(var(--ih) * .09),#000 calc(var(--ih) + var(--tl) * .45),transparent var(--ih2));mask-composite:intersect}
 html body .toner.fitd .sheen{-webkit-mask-size:var(--iw) var(--ih2);mask-size:var(--iw) var(--ih2)}
 html body .toner+.ba{position:relative;z-index:1}
@@ -637,7 +637,6 @@ html body .steps .scard{background:linear-gradient(165deg,#e8d7d9,#d8c2c5),url(i
 html body .steps .scard:hover{background:linear-gradient(165deg,#efe1e3,#e0ccce),url(img/bg_putz.webp) 0 0/640px 640px repeat,#e6d4d6;background-blend-mode:multiply,normal}
 </style>
 <style id="v32">
-@media (min-width:1000px){.draft br.dbr{display:none}.draft{padding-block:7px;line-height:1.35}}
 /* v32: header light, same plaster as «Eight colours from my salon» */
 header.top.pearl,.mnav.pearl{background:radial-gradient(900px 520px at 100% 0%,rgba(250,247,246,.5),transparent 70%),linear-gradient(165deg,#f8f3f1,#efe7e8),url(img/bg_putz.webp) 0 0/640px 640px repeat,#f0eae9;background-blend-mode:normal,multiply,normal;color:var(--color-ink)}
 header.top.pearl{-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:1px solid rgba(46,22,33,.08)}
@@ -703,8 +702,6 @@ html body .toner.fitd .scene.lgirl img{left:calc(var(--iw) * -.2);-webkit-mask-i
 <script defer src="/shared/umami-events.js"></script>
 </head>
 <body>
-<div class="draft"><span lang="de">Website-Entwurf von <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, nur zur Ansicht. <br class="dbr">Gefällt er Ihnen? Dann schalten wir ihn unter Ihrer eigenen Webadresse auf.</span><span lang="en">Website draft by <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, preview only. <br class="dbr">Like it? We can put it live on your own domain.</span><span lang="ru">Черновик сайта от веб-студии <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, только для просмотра. <br class="dbr">Нравится? Мы разместим его на вашем собственном домене.</span></div>
-
 <header class="top pearl" id="top">
   <div class="wrap hbar">
     <a class="logo" href="#start"><b><span lang="de">Elena Vasilevskaya</span><span lang="en">Elena Vasilevskaya</span><span lang="ru">Елена Василевская</span></b><small><span lang="de">Coloristin in St.&nbsp;Gallen</span><span lang="en">Colourist in St.&nbsp;Gallen</span><span lang="ru">Колорист в <span class="nw">Санкт-Галлене</span></span></small></a>
@@ -913,6 +910,7 @@ html body .toner.fitd .scene.lgirl img{left:calc(var(--iw) * -.2);-webkit-mask-i
     <a class="fl" href="https://www.instagram.com/elenavasilevskaya/" target="_blank" rel="noopener">Instagram @elenavasilevskaya</a>
     <span>© 2026 <span lang="de">Elena Vasilevskaya</span><span lang="en">Elena Vasilevskaya</span><span lang="ru">Елена Василевская</span><small class="firm">Hair Aesthetics by Elena Egli</small></span>
   </div>
+  <p class="wrap byus"><span lang="de">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></span><span lang="en">Website by <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Visit our website</a></span><span lang="ru">Сайт сделали <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Посетите наш сайт</a></span></p>
 </footer>
 
 <script>
