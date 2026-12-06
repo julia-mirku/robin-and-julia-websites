@@ -770,6 +770,19 @@ p,blockquote,li,figcaption{text-wrap:pretty}
 }
 .rc p .sn{display:block;text-wrap:balance;font:inherit;color:inherit;letter-spacing:inherit;text-transform:none;margin:0;padding:0}
 .rv-track{align-items:flex-start}
+/* Pfeile Naegel 06.12: neben dem Foto, nie darauf */
+#nailstrip{padding:0 46px}
+#nailstrip .cnav .arr{width:40px;height:40px}
+#nailstrip .cnav .arr.l{left:0}
+#nailstrip .cnav .arr.r{right:0}
+@media (min-width:901px){.nl-g{grid-template-columns:minmax(0,1fr) minmax(0,452px);column-gap:20px}}
+@media (max-width:900px){.nl-g .strip-w{max-width:512px}}
+@media (max-width:430px){
+  #nailstrip{padding:0 20px}
+  #nailstrip .cnav .arr{width:32px;height:32px;font-size:15px}
+  #nailstrip .cnav .arr.l{left:-16px}
+  #nailstrip .cnav .arr.r{right:-16px}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv-in{opacity:1;transform:none}}
 </style>
 <script>(function(){var t=new URLSearchParams(location.search).get("tex");document.documentElement.dataset.tex=/^[123]$/.test(t)?t:"1"})()</script>
