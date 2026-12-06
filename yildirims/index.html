@@ -59,12 +59,6 @@ html[lang="de"] .l[data-l="en"],html[lang="en"] .l[data-l="de"]{visibility:hidde
 @media (max-width:620px){.tiles{height:48px;background-size:48px 48px}.tiles.two{height:96px}}
 
 /* ---------- Kopfleiste ---------- */
-/* Regel 22: Hinweis «Entwurf» über der Kopfzeile. Liegt im Seitenfluss, rollt beim ersten Scrollen mit weg und wird danach entfernt (ohne Sprung). */
-.hinweis{background:repeating-linear-gradient(91deg,rgba(110,70,30,.05) 0 1px,rgba(110,70,30,0) 1px 6px),#E6CB9B;color:var(--soot);font-size:12.5px;font-weight:600;line-height:1.35;letter-spacing:.01em;text-align:center;padding:7px 16px;border-bottom:1px solid rgba(42,29,23,.6)}
-.hinweis p{margin:0 auto;max-width:1120px;text-wrap:balance}
-@media (max-width:620px){.hinweis p.hw-l{font-size:12px;margin-top:3px}}
-@media (max-width:620px){.hinweis{font-size:11.5px;padding:6px 12px}}
-@media (max-width:380px){.hinweis{font-size:11px;padding:6px 10px;letter-spacing:0}}
 .top{position:sticky;top:0;z-index:40;background:#1F1612;border-bottom:1px solid rgba(184,137,59,.55)}
 .top .wrap{display:flex;align-items:center;gap:14px;height:58px}
 .brand{display:flex;align-items:center;text-decoration:none;margin-right:auto;min-width:0;border-radius:6px}
@@ -633,7 +627,7 @@ html.neu .chili{display:inline-flex}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
-</head>
+<style id="jr-fuss-css">/* 06.12 Julia: Fusszeile mit Link zu uns statt Entwurf-Leiste */.jr-fuss a{color:inherit!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:2px!important;border:0!important;background:none!important;box-shadow:none!important}.jr-fuss a{white-space:nowrap}.jr-fuss a:hover{opacity:.75}.jr-fuss-z{display:block;width:100%;flex-basis:100%;text-align:center;font-size:13px;line-height:1.5;padding:10px 16px 12px}</style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <g id="logo-w"><text x="512" y="560" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="800" font-size="230" letter-spacing="2" fill="#E9B95E">Yildirim's</text>
@@ -642,8 +636,6 @@ html.neu .chili{display:inline-flex}
 <mask id="logo-m" maskUnits="userSpaceOnUse" x="0" y="0" width="1020" height="700" style="mask-type:alpha"><use href="#logo-g"/></mask>
 <g id="logo-g"><use href="#logo-w"/></g>
 </defs></svg>
-<div class="hinweis" id="hinweis" role="note"><p data-i18n="hinweis">Website-Entwurf von Julia &amp; Robin Mirku · nur zur Ansicht – einige Links und Funktionen sind noch nicht aktiv.</p><p class="hw-l" data-i18n="hinweis2">Gefällt Ihnen der Entwurf? Haben Sie schon eine Website, setzen wir ihn auf Wunsch auf Ihre bestehende Adresse – der Link bleibt gleich, nur das Aussehen ändert sich.</p></div>
-<script>document.documentElement.style.setProperty('--nh',document.getElementById('hinweis').offsetHeight+'px')</script>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#start" aria-label="Yildirim’s SnackHouse"><svg viewBox="30 300 965 390" aria-hidden="true" focusable="false"><use href="#logo-w"/></svg></a>
@@ -901,7 +893,7 @@ Grosse Empfehlung!</blockquote><button type="button" class="mehr2" hidden><span 
     <div class="fcol"><b>Yildirim’s SnackHouse</b></div>
     <div class="fcol">Spitalgasse 1 · 4900 Langenthal</div>
     <div class="fcol"><a href="tel:+41629222627">062 922 26 27</a></div>
-    <div class="draft" data-i18n="draft">Musterseite – Entwurf zur Ansicht</div>
+    <div class="draft jr-fuss" data-i18n="draft">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></div>
   </div></div>
 </footer>
 
@@ -925,7 +917,7 @@ Grosse Empfehlung!</blockquote><button type="button" class="mehr2" hidden><span 
       src:"So oft nennen Gäste diese Stichworte in Google-Bewertungen (Stand November 2026).",
       e5:"So finden Sie uns",h2d:"Mitten in Langenthal, direkt am Bach",walk:"Sitzplätze draussen.",
       kBar:"Zum Abholen",kTitle:"Bestellung zum Abholen",kTotal:"Total",kNote:"Bestellt wird am Telefon – die Liste bleibt hier stehen, zum Vorlesen.",kCall:"Anrufen und bestellen",kCopy:"Liste kopieren",kCopied:"Liste kopiert ✓",kClear:"Liste leeren",copy:"Adresse kopieren",copied:"Adresse kopiert ✓",walkmin:"Ca. 12 Minuten zu Fuss vom Bahnhof Langenthal",todayIs:"Heute ",karteAria:"Karte von Langenthal – Route öffnen",
-      bye:"Bis zum nächsten Mal in Langenthal.",draft:"Musterseite – Entwurf zur Ansicht",
+      bye:"Bis zum nächsten Mal in Langenthal.",draft:"Website von <a href=\"https://webstudio-mirku.ch/\" target=\"_blank\" rel=\"noopener\">Julia &amp; Robin Mirku</a> · <a href=\"https://webstudio-mirku.ch/\" target=\"_blank\" rel=\"noopener\">Besuchen Sie unsere Website</a>",
       days:["Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag"],daysS:["Mo","Di","Mi","Do","Fr","Sa","So"],
       today:"heute",open:"Offen",closed:"Geschlossen",until:" · bis ",again:" · wieder ab ",tom:" · morgen ab ",opens:" · ab ",
       openUntil:"Jetzt offen · bis ",closedAgain:"Geschlossen · wieder ab ",closedTom:"Geschlossen · morgen ab ",opensAt:"Öffnet heute um ",
@@ -947,7 +939,7 @@ Grosse Empfehlung!</blockquote><button type="button" class="mehr2" hidden><span 
       src:"How often guests mention these words in Google reviews (as of November 2026).",
       e5:"How to find us",h2d:"In the heart of Langenthal, right by the stream",walk:"Outdoor seating.",
       kBar:"For pick-up",kTitle:"Order for pick-up",kTotal:"Total",kNote:"You order by phone – the list stays here for you to read out.",kCall:"Call and order",kCopy:"Copy list",kCopied:"List copied ✓",kClear:"Clear list",copy:"Copy address",copied:"Address copied ✓",walkmin:"About 12 minutes on foot from Langenthal station",todayIs:"Today ",karteAria:"Map of Langenthal – open directions",
-      bye:"See you next time in Langenthal.",draft:"Sample page – draft for review",
+      bye:"See you next time in Langenthal.",draft:"Website by <a href=\"https://webstudio-mirku.ch/\" target=\"_blank\" rel=\"noopener\">Julia &amp; Robin Mirku</a> · <a href=\"https://webstudio-mirku.ch/\" target=\"_blank\" rel=\"noopener\">Visit our website</a>",
       days:["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],daysS:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
       today:"today",open:"Open",closed:"Closed",until:" · until ",again:" · back at ",tom:" · tomorrow from ",opens:" · from ",
       openUntil:"Open now · until ",closedAgain:"Closed · back at ",closedTom:"Closed · opens tomorrow at ",opensAt:"Opens today at ",
