@@ -66,10 +66,6 @@ body{position:relative}
 @media (hover:hover){.knopf:hover{box-shadow:0 0 0 5px rgba(227,179,162,.22),0 8px 24px rgba(110,50,36,.3);border-color:var(--gold-l)}.knopf.gold:hover{background:#823c2c}}
 .knopf:active{transform:scale(.97)}
 
-/* Plashka «Entwurf» */
-.mk-hinweis{position:fixed;left:0;right:0;top:0;z-index:45;display:flex;align-items:center;justify-content:center;padding:7px 16px;padding-top:calc(7px + env(safe-area-inset-top));text-align:center;font:500 12.5px/1.35 var(--text);letter-spacing:.02em;color:rgba(247,241,231,.92);background:#26303a;border-bottom:1px solid rgba(227,179,162,.4);transition:transform .5s cubic-bezier(.22,.61,.36,1)}
-.mk-hinweis span::before{content:"";display:inline-block;width:6px;height:6px;margin:0 9px 1px 0;border-radius:50%;background:var(--gold-l);vertical-align:middle}
-.mk-hinweis.weg{transform:translateY(-100%)}
 .kopf{transition:background-color .35s,color .35s,box-shadow .35s,transform .5s cubic-bezier(.22,.61,.36,1)}
 /* Kopf */
 .kopf{position:fixed;inset:0 0 auto;z-index:40;height:calc(var(--hh) + env(safe-area-inset-top));padding:env(safe-area-inset-top) 16px 0;display:flex;align-items:center;gap:12px;color:var(--creme);transition:background-color .35s,color .35s,box-shadow .35s}
@@ -492,11 +488,10 @@ footer .logo{width:86px;height:26px;color:var(--creme)}
 .tief .knopf.gold,.s-besuch .knopf.gold,.knoepfe .knopf.gold{background:#a04a35;border-color:#a04a35;color:#fff}
 .rt[aria-selected="true"],.weiter button.vor,.seiten button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#fff}
 </style>
-<style id="jr-link-css">[data-jr]{cursor:pointer;pointer-events:auto!important}.jr-link{color:inherit;font:inherit;text-decoration:none;cursor:pointer}.jr-link:hover,.jr-link:focus-visible{text-decoration:underline;text-underline-offset:2px}</style><script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
-</head>
+<style id="jr-fuss-css">/* 06.12 Julia: Fusszeile mit Link zu uns statt Entwurf-Leiste */.jr-fuss a{color:inherit!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:2px!important;border:0!important;background:none!important;box-shadow:none!important}.jr-fuss a{white-space:nowrap}.jr-fuss a:hover{opacity:.75}.jr-fuss-z{display:block;width:100%;flex-basis:100%;text-align:center;font-size:13px;line-height:1.5;padding:10px 16px 12px}</style></head>
 <body>
-<div class="mk-hinweis" id="mkHinweis" role="note" data-jr onclick="if(!event.target.closest('a'))window.open('https://webstudio-mirku.ch/','_blank','noopener')"><span>Website-Entwurf von <a class="jr-link" href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · nur zur Ansicht – einige Links und Funktionen sind noch nicht aktiv. · Gefällt Ihnen der Entwurf? Haben Sie schon eine Website, setzen wir ihn auf Wunsch auf Ihre bestehende Adresse – der Link bleibt gleich, nur das Aussehen ändert&nbsp;sich.</span></div>
 <header class="kopf" id="kopf">
   <a href="#start" class="logo" aria-label="Bodan Restaurant • Lounge – zum Anfang"></a>
   <nav aria-label="Seiten">
@@ -685,7 +680,7 @@ footer .logo{width:86px;height:26px;color:var(--creme)}
 </main>
 
 <div class="nacht" aria-hidden="true"></div>
-<footer><div class="wrap"><span class="logo" aria-hidden="true"></span><span>Bodan Restaurant • Lounge</span></div></footer>
+<footer><div class="wrap"><span class="logo" aria-hidden="true"></span><span>Bodan Restaurant • Lounge</span><span class="jr-fuss">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></span></div></footer>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Bild gross"><img id="lbImg" alt=""><button type="button" aria-label="Schliessen">×</button></div>
 
 <template id="tA">
@@ -760,16 +755,9 @@ function render(q){
 }
 function tick(){tk=0;var d=pZiel-p;p=Math.abs(d)<0.002?pZiel:p+d*0.2;render(p);if(p!==pZiel)tk=requestAnimationFrame(tick)}
 function ziel(){pZiel=maxS>0?cl(W.scrollY/maxS):1;if(reduce){p=pZiel;render(p);return}if(!tk)tk=requestAnimationFrame(tick)}
-var mk=$('mkHinweis'),mkWeg=false;
-function mkLage(){if(mkWeg)return;var h=mk.offsetHeight;kopf.style.transform='translateY('+h+'px)'}
-function hinweisWeg(){if(mkWeg)return;mkWeg=true;mk.classList.add('weg');kopf.style.transform='translateY(0)'}
-mkLage();
-W.addEventListener('resize',function(){mkLage();mass()});
+W.addEventListener('resize',function(){mass()});
 W.addEventListener('load',mass);
-W.addEventListener('wheel',function(e){if(e.deltaY>0)hinweisWeg()},{passive:true});
-W.addEventListener('touchmove',hinweisWeg,{passive:true});
 W.addEventListener('scroll',function(){
-  if(W.scrollY>4)hinweisWeg();
   var y=W.scrollY;ziel();if(y>maxS-4&&y<maxS+W.innerHeight&&!tk)render(p);
   var hl=y>maxS-8;if(hl!==kopf.classList.contains('hell'))kopf.classList.toggle('hell',hl);
 },{passive:true});
