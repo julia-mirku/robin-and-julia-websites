@@ -276,7 +276,7 @@ html[data-l=ru] .rev q{quotes:"«" "»"}
 .studio img{width:100%;height:100%;object-fit:cover}
 .studio figcaption{position:absolute;left:16px;bottom:16px;background:var(--color-paper);border-radius:var(--radius-pill);padding:8px 14px;font-size:14px}
 .pin{position:relative;width:0;height:0}
-.pin .dot{position:absolute;left:-14px;top:-36px;width:28px;height:36px}
+.pin .dot{position:absolute;left:-15px;top:-40px;width:30px;height:41px}
 .pin .lab{position:absolute;left:18px;top:-34px;background:var(--color-map-label);color:var(--color-map-ink);border-radius:10px;padding:6px 10px;font:500 15px/1.15 var(--font-body);white-space:nowrap}
 .pin.l .lab{left:auto;right:18px}
 .pin .lab small{display:block;font-size:13.5px;opacity:.8}
@@ -998,7 +998,7 @@ try{
   window._map=map;
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
   window._pins=Object.keys(CITY).map(function(k){var c=CITY[k];var m=L.marker(c.ll,{keyboard:false});
-    m._mk=function(){var on=k===city;return L.divIcon({className:'',iconSize:[0,0],html:'<div class="pin"><svg class="dot" viewBox="0 0 28 36"><path d="M14 35s12-12.4 12-21A12 12 0 0 0 2 14c0 8.6 12 21 12 21z" style="fill:'+OFF+'"/><circle cx="14" cy="14" r="5" style="fill:'+DOT+'"/></svg><div class="lab">'+c[L_()]+'<small>'+c.sub+'</small></div></div>'})};
+    m._mk=function(){var on=k===city;return L.divIcon({className:'',iconSize:[0,0],html:'<div class="pin"><svg class="dot" viewBox="0 0 30 41"><path d="M15 39.5L4.48 19.76A12 12 0 1 1 25.52 19.76Z" style="fill:'+OFF+';stroke:#fff;stroke-width:1.6;stroke-linejoin:round"/><circle cx="15" cy="14" r="4.6" fill="#fff"/></svg><div class="lab">'+c[L_()]+'<small>'+c.sub+'</small></div></div>'})};
     m.setIcon(m._mk());m.on('click',function(e){setCity(k,false);gmOpen(k);if(e.originalEvent)L.DomEvent.stop(e.originalEvent)});m.addTo(map);return m});
   map.on('click',function(){gmOpen(city)});
   map.fitBounds(Object.keys(CITY).map(function(k){return CITY[k].ll}),{paddingTopLeft:[20,70],paddingBottomRight:[150,66]});
