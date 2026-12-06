@@ -1059,7 +1059,7 @@ $('#send').onclick=()=>{const id=$('#fTreat').value;const t=T.find(x=>x.id===id)
   const lines=[U.msg[L],'',`${U.mT[L]}: ${t?t.n[L]:U.online[L]}`,`${U.mD[L]}: ${pickDay!==null?(L==='ru'?DAYSL[L][pickDay].toLowerCase():DAYSL[L][pickDay]):U.any[L]}`,`${U.mZ[L]}: ${$('#fTime').value}`];if(name)lines.push(`${U.mN[L]}: ${name}`);
   $('#bubble').textContent=lines.join('\n');$('#modal').classList.add('on')};
 $('#close').onclick=()=>$('#modal').classList.remove('on');$('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.remove('on')};
-document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>{if(b.dataset.l===L)return;setLang(b.dataset.l);window.hdrHold&&hdrHold()});
 /* variants for Julia to compare: hero background, skin on scroll, face map */
 const V={bg:'raum',scrub:'on',face:'on',photo:'block'};try{localStorage.removeItem('nd-v3')}catch(e){}
 function applyV(){const h=document.documentElement;Object.keys(V).forEach(k=>h.dataset[k]=V[k]);document.querySelectorAll('.vs button').forEach(b=>b.classList.toggle('on',V[b.dataset.v]===b.dataset.val));if(V.face!=='on'&&cur.startsWith('z:'))select('all')}
@@ -1089,7 +1089,7 @@ PH.addEventListener('change',render);
 /* v3.11: on touch screens (no fixed backgrounds) keep the texture tile continuous across blocks */
 {if(matchMedia('(hover:none) and (pointer:coarse)').matches){const els=[...document.querySelectorAll('.tex,.finder,.book,.about')];const al=()=>els.forEach(e=>{const y=Math.round(e.getBoundingClientRect().top+scrollY);e.style.setProperty('--ty',(-(y%640))+'px')});al();addEventListener('load',al);addEventListener('resize',al);if('ResizeObserver' in window)new ResizeObserver(al).observe(document.body)}}
 /* header: hide on scroll down, show on any scroll up (passive, scrolling itself untouched) */
-{const T=$('.top');if(T){let ly=scrollY;addEventListener('scroll',()=>{const y=scrollY,m=document.querySelector('.menu[open]');if(y<ly||m||y<=T.offsetHeight)T.classList.remove('hide');else if(y>ly)T.classList.add('hide');ly=y},{passive:true})}}
+{const T=$('.top');if(T){let ly=scrollY,hov=false,foc=false,ign=0;const show=()=>T.classList.remove('hide');T.addEventListener('mouseenter',()=>{hov=true;show()});T.addEventListener('mouseleave',()=>{hov=false;ly=scrollY});T.addEventListener('focusin',e=>{foc=e.target.matches(':focus-visible');if(foc)show()});T.addEventListener('focusout',()=>{foc=false;ly=scrollY});window.hdrHold=()=>{ly=scrollY;ign=performance.now()+400;show()};addEventListener('scroll',()=>{const y=scrollY,m=document.querySelector('.menu[open]');if(hov||foc||performance.now()<ign){show();ly=y;return}if(y<ly||m||y<=T.offsetHeight)show();else if(y>ly)T.classList.add('hide');ly=y},{passive:true})}}
 /* map variants Jetzt | A | B */
 </script>
 
