@@ -736,6 +736,19 @@ footer .legal>div:target{display:block}
 footer .legal h3{color:var(--ink);font-size:17px;margin-bottom:4px}
 footer .legal a{color:var(--tile-d)}
 #impressum,#datenschutz{scroll-margin-top:90px}
+
+/* v33: today line = compact strip; no 0800 number (not on their site) */
+.c-grid .dayinfo{flex:none;min-height:0;display:flex;flex-direction:row;flex-wrap:wrap;align-items:baseline;justify-content:flex-start;gap:2px 10px;padding:11px 18px;border-radius:22px;font-size:14.5px;line-height:1.4}
+.c-grid .dayinfo .dn{font-size:14.5px;color:var(--ink2);font-weight:600}
+.c-grid .dayinfo .hrs{font-family:var(--sans);font-size:14.5px;color:var(--ink);font-weight:700;margin:0}
+.c-grid .dayinfo .nw{white-space:nowrap}
+@media (max-width:420px){.c-grid .dayinfo{padding:10px 14px;gap:2px 8px}.c-grid .dayinfo .dn,.c-grid .dayinfo .hrs{font-size:13.5px}}
+.c-grid .hm{flex:1 1 auto}
+.c-grid .hm .weekc{display:flex;flex-direction:column}
+.c-grid .hm .weekc .week{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-evenly;margin-bottom:4px;font-size:15px}
+.c-grid .hm .weekc .week li{align-items:center;padding-top:4px;padding-bottom:4px}
+.c-grid .hm .weekc .week li+li{border-top:1px solid var(--line)}
+@media (max-width:960px){.c-grid .hm .weekc .week li{padding-top:3px;padding-bottom:3px}}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
@@ -1133,9 +1146,9 @@ const DAYL={de:["Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag",
 const DAYON={de:["am Montag","am Dienstag","am Mittwoch","am Donnerstag","am Freitag","am Samstag","am Sonntag"],ru:["в понедельник","во вторник","в среду","в четверг","в пятницу","в субботу","в воскресенье"],en:["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"]};
 const H=[[[480,720],[780,1050]],[[480,1020]],[[480,720],[810,1110]],[[480,720],[780,1020]],[[480,720],[780,960]],[],[]];
 const S={
-de:{closed:"Geschlossen",today:"Heute",lunch:"Mittagspause",from:"ab ",cont:"durchgehend",openNow:"Jetzt geöffnet · bis ",opensAt:"Geschlossen · öffnet ",heute:"heute",at:" um ",tom:"morgen",hol:"Feiertag · geschlossen · öffnet ",note:"",nd:"Notfalldienst der Zahnärzte (gebührenfrei):<br><a class=\"ndb\" href=\"tel:0800336655\">0800 33 66 55</a>",wkn:"Am Wochenende ist die Praxis geschlossen.",and:"und"},
-ru:{closed:"Закрыто",today:"Сегодня",lunch:"Обед",from:"с ",cont:"без перерыва",openNow:"Сейчас открыто · до ",opensAt:"Закрыто · откроется ",heute:"сегодня",at:" в ",tom:"завтра",hol:"Праздник · закрыто · откроется ",note:"",nd:"Дежурная стоматологическая служба (бесплатно):<br><a class=\"ndb\" href=\"tel:0800336655\">0800 33 66 55</a>",wkn:"В выходные практика закрыта.",and:"и"},
-en:{closed:"Closed",today:"Today",lunch:"Lunch break",from:"from ",cont:"no break",openNow:"Open now · until ",opensAt:"Closed · opens ",heute:"today",at:" at ",tom:"tomorrow",hol:"Public holiday · closed · opens ",note:"",nd:"Emergency dental service (free of charge):<br><a class=\"ndb\" href=\"tel:0800336655\">0800 33 66 55</a>",wkn:"The practice is closed at weekends.",and:"and"}
+de:{closed:"Geschlossen",today:"Heute",lunch:"Mittagspause",from:"ab ",cont:"durchgehend",openNow:"Jetzt geöffnet · bis ",opensAt:"Geschlossen · öffnet ",heute:"heute",at:" um ",tom:"morgen",hol:"Feiertag · geschlossen · öffnet ",note:"",wkn:"Am Wochenende ist die Praxis geschlossen.",and:"und"},
+ru:{closed:"Закрыто",today:"Сегодня",lunch:"Обед",from:"с ",cont:"без перерыва",openNow:"Сейчас открыто · до ",opensAt:"Закрыто · откроется ",heute:"сегодня",at:" в ",tom:"завтра",hol:"Праздник · закрыто · откроется ",note:"",wkn:"В выходные практика закрыта.",and:"и"},
+en:{closed:"Closed",today:"Today",lunch:"Lunch break",from:"from ",cont:"no break",openNow:"Open now · until ",opensAt:"Closed · opens ",heute:"today",at:" at ",tom:"tomorrow",hol:"Public holiday · closed · opens ",note:"",wkn:"The practice is closed at weekends.",and:"and"}
 };
 // public holidays, canton of Zurich
 const HOL=["2026-12-25","2026-12-26","2027-01-01","2027-01-02","2027-03-26","2027-03-29","2027-05-01","2027-05-06","2027-05-17","2027-08-01","2027-12-25","2027-12-26","2028-01-01","2028-01-02","2028-04-14","2028-04-17","2028-05-01","2028-05-25","2028-06-05","2028-08-01","2028-12-25","2028-12-26"];
@@ -1161,11 +1174,12 @@ function renderStatus(){const n=zurichNow(),s=S[L],el=document.getElementById('s
 function renderDays(){const wrap=document.getElementById('days');wrap.innerHTML='';const today=zurichNow().d;
   DAYS[L].forEach((n,i)=>{const b=document.createElement('button');b.className='day'+(H[i].length?'':' closed');b.textContent=n;b.setAttribute('aria-pressed',i===sel);b.onclick=()=>{sel=i;renderDays()};wrap.appendChild(b)});
   const s=S[L],h=H[sel],info=document.getElementById('dayinfo');
-  let hrs,sub;
-  if(!h.length){hrs=s.closed;sub=s.wkn+' '+s.nd}
-  else if(h.length===1){hrs=fm(h[0][0])+"–"+fm(h[0][1])+' <small>· '+s.cont+'</small>';sub=s.nd}
-  else{hrs=fm(h[0][0])+"–"+fm(h[0][1])+' <small>'+s.and+'</small> '+fm(h[1][0])+"–"+fm(h[1][1]);sub=s.lunch+" "+fm(h[0][1])+"–"+fm(h[1][0])+". "+s.nd}
-  info.innerHTML='<div class="dn">'+(sel===today?s.today+" · ":"")+DAYL[L][sel]+'</div><div class="hrs">'+hrs+'</div><div class="note">'+sub+'</div>';
+  let hrs;
+  const nb=x=>'<span class="nw">'+x+'</span>';
+  if(!h.length){hrs=s.closed}
+  else if(h.length===1){hrs=nb(fm(h[0][0])+"–"+fm(h[0][1]))+' · '+s.cont}
+  else{hrs=nb(fm(h[0][0])+"–"+fm(h[0][1]))+' '+nb(s.and+' '+fm(h[1][0])+"–"+fm(h[1][1]))}
+  info.innerHTML='<span class="dn">'+(sel===today?s.today+" · ":"")+DAYL[L][sel]+'</span><span class="hrs">'+hrs+'</span>';
   const wk=document.getElementById('week');wk.innerHTML='';
   for(let i=0;i<5;i++){const li=document.createElement('li');if(i===sel)li.className='now';li.innerHTML='<b>'+DAYS[L][i]+'</b><span>'+H[i].map(r=>fm(r[0])+'–'+fm(r[1])).join(' '+s.and+' ')+'</span>';wk.appendChild(li)}
   const we=document.createElement('li');if(sel>4)we.className='now';we.innerHTML='<b>'+DAYS[L][5]+'–'+DAYS[L][6]+'</b><span>'+s.closed+'</span>';wk.appendChild(we);
