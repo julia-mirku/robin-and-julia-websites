@@ -1344,6 +1344,7 @@ function setLang(l){
   document.title=l==='en'?'Beauty Haute Couture · Beauty Salon Zürich':'Beauty Haute Couture · Kosmetikstudio Zürich';
   const md=document.querySelector('meta[name=description]');if(md){if(!md.dataset.de)md.dataset.de=md.content;md.content=l==='en'?'Beauty salon in Zürich: facials, lashes and brows, manicure and pedicure, waxing, LPG Endermologie. More than 20 years of experience, free parking in our courtyard.':md.dataset.de;}
   document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+  window.__hdrQuiet=performance.now()+400;
   all();
   if(window.fitTitles) fitTitles();
   try{localStorage.setItem('bhc-lang',l);}catch(e){}
@@ -1351,7 +1352,10 @@ function setLang(l){
 
 /* Kopfzeile */
 const top=document.getElementById('top'); let lastY=scrollY;
-addEventListener('scroll',()=>{const y=scrollY,h=top.classList.contains('hide'); if(y<240){top.classList.remove('hide');lastY=y;return} if(h){ if(y<lastY-2){top.classList.remove('hide');lastY=y} else if(y>lastY) lastY=y; } else { if(y>lastY+6&&!sheet.classList.contains('open')){top.classList.add('hide');lastY=y} else if(y<lastY) lastY=y; }},{passive:true});
+/* v37: Kopfzeile bleibt, solange Maus oder Fokus darauf ist; Sprung nach Sprachwechsel zählt nicht als Scrollen */
+let hdrHold=false; top.addEventListener('mouseenter',()=>{hdrHold=true;top.classList.remove('hide')}); top.addEventListener('mouseleave',()=>{hdrHold=false;lastY=scrollY});
+top.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches(':focus-visible')){hdrHold=true;top.classList.remove('hide')}}); top.addEventListener('focusout',e=>{if(!top.contains(e.relatedTarget)){hdrHold=false;lastY=scrollY}});
+addEventListener('scroll',()=>{const y=scrollY,h=top.classList.contains('hide'); if(hdrHold||performance.now()<(window.__hdrQuiet||0)){lastY=y;return} if(y<240){top.classList.remove('hide');lastY=y;return} if(h){ if(y<lastY-2){top.classList.remove('hide');lastY=y} else if(y>lastY) lastY=y; } else { if(y>lastY+6&&!sheet.classList.contains('open')){top.classList.add('hide');lastY=y} else if(y<lastY) lastY=y; }},{passive:true});
 /* Menü Telefon */
 const sheet=document.getElementById('sheet'),burger=document.getElementById('burger');
 const openS=(o)=>{sheet.classList.toggle('open',o);sheet.setAttribute('aria-hidden',!o);burger.setAttribute('aria-expanded',o);};
