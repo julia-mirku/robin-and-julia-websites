@@ -21,7 +21,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;font-family:var(--sans);color:var(--ink);background-color:var(--plaster);font-size:17px;line-height:1.55;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
-main,header,footer,.draft{position:relative;z-index:1}
+main,header,footer{position:relative;z-index:1}
 img{max-width:100%;display:block}
 a{color:inherit}
 :focus:not(:focus-visible){outline:none}
@@ -48,9 +48,7 @@ b,strong{font-weight:700}
 .btn:active{transform:scale(.98)}
 .btn svg{width:18px;height:18px}
 
-/* draft bar + header */
-.draft{background:#3A2433;color:#F4ECF1;font-size:13.5px;text-align:center;padding:9px 16px;line-height:1.35;transition:margin-top .5s ease, opacity .5s ease}
-.draft.gone{opacity:0}
+/* header */
 header{position:sticky;top:0;z-index:50;transition:transform .45s cubic-bezier(.2,.7,.2,1),background .3s,box-shadow .3s}
 header.hide{transform:translateY(-100%)}
 header.solid{background:rgba(247,244,245,.98);box-shadow:0 1px 0 var(--line)}
@@ -314,6 +312,8 @@ footer{padding:30px 0 22px}
 .ft2 .btn{padding:12px 22px;font-size:15px}
 footer .imp{margin-top:18px;padding-top:14px;font-size:13px;gap:4px 20px}
 footer .mk2{margin-left:auto}
+footer .mk2 a{white-space:nowrap;color:inherit;text-decoration:underline;text-decoration-color:rgba(110,60,92,.35);text-underline-offset:3px;transition:color .2s,text-decoration-color .2s}
+@media (hover:hover){footer .mk2 a:hover{color:var(--plum);text-decoration-color:currentColor}}
 @media (max-width:900px){footer .mk2{margin-left:0}}
 @media (hover:hover){.ft2-i:hover{color:var(--ink)}}
 
@@ -342,7 +342,7 @@ footer .mk2{margin-left:auto}
 @media (max-width:900px){.hero-ph{order:-1;aspect-ratio:16/10;border-radius:140px 140px var(--r) var(--r)}.hero-ph img{object-position:50% 60%}}
 /* v21: один шрифт на все языки (Vollkorn + Onest, с кириллицей) — отдельной подмены для RU нет */
 @media (max-width:420px){html .hero h1{letter-spacing:-.03em}}
-/* v21: чтобы строки остались как были */@media (max-width:420px){.draft{letter-spacing:-.01em;padding-left:10px;padding-right:10px}html[data-lang=ru] .step div b{letter-spacing:-.02em}}html[data-lang=ru] .wstrip .px{letter-spacing:-.01em}html[data-lang=ru] .chip{letter-spacing:-.015em}
+/* v21: чтобы строки остались как были */@media (max-width:420px){html[data-lang=ru] .step div b{letter-spacing:-.02em}}html[data-lang=ru] .wstrip .px{letter-spacing:-.01em}html[data-lang=ru] .chip{letter-spacing:-.015em}
 @media (min-width:901px){.hero-g,.men,.ek{align-items:stretch}.hero-ph,.men-ph,.ek-ph{aspect-ratio:auto;height:100%;min-height:0}.ek{grid-template-columns:.75fr 1.25fr}.hero-ph{min-height:380px}}
 
 /* v9 */
@@ -506,8 +506,6 @@ header{transition:transform .5s ease}
 <script defer src="/shared/umami-events.js"></script>
 </head>
 <body>
-
-<div class="draft" id="draft"><span data-l="de">Website-Entwurf von Julia &amp; Robin Mirku · nur zur Ansicht</span><span data-l="en">Website draft by Julia &amp; Robin Mirku · preview only</span><span data-l="ru">Черновик сайта от Julia &amp; Robin Mirku · только для просмотра</span></div>
 
 <header id="hdr">
   <div class="wrap hdr">
@@ -744,7 +742,7 @@ header{transition:transform .5s ease}
       <p class="ft2-i">Im Altried 1A, 8051 Zürich<br><span data-l="de">Mo 10–17 · Fr 16:15–19:30 · Sa–So 10–19:30</span><span data-l="en">Mon 10–17 · Fri 16:15–19:30 · Sat–Sun 10–19:30</span><span data-l="ru">Пн 10–17 · Пт 16:15–19:30 · Сб–Вс 10–19:30</span></p>
       <a class="btn btn-p" href="https://www.treatwell.ch/ort/kn-a-beauty/" target="_blank" rel="noopener"><span data-l="de">Termin buchen</span><span data-l="en">Book now</span><span data-l="ru">Записаться</span></a>
     </div>
-    <div class="imp"><span><b>Impressum</b></span><span>Kn’A Beauty GmbH</span><span>Riedgarten 12, 8600 Dübendorf</span><span>UID CHE-149.857.172</span><span class="mk2"><span data-l="de">Website-Entwurf von Julia &amp; Robin Mirku</span><span data-l="en">Website draft by Julia &amp; Robin Mirku</span><span data-l="ru">Черновик сайта от Julia &amp; Robin Mirku</span></span></div>
+    <div class="imp"><span><b>Impressum</b></span><span>Kn’A Beauty GmbH</span><span>Riedgarten 12, 8600 Dübendorf</span><span>UID CHE-149.857.172</span><span class="mk2"><span data-l="de">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></span><span data-l="en">Website by <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Visit our website</a></span><span data-l="ru">Сайт сделали <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Посетите наш сайт</a></span></span></div>
   </div>
 </footer>
 
@@ -763,10 +761,9 @@ function setLang(l){L=l;$$('[data-ar]').forEach(e=>e.setAttribute('aria-label',e
   try{const u=new URL(location);if(l!=='de')u.searchParams.set('lang',l);else u.searchParams.delete('lang');history.replaceState(null,'',u)}catch(e){}}
 $$('.lang button').forEach(b=>b.addEventListener('click',()=>{const y=scrollY;setLang(b.dataset.set);scrollTo(0,y)}));
 
-/* draft bar + header */
-const hdr=$('#hdr'),draft=$('#draft');document.documentElement.style.setProperty('--dh',draft.offsetHeight+'px');let lastY=0,draftGone=false;
+/* header */
+const hdr=$('#hdr');let lastY=0;
 addEventListener('scroll',()=>{const y=scrollY;
-  if(!draftGone&&y>20){draftGone=true;draft.style.marginTop=-draft.offsetHeight+'px';draft.classList.add('gone')}
   
   /* v26: вниз — шапка плавно уходит; чуть вверх с любого места — плавно возвращается */
   if(y<=hdr.offsetHeight)hdr.classList.remove('hide');else if(y>lastY+2)hdr.classList.add('hide');else if(y<lastY-1)hdr.classList.remove('hide');document.body.classList.toggle('hh',hdr.classList.contains('hide'));
