@@ -599,7 +599,8 @@ p,li,q,small,blockquote,figcaption,.lead,.note,.hint,.who,.combo,.d,.sub,.sinfo 
 .lcards{margin-bottom:var(--space-m)}
 
 /* 06.12 Julia: Faktura 1 also on header and footer (light, toned to each), seamless with body via fixed attachment */
-.top{background:linear-gradient(rgba(226,173,163,.15),rgba(226,173,163,.15)),linear-gradient(rgba(246,240,232,.24),rgba(246,240,232,.24)),#F6F0E8 url(img/bg_putz_marina.webp) 0 0/640px 640px repeat fixed}
+/* 07.12: Fактура 1 in beiden Zeilen der Kopfzeile sichtbar (Julia) */
+.top{background:linear-gradient(rgba(226,173,163,.12),rgba(226,173,163,.12)),#F6F0E8 url(img/bg_putz_marina.webp) 0 0/640px 640px repeat}
 /* 06.12: Varianten statt Karte (Julia: «Сначала варианты»), nur github.io */
 .varsw{display:flex;gap:6px;justify-content:center;margin:0 auto var(--space-m);width:max-content;padding:4px;border-radius:var(--radius-pill);background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1px var(--color-rule)}
 .varsw button{min-height:36px;min-width:64px;padding:0 16px;border:0;border-radius:var(--radius-pill);background:none;color:var(--color-ink);font:500 14px/1 var(--font-body);cursor:pointer}
@@ -661,7 +662,7 @@ footer::before{content:"";position:absolute;inset:-28px 0 0;z-index:-1;pointer-e
   .top nav.main{order:10;flex:1 1 calc(100% - 46px);min-width:0;height:42px;margin:0;padding:0;gap:8px;justify-content:space-between;font-size:14px}
   .top nav.main a{min-height:42px;white-space:nowrap}
   .top .ig{order:11;height:42px;min-height:42px;width:36px;margin-left:4px}
-  .top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42px;z-index:-1;background:rgba(226,173,163,.26);border-top:1px solid rgba(176,120,108,.16)}
+  .top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42px;z-index:-1;background:url(img/bg_putz_marina.webp) 0 0/640px 640px repeat,#EAD3CB;background-blend-mode:multiply;opacity:.55;border-top:1px solid rgba(176,120,108,.16)}
 }
 @media (max-width:374px){
   .top .langs button{min-width:33px}
