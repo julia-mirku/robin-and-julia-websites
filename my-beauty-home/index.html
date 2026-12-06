@@ -1212,18 +1212,32 @@ $('#sgrid').innerHTML=Array.from({length:55},(_,k)=>`<span class="sp" style="--i
   const centers=()=>{C=sps.map(e=>{const r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]})};
   const reset=()=>sps.forEach(e=>{e.style.translate='';e.style.scale='';e.classList.remove('lit')});
   box.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')centers()});
-  box.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;if(!C.length)centers();
-    sps.forEach((el,k)=>{const dx=C[k][0]-e.clientX,dy=C[k][1]-e.clientY,d=Math.hypot(dx,dy),f=Math.max(0,1-d/110);
+  const push=(x,y)=>{if(!C.length)centers();
+    sps.forEach((el,k)=>{const dx=C[k][0]-x,dy=C[k][1]-y,d=Math.hypot(dx,dy),f=Math.max(0,1-d/110);
       if(f<=0){el.style.translate='';el.style.scale='';el.classList.remove('lit');return}
-      const u=d||1;el.style.translate=`${dx/u*9*f}px ${dy/u*9*f}px`;el.style.scale=String(1-.32*f);el.classList.toggle('lit',f>.5)})});
+      const u=d||1;el.style.translate=`${dx/u*9*f}px ${dy/u*9*f}px`;el.style.scale=String(1-.32*f);el.classList.toggle('lit',f>.5)})};
+  box.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;push(e.clientX,e.clientY)});
   box.addEventListener('pointerleave',()=>{C=[];reset()});
   addEventListener('scroll',()=>{C=[]},{passive:true});
-  box.addEventListener('click',e=>{centers();const x=e.clientX,y=e.clientY,t0=performance.now();
+  const wave=(x,y)=>{centers();const t0=performance.now();
     const step=t=>{const r=(t-t0)*.45;let any=false;
       sps.forEach((el,k)=>{const d=Math.hypot(C[k][0]-x,C[k][1]-y),g=Math.exp(-(((d-r)/26)**2));if(r<d+60)any=true;
         el.style.scale=String(1+.38*g);el.classList.toggle('lit',g>.4)});
       if(any&&t-t0<2200)requestAnimationFrame(step);else reset()};
-    requestAnimationFrame(step)});
+    requestAnimationFrame(step)};
+  box.addEventListener('click',e=>wave(e.clientX,e.clientY));
+  /* Touch: Finger zieht die Kugeln wie die Maus; beim Erscheinen faehrt die Welle selbst durch */
+  let tch=false;
+  box.addEventListener('touchstart',e=>{tch=true;centers();const t=e.touches[0];push(t.clientX,t.clientY)},{passive:true});
+  box.addEventListener('touchmove',e=>{const t=e.touches[0];centers();push(t.clientX,t.clientY)},{passive:true});
+  box.addEventListener('touchend',()=>{setTimeout(()=>{tch=false},50);C=[];reset()},{passive:true});
+  box.addEventListener('touchcancel',()=>{tch=false;C=[];reset()},{passive:true});
+  const sweep=()=>{if(tch)return;centers();const r=box.getBoundingClientRect(),y=r.top+r.height/2,t0=performance.now(),T=1500;
+    const step=t=>{if(tch)return;const q=Math.min(1,(t-t0)/T),e=q<.5?2*q*q:1-((-2*q+2)**2)/2;centers();push(r.left+10+(r.width-20)*e,y);
+      if(q<1)requestAnimationFrame(step);else{reset();wave(r.left+r.width/2,y)}};
+    requestAnimationFrame(step)};
+  if(matchMedia('(hover:none),(pointer:coarse)').matches&&'IntersectionObserver' in window){let last=0;
+    new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting&&Date.now()-last>4000){last=Date.now();setTimeout(sweep,250)}}),{threshold:.9}).observe(box)}
 })();
 /* ---------- Endospheres Tabs ---------- */
 $$('#etabs .etab').forEach(b=>b.onclick=()=>{$$('#etabs .etab').forEach(x=>x.setAttribute('aria-selected',x===b));$$('.epanel').forEach(p=>p.hidden=p.dataset.panel!==b.dataset.p)});
