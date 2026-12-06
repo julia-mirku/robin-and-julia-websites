@@ -1325,6 +1325,11 @@ footer.ft{position:relative}
  background:url(img/bg_putz.webp) 0 0/640px 640px repeat;mix-blend-mode:soft-light;opacity:.9;filter:grayscale(1) brightness(.533) contrast(6)}
 #beides.pad::before{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 14%);mask-image:linear-gradient(to bottom,transparent 0,#000 14%)}
 </style>
+<style>/* 06.12 Julia: rechter Block des ersten Bildschirms immer ganz sichtbar (Computer, Fensterhoehe unter 800) */
+@media (min-width:900px) and (max-height:799px) and (hover:hover) and (pointer:fine){
+ #hero .plate{width:min(50vw,calc(100svh - var(--hdr) - var(--bar0,0px) - 72px),100%,720px)!important}
+}
+</style>
 </head>
 <body>
 
