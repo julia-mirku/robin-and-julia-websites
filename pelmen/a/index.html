@@ -665,7 +665,7 @@ function render(){
   order.forEach(i=>{const r=document.createElement('div');r.className='hrow'+(i===d?' today':'');const hr=HRS[i];r.innerHTML='<span>'+t.days[i]+'</span>'+(hr?'<span>'+fmt(hr[0])+'–'+fmt(hr[1])+'</span>':'<span class="off">'+t.shut+'</span>');box.appendChild(r)});
   setStatus(t);
 }
-document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem('pelmenLang',L)}catch(e){};render()});
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{if(b.dataset.l===L)return;L=b.dataset.l;try{localStorage.setItem('pelmenLang',L)}catch(e){};render();window.hdrHold&&hdrHold()});
 
 const strip=document.getElementById('strip');
 function step(){const c=strip.querySelector('.card');return c?c.offsetWidth+22:240}
@@ -676,7 +676,10 @@ strip.addEventListener('scroll',updArrows,{passive:true});addEventListener('resi
 render();
 // header slides up smoothly on scroll down
 let ly=scrollY;const hdr=document.getElementById('top');
-addEventListener('scroll',()=>{const y=scrollY;if(y>ly&&y>120&&!document.getElementById('nav').classList.contains('open'))hdr.classList.add('hide');else if(y<ly)hdr.classList.remove('hide');ly=y},{passive:true});
+// 07.12: пока курсор/фокус на шапке — не уезжает; сдвиг страницы после смены языка не считается прокруткой
+let hOver=false,hFocus=false,hUntil=0;hdr.addEventListener('mouseenter',()=>{hOver=true;hdr.classList.remove('hide')});hdr.addEventListener('mouseleave',()=>{hOver=false;ly=scrollY});hdr.addEventListener('focusin',e=>{let k=false;try{k=e.target.matches(':focus-visible')}catch(_){}if(!k)return;hFocus=true;hdr.classList.remove('hide')});hdr.addEventListener('focusout',()=>{hFocus=false;ly=scrollY});
+window.hdrHold=()=>{ly=scrollY;hUntil=Date.now()+400;hdr.classList.remove('hide')};
+addEventListener('scroll',()=>{const y=scrollY;if(hOver||hFocus||Date.now()<hUntil){ly=y;return}if(y>ly&&y>120&&!document.getElementById('nav').classList.contains('open'))hdr.classList.add('hide');else if(y<ly)hdr.classList.remove('hide');ly=y},{passive:true});
 document.getElementById('burger').onclick=()=>document.getElementById('nav').classList.toggle('open');
 document.querySelectorAll('.nav a').forEach(a=>a.onclick=()=>document.getElementById('nav').classList.remove('open'));
 // reveal
