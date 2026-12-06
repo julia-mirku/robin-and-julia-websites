@@ -636,6 +636,15 @@ main>section::before{-webkit-mask-image:linear-gradient(to bottom,transparent 0,
 .aura-bg .a2{width:880px;height:880px;right:70px;bottom:-370px;background-image:url(https://julia-mirku.github.io/aura-nails-muster/img/aura_a2.webp)!important}
 .aura-bg .a3{width:840px;height:840px;left:-390px;top:calc(20% - 230px);background-image:url(https://julia-mirku.github.io/aura-nails-muster/img/aura_a3.webp)!important}
 @media (max-width:620px){.entwurf-band{font-size:12px;line-height:1.4;padding:5px 12px}}
+
+/* 06.12 Julia: Faktur 1 halbe Stärke wie Olivera (bg_putz_50 = halber Kontrast). Putz-Textur wie My Beauty Home UNTER den Aura-Verläufen (Struktur der Textur, Farbe bleibt Aura) */
+body{background-color:var(--pearl);background-image:url(https://julia-mirku.github.io/aura-nails-muster/img/bg_putz_50.webp);background-size:640px 640px;background-blend-mode:luminosity}
+#team,#farbwand,#studio,#besuch{background-image:linear-gradient(180deg,var(--pearl) 0,var(--pearl-2) 170px,var(--pearl-2) calc(100% - 170px),var(--pearl) 100%),url(https://julia-mirku.github.io/aura-nails-muster/img/bg_putz_50.webp)!important;background-size:auto,640px 640px!important;background-position:0 0,0 var(--putz-y,0)!important;background-blend-mode:color,normal!important}
+#team:before,#farbwand:before,#bewertungen.pearl:before,#studio.pearl:before,#besuch:before{background:radial-gradient(1000px 520px at 85% 22%,rgba(201,166,232,.20),transparent 70%),radial-gradient(800px 480px at 0% 78%,rgba(127,200,214,.16),transparent 70%)!important;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 170px,#000 calc(100% - 170px),transparent 100%)!important;mask-image:linear-gradient(180deg,transparent 0,#000 170px,#000 calc(100% - 170px),transparent 100%)!important}
+#besuch.fenster::after{background:url(https://julia-mirku.github.io/aura-nails-muster/img/bg_putz_50.webp) 0 var(--putz-y,0)/640px 640px,var(--pearl);background-blend-mode:luminosity;-webkit-mask-image:linear-gradient(180deg,#000 0,transparent 34%,transparent 66%,#000 100%);mask-image:linear-gradient(180deg,#000 0,transparent 34%,transparent 66%,#000 100%)}
+
+/* 06.12 Julia: «sagen» immer ganz lesbar – Glanz nur in Gold, keine fast weissen Töne, die Buchstaben schlucken */
+#bewertungen h2 .sheen{background-image:linear-gradient(100deg,#B88A3C 0 38%,#C39345 46%,#CFA055 50%,#C39345 54%,#B88A3C 62% 100%)!important}
 </style>
 <style id="jr-link-css">[data-jr]{cursor:pointer;pointer-events:auto!important}.jr-link{color:inherit;font:inherit;text-decoration:none;cursor:pointer}.jr-link:hover,.jr-link:focus-visible{text-decoration:underline;text-underline-offset:2px}</style><script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
@@ -1101,5 +1110,6 @@ if(matchMedia('(hover:hover)').matches){
 </script>
 <script>/* Höhe der Entwurf-Zeile nachmessen, wenn Schrift geladen / Breite ändert – nichts wird verdeckt */(()=>{const b=document.getElementById("entwurfBand"),h=document.documentElement;if(!b||!window.ResizeObserver)return;new ResizeObserver(()=>{if(!h.classList.contains("nb-off"))h.style.setProperty("--nb",b.offsetHeight+"px")}).observe(b)})();</script>
 <script>/* schraeg-02-12: Rad/Touchpad schräg über der Formen-Reihe (Telefonbreite) = die Seite scrollt */document.querySelectorAll('.fb-menu').forEach(function(el){el.addEventListener('wheel',function(e){var k=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;if(e.ctrlKey||e.deltaX===0||Math.abs(e.deltaY)<Math.abs(e.deltaX))return;e.preventDefault();window.scrollBy(0,e.deltaY*k);},{passive:false});});</script>
+<script>/* 06.12 Putz-Textur: Kachel in allen Blöcken auf die Seite ausrichten (keine Nähte) */(function(){var q=document.querySelectorAll("#team,#farbwand,#studio,#besuch");function a(){var Y=scrollY;q.forEach(function(e){e.style.setProperty("--putz-y",-Math.round(e.getBoundingClientRect().top+Y)+"px")})}a();addEventListener("load",a);addEventListener("resize",a);if(window.ResizeObserver)new ResizeObserver(a).observe(document.body)})()</script>
 </body>
 </html>
