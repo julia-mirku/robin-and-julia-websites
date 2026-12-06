@@ -863,10 +863,13 @@ main > section::after{content:"";position:absolute;inset:0;z-index:-1;pointer-ev
     document.querySelectorAll('[data-de-aria]').forEach(function(e){if(!e.dataset.enAria)e.dataset.enAria=e.getAttribute('aria-label');e.setAttribute('aria-label',l==='de'?e.dataset.deAria:e.dataset.enAria)});
     try{localStorage.setItem('eb-lang',l)}catch(e){}}
   var q=new URLSearchParams(location.search).get('lang');var saved=null;try{saved=localStorage.getItem('eb-lang')}catch(e){}
-  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.set)})});
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){var same=b.dataset.set===root.getAttribute('data-lang');root.setAttribute('data-lsame',same?'1':'');if(same)return;langT=Date.now();setLang(b.dataset.set);last=peak=scrollY;setTimeout(function(){last=peak=scrollY},420)})});
   /* header: slides away on scroll down, back on scroll up */
-  var hdr=document.getElementById('hdr'),last=scrollY,peak=scrollY,nav=document.getElementById('nav'),burger=document.getElementById('burger');
+  var langT=0,hov=false,foc=false,hdr=document.getElementById('hdr'),last=scrollY,peak=scrollY,nav=document.getElementById('nav'),burger=document.getElementById('burger');
+  hdr.addEventListener('mouseenter',function(){hov=true});hdr.addEventListener('mouseleave',function(){hov=false;last=peak=scrollY});
+  hdr.addEventListener('focusin',function(e){try{foc=e.target.matches(':focus-visible')}catch(x){foc=true}});hdr.addEventListener('focusout',function(e){if(!hdr.contains(e.relatedTarget)){foc=false;last=peak=scrollY}});
   addEventListener('scroll',function(){var y=scrollY;hdr.classList.toggle('lined',y>10);
+    if(hov||foc||Date.now()-langT<420){last=peak=y;return}
     if(y>last){peak=y;if(y>160&&!nav.classList.contains('open'))hdr.classList.add('away')}else if(y<last&&peak-y>=4)hdr.classList.remove('away');if(y<=0)hdr.classList.remove('away');last=y;},{passive:true});
   burger.addEventListener('click',function(){var o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
   nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');burger.setAttribute('aria-expanded','false')})});
@@ -936,7 +939,7 @@ main > section::after{content:"";position:absolute;inset:0;z-index:-1;pointer-ev
     size();render();setPf();
     var t,pend=false,cv=null,cvWait=false;function relay(){if(busy&&!cvWait){pend=true;return}pend=false;if(pf)pf.style.removeProperty('--pfh');size();render();setPf();if(cv){var one=per()===1;cv.style.left=one?'0':'';cv.style.width=one?'100%':''}}
     addEventListener('resize',function(){clearTimeout(t);t=setTimeout(relay,150)});if(mq.addEventListener)mq.addEventListener('change',relay);if(pmq.addEventListener)pmq.addEventListener('change',relay);
-    document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setTimeout(relay,50)})});
+    document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){if(root.getAttribute('data-lsame'))return;setTimeout(relay,50)})});
     /* the cover opens once, when the book comes into view */
     if(!rm.matches&&'IntersectionObserver' in window){cv=document.createElement('div');cvWait=true;cv.className='leaf';cv.setAttribute('aria-hidden','true');if(per()===1){cv.style.left='0';cv.style.width='100%'}
       cv.innerHTML='<div class="face cover"><span class="ck">Elena Beautyy</span><span class="cl"></span><span class="cs">'+(root.getAttribute('data-lang')==='de'?'Preise':'Prices')+'</span></div><div class="face back bk"></div>';
