@@ -70,9 +70,6 @@ p{margin:0}
 .sub{color:var(--color-muted)}
 .lead{font-size:19px;color:var(--color-ink-2);max-width:34em}
 
-/* draft bar */
-.draft{background:var(--color-paper-2);color:var(--color-ink-2);font-size:14px;line-height:1.4;text-align:center;padding:9px 16px}
-.draft b a{color:var(--color-ink)}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:var(--radius-pill);font:500 16px/1 var(--font-body);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color var(--dur-short) var(--ease-out),color var(--dur-short) var(--ease-out),border-color var(--dur-short) var(--ease-out),transform var(--dur-micro) var(--ease-out)}
@@ -232,8 +229,6 @@ section{scroll-margin-top:80px}
 .rev q{display:block;font:400 clamp(18px,1.6vw,22px)/1.6 var(--font-body);quotes:"„" "“"}
 html[data-l=en] .rev q{quotes:"“" "”"}
 html[data-l=ru] .rev q{quotes:"«" "»"}
-.dbr{display:none}
-@media (max-width:760px){.dbr{display:inline}}
 #revQ{white-space:pre-line}
 .rev .who{margin-top:var(--space-m);color:var(--color-ink-2)}
 .rev .orig{font-size:14px;color:var(--color-muted);margin-top:4px}
@@ -369,7 +364,6 @@ html.fx .nofx-only{display:none!important}
 }
 @media (max-width:620px){
   body{font-size:16px}
-  .draft{font-size:12.5px;padding:6px 12px}
   .hbar{gap:6px;min-height:60px}
   .logo{font-size:21px}
   .ig{padding:0;min-width:36px;justify-content:center}
@@ -448,7 +442,6 @@ html.fx .nofx-only{display:none!important}
 html{background:#F6F0E8}
 body{background:transparent}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:#F6F0E8 url(img/bg_putz_marina.webp) 0 0/640px 640px repeat}
-.draft{background:rgba(236,227,215,.95)}
 .top{background:rgba(246,240,232,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 
 .ba{background:linear-gradient(to bottom,rgba(246,240,232,.18),rgba(222,233,229,.38) 50%,rgba(246,240,232,.18))}
@@ -661,7 +654,6 @@ footer::before{content:"";position:absolute;inset:-28px 0 0;z-index:-1;pointer-e
 </head>
 <body>
 <script>(function(){var d=document.documentElement;d.classList.add('js');try{localStorage.removeItem('mb_fx')}catch(e){}d.classList.add('fx')})()</script>
-<div class="draft"><span lang="de">Website-Entwurf von <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, nur zur Ansicht.<br class="dbr"> Gefällt er Ihnen?<br class="dbr"> Wir stellen ihn unter Ihrer eigenen Adresse online.</span><span lang="en">Website draft by <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, preview only.<br class="dbr"> Like it?<br class="dbr"> We'll put it online under your own domain.</span><span lang="ru">Черновик сайта от <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, только для просмотра.<br class="dbr"> Нравится?<br class="dbr"> Мы разместим его по вашему собственному адресу.</span></div>
 
 <header class="top" id="top">
   <div class="wrap hbar">
@@ -919,7 +911,7 @@ footer::before{content:"";position:absolute;inset:-28px 0 0;z-index:-1;pointer-e
       <a href="https://www.instagram.com/marina_beauty_ch/" target="_blank" rel="noopener">Instagram</a>
       <a href="https://www.facebook.com/p/Beauty-by-Maryna-CH-61565594343445/" target="_blank" rel="noopener">Facebook</a>
     </div>
-    <div class="small"><span lang="de">Website-Entwurf von</span><span lang="en">Website draft by</span><span lang="ru">Черновик сайта от</span> <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a>. <span lang="de">Karte</span><span lang="en">Map</span><span lang="ru">Карта</span> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div>
+    <div class="small"><span lang="de">Website von</span><span lang="en">Website by</span><span lang="ru">Сайт сделали</span> <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener"><span lang="de">Besuchen Sie unsere Website</span><span lang="en">Visit our website</span><span lang="ru">Посетите наш сайт</span></a> · <span lang="de">Karte</span><span lang="en">Map</span><span lang="ru">Карта</span> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div>
   </div>
 </footer>
 
@@ -1075,7 +1067,7 @@ document.querySelectorAll('.drop').forEach(function(b){b.addEventListener('click
 ['rose','berry','coral','nude'].forEach(function(k){new Image().src='img/lips/'+k+'.webp'});
 paintFx();
 (function(){var t=document.getElementById('top'),ly=scrollY,q=false;
-function upd(){q=false;var y=Math.max(0,scrollY),d=y-ly,dr=document.querySelector('.draft'),lim=(dr?dr.offsetHeight:0)+t.offsetHeight;
+function upd(){q=false;var y=Math.max(0,scrollY),d=y-ly,lim=t.offsetHeight;
  if(y<=lim||t.contains(document.activeElement)){t.classList.remove('hide')}
  else if(d>2){t.classList.add('hide')}
  else if(d<0){t.classList.remove('hide')}
