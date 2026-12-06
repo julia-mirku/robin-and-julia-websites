@@ -728,6 +728,14 @@ html[data-t="2"][data-v] body{background-image:url(img/putz2_felk.webp),radial-g
 
 /* v26: timeline dots centred on the line */
 .tl li::after{margin-left:-2px}
+
+/* v29: Impressum / Datenschutz in the footer (like Deko Gardina) */
+footer .legal{display:block;text-align:center}
+footer .legal>div{display:none;max-width:640px;margin:0 auto 18px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;line-height:1.6}
+footer .legal>div:target{display:block}
+footer .legal h3{color:var(--ink);font-size:17px;margin-bottom:4px}
+footer .legal a{color:var(--tile-d)}
+#impressum,#datenschutz{scroll-margin-top:90px}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
@@ -983,7 +991,11 @@ html[data-t="2"][data-v] body{background-image:url(img/putz2_felk.webp),radial-g
 <footer>
   <div class="wrap fbar">
     <span data-i18n="foot">© 2026 Zahnarztpraxis Dr. med. dent. Svetlana Felk · Untertor 4 · 8400 Winterthur</span>
-    <nav><a href="#" data-i18n="imp">Impressum</a><a href="#" data-i18n="dsg">Datenschutz</a></nav>
+    <nav><a href="#impressum" data-i18n="imp">Impressum</a><a href="#datenschutz" data-i18n="dsg">Datenschutz</a></nav>
+  </div>
+  <div class="wrap legal">
+    <div id="impressum"><h3 data-i18n="imp">Impressum</h3><p>Zahnarztpraxis Dr. med. dent. Svetlana Felk · Untertor&nbsp;4, 8400&nbsp;Winterthur · <a href="tel:+41522134466">+41&nbsp;52&nbsp;213&nbsp;44&nbsp;66</a> · <a href="mailto:zahnarztwinterthur@outlook.com">zahnarztwinterthur@outlook.com</a></p></div>
+    <div id="datenschutz"><h3 data-i18n="dsg">Datenschutz</h3><p data-i18n="dsp">Ihre Angaben verwenden wir nur, um Ihre Anfrage zu beantworten, und geben sie nicht weiter. Google Maps öffnet sich erst nach Ihrem Klick.</p></div>
   </div>
 </footer>
 
@@ -1038,7 +1050,7 @@ ph:"Телефон",call:"Позвонить →",adr:"Адрес",route:"Мар
 fh:"Записаться",fs:"Мы перезвоним вам как можно скорее.",w1:"Осмотр",w2:"Гигиена",w3:"Боль",w4:"Элайнеры",w5:"Другое",
 fn:"Имя",ft:"Телефон",fw:"Когда вам удобно?",am:"Утром",pm:"После обеда",fm:"Сообщение (по желанию)",fb:"Отправить заявку",
 fsent:"Черновик: форма пока не работает – на готовом сайте заявка придёт прямо в практику.",
-imp:"Правовая информация",dsg:"Защита данных",
+imp:"Правовая информация",dsg:"Защита данных",dsp:"Ваши данные мы используем только для ответа на ваш запрос и никому не передаём. Google Maps открывается только после вашего клика.",
 over:"Стоматологическая практика доктора Светланы Фельк",vart:"Вариант цвета",varl:"Вариант цвета",texl:"Фактура",
 s1a:"Регулярный стоматологический осмотр",s1b:"Индивидуальная консультация и план лечения",s1c:"Подробно о предстоящем лечении",s1d:"Понятно о возможных вариантах",
 costbtn:"Запросить смету",langl:"Языки приёма:",lang1:"немецкий",lang2:"русский",prod:"Мы работаем с продуктами Oral-B и GABA.",
@@ -1097,7 +1109,7 @@ ph:"Phone",call:"Call →",adr:"Address",route:"Get directions →",mailgo:"Writ
 fh:"Request an appointment",fs:"We’ll call you back as soon as possible.",w1:"Check-up",w2:"Hygiene",w3:"Pain",w4:"Aligners",w5:"Other",
 fn:"Name",ft:"Phone",fw:"When suits you?",am:"Morning",pm:"Afternoon",fm:"Message (optional)",fb:"Send request",
 fsent:"Draft: the form isn’t active yet – on the finished site your request goes straight to the practice.",
-imp:"Legal notice",dsg:"Privacy"
+imp:"Legal notice",dsg:"Privacy",dsp:"We use your details only to answer your request and do not pass them on. Google Maps opens only after you click."
 }};
 // capture German defaults
 document.querySelectorAll('[data-i18n]').forEach(e=>{T.de[e.dataset.i18n]=e.textContent});
