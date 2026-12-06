@@ -1162,7 +1162,7 @@ function setLang(l){L=l;document.documentElement.lang=l;
   renderStatus();renderDays();calc();if(typeof renderDial==="function"){renderDial(false);fixDial()}
   setURL();
 }
-document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{if(b.dataset.l===L)return;if(window.hdrQuiet)hdrQuiet();setLang(b.dataset.l);if(window.hdrQuiet)requestAnimationFrame(hdrQuiet)});
 
 // tabs
 function openTab(i){document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.p==i));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.dataset.p==i))}
@@ -1187,8 +1187,15 @@ document.getElementById('req').addEventListener('submit',e=>{e.preventDefault();
 
 // header
 const hdr=document.querySelector('header');let lastY=scrollY;
+/* v38: header stays while the cursor (or keyboard focus) is on it; a jump of the page after a language switch is not scrolling */
+let hdrHov=false,hdrQ=0;
+window.hdrQuiet=()=>{hdrQ=performance.now()+400;lastY=scrollY;hdr.classList.remove('hide')};
+hdr.addEventListener('mouseenter',()=>{hdrHov=true;hdr.classList.remove('hide')});
+hdr.addEventListener('mouseleave',()=>{hdrHov=false;lastY=scrollY});
+hdr.addEventListener('focusin',()=>{if(hdr.querySelector(':focus-visible'))hdr.classList.remove('hide')});
 addEventListener('scroll',()=>{const y=scrollY;
   hdr.classList.toggle('scrolled',y>10);
+  if(hdrHov||hdr.querySelector(':focus-visible')||performance.now()<hdrQ){lastY=y;return}
   if(!document.getElementById('mnav').classList.contains('open')){if(y>lastY+6&&y>300)hdr.classList.add('hide');else if(y<lastY-6)hdr.classList.remove('hide')}
   lastY=y},{passive:true});
 const burger=document.querySelector('.burger'),mnav=document.getElementById('mnav');
