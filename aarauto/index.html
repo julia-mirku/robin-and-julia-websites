@@ -1023,8 +1023,10 @@ html body #bewertungen .haken{row-gap:22px}
 .putz-an .versprechen,.putz-an .werk{background-color:#ECEBE7;
   background-image:radial-gradient(800px 600px at 100% 30%,rgba(255,255,255,.45),transparent 70%),radial-gradient(800px 600px at 0% 75%,rgba(120,112,100,.06),transparent 70%),url(img/bg_putz_aarauto.webp);
   background-size:auto,auto,640px 640px}
-.putz-an .werk{background-image:linear-gradient(rgba(236,235,231,0) calc(100% - 180px),#ECEBE7),radial-gradient(800px 600px at 100% 30%,rgba(255,255,255,.45),transparent 70%),radial-gradient(800px 600px at 0% 75%,rgba(120,112,100,.06),transparent 70%),url(img/bg_putz_aarauto.webp);
-  background-size:auto,auto,auto,640px 640px;background-position:0 0,0 0,0 0,0 var(--putz-y,0px)}
+.putz-an .team{background-color:#ECEBE7;
+  background-image:radial-gradient(800px 600px at 100% 30%,rgba(255,255,255,.45),transparent 70%),radial-gradient(800px 600px at 0% 75%,rgba(120,112,100,.06),transparent 70%),url(img/bg_putz_aarauto.webp);
+  background-size:auto,auto,640px 640px}
+.putz-an .werk,.putz-an .team{background-position:0 0,0 0,0 var(--putz-y,0px)}
 </style>
 <style id="ganz-06-12">@media (min-width:1021px) and (hover:hover) and (pointer:fine){.erst-neu .vb3-wrap{padding-bottom:calc(3.4svh + 10px)}}</style>
 </head>
@@ -1835,8 +1837,8 @@ setInterval(zeigen,30000);
 <style id="crop-fix">.vb3-k1 img:not(#zz){object-position:55% 60%}.vb3-k3 img:not(#zz){object-position:64% 50%}</style>
 <script id="fakt1-06-12-js">
 (function(){var v=document.querySelector('.versprechen'),w=document.querySelector('.werk'),st=document.getElementById('start'),R=document.documentElement;if(!v||!w)return;
-function s(){w.style.setProperty('--putz-y',(-(w.getBoundingClientRect().top-v.getBoundingClientRect().top)%640)+'px')}
-s();if(window.ResizeObserver)new ResizeObserver(s).observe(v);addEventListener('resize',s);
+var tm=document.querySelector('.team');function s(){var o=v.getBoundingClientRect().top;[w,tm].forEach(function(x){if(x)x.style.setProperty('--putz-y',(-(x.getBoundingClientRect().top-o)%640)+'px')})}
+s();if(window.ResizeObserver){var ro=new ResizeObserver(s);ro.observe(v);ro.observe(w)}addEventListener('resize',s);
 function an(){if(R.classList.contains('putz-an'))return;var i=new Image();i.onload=i.onerror=function(){R.classList.add('putz-an')};i.src='img/bg_putz_aarauto.webp'}
 var vh=document.getElementById('start-vorhang');
 function chk(){if(!st||!vh||vh.classList.contains('offen')||getComputedStyle(st).display==='none'||getComputedStyle(vh).display==='none'){if(mo)mo.disconnect();setTimeout(an,250);return true}}
