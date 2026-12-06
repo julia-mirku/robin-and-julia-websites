@@ -227,8 +227,7 @@ h2 sup,h3 sup{font-size:.42em;vertical-align:.95em;line-height:0;margin-left:1px
 .bk-toc-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 10px 12px 0;border-bottom:1px solid var(--line);font:inherit;width:100%;text-align:left;cursor:default}
 .bk-toc-h b{font:500 24px/1 var(--serif);color:var(--plum-dd)}
 .bk-toc-h small{font-size:13.5px;color:var(--mute)}
-.bk-toc ol{list-style:none;flex:1;min-height:0;overflow:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;margin-top:8px;padding-right:8px;scrollbar-width:thin}
-.bk-toc li{scroll-snap-align:start}
+.bk-toc ol{list-style:none;flex:1;min-height:0;overflow:hidden;margin-top:8px;padding-right:8px}
 .bk-toc li button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:baseline;width:100%;padding:9px 10px;border-radius:12px;text-align:left;transition:background .25s,color .25s,transform .25s}
 .bk-toc li button span{font-weight:600;color:var(--plum-dd);font-size:15px;line-height:1.3}
 .bk-toc li button em{font-style:normal;font-size:13px;color:var(--mute);white-space:nowrap}
@@ -270,7 +269,7 @@ h2 sup,h3 sup{font-size:.42em;vertical-align:.95em;line-height:0;margin-left:1px
   .bk-toc-h{cursor:pointer;padding:6px 0;border:0}
   .bk-toc-h::after{content:"";width:9px;height:9px;border-right:2px solid var(--plum);border-bottom:2px solid var(--plum);transform:rotate(45deg);margin-left:auto;align-self:center;transition:transform .25s}
   .bk-toc.open .bk-toc-h::after{transform:rotate(-135deg)}
-  .bk-toc ol{display:none;max-height:320px}
+  .bk-toc ol{display:none;max-height:none}
   .bk-toc.open ol{display:block}
   .bk-page{min-height:0;padding:22px 20px 20px;box-shadow:none}
 }
@@ -1186,7 +1185,7 @@ function renderGrid(){
       <div class="bk-det">${det}</div>
       <div class="bk-foot"><button type="button" class="bk-arr" data-d="-1" aria-label="${L==='de'?'Vorherige Seite':'Previous page'}" ${bp===0?'disabled':''}>${ar(0)}</button><button type="button" class="ask" data-pick="${t.n}">${L==='de'?'Anfragen':'Enquire'}</button><button type="button" class="bk-arr" data-d="1" aria-label="${L==='de'?'Nächste Seite':'Next page'}" ${bp===list.length-1?'disabled':''}>${ar(1)}</button></div>`;
     pg.classList.remove('tn','tp');if(dir){void pg.offsetWidth;pg.classList.add(dir>0?'tn':'tp')}
-    $$('#grid .bk-toc li button').forEach(x=>x.setAttribute('aria-current',+x.dataset.k===bp));
+    $$('#grid .bk-toc li button').forEach(x=>x.setAttribute('aria-current',+x.dataset.k===bp));tocShow();
     $$('#bkPage .bk-arr').forEach(x=>x.onclick=()=>go(+x.dataset.d));
     $('#bkPage .ask').onclick=()=>pick(t.n)};
   const go=d=>{const n=bp+d;if(n<0||n>=list.length)return;bp=n;page(d)};
@@ -1197,7 +1196,8 @@ function renderGrid(){
   {const pg=$('#bkPage');let sx=null,sy=0;pg.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;sx=e.clientX;sy=e.clientY});pg.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)go(dx<0?1:-1)});pg.addEventListener('pointercancel',()=>{sx=null})}
 }
 
-function fitToc(){const ol=$('#grid .bk-toc ol');if(!ol||!ol.offsetParent)return;ol.style.flex='';ol.style.height='';const av=ol.clientHeight,L0=ol.children[0];if(!L0)return;const t0=L0.offsetTop;let h=0;for(const x of ol.children){const e=x.offsetTop-t0+x.offsetHeight;if(e>av+.5)break;h=e}if(h&&h<av-.5){ol.style.flex='none';ol.style.height=h+'px'}}
+function fitToc(){const ol=$('#grid .bk-toc ol');if(!ol||!ol.offsetParent)return;ol.style.flex='';ol.style.height='';const av=ol.clientHeight,L0=ol.children[0];if(!L0)return;const t0=L0.offsetTop;let h=0;for(const x of ol.children){const e=x.offsetTop-t0+x.offsetHeight;if(e>av+.5)break;h=e}if(h&&h<av-.5){ol.style.flex='none';ol.style.height=h+'px'}tocShow()}
+function tocShow(){const ol=$('#grid .bk-toc ol');if(!ol||!ol.offsetParent)return;const it=[...ol.children];if(!it.length)return;const ch=ol.clientHeight;if(ol.scrollHeight<=ch+1){ol.scrollTop=0;return}const t0=it[0].offsetTop,c=it.findIndex(li=>li.querySelector('[aria-current="true"]'));if(c<0)return;const top=j=>it[j].offsetTop-t0,end=c=>top(c)+it[c].offsetHeight;if(top(c)<ol.scrollTop){ol.scrollTop=top(c);return}if(end(c)>ol.scrollTop+ch+.5){let j=c;while(j>0&&end(c)-top(j-1)<=ch+.5)j--;ol.scrollTop=top(j)}}
 const fitLater=()=>{clearTimeout(fitToc.t);fitToc.t=setTimeout(fitToc,60)};if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitLater);addEventListener('load',fitLater);
 addEventListener('resize',()=>{clearTimeout(fitToc.t);fitToc.t=setTimeout(fitToc,120)});
 $$('.trange').forEach(e=>e.addEventListener('input',()=>{tmax=+e.value;showAll=false;bp=0;renderGrid()}));
