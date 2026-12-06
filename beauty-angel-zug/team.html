@@ -1112,11 +1112,14 @@ function setLang(l,push){
   if(push){var u=new URL(location.href);if(l==='de')u.searchParams.delete('lang');else u.searchParams.set('lang',l);history.replaceState(null,'',u)}
   links();
 }
-document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.set,true)})});
+var hold=0;
+document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){if(b.dataset.set===L)return;hold=Date.now()+400;setLang(b.dataset.set,true);lastY=scrollY})});
 var hd=document.querySelector('.hd'),lastY=scrollY;
+var over=false;hd.addEventListener('mouseenter',function(){over=true});hd.addEventListener('mouseleave',function(){over=false;lastY=scrollY});
+function kbFocus(){var f=document.activeElement;return !!f&&hd.contains(f)&&f.matches(':focus-visible')}
 addEventListener('scroll',function(){
   var y=scrollY;hd.classList.toggle('sc',y>10);
-  if(document.body.classList.contains('menu-open')){lastY=y;return}
+  if(document.body.classList.contains('menu-open')||over||kbFocus()||Date.now()<hold){lastY=y;hd.classList.remove('up');return}
   if(y<=160||y<lastY-2){hd.classList.remove('up');lastY=y}
   else if(y>lastY+6){hd.classList.add('up');lastY=y}
 },{passive:true});
