@@ -68,7 +68,7 @@ html[data-lang="de"] body [lang="de"]{display:revert}
 .draft a{color:var(--ink)}
 
 /* header */
-.hdr{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--porcelain) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:transform .45s var(--ease),border-color .3s}
+.hdr{position:sticky;top:0;z-index:50;background:url(img/bg_putz_elena.webp) 0 var(--hy,0px)/640px 640px repeat,var(--porcelain);background-blend-mode:multiply,normal;border-bottom:1px solid transparent;transition:transform .45s var(--ease),border-color .3s}
 .hdr.away{transform:translateY(-100%)}
 .hdr.away .btn-main{box-shadow:none}
 .nav .nav-book{display:none;color:var(--on-ink);background:var(--btn)}
@@ -879,7 +879,7 @@ main > section::after{content:"";position:absolute;inset:0;z-index:-1;pointer-ev
     tg.forEach(function(t){io.observe(t)});addEventListener('scroll',function(){var on=seen.size===0&&scrollY>200;if(on!==sb.classList.contains('show')){sb.classList.toggle('show',on);sb.setAttribute('aria-hidden',on?'false':'true');sb.tabIndex=on?0:-1}},{passive:true})}
   document.addEventListener('touchstart',function(){},{passive:true});
   /* paper texture runs on without a seam from block to block */
-  function texAlign(){document.querySelectorAll('main > section').forEach(function(sec){var y=sec.getBoundingClientRect().top+scrollY;sec.style.setProperty('--ty',(-(y%640))+'px')})}
+  function texAlign(){document.querySelectorAll('main > section').forEach(function(sec){var y=sec.getBoundingClientRect().top+scrollY;sec.style.setProperty('--ty',(-(y%640))+'px')});var h=document.getElementById('hdr');if(h)h.style.setProperty('--hy',(-(h.offsetTop%640))+'px')}
   texAlign();addEventListener('load',texAlign);addEventListener('resize',texAlign);if(window.ResizeObserver){var tq;new ResizeObserver(function(){cancelAnimationFrame(tq);tq=requestAnimationFrame(texAlign)}).observe(document.querySelector('main'))}
   /* after-care steps: the line draws and the steps rise once, when the block comes into view */
   (function(){var tl=document.querySelector('.tl');if(!tl||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
