@@ -958,7 +958,7 @@ document.getElementById('baNext').onclick=function(){if(baI<BA[baK].imgs.length-
 Object.keys(BA).forEach(function(k){BA[k].imgs.forEach(function(s){if(typeof s==='string'){new Image().src='img/'+s+'.webp'}else{new Image().src='img/pair/'+s[0]+'-v.webp';new Image().src='img/pair/'+s[0]+'-n.webp'}})});
 
 var WAX=[['ol','Oberlippe','Upper lip',15,'Верхняя губа'],['ki','Kinn','Chin',15,'Подбородок'],['ge','Gesicht komplett','Full face',35,'Всё лицо'],['ac','Achseln','Underarms',30,'Подмышки'],['ua','Unterarme','Forearms',35,'Предплечья'],['ar','Arme komplett','Full arms',45,'Руки полностью'],['us','Unterschenkel','Lower legs',45,'Голени'],['be','Beine komplett','Full legs',75,'Ноги полностью'],['bk','Bikinizone klassisch','Classic bikini',45,'Классическое бикини'],['br','Brazilian Waxing','Brazilian',65,'Глубокое бикини']];
-var sel={br:true,ac:true},wbox=document.getElementById('wax');
+var sel={},wbox=document.getElementById('wax');
 WAX.forEach(function(w){var b=document.createElement('button');b.type='button';b.className='chip';b.dataset.k=w[0];b.setAttribute('aria-pressed','false');b.addEventListener('click',function(){sel[w[0]]=!sel[w[0]];
   if(sel[w[0]]){if(w[0]==='be')sel.us=false;if(w[0]==='us')sel.be=false;if(w[0]==='ar')sel.ua=false;if(w[0]==='ua')sel.ar=false;if(w[0]==='br')sel.bk=false;if(w[0]==='bk')sel.br=false;if(w[0]==='ge'){sel.ol=false;sel.ki=false}if(w[0]==='ol'||w[0]==='ki')sel.ge=false}
   renderWax()});wbox.appendChild(b)});
