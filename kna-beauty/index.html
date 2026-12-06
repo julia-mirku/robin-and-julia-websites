@@ -489,6 +489,7 @@ header,header.solid{background-color:var(--plaster);background-image:linear-grad
 @media (max-width:380px){.days{gap:4px}}
 @media (max-width:420px){.visit .box{padding:24px 22px}.wknd{padding:12px;font-size:14px}}
 header{transition:transform .5s ease}
+@media (max-width:340px){html[data-lang=de] #maenner h2{font-size:25.5px}}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
@@ -946,7 +947,7 @@ function glueEnd(root){const T='[data-l],p,h1,h2,h3,h4,li,.chip,.tr,.lead,.who,.
 function glueWho(){document.querySelectorAll('.who').forEach(w=>w.childNodes.forEach(n=>{if(n.nodeType===3&&/^ · $/.test(n.data))n.data='\u00a0·\u00a0'}))}
 function renderAll(){renderToday();renderDays();renderZones();renderSum();renderMen();renderSvc();relabel();glue(document.body);glueEnd(document.body);glueWho();chipFit();wkFit()}
 const WK=new WeakMap();
-function wkFit(){if(document.fonts&&document.fonts.status!=='loaded')return;document.querySelectorAll('.wknd').forEach(e=>{if(!e.offsetParent)return;const tw=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);let n;const ns=[];while(n=tw.nextNode())ns.push(n);ns.forEach(t=>{if(WK.has(t)){t.data=WK.get(t);WK.delete(t)}});const r=document.createRange();r.selectNodeContents(e);const k=e.getBoundingClientRect();if(r.getBoundingClientRect().right>k.right-parseFloat(getComputedStyle(e).paddingRight)+1)ns.forEach(t=>{const d=t.data.replace(/\u00a0(?![–—])/g,' ');if(d!==t.data){WK.set(t,t.data);t.data=d}})})}
+function wkFit(){if(document.fonts&&document.fonts.status!=='loaded')return;const over=e=>{const r=document.createRange();r.selectNodeContents(e);const k=e.getBoundingClientRect();return r.getBoundingClientRect().right>(e.classList.contains('wknd')?k.right-parseFloat(getComputedStyle(e).paddingRight)+1:k.right-2)};document.querySelectorAll('.wknd,.step div').forEach(e=>{if(!e.offsetParent)return;const tw=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);let n;const ns=[];while(n=tw.nextNode())if(e.classList.contains('wknd')||!n.parentElement.closest('b'))ns.push(n);ns.forEach(t=>{if(WK.has(t)){t.data=WK.get(t);WK.delete(t)}});if(!over(e))return;const old=ns.map(t=>t.data);ns.forEach(t=>{t.data=t.data.replace(/\u00a0(?![–—])/g,' ')});if(over(e)){ns.forEach((t,k)=>{t.data=old[k]});return}ns.forEach((t,k)=>{if(t.data!==old[k])WK.set(t,old[k])})})}
 function chipFit(){document.querySelectorAll('.chip').forEach(c=>{if(c.scrollWidth>c.clientWidth+1&&c.textContent.trim().split(/[\s\u00a0]+/).length<=3){const tw=document.createTreeWalker(c,NodeFilter.SHOW_TEXT);let n;while(n=tw.nextNode())if(n.data.includes('\u00a0')&&n.parentElement.tagName!=='SMALL')n.data=n.data.replace(/\u00a0/g,' ')}})}
 const qp=new URLSearchParams(location.search).get('lang');
 setLang(qp==='en'||qp==='ru'?qp:'de');
