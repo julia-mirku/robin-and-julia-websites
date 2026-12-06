@@ -604,6 +604,10 @@ p,li,q,small,blockquote,figcaption,.lead,.note,.hint,.who,.combo,.d,.sub,.sinfo 
 
 /* 06.12 Julia: Faktura 1 also on header and footer (light, toned to each), seamless with body via fixed attachment */
 .top{background:linear-gradient(rgba(226,173,163,.15),rgba(226,173,163,.15)),linear-gradient(rgba(246,240,232,.24),rgba(246,240,232,.24)),#F6F0E8 url(img/bg_putz_marina.webp) 0 0/640px 640px repeat fixed}
+/* 06.12: header hides on scroll down, returns on any scroll up (Julia: везде) */
+.top{transition:transform .5s var(--ease-out);will-change:transform}
+.top.hide{transform:translateY(-100%)}
+@media (prefers-reduced-motion:reduce){.top{transition:none}}
 footer{position:relative;isolation:isolate;background:transparent}
 footer::before{content:"";position:absolute;inset:-28px 0 0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(230,219,205,.55),rgba(230,219,205,.55)),#EFE7DC url(img/bg_putz_marina.webp) 0 0/640px 640px repeat fixed;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 28px);mask-image:linear-gradient(to bottom,transparent 0,#000 28px)}
 .lcard h3>span{white-space:nowrap}
@@ -1041,6 +1045,14 @@ var tq=false;addEventListener('scroll',function(){if(!tq){tq=true;requestAnimati
 document.querySelectorAll('.drop').forEach(function(b){b.addEventListener('click',function(){picked=true;lipTop.src='img/lips/'+b.dataset.shade+'.webp';lipTop.style.opacity=1;document.querySelectorAll('.drop').forEach(function(x){x.setAttribute('aria-pressed',x===b)})})});
 ['rose','berry','coral','nude'].forEach(function(k){new Image().src='img/lips/'+k+'.webp'});
 paintFx();
+(function(){var t=document.getElementById('top'),ly=scrollY,q=false;
+function upd(){q=false;var y=Math.max(0,scrollY),d=y-ly,dr=document.querySelector('.draft'),lim=(dr?dr.offsetHeight:0)+t.offsetHeight;
+ if(y<=lim||t.contains(document.activeElement)){t.classList.remove('hide')}
+ else if(d>2){t.classList.add('hide')}
+ else if(d<0){t.classList.remove('hide')}
+ ly=y}
+addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(upd)}},{passive:true});
+t.addEventListener('focusin',function(){t.classList.remove('hide')});})();
 var fab=document.querySelector('.fab');addEventListener('scroll',function(){fab.classList.toggle('on',scrollY>700)},{passive:true});
 setLang(q==='en'||q==='de'||q==='ru'?q:(saved==='en'||saved==='de'||saved==='ru'?saved:'de'));
 setCity(city,false);
