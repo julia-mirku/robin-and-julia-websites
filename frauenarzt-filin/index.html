@@ -300,7 +300,6 @@ footer .legal a,footer .legal button{display:inline-flex;align-items:center;min-
 .legal-dlg .btn{margin-top:22px}
 .form-note a{color:var(--ink)}
 .form-note .linkbtn{display:block;width:max-content;padding:6px 0 12px;margin-top:2px}
-.mbar{display:none}
 .lang.lang-m{display:none}
 
 /* dialog */
@@ -331,9 +330,6 @@ dialog iframe{width:100%;height:calc(100% - 44px);border:0;display:block}
 blockquote:hover,blockquote.is-tap{border-left-color:var(--accent-hi)}
 footer a,.linkbtn{transition:text-decoration-color .2s,color .2s}
 footer a:hover,.linkbtn:hover{text-decoration-color:var(--ink);color:var(--accent-hi)}
-.mbar a{transition:background-color .2s,color .2s}
-.mbar a:hover,.mbar a:active{background:var(--paper-2)}
-.mbar a:first-child:hover,.mbar a:first-child:active{background:var(--accent-hi)}
 /* drawn map opens Google Maps */
 .map-open{position:absolute;inset:0;z-index:1;display:block;cursor:pointer}
 .map-credit{z-index:2}
@@ -433,11 +429,6 @@ p,li,blockquote,.lead,.geb-q,.head p,.fact p,.route p{text-wrap:pretty}
   footer .wrap{grid-template-columns:minmax(0,1fr)}
   .cv-in{grid-template-columns:minmax(0,1fr)}
   .geb{grid-template-columns:minmax(0,1fr)}
-  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;height:56px;background:var(--paper);border-top:1px solid var(--rule);box-shadow:0 -8px 24px -18px rgba(24,38,46,.5)}
-  .mbar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;font:600 16px var(--font-body);color:var(--ink);text-decoration:none}
-  .mbar a:first-child{background:var(--accent);color:#fff}
-  .mbar svg{width:18px;height:18px}
-  body{padding-bottom:56px}
 }
 @media (max-width:600px){
   section{padding:52px 0}
@@ -1050,10 +1041,6 @@ html.ru .hdr .nav a,html.uk .hdr .nav a{padding-left:7px;padding-right:7px}
   <p><span class="de">Das Kontaktformular sendet im Entwurf keine Daten.</span><span class="en">The contact form sends no data in this draft.</span><span class="ru">Форма обратной связи в образце не отправляет данные.</span><span class="uk">Форма зворотного зв’язку в зразку не надсилає дані.</span></p>
   <button type="button" class="btn btn-line" data-legal-close><span class="de">Schliessen</span><span class="en">Close</span><span class="ru">Закрыть</span><span class="uk">Закрити</span></button>
 </dialog>
-<nav class="mbar" aria-label="Termin" data-aria="mbar">
-  <a href="#termin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span class="de">Termin</span><span class="en">Appointment</span><span class="ru">Запись</span><span class="uk">Запис</span></a>
-  <a href="tel:+41712211070"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg><span class="de">Anrufen</span><span class="en">Call</span><span class="ru">Позвонить</span><span class="uk">Зателефонувати</span></a>
-</nav>
 <dialog id="tour" aria-label="360°-Rundgang" data-aria="tourd">
   <div class="stage-bar"><span><span class="de">360°-Rundgang</span><span class="en">360° tour</span><span class="ru">360°-тур</span><span class="uk">360°-тур</span></span><div><a href="https://tourmkr.com/F18wcQOeBb" target="_blank" rel="noopener"><span class="de">Im neuen&nbsp;Fenster</span><span class="en">Open in new&nbsp;window</span><span class="ru">В новом&nbsp;окне</span><span class="uk">У новому&nbsp;вікні</span></a><button type="button" id="tour-close"><span class="de">Schliessen</span><span class="en">Close</span><span class="ru">Закрыть</span><span class="uk">Закрити</span></button></div></div>
   <iframe title="360°-Rundgang durch die Praxis" data-title="tour" data-src="https://tourmkr.com/F18wcQOeBb" allow="fullscreen; gyroscope; accelerometer" allowfullscreen></iframe>
@@ -1088,7 +1075,6 @@ html.ru .hdr .nav a,html.uk .hdr .nav a{padding-left:7px;padding-right:7px}
     dr:['Dr. med. Svitlana Filin','Dr med. Svitlana Filin','Светлана Филин','Світлана Філін'],
     map:['Karte: Schuppisstrasse 10, 9016 St. Gallen','Map: Schuppisstrasse 10, 9016 St. Gallen','Карта: Schuppisstrasse 10, 9016 St. Gallen','Карта: Schuppisstrasse 10, 9016 St. Gallen'],
     mapopen:['In Google Maps öffnen: Schuppisstrasse 10, 9016 St. Gallen','Open in Google Maps: Schuppisstrasse 10, 9016 St. Gallen','Открыть в Google Картах: Schuppisstrasse 10, 9016 St. Gallen','Відкрити в Google Картах: Schuppisstrasse 10, 9016 St. Gallen'],
-    mbar:['Termin','Appointment','Запись','Запис'],
     lang:['Sprache','Language','Язык','Мова'],
     title:['Frauenarztpraxis Dr. med. Svitlana Filin, St. Gallen','Dr med. Svitlana Filin, gynaecology practice, St. Gallen','Светлана Филин, гинекологическая практика, Санкт-Галлен','Світлана Філін, гінекологічна практика, Санкт-Галлен'],
     desc:['Frauenarztpraxis Dr. med. Svitlana Filin in St. Gallen: Vorsorge, Schwangerschaft, Kinderwunsch, Wechseljahre und operative Gynäkologie.','Dr med. Svitlana Filin, gynaecology practice in St. Gallen: check-ups, pregnancy, fertility, menopause and gynaecological surgery.','Гинекологическая практика Светланы Филин в Санкт-Галлене: профилактика, беременность, планирование беременности, менопауза и оперативная гинекология.','Гінекологічна практика Світлани Філін у Санкт-Галлені: профілактика, вагітність, планування вагітності, менопауза та оперативна гінекологія.']
