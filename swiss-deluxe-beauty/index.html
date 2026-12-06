@@ -1402,6 +1402,7 @@ function rvBlocks(){document.querySelectorAll('.rc p').forEach(p=>{if(p.dataset.
 function rvEq(){const tr=document.querySelector('.rv-track');if(!tr)return;const cs=[...tr.querySelectorAll('.rc')];cs.forEach(c=>c.style.height='');const T=tr.getBoundingClientRect();const vis=cs.filter(c=>{const b=c.getBoundingClientRect();return Math.min(b.right,T.right)-Math.max(b.left,T.left)>b.width/2});const h=Math.max(...vis.map(c=>c.getBoundingClientRect().height));vis.forEach(c=>c.style.height=h+'px')}
 (()=>{let to;const go=()=>{clearTimeout(to);to=setTimeout(rvEq,120)};document.addEventListener('scroll',e=>{if(e.target&&e.target.classList&&e.target.classList.contains('rv-track'))go()},true);addEventListener('resize',go);document.fonts&&document.fonts.ready.then(rvEq)})();
 /* ---------- LANGUAGE (keeps reading position) ---------- */
+var hdHold=0;
 function applyLang(){
   document.documentElement.lang=L;
   document.querySelectorAll('.mu').forEach(e=>e.textContent=MU());
@@ -1416,12 +1417,14 @@ function applyLang(){
 }
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{
   if(b.dataset.set===L)return;
+  hdHold=performance.now()+400;
   const secs=[...document.querySelectorAll('main section')];const y=innerHeight*.3;
   const anchor=secs.find(s=>{const r=s.getBoundingClientRect();return r.top<=y&&r.bottom>y});
   const off=anchor?anchor.getBoundingClientRect().top:0;
   L=b.dataset.set;applyLang();
   const u=new URL(location);if(L!=='de')u.searchParams.set('lang',L);else u.searchParams.delete('lang');history.replaceState(null,'',u);
   if(anchor){window.scrollTo({top:anchor.getBoundingClientRect().top+scrollY-off,behavior:'instant'})}
+  hdHold=performance.now()+400;lastY=scrollY;downAcc=0;
 });
 applyLang();
 
@@ -1437,9 +1440,16 @@ function fitHero(){
 addEventListener('resize',fitHero);addEventListener('load',fitHero);document.fonts&&document.fonts.ready.then(fitHero);fitHero();
 /* ---------- HEADER ---------- */
 const hd=document.getElementById('hd');let lastY=scrollY,downAcc=0;
+/* шапка не уезжает, пока на ней курсор/фокус; сдвиг после смены языка — не прокрутка */
+let hdHover=false;
+const hdKbFocus=()=>{const a=document.activeElement;return !!a&&hd.contains(a)&&a.matches(':focus-visible')};
+hd.addEventListener('mouseenter',()=>{hdHover=true;hd.classList.remove('hide')});
+hd.addEventListener('mouseleave',()=>{hdHover=false;downAcc=0;lastY=scrollY});
+hd.addEventListener('focusin',()=>{if(hdKbFocus())hd.classList.remove('hide')});
 addEventListener('scroll',()=>{
   const y=scrollY;
   hd.classList.toggle('scrolled',y>10);
+  if(hdHover||hdKbFocus()||performance.now()<hdHold){downAcc=0;lastY=y;return}
   const d=y-lastY;
   if(d>0){downAcc+=d;if(downAcc>6&&y>220&&!document.getElementById('mnav').classList.contains('on'))hd.classList.add('hide')}
   else if(d<0){downAcc=0;hd.classList.remove('hide')}
