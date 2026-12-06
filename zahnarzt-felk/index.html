@@ -761,6 +761,23 @@ form.req .fmsg{margin-bottom:12px!important}
 form.req{padding:24px}
 .c-grid form.req .fmsg textarea{min-height:52px;height:52px;flex:1 1 auto}
 form.req>.btn{min-height:48px;padding-top:12px;padding-bottom:12px}
+
+/* v36: questions as a calm FAQ before contact */
+.faq h2{margin-bottom:22px}
+.faq-list{max-width:860px;display:grid;gap:10px}
+.qa{background:var(--card);border:1px solid var(--line);border-radius:16px;transition:border-color .2s,box-shadow .2s}
+.qa:hover,.qa[open]{border-color:var(--ink2)}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 20px;font-family:var(--serif);font-weight:600;font-size:20px;line-height:1.3;color:var(--ink)}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary>span{text-wrap:balance}
+.qa .pm{flex:none;position:relative;width:16px;height:16px}
+.qa .pm::before,.qa .pm::after{content:"";position:absolute;left:0;top:7px;width:16px;height:2px;border-radius:2px;background:var(--ink2);transition:transform .25s}
+.qa .pm::after{transform:rotate(90deg)}
+.qa[open] .pm::after{transform:rotate(0)}
+.qa .ans{padding:0 20px 18px;color:var(--ink2);font-size:16.5px}
+.qa .ans .go{display:inline-flex;gap:6px;margin-top:8px;font-weight:700;color:var(--ink);text-decoration:none}
+.qa .ans .go:hover{text-decoration:underline}
+@media (max-width:420px){.qa summary{font-size:18px;padding:14px 16px}.qa .ans{padding:0 16px 16px}}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
@@ -822,49 +839,6 @@ form.req>.btn{min-height:48px;padding-top:12px;padding-bottom:12px}
   </div>
 </section>
 
-<section class="doors" id="saetze" data-i18n-aria="ardoors" aria-label="Schnellzugang">
-  <div class="wrap">
-    <h2 class="rv" data-i18n-html="phh">Sagen Sie einfach, <em>was los ist</em></h2>
-    <div class="doors-grid">
-    <a class="door urgent rv" href="tel:+41522134466">
-      <span class="q" data-i18n="q1">«Mir tut ein Zahn weh.»</span>
-      <p data-i18n="d1p">Rufen Sie an – bei Notfällen erhalten Sie kurzfristig einen Termin.</p>
-      <span class="go"><span data-i18n="d1g">Anrufen</span> <i>→</i></span>
-    </a>
-    <a class="door rv" href="#angst">
-      <span class="q" data-i18n="q2">«Ich habe Angst vor der Behandlung.»</span>
-      <p data-i18n="q2p">Damit sind Sie nicht allein. Wir erklären alles vorher und nehmen uns Zeit.</p>
-      <span class="go"><span data-i18n="d3g">So gehen wir vor</span> <i>→</i></span>
-    </a>
-    <a class="door rv" href="#leistungen" data-tab="0">
-      <span class="q" data-i18n="q3">«Ich brauche eine Kontrolle.»</span>
-      <p data-i18n="q3p">Check-up und Dentalhygiene – wir erinnern Sie an den nächsten Termin.</p>
-      <span class="go"><span data-i18n="d2g">Zur Vorsorge</span> <i>→</i></span>
-    </a>
-    <a class="door rv" href="#kosten">
-      <span class="q" data-i18n="q4">«Was wird das kosten?»</span>
-      <p data-i18n="q4p">Abrechnung nach SSO-Tarif – auf Wunsch mit Kostenvoranschlag.</p>
-      <span class="go"><span data-i18n="q4g">Zu den Kosten</span> <i>→</i></span>
-    </a>
-    </div>
-  </div>
-</section>
-
-<section class="story" id="geschichte">
-  <div class="wrap">
-    <div class="story-head">
-      <h2 class="rv" data-i18n-html="sth">Ein Zahnarztbesuch <em>in vier Bildern</em></h2>
-      <p class="rv" data-i18n="stp">So läuft ein Besuch bei uns ab – Schritt für Schritt.</p>
-    </div>
-    <div class="frames">
-      <figure class="frame rv"><div class="pic"><img src="img/photo1.jpg" data-i18n-alt="alt1" alt="Symbolbild: ein nachdenklicher Mann mit Telefon auf dem Sofa" loading="lazy"></div><figcaption><p class="say" data-i18n="st1">«Zahnarzt? Mir wird schon beim Gedanken mulmig.»</p><p class="fact" data-i18n="st1f">Das geht vielen so. Rufen Sie einfach an.</p></figcaption></figure>
-      <figure class="frame rv"><div class="pic"><img src="img/photo2.jpg" data-i18n-alt="alt2" alt="Symbolbild: Zahnärztin erklärt einem Patienten am Zahnmodell die Behandlung" loading="lazy"></div><figcaption><p class="say" data-i18n="st2">«Erst reden, dann behandeln.»</p><p class="fact" data-i18n="st2f">Wir erklären verständlich, was ansteht – und welche Alternativen es gibt.</p></figcaption></figure>
-      <figure class="frame rv"><div class="pic"><img src="img/photo3.jpg" data-i18n-alt="alt3" alt="Symbolbild: entspannter Patient unter einer Decke im Behandlungsstuhl, daneben die Zahnärztin" loading="lazy"></div><figcaption><p class="say" data-i18n="st3">«Hier bin ich in guten Händen.»</p><p class="fact" data-i18n="st3f">Ruhig und ohne Druck – Sie bestimmen das Tempo.</p></figcaption></figure>
-      <figure class="frame rv"><div class="pic"><img src="img/photo4.jpg" data-i18n-alt="alt4" alt="Symbolbild: Patient geht lächelnd durch die Altstadt" loading="lazy"></div><figcaption><p class="say" data-i18n="st4">«Gar nicht so schlimm.»</p><p class="fact" data-i18n="st4f">Auf Wunsch erinnern wir Sie rechtzeitig an die nächste Kontrolle und Dentalhygiene.</p></figcaption></figure>
-    </div>
-  </div>
-</section>
-
 <section class="svc" id="leistungen">
   <div class="wrap">
     <div class="svc-head">
@@ -904,6 +878,21 @@ form.req>.btn{min-height:48px;padding-top:12px;padding-bottom:12px}
           <div class="item"><h3 data-i18n="s16h">Sport- &amp; Schutzschienen</h3><p data-i18n="s16p">Individuell angepasste Schienen für den Sport und gegen nächtliches Knirschen.</p></div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="story" id="geschichte">
+  <div class="wrap">
+    <div class="story-head">
+      <h2 class="rv" data-i18n-html="sth">Ein Zahnarztbesuch <em>in vier Bildern</em></h2>
+      <p class="rv" data-i18n="stp">So läuft ein Besuch bei uns ab – Schritt für Schritt.</p>
+    </div>
+    <div class="frames">
+      <figure class="frame rv"><div class="pic"><img src="img/photo1.jpg" data-i18n-alt="alt1" alt="Symbolbild: ein nachdenklicher Mann mit Telefon auf dem Sofa" loading="lazy"></div><figcaption><p class="say" data-i18n="st1">«Zahnarzt? Mir wird schon beim Gedanken mulmig.»</p><p class="fact" data-i18n="st1f">Das geht vielen so. Rufen Sie einfach an.</p></figcaption></figure>
+      <figure class="frame rv"><div class="pic"><img src="img/photo2.jpg" data-i18n-alt="alt2" alt="Symbolbild: Zahnärztin erklärt einem Patienten am Zahnmodell die Behandlung" loading="lazy"></div><figcaption><p class="say" data-i18n="st2">«Erst reden, dann behandeln.»</p><p class="fact" data-i18n="st2f">Wir erklären verständlich, was ansteht – und welche Alternativen es gibt.</p></figcaption></figure>
+      <figure class="frame rv"><div class="pic"><img src="img/photo3.jpg" data-i18n-alt="alt3" alt="Symbolbild: entspannter Patient unter einer Decke im Behandlungsstuhl, daneben die Zahnärztin" loading="lazy"></div><figcaption><p class="say" data-i18n="st3">«Hier bin ich in guten Händen.»</p><p class="fact" data-i18n="st3f">Ruhig und ohne Druck – Sie bestimmen das Tempo.</p></figcaption></figure>
+      <figure class="frame rv"><div class="pic"><img src="img/photo4.jpg" data-i18n-alt="alt4" alt="Symbolbild: Patient geht lächelnd durch die Altstadt" loading="lazy"></div><figcaption><p class="say" data-i18n="st4">«Gar nicht so schlimm.»</p><p class="fact" data-i18n="st4f">Auf Wunsch erinnern wir Sie rechtzeitig an die nächste Kontrolle und Dentalhygiene.</p></figcaption></figure>
     </div>
   </div>
 </section>
@@ -964,6 +953,18 @@ form.req>.btn{min-height:48px;padding-top:12px;padding-bottom:12px}
       <li class="rv"><span class="y">2008</span><div class="t"><b data-i18n="tl3h">Eigene Praxis</b><span data-i18n="tl3p">selbständig</span></div></li>
       <li class="rv" id="angst"><span class="y" data-i18n="tl4y">heute</span><div class="t"><b data-i18n="tl4h">Spezielle Behandlung für Angstpatienten</b><span data-i18n="tl4p">und Kinderzahnmedizin mit schulzahnärztlichem Dienst</span></div></li>
     </ol>
+  </div>
+</section>
+
+<section class="faq" id="fragen">
+  <div class="wrap">
+    <h2 class="rv" data-i18n="faqh">Häufige Fragen</h2>
+    <div class="faq-list">
+    <details class="qa rv"><summary><span data-i18n="q1">«Mir tut ein Zahn weh.»</span><i class="pm" aria-hidden="true"></i></summary><div class="ans"><p data-i18n="d1p">Rufen Sie an – bei Notfällen erhalten Sie kurzfristig einen Termin.</p><a class="go" href="tel:+41522134466"><span data-i18n="d1g">Anrufen</span> <i>→</i></a></div></details>
+    <details class="qa rv"><summary><span data-i18n="q2">«Ich habe Angst vor der Behandlung.»</span><i class="pm" aria-hidden="true"></i></summary><div class="ans"><p data-i18n="q2p">Damit sind Sie nicht allein. Wir erklären alles vorher und nehmen uns Zeit.</p><a class="go" href="#angst"><span data-i18n="d3g">So gehen wir vor</span> <i>→</i></a></div></details>
+    <details class="qa rv"><summary><span data-i18n="q3">«Ich brauche eine Kontrolle.»</span><i class="pm" aria-hidden="true"></i></summary><div class="ans"><p data-i18n="q3p">Check-up und Dentalhygiene – wir erinnern Sie an den nächsten Termin.</p><a class="go" href="#leistungen" data-tab="0"><span data-i18n="d2g">Zur Vorsorge</span> <i>→</i></a></div></details>
+    <details class="qa rv"><summary><span data-i18n="q4">«Was wird das kosten?»</span><i class="pm" aria-hidden="true"></i></summary><div class="ans"><p data-i18n="q4p">Abrechnung nach SSO-Tarif – auf Wunsch mit Kostenvoranschlag.</p><a class="go" href="#kosten"><span data-i18n="q4g">Zu den Kosten</span> <i>→</i></a></div></details>
+    </div>
   </div>
 </section>
 
@@ -1076,7 +1077,7 @@ foot:"© 2026 Стоматология доктора Светланы Фель�
 altA:"Кабинет с деревянным полом и видом на старый город",altB:"Светлый кабинет с зелёным креслом и видом на старый город",
 alt1:"Символическое фото: задумчивый мужчина с телефоном на диване",alt2:"Символическое фото: стоматолог объясняет пациенту лечение на модели зубов",alt3:"Символическое фото: спокойный пациент под пледом в кресле, рядом стоматолог",alt4:"Символическое фото: пациент с улыбкой идёт по старому городу",
 altcare:"Зубные щётки, зеркало и зубная нить на льняной ткани",altal:"Прозрачная капа в футляре",altcalm:"Стоматологическое кресло с пледом, рядом стакан воды",altmap:"Карта старого города Винтертура с практикой и вокзалом",
-arnav:"Главное меню",arlang:"Язык",arcall:"Позвонить: 052 213 44 66",armenu:"Меню",ardoors:"Быстрый выбор",arseg:"Тариф",svcl:"Услуги"
+arnav:"Главное меню",arlang:"Язык",arcall:"Позвонить: 052 213 44 66",armenu:"Меню",ardoors:"Быстрый выбор",faqh:"Частые вопросы",arseg:"Тариф",svcl:"Услуги"
 },
 en:{mail:"E-mail",anr1:"5 min walk from the main station, in\u00a0the\u00a0pedestrian\u00a0zone",anr2:"Coop/Manor, Bahnhof and Archhöfe car parks nearby",
 draft:"Website draft by Julia & Robin Mirku · preview only – some links and features are not active yet.",
@@ -1084,7 +1085,7 @@ brand:"Dr. Felk Dental Practice",brandsub:"since 2008",
 nav1:"Treatments",nav2:"Anxious patients",nav3:"Costs",nav4:"About",nav5:"Contact",
 h1:"No fear. <em>No surprises.</em>",
 lead:"Dr Svetlana Felk has been treating patients in Winterthur’s Old Town since 2008 – gently, with special care for anxious patients and with costs you know in advance. From check-ups to fast help in an emergency.",
-phh:"Just tell us <em>what’s wrong</em>",q1:"“I have toothache.”",q2:"“I’m scared of the treatment.”",q2p:"You’re not alone. We explain everything beforehand and take our time.",q3:"“I need a check-up.”",q3p:"Check-up and dental hygiene – we remind you when the next one is due.",q4:"“What will it cost?”",q4p:"Billing by the SSO tariff – with a cost estimate if you wish.",q4g:"See costs",
+phh:"Just tell us <em>what’s wrong</em>",q1:"“I have toothache.”",q2:"“I’m scared of the treatment.”",q2p:"You’re not alone. We explain everything beforehand and take our time.",q3:"“I need a check-up.”",q3p:"Check-up and dental hygiene – we remind you when the next one is due.",q4:"“What will it cost?”",q4p:"Billing by the SSO tariff – with a cost estimate if you wish.",q4g:"See costs",faqh:"Frequently asked questions",
 cta1:"Request an appointment",near:"a few minutes’ walk from the station",mailshort:"Send an email",
 althero:"Treatment room overlooking the Old Town roofs",since:"own practice in Winterthur",
 d1h:"Toothache?",d1p:"Give us a call – emergencies get an appointment at short notice.",d1g:"Call",
