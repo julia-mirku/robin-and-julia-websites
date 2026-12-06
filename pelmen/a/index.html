@@ -384,6 +384,10 @@ footer:before{content:"";position:absolute;left:0;right:0;top:-70px;bottom:0;z-i
 #shelf:before,#visit:before{top:-58px;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 160px),transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 160px),transparent 100%)}
 @media (max-width:980px){#shelf:before,#visit:before{top:-50px}}
 @media (max-width:760px){#shelf:before{top:-35px}#visit:before{top:-34px}#shelf:before,#visit:before{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 90px),transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 90px),transparent 100%)}}
+/* без грани над узором: тон фона переходит мягко (06.12) */
+#shelf:before,#visit:before{background-color:transparent}
+#shelf,#visit{background:linear-gradient(180deg,rgba(250,246,238,0) 0,var(--paper) 110px,var(--paper) calc(100% - 160px),rgba(250,246,238,0) 100%)}
+@media (max-width:760px){#shelf,#visit{background:linear-gradient(180deg,rgba(250,246,238,0) 0,var(--paper) 70px,var(--paper) calc(100% - 90px),rgba(250,246,238,0) 100%)}}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
