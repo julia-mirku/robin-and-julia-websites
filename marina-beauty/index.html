@@ -303,8 +303,6 @@ footer .small a{text-decoration:underline}
 /* effects (switchable in the draft bar) */
 html:not(.fx) .fx-only{display:none!important}
 html.fx .nofx-only{display:none!important}
-.fxbtn{margin-left:10px;font:500 13px/1 var(--font-body);color:var(--color-ink);background:var(--color-paper-3);border:0;border-radius:var(--radius-pill);min-height:32px;padding:0 14px;cursor:pointer;vertical-align:middle}
-.fxbtn[aria-pressed=true]{background:rgba(226,173,163,.16);box-shadow:inset 0 0 0 1px #E2ADA3}
 .ba__head:has(.brow){flex-direction:column;align-items:flex-start}
 .brow{display:block;width:min(300px,70vw);height:auto;margin-bottom:var(--space-s);overflow:visible}
 .brow path{fill:none;stroke:var(--color-accent);stroke-linecap:round}
@@ -629,8 +627,8 @@ footer::before{content:"";position:absolute;inset:-28px 0 0;z-index:-1;pointer-e
 <script defer src="/shared/umami-events.js"></script>
 </head>
 <body>
-<script>(function(){var d=document.documentElement;d.classList.add('js');var f=new URLSearchParams(location.search).get('fx'),v=null;try{v=localStorage.getItem('mb_fx')}catch(e){}if(f==='0'||f==='1')v=f;if(v!=='0')d.classList.add('fx')})()</script>
-<div class="draft"><span lang="de">Website-Entwurf von <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, nur zur Ansicht.<br class="dbr"> Gefällt er Ihnen?<br class="dbr"> Wir stellen ihn unter Ihrer eigenen Adresse online.</span><span lang="en">Website draft by <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, preview only.<br class="dbr"> Like it?<br class="dbr"> We'll put it online under your own domain.</span><span lang="ru">Черновик сайта от <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, только для просмотра.<br class="dbr"> Нравится?<br class="dbr"> Мы разместим его по вашему собственному адресу.</span><button type="button" class="fxbtn" id="fxBtn" aria-pressed="true"><span lang="de">Effekte: an</span><span lang="en">Effects: on</span><span lang="ru">Эффекты: вкл.</span></button></div>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{localStorage.removeItem('mb_fx')}catch(e){}d.classList.add('fx')})()</script>
+<div class="draft"><span lang="de">Website-Entwurf von <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, nur zur Ansicht.<br class="dbr"> Gefällt er Ihnen?<br class="dbr"> Wir stellen ihn unter Ihrer eigenen Adresse online.</span><span lang="en">Website draft by <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, preview only.<br class="dbr"> Like it?<br class="dbr"> We'll put it online under your own domain.</span><span lang="ru">Черновик сайта от <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b>, только для просмотра.<br class="dbr"> Нравится?<br class="dbr"> Мы разместим его по вашему собственному адресу.</span></div>
 
 <header class="top" id="top">
   <div class="wrap hbar">
@@ -1023,10 +1021,9 @@ document.querySelectorAll('.reveal').forEach(function(el){io?io.observe(el):el.c
 
 
 /* effects: brow draws with scroll, lips take colour, shade drops, switch */
-var fxBtn=document.getElementById('fxBtn'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function fxOn(){return root.classList.contains('fx')}
-function paintFx(){fxBtn.setAttribute('aria-pressed',fxOn());fxBtn.querySelector('[lang=de]').textContent='Effekte: '+(fxOn()?'an':'aus');fxBtn.querySelector('[lang=en]').textContent='Effects: '+(fxOn()?'on':'off');fxBtn.querySelector('[lang=ru]').textContent='Эффекты: '+(fxOn()?'вкл.':'выкл.');tick()}
-fxBtn.addEventListener('click',function(){root.classList.toggle('fx');try{localStorage.setItem('mb_fx',fxOn()?'1':'0')}catch(e){}paintFx()});
+function paintFx(){tick()}
 var brow=document.getElementById('brow'),hairs=[];
 (function(){var n=130,ns='http://www.w3.org/2000/svg';function rnd(k){var x=Math.sin(k*12.9898+78.233)*43758.5453;return x-Math.floor(x)}
   for(var i=0;i<n;i++){var t=Math.pow(i/(n-1),1.08),v=rnd(i),w=26*(1-t)+4;
