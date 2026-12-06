@@ -31,11 +31,6 @@ button{font:inherit;color:inherit}
 section{scroll-margin-top:76px}
 
 /* Entwurf-Leiste */
-.mk-hinweis{background:#2A2A2D;color:#E8E8EA;font:13px/1.45 var(--sans);text-align:center;padding:8px 16px}
-.mk-hinweis a{color:#fff}
-[data-jr]{cursor:pointer}
-.jr-link{text-decoration:none}
-@media (max-width:600px){.mk-long{display:none}.mk-hinweis{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;padding:7px 10px}}.jr-link:hover{text-decoration:underline;text-underline-offset:2px}
 
 /* Kopfzeile: gleitet weich nach oben */
 .top{position:sticky;top:0;z-index:50;background:rgba(14,14,15,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#F2F2F3;border-bottom:1px solid rgba(195,196,200,.18);transition:transform .38s cubic-bezier(.2,.7,.2,1)}
@@ -866,13 +861,17 @@ footer a{min-height:32px;display:inline-flex;align-items:center}
 #zones .zcol .z-full[aria-pressed="true"]{background:var(--orchid);border-color:var(--orchid)}
 @media (min-width:901px){#zones .zcol{grid-column:1;grid-row:1/3;display:flex;flex-direction:column;gap:14px;min-width:0}#zones .zcol .zgroup{flex:none}#zones .zcol .z-full{flex:1 1 auto}}
 @media (max-width:900px){#zones .zcol .z-full{margin:0 0 8px;padding:12px 14px}}
+
+/* v36 · Hinweis-Leiste oben entfernt; Zeile «Website von Julia & Robin Mirku» unten im Fuss, beide Teile verlinkt */
+footer .f-by{display:block;margin-top:8px;font-size:12.5px;color:var(--muted)}
+footer .f-by a{display:inline;min-height:0;color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(122,61,95,.45)}
+footer .f-by a:hover{color:var(--orchid);text-decoration-color:currentColor}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
 </head>
 <body class="fak1">
 
-<div class="mk-hinweis" data-jr onclick="if(!event.target.closest('a'))window.open('https://webstudio-mirku.ch/','_blank','noopener')" data-en="Website draft by &lt;a class=&quot;jr-link&quot; href=&quot;https://webstudio-mirku.ch/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Julia &amp;amp; Robin Mirku&lt;/a&gt; · preview only.&lt;span class=&quot;mk-long&quot;&gt; Like this draft? We can put it live at your existing address – the link stays the same, only the look changes.&lt;/span&gt;">Website-Entwurf von <a class="jr-link" href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · nur zur Ansicht.<span class="mk-long"> Gefällt Ihnen der Entwurf? Auf Wunsch schalten wir ihn unter Ihrer bestehenden Adresse auf – der Link bleibt gleich, nur das Aussehen ändert sich.</span></div>
 
 <header class="top" id="top">
   <div class="wrap">
@@ -1112,6 +1111,7 @@ footer a{min-height:32px;display:inline-flex;align-items:center}
     </nav>
     <span>© 2026 Beauty Haute Couture GmbH</span>
   </div>
+  <div class="wrap f-by" data-en="Website by &lt;a href=&quot;https://webstudio-mirku.ch/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Julia &amp;amp; Robin Mirku&lt;/a&gt; · &lt;a href=&quot;https://webstudio-mirku.ch/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Visit our website&lt;/a&gt;">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></div>
 </footer>
 
 <script>
