@@ -164,6 +164,7 @@ nav.main a:hover::after{transform:scaleX(1)}
 
 /* Projekte */
 .proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:48px;align-items:stretch}
+@media (min-width:981px){.proj-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}}
 .proj,.proj figure{display:flex;flex-direction:column}
 .proj figure{flex:1}
 .proj figcaption{flex:1;display:flex;flex-direction:column}
@@ -600,6 +601,12 @@ footer .flangs button:hover,footer .flangs button.on{color:var(--ink)}
     <div class="who"><b data-t="who_h">Für wen?</b><span data-t="who1">Privatkunden</span><span data-t="who2">Architekten &amp; Innenarchitekten</span><span data-t="who3">Gewerbe- &amp; Objektprojekte</span></div>
     <p class="who-p" data-t="who_p">Vom einzelnen Wohnzimmerfenster bis zur kompletten Büroausstattung.</p>
     <div class="proj-grid">
+      <article class="proj reveal" id="p-wohnzimmer">
+        <figure>
+          <div class="ph"><img src="img/wohnzimmer.jpg" alt="Wohnzimmer mit deckenhohen Vorhängen in Wellenform" data-ta="alt1" loading="lazy" width="1800" height="1350"></div>
+          <figcaption><h3 data-t="p3h">Wohnzimmer</h3><p data-t="p3p">Deckenhohe Vorhänge in Wellenform an der Deckenschiene.</p><div class="tags"><span data-t="c1h">Vorhänge</span><span data-t="p3t">Deckenschiene</span></div></figcaption>
+        </figure>
+      </article>
       <article class="proj reveal" id="p-erker">
         <figure>
           <div class="ph"><img src="img/erker_bucht.jpg" alt="Erker mit hellen, deckenhohen Vorhängen" data-ta="alt2" loading="lazy" width="890" height="650"></div>
@@ -690,7 +697,7 @@ footer .flangs button:hover,footer .flangs button.on{color:var(--ink)}
 const T={
 en:{fo8:"This is a website draft: enquiries and links don’t work yet.<br>If you take on the website, everything will work fully.",hnote:"Advice in your home or at our workroom · A clear quote with no hidden costs",mq:"Fitting you can see – and fitting you don’t notice, because it simply works.",who_h:"Who we work for",who1:"Private clients",who2:"Architects &amp; interior designers",who3:"Commercial &amp; contract projects",who_p:"From a single living-room window to fitting out an entire office.",mapst:"station",
 draft1:"Website draft by",draft2:"for preview only.",n1:"Planning",n2:"What we make",n3:"Projects",n5:"Fitting",n6:"Contact",
-htag:"Project: living room · wave curtains on a ceiling track",heye:"Made-to-measure curtains, pleated and Roman blinds",
+p3h:"Living room",p3p:"Floor-to-ceiling wave curtains on a ceiling track.",p3t:"Ceiling track",htag:"Project: living room · wave curtains on a ceiling track",heye:"Made-to-measure curtains, pleated and Roman blinds",
 h1:"From the first fabric sample to the last screw – <em>one team, one thread.</em>",
 hp:"Olena visits you at home, gives advice and plans every window. We sew everything in-house, and Philip does the fitting. No middlemen, no off-the-shelf curtains.",
 hb1:"Book a consultation",hb2:"See how it works",
@@ -738,7 +745,7 @@ lg2:"Privacy",
 ds_p:"We use your details only to answer your enquiry and do not pass them on. The map is an image based on OpenStreetMap data and loads nothing from third parties; Google Maps opens only after you click."},
 ru:{fo8:"Это образец сайта: заявки и ссылки пока не работают.<br>Если сайт будет ваш, всё будет полностью работать.",hnote:"Консультация у вас дома или у нас · Понятная смета без скрытых расходов",mq:"Монтаж, который видно, – и который не замечаешь, потому что всё просто работает.",who_h:"Для кого",who1:"Частные клиенты",who2:"Архитекторы и дизайнеры интерьера",who3:"Коммерческие и корпоративные проекты",who_p:"От одного окна в гостиной до оснащения целого офиса.",mapst:"станция",
 draft1:"Проект сайта от",draft2:"только для просмотра.",n1:"Планирование",n2:"Пошив",n3:"Проекты",n5:"Монтаж",n6:"Контакты",
-htag:"Проект: гостиная · шторы «волной» на потолочной шине",heye:"Шторы, плиссе и римские шторы на заказ",
+p3h:"Гостиная",p3p:"Шторы «волной» от потолка до пола на потолочной шине.",p3t:"Потолочная шина",htag:"Проект: гостиная · шторы «волной» на потолочной шине",heye:"Шторы, плиссе и римские шторы на заказ",
 h1:"От первого образца ткани до последнего шурупа – <em>всё делает одна команда.</em>",
 hp:"Олена приедет к вам домой на консультацию и продумает каждое окно. Шьём сами, монтирует Филипп. Без посредников и без готовых штор из магазина.",
 hb1:"Записаться на консультацию",hb2:"Как мы работаем",
@@ -786,7 +793,7 @@ lg2:"Защита данных",
 ds_p:"Ваши данные мы используем только для ответа на запрос и никому не передаём. Карта – это изображение на основе данных OpenStreetMap, она ничего не загружает у третьих лиц; Google Maps открывается только после вашего клика."},
 uk:{fo8:"Це зразок сайту: заявки й посилання поки не працюють.<br>Якщо сайт буде ваш, усе повністю працюватиме.",hnote:"Консультація у вас удома або в нас · Зрозумілий кошторис без прихованих витрат",mq:"Монтаж, який видно, – і який не помічаєш, бо все просто працює.",who_h:"Для кого",who1:"Приватні клієнти",who2:"Архітектори й дизайнери інтер’єру",who3:"Комерційні та корпоративні проєкти",who_p:"Від одного вікна у вітальні до оснащення цілого офісу.",mapst:"станція",
 draft1:"Макет сайту від",draft2:"лише для перегляду.",n1:"Планування",n2:"Пошиття",n3:"Проєкти",n5:"Монтаж",n6:"Контакти",
-htag:"Проєкт: вітальня · штори «хвилею» на стельовій шині",heye:"Штори, плісе та римські штори на замовлення",
+p3h:"Вітальня",p3p:"Штори «хвилею» від підлоги до стелі на стельовій шині.",p3t:"Стельова шина",htag:"Проєкт: вітальня · штори «хвилею» на стельовій шині",heye:"Штори, плісе та римські штори на замовлення",
 h1:"Від першого зразка тканини до останнього шурупа – <em>одна команда, від початку до кінця.</em>",
 hp:"Олена приїде до вас додому на консультацію й продумає кожне вікно. Шиємо самі, монтує Філіп. Без посередників і без готових штор із магазину.",
 hb1:"Записатися на консультацію",hb2:"Як ми працюємо",
