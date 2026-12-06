@@ -1004,5 +1004,25 @@ img.complete?setTimeout(go,120):img.addEventListener('load',go); setTimeout(go,8
  .mva-card .mva-dot{display:none}.mva-card .mva-ort{display:block}
 }
 </style>
+<style id="hover-v18c">
+/* Hover v18c: deutlich, eine Linie für Listen, Kontakte, Fusszeile */
+.mount-list li,.info a.row{isolation:isolate}
+.mount-list li::after,.info a.row::after{content:"";position:absolute;z-index:-1;inset:3px -12px;border-radius:6px;background:rgba(200,100,59,.09);opacity:0;transition:opacity .28s ease}
+.mount-list li:hover::after,.info a.row:hover::after{opacity:1}
+.mount-list li{transition:color .28s ease}
+.mount-list li::before{transition:width .28s ease,border-color .28s ease,border-top-width .28s ease}
+.mount-list li:hover{color:var(--ink)}
+.mount-list li:hover::before{width:16px;border-top:3px solid var(--pop)}
+.info a.row{position:relative}
+.info a.row:first-of-type::after{top:-7px}
+.info a.row:hover,.info .row:hover{transform:none;color:var(--ink)}
+.info a.row>*{transition:transform .28s ease,stroke .28s ease}
+.info a.row:hover>*{transform:translateX(4px)}
+.info a.row:hover svg{stroke:var(--pop)}
+.info a.row:hover span{color:var(--ink)}
+footer .flegal a,footer .flangs button{border-radius:6px;transition:color .25s ease,background .25s ease}
+footer .flegal a:hover,footer .flangs button:hover{color:var(--ink);background:rgba(200,100,59,.12)}
+@media (hover:none){.mount-list li::after,.info a.row::after{display:none}}
+</style>
 </body>
 </html>
