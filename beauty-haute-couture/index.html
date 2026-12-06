@@ -855,6 +855,9 @@ footer a{min-height:32px;display:inline-flex;align-items:center}
 #kontakt .mail{border-bottom:0;text-decoration:none}
 #kontakt .hours{border-top:0}
 #kontakt .mail:hover{color:var(--orchid)}
+
+/* v34: Kopfzeile kommt beim kleinsten Hochscrollen zurück, ~0,5 s */
+.top{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
@@ -1340,7 +1343,7 @@ function setLang(l){
 
 /* Kopfzeile */
 const top=document.getElementById('top'); let lastY=scrollY;
-addEventListener('scroll',()=>{const y=scrollY; if(y>lastY+6&&y>240&&!sheet.classList.contains('open')) top.classList.add('hide'); else if(y<lastY-6||y<240) top.classList.remove('hide'); lastY=y;},{passive:true});
+addEventListener('scroll',()=>{const y=scrollY,h=top.classList.contains('hide'); if(y<240){top.classList.remove('hide');lastY=y;return} if(h){ if(y<lastY-2){top.classList.remove('hide');lastY=y} else if(y>lastY) lastY=y; } else { if(y>lastY+6&&!sheet.classList.contains('open')){top.classList.add('hide');lastY=y} else if(y<lastY) lastY=y; }},{passive:true});
 /* Menü Telefon */
 const sheet=document.getElementById('sheet'),burger=document.getElementById('burger');
 const openS=(o)=>{sheet.classList.toggle('open',o);sheet.setAttribute('aria-hidden',!o);burger.setAttribute('aria-expanded',o);};
