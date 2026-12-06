@@ -60,9 +60,9 @@ nav.main a{text-decoration:none;font-size:15px;font-weight:500;position:relative
 nav.main a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;border-top:2px dashed var(--pop);transform:scaleX(0);transform-origin:left;transition:transform .3s}
 nav.main a:hover::after{transform:scaleX(1)}
 .langs{display:flex;gap:2px;font-size:13px;font-weight:600}
-.langs button{min-width:40px;min-height:44px;padding:6px 7px;border-radius:3px;color:var(--mute);transition:background .2s,color .2s}
+.langs button{min-width:44px;min-height:44px;padding:6px 7px;border-radius:3px;color:var(--mute);transition:background .2s,color .2s}
 .langs button:hover{background:var(--linen);color:var(--ink)}
-.langs button.on{color:var(--ink);background:var(--linen)}
+.langs button.on,.langs button.on:hover{color:var(--ink);background:transparent;box-shadow:inset 0 0 0 1.5px var(--pop)}
 .top .call{padding:11px 18px;font-size:15px}
 .burger{display:none;width:44px;height:44px;margin-left:auto;position:relative}
 .burger span,.burger::before,.burger::after{content:"";position:absolute;left:11px;right:11px;height:2px;background:var(--ink);transition:transform .3s,opacity .3s}
@@ -389,8 +389,8 @@ footer .flangs button:hover,footer .flangs button.on{color:var(--ink)}
   .top .call{width:44px;height:44px;padding:0;justify-content:center;margin-left:auto}
   .top .langs{display:none}
   .nlangs{display:flex;gap:6px;padding:14px 0 0}
-  .nlangs button{min-width:52px;min-height:44px;border:1px solid var(--line);border-radius:3px;font-weight:600;font-size:15px;color:var(--mute)}
-  .nlangs button.on{color:var(--ink);background:var(--linen);border-color:var(--ink)}
+  .nlangs button{min-width:48px;min-height:48px;border:1.5px solid transparent;border-radius:3px;font-weight:600;font-size:15px;color:var(--mute)}
+  .nlangs button.on{color:var(--ink);background:transparent;border-color:var(--pop)}
   .lname{font-size:18px}
   .draft .d2w{display:none}
   .hero{min-height:auto;max-height:none;flex-direction:column;align-items:stretch;background:transparent}
