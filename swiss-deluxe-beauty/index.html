@@ -714,10 +714,9 @@ html:not([data-bgold]) .tx::before{display:none}
 /* Schrift 06.12: eine Schrift fuer alle Sprachen, keine einzelnen Woerter am Zeilenende */
 p,blockquote,li,figcaption{text-wrap:pretty}
 /* Runde 06.12 Abend: Bilder statt Zitate, Gutscheine, Instagram-Karte, Kontakt, Pfeile */
-.side .cap .ki{display:block;margin-top:4px;font-size:12px;color:var(--ink2);opacity:.8}
 .side .frame>.btn{margin-top:14px;align-self:flex-start}
 .side .frame{display:flex;flex-direction:column}
-.rc p{font-style:italic;font-weight:500}
+.rc p{font-style:italic;-webkit-text-stroke:.3px currentColor}
 .rv{padding:0 66px}
 .rv .cnav .arr{width:48px;height:48px}
 .rv .cnav .arr.l{left:0}
@@ -801,7 +800,6 @@ header{background-color:#E6E9D2;background-image:linear-gradient(rgba(230,233,21
 .mv-card b{display:block;font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.2}
 .mv-card small{display:block;font-size:13px;color:var(--ink2);margin-top:2px}
 .mv-route{background:var(--sap);color:#fff;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600;white-space:nowrap}
-.mv-ki{position:absolute;left:14px;top:12px;font-size:11.5px;color:var(--ink2);background:rgba(255,254,249,.8);border-radius:999px;padding:3px 10px}
 @media (max-width:640px){.mv-card{left:12px;right:12px;bottom:12px;justify-content:space-between}}
 .ft-by{flex-basis:100%;margin:4px 0 0;font-size:13px;opacity:.85}
 .ft .ft-by a{margin-left:0;color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
@@ -1089,7 +1087,7 @@ header{background-color:#E6E9D2;background-image:linear-gradient(rgba(230,233,21
 <text class="sn sn-main"><textPath href="#sl0" startOffset="50%" text-anchor="middle">Langgasse</textPath></text><text class="sn"><textPath href="#sl1" startOffset="50%" text-anchor="middle">Aeplistrasse</textPath></text><text class="sn"><textPath href="#sl2" startOffset="50%" text-anchor="middle">Gerhaldenstrasse</textPath></text><text class="sn"><textPath href="#sl3" startOffset="50%" text-anchor="middle">Dianastrasse</textPath></text><text class="sn"><textPath href="#sl4" startOffset="50%" text-anchor="middle">Heinestrasse</textPath></text><text class="sn"><textPath href="#sl5" startOffset="50%" text-anchor="middle">Bachstrasse</textPath></text><text class="sn"><textPath href="#sl6" startOffset="50%" text-anchor="middle">Farbgutstrasse</textPath></text><text class="sn"><textPath href="#sl7" startOffset="50%" text-anchor="middle">Segantinistrasse</textPath></text><text class="sn"><textPath href="#sl8" startOffset="50%" text-anchor="middle">Lessingstrasse</textPath></text>
 </svg>
       <span class="pin"><span class="pin-dot"><svg viewBox="0 0 40 52" aria-hidden="true"><path class="drop" d="M20 2C10.06 2 2 10.06 2 20c0 13.5 18 30 18 30s18-16.5 18-30C38 10.06 29.94 2 20 2Z"/><circle cx="20" cy="19.5" r="6.5"/></svg></span><span class="pin-card"><b>Swiss Deluxe Beauty</b><small>Langgasse 16 · 9008 St. Gallen</small></span></span>
-      <span class="mv-a" aria-hidden="true"><img src="img/adresse_ki.jpg" alt=""><span class="mv-ki"><span data-l="de">Stimmungsbild, mit KI erstellt.</span><span data-l="en">Mood image, created with AI.</span><span data-l="ru">Атмосферное фото, создано ИИ.</span></span><span class="mv-card"><span><b>Swiss Deluxe Beauty</b><small>Langgasse 16 · 9008 St. Gallen</small></span><span class="mv-route">Route ↗</span></span></span>
+      <span class="mv-a" aria-hidden="true"><img src="img/adresse_ki.jpg" alt=""><span class="mv-card"><span><b>Swiss Deluxe Beauty</b><small>Langgasse 16 · 9008 St. Gallen</small></span><span class="mv-route">Route ↗</span></span></span>
       <span class="map-open"><span data-l="de">In Google Maps öffnen</span><span data-l="en">Open in Google Maps</span><span data-l="ru">Открыть в Google Maps</span> ↗</span>
       <small class="osm-c">© OpenStreetMap</small>
     </a>
@@ -1317,10 +1315,10 @@ const TABS=[
 let tab='gesicht';
 const SIDES={
  prod:()=>`<div class="frame"><div class="ph-r"><img src="img/ampullen.jpg" alt="${t('Ampullen','Ampoules','Ампулы')}" loading="lazy"></div><p class="cap">${t('Ampullen und Seren, mit denen Victoria im Studio arbeitet.','Ampoules and serums Victoria works with in the studio.','Ампулы и сыворотки, с которыми работает студия.')}</p></div>`,
- lash:()=>`<div class="frame"><div class="ph-r"><img src="img/brauen_ki.jpg" alt="${t('Brauen & Wimpern','Brows & lashes','Брови и ресницы')}" loading="lazy"></div><p class="cap">${t('Brauen-Styling, Wimpernlifting und Färben.','Brow styling, lash lift and tinting.','Оформление бровей, ламинирование и окрашивание ресниц.')} <small class="ki">${t('Stimmungsbild, mit KI erstellt.','Mood image, created with AI.','Атмосферное фото, создано ИИ.')}</small></p></div>`,
+ lash:()=>`<div class="frame"><div class="ph-r"><img src="img/brauen_ki.jpg" alt="${t('Brauen & Wimpern','Brows & lashes','Брови и ресницы')}" loading="lazy"></div><p class="cap">${t('Brauen-Styling, Wimpernlifting und Färben.','Brow styling, lash lift and tinting.','Оформление бровей, ламинирование и окрашивание ресниц.')}</p></div>`,
  nails:()=>`<div class="ph-r"><img src="img/naegel_box.jpg" alt="${t('Gelnägel schwarz-gold','Black and gold gel nails','Чёрно-золотые гелевые ногти')}" loading="lazy" style="aspect-ratio:4/5"></div><p class="cap">${t('Weitere Arbeiten sehen Sie oben im Bereich «Nägel».','More work in the Nails section above.','Больше работ студии — в блоке про маникюр выше.')}</p>`,
- q_pedi:()=>`<div class="frame"><div class="ph-r"><img src="img/pedi_ki.jpg" alt="${t('Pediküre','Pedicure','Педикюр')}" loading="lazy"></div><p class="cap">${t('Premium-Pediküre mit Meersalz- und Rosenölbad.','Premium pedicure with a sea salt and rose oil bath.','Премиум-педикюр с ванночкой из морской соли и розового масла.')} <small class="ki">${t('Stimmungsbild, mit KI erstellt.','Mood image, created with AI.','Атмосферное фото, создано ИИ.')}</small></p></div>`,
- q_wax:()=>`<div class="frame"><div class="ph-r"><img src="img/wax_ki.jpg" alt="Waxing" loading="lazy"></div><p class="cap">${t('Waxing für Damen und Herren.','Waxing for women and men.')} <small class="ki">${t('Stimmungsbild, mit KI erstellt.','Mood image, created with AI.','Атмосферное фото, создано ИИ.')}</small></p><a class="btn btn-p" href="${BOOK}" target="_blank" rel="noopener">${t('Termin buchen','Book now')}</a></div>`,
+ q_pedi:()=>`<div class="frame"><div class="ph-r"><img src="img/pedi_ki.jpg" alt="${t('Pediküre','Pedicure','Педикюр')}" loading="lazy"></div><p class="cap">${t('Premium-Pediküre mit Meersalz- und Rosenölbad.','Premium pedicure with a sea salt and rose oil bath.','Премиум-педикюр с ванночкой из морской соли и розового масла.')}</p></div>`,
+ q_wax:()=>`<div class="frame"><div class="ph-r"><img src="img/wax_ki.jpg" alt="Waxing" loading="lazy"></div><p class="cap">${t('Waxing für Damen und Herren.','Waxing for women and men.')}</p><a class="btn btn-p" href="${BOOK}" target="_blank" rel="noopener">${t('Termin buchen','Book now')}</a></div>`,
  q_mass:()=>`<div class="frame"><div class="ph-r"><img src="img/raum.jpg" alt="${t('Behandlungsliege im Studio','Treatment bed in the studio','Кушетка в студии')}" loading="lazy"></div><p class="cap">${t('Termine bis 20 Uhr – auch nach der Arbeit.','Appointments until 8 pm – even after work.')}</p><a class="btn btn-p" href="${BOOK}" target="_blank" rel="noopener">${t('Freien Termin finden','Find a free slot')} →</a></div>`
 };
 function renderTabs(){
