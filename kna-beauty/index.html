@@ -759,11 +759,16 @@ const T=(de,en,ru)=>L==='de'?de:L==='en'?en:(ru!==undefined?ru:(RUD[de]!==undefi
 /* language */
 function setLang(l){L=l;$$('[data-ar]').forEach(e=>e.setAttribute('aria-label',e.dataset.ar.split('|')[{de:0,en:1,ru:2}[l]]));document.documentElement.dataset.lang=l;document.documentElement.lang=l;$$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.set===l));$$('[data-alt]').forEach(e=>e.alt=e.dataset.alt.split('|')[{de:0,en:1,ru:2}[l]]);document.title=T('Kn’A Beauty · Waxing, Brauen & Wimpern · Zürich','Kn’A Beauty · Waxing, brows & lashes · Zurich','Kn’A Beauty · Эпиляция, брови и ресницы · Цюрих');$('meta[name=description]').content=T('Waxing mit hautschonendem Polymerwachs, Brauen- und Wimpernlifting in Zürich, Kreis 12. 5,0 aus 154 Bewertungen.','Waxing with skin-friendly polymer wax, brow and lash lifts in Zurich, District 12. Rated 5.0 based on 154 reviews.','Эпиляция бережным полимерным воском, ламинирование бровей и ресниц в Цюрихе, район 12. Оценка 5,0 по 154 отзывам.');renderAll();
   try{const u=new URL(location);if(l!=='de')u.searchParams.set('lang',l);else u.searchParams.delete('lang');history.replaceState(null,'',u)}catch(e){}}
-$$('.lang button').forEach(b=>b.addEventListener('click',()=>{const y=scrollY;setLang(b.dataset.set);scrollTo(0,y)}));
+let hdrLock=0,hdrHover=false,lastY=0;
+$$('.lang button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.set===L)return;hdrLock=performance.now()+400;const y=scrollY;setLang(b.dataset.set);scrollTo(0,y);lastY=scrollY;requestAnimationFrame(()=>{lastY=scrollY})}));
 
 /* header */
-const hdr=$('#hdr');let lastY=0;
+const hdr=$('#hdr');
+/* v30: пока курсор/фокус на шапке и ~0.4 с после смены языка шапка не уезжает */
+hdr.addEventListener('mouseenter',()=>{hdrHover=true});hdr.addEventListener('mouseleave',()=>{hdrHover=false});
+let hdrFoc=false;hdr.addEventListener('focusin',e=>{hdrFoc=e.target.matches(':focus-visible')});hdr.addEventListener('focusout',e=>{if(!hdr.contains(e.relatedTarget))hdrFoc=false});
 addEventListener('scroll',()=>{const y=scrollY;
+  if(hdrHover||hdrFoc||performance.now()<hdrLock){if(y<=hdr.offsetHeight||y<lastY-1)hdr.classList.remove('hide');document.body.classList.toggle('hh',hdr.classList.contains('hide'));lastY=y;return}
   
   /* v26: вниз — шапка плавно уходит; чуть вверх с любого места — плавно возвращается */
   if(y<=hdr.offsetHeight)hdr.classList.remove('hide');else if(y>lastY+2)hdr.classList.add('hide');else if(y<lastY-1)hdr.classList.remove('hide');document.body.classList.toggle('hh',hdr.classList.contains('hide'));
