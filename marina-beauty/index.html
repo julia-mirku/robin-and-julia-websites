@@ -319,12 +319,22 @@ html.fx .nofx-only{display:none!important}
 .drop i{width:32px;height:32px;border-radius:50% 50% 50% 8%;transform:rotate(-45deg);display:block}
 .drop:hover{border-color:oklch(0.3 0.04 212 / 0.5)}
 .drop[aria-pressed=true]{border-color:var(--color-accent);background:var(--color-paper-2)}
-.visnote{margin-top:var(--space-m);font-size:15px;color:var(--color-muted)}
+.visnote{margin-top:var(--space-m);font-size:15px;color:var(--color-muted);text-wrap:balance}
 .lipfx .btn{margin-top:var(--space-l)}
 .heal .hs{opacity:0;transition:opacity var(--dur-long) var(--ease-out)}
 .heal .hs.on{opacity:1}
 @media (prefers-reduced-motion:reduce){.lipph #lipTop,.heal .hs{transition:none}}
 @media (max-width:760px){.lipph{min-height:0;aspect-ratio:4/5}}
+@media (min-width:761px){
+.lipfx.sec{padding-block:40px}
+.lipfx h2{font-size:clamp(34px,3.4vw,48px)}
+.lipfx .lead{margin-top:12px;font-size:17px}
+.lipfx .drops{flex-wrap:wrap;gap:8px;margin-top:20px}
+.lipfx .drop{min-height:40px;padding:0 13px 0 6px;gap:7px;font-size:14px;white-space:nowrap}
+.lipfx .drop i{width:24px;height:24px}
+.lipfx .visnote{margin-top:12px}
+.lipfx .lipph{min-height:0;width:min(100%,470px);justify-self:end}
+}
 /* reveal once, only when scripting is on */
 .js .reveal{opacity:0;transform:translateY(14px);transition:opacity var(--dur-long) var(--ease-out),transform var(--dur-long) var(--ease-out)}
 .js .reveal.in{opacity:1;transform:none}
@@ -720,7 +730,7 @@ footer::before{content:"";position:absolute;inset:-28px 0 0;z-index:-1;pointer-e
         <button type="button" class="drop" data-shade="coral" aria-pressed="false"><i style="background:oklch(0.69 0.14 35)"></i><span lang="de">Koralle</span><span lang="en">Coral</span><span lang="ru">Коралловый</span></button>
         <button type="button" class="drop" data-shade="nude" aria-pressed="false"><i style="background:oklch(0.74 0.07 45)"></i><span lang="de">Nude</span><span lang="en">Nude</span><span lang="ru">Нюдовый</span></button>
       </div>
-      <p class="visnote"><span lang="de">Visualisierung, der Ton wird in der Beratung bestimmt.</span><span lang="en">Visualisation only; the shade is chosen together in your consultation.</span><span lang="ru">Это только визуализация.<br>Оттенок мы подберём вместе на консультации.</span></p>
+      <p class="visnote"><span lang="de">Den genauen Farbton wählen wir gemeinsam in der Beratung.</span><span lang="en">We'll choose the exact shade together at your consultation.</span><span lang="ru">Точный оттенок мы подберём вместе на консультации.</span></p>
       <div class="healnote"><b><span lang="de">Keine Sorge, wenn die Farbe anfangs kräftig ist</span><span lang="en">Don't worry if it looks bold at first</span><span lang="ru">Не волнуйтесь, если сначала цвет яркий</span></b><p><span lang="de">Direkt nach der Behandlung wirkt die Farbe intensiver.<br>Während der Heilung wird sie sanfter und ganz natürlich.</span><span lang="en">Right after the treatment the colour looks more intense.<br>As it heals, it softens and looks completely natural.</span><span lang="ru">Сразу после процедуры цвет выглядит ярче.<br>Во время заживления он становится мягче и совсем естественным.</span></p></div>
       <a class="btn solid wa" href="https://wa.me/41765407037" target="_blank" rel="noopener"><span lang="de">Farbberatung anfragen</span><span lang="en">Book a colour consultation</span><span lang="ru">Записаться на подбор цвета</span></a>
     </div>
