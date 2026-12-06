@@ -372,6 +372,14 @@ footer .madeby a:hover{border-color:var(--ink)}
 .leaf .face.bk{background:linear-gradient(270deg,rgba(74,48,52,.09),transparent 46px),var(--white);border-radius:10px 0 0 10px}
 .leaf.turn{transform:rotateY(-180deg)}
 .leaf.from-l.turn{transform:rotateY(180deg)}
+/* v45: Telefon – Seite dreht sich um den Buchrücken, mit weicher Schattierung */
+.leaf.one{transition:transform .8s cubic-bezier(.35,.1,.25,1)}
+.leaf.one .face{border-radius:10px 20px 20px 10px}
+.leaf.one.up{transform:rotateY(-90deg)}
+.leaf .shd{position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(90deg,rgba(74,48,52,.04),rgba(74,48,52,.3));opacity:0;transition:opacity .8s cubic-bezier(.35,.1,.25,1)}
+.leaf.one.up .shd{opacity:1}
+.ushade{position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:10px 20px 20px 10px;background:linear-gradient(90deg,rgba(74,48,52,.28),rgba(74,48,52,.07) 45%,transparent 80%);opacity:1;transition:opacity .8s cubic-bezier(.35,.1,.25,1)}
+.ushade.off{opacity:0}
 .leaf .face.cover{background:radial-gradient(70% 60% at 30% 20%,#6a4549,transparent),var(--btn);color:var(--on-ink);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px;border-radius:0 22px 22px 0}
 .cover .ck{font-family:var(--f-display);font-size:clamp(30px,3vw,42px);line-height:1.1;color:var(--on-ink)}
 .cover .cs{font-size:15px;color:var(--champ-l)}
@@ -513,6 +521,7 @@ main > section::after{content:"";position:absolute;inset:0;z-index:-1;pointer-ev
   .pg-l{border-radius:10px 20px 20px 10px;background:linear-gradient(270deg,rgba(74,48,52,.06),transparent 30px),var(--white)}
   .pg-l::after{left:auto;right:22px}
   .leaf{left:0;width:100%}
+  .js .book-stage{perspective:3200px}
   .leaf .face{padding:26px 34px 44px}
   .vis .map{min-height:0;height:240px}
   .tgrid{gap:14px}
@@ -920,16 +929,18 @@ main > section::after{content:"";position:absolute;inset:0;z-index:-1;pointer-ev
     function render(){var n=per();i=i-(i%n);fit(i);put(L,i);if(n===2)put(Rp,i+1);var last=Math.min(i+n,pages.length);
       cnt.textContent=(n===2&&pages[i+1]?(i+1)+'–'+(i+2):(i+1))+' / '+pages.length;bp.disabled=i===0;bn.disabled=i+n>=pages.length}
     function turn(dir){var n=per();if(busy)return;var to=i+dir*n;if(to<0||to>=pages.length)return;busy=true;
-      var leaf=document.createElement('div');leaf.className='leaf'+(dir<0&&n===2?' from-l':'');leaf.setAttribute('aria-hidden','true');
+      var us=null,leaf=document.createElement('div');leaf.className='leaf'+(dir<0&&n===2?' from-l':'');leaf.setAttribute('aria-hidden','true');
       var f=document.createElement('div'),b=document.createElement('div');
       if(n===2){if(dir>0){f.className='face fr';f.appendChild(clone(i+1));b.className='face back bk';b.appendChild(clone(to));put(Rp,to+1)}
         else{f.className='face bk';f.appendChild(clone(i));b.className='face back fr';b.appendChild(clone(to+1));put(L,to)}}
-      else{if(dir>0){f.className='face fr';f.appendChild(clone(i));b.className='face back bk';put(L,to)}
-        else{leaf.classList.add('turn');f.className='face fr';f.appendChild(clone(to));b.className='face back bk'}}
+      else{leaf.classList.add('one');us=document.createElement('div');us.className='ushade';var sh=document.createElement('div');sh.className='shd';
+        if(dir>0){f.className='face fr';f.appendChild(clone(i));b.className='face back bk';put(L,to)}
+        else{leaf.classList.add('up');us.classList.add('off');f.className='face fr';f.appendChild(clone(to));b.className='face back bk'}
+        f.appendChild(sh);stage.appendChild(us)}
       leaf.appendChild(f);leaf.appendChild(b);stage.appendChild(leaf);fit(to);
-      function done(){if(!leaf.parentNode)return;i=to;render();leaf.remove();busy=false;if(pend)relay()}
+      function done(){if(!leaf.parentNode)return;i=to;render();leaf.remove();if(us)us.remove();busy=false;if(pend)relay()}
       if(rm.matches){done();return}
-      leaf.offsetWidth;requestAnimationFrame(function(){leaf.classList.toggle('turn')});setTimeout(done,1000)}
+      leaf.offsetWidth;requestAnimationFrame(function(){if(n===1){leaf.classList.toggle('up');us.classList.toggle('off')}else leaf.classList.toggle('turn')});setTimeout(done,1000)}
     bp.addEventListener('click',function(){turn(-1)});bn.addEventListener('click',function(){turn(1)});
     var sx=0,sy=0,on=false;stage.addEventListener('pointerdown',function(e){on=true;sx=e.clientX;sy=e.clientY});
     stage.addEventListener('pointerup',function(e){if(!on)return;on=false;var dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4){turn(dx<0?1:-1)}});
