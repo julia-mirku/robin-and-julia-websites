@@ -501,6 +501,7 @@ header{transition:transform .5s ease}
 @media (hover:hover){.route:hover{background:var(--plum-d);transform:translateY(-1px)}.addrpic:hover .route{box-shadow:0 0 0 5px rgba(110,60,92,.14)}}
 .route:active{background:var(--plum-d)}
 @media (max-width:420px){.addr-card{left:10px;right:10px;bottom:10px;padding:10px 10px 10px 14px}.ac-t b{font-size:17px}.ac-t>span{font-size:12.5px}.route{padding:10px 14px;font-size:14px}}
+@media (max-width:339px){html[data-lang=ru] #resultate h2{font-size:26px}}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
@@ -615,7 +616,7 @@ header{transition:transform .5s ease}
 <section id="resultate">
   <div class="wrap">
     <div class="rv"><span class="kicker"><span data-l="de">Ergebnisse</span><span data-l="en">Results</span><span data-l="ru">Результаты</span></span>
-    <h2><span data-l="de"><span class="nw">Vorher – nachher.</span> <span class="nw">Aus Ekaterinas Portfolio.</span></span><span data-l="en"><span class="nw">Before and after.</span> <span class="nw">From Ekaterina’s portfolio.</span></span><span data-l="ru"><span class="nw">До – после.</span> <span class="nw">Из портфолио Кати.</span></span></h2></div>
+    <h2><span data-l="de"><span class="nw">Vorher – nachher.</span> <span class="nw">Aus Ekaterinas Portfolio.</span></span><span data-l="en"><span class="nw">Before and after.</span> <span class="nw">From Ekaterina’s portfolio.</span></span><span data-l="ru"><span class="nw">До – после.</span> <span class="nw">Из портфолио Екатерины.</span></span></h2></div>
     <div class="car rv" data-car>
       <button class="arrow prev" aria-label="zurück" data-ar="zurück|back|назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="track">
@@ -651,7 +652,7 @@ header{transition:transform .5s ease}
     <div class="rv">
       <span class="kicker"><span data-l="de">Die Inhaberin</span><span data-l="en">The owner</span><span data-l="ru">Хозяйка салона</span></span>
       <h2><span data-l="de">Ekaterina nimmt sich Zeit</span><span data-l="en">Ekaterina takes her time</span><span data-l="ru">Екатерина не торопится</span></h2>
-      <p class="lead"><span data-l="de">Sie erklärt dir jeden Schritt und arbeitet präzise und besonders sanft. Viele nennen sie einfach Katya.</span><span data-l="en">She explains every step and works as precisely and gently as possible. Many simply call her Katya.</span><span data-l="ru">Она объясняет каждый шаг и работает очень точно и бережно. Многие зовут её просто Катя.</span></p>
+      <p class="lead"><span data-l="de">Sie erklärt dir jeden Schritt und arbeitet präzise und besonders sanft.</span><span data-l="en">She explains every step and works as precisely and gently as possible.</span><span data-l="ru">Она объясняет каждый шаг и работает очень точно и бережно.</span></p>
       <ul>
         <li><b><span data-l="de">Sprachen</span><span data-l="en">Languages</span><span data-l="ru">Языки</span></b><span data-l="de">Deutsch · Englisch · Russisch</span><span data-l="en">German · English · Russian</span><span data-l="ru">Немецкий · английский · русский</span></li>
         <li><b><span data-l="de">Bezahlen</span><span data-l="en">Payment</span><span data-l="ru">Оплата</span></b><span data-l="de">Bar oder Kreditkarte</span><span data-l="en">Cash or credit card</span><span data-l="ru">Наличными или картой</span></li>
@@ -874,7 +875,7 @@ const S=[
 ];
 let selS=0;
 const blc=$('#blcmp');
-function setPic(i){const s=S[i];if(!s[6])return;const b=blc.querySelector('.before'),a=blc.querySelector('.after');const one=s[6].includes('.');blc.classList.toggle('one',one);blc.classList.toggle('tb',s[9]==='tb');blc.classList.toggle('ki',s[8]==='ai');$('.bl-cap').classList.toggle('one',one);if(one){b.src=a.src='img/'+s[6]}else{b.src='img/'+s[6]+'-b.jpg';a.src='img/'+s[6]+'-a.jpg'}a.onload=()=>{if(a.naturalWidth)blc.style.aspectRatio=a.naturalWidth+'/'+a.naturalHeight};blc.style.aspectRatio=s[7]?'368/620':'800/490';blc.style.maxWidth=s[7]?'340px':'';$('.bl-cap').style.maxWidth=s[7]?'340px':'';blc.style.setProperty('--x','50%');$('#bl-name').textContent=s[8]==='ai'?T('Hier kommen bald Ihre eigenen Fotos.','Your own photos will appear here soon.','Здесь скоро будут ваши фото.'):s[8]==='p'?T('Beispiel aus Ekaterinas Portfolio','Example from Ekaterina’s portfolio','Пример из портфолио Кати'):s[8]!==undefined?T('Beispiel: ','Example: ','Пример: ')+T(S[s[8]][0],S[s[8]][1]):T(s[0],s[1]);}
+function setPic(i){const s=S[i];if(!s[6])return;const b=blc.querySelector('.before'),a=blc.querySelector('.after');const one=s[6].includes('.');blc.classList.toggle('one',one);blc.classList.toggle('tb',s[9]==='tb');blc.classList.toggle('ki',s[8]==='ai');$('.bl-cap').classList.toggle('one',one);if(one){b.src=a.src='img/'+s[6]}else{b.src='img/'+s[6]+'-b.jpg';a.src='img/'+s[6]+'-a.jpg'}a.onload=()=>{if(a.naturalWidth)blc.style.aspectRatio=a.naturalWidth+'/'+a.naturalHeight};blc.style.aspectRatio=s[7]?'368/620':'800/490';blc.style.maxWidth=s[7]?'340px':'';$('.bl-cap').style.maxWidth=s[7]?'340px':'';blc.style.setProperty('--x','50%');$('#bl-name').textContent=s[8]==='ai'?T('Hier kommen bald Ihre eigenen Fotos.','Your own photos will appear here soon.','Здесь скоро будут ваши фото.'):s[8]==='p'?T('Beispiel aus Ekaterinas Portfolio','Example from Ekaterina’s portfolio','Пример из портфолио Екатерины'):s[8]!==undefined?T('Beispiel: ','Example: ','Пример: ')+T(S[s[8]][0],S[s[8]][1]):T(s[0],s[1]);}
 function renderSvc(){const ul=$('#svc');ul.innerHTML='';S.forEach((s,i)=>{const li=document.createElement('li');if(i===selS)li.classList.add('on');
   li.innerHTML='<span class="n">'+T(s[0],s[1])+'</span><span class="pr"><b>CHF '+s[4]+'</b>'+(s[5]?'<s>CHF '+s[5]+'</s>':'')+'</span><span class="d">'+T(s[2],s[3])+'</span>';
   const pick=()=>{selS=i;$$('#svc li').forEach((x,k)=>x.classList.toggle('on',k===i));setPic(i)};
