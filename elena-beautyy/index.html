@@ -305,15 +305,19 @@ main > section.hero::after{display:block;-webkit-mask-image:linear-gradient(90de
 .m-addr{font-family:var(--f-body);font-size:15px;fill:var(--ink-2)}
 .m-card{fill:var(--white);stroke:var(--champ-l)}
 .map .osm{z-index:2;position:absolute;right:10px;bottom:8px;font-size:12px;color:var(--muted);background:color-mix(in srgb,var(--white) 80%,transparent);padding:2px 8px;border-radius:999px;text-decoration:none}
-.vis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:stretch}
-.vleft{display:flex;flex-direction:column}
-.vleft .acts{margin-top:auto}
-.vleft .hcard{margin-bottom:26px}
+/* v39: Besuch – Kopf über volle Breite, Zeiten | Studio gleich hoch */
+.vhead{margin-bottom:clamp(28px,3vw,40px)}
+.vhead .addr{margin-bottom:0}
+.vis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"hc img" "acts .";column-gap:clamp(24px,3vw,40px);row-gap:24px;align-items:stretch}
+.vis .hcard{grid-area:hc}
+.vis .vcard{grid-area:img;min-height:0}
+.vis .acts{grid-area:acts}
+.vis .hcard,.vis .vcard{box-shadow:0 22px 46px -36px rgba(74,48,52,.4)}
 .vis .map{margin-top:0;height:auto;min-height:340px}
 .map-img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:none;object-position:50% 50%;transition:transform .8s var(--ease)}
 .map:hover .map-img{transform:scale(1.04)}
 .mpin{position:absolute;left:calc(50% - 19px);top:calc(50% - 51px);width:232px;height:67px;overflow:visible;filter:drop-shadow(0 6px 10px rgba(74,48,52,.22))}
-.vis h2{margin-bottom:22px}
+.vhead h2{margin-bottom:22px}
 .addr{font-size:20px;margin-bottom:24px}
 .addr a{text-decoration:none;border-bottom:1px solid var(--champ-l);transition:border-color .2s}
 .addr a:hover{border-color:var(--ink)}
@@ -486,6 +490,7 @@ main > section::after{content:"";position:absolute;inset:0;z-index:-1;pointer-ev
   .nav.open{top:66px}
   .brand{font-size:23px}
   .hero-g,.head,.pwrap,.vgrid,.vis,.ba-g{grid-template-columns:minmax(0,1fr)}
+  .vis{grid-template-areas:"hc" "acts" "img"}
   .hero{min-height:0;display:block}
   .hero-scene{height:min(78vw,380px);object-position:66% 50%}
   .hero-soft{display:none}
@@ -809,10 +814,12 @@ main > section::after{content:"";position:absolute;inset:0;z-index:-1;pointer-ev
 </section>
 
 <section class="visit" id="visit">
-  <div class="wrap vis">
-    <div class="vleft">
+  <div class="wrap">
+    <div class="vhead">
       <h2><span lang="en">See you in my studio</span><span lang="de">Bis bald in meinem Studio</span></h2>
       <p class="addr"><a href="https://www.google.com/maps/search/?api=1&amp;query=M%C3%BChlegasse%2019%2C%208001%20Z%C3%BCrich" target="_blank" rel="noopener">Mühlegasse 19, 8001 Zürich</a></p>
+    </div>
+    <div class="vis">
       <div class="hcard">
       <h3><span lang="en">Opening hours</span><span lang="de">Öffnungszeiten</span></h3>
       <table class="hours" id="hours">
@@ -822,15 +829,15 @@ main > section::after{content:"";position:absolute;inset:0;z-index:-1;pointer-ev
       </table>
       <a class="mapl" href="https://www.google.com/maps/search/?api=1&amp;query=M%C3%BChlegasse%2019%2C%208001%20Z%C3%BCrich" target="_blank" rel="noopener"><span lang="en">Open in Google Maps</span><span lang="de">In Google Maps öffnen</span></a>
     </div>
+    <a class="vcard" href="https://www.google.com/maps/dir/?api=1&amp;destination=M%C3%BChlegasse%2019%2C%208001%20Z%C3%BCrich" target="_blank" rel="noopener" aria-label="Route: Mühlegasse 19, 8001 Zürich, Google Maps">
+      <img src="img/visit_ai.webp" alt="" width="1600" height="889" loading="lazy">
+      <div class="over"><div><b>Elena Beautyy</b><small>Mühlegasse 19, 8001 Zürich</small></div><span class="btn btn-main vbtn">Route</span></div>
+    </a>
       <div class="acts">
         <a class="btn btn-main" href="https://elenabeautyy.setmore.com/" target="_blank" rel="noopener"><span lang="en">Book your appointment</span><span lang="de">Termin buchen</span></a>
         <a class="btn btn-line" href="https://ig.me/m/elena.beautyy.zh" target="_blank" rel="noopener"><span lang="en">Message on Instagram</span><span lang="de">Auf Instagram schreiben</span></a>
       </div>
     </div>
-    <a class="vcard" href="https://www.google.com/maps/dir/?api=1&amp;destination=M%C3%BChlegasse%2019%2C%208001%20Z%C3%BCrich" target="_blank" rel="noopener" aria-label="Route: Mühlegasse 19, 8001 Zürich, Google Maps">
-      <img src="img/visit_ai.webp" alt="" width="1600" height="1030" loading="lazy">
-      <div class="over"><div><b>Elena Beautyy</b><small>Mühlegasse 19, 8001 Zürich</small></div><span class="btn btn-main vbtn">Route</span></div>
-    </a>
   </div>
 </section>
 </main>
