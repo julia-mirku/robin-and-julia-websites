@@ -1085,6 +1085,23 @@ html[data-drip="e"] .drips svg.shim .dr{fill:url(#lackGlG2)!important}
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
 <style>/* volle Zeile auch am Telefon 02-12 */.mk-hinweis .mk-adr.mk-lang{display:block!important}.mk-hinweis .mk-adr.mk-kurz{display:none!important}</style><style id="bar-font">/* 04.12: Leiste in der Schrift der Seite */html body .mk-hinweis:not(#zz){font-family:"Libre Franklin",system-ui,sans-serif}</style>
+<style id="fakt1">
+/* 06.12 Umschalter Textur: jetzt / Faktur 1 / Faktur 1 · 0.5 */
+html.tex-on[data-ft="1"] .grain:before,html.tex-on[data-ft="05"] .grain:before{display:block;opacity:1;background-image:url(img/fakt1_icon.webp);background-size:640px 640px;background-repeat:repeat;background-position:0 var(--f1y,0px)}
+html.tex-on[data-ft="05"] .grain:before{opacity:.5}
+.ftsw{position:fixed;left:14px;bottom:14px;z-index:72;display:flex;gap:3px;padding:4px;border-radius:99px;background:rgba(23,41,31,.9);box-shadow:0 8px 24px -8px rgba(0,0,0,.45);font:500 12px/1 "Libre Franklin",system-ui,sans-serif}
+.ftsw button{all:unset;cursor:pointer;padding:8px 12px;border-radius:99px;color:#F8F5EF;white-space:nowrap;transition:background .2s,color .2s}
+.ftsw button:hover{background:rgba(255,255,255,.14)}
+.ftsw button[aria-pressed="true"]{background:#F8F5EF;color:#17291F}
+@media (max-width:700px){.ftsw{left:10px;bottom:calc(var(--ftb,8px) + env(safe-area-inset-bottom));font-size:12px;transition:bottom .3s}.ftsw button{padding:7px 10px}}
+</style>
+<style id="krit-gleich">
+/* 06.12 Kundenstimmen: drei Karten gleich breit; Schatten der Instagram-Karte weich in den naechsten Block */
+@media (min-width:901px){#kritiken .krit{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+#galerie{z-index:2}
+</style>
+
+
 </head>
 <body>
 <div class="mk-hinweis" id="mkHinweis" data-en="Website draft by Julia &amp; Robin Mirku · preview only. <span class=&quot;mk-adr&quot;>Like this draft? If you already have a website, we can put it on your existing address – the link stays the same, only the look changes.</span>" data-jr onclick="if(!event.target.closest('a'))window.open('https://webstudio-mirku.ch/','_blank','noopener')">Website-Entwurf von <a class="jr-link" href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · nur zur Ansicht. <span class="mk-adr mk-lang">Gefällt Ihnen der Entwurf? Haben Sie schon eine Website, setzen wir ihn auf Wunsch auf Ihre bestehende Adresse – der Link bleibt gleich, nur das Aussehen ändert sich.</span><span class="mk-adr mk-kurz">Gefällt er Ihnen? Auf Wunsch setzen wir ihn auf Ihre bestehende Adresse – der Link bleibt, nur das Aussehen ändert sich.</span></div>
@@ -4589,5 +4606,15 @@ H.dataset.bg='2';
    if(free&&H.classList.contains('v-new')&&inp){setTimeout(()=>{inp.focus({preventScroll:true});if(inp.value)gv.textContent='CHF '+inp.value},0)}}));
  inp&&inp.addEventListener('input',()=>{const n=Math.max(0,Math.round(+inp.value||0));gv.textContent=n?'CHF '+n:(en()?'Any amount':'Wunschbetrag');gv.classList.toggle('long',!n)});
  setV('new')})();</script>
+<div class="ftsw" id="ftsw" role="group" aria-label="Фактура" translate="no"><button type="button" data-ft="0" aria-pressed="true">сейчас</button><button type="button" data-ft="1" aria-pressed="false">Фактура 1</button><button type="button" data-ft="05" aria-pressed="false">Фактура 1 · 0.5</button></div>
+<script>(function(){var H=document.documentElement,G=document.querySelectorAll('.grain');
+function y(){G.forEach(function(g){var t=g.getBoundingClientRect().top+scrollY;g.style.setProperty('--f1y',(-Math.round(t)%640)+'px')})}
+function set(v){H.setAttribute('data-ft',v);document.querySelectorAll('#ftsw button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.ft===v?'true':'false')});if(v!=='0')y()}
+document.querySelectorAll('#ftsw button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.ft)})});
+addEventListener('load',y);addEventListener('resize',y);set('0');
+var W=document.getElementById('ftsw'),BB=document.getElementById('bookbar'),q=0;
+function bb(){q=0;if(!BB||innerWidth>700){W.style.removeProperty('--ftb');return}var r=BB.getBoundingClientRect(),v=r.height&&r.top<innerHeight-4;W.style.setProperty('--ftb',v?(innerHeight-r.top+8)+'px':'8px')}
+function tick(){if(!q){q=1;requestAnimationFrame(bb)}}
+addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);if(BB)BB.addEventListener('transitionend',tick);tick()})();</script>
 </body>
 </html>
