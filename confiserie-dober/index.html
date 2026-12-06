@@ -45,11 +45,6 @@ section{padding:34px 0;scroll-margin-top:70px}
 }
 .btn:active{transform:scale(.97)}
 
-/* Entwurf-Hinweis */
-.draft{background:var(--kakao);color:#EADFD2;font-size:13px;text-align:center;padding:7px 16px;line-height:1.35}
-.draft b{color:#F6C3D9;font-weight:600}
-/* Julia 01.12: Umzug auf die bestehende Adresse – eigene Zeile, auch am Telefon der volle Satz */
-.draft .uz{display:block}
 
 /* Header */
 header.top{position:sticky;top:0;z-index:50;background:var(--creme);box-shadow:0 1px 0 rgba(58,37,34,.06)}
@@ -316,7 +311,6 @@ footer img{width:90px}
   body{font-size:16px}
   .wrap{padding:0 18px}
   section{padding:28px 0}
-  .draft{font-size:12px;padding:6px 12px}
   .top .wrap{height:62px;gap:10px}
   .logo{width:84px}
   .top .btn{padding:9px 14px;font-size:14px;margin-left:auto}
@@ -458,7 +452,7 @@ dialog.karten[open] .kk{animation:kopen .35s cubic-bezier(.2,.8,.2,1) both}
 }
 @media (prefers-reduced-motion:reduce){.karten .kpane,dialog.karten[open] .kk{animation:none}}
 </style>
-<style id="jr-link-css">[data-jr]{cursor:pointer;pointer-events:auto!important}.jr-link{color:inherit;font:inherit;text-decoration:none;cursor:pointer}.jr-link:focus-visible{text-decoration:underline;text-underline-offset:2px}@media (hover:hover){.jr-link:hover{text-decoration:underline;text-underline-offset:2px}}</style><style id="kopf-rosa-25-11">
+<style id="kopf-rosa-25-11">
 /* Julia 25.11: obere Leiste glatt (ohne Stoff), leicht rosa aus der Dober-Palette, damit sie sich vom Stoff abhebt */
 header.top{background:#F9E9EC;box-shadow:0 1px 0 rgba(180,0,90,.10),0 6px 18px -14px rgba(58,37,34,.35)}
 </style>
@@ -668,9 +662,8 @@ a[href^="mailto:"]{white-space:nowrap}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
-</head>
+<style id="jr-fuss-css">/* 06.12 Julia: Fusszeile mit Link zu uns statt Entwurf-Leiste */.jr-fuss a{color:inherit!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:2px!important;border:0!important;background:none!important;box-shadow:none!important}.jr-fuss a{white-space:nowrap}.jr-fuss a:hover{opacity:.75}.jr-fuss-z{display:block;width:100%;flex-basis:100%;text-align:center;font-size:13px;line-height:1.5;padding:10px 16px 12px}</style></head>
 <body>
-<div class="draft" id="draft" data-jr onclick="if(!event.target.closest('a'))window.open('https://webstudio-mirku.ch/','_blank','noopener')">Website-Entwurf von <b><a class="jr-link" href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b> · nur zur Ansicht. <span class="uz">Gefällt Ihnen der Entwurf? Haben Sie schon eine Website, setzen wir ihn auf Wunsch auf Ihre bestehende Adresse – der Link bleibt gleich, nur das Aussehen ändert sich.</span></div>
 
 <header class="top">
   <div class="wrap">
@@ -946,7 +939,7 @@ a[href^="mailto:"]{white-space:nowrap}
   <div class="wrap">
     <img src="img/logo.png" alt="Dober Flawil" width="364" height="213">
     <span>Confiserie Dober AG · <a href="https://www.google.com/maps/search/?api=1&query=Confiserie+Dober+Wilerstrasse+73+9230+Flawil" target="_blank" rel="noopener">Wilerstrasse 73 · 9230 Flawil</a> · <a href="tel:+41713931189">071 393 11 89</a></span>
-    <span>Website-Entwurf von Julia &amp; Robin Mirku</span>
+    <span class="jr-fuss">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></span>
   </div>
 </footer>
 
