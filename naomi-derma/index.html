@@ -682,6 +682,13 @@ footer{position:relative;z-index:3;background:transparent;margin-top:calc(-1 * v
 @media (max-width:640px){.face{width:200px}.about-pic{min-height:240px}.about-pic img{object-position:70% 25%}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
+<style id="fix2-07-12">
+/* fix2-07-12: doppelte Adresse (Kachel Limmatquai 118) entfernt; die 2 übrigen Kacheln füllen die Reihe */
+.addr{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:640px){.addr{grid-template-columns:minmax(0,1fr)}}
+/* fix2-07-12: Kacheln behalten hier ihre bisherige Höhe, damit das Foto darüber nicht wächst */
+@media (min-width:901px) and (max-width:1009px){.book-grid[data-kv^="a"] .addr a{min-height:84px}}
+</style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
 </head>
@@ -886,7 +893,7 @@ footer{position:relative;z-index:3;background:transparent;margin-top:calc(-1 * v
         <div class="hours-h"><h3><span lang="de">Öffnungszeiten</span><span lang="en">Opening hours</span><span lang="ru">Часы работы</span></h3><span class="state" id="state"></span></div>
         <table id="hoursT"></table>
         <div class="addr">
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=Limmatquai%20118%2C%208001%20Z%C3%BCrich" target="_blank" rel="noopener"><b>Limmatquai 118</b>8001 Zürich</a>
+          <!-- fix2-07-12: Adresse hier entfernt, sie steht direkt darüber im Bild mit Route -->
           <a href="tel:+41795502962"><b>079 550 29 62</b><span lang="de">Telefon</span><span lang="en">Phone</span><span lang="ru">Телефон</span></a>
           <a href="https://www.instagram.com/naomi_derma.ch/" target="_blank" rel="noopener"><b>Instagram</b>@naomi_derma.ch</a>
         </div>
