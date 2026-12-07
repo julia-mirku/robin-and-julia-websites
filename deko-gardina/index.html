@@ -860,7 +860,7 @@ function setLang(l){
   document.title=lang==="de"?DEM.ttl:META[lang].ttl; MD.content=lang==="de"?DEM.dsc:META[lang].dsc;
   document.querySelectorAll('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
   const u=new URL(location.href); if(lang==="de")u.searchParams.delete('lang'); else u.searchParams.set('lang',lang); history.replaceState(null,'',u);
-  renderResult(false); renderKit(); glueAll(); fitResult(); sbAll();
+  renderResult(false); renderKit(); glueAll(); fitResult(); sbAll(); fitGlue();
 }
 /* keine einzelnen Wörter am Zeilenende/-anfang */
 const GLUE='h1,h2,h3,p,li,small,.tool span,.info span,.offn,.thx span,.hero-tag,.jrc,.flegal a';
@@ -875,6 +875,9 @@ function glue(el){
   if(last){const t=last.textContent.replace(/[ \t\n\r]+$/,'');const i=t.search(/[ \t\n\r](?=[^ \t\n\r]*$)/);if(i>-1&&t.slice(i+1).trim().length<=18&&!/\u00a0/.test(t.slice(i+1)))last.textContent=t.slice(0,i)+' '+t.slice(i+1)}
 }
 function glueAll(root){(root||document).querySelectorAll(GLUE).forEach(glue);document.querySelectorAll('.hero h1 em').forEach(e=>{e.textContent=e.textContent.replace(/([^,\s]) /g,'$1\u00a0')})}
+/* fix2-07-12: Kleber lösen, wenn eine Zeile sonst über den Rand ragt (UA-Überschrift 412) */
+function fitGlue(){document.querySelectorAll(GLUE).forEach(el=>{let g=0;while(el.scrollWidth>el.clientWidth+1&&g++<8){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n,L=null;while(n=w.nextNode())if(n.textContent.includes("\u00a0"))L=n;if(!L)break;const t=L.textContent,i=t.lastIndexOf("\u00a0");L.textContent=t.slice(0,i)+" "+t.slice(i+1)}})}
+if(document.fonts)document.fonts.ready.then(fitGlue);
 /* neuer Satz nicht mit 1–2 Wörtern am Zeilenende */
 const SB='p,li';
 function sbFix(el){
