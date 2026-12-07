@@ -709,6 +709,7 @@ footer{background:linear-gradient(180deg,transparent 0,rgba(243,233,235,.95) 90p
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
 <style id="fix2-07-12">.cbtn[href^="mailto:"] b{overflow-wrap:normal}@media (min-width:961px) and (max-width:1080px){.cbtn[href^="mailto:"]{gap:8px}.cbtn[href^="mailto:"] b{font-size:13px;letter-spacing:-.01em}}</style>
+<style id="fix3-07-12">@media (min-width:961px) and (max-width:1010px){.cbtn[href^="mailto:"]{padding-left:10px;gap:6px}.cbtn[href^="mailto:"] b{font-size:12px}}</style>
 </head>
 <body>
 
@@ -762,7 +763,7 @@ footer{background:linear-gradient(180deg,transparent 0,rgba(243,233,235,.95) 90p
     <div class="hero-r">
     <div class="video-wrap">
       <div class="video" id="video">
-        <video id="mbhVid" src="video/mbh-video.mp4" poster="img/mbh-video-poster.webp" muted autoplay playsinline preload="metadata" controls controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture title="My Beauty Home"></video>
+        <video id="mbhVid" src="video/mbh-video_v2.mp4" poster="img/mbh-video-poster.webp" muted playsinline preload="none" controls controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture title="My Beauty Home"></video>
         <button type="button" class="snd" id="sndBtn" aria-pressed="false" aria-label="Ton einschalten" data-aria-en="Turn sound on"><svg class="s-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="s-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="s-off"><span data-l="de">Ton an</span><span data-l="en">Sound on</span></span><span class="s-on"><span data-l="de">Ton aus</span><span data-l="en">Sound off</span></span></button>
       </div>
     </div>
@@ -1348,7 +1349,9 @@ v.addEventListener('volumechange',setS);
 v.addEventListener('pause',()=>{if(!auto&&!v.ended)userPaused=true;auto=false});
 v.addEventListener('play',()=>{userPaused=false});
 const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){if(!userPaused&&v.paused&&!v.ended){v.muted=v.muted;v.play().catch(()=>{})}}else if(!v.paused){auto=true;v.pause()}}},{threshold:.35});
-io.observe(v);setS()})();
+io.observe(v);setS();
+/* fix3-07-12: Video erst laden, wenn der Block nahe am Bildschirm ist (preload=none, kein autoplay-Attribut); Start wie bisher ueber io (35 % sichtbar) */
+const near=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){near.disconnect();if(v.preload==='none')v.preload='auto'}},{rootMargin:'300px 0px'});near.observe(v)})();
 
 /* ---------- Header ---------- */
 let ly=scrollY;const hdr=$('#hdr');
