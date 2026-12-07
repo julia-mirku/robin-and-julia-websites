@@ -705,14 +705,19 @@ html body .toner.fitd .scene.lgirl img{left:calc(var(--iw) * -.2);-webkit-mask-i
 @media (min-width:641px) and (max-width:900px){.sgrid{grid-template-columns:minmax(0,1fr)}.astats{grid-template-columns:minmax(0,1fr);gap:12px}.astats>div{display:flex;align-items:baseline;gap:16px}.astats b{min-width:64px}}
 @media (min-width:641px) and (max-width:1100px){.tline{grid-template-columns:minmax(0,1fr);gap:4px}.tline::before{left:9px;right:auto;top:9px;bottom:20px;width:2px;height:auto}.tline li{padding:0 0 14px 34px}}
 </style>
-<script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
-<script defer src="/shared/umami-events.js"></script>
 <style id="fix-07-12">
 /* 07.12: herauswächst целиком на своей строке (планшет); Instagram в RU-шапке на телефоне */
 .hero h1 span[lang=de] em{display:block;white-space:nowrap}
 @media(min-width:641px) and (max-width:1100px){.hero h1:not(#zz){font-size:clamp(40px,5.6vw,48px)}}
 @media (min-width:398px) and (max-width:418px){html[lang=ru] .top .ig:not(#zz){display:flex}}
 </style>
+<style id="fix2-07-12">
+/* fix2-07-12: Zahlenkarten ("Trainerin", "Weiterbildungsorte") ohne Silbentrennung */
+.astats span{hyphens:manual;-webkit-hyphens:manual}
+@media (min-width:901px) and (max-width:1199px){.atext .astats{gap:12px}.atext .astats>div{padding:16px 12px}.atext .astats span{font-size:14px}}
+</style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
+<script defer src="/shared/umami-events.js"></script>
 </head>
 <body>
 <header class="top pearl" id="top">
@@ -846,7 +851,7 @@ html body .toner.fitd .scene.lgirl img{left:calc(var(--iw) * -.2);-webkit-mask-i
       </div>
     </div>
     <div class="pfoot rv">
-      <p><span lang="de">Der genaue Preis hängt von Technik und Haarlänge ab. Schreiben Sie mir, dann sage ich Ihnen vorab, mit welchem Preis Sie rechnen können.</span><span lang="en">The exact price depends on the technique and your hair length. Send me a message and I’ll give you a quote beforehand.</span><span lang="ru">Точная стоимость зависит от техники и длины волос. Напишите мне — и я заранее назову ориентировочную цену.</span></p>
+      <p><span lang="de">Der genaue Preis hängt von Technik und Haarlänge ab.</span><span lang="en">The exact price depends on the technique and your hair length.</span><span lang="ru">Точная стоимость зависит от техники и длины волос.</span></p>
       <a class="btn solid" href="https://ig.me/m/elenavasilevskaya" target="_blank" rel="noopener"><span lang="de">Preis anfragen</span><span lang="en">Get a quote</span><span lang="ru">Узнать цену</span></a>
     </div>
   </div>
