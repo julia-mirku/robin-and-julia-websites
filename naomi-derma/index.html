@@ -535,6 +535,8 @@ main>section+section{margin-top:-1px}
 .finder>.wrap>.head{margin-top:24px}
 /* v3.17: header hides on scroll down, returns on any scroll up */
 .top{transition:transform .5s var(--ease-out)}html .top.hide{transform:translateY(-100%)}
+/* v3.32: phone first screen: lighter green veil over the salon photo (Julia picked .4); next heading stays below the fold */
+@media (max-width:767px){.hero::before{opacity:.4}html .hero{min-height:calc(100svh - var(--header-h));align-items:flex-start}.hero-note,.hero-sub{text-shadow:0 1px 2px rgba(10,30,28,.55),0 0 14px rgba(10,30,28,.55)}}
 /* v3.31: header = Faktur 1 (same grey tile as the dark blocks, soft-light) + soft green shadow */
 .top{isolation:isolate;box-shadow:0 1px 0 rgba(6,40,38,.14),0 6px 14px -4px rgba(6,40,38,.22),0 18px 34px -14px rgba(6,40,38,.32);transition:transform .5s var(--ease-out),box-shadow .3s ease}
 .top::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(img/putz_naomi_dunkel.webp) 0 0/640px 640px repeat;mix-blend-mode:soft-light;opacity:.6}
