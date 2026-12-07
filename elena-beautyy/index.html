@@ -567,6 +567,21 @@ main > section::after{content:"";position:absolute;inset:0;z-index:-1;pointer-ev
 .vcard .over small{display:block;margin-top:4px;font-size:15px;color:var(--ink-2)}
 @media (max-width:760px){.vcard{min-height:0;height:240px}.vcard .over{left:10px;right:10px;bottom:10px;padding:12px 12px 12px 16px}.vcard .over b{font-size:20px}.vcard .over small{font-size:14px}}
 </style>
+<style id="fix2-07-12">
+/* fix2-07-12: Kopfzeile 1021–1199 px (DE): "Termin buchen" ragte über den Rand */
+@media (min-width:1021px) and (max-width:1199px){.hdr .wrap{gap:12px}.nav a{padding:8px 8px}}
+/* fix2-07-12: Pfeile Vorher/Nachher + Preisbuch links/rechts daneben, nie auf Foto/Karte */
+@media (max-width:1100px){
+  .ba-car .car-stage,.js .book-row{padding:0 48px}
+  .ba-car .car-stage > .prev,.js .book-row > .prev{left:0}
+  .ba-car .car-stage > .next,.js .book-row > .next{right:0}
+}
+@media (max-width:760px){
+  .ba-car .car-stage,.js .book-row{margin-left:calc(-1 * var(--gut) + 4px);margin-right:calc(-1 * var(--gut) + 4px);padding:0 42px}
+  .ba-car .car-stage > .side,.js .book-row > .side{width:36px;height:36px}
+  .ba-car .ba-view{margin:0}
+}
+</style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
 </head>
