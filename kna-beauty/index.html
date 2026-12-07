@@ -721,11 +721,9 @@ header{transition:transform .5s ease}
     </div>
     <div class="box addr addr-strip rv">
         <h3>Kn’A Beauty</h3>
-        <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Im Altried 1A<br>8051 Zürich</span></div>
         <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-l="de">Termine online – rund um die Uhr, mit Bestätigung.</span><span data-l="en">Book online – any time, with instant confirmation.</span><span data-l="ru">Онлайн-запись – в любое время, с мгновенным подтверждением.</span></div>
         <div class="btns">
           <a class="btn btn-p" href="https://www.treatwell.ch/ort/kn-a-beauty/" target="_blank" rel="noopener"><span data-l="de">Termin buchen</span><span data-l="en">Book now</span><span data-l="ru">Записаться</span></a>
-          <a class="btn btn-g" href="https://www.google.com/maps/search/?api=1&amp;query=Im+Altried+1A,+8051+Z%C3%BCrich" target="_blank" rel="noopener"><span data-l="de">Route planen</span><span data-l="en">Get directions</span><span data-l="ru">Построить маршрут</span></a>
         </div>
       </div>
   </div>
@@ -840,7 +838,7 @@ function zGroup(gr){const d=document.createElement('div');d.className='zgroup';d
   gr.z.forEach(z=>c.appendChild(zChip(z)));d.appendChild(c);return d}
 /* калькулятор женщин: плотная сетка по 4 (телефон 2) */
 function wGrid(box,data){const c=document.createElement('div');c.className='tiles';
-  data.forEach(gr=>gr.z.forEach((z,i)=>{const b=zChip(z);b.classList.add('tile');b.innerHTML='<em>'+(i===0?T(gr.g[0],gr.g[1]):'')+'</em><small>'+z[3]+'.–</small><span class="tn">'+T(z[1],z[2]).replace(/ (\S+)$/,'\u00a0$1')+'</span>';if(i===0)b.classList.add('first');c.appendChild(b)}));
+  data.forEach(gr=>gr.z.forEach((z,i)=>{const b=zChip(z);b.classList.add('tile');b.innerHTML='<em>'+(i===0?T(gr.g[0],gr.g[1]):'')+'</em><small>'+z[3]+'.–</small><span class="tn">'+T(z[1],z[2])+'</span>';if(i===0)b.classList.add('first');c.appendChild(b)}));
   box.appendChild(c)}
 function renderSum(){const list=$('#sum-list');list.innerHTML='';let price=0,time=0;const s=sel[mode];const data=zoneList();const save=$('#save');save.classList.remove('show');save.innerHTML='';const rows=[],notes=[];
   const pk=bestPkgs(s);const inPk=new Set(pk.flatMap(x=>x.p.need));
@@ -928,7 +926,7 @@ function glueEnd(root){const T='[data-l],p,h1,h2,h3,h4,li,.chip,.tr,.lead,.who,.
     if(m){let h=m[1];if(/[–—]$/.test(h))h=h+'\u2060';t.data=h+'\u00a0'+m[3];return}
     if(ns.length>1&&/^\s*\S+\s*$/.test(t.data)){const pv=ns[ns.length-2];if(/\S +$/.test(pv.data)&&!/^\s/.test(t.data))pv.data=pv.data.replace(/ +$/,'\u00a0')}})}
 function glueWho(){document.querySelectorAll('.who').forEach(w=>w.childNodes.forEach(n=>{if(n.nodeType===3&&/^ · $/.test(n.data))n.data='\u00a0·\u00a0'}))}
-function renderAll(){renderToday();renderDays();renderZones();renderSum();renderMen();renderSvc();relabel();glue(document.body);glueEnd(document.body);glueWho();chipFit();wkFit()}
+function renderAll(){renderToday();renderDays();renderZones();renderSum();renderMen();renderSvc();relabel();glue(document.body);glueEnd(document.body);glueWho();chipFit();wkFit();document.querySelectorAll('.chip.tile .tn').forEach(t=>{t.textContent=t.textContent.replace(/\u00a0/g,' ')})}
 const WK=new WeakMap();
 function wkFit(){if(document.fonts&&document.fonts.status!=='loaded')return;const over=e=>{const r=document.createRange();r.selectNodeContents(e);const k=e.getBoundingClientRect();return r.getBoundingClientRect().right>(e.classList.contains('wknd')?k.right-parseFloat(getComputedStyle(e).paddingRight)+1:k.right-2)};document.querySelectorAll('.wknd,.step div').forEach(e=>{if(!e.offsetParent)return;const tw=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);let n;const ns=[];while(n=tw.nextNode())if(e.classList.contains('wknd')||!n.parentElement.closest('b'))ns.push(n);ns.forEach(t=>{if(WK.has(t)){t.data=WK.get(t);WK.delete(t)}});if(!over(e))return;const old=ns.map(t=>t.data);ns.forEach(t=>{t.data=t.data.replace(/\u00a0(?![–—])/g,' ')});if(over(e)){ns.forEach((t,k)=>{t.data=old[k]});return}ns.forEach((t,k)=>{if(t.data!==old[k])WK.set(t,old[k])})})}
 function chipFit(){document.querySelectorAll('.chip').forEach(c=>{if(c.scrollWidth>c.clientWidth+1&&c.textContent.trim().split(/[\s\u00a0]+/).length<=3){const tw=document.createTreeWalker(c,NodeFilter.SHOW_TEXT);let n;while(n=tw.nextNode())if(n.data.includes('\u00a0')&&n.parentElement.tagName!=='SMALL')n.data=n.data.replace(/\u00a0/g,' ')}})}
