@@ -708,6 +708,7 @@ footer{background:linear-gradient(180deg,transparent 0,rgba(243,233,235,.95) 90p
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
+<style id="fix2-07-12">.cbtn[href^="mailto:"] b{overflow-wrap:normal}@media (min-width:961px) and (max-width:1080px){.cbtn[href^="mailto:"]{gap:8px}.cbtn[href^="mailto:"] b{font-size:13px;letter-spacing:-.01em}}</style>
 </head>
 <body>
 
@@ -1219,9 +1220,9 @@ $('#sgrid').innerHTML=Array.from({length:55},(_,k)=>`<span class="sp" style="--i
   box.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;push(e.clientX,e.clientY)});
   box.addEventListener('pointerleave',()=>{C=[];reset()});
   addEventListener('scroll',()=>{C=[]},{passive:true});
-  const wave=(x,y)=>{centers();const t0=performance.now();
+  const wave=(x,y)=>{centers();const P=C,t0=performance.now();
     const step=t=>{const r=(t-t0)*.45;let any=false;
-      sps.forEach((el,k)=>{const d=Math.hypot(C[k][0]-x,C[k][1]-y),g=Math.exp(-(((d-r)/26)**2));if(r<d+60)any=true;
+      sps.forEach((el,k)=>{const d=Math.hypot(P[k][0]-x,P[k][1]-y),g=Math.exp(-(((d-r)/26)**2));if(r<d+60)any=true;
         el.style.scale=String(1+.38*g);el.classList.toggle('lit',g>.4)});
       if(any&&t-t0<2200)requestAnimationFrame(step);else reset()};
     requestAnimationFrame(step)};
