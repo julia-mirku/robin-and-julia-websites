@@ -439,10 +439,14 @@ main>section.pad{background:var(--bg)}
 
 /* ===== Entwurfs-Hinweis (Regel 22) ===== */
 :root{--bar:0px}
+.entwurf{position:fixed;inset:0 0 auto 0;z-index:60;background:var(--rice2);color:var(--ink);font-size:12.5px;line-height:1.4;font-weight:500;text-align:center;padding:6px 16px;transition:transform .45s var(--ease);box-shadow:0 1px 0 rgba(23,13,16,.12)}
+.entwurf b{font-weight:900}
+.entwurf i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--lack2);margin-right:7px;vertical-align:1px}
 .hdr{top:var(--bar)}
 html.bar-anim .hdr{transition:top .45s var(--ease),background-color .3s,box-shadow .3s}
 .hero-in{padding-top:calc(var(--hdr) + var(--bar0,0px) + 18px)}
 @media (min-width:900px){.hero-in{padding-top:calc(var(--hdr) + var(--bar0,0px))}}
+html.bar-off .entwurf{transform:translateY(-102%)}
 html.bar-off{--bar:0px!important}
 
 /* ===== Eine Stimmung (18h): helle Bloecke jetzt dunkel ===== */
@@ -640,6 +644,7 @@ html[data-sterne="ast"] .wand button[aria-pressed="true"]{-webkit-backdrop-filte
   .tw-b button i{display:none}
 }
 @media (max-width:400px){
+  .entwurf{font-size:11.5px;padding:5px 10px}
   .tw-b button{font-size:11px!important;padding:0 6px!important}
 }
 .tw-tog{position:absolute;z-index:3;transform:translate(-50%,-100%);display:inline-flex;padding:3px;border-radius:999px;background:rgba(23,13,16,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35),inset 0 0 0 1px rgba(246,240,229,.16)}
@@ -714,6 +719,8 @@ html[data-teller="3"] #hero.lauf #rot:not(.mo-ok) .tw-top{-webkit-mask-image:non
 @keyframes galglanz{from{background-position:120% 0}to{background-position:-30% 0}}
 @media (prefers-reduced-motion:reduce){.galerie figure::after{display:none}}
 
+.entwurf .tw-b button i{display:inline;width:auto;height:auto;background:none;border-radius:0;margin:0;vertical-align:baseline;font-style:normal}
+@media (max-width:899px){.entwurf .tw-b button i{display:none}}
 
 /* ===== 27.11 Galerie: Rand fuer Anheben/Schimmer, Lightbox-Hinweis ===== */
 .galerie{padding:16px 18px 46px!important;margin:0 -18px -30px!important}
@@ -796,6 +803,16 @@ html.has-korb .hdr .tel{font-size:0;gap:0;width:40px;padding:0;justify-content:c
 .galerie figure figcaption{position:absolute;left:12px;bottom:12px;z-index:2;padding:6px 12px;border-radius:999px;background:rgba(246,240,229,.92);color:var(--ink);font-size:13.5px;font-weight:800;letter-spacing:.01em;box-shadow:0 4px 14px rgba(0,0,0,.3);pointer-events:none;transition:transform .3s var(--ease)}
 @media (hover:hover){.galerie figure:hover figcaption{transform:translateY(-3px)}}
 
+/* ===== 27.11 Entwurfsleiste: Angebot App ===== */
+.ew-app{display:block;font-size:12px;font-weight:700;color:var(--lack2);margin-top:1px}
+.ew-kurz{display:none}
+@media (max-width:899px){.ew-app{font-size:11px;line-height:1.3;margin-top:2px}.ew-lang{display:none}.ew-kurz{display:inline}}
+@media (max-width:899px) and (max-height:700px){.ew-app{display:none}}
+@media (max-width:420px){.ew-app{font-size:10px;letter-spacing:-.01em;white-space:nowrap}}
+/* 01.12 Julia: Entwurf auf bestehende Adresse */
+.ew-adr{display:block;font-size:12px;font-weight:600;color:var(--ink);margin-top:1px}
+@media (max-width:899px){.ew-adr{font-size:11px;line-height:1.3;margin-top:2px}}
+@media (max-width:420px){.ew-adr{font-size:10px;letter-spacing:-.01em}}
 
 /* ===== 27.11 Julia: erster Bildschirm am Handy kompakter, Teller groesser ===== */
 @media (max-width:899px){
@@ -1291,7 +1308,7 @@ html:not(.t-alt) .tw-logo2{display:block;order:2;height:26px;width:auto;border-r
 .t-maus{display:none}
 @media (hover:hover) and (pointer:fine){.t-touch{display:none}.t-maus{display:inline}}
 </style>
-<script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
+<style id="jr-link-css">[data-jr]{cursor:pointer;pointer-events:auto!important}.jr-link{color:inherit;font:inherit;text-decoration:none;cursor:pointer}.jr-link:hover,.jr-link:focus-visible{text-decoration:underline;text-underline-offset:2px}</style><script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
 <script>/* Bloecke: feste Fassung (27.11 Julia) */(function(){var h=document.documentElement;h.setAttribute("data-theke","fotos");h.setAttribute("data-stuehle","an");h.setAttribute("data-sterne","ast");h.setAttribute("data-schild","schild")})();</script>
 <style>/* volle Zeile auch am Telefon 02-12 */.ew-lang{display:inline!important}.ew-kurz{display:none!important}</style><style>/* 06.12 Julia: Faktur 1 (Putz) unter der Farbe von «Die Karte zum Blättern» und «Sushi oder Momo» */
@@ -1316,6 +1333,8 @@ footer.ft{position:relative}
 <style id="jr-fuss-css">/* 06.12 Julia: Fusszeile mit Link zu uns statt Entwurf-Leiste */.jr-fuss a{color:inherit!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:2px!important;border:0!important;background:none!important;box-shadow:none!important}.jr-fuss a{white-space:nowrap}.jr-fuss a:hover{opacity:.75}.jr-fuss-z{display:block;width:100%;flex-basis:100%;text-align:center;font-size:13px;line-height:1.5;padding:10px 16px 12px}</style></head>
 <body>
 
+<div class="entwurf" id="entwurf" role="note" data-jr onclick="if(!event.target.closest('a'))window.open('https://webstudio-mirku.ch/','_blank','noopener')"><i aria-hidden="true"></i><b>Website-Entwurf von <a class="jr-link" href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b> · nur zur Ansicht&nbsp;– einige Links und Funktionen sind noch nicht aktiv.<span class="ew-app"><span class="ew-lang">Auf Wunsch überarbeiten wir auch Ihre App – teilweise oder komplett. Sagen Sie uns Bescheid, der Entwurf ist kostenlos.</span><span class="ew-kurz">Ihre App überarbeiten wir gern – teilweise oder komplett, Entwurf kostenlos.</span></span><span class="ew-adr"><span class="ew-lang">Gefällt Ihnen der Entwurf? Haben Sie schon eine Website, setzen wir ihn auf Wunsch auf Ihre bestehende Adresse – der Link bleibt gleich, nur das Aussehen ändert sich.</span><span class="ew-kurz">Gefällt er Ihnen? Auf Wunsch setzen wir ihn auf Ihre bestehende Adresse – der Link bleibt, nur das Aussehen ändert sich.</span></span></div>
+<script>(function(){var b=document.getElementById("entwurf"),h=b.offsetHeight+"px",r=document.documentElement;r.style.setProperty("--bar",h);r.style.setProperty("--bar0",h);})();</script>
 
 <header class="hdr" id="hdr">
   <div class="wrap">
@@ -1692,7 +1711,7 @@ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ================= Entwurfs-Hinweis: weg bei der ersten Bewegung ================= */
 (function(){ const bar=$("#entwurf"), html=document.documentElement;
-  const size=()=>{ const h=bar?bar.offsetHeight:0; html.style.setProperty("--bar0",h+"px"); if(!html.classList.contains("bar-off")) html.style.setProperty("--bar",h+"px"); };
+  const size=()=>{ const h=bar.offsetHeight; html.style.setProperty("--bar0",h+"px"); if(!html.classList.contains("bar-off")) html.style.setProperty("--bar",h+"px"); };
   size(); addEventListener("resize",size);
   const flip=fn=>{ const hi=document.querySelector("#hero .hero-in"), tx=hi&&hi.querySelector(".htext"), pl=hi&&hi.querySelector(".plate"), ro=pl&&pl.querySelector(".rot");
       if(!ro||scrollY>innerHeight||matchMedia("(prefers-reduced-motion:reduce)").matches){ fn(); return; }
