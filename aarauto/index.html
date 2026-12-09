@@ -666,6 +666,12 @@ main{background:var(--nacht)}
   .hero.hero-text .text{padding:22px 0 30px}
 }
 
+/* 24.11 Plaschke «Entwurf» über der Kopfzeile (Regel 22) */
+.mk-hinweis{position:relative;z-index:60;display:block;background:#1C1E21;color:#F2F1EE;border-bottom:1px solid #2A2D31;font-family:'Hanken Grotesk',system-ui,sans-serif;font-weight:500;font-size:13px;line-height:1.4;text-align:center;padding:7px 16px;max-height:90px;overflow:hidden;transition:max-height .5s cubic-bezier(.2,.7,.2,1),padding .5s cubic-bezier(.2,.7,.2,1),opacity .35s}
+.mk-hinweis i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--orange,#9B1B2A);margin-right:8px;vertical-align:1px}
+.mk-hinweis.weg{max-height:0;padding-top:0;padding-bottom:0;opacity:0;border-bottom-width:0}
+@media (max-width:600px){.mk-hinweis{font-size:11px;line-height:1.35;padding:6px 10px;letter-spacing:0}}
+@media (prefers-reduced-motion:reduce){.mk-hinweis{transition:none}}
 
 
 /* 24.11 Abstände enger (Julia: Blöcke zu weit auseinander) */
@@ -989,6 +995,8 @@ html body #bewertungen .haken{row-gap:22px}
 .occ.f-offen{z-index:300}
 @media (hover:hover) and (pointer:fine){.rollt .autos{pointer-events:none}}
 
+/* Hinweis-Leiste: Satz zur bestehenden Adresse (01.12) */
+@media (max-width:600px){.mk-hinweis{font-size:12px;line-height:1.35;padding:6px 10px;max-height:170px}.mk-lang{display:block;margin-top:3px}}
 /* 04.12: Jalousie über dem ersten Block – wie Kalvaro: Scrollen hebt nur sie, die Seite steht, danach läuft die Seite normal */
 .start-vorhang{position:absolute;left:0;right:0;top:0;height:min(100%,calc(100svh - var(--mkh,0px)));z-index:30;pointer-events:auto;
   background:
@@ -1023,6 +1031,7 @@ html body #bewertungen .haken{row-gap:22px}
 <style id="ganz-06-12">@media (min-width:1021px) and (hover:hover) and (pointer:fine){.erst-neu .vb3-wrap{padding-bottom:calc(3.4svh + 10px)}}</style>
 <style id="jr-fuss-css">/* 06.12 Julia: Fusszeile mit Link zu uns statt Entwurf-Leiste */.jr-fuss a{color:inherit!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:2px!important;border:0!important;background:none!important;box-shadow:none!important}.jr-fuss a{white-space:nowrap}.jr-fuss a:hover{opacity:.75}.jr-fuss-z{display:block;width:100%;flex-basis:100%;text-align:center;font-size:13px;line-height:1.5;padding:10px 16px 12px}</style></head>
 <body>
+<div class="mk-hinweis" id="mk-hinweis" role="note" lang="de" data-jr onclick="if(!event.target.closest('a'))window.open('https://webstudio-mirku.ch/','_blank','noopener')"><i aria-hidden="true"></i>Website-Entwurf von <a class="jr-link" href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · nur zur Ansicht – einige Links und Funktionen sind noch nicht aktiv. <span class="mk-lang">Gefällt Ihnen der Entwurf? Haben Sie schon eine Website, setzen wir ihn auf Wunsch auf Ihre bestehende Adresse – der Link bleibt gleich, nur das Aussehen ändert sich.</span></div>
 <script>document.documentElement.classList.replace('no-js','js');document.documentElement.classList.add('erst-neu');window.NU=true;document.documentElement.classList.add('nu');document.documentElement.classList.add('va-3');</script>
 
 <header class="kopf">
