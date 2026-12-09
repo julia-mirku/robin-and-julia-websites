@@ -39,6 +39,11 @@ h2.t em{font-style:italic;font-weight:400;color:var(--lack)}
 .lead{font-size:clamp(15.5px,1.2vw,17.5px);color:var(--tinte-2);max-width:56ch}
 .script{font-family:"Mrs Saint Delafield";font-weight:400}
 
+/* ---------- Plashka «Entwurf» (Regel 22) ---------- */
+.mk-hinweis{position:fixed;top:0;left:0;right:0;z-index:90;background:linear-gradient(90deg,#0F1C16,#1D3328 50%,#0F1C16);color:var(--gold-3);
+  font:400 12.5px/1.45 "Josefin Sans";letter-spacing:.06em;text-align:center;padding:7px 16px;transition:transform .55s var(--ease),opacity .55s}
+.mk-hinweis b{font-weight:600;color:var(--gold-2)}
+html.nb-off .mk-hinweis{transform:translateY(-100%);opacity:0;pointer-events:none}
 
 /* ---------- Kopf ---------- */
 .top{position:fixed;left:0;right:0;top:var(--nb);z-index:80;height:var(--hdr);display:flex;align-items:center;transition:top .55s var(--ease),background .4s,box-shadow .4s,backdrop-filter .4s}
@@ -151,6 +156,7 @@ html.nb-off .top{top:0}
   .hero.b .portal{border-radius:12px}
 }
 @media (max-width:600px){
+  .mk-hinweis{font-size:10.5px;letter-spacing:.02em;padding:6px 10px}
   .mark{font-size:14px;letter-spacing:.3em}
   .top .wrap{gap:10px}
   .top .lang{display:none}
@@ -758,7 +764,7 @@ html .hero.b .bgwall:after{background:linear-gradient(90deg,rgba(15,28,22,.93) 0
 @media (max-width:900px){html .hero.b .bgwall{bottom:auto;height:400px}html .hero.b .bgwall img{object-position:68% 60%}html[data-bg="2"] .hero.b .bgwall img{object-position:74% 62%}
  html .hero.b .bgwall:after{background:linear-gradient(180deg,rgba(15,28,22,.55) 0,rgba(15,28,22,.38) 45%,rgba(15,28,22,.6) 70%,#0F1C16 100%)!important}}
 </style>
-
+<style id="jr-link-css">[data-jr]{cursor:pointer;pointer-events:auto!important}.jr-link{color:inherit;font:inherit;text-decoration:none;cursor:pointer}.jr-link:hover,.jr-link:focus-visible{text-decoration:underline;text-underline-offset:2px}</style>
 <style id="runde-25-11">
 /* Menü Telefon: über der Kopfzeile, deckend, Nummern gleich breit, DE/EN sichtbar */
 .sheet{z-index:95;background:#0F1C16}
@@ -1071,10 +1077,14 @@ html[data-drip="e"] .drips svg.shim .dr{fill:url(#lackGlG2)!important}
 @keyframes shimG{0%,100%{opacity:0}50%{opacity:.55}}
 @media (prefers-reduced-motion:reduce){.drips svg.shim{display:none}}
 .drips.reset .band,.drips.reset .dr{transition:none!important;transform:scaleY(0)!important}
+/* 01.12 Hinweis: Umzug auf die bestehende Adresse */
+.mk-hinweis .mk-adr{display:block;margin-top:2px}
+.mk-hinweis .mk-kurz{display:none}
+@media (max-width:600px){.mk-hinweis .mk-lang{display:none}.mk-hinweis .mk-kurz{display:block;margin-top:2px}.mk-hinweis .mk-adr:not(.mk-lang):not(.mk-kurz){display:block;margin-top:2px}}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
-
+<style>/* volle Zeile auch am Telefon 02-12 */.mk-hinweis .mk-adr.mk-lang{display:block!important}.mk-hinweis .mk-adr.mk-kurz{display:none!important}</style><style id="bar-font">/* 04.12: Leiste in der Schrift der Seite */html body .mk-hinweis:not(#zz){font-family:"Libre Franklin",system-ui,sans-serif}</style>
 <style id="fakt1">
 /* 06.12 Umschalter Textur: jetzt / Faktur 1 / Faktur 1 · 0.5 */
 html.tex-on[data-ft="1"] .grain:before,html.tex-on[data-ft="05"] .grain:before{display:block;opacity:1;background-image:url(img/fakt1_icon.webp);background-size:640px 640px;background-repeat:repeat;background-position:0 var(--f1y,0px)}
@@ -1094,6 +1104,7 @@ html.tex-on[data-ft="05"] .grain:before{opacity:.5}
 
 <style id="jr-fuss-css">/* 06.12 Julia: Fusszeile mit Link zu uns statt Entwurf-Leiste */.jr-fuss a{color:inherit!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:2px!important;border:0!important;background:none!important;box-shadow:none!important}.jr-fuss a{white-space:nowrap}.jr-fuss a:hover{opacity:.75}.jr-fuss-z{display:block;width:100%;flex-basis:100%;text-align:center;font-size:13px;line-height:1.5;padding:10px 16px 12px}</style></head>
 <body>
+<div class="mk-hinweis" id="mkHinweis" data-en="Website draft by Julia &amp; Robin Mirku · preview only. <span class=&quot;mk-adr&quot;>Like this draft? If you already have a website, we can put it on your existing address – the link stays the same, only the look changes.</span>" data-jr onclick="if(!event.target.closest('a'))window.open('https://webstudio-mirku.ch/','_blank','noopener')">Website-Entwurf von <a class="jr-link" href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · nur zur Ansicht. <span class="mk-adr mk-lang">Gefällt Ihnen der Entwurf? Haben Sie schon eine Website, setzen wir ihn auf Wunsch auf Ihre bestehende Adresse – der Link bleibt gleich, nur das Aussehen ändert sich.</span><span class="mk-adr mk-kurz">Gefällt er Ihnen? Auf Wunsch setzen wir ihn auf Ihre bestehende Adresse – der Link bleibt, nur das Aussehen ändert sich.</span></div>
 
 <header class="top" id="top">
   <div class="wrap">
@@ -1505,6 +1516,9 @@ html.tex-on[data-ft="05"] .grain:before{opacity:.5}
 (()=>{
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const H=document.documentElement;
+/* Regel 22: Hinweis-Band misst sich, verschwindet beim ersten Scroll */
+(()=>{const b=$('#mkHinweis');const setH=()=>{if(!H.classList.contains('nb-off'))H.style.setProperty('--nb',b.offsetHeight+'px')};setH();addEventListener('resize',setH);if(window.ResizeObserver)new ResizeObserver(setH).observe(b);
+ const off=()=>{if(scrollY>8){H.classList.add('nb-off');removeEventListener('scroll',off)}};addEventListener('scroll',off,{passive:true});off()})();
 const top=$('#top');const onS=()=>top.classList.toggle('scrolled',scrollY>30);addEventListener('scroll',onS,{passive:true});onS();
 /* Menü Telefon */
 const sh=$('#sheet');$('#burger').onclick=()=>{sh.classList.add('open');sh.setAttribute('aria-hidden','false')};
