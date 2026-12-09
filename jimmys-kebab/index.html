@@ -39,8 +39,9 @@ h2{font-size:clamp(28px,3.2vw,42px);line-height:1.1}
 .kick{font:600 13px/1.2 var(--ff);letter-spacing:.16em;text-transform:uppercase;color:var(--eiche)}
 .nb{white-space:nowrap}
 
-/* Kopf */
+/* Kopf + Entwurf-Hinweis */
 .oben{position:fixed;top:0;left:0;right:0;z-index:50;transition:transform .5s cubic-bezier(.22,.7,.2,1);will-change:transform}
+.mk-hinweis{background:#1b1c1e;color:#cfc9bd;font:500 13px/1.35 var(--ff);text-align:center;padding:7px 16px;border-bottom:1px solid #34363a}
 .kopf{height:var(--kopf);background:rgba(30,31,34,.94);border-bottom:1px solid #3a3c40}
 .kopf .wrap{height:100%;display:flex;align-items:center;gap:28px}
 .marke{display:flex;align-items:baseline;gap:9px;text-decoration:none}
@@ -570,15 +571,18 @@ html.st-js[data-stil="3"] .tafel.st-auf:not(.st-da),html.st-js[data-stil="3"] .f
   html[data-stil="3"] #stimmen .rv{box-shadow:6px 6px 0 #17120d}
 }
 /* HINWEIS_ADRESSE (Juli 01.12) */
+.mk-hinweis .hw-kurz{display:none}
+@media (max-width:760px){.mk-hinweis .hw-lang{display:none}.mk-hinweis .hw-kurz{display:inline}}
 @media (prefers-reduced-motion:reduce){html.st-js .st-auf{opacity:1!important;transform:none!important;transition:none!important}}
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
-<style id="jr-fuss-css">/* 06.12 Julia: Fusszeile mit Link zu uns statt Entwurf-Leiste */.jr-fuss a{color:inherit!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:2px!important;border:0!important;background:none!important;box-shadow:none!important}.jr-fuss a{white-space:nowrap}.jr-fuss a:hover{opacity:.75}.jr-fuss-z{display:block;width:100%;flex-basis:100%;text-align:center;font-size:13px;line-height:1.5;padding:10px 16px 12px}</style></head>
+<style>/* volle Zeile auch am Telefon 02-12 */.mk-hinweis .hw-lang{display:inline!important}.mk-hinweis .hw-kurz{display:none!important}</style><style id="jr-fuss-css">/* 06.12 Julia: Fusszeile mit Link zu uns statt Entwurf-Leiste */.jr-fuss a{color:inherit!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:2px!important;border:0!important;background:none!important;box-shadow:none!important}.jr-fuss a{white-space:nowrap}.jr-fuss a:hover{opacity:.75}.jr-fuss-z{display:block;width:100%;flex-basis:100%;text-align:center;font-size:13px;line-height:1.5;padding:10px 16px 12px}</style></head>
 <body>
 <div class="oben" id="oben">
+  <div class="mk-hinweis" id="hinweis">Website-Entwurf von Julia &amp; Robin Mirku · nur zur Ansicht – einige Links und Funktionen sind noch nicht aktiv. <span class="hw-lang">Gefällt Ihnen der Entwurf? Haben Sie schon eine Website, setzen wir ihn auf Wunsch auf Ihre bestehende Adresse – der Link bleibt gleich, nur das Aussehen ändert sich.</span><span class="hw-kurz">Gefällt er Ihnen? Auf Wunsch setzen wir ihn auf Ihre bestehende Adresse – der Link bleibt, nur das Aussehen ändert sich.</span></div>
   <header class="kopf">
     <div class="wrap">
       <a class="marke" href="#top" aria-label="JIMMYS Kebab &amp; Co – nach oben"><b>JIMMYS</b><span>Kebab &amp; Co</span></a>
@@ -781,11 +785,11 @@ var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){ret
 
 /* Kopf: Hinweis gleitet beim ersten Scrollen weg, Kopf gleitet beim Runterscrollen weg */
 var oben=$('#oben'), hinweis=$('#hinweis'), letzte=0, hinweisWeg=false, versteckt=false;
-function hoehe(){return hinweis?hinweis.offsetHeight:0}
-function hinweisVar(){document.documentElement.style.setProperty('--hinweis',(hinweis?hinweis.offsetHeight:0)+'px')}
+function hoehe(){return hinweis.offsetHeight}
+function hinweisVar(){document.documentElement.style.setProperty('--hinweis',hinweis.offsetHeight+'px')}
 hinweisVar(); window.addEventListener('resize',hinweisVar);
 var MASS={h:0,k:0,tr:''};
-function messen(){MASS.h=hinweis?hinweis.offsetHeight:0;MASS.k=oben.offsetHeight-MASS.h}
+function messen(){MASS.h=hinweis.offsetHeight;MASS.k=oben.offsetHeight-MASS.h}
 messen(); window.addEventListener('resize',function(){messen();MASS.tr=''});
 function setzen(){
   var y=window.scrollY||0;
