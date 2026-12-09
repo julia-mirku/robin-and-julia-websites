@@ -46,6 +46,10 @@ h2{font-size:clamp(34px,4.4vw,62px);font-weight:850}
 }
 .btn:active{transform:scale(.97)}
 
+/* ===== Entwurf-Hinweis (Regel 22) ===== */
+.entwurf{position:fixed;inset:0 0 auto 0;z-index:70;background:var(--cellar);color:rgba(251,245,232,.86);font-size:12.5px;line-height:1.4;text-align:center;padding:6px 16px;transition:transform .45s var(--ease)}
+.entwurf b{color:var(--gold2);font-weight:700}
+html.bar-off .entwurf{transform:translateY(-102%)}
 
 /* ===== Header ===== */
 .hdr{position:fixed;left:0;right:0;top:var(--bar);z-index:60;height:var(--hdr);transition:top .45s var(--ease),background-color .35s,box-shadow .35s;color:var(--milk)}
@@ -413,6 +417,8 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:url(img/putz
 .hdr.solid{background:rgba(251,245,232,.95);color:var(--ink);box-shadow:0 8px 24px rgba(74,46,22,.12)}
 .hdr.solid .brand span{color:var(--red)}
 @media (hover:hover){.hdr.solid .nav a:hover{background:rgba(227,167,47,.18);color:var(--rind2)}}
+.entwurf{background:#efe4cc;color:var(--ink)}
+.entwurf b{color:var(--rind2)}
 .hero-bar{background:rgba(251,245,232,.94);color:var(--ink);border-top:0}
 @media (hover:hover){.hero-bar a:hover{color:var(--red)}}
 .weg:after{background:linear-gradient(180deg,rgba(251,245,232,1) 0,rgba(251,245,232,0) 22%,rgba(20,16,11,0) 42%,rgba(20,16,11,.8) 100%)}
@@ -550,6 +556,10 @@ body:before{position:absolute!important;inset:0!important;z-index:-1;background:
 /* Telefon quer: Entwurf-Leiste und Kopf kompakter */
 @media (orientation:landscape) and (max-height:500px){.entwurf{font-size:11px!important;padding:3px 12px!important;line-height:1.25!important}:root{--hdr:52px}}
 /* Юля 26.11 (Links): Leiste behält ihre bisherige Höhe, damit nichts darunter verrutscht */
+@media (max-width:354.98px){.entwurf{min-height:64.5px;padding-top:14.75px!important}}
+@media (min-width:357px) and (max-width:653.98px){.entwurf{min-height:47px;padding-top:14.75px!important}}
+@media (orientation:landscape) and (max-height:500px){.entwurf{min-height:0;padding-top:3px!important}}
+@media (orientation:landscape) and (max-height:500px) and (max-width:570.98px){.entwurf{min-height:33.5px;padding-top:9.875px!important}}
 @media (orientation:landscape) and (max-height:500px){.mbub{left:auto!important;right:14px!important;max-width:44%}}
 /*RUNDE-E-END*/
 /*RUNDE-F 25.11 – Endprüfung*/
@@ -616,13 +626,15 @@ body:before{position:absolute!important;inset:0!important;z-index:-1;background:
 @media (hover:none) and (pointer:coarse) and (max-width:1100px){.arr{display:none!important}.rail-wrap{padding:0!important}.dots{display:flex!important}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.h-line{opacity:1;transform:none}}
 </style>
-<style>/* Юля 26.11: «я про полосу с адресом и телефоном над блоком сыров» – Leiste weg; Höhe bleibt, Foto geht weich in den Hintergrund über (nichts verschiebt sich) */
+<style id="jr-link-css">[data-jr]{cursor:pointer;pointer-events:auto!important}.jr-link{color:inherit;font:inherit;text-decoration:none;cursor:pointer}.jr-link:hover,.jr-link:focus-visible{text-decoration:underline;text-underline-offset:2px}</style><style>/* Юля 26.11: «я про полосу с адресом и телефоном над блоком сыров» – Leiste weg; Höhe bleibt, Foto geht weich in den Hintergrund über (nichts verschiebt sich) */
 .hero-bar>.wrap{visibility:hidden}.hero-bar:before{display:none!important}.hero-bar .ftex{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 92%);mask-image:linear-gradient(180deg,transparent 0,#000 92%)}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
 <style id="jr-fuss-css">/* 06.12 Julia: Fusszeile mit Link zu uns statt Entwurf-Leiste */.jr-fuss a{color:inherit!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:2px!important;border:0!important;background:none!important;box-shadow:none!important}.jr-fuss a{white-space:nowrap}.jr-fuss a:hover{opacity:.75}.jr-fuss-z{display:block;width:100%;flex-basis:100%;text-align:center;font-size:13px;line-height:1.5;padding:10px 16px 12px}</style></head>
 <body>
+<div class="entwurf" id="entwurf" data-jr onclick="if(!event.target.closest('a'))window.open('https://webstudio-mirku.ch/','_blank','noopener')"><b>Website-Entwurf von <a class="jr-link" href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b> · nur zur Ansicht.</div>
+<script>(function(){var b=document.getElementById("entwurf");if(b)document.documentElement.style.setProperty("--bar",b.offsetHeight+"px")})();</script>
 
 <header class="hdr" id="hdr">
   <div class="wrap">
@@ -809,8 +821,8 @@ QA('img').forEach(i=>{ const h=()=>{i.style.visibility='hidden'; const w=i.close
 
 /* --- Entwurf-Leiste (Regel 22) --- */
 const bar=Q('#entwurf'), hdr=Q('#hdr');
-const size=()=>{const h=bar?bar.offsetHeight:0; html.style.setProperty('--bar0',h+'px'); if(!html.classList.contains('bar-off')) html.style.setProperty('--bar',h+'px');};
-size(); addEventListener('resize',size); addEventListener('load',size); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(size); if(window.ResizeObserver&&bar) new ResizeObserver(size).observe(bar);
+const size=()=>{const h=bar.offsetHeight; html.style.setProperty('--bar0',h+'px'); if(!html.classList.contains('bar-off')) html.style.setProperty('--bar',h+'px');};
+size(); addEventListener('resize',size); addEventListener('load',size); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(size); if(window.ResizeObserver) new ResizeObserver(size).observe(bar);
 const barOff=()=>{ if(html.classList.contains('bar-off')) return; html.classList.add('bar-off'); html.style.setProperty('--bar','0px'); };
 const onScroll=()=>{ const y=scrollY; if(y>8) barOff(); hdr.classList.toggle('solid', y>innerHeight*.6); };
 addEventListener('scroll',onScroll,{passive:true}); onScroll();
