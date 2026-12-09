@@ -48,6 +48,7 @@ h2{font-size:clamp(34px,4.4vw,62px);font-weight:850}
 
 /* ===== Entwurf-Hinweis (Regel 22) ===== */
 .entwurf{position:fixed;inset:0 0 auto 0;z-index:70;background:var(--cellar);color:rgba(251,245,232,.86);font-size:12.5px;line-height:1.4;text-align:center;padding:6px 16px;transition:transform .45s var(--ease)}
+.entwurf b{color:var(--gold2);font-weight:700}
 html.bar-off .entwurf{transform:translateY(-102%)}
 
 /* ===== Header ===== */
@@ -417,6 +418,7 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:url(img/putz
 .hdr.solid .brand span{color:var(--red)}
 @media (hover:hover){.hdr.solid .nav a:hover{background:rgba(227,167,47,.18);color:var(--rind2)}}
 .entwurf{background:#efe4cc;color:var(--ink)}
+.entwurf b{color:var(--rind2)}
 .hero-bar{background:rgba(251,245,232,.94);color:var(--ink);border-top:0}
 @media (hover:hover){.hero-bar a:hover{color:var(--red)}}
 .weg:after{background:linear-gradient(180deg,rgba(251,245,232,1) 0,rgba(251,245,232,0) 22%,rgba(20,16,11,0) 42%,rgba(20,16,11,.8) 100%)}
@@ -638,7 +640,7 @@ body:before{position:absolute!important;inset:0!important;z-index:-1;background:
 /* Юля 28.11: Rohmilch-Käse ganz im Bild, Raclette-Teller mittig (nur diese zwei) */
 #kpic img[src*="rohmilch2_k"]{object-position:50% 58%!important}#kpic img[src*="raclette3_k"]{object-position:50% 50%!important}
 </style>
-<style>/* Юля 26.11: «я про полосу с адресом и телефоном над блоком сыров» – Leiste weg; Höhe bleibt, Foto geht weich in den Hintergrund über (nichts verschiebt sich) */
+<style id="jr-link-css">[data-jr]{cursor:pointer;pointer-events:auto!important}.jr-link{color:inherit;font:inherit;text-decoration:none;cursor:pointer}.jr-link:hover,.jr-link:focus-visible{text-decoration:underline;text-underline-offset:2px}</style><style>/* Юля 26.11: «я про полосу с адресом и телефоном над блоком сыров» – Leiste weg; Höhe bleibt, Foto geht weich in den Hintergrund über (nichts verschiebt sich) */
 .hero-bar>.wrap{visibility:hidden}.hero-bar:before{display:none!important}.hero-bar .ftex{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 92%);mask-image:linear-gradient(180deg,transparent 0,#000 92%)}
 </style>
 <script>document.documentElement.classList.add('kh')/* Юля 01.12: «светлый фон первым, а темный фон вторым» */</script>
@@ -692,6 +694,7 @@ html:not(.kh) .krinde{display:block}
 .harp{touch-action:pan-y!important}
 </style>
 <style>/* Юля 01.12: «если сайт вам понравился, мы можем перенести его при желании на ваш же адрес … заменится только вид» */
+.entwurf .ew-s{display:none}
 /* Юля 01.12: «Попробуйте, чтобы на телефоне полная влезла» – volle Fassung auch am Telefon, 12px, ohne Leerraum oben */
 @media (max-width:653.98px){.entwurf{font-size:12px!important;line-height:1.3!important;padding:7px 8px!important;min-height:0!important}}
 </style>
@@ -699,7 +702,7 @@ html:not(.kh) .krinde{display:block}
 <script defer src="/shared/umami-events.js"></script>
 <style id="jr-fuss-css">/* 06.12 Julia: Fusszeile mit Link zu uns statt Entwurf-Leiste */.jr-fuss a{color:inherit!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:2px!important;border:0!important;background:none!important;box-shadow:none!important}.jr-fuss a{white-space:nowrap}.jr-fuss a:hover{opacity:.75}.jr-fuss-z{display:block;width:100%;flex-basis:100%;text-align:center;font-size:13px;line-height:1.5;padding:10px 16px 12px}</style></head>
 <body>
-<div class="entwurf" id="entwurf"></div>
+<div class="entwurf" id="entwurf" data-jr onclick="if(!event.target.closest('a'))window.open('https://webstudio-mirku.ch/','_blank','noopener')"><b>Website-Entwurf von <a class="jr-link" href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b> · nur zur Ansicht. <span class="ew-l">Gefällt Ihnen der Entwurf? Haben Sie schon eine Website, setzen wir ihn auf Wunsch auf Ihre bestehende Adresse – der Link bleibt gleich, nur das Aussehen ändert sich.</span><span class="ew-s">Gefällt er Ihnen? Auf Wunsch setzen wir ihn auf Ihre bestehende Adresse – der Link bleibt, nur das Aussehen ändert sich.</span></div>
 <script>(function(){var b=document.getElementById("entwurf");if(b)document.documentElement.style.setProperty("--bar",b.offsetHeight+"px")})();</script>
 
 <header class="hdr" id="hdr">
