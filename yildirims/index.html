@@ -59,6 +59,12 @@ html[lang="de"] .l[data-l="en"],html[lang="en"] .l[data-l="de"]{visibility:hidde
 @media (max-width:620px){.tiles{height:48px;background-size:48px 48px}.tiles.two{height:96px}}
 
 /* ---------- Kopfleiste ---------- */
+/* Regel 22: Hinweis «Entwurf» über der Kopfzeile. Liegt im Seitenfluss, rollt beim ersten Scrollen mit weg und wird danach entfernt (ohne Sprung). */
+.hinweis{background:repeating-linear-gradient(91deg,rgba(110,70,30,.05) 0 1px,rgba(110,70,30,0) 1px 6px),#E6CB9B;color:var(--soot);font-size:12.5px;font-weight:600;line-height:1.35;letter-spacing:.01em;text-align:center;padding:7px 16px;border-bottom:1px solid rgba(42,29,23,.6)}
+.hinweis p{margin:0 auto;max-width:1120px;text-wrap:balance}
+@media (max-width:620px){.hinweis p.hw-l{font-size:12px;margin-top:3px}}
+@media (max-width:620px){.hinweis{font-size:11.5px;padding:6px 12px}}
+@media (max-width:380px){.hinweis{font-size:11px;padding:6px 10px;letter-spacing:0}}
 .top{position:sticky;top:0;z-index:40;background:#1F1612;border-bottom:1px solid rgba(184,137,59,.55)}
 .top .wrap{display:flex;align-items:center;gap:14px;height:58px}
 .brand{display:flex;align-items:center;text-decoration:none;margin-right:auto;min-width:0;border-radius:6px}
@@ -636,6 +642,8 @@ html.neu .chili{display:inline-flex}
 <mask id="logo-m" maskUnits="userSpaceOnUse" x="0" y="0" width="1020" height="700" style="mask-type:alpha"><use href="#logo-g"/></mask>
 <g id="logo-g"><use href="#logo-w"/></g>
 </defs></svg>
+<div class="hinweis" id="hinweis" role="note"><p data-i18n="hinweis">Website-Entwurf von Julia &amp; Robin Mirku · nur zur Ansicht – einige Links und Funktionen sind noch nicht aktiv.</p><p class="hw-l" data-i18n="hinweis2">Gefällt Ihnen der Entwurf? Haben Sie schon eine Website, setzen wir ihn auf Wunsch auf Ihre bestehende Adresse – der Link bleibt gleich, nur das Aussehen ändert sich.</p></div>
+<script>document.documentElement.style.setProperty('--nh',document.getElementById('hinweis').offsetHeight+'px')</script>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#start" aria-label="Yildirim’s SnackHouse"><svg viewBox="30 300 965 390" aria-hidden="true" focusable="false"><use href="#logo-w"/></svg></a>
@@ -902,7 +910,7 @@ Grosse Empfehlung!</blockquote><button type="button" class="mehr2" hidden><span 
   var T = {
     de:{hello:"Spitalgasse 1 · Langenthal",claim:"Döner im knusprigen Brot – <em>draussen am Bach.</em>",
       n1:"Karte",n2:"Zeiten",n3:"Gäste",n4:"Anfahrt",navAria:"Seite",
-      hqsrc:"Google-Bewertung",route:"Route",route2:"Route planen",reviews:"1 592 Bewertungen",warm1:"Knusprig",warm:"so loben es die Gäste",enjoy:"En Guete!",e4:"Was Gäste sagen",tt:"Gäste im Wortlaut:",
+      hqsrc:"Google-Bewertung",route:"Route",route2:"Route planen",reviews:"1 592 Bewertungen",warm1:"Knusprig",warm:"so loben es die Gäste",enjoy:"En Guete!",hinweis:"Website-Entwurf von Julia & Robin Mirku · nur zur Ansicht – einige Links und Funktionen sind noch nicht aktiv.",hinweis2:"Gefällt Ihnen der Entwurf? Haben Sie schon eine Website, setzen wir ihn auf Wunsch auf Ihre bestehende Adresse – der Link bleibt gleich, nur das Aussehen ändert sich.",e4:"Was Gäste sagen",tt:"Gäste im Wortlaut:",
       valt:"Frisches, knuspriges Brot, gefüllt mit Döner",
       e1:"Unsere Spezialitäten",h2a:"Dafür kommen unsere Gäste",
       c1h:"Knuspriges Brot",c1p:"Aussen knusprig, innen weich – das loben unsere Gäste immer wieder.",c1m:"Döner im Brot",
@@ -924,7 +932,7 @@ Grosse Empfehlung!</blockquote><button type="button" class="mehr2" hidden><span 
       brk:"Pause",allday:"Durchgehend offen",lang:"Sprache",daysAria:"Wochentage"},
     en:{hello:"Spitalgasse 1 · Langenthal",claim:"Döner in crispy bread – <em>outside by the stream.</em>",
       n1:"Menu",n2:"Hours",n3:"Reviews",n4:"Find us",navAria:"Page",
-      hqsrc:"Google review",route:"Route",route2:"Get directions",reviews:"1,592 reviews",warm1:"Crispy",warm:"as our guests say",enjoy:"Enjoy your meal!",e4:"What guests say",tt:"In guests’ own words:",
+      hqsrc:"Google review",route:"Route",route2:"Get directions",reviews:"1,592 reviews",warm1:"Crispy",warm:"as our guests say",enjoy:"Enjoy your meal!",hinweis:"Website draft by Julia & Robin Mirku · preview only – some links and features are not active yet.",hinweis2:"Like this draft? If you already have a website, we can put it on your existing address – the link stays the same, only the look changes.",e4:"What guests say",tt:"In guests’ own words:",
       valt:"Fresh, crispy bread filled with döner",
       e1:"Our specialities",h2a:"Why our guests come back",
       c1h:"Crispy bread",c1p:"Crisp outside, soft inside – our guests praise it again and again.",c1m:"Döner in bread",
