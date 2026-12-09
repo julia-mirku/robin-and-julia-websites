@@ -39,6 +39,8 @@ button{font:inherit;color:inherit}
 
 /* ---------- Kopf: Entwurfs-Leiste + Kopfzeile, gleiten sanft ---------- */
 .top{position:fixed;left:0;right:0;top:0;z-index:50;transform:translateY(0);transition:transform .5s var(--ease)}
+.bar{background:#120d0a;color:#E6D9BC;font-size:13px;line-height:1.45;text-align:center;padding:7px 16px;border-bottom:1px solid rgba(238,227,200,.12)}
+.bar b{font-weight:600}
 .head{display:flex;align-items:center;gap:18px;padding:14px clamp(18px,4vw,56px);
   background:color-mix(in srgb,var(--bg) 99%,transparent);
   border-bottom:1px solid var(--line);transition:background-color .6s var(--ease)}
@@ -256,6 +258,7 @@ footer .logo{font-size:22px;margin:0;color:var(--ink);font-weight:700}
 /* ---------- Telefon ---------- */
 @media (max-width:640px){
   body{font-size:16.5px}
+  .bar{font-size:12px;padding:6px 12px}
   .head{gap:10px;padding:10px 16px}
   .logo{font-size:22px}
   .logo small{font-size:9.5px}
@@ -290,6 +293,7 @@ footer .logo{font-size:22px;margin:0;color:var(--ink);font-weight:700}
 <body>
 
 <div class="top" id="top">
+  <div class="bar" id="bar"><b>Website-Entwurf von Julia &amp; Robin Mirku</b> · nur zur Ansicht – einige Links und Funktionen sind noch nicht aktiv. <span class="bar-lang">Gefällt Ihnen der Entwurf? Haben Sie schon eine Website, setzen wir ihn auf Wunsch auf Ihre bestehende Adresse – der Link bleibt gleich, nur das Aussehen ändert sich.</span></div>
   <header class="head">
     <a class="logo" href="#start" aria-label="EVA Kebab Pizza – nach oben">EVA<small>KEBAB · PIZZA</small></a>
     <nav class="nav" aria-label="Hauptnavigation">
@@ -511,7 +515,7 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelect
 /* ---------- Kopf gleitet sanft ---------- */
 const top=$('#top'), bar=$('#bar');
 let barH=0, topH=0, lastY=scrollY, hst='full';
-function measure(){barH=bar?bar.offsetHeight:0; topH=top.offsetHeight; document.documentElement.style.setProperty('--top-h',topH+'px');}
+function measure(){barH=bar.offsetHeight; topH=top.offsetHeight; document.documentElement.style.setProperty('--top-h',topH+'px');}
 measure(); addEventListener('resize',measure);
 function setTop(s){ if(s===hst) return; hst=s;
   top.style.transform = s==='full' ? 'translateY(0)' : s==='nobar' ? `translateY(${-barH}px)` : `translateY(${-topH-4}px)`; }
