@@ -5536,7 +5536,7 @@ document.addEventListener('click',function(e){
   function pg(){ return Math.max(1,items.length-per()+1); }
   /* fix 09.12: Pfeil links nie auf einer ganz sichtbaren Karte, Karte rückt um die Pfeilbreite nach rechts */
   function x0(){ return list.scrollLeft>2; }
-  var pl0=null; function off(){ if(pl0===null) pl0=parseFloat(getComputedStyle(list).scrollPaddingLeft)||0; if(innerWidth<901||getComputedStyle(bp).display==='none') return 0; var b=bp.getBoundingClientRect(), l=list.getBoundingClientRect(), pl=parseFloat(getComputedStyle(list).paddingLeft)||0; var need=Math.max(0,Math.ceil(b.right-(l.left+pl))+8); if(!need) return 0; var st=step(), cw=items[0].getBoundingClientRect().width, N=bn.getBoundingClientRect().left, R=l.right;
+  var pl0=null; function off(){ if(pl0===null) pl0=parseFloat(getComputedStyle(list).scrollPaddingLeft)||0; if(innerWidth<600||getComputedStyle(bp).display==='none') return 0; var b=bp.getBoundingClientRect(), l=list.getBoundingClientRect(), pl=parseFloat(getComputedStyle(list).paddingLeft)||0; var need=Math.max(0,Math.ceil(b.right-(l.left+pl))+8); if(!need) return 0; var st=step(), cw=items[0].getBoundingClientRect().width, N=bn.getBoundingClientRect().left, R=l.right;
     for(var o=need;o<need+st;o++){ var ok=true; for(var i=0;i<items.length;i++){ var x=l.left+pl+o+i*st, xr=x+cw; if(x>R) break; if(xr<=R+20&&xr>N-4){ ok=false; break; } } if(ok) return o; } return need; }
   function setOff(){ if(pl0===null) off(); list.style.scrollPaddingLeft=''; pl0=parseFloat(getComputedStyle(list).scrollPaddingLeft)||0; var o=off(); list.style.scrollPaddingLeft=o?(pl0+o)+'px':''; }
   function upd(){ q=false; var max=list.scrollWidth-list.clientWidth, x=list.scrollLeft+(x0()?off():0), p=max<=2?0:Math.min(pages-1,Math.round(x/step()));
@@ -6601,5 +6601,15 @@ var st=a1.getAttribute('style'),h=a1.innerHTML;a1.setAttribute('style',a2.getAtt
 var x=t1.innerHTML;t1.innerHTML=t2.innerHTML;t2.innerHTML=x;
 tm.classList.remove('open');row.classList.remove('open');},true);</script>
 <style id="fix-our-09-12">@media (min-width:901px) and (max-width:1199px){html body #kontakt .gf-n:not(#zz):not(#zy):not(#zx):not(#zw){white-space:normal}}@media (min-width:901px) and (max-width:1023px){html body #kontakt .gf-g label>span>i:not(#zz):not(#zy):not(#zx):not(#zw){display:block!important;margin:0!important}}@media (min-width:901px) and (max-width:999px){html body #kontakt .gform .gf-b:not(#zz):not(#zy):not(#zx):not(#zw){flex-wrap:wrap}html body #kontakt .gform .gf-b .gbtn:not(#zz):not(#zy):not(#zx):not(#zw){flex:1 1 100%}}</style>
+<style id="fix-our-09-12c">/* 09.12: Muster 600–900 – zwei ganze Karten passen zwischen die Pfeile, Pfeile nur auf angeschnittenen Karten */@media (min-width:600px) and (max-width:900px){html body .muster .mgrid.mband>li:not(#zz){flex:0 0 calc(50% - 51px)}}</style>
+<script id="fix-our-09-12b">/* 09.12: drei Texte nie über den Block hinaus – wenn zu breit, darf das letzte geschützte Leerzeichen umbrechen */
+(function(){var S='[data-t="ask_t"],[data-t="sv3t"],[data-t="kx_b3t"]';
+function blk(e){while(e&&getComputedStyle(e).display==='inline')e=e.parentElement;return e;}
+function over(e){var b=blk(e);if(!b)return false;var br=b.getBoundingClientRect(),cs=getComputedStyle(b),lim=br.right-parseFloat(cs.paddingRight)-parseFloat(cs.borderRightWidth)+1;var rg=document.createRange();rg.selectNodeContents(e);return [].some.call(rg.getClientRects(),function(r){return r.width&&r.right>lim;});}
+function fit(){[].forEach.call(document.querySelectorAll(S),function(e){if(!e.offsetParent||!over(e))return;var tw=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),n,ns=[];while(n=tw.nextNode())ns.push(n);for(var k=ns.length-1;k>=0&&over(e);k--){var d=ns[k].data,i=d.lastIndexOf(' ');while(i>=0&&over(e)){d=d.slice(0,i)+' '+d.slice(i+1);ns[k].data=d.replace(/ {2,}/g,' ');d=ns[k].data;i=d.lastIndexOf(' ');}}});}
+var t;function later(){clearTimeout(t);t=setTimeout(fit,120);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',later);else later();
+addEventListener('load',later);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);addEventListener('resize',later);
+var L=document.querySelector('.lang');if(L)L.addEventListener('click',function(){setTimeout(fit,200);});})();</script>
 </body>
 </html>

@@ -5937,5 +5937,14 @@ html body #ki-assistent .kx-tel:not(#zz):not(#zy){background:#fff!important;bord
 html body #extras .pcards.q-6 .pcard:not(#zz){height:100%;box-sizing:border-box}
 html body #extras .pcards.q-6 svg.q-i[viewBox="0 0 120 120"]:not(#zz){width:44px;height:44px}
 </style>
+<script id="fix-our-09-12b">/* 09.12: drei Texte nie über den Block hinaus – wenn zu breit, darf das letzte geschützte Leerzeichen umbrechen */
+(function(){var S='[data-t="ask_t"],[data-t="sv3t"],[data-t="kx_b3t"]';
+function blk(e){while(e&&getComputedStyle(e).display==='inline')e=e.parentElement;return e;}
+function over(e){var b=blk(e);if(!b)return false;var br=b.getBoundingClientRect(),cs=getComputedStyle(b),lim=br.right-parseFloat(cs.paddingRight)-parseFloat(cs.borderRightWidth)+1;var rg=document.createRange();rg.selectNodeContents(e);return [].some.call(rg.getClientRects(),function(r){return r.width&&r.right>lim;});}
+function fit(){[].forEach.call(document.querySelectorAll(S),function(e){if(!e.offsetParent||!over(e))return;var tw=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),n,ns=[];while(n=tw.nextNode())ns.push(n);for(var k=ns.length-1;k>=0&&over(e);k--){var d=ns[k].data,i=d.lastIndexOf(' ');while(i>=0&&over(e)){d=d.slice(0,i)+' '+d.slice(i+1);ns[k].data=d.replace(/ {2,}/g,' ');d=ns[k].data;i=d.lastIndexOf(' ');}}});}
+var t;function later(){clearTimeout(t);t=setTimeout(fit,120);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',later);else later();
+addEventListener('load',later);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);addEventListener('resize',later);
+var L=document.querySelector('.lang');if(L)L.addEventListener('click',function(){setTimeout(fit,200);});})();</script>
 </body>
 </html>
