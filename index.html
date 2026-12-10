@@ -5893,7 +5893,7 @@ function fix(el){ if(el.closest(SKIP)) return; var nodes=[],tw=document.createTr
   if(ovr(el)>Math.max(pre,1)){ ch.forEach(function(c){ c[0].data=c[1]; }); return; }
   ch.forEach(function(c){ if(!orig.has(c[0])){ orig.set(c[0],c[1]); touched.push(c[0]); } });
 }
-function undo(){ touched.forEach(function(n){ if(orig.has(n)&&n.isConnected) n.data=orig.get(n); }); touched=[]; orig=new WeakMap(); }
+function undo(){ touched.forEach(function(n){ if(orig.has(n)&&n.isConnected){ var o=orig.get(n),z=function(x){return x.replace(/[\s\u00a0]+/g,'')},s=n.data,x=n.nextSibling,rm=[]; while(x&&(x.nodeType===3||(x.nodeName==='BR'&&x.classList.contains('fx-br')))&&z(s)!==z(o)){ if(x.nodeType===3) s+=x.data; rm.push(x); x=x.nextSibling; } if(rm.length&&z(s)===z(o)) rm.forEach(function(r){r.remove()}); n.data=o; } }); touched=[]; orig=new WeakMap(); }
 function run(){ undo(); document.querySelectorAll(SEL).forEach(function(el){ if(el.querySelector('p,li,h1,h2,h3,h4')) return; fix(el); }); }
 var t=null; function q(){ clearTimeout(t); t=setTimeout(run,80); }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run); else run();
