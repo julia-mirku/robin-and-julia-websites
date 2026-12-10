@@ -411,7 +411,7 @@ footer .legal h3{font-family:var(--sans);color:var(--ink);font-size:16px;font-we
 #impressum,#datenschutz{scroll-margin-top:100px}
 /* 10.12 Geschenk: Set-Konstruktor (aus Aura c6bc55fe93, im Stil von Minh) */
 #set{background:var(--edge),radial-gradient(45% 50% at 0% 22%,rgba(176,222,214,.34),transparent 70%),radial-gradient(40% 50% at 100% 82%,rgba(205,232,226,.5),transparent 70%),var(--paper)}
-.ks-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.ks-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
 .ks-stage{width:min(100%,(100vh - 170px)*.8);width:min(100%,(100svh - 170px)*.8);margin:0 auto}
 .ks-frame{position:relative;aspect-ratio:4/5;border-radius:34px;overflow:hidden;background:#E3EEEB;box-shadow:0 50px 90px -50px rgba(31,43,42,.55)}
 .ks-ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.015);transition:opacity .7s var(--ease),transform 1.2s var(--ease)}
@@ -431,7 +431,6 @@ footer .legal h3{font-family:var(--sans);color:var(--ink);font-size:16px;font-we
 .ks-res{margin-top:28px;padding:20px 22px;border-radius:26px;background:linear-gradient(160deg,#fff 0%,#F1F8F6 55%,#E8F3F0 100%);border:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px}
 .ks-res .kicker{display:block;margin-bottom:4px}
 .ks-res b{display:block;font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(22px,2vw,28px);line-height:1.2}
-.ks-note{margin-top:14px;font-size:14.5px;color:var(--ink2)}
 .ks-mini{position:fixed;right:14px;bottom:14px;z-index:40;width:92px;aspect-ratio:4/5;border-radius:18px;overflow:hidden;box-shadow:0 14px 34px -10px rgba(31,43,42,.45),0 0 0 3px #fff;opacity:0;transform:translateY(16px) scale(.95);pointer-events:none;transition:opacity .35s var(--ease),transform .35s var(--ease)}
 .ks-mini img{width:100%;height:100%;object-fit:cover;transition:opacity .4s}
 .ks-mini.show{opacity:1;transform:none}
@@ -564,7 +563,6 @@ footer .legal h3{font-family:var(--sans);color:var(--ink);font-size:16px;font-we
           <div><span class="kicker">Ihre Wahl</span><b id="ksRes">Medium · Nude · Mandel</b></div>
           <a class="btn btn-wa" id="ksWa" href="https://wa.me/41764154339" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2m0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2"/></svg>Per WhatsApp senden</a>
         </div>
-        <p class="ks-note">Weitere Farbtöne zeigt die Farbkarte ganz&nbsp;oben.</p>
       </div>
     </div>
   </div>
@@ -919,7 +917,7 @@ function update(){
 let stageVis=true,sideVis=false;
 function miniFree(){const H=innerHeight,W=innerWidth,top=H-14-120,left=W-14-100;
   if($('#set').getBoundingClientRect().bottom<H)return false;
-  const rs=$$('#set .ks-seg button,#ksWa').map(e=>e.getBoundingClientRect());const g=document.createRange();$$('#set .ks-note,#set .ks-ctrl h3,.ks-res .kicker,#ksRes').forEach(e=>{g.selectNodeContents(e);rs.push(...g.getClientRects())});return !rs.some(r=>r.bottom>top&&r.top<H&&r.right>left)}
+  const rs=$$('#set .ks-seg button,#ksWa').map(e=>e.getBoundingClientRect());const g=document.createRange();$$('#set .ks-ctrl h3,.ks-res .kicker,#ksRes').forEach(e=>{g.selectNodeContents(e);rs.push(...g.getClientRects())});return !rs.some(r=>r.bottom>top&&r.top<H&&r.right>left)}
 const nailsOut=()=>{const r=$('#ksStage .ks-frame').getBoundingClientRect();return r.top+r.height*.4<110||r.top>innerHeight-60};
 const upMini=()=>$('#ksMini').classList.toggle('show',sideVis&&(!stageVis||nailsOut())&&live()&&miniFree());
 addEventListener('scroll',upMini,{passive:true});
