@@ -6,7 +6,7 @@
 <meta name="google" content="notranslate">
 <meta name="robots" content="noindex">
 <title>Minh Nail Salon · Nagelstudio Gossau SG</title>
-<meta name="description" content="Minh Nail Salon in Gossau SG – Maniküre, Gelnägel, Nail Art und Pediküre mit Fussmassage. St. Gallerstrasse 100, 9200 Gossau. Termine unter 076 415 43 39.">
+<meta name="description" content="Minh Nail Salon in Gossau SG. Maniküre, Gelnägel, Nail Art und Pediküre mit Fussmassage. St. Gallerstrasse 100, 9200 Gossau. Termine unter 076 415 43 39.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Petrona:ital,wght@0,400..800;1,400..800&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -397,6 +397,18 @@ footer{background:var(--bg);border-top:0}
 /* 24.11 (2) Abstände */
 @media (min-width:761px){html body #leistungen{padding-bottom:26px}html body #arbeiten{padding-top:30px}html body #stapel{padding-bottom:20px}html body #stimmen{padding-top:30px}}
 @media (max-width:760px){html body .visit{padding-bottom:40px}html body footer{padding-top:18px}}
+/* 10.12 Bewertungen: Kartenhöhe folgt dem Text; Zähler am Telefon unter den Punkten; Folgen-Knöpfe in einer Reihe; Impressum */
+.v-grid{align-items:start}
+.car-track{align-items:flex-start;transition:height .45s var(--ease)}
+.car .car-count{text-align:center;margin-top:10px}
+@media (max-width:560px){.follow span{flex:0 0 100%;margin:0 0 2px}.follow a{flex:1 1 0;justify-content:center}}
+footer .flegal{display:inline-flex;gap:6px;align-items:center}
+footer .flegal a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+footer .legal{display:block}
+footer .legal>div{display:none;max-width:640px;margin:6px 0 8px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;line-height:1.6}
+footer .legal>div:target{display:block}
+footer .legal h3{font-family:var(--sans);color:var(--ink);font-size:16px;font-weight:600;letter-spacing:0;line-height:1.3;margin-bottom:4px}
+#impressum,#datenschutz{scroll-margin-top:100px}
 </style>
 <style id="jr-link-css">[data-jr]{cursor:pointer;pointer-events:auto!important}.jr-link{color:inherit;font:inherit;text-decoration:none;cursor:pointer}.jr-link:hover,.jr-link:focus-visible{text-decoration:underline;text-underline-offset:2px}</style><script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
@@ -425,9 +437,9 @@ footer{background:var(--bg);border-top:0}
 <section class="hero gate" id="farbe">
   <div class="wrap">
     <div class="hero-text">
-      <a class="stars" href="https://www.google.com/maps/place/Minh+nailsalon+%2F+Gossau/@47.4164892,9.2543195,17z/data=!4m6!3m5!1s0x479ae1b55eec8a79:0x6523f2b16365e45!8m2!3d47.4164892!4d9.2543195" target="_blank" rel="noopener"><i>★★★★★</i>5,0 · 212 Google-Bewertungen</a>
+      <a class="stars" href="https://www.google.com/maps/place/Minh+nailsalon+%2F+Gossau/@47.4164892,9.2543195,17z/data=!4m6!3m5!1s0x479ae1b55eec8a79:0x6523f2b16365e45!8m2!3d47.4164892!4d9.2543195" target="_blank" rel="noopener"><i>★★★★★</i>5,0 · 215 Google-Bewertungen</a>
       <h1><span class="w">Welche</span> <span class="w">Farbe</span> <span class="w"><em>darf’s</em></span> <span class="w">sein?</span></h1>
-      <p class="lead">Tippen Sie auf einen Farbton – das grosse Foto zeigt <b>eine echte Arbeit von Mimi in genau dieser Farbe.</b></p>
+      <p class="lead">Tippen Sie auf einen Farbton. Das grosse Foto zeigt <b>eine echte Arbeit von Mimi in genau dieser Farbe.</b></p>
       <div class="chart">
         <div class="chart-h"><span class="kicker">Farbkarte</span><div class="pick-nav"><button type="button" class="pk" id="pkPrev" aria-label="Vorherige Farbe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button><strong id="pickName">Nude</strong><button type="button" class="pk" id="pkNext" aria-label="Nächste Farbe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
         <div class="sws" id="sws" role="radiogroup" aria-label="Farbkarte"></div>
@@ -438,7 +450,7 @@ footer{background:var(--bg);border-top:0}
       </div>
     </div>
     <div class="stage" id="stage" role="button" tabindex="0" aria-label="Foto gross ansehen">
-      <img id="sA" src="img/h/h1.jpg" data-src="h1" alt="Nude-Nägel mit Silber-Design – Arbeit aus dem Minh Nail Salon" width="1500" height="1680">
+      <img id="sA" src="img/h/h1.jpg" data-src="h1" alt="Nude-Nägel mit Silber-Design, Arbeit aus dem Minh Nail Salon" width="1500" height="1680">
       <img id="sB" class="off" alt="">
       <span class="stage-cap"><img id="capSw" src="img/w/nude.jpg" alt="">Echte Arbeit aus dem Studio</span>
     </div>
@@ -449,11 +461,11 @@ footer{background:var(--bg);border-top:0}
   <div class="wrap">
     <div class="head rv">
       <h2>Hände <em>&amp;</em> Füsse</h2>
-      <p>Nagel- und Fusspflege bei Mimi – vom klassischen Lack bis zur Verlängerung mit Gel oder Acryl. Termine telefonisch oder per WhatsApp.</p>
+      <p>Nagel- und Fusspflege bei Mimi, vom klassischen Lack bis zur Verlängerung mit Gel oder Acryl. Termine telefonisch oder per&nbsp;WhatsApp.</p>
     </div>
     <div class="svc-grid">
       <div class="col rv">
-        <div class="col-ph"><img src="img/w/h263.jpg" alt="Nude-Ombré mit Glitzer – Arbeit aus dem Minh Nail Salon" loading="lazy"></div>
+        <div class="col-ph"><img src="img/w/h263.jpg" alt="Nude-Ombré mit Glitzer, Arbeit aus dem Minh Nail Salon" loading="lazy"></div>
         <div class="col-in">
           <h3>Hände</h3>
           <p>Maniküre, Modellage und Design</p>
@@ -468,7 +480,7 @@ footer{background:var(--bg);border-top:0}
         </div>
       </div>
       <div class="col feet rv">
-        <div class="col-ph"><img src="img/w/h116.jpg" alt="Pediküre und Maniküre in Bordeaux – Arbeit aus dem Minh Nail Salon" loading="lazy"></div>
+        <div class="col-ph"><img src="img/w/h116.jpg" alt="Pediküre und Maniküre in Bordeaux, Arbeit aus dem Minh Nail Salon" loading="lazy"></div>
         <div class="col-in">
           <h3>Füsse</h3>
           <p>Pflege für die Füsse</p>
@@ -486,7 +498,7 @@ footer{background:var(--bg);border-top:0}
 <section class="sec gate" id="arbeiten">
   <div class="wrap head rv">
     <h2>Von <em>Nude</em> bis Violett</h2>
-    <p>Arbeiten aus dem Studio, nach Farbe sortiert. Ziehen Sie den Regler über den Farbverlauf – oder wischen Sie durch die Bilder.</p>
+    <p>Arbeiten aus dem Studio, nach Farbe sortiert. Ziehen Sie den Regler über den Farbverlauf, oder wischen Sie durch die&nbsp;Bilder.</p>
   </div>
   <div class="ribbon rv" id="ribbon"></div>
   <div class="track rv" id="track" role="slider" tabindex="0" aria-label="Farbverlauf" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="thumb" id="thumb"></span></div>
@@ -499,7 +511,7 @@ footer{background:var(--bg);border-top:0}
     <div class="st-text rv">
       <p class="kicker">Fotostapel</p>
       <h2>Zum <em>Durchblättern</em></h2>
-      <p class="st-lead">Zwölf weitere Arbeiten aus dem Salon. Oberstes Foto antippen oder zur Seite schieben – es wandert nach hinten.</p>
+      <p class="st-lead">Zwölf weitere Arbeiten aus dem Salon. Oberstes Foto antippen oder zur Seite schieben. Es wandert nach&nbsp;hinten.</p>
     </div>
     <div class="deck rv" id="deck" aria-roledescription="Fotostapel" aria-label="Fotostapel mit Arbeiten aus dem Minh Nail Salon"><span class="deck-hint" id="deckHint">Antippen oder zur Seite schieben</span></div>
     <div class="st-side rv">
@@ -514,7 +526,7 @@ footer{background:var(--bg);border-top:0}
   <div class="wrap v-grid">
     <div class="rv">
       <p class="kicker sc-kick">Google-Bewertungen</p>
-      <a class="score" href="https://www.google.com/maps/place/Minh+nailsalon+%2F+Gossau/@47.4164892,9.2543195,17z/data=!4m6!3m5!1s0x479ae1b55eec8a79:0x6523f2b16365e45!8m2!3d47.4164892!4d9.2543195" target="_blank" rel="noopener" aria-label="5,0 von 5 Sternen, Durchschnitt aus 212 Bewertungen – auf Google ansehen"><span class="sc-row"><b class="sc-num">5,0</b><span class="sc-of">von 5</span></span><span class="sc-stars" aria-hidden="true"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></span><span class="sc-src">Durchschnitt aus <b>212 Bewertungen</b><span class="sc-go">Auf Google ansehen →</span></span></a>
+      <a class="score" href="https://www.google.com/maps/place/Minh+nailsalon+%2F+Gossau/@47.4164892,9.2543195,17z/data=!4m6!3m5!1s0x479ae1b55eec8a79:0x6523f2b16365e45!8m2!3d47.4164892!4d9.2543195" target="_blank" rel="noopener" aria-label="5,0 von 5 Sternen, Durchschnitt aus 215 Bewertungen. Auf Google ansehen"><span class="sc-row"><b class="sc-num">5,0</b><span class="sc-of">von 5</span></span><span class="sc-stars" aria-hidden="true"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></span><span class="sc-src">Durchschnitt aus <b>215 Bewertungen</b><span class="sc-go">Auf Google ansehen →</span></span></a>
       <p class="car-count" id="carCount">1 / 14</p>
       <div class="car-nav"><button type="button" class="car-btn" id="carPrev" aria-label="Vorherige Bewertung"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="car-btn" id="carNext" aria-label="Nächste Bewertung"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button></div>
     </div>
@@ -529,13 +541,13 @@ footer{background:var(--bg);border-top:0}
   <div class="wrap v2">
     <div class="label rv">
       <p class="kicker">Anfahrt</p>
-      <h2>Ihre <em>Farbe</em> wartet in Gossau</h2>
+      <h2>Ihre <em>Farbe</em> wartet in&nbsp;Gossau</h2>
       <p class="addr"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=St.+Gallerstrasse+100,+9200+Gossau" target="_blank" rel="noopener">St. Gallerstrasse 100<br>9200 Gossau SG</a></p>
       <div class="days" id="days" role="tablist" aria-label="Öffnungszeiten"></div>
       <div class="hours" id="hours"></div>
       <div class="cta">
         <a class="btn btn-acc" href="tel:+41764154339"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>076 415 43 39</a>
-        <a class="btn btn-wa wa-pick" href="https://wa.me/41764154339" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2m0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2"/></svg>WhatsApp</a>
+        <a class="btn btn-wa" id="waVisit" href="https://wa.me/41764154339" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2m0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2"/></svg>WhatsApp</a>
         </div>
       <a class="route" href="https://www.google.com/maps/dir/?api=1&amp;destination=St.+Gallerstrasse+100,+9200+Gossau" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l18-8-8 18-2-8z"/></svg>Route in Google Maps planen</a>
       <div class="follow"><span>Folgen Sie uns</span>
@@ -543,7 +555,7 @@ footer{background:var(--bg);border-top:0}
         <a href="https://www.facebook.com/minhnailsalon" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v7h4v-7h3l1-4h-4V8.6c0-.4.3-.6.6-.6z"/></svg>Facebook</a>
       </div>
     </div>
-    <div class="v-photo rv" id="vphoto" role="button" tabindex="0" aria-label="Foto gross ansehen"><img src="img/w/h2_hell.jpg" alt="Nude-Ombré mit Margeriten – Arbeit aus dem Minh Nail Salon" loading="lazy"></div>
+    <div class="v-photo rv" id="vphoto" role="button" tabindex="0" aria-label="Foto gross ansehen"><img src="img/w/h2_hell.jpg" alt="Nude-Ombré mit Margeriten, Arbeit aus dem Minh Nail Salon" loading="lazy"></div>
   </div>
 </section>
 </main>
@@ -551,7 +563,11 @@ footer{background:var(--bg);border-top:0}
 <footer>
   <div class="wrap">
     <span>© 2026 Minh Nail Salon · Gossau SG</span>
-    
+    <span class="flegal"><a href="#impressum">Impressum</a> · <a href="#datenschutz">Datenschutz</a></span>
+  </div>
+  <div class="wrap legal">
+    <div id="impressum"><h3>Impressum</h3><p>Minh nailsalon · Mimi · St.&nbsp;Gallerstrasse&nbsp;100, 9200&nbsp;Gossau · <a href="tel:+41764154339">076&nbsp;415&nbsp;43&nbsp;39</a></p></div>
+    <div id="datenschutz"><h3>Datenschutz</h3><p>Ihre Angaben verwenden wir nur, um Ihre Anfrage zu beantworten, und geben sie nicht weiter.</p></div>
   </div>
 <div class="jr-fuss jr-fuss-z">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></div>
 </footer>
@@ -595,12 +611,13 @@ function setStage(c){
     void nxt.offsetWidth;nxt.classList.remove('off');
     setTimeout(()=>{old.classList.add('off');sTop=nxt;fading=false;if(want&&want!==c){const w=want;want=null;setStage(w)}else want=null},650);
   };
-  nxt.alt='Nageldesign in '+c.n+' – Arbeit aus dem Minh Nail Salon';
+  nxt.alt='Nageldesign in '+c.n+', Arbeit aus dem Minh Nail Salon';
   if(nxt.dataset.src===c.img&&nxt.complete&&nxt.naturalWidth){show();return}
   nxt.dataset.src=c.img;nxt.onload=show;nxt.src='img/h/'+c.img+'.jpg';
 }
+let picked=false;
 function choose(k){
-  const c=COLORS.find(x=>x.k===k);if(!c||c===cur)return;cur=c;
+  const c=COLORS.find(x=>x.k===k);if(!c||c===cur)return;cur=c;picked=true;
   $$('.sw').forEach(t=>{const on=t.dataset.k===k;t.classList.toggle('on',on);t.setAttribute('aria-checked',on)});
   $('#pickName').textContent=c.n;$('#capSw').src='img/w/'+c.k+'.jpg';
   setStage(c);renderMsg();moveMark();
@@ -624,6 +641,7 @@ $('#stage').addEventListener('pointercancel',()=>sx=null);
 function renderMsg(){
   const txt='Hallo Mimi, ich hätte gern einen Termin. Wunschfarbe: '+cur.n+'. Vielen Dank!';
   $$('.wa-pick').forEach(a=>a.href='https://wa.me/41764154339?text='+encodeURIComponent(txt));
+  $('#waVisit').href='https://wa.me/41764154339?text='+encodeURIComponent(picked?txt:'Hallo Mimi, ich hätte gern einen Termin. Vielen Dank!');
 }
 renderMsg();
 
@@ -677,12 +695,18 @@ const REV=[
 const carTrack=$('#carTrack'),carDots=$('#carDots');
 REV.forEach(([q,c],i)=>{
   const d=document.createElement('figure');d.className='slide';d.setAttribute('aria-label','Bewertung '+(i+1)+' von '+REV.length);
-  d.innerHTML='<div class="st">★★★★★</div><blockquote>«'+q+'»</blockquote><cite><b>'+c+'</b> · Google-Bewertung</cite>';carTrack.appendChild(d);
+  d.innerHTML='<div class="st">★★★★★</div><blockquote>«'+q.replace(/ (\S+)$/,'\u00a0$1')+'»</blockquote><cite><b>'+c+'</b> · Google-Bewertung</cite>';carTrack.appendChild(d);
   const b=document.createElement('button');b.type='button';b.className='car-dot'+(i?'':' on');b.setAttribute('aria-label','Bewertung '+(i+1));b.addEventListener('click',()=>goSlide(i));carDots.appendChild(b);
 });
-function goSlide(i){const n=REV.length;const wrap=i<0||i>=n;i=(i+n)%n;const left=carTrack.children[i].offsetLeft-carTrack.children[0].offsetLeft;if(wrap){carTrack.animate([{opacity:1},{opacity:.0}],{duration:180}).onfinish=()=>{carTrack.style.scrollBehavior='auto';carTrack.scrollLeft=left;carTrack.style.scrollBehavior='';carTrack.animate([{opacity:0},{opacity:1}],{duration:260})};return}carTrack.scrollTo({left,behavior:'smooth'})}
+function fitCar(i){const s=carTrack.children[i];if(s)carTrack.style.height=(s.offsetHeight+24)+'px'}
+function goSlide(i){const n=REV.length;const wrap=i<0||i>=n;i=(i+n)%n;fitCar(i);const left=carTrack.children[i].offsetLeft-carTrack.children[0].offsetLeft;if(wrap){carTrack.animate([{opacity:1},{opacity:.0}],{duration:180}).onfinish=()=>{carTrack.style.scrollBehavior='auto';carTrack.scrollLeft=left;carTrack.style.scrollBehavior='';carTrack.animate([{opacity:0},{opacity:1}],{duration:260})};return}carTrack.scrollTo({left,behavior:'smooth'})}
 function curSlide(){return Math.round(carTrack.scrollLeft/Math.max(1,carTrack.children[0].getBoundingClientRect().width+20))}
 let carRaf=0;carTrack.addEventListener('scroll',()=>{if(carRaf)return;carRaf=requestAnimationFrame(()=>{carRaf=0;const k=curSlide();$$('.car-dot').forEach((d,j)=>d.classList.toggle('on',j===k));$('#carCount').textContent=(k+1)+' / '+REV.length})},{passive:true});
+let carFit=0;carTrack.addEventListener('scroll',()=>{clearTimeout(carFit);carFit=setTimeout(()=>fitCar(curSlide()),140)},{passive:true});
+addEventListener('resize',()=>fitCar(curSlide()));fitCar(0);if(document.fonts)document.fonts.ready.then(()=>fitCar(curSlide()));
+const carCnt=$('#carCount'),carHome=carCnt.parentNode,carHomeNext=carCnt.nextElementSibling,mqCar=matchMedia('(max-width:900px)');
+function placeCount(){if(mqCar.matches)$('#car').appendChild(carCnt);else carHome.insertBefore(carCnt,carHomeNext)}
+placeCount();mqCar.addEventListener('change',()=>{placeCount();fitCar(curSlide())});
 $('#carPrev').addEventListener('click',()=>goSlide(curSlide()-1));
 $('#carNext').addEventListener('click',()=>goSlide(curSlide()+1));
 carTrack.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();goSlide(curSlide()+1)}if(e.key==='ArrowLeft'){e.preventDefault();goSlide(curSlide()-1)}});
@@ -705,7 +729,7 @@ carTrack.tabIndex=0;
 /* Fotostapel: the top photo goes to the back of the deck (click, arrow, drag). No wheel handling: the wheel always scrolls the page. */
 const DECK=[['h80','Rot, spitz gefeilt'],['h124','Hellblau mit Silber'],['h256','Mattgrün mit Gold'],['h157','Rosa French'],['h115','Kobaltblau'],['h276','Flieder mit Steinchen'],['h205','Klassisches Rot'],['h141','Weiss mit Glitzer'],['g32','Violett schimmernd'],['h298','Weiss mit Gold-Akzent'],['h206','French in Rosé'],['h134','Karamell mit Steinchen']];
 const deck=$('#deck'),stCap=$('#stCap'),stNum=$('#stNum'),stWa=$('#stWa');
-const cards=DECK.map(([f,n],i)=>{const c=document.createElement('div');c.className='card';c.innerHTML='<img src="img/s/'+f+'.jpg" alt="'+n+' – Arbeit aus dem Minh Nail Salon" loading="'+(i<4?'eager':'lazy')+'" draggable="false">';deck.insertBefore(c,$('#deckHint'));return c});
+const cards=DECK.map(([f,n],i)=>{const c=document.createElement('div');c.className='card';c.innerHTML='<img src="img/s/'+f+'.jpg" alt="'+n+', Arbeit aus dem Minh Nail Salon" loading="'+(i<4?'eager':'lazy')+'" draggable="false">';deck.insertBefore(c,$('#deckHint'));return c});
 const TILT=[-2.5,3.2,-4.5,5,-1.2,3.8,-5.4,1.8];
 let order=cards.map((c,i)=>i),busy=false;
 function layDeck(){order.forEach((ci,pos)=>{const c=cards[ci];const t=TILT[ci%TILT.length];
