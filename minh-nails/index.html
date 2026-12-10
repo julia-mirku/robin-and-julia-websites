@@ -435,6 +435,7 @@ footer .legal h3{font-family:var(--sans);color:var(--ink);font-size:16px;font-we
 .ks-mini img{width:100%;height:100%;object-fit:cover;transition:opacity .4s}
 .ks-mini.show{opacity:1;transform:none}
 @media (min-width:901px){.ks-mini{display:none}}
+@media (min-width:901px){.ks-side{display:flex;flex-direction:column}.ks-side .ks-res{margin-top:auto}}
 @media (max-width:900px){.ks-grid{grid-template-columns:1fr;gap:26px}.ks-stage{width:min(100%,420px)}}
 @media (max-width:560px){.ks-res{padding:18px}.ks-res>div{flex:1 1 100%}.ks-res .btn{flex:1 1 100%}.ks-seg button{padding:9px 15px}}
 @media (min-width:761px){html body #set{padding-top:46px;padding-bottom:46px}}
@@ -926,6 +927,10 @@ new IntersectionObserver(es=>es.forEach(e=>{sideVis=e.isIntersecting;upMini()}),
 /* Bilder vorladen, sobald der Block naht */
 const pre=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){Object.values(PH).forEach(([n])=>{const i=new Image();i.src='img/set_'+n+'.webp'});pre.disconnect()}},{rootMargin:'600px 0px'});
 pre.observe(grid);
+/* 11.12: rechte Spalte endet unten bündig mit dem Foto (Karte «Ihre Wahl» nach unten) */
+const side=$('#ksGrid .ks-side'),frame=$('#ksStage .ks-frame'),mqD=matchMedia('(min-width:901px)');
+function fitSide(){side.style.minHeight=mqD.matches?frame.getBoundingClientRect().height+'px':''}
+fitSide();addEventListener('resize',fitSide);addEventListener('load',fitSide);mqD.addEventListener('change',fitSide);
 update();
 })();
 </script>
