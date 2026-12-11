@@ -57,8 +57,23 @@ html body [data-l="de"] h1:not(#zz){-webkit-hyphens:manual!important;hyphens:man
 /* 360 FR: Adresszeile «votre-commerce.ch» wurde mitten getrennt */
 @media (max-width:380px){html body main.ww div.ww-addr.ww-addr{gap:5px;padding-left:12px;padding-right:14px}}
 </style>
-</head>
-<body>
+<script id="xmas-mode">(function(){var on=false;try{var q=new URLSearchParams(location.search).get("xmas");if(q==="1"||q==="0")sessionStorage.setItem("jr-xmas",q);var f=sessionStorage.getItem("jr-xmas");if(f==="1")on=true;else if(f==="0")on=false;else{var d=new Date(),m=d.getMonth()+1,t=d.getDate();on=(m===12)||(m===1&&t<=6);}}catch(e){}if(on){document.documentElement.classList.add("xmas");document.write('<link rel="stylesheet" href="xmas.css?v=14"><script defer src="xmas.js?v=14"><\/script>');}})();</script></head>
+<body><script id="xmas-load">(function(){var H=document.documentElement;if(!H.classList.contains("xmas"))return;
+var force=false;try{force=new URLSearchParams(location.search).get("xmas")==="1";if(sessionStorage.getItem("jr-xmas-load")&&!force)return;sessionStorage.setItem("jr-xmas-load","1");}catch(e){}
+var l="de";try{var q=new URLSearchParams(location.search).get("lang");l=(q==="en"||q==="fr"||q==="de")?q:(sessionStorage.getItem("mirku-lang")||"de");}catch(e){}
+var X={de:["Weihnachtsdeko wird aufgehängt …","Julia &amp; Robin wünschen Ihnen frohe Weihnachten"],en:["Weihnachtsdeko wird aufgehängt …","Julia &amp; Robin wish you a merry Christmas"],fr:["Weihnachtsdeko wird aufgehängt …","Julia &amp; Robin vous souhaitent un joyeux Noël"]}[l]||0;if(!X)X=["Weihnachtsdeko wird aufgehängt …","Julia &amp; Robin wünschen Ihnen frohe Weihnachten"];
+var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,n=14,s="",w="M",i;
+for(i=0;i<=72;i++){var a=i/72*6.2832-1.5708,rr=84+Math.sin(i/72*6.2832*n)*3.5;w+=(i?" L":"")+(100+Math.cos(a)*rr).toFixed(1)+" "+(100+Math.sin(a)*rr).toFixed(1);}
+for(i=0;i<n;i++){var a2=(i+.5)/n*6.2832-1.5708,x=100+Math.cos(a2)*88,y=100+Math.sin(a2)*88,deg=a2*180/Math.PI-90;
+s+='<g transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+deg.toFixed(1)+')"><circle class="xl-h" r="10" cy="9"/><rect x="-2.6" y="-1" width="5.2" height="4.6" rx="1" fill="#0F3523"/><ellipse class="xl-b'+(i%3===1?" w":"")+'" cx="0" cy="9" rx="4.6" ry="6.6" stroke="#0F3523" stroke-width="1.2"/></g>';}
+document.write('<div id="xload" aria-hidden="true"><div class="xl-in"><div class="xl-ring"><svg viewBox="0 0 200 200"><path d="'+w+' Z" fill="none" stroke="#0F3523" stroke-width="2"/>'+s+'</svg><div class="xl-mk">J<i>&amp;</i>R</div></div><div class="xl-t"><p class="xl-t1">'+X[0]+'</p><p class="xl-t2">'+X[1]+'</p></div></div></div>');
+var el=document.getElementById("xload"),bs=el.querySelectorAll(".xl-b"),hs=el.querySelectorAll(".xl-h"),tm=[];
+function on(k){bs[k].classList.add("on");hs[k].classList.add("on");}
+function done(){if(el.classList.contains("out"))return;tm.forEach(clearTimeout);el.classList.add("out");setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},400);}
+el.addEventListener("click",done);
+if(rm){for(i=0;i<n;i++)on(i);el.classList.add("two");tm.push(setTimeout(done,1300));}
+else{for(i=0;i<n;i++)(function(k){tm.push(setTimeout(function(){on(k);},80+k*58));})(i);tm.push(setTimeout(function(){el.classList.add("two");},1000));tm.push(setTimeout(done,1950));}
+})();</script>
 <header><div class="wrap"><a class="brand" href="./" data-keep="./"><i>J<b>&amp;</b>R</i><span>Julia &amp; Robin Mirku</span></a><span class="sp"></span><div class="lang" role="group" aria-label="Sprache"><button type="button" data-lang="de" aria-pressed="true" aria-label="Deutsch">DE</button><button type="button" data-lang="en" aria-pressed="false" aria-label="English">EN</button><button type="button" data-lang="fr" aria-pressed="false" aria-label="Français">FR</button></div></div></header>
 <main><div class="wrap"><a class="back" href="./" data-keep="./">← <span data-l="de">Zurück zur Website</span><span data-l="en">Back to the website</span><span data-l="fr">Retour au site</span></a>
 <div data-l="de" lang="de"><h1>AGB</h1><p class="stand">Allgemeine Geschäftsbedingungen · Stand: November 2026</p>
