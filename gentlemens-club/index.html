@@ -79,17 +79,18 @@ h1 .n2{display:block;font-size:clamp(50px,14.5vw,64px);line-height:.95;letter-sp
 .wo{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;font-size:17px;text-underline-offset:4px;text-decoration-thickness:1px}
 @media (hover:hover){.heute:hover span{text-decoration:underline;text-underline-offset:4px}.wo:hover{color:var(--ocker2)}}
 /* Decke mit Lampen */
-.about{position:relative;background:var(--decke);color:#fbeed6;border-radius:0 0 50% 50%/0 0 46px 46px;overflow:hidden;z-index:1}
+.about{position:relative;background:var(--decke) url(img/putz_dunkel.webp) 50% 0/560px auto;color:#fbeed6;border-radius:0 0 50% 50%/0 0 46px 46px;overflow:hidden;z-index:1}
 .lampen{position:absolute;inset:0 0 auto;height:0;max-width:1400px;margin:0 auto}
-.lampe{position:absolute;top:0;left:var(--x);border:0;background:none;padding:0;cursor:pointer;width:calc(60px*var(--s));margin-left:-18px;z-index:2}
+.lampe{position:absolute;top:0;left:max(var(--x),42px);border:0;background:none;padding:0;cursor:pointer;width:calc(var(--b)*var(--s));height:var(--lm);transform:translateX(-50%);z-index:2}
 .pend{display:block;transform-origin:50% 0;animation:pendel 6s ease-in-out infinite alternate;animation-delay:calc(var(--d)*-4)}
-.seil{display:block;width:7px;height:var(--lm);margin:0 auto -3px;background:repeating-linear-gradient(155deg,#c79a5e 0 4px,#8a6134 4px 7px)}
-.lampe svg{display:block;width:100%;height:auto;overflow:visible}
-.fass{fill:#a4753f}.glas{fill:rgba(255,196,107,.16);stroke:rgba(255,214,150,.45);stroke-width:1.2}.draht{fill:none;stroke:#8a6a45;stroke-width:1.8;stroke-linejoin:round}
-.an .glas{fill:rgba(255,186,84,.62);stroke:#ffd997}.an .draht{stroke:#fff3cf;stroke-width:2.2}
-.lampe::after{content:"";position:absolute;left:50%;bottom:calc(25px*var(--s));width:190px;height:190px;margin:0 0 -95px -95px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,184,88,.42),rgba(255,170,70,.12) 55%,rgba(255,170,70,0));opacity:0;pointer-events:none;transition:opacity .4s}
-.an::after{opacity:1}
-.an.neu svg,.an.neu::after{animation:flack .9s linear both}
+.lampe{--b:74px}.lampe.l3{--b:42px}
+.pend{position:absolute;left:0;right:0;bottom:0}
+.pend img{display:block;width:100%;height:auto;filter:brightness(.42) saturate(.55);transition:filter .5s}
+.sp .pend img{transform:scaleX(-1)}
+.an .pend img{filter:none}
+.pend::after{content:"";position:absolute;left:50%;bottom:calc(36px*var(--s));width:calc(330px*var(--s));height:calc(330px*var(--s));margin:0 0 calc(-165px*var(--s)) calc(-165px*var(--s));border-radius:50%;background:radial-gradient(closest-side,rgba(255,166,74,.34),rgba(255,150,60,.13) 45%,rgba(255,150,60,.04) 72%,rgba(255,150,60,0));opacity:0;pointer-events:none;transition:opacity .4s}
+.an .pend::after{opacity:1}
+.an.neu .pend img,.an.neu .pend::after{animation:flack .9s linear both}
 @keyframes flack{0%,14%,30%{opacity:.25}8%,22%{opacity:1}40%,100%{opacity:1}}
 @keyframes pendel{from{transform:rotate(-1.3deg)}to{transform:rotate(1.3deg)}}
 @keyframes stups{0%{transform:rotate(0)}20%{transform:rotate(9deg)}45%{transform:rotate(-6deg)}70%{transform:rotate(3deg)}100%{transform:rotate(0)}}
@@ -168,8 +169,7 @@ q{quotes:"„" "“"}
 @media (hover:hover){.days li:not(.d-sel) .dbtn:hover{background:#e0b878!important;color:var(--tinte)!important}.tile:hover{box-shadow:0 26px 40px -24px rgba(74,42,20,.95)}}
 /* Kontakt auf dem Schachbrettboden */
 .contact{position:relative;padding:46px 0 0;overflow:hidden}
-.boden{position:absolute;left:0;right:0;bottom:0;height:min(62%,400px);overflow:hidden;perspective:420px;perspective-origin:50% 0;-webkit-mask-image:linear-gradient(transparent 4%,#000 62%);mask-image:linear-gradient(transparent 4%,#000 62%)}
-.boden i{position:absolute;left:-60%;right:-60%;top:0;height:760px;transform:rotateX(58deg);transform-origin:50% 0;background:conic-gradient(#fbf5ea 25%,#2a2422 0 50%,#fbf5ea 0 75%,#2a2422 0) 50% 0/180px 180px}
+.boden{position:absolute;left:0;right:0;bottom:0;height:min(66%,440px);background:url(img/boden.webp) 50% 0/cover no-repeat;box-shadow:0 -14px 26px -12px rgba(51,32,15,.45)}
 .contact .wrap{position:relative}
 .card{background:var(--kachel);border-radius:18px;overflow:hidden;display:grid;box-shadow:0 34px 60px -28px rgba(28,15,5,.75)}
 .haus{position:relative;display:block;height:230px;overflow:hidden}
@@ -204,7 +204,7 @@ dialog::backdrop{background:rgba(33,24,19,.72)}dialog h2{font-size:34px}dialog p
 .tor{margin:0;width:468px;max-width:none;height:calc(100% - 34px);padding:14px 14px 0;border-radius:50% 50% 0 0/234px 234px 0 0;box-shadow:14px 0 50px rgba(20,10,3,.55)}
 .tor-in{height:100%;justify-content:center;padding:44px 30px 26px;border-radius:50% 50% 0 0/220px 220px 0 0}
 .raz{width:84px;height:68px}h1 .n1{font-size:25px;margin-top:12px}h1 .n2{font-size:74px}.n3{font-size:22px;margin-top:14px}.heute{margin-top:16px;font-size:20px}.stage .cta{margin-top:16px;flex-wrap:nowrap}.wo{margin-top:12px;font-size:19px}
-.seil{height:var(--l)}
+.lampe{height:var(--l)}
 .about .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);column-gap:70px;align-items:center;padding-top:212px;padding-bottom:84px}
 .about{border-radius:0 0 50% 50%/0 0 80px 80px}.stuhl{border-width:14px}.ab p{font-size:22px}
 .prices{padding-top:74px}.boards{grid-template-columns:1fr 1fr;gap:22px}.board{padding:30px 34px 18px}.board h3,.paket h3{font-size:36px}.nm{font-size:21px}.feat{margin:16px -16px 6px;padding:16px}.feat .nm{font-size:23px}.nm em{font-size:17px}.menu li{margin:0 -16px;padding:13px 16px}.pr{font-size:27px}
@@ -269,7 +269,7 @@ dialog::backdrop{background:rgba(33,24,19,.72)}dialog h2{font-size:34px}dialog p
   </section>
 
   <section class="about" aria-labelledby="h-about">
-    <div class="lampen"><button type="button" class="lampe" style="--x:4%;--l:150px;--lm:70px;--s:1;--d:0.0s" aria-label="Lampe 1" aria-pressed="true"><span class="pend"><i class="seil"></i><svg viewBox="0 0 60 84" aria-hidden="true"><path class="fass" d="M23 0h14l2 14q1 7-3 9H24q-4-2-3-9z"/><path class="glas" d="M24 22q-1 6-7 13a20 20 0 1 0 26 0q-6-7-7-13z"/><path class="draht" d="M27 24l-4 22 4 8 3-9 3 9 4-8-4-22"/></svg></span></button><button type="button" class="lampe nurgross" style="--x:15%;--l:60px;--lm:0px;--s:0.72;--d:0.35s" aria-label="Lampe 2" aria-pressed="true"><span class="pend"><i class="seil"></i><svg viewBox="0 0 60 84" aria-hidden="true"><path class="fass" d="M23 0h14l2 14q1 7-3 9H24q-4-2-3-9z"/><path class="glas" d="M24 22q-1 6-7 13a20 20 0 1 0 26 0q-6-7-7-13z"/><path class="draht" d="M27 24l-4 22 4 8 3-9 3 9 4-8-4-22"/></svg></span></button><button type="button" class="lampe" style="--x:27%;--l:104px;--lm:50px;--s:0.85;--d:0.6s" aria-label="Lampe 3" aria-pressed="true"><span class="pend"><i class="seil"></i><svg viewBox="0 0 60 84" aria-hidden="true"><path class="fass" d="M23 0h14l2 14q1 7-3 9H24q-4-2-3-9z"/><path class="glas" d="M24 22q-1 6-7 13a20 20 0 1 0 26 0q-6-7-7-13z"/><path class="draht" d="M27 24l-4 22 4 8 3-9 3 9 4-8-4-22"/></svg></span></button><button type="button" class="lampe nurgross" style="--x:40%;--l:38px;--lm:0px;--s:0.7;--d:0.15s" aria-label="Lampe 4" aria-pressed="true"><span class="pend"><i class="seil"></i><svg viewBox="0 0 60 84" aria-hidden="true"><path class="fass" d="M23 0h14l2 14q1 7-3 9H24q-4-2-3-9z"/><path class="glas" d="M24 22q-1 6-7 13a20 20 0 1 0 26 0q-6-7-7-13z"/><path class="draht" d="M27 24l-4 22 4 8 3-9 3 9 4-8-4-22"/></svg></span></button><button type="button" class="lampe" style="--x:53%;--l:84px;--lm:36px;--s:0.8;--d:0.5s" aria-label="Lampe 5" aria-pressed="true"><span class="pend"><i class="seil"></i><svg viewBox="0 0 60 84" aria-hidden="true"><path class="fass" d="M23 0h14l2 14q1 7-3 9H24q-4-2-3-9z"/><path class="glas" d="M24 22q-1 6-7 13a20 20 0 1 0 26 0q-6-7-7-13z"/><path class="draht" d="M27 24l-4 22 4 8 3-9 3 9 4-8-4-22"/></svg></span></button><button type="button" class="lampe nurgross" style="--x:66%;--l:46px;--lm:0px;--s:0.72;--d:0.28s" aria-label="Lampe 6" aria-pressed="true"><span class="pend"><i class="seil"></i><svg viewBox="0 0 60 84" aria-hidden="true"><path class="fass" d="M23 0h14l2 14q1 7-3 9H24q-4-2-3-9z"/><path class="glas" d="M24 22q-1 6-7 13a20 20 0 1 0 26 0q-6-7-7-13z"/><path class="draht" d="M27 24l-4 22 4 8 3-9 3 9 4-8-4-22"/></svg></span></button><button type="button" class="lampe nurgross" style="--x:78%;--l:120px;--lm:0px;--s:0.92;--d:0.7s" aria-label="Lampe 7" aria-pressed="true"><span class="pend"><i class="seil"></i><svg viewBox="0 0 60 84" aria-hidden="true"><path class="fass" d="M23 0h14l2 14q1 7-3 9H24q-4-2-3-9z"/><path class="glas" d="M24 22q-1 6-7 13a20 20 0 1 0 26 0q-6-7-7-13z"/><path class="draht" d="M27 24l-4 22 4 8 3-9 3 9 4-8-4-22"/></svg></span></button><button type="button" class="lampe" style="--x:91%;--l:74px;--lm:64px;--s:0.8;--d:0.1s" aria-label="Lampe 8" aria-pressed="true"><span class="pend"><i class="seil"></i><svg viewBox="0 0 60 84" aria-hidden="true"><path class="fass" d="M23 0h14l2 14q1 7-3 9H24q-4-2-3-9z"/><path class="glas" d="M24 22q-1 6-7 13a20 20 0 1 0 26 0q-6-7-7-13z"/><path class="draht" d="M27 24l-4 22 4 8 3-9 3 9 4-8-4-22"/></svg></span></button></div>
+    <div class="lampen"><button type="button" class="lampe" style="--x:5%;--l:268px;--lm:176px;--s:1.0;--d:0s" aria-label="Lampe 1" aria-pressed="true"><span class="pend"><img src="img/lampe_1.webp" alt="" width="172" height="772"></span></button><button type="button" class="lampe nurgross" style="--x:16.5%;--l:128px;--lm:0px;--s:0.74;--d:0.35s" aria-label="Lampe 2" aria-pressed="true"><span class="pend"><img src="img/lampe_2.webp" alt="" width="177" height="672"></span></button><button type="button" class="lampe sp" style="--x:28%;--l:196px;--lm:118px;--s:0.86;--d:0.6s" aria-label="Lampe 3" aria-pressed="true"><span class="pend"><img src="img/lampe_1.webp" alt="" width="172" height="772"></span></button><button type="button" class="lampe nurgross l3" style="--x:40.5%;--l:118px;--lm:0px;--s:0.95;--d:0.15s" aria-label="Lampe 4" aria-pressed="true"><span class="pend"><img src="img/lampe_3.webp" alt="" width="97" height="656"></span></button><button type="button" class="lampe sp" style="--x:53%;--l:170px;--lm:92px;--s:0.8;--d:0.5s" aria-label="Lampe 5" aria-pressed="true"><span class="pend"><img src="img/lampe_2.webp" alt="" width="177" height="672"></span></button><button type="button" class="lampe nurgross" style="--x:65.5%;--l:112px;--lm:0px;--s:0.72;--d:0.28s" aria-label="Lampe 6" aria-pressed="true"><span class="pend"><img src="img/lampe_1.webp" alt="" width="172" height="772"></span></button><button type="button" class="lampe nurgross" style="--x:78%;--l:206px;--lm:0px;--s:0.95;--d:0.7s" aria-label="Lampe 7" aria-pressed="true"><span class="pend"><img src="img/lampe_2.webp" alt="" width="177" height="672"></span></button><button type="button" class="lampe sp" style="--x:91.5%;--l:150px;--lm:138px;--s:0.84;--d:0.1s" aria-label="Lampe 8" aria-pressed="true"><span class="pend"><img src="img/lampe_1.webp" alt="" width="172" height="772"></span></button></div>
     <div class="wrap">
       <figure class="stuhl r"><img src="img/stuhl.webp" alt="Klassischer Barberstuhl auf dem Schachbrettboden" width="1000" height="1206" loading="lazy"></figure>
       <div class="ab r" style="--d:.1s">
@@ -348,7 +348,7 @@ dialog::backdrop{background:rgba(33,24,19,.72)}dialog h2{font-size:34px}dialog p
   </section>
 
   <section class="contact" id="kontakt" aria-labelledby="h-kon">
-    <div class="boden" aria-hidden="true"><i></i></div>
+    <div class="boden" aria-hidden="true"></div>
     <div class="wrap">
       <div class="card r">
         <a class="haus" href="https://www.google.com/maps/search/?api=1&amp;query=Barbershop+The+Gentleman%27s+Club+Stuttgart+T%C3%BCbinger+Str.+1+70178+Stuttgart" target="_blank" rel="noopener" aria-label="Route in Google Maps öffnen"><img src="img/haus.webp" alt="Eingang in der Tübinger Straße 1" width="1100" height="1179" loading="lazy"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Google Maps</span></a>
