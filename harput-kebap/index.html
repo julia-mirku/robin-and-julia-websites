@@ -1,452 +1,701 @@
 <!DOCTYPE html>
-<html lang="de" translate="no">
+<html lang="de" translate="no" class="v-new">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="google" content="notranslate">
 <meta name="robots" content="noindex">
-<title>Harput Kebap Haus, Singen</title>
-<meta name="description" content="Harput Kebap Haus in Singen. Döner, Yufka, Pizza, Pide und Lahmacun mit ofenfrischem Brot und hausgemachten Soßen.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Harput Kebap Haus, Singen">
-<meta property="og:description" content="Döner, Yufka, Pizza, Pide und Lahmacun mit ofenfrischem Brot und hausgemachten Soßen.">
-<meta property="og:url" content="https://julia-mirku.github.io/harput-kebap-muster/">
-<meta property="og:image" content="https://julia-mirku.github.io/harput-kebap-muster/img/doener.webp">
-<meta name="theme-color" content="#E5B550">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E5B550'/%3E%3Cpath d='M18 14h9v14h10V14h9v36h-9V36H27v14h-9z' fill='%23211829'/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/vollkorn.woff2" as="font" type="font/woff2" crossorigin>
+<title>Harput Kebap Haus · Singen</title>
+<meta name="description" content="Harput Kebap Haus, August-Ruf-Straße 1, 78224 Singen. Döner, Yaprak, Pizza, Pide und Lahmacun. Jeden Tag bis 23 Uhr.">
+<meta property="og:title" content="Harput Kebap Haus · Singen"><meta property="og:image" content="https://julia-mirku.github.io/harput-kebap-muster/img/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Spline+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-@font-face{font-family:Vollkorn;src:url(fonts/vollkorn.woff2) format("woff2");font-weight:600 900;font-display:swap}
-@font-face{font-family:Onest;src:url(fonts/onest-ext.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
-@font-face{font-family:Onest;src:url(fonts/onest.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
-:root{--ocker:#E5B550;--ocker2:#EFC76E;--tinte:#211829;--tinte2:#32263d;--leise:#615769;--hell:#F5F3F6;--lin:#DDD7E1;--weiss:#fff;
-  --kopf:Vollkorn,Georgia,serif;--ease:cubic-bezier(.22,.61,.36,1);--rand:clamp(18px,4.4vw,72px);--top-h:110px}
+:root{
+  --cream:#EEE3C8; --cream-2:#D9CBA9; --stone:#6E5140; --stone-2:#4A372C; --esp:#1E1713; --esp-2:#2A201A;
+  --red:#D8322A; --red-soft:rgba(216,50,42,.16);
+  --bg:#F3EADA; --bg-2:#EADDC6; --ink:#1E1713; --ink-2:rgba(30,23,19,.72); --line:rgba(30,23,19,.14);
+  --card:rgba(255,252,246,.62); --card-h:rgba(255,252,246,.9);
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --bar-h:0px;
+}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--weiss);color:var(--tinte);font:400 17px/1.55 Onest,system-ui,sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
-img{display:block;max-width:100%}
-h1,h2,h3,p,figure,blockquote,ul{margin:0;padding:0}
-h1,h2{font-family:var(--kopf);font-weight:800;line-height:1.02;letter-spacing:-.018em;text-wrap:balance}
-h2{font-size:clamp(34px,4.1vw,60px)}
-button{font:inherit;color:inherit;cursor:pointer}
+html{-webkit-text-size-adjust:100%;scroll-behavior:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Spline Sans",system-ui,sans-serif;
+  transition:background-color .6s var(--ease),color .6s var(--ease);overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+/* Steinfaktur (fein, ohne Naht – liegt auf dem ganzen Body) */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;will-change:transform;transform:translateZ(0);
+  background:url("img/hintergrund.webp") center/cover no-repeat;opacity:.72}
+@media (max-width:900px) and (orientation:portrait){body::before{background-image:url("img/hintergrund-hoch.webp")}}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(1200px 700px at 85% -10%,rgba(110,81,64,.10),transparent 60%)}
+main,footer,.top{position:relative;z-index:1}
+img{max-width:100%;display:block}
+p,blockquote,figcaption,.lead{text-wrap:pretty}
 a{color:inherit}
+h1,h2,h3{font-family:Cinzel,serif;font-weight:600;letter-spacing:.06em;line-height:1.15;margin:0}
+button{font:inherit;color:inherit}
 :focus:not(:focus-visible){outline:none}
-:focus-visible{outline:3px solid var(--tinte);outline-offset:3px;border-radius:8px}
-.dunkel :focus-visible{outline-color:var(--ocker)}
-.w{max-width:1440px;margin:0 auto;padding-left:var(--rand);padding-right:var(--rand)}
-section{padding-top:clamp(64px,7.4vw,112px);padding-bottom:clamp(64px,7.4vw,112px)}
-.kopfz{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 40px;flex-wrap:wrap}
-.kopfz p{color:var(--leise)}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:6px}
 
-/* Kopf */
-.top{position:fixed;left:0;right:0;top:0;z-index:50;transition:transform .45s var(--ease)}
-.mk{background:var(--tinte);color:#e9e3ee;font-size:13px;line-height:1.4;text-align:center;padding:6px 14px}
-.mk a{text-underline-offset:3px}
-.head{background:var(--ocker);transition:box-shadow .3s}
-.top.weg .head{box-shadow:0 10px 30px -18px rgba(33,24,41,.6)}
-.head .w{display:flex;align-items:center;gap:clamp(12px,1.6vw,26px);height:74px}
-.logo{display:block;margin-right:auto;flex:none;transition:opacity .2s}
-.logo img{height:60px;width:auto}
-.nav{display:flex;gap:2px}
-.nav a{text-decoration:none;font-weight:500;font-size:15.5px;padding:9px 13px;border-radius:999px;transition:background-color .2s}
-.lang{display:flex;background:rgba(33,24,41,.1);border-radius:999px;padding:3px}
-.lang button{border:0;background:none;font-weight:600;font-size:13.5px;line-height:1;padding:9px 11px;border-radius:999px;transition:background-color .2s,color .2s}
-.lang button[aria-pressed=true]{background:var(--tinte);color:#fff}
-.ig{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;transition:background-color .2s}
-.ig svg{width:22px;height:22px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:12px 22px;border-radius:999px;border:2px solid var(--tinte);background:var(--tinte);color:#fff;font-weight:600;font-size:16px;line-height:1.2;text-decoration:none;transition:background-color .2s,color .2s,border-color .2s,transform .2s}
+/* ---------- Kopf: Entwurfs-Leiste + Kopfzeile, gleiten sanft ---------- */
+.top{position:fixed;left:0;right:0;top:0;z-index:50;transform:translateY(0);transition:transform .5s var(--ease)}
+.bar{background:#120d0a;color:#E6D9BC;font-size:13px;line-height:1.45;text-align:center;padding:7px 16px;border-bottom:1px solid rgba(238,227,200,.12)}
+.bar b{font-weight:600}
+.head{display:flex;align-items:center;gap:18px;padding:14px clamp(18px,4vw,56px);
+  background:color-mix(in srgb,var(--bg) 99%,transparent);
+  border-bottom:1px solid var(--line);transition:background-color .6s var(--ease)}
+.logo{font-family:Cinzel,serif;font-weight:700;font-size:26px;letter-spacing:.34em;text-decoration:none;margin-right:auto;padding-left:.1em}
+.logo small{display:block;font:500 10.5px/1 "Spline Sans",sans-serif;letter-spacing:.32em;color:var(--ink-2);margin-top:3px}
+.nav{display:flex;gap:4px}
+.nav a{text-decoration:none;font-size:15px;padding:8px 12px;border-radius:999px;transition:background-color .2s,color .2s}
+.btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:600;font-size:15.5px;letter-spacing:.02em;
+  padding:12px 20px;border-radius:999px;border:1px solid transparent;cursor:pointer;transition:background-color .2s,box-shadow .2s,border-color .2s,color .2s,transform .2s}
 .btn svg{width:18px;height:18px;flex:none}
-.btn.leer{background:transparent;color:var(--tinte)}
-.head .btn{min-height:44px;padding:9px 18px;font-size:15px}
-.btn:active{transform:scale(.97)}
+.btn-red{background:var(--red);color:#fff8ec}
+.btn-line{border-color:color-mix(in srgb,var(--ink) 40%,transparent);background:transparent}
+.toggle{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 13px;font-size:14px;cursor:pointer;transition:background-color .2s,border-color .2s}
+.toggle .ic{font-size:15px;line-height:1}
 @media (hover:hover){
-  .nav a:hover,.ig:hover{background:rgba(33,24,41,.12)}
-  .lang button:not([aria-pressed=true]):hover{background:rgba(33,24,41,.14)}
-  .logo:hover{opacity:.75}
-  .btn:hover{background:#4a3a58;border-color:#4a3a58}
-  .btn.leer:hover{background:var(--tinte);border-color:var(--tinte);color:#fff}
+  .nav a:hover{background:var(--card-h)}
+  .btn-red:hover{background:#E4463D;box-shadow:0 0 0 6px var(--red-soft),0 10px 30px -10px rgba(216,50,42,.7)}
+  .btn-line:hover{border-color:var(--red);background:var(--red-soft)}
+  .toggle:hover{border-color:var(--red);background:var(--red-soft)}
 }
+.btn:active,.toggle:active{transform:scale(.97)}
 
-/* Erster Bildschirm: Spieß + Brot = Döner */
-.hero{background:var(--ocker);padding:var(--top-h) 0 0}
-.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(28px,4vw,72px);height:calc(min(100svh,900px) - var(--top-h));min-height:430px;padding-bottom:clamp(20px,3.4vh,40px);padding-top:6px}
-.hero-t{min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
-h1{font-size:clamp(40px,min(5.6vw,13svh),100px);font-weight:900;line-height:.94;letter-spacing:-.03em}
-.hero-t>p{font-size:clamp(17px,1.35vw,20px);margin-top:clamp(14px,2.6svh,26px);max-width:34ch}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(16px,3svh,32px)}
-.fakt{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;margin-top:clamp(14px,2.6svh,28px);font-size:15.5px;font-weight:500}
-.fakt a{text-decoration:none}
-.fakt b{font-weight:700}
-.stern{letter-spacing:.06em}
-.punkt{display:inline-block;width:10px;height:10px;border-radius:50%;background:#8d7a45;margin-right:9px}
-.offen .punkt{background:#1d6b3a}
-.drei{display:flex;gap:10px;min-height:0}
-.drei button{position:relative;flex:1 1 0;min-width:0;border:0;padding:0;overflow:hidden;border-radius:22px;background:var(--tinte);transition:flex-grow .7s var(--ease)}
-.drei img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
-.drei button::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(20,13,26,.72))}
-.drei span{position:absolute;left:18px;bottom:13px;z-index:1;color:#fff;font:800 clamp(19px,1.8vw,27px)/1.1 var(--kopf)}
-.drei button.an{flex-grow:2.5}
-.drei button:focus-visible{outline-offset:-5px;outline-color:#fff;border-radius:22px}
-.drei .i0{object-position:60% 30%}.drei .i1{object-position:50% 60%}.drei .i2{object-position:48% 45%}
-@media (hover:hover){.drei button:hover img{transform:scale(1.04)}}
-@media (prefers-reduced-motion:no-preference){
-  .drei button{animation:hoch .9s var(--ease) both}.drei button:nth-child(2){animation-delay:.1s}.drei button:nth-child(3){animation-delay:.2s}
-  @keyframes hoch{from{transform:translateY(46px);opacity:0}to{transform:none;opacity:1}}
+/* ---------- Abschnitte ---------- */
+section{padding:clamp(72px,9vw,110px) clamp(18px,5vw,72px) 0;max-width:1320px;margin:0 auto}
+.kicker{font-size:13px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--red);margin:0 0 14px}
+.h2{font-size:clamp(30px,4.2vw,50px)}
+.lead{color:var(--ink-2);max-width:56ch;margin:16px 0 0;font-size:18px}
+.lead b{color:var(--ink);font-weight:600}
+
+/* ---------- Hero ---------- */
+.hero{max-width:none;padding:0;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);min-height:min(100svh,920px)}
+.hero-txt{display:flex;flex-direction:column;justify-content:center;background:radial-gradient(80% 70% at 35% 50%,rgba(243,234,218,.9),rgba(243,234,218,.55) 70%,transparent);padding:calc(var(--top-h,120px) + min(34px,3vh)) clamp(22px,5vw,80px) 40px}
+.hero h1{font-size:clamp(60px,min(9.5vw,15.5vh),138px);letter-spacing:.3em;font-weight:700;line-height:.95;margin-left:-.04em}
+.hero h1 span{display:block;font:600 clamp(15px,1.5vw,19px)/1.3 "Spline Sans",sans-serif;letter-spacing:.42em;text-transform:uppercase;color:var(--ink-2);margin-top:min(20px,2.4vh)}
+.hero .claim{font-family:Cinzel,serif;font-size:clamp(20px,min(2.2vw,3.6vh),28px);letter-spacing:.04em;margin:min(30px,3.2vh) 0 0;max-width:22ch;line-height:1.3}
+.status{display:inline-flex;align-items:center;gap:10px;margin-top:min(22px,2.6vh);font-weight:600;font-size:16px;padding:8px 16px 8px 13px;border-radius:999px;background:var(--card);border:1px solid var(--line);align-self:flex-start;cursor:default;transition:background-color .2s,border-color .2s}
+.status i{width:10px;height:10px;border-radius:50%;background:#8a7b6c;flex:none}
+.status.on i{background:var(--red);box-shadow:0 0 0 5px var(--red-soft)}
+@media (hover:hover){.status:hover{background:var(--card-h);border-color:color-mix(in srgb,var(--ink) 30%,transparent)}}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:min(30px,3.2vh)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:min(30px,3.4vh);padding-top:min(22px,2.6vh);border-top:1px solid var(--line);font-size:15.5px;color:var(--ink-2)}
+.facts a{text-decoration:none;transition:color .2s}
+.facts strong{color:var(--ink);font-weight:600}
+@media (hover:hover){.facts a:hover{color:var(--red)}}
+.stars{color:var(--red);letter-spacing:.08em}
+.hero-img{position:relative;overflow:hidden;margin-top:var(--top-h,110px)}
+.hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 4%;transform:scale(1.04);transition:transform 1.4s var(--ease)}
+.hero-img.in img{transform:scale(1)}
+.hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 55%,transparent) 18%,color-mix(in srgb,var(--bg) 15%,transparent) 34%,transparent 52%),linear-gradient(0deg,var(--bg) 0%,transparent 24%);transition:background .6s}
+
+
+.hero{grid-template-columns:1fr;min-height:min(100svh,860px);text-align:center}
+.hero-txt{align-items:center;padding:calc(var(--top-h,120px) + 40px) clamp(22px,5vw,80px) 64px;background:radial-gradient(60% 62% at 50% 50%,rgba(243,234,218,.92),rgba(243,234,218,.6) 60%,transparent 85%)}
+.hero h1{font-size:clamp(84px,min(15vw,22vh),210px);letter-spacing:.34em;margin-left:.34em}
+.hero h1 span{letter-spacing:.46em;margin-top:min(24px,2.8vh)}
+.hero .claim{max-width:none}
+.status{align-self:center}
+.hero .cta{justify-content:center}
+.facts{justify-content:center;width:min(640px,100%)}
+@media (max-width:640px){.hero{min-height:0}.hero-txt{padding-top:calc(var(--top-h,110px) + 44px);padding-bottom:40px}.hero h1{font-size:78px;letter-spacing:.26em;margin-left:.26em}.hero h1 span{letter-spacing:.28em}}
+/* Sprachumschalter DE/EN */
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:var(--card);padding:3px}
+.lang button{border:0;background:transparent;font:600 13.5px/1 "Spline Sans",sans-serif;letter-spacing:.06em;padding:8px 11px;border-radius:999px;cursor:pointer;color:var(--ink-2);transition:background-color .2s,color .2s}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+@media (hover:hover){.lang button:not([aria-pressed="true"]):hover{background:var(--red-soft);color:var(--ink)}}
+html[lang|="en"] .hrow.today .d::after{content:"Today"}
+@media (max-width:640px){.lang button{padding:8px 9px;font-size:13px}}
+/* Impressum / Datenschutz */
+.fuss-r{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px}
+.recht-links{display:flex;gap:18px}
+.recht-links a{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--red) 55%,transparent);text-underline-offset:4px;transition:color .2s,text-decoration-color .2s}
+@media (hover:hover){.recht-links a:hover{color:var(--red);text-decoration-color:var(--red)}}
+dialog.recht{max-width:min(560px,92vw);width:100%;border:1px solid var(--line);border-radius:16px;background:#FBF7F0;color:var(--ink);padding:30px 32px;box-shadow:0 30px 80px rgba(30,23,19,.35)}
+dialog.recht::backdrop{background:rgba(30,23,19,.55)}
+dialog.recht h3{font:600 26px/1.15 Cinzel,serif;letter-spacing:.06em;margin:0 0 16px}
+dialog.recht p{margin:0 0 12px;line-height:1.55;font-size:16px}
+dialog.recht p.klein{color:var(--ink-2);font-size:14px}
+dialog.recht a{color:var(--ink);text-decoration-color:var(--red)}
+dialog.recht .zu{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .2s,background-color .2s}
+dialog.recht .zu svg{width:18px;height:18px}
+@media (hover:hover){dialog.recht .zu:hover{border-color:var(--red);background:var(--red-soft)}}
+
+/* 3) Abschnitts-Leiste (nur Telefon/Tablet) */
+.secnav{display:none}
+@media (max-width:980px){html.v-new .secnav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:6px auto 0;padding:0 18px;max-width:720px;position:relative;z-index:1}
+  .secnav a{text-decoration:none;font-weight:600;font-size:15px;padding:9px 15px;border-radius:999px;background:var(--card-h);border:1px solid var(--line);transition:background-color .2s,border-color .2s}
+  .secnav a:active{border-color:var(--red)}}
+@media (max-width:640px){html.v-new .secnav{display:grid;grid-template-columns:1fr 1fr;max-width:360px}.secnav a{text-align:center}}
+/* 4) Weicher Rand rechts an den Tabs (Telefon) */
+@media (max-width:640px){html.v-new .tabs{-webkit-mask-image:linear-gradient(90deg,#000 78%,transparent);mask-image:linear-gradient(90deg,#000 78%,transparent)}
+  html.v-new .tabs.end{-webkit-mask-image:none;mask-image:none}}
+/* 2) Nacht-Marke in den Öffnungszeiten */
+.hrow .nacht{margin-left:10px;font:700 11px/1 "Spline Sans",sans-serif;letter-spacing:.06em;color:var(--red);border:1px solid color-mix(in srgb,var(--red) 60%,transparent);padding:4px 7px 3px;border-radius:999px;vertical-align:2px;white-space:nowrap}
+/* 7) «Heute Nacht bis 5 Uhr» im ersten Bildschirm */
+html.v-new .status.night{font-size:19px;color:var(--red);border-color:var(--red);background:#fff;padding:10px 20px 10px 15px}
+html.v-new .status.night i{background:var(--red);box-shadow:0 0 0 6px var(--red-soft)}
+/* 1) Schwebender Anruf-Knopf (nur Telefon) */
+.fab{display:none}
+@media (max-width:640px){html.v-new .fab{display:grid;place-items:center;position:fixed;right:16px;bottom:16px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--red);color:#fff8ec;box-shadow:0 10px 26px rgba(216,50,42,.45);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s}
+  html.v-new .fab.show{opacity:1;transform:none;pointer-events:auto}
+  .fab svg{width:24px;height:24px}}
+/* ---------- Speisekarte ---------- */
+.menu-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:34px}
+.tab{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:10px 18px;font-size:15.5px;font-weight:500;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media (hover:hover){.tab:not([aria-selected="true"]):hover{border-color:var(--red);background:var(--red-soft)}}
+.panels{position:relative;margin-top:26px}
+.panel{display:none;grid-template-columns:1fr 1fr;gap:0 46px;animation:fade .35s var(--ease)}
+.panel.on{display:grid}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.note{grid-column:1/-1;color:var(--ink-2);font-size:15px;margin:0 0 8px}
+.item{display:grid;grid-template-columns:1fr auto;gap:2px 18px;padding:14px 12px;margin:0 -12px 4px;border-bottom:1px solid var(--line);border-radius:10px;background:rgba(251,247,240,.86);transition:background-color .2s}
+.item h3{font:600 17.5px/1.35 "Spline Sans",sans-serif;letter-spacing:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.item p{grid-column:1;margin:0;color:var(--ink-2);font-size:15px;line-height:1.45}
+.price{grid-row:1/span 2;grid-column:2;align-self:center;font-weight:700;font-size:17.5px;font-variant-numeric:tabular-nums;padding:4px 10px;border-radius:8px;transition:background-color .2s,color .2s}
+.praise{font:600 11px/1 "Spline Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--red);border:1px solid color-mix(in srgb,var(--red) 55%,transparent);border-radius:999px;padding:5px 8px 4px}
+@media (hover:hover){
+  .item:hover{background:var(--card-h)}
+  .item:hover .price{background:var(--red);color:#fff8ec}
 }
+.item:active{background:var(--card-h)}
 
-/* Zwei Spieße */
-.sp{background:var(--tinte);color:#fff}
-.sp .kopfz p{color:#cdc3d5}
-.paar{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:clamp(26px,3vw,44px)}
-.sk{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1fr);background:var(--tinte2);border-radius:24px;overflow:hidden;transition:background-color .3s}
-.sk-b{position:relative;min-height:100%;overflow:hidden}
-.sk-b img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;transition:transform 1s var(--ease)}
-.sk-t{padding:clamp(20px,2.1vw,34px)}
-.sk h3{font:800 clamp(26px,2.3vw,36px)/1.08 var(--kopf);letter-spacing:-.01em}
-.sk-t>p{color:#cdc3d5;font-size:16px;line-height:1.45;margin-top:8px;min-height:2.9em}
-.arten{list-style:none;margin:14px -10px 0}
-.arten button{display:flex;width:100%;justify-content:space-between;align-items:baseline;gap:14px;border:0;background:none;text-align:left;padding:9px 10px;border-radius:10px;transition:background-color .2s,color .2s;font-size:16.5px}
-.arten b{font-weight:600;white-space:nowrap}
-.arten button.an{background:var(--ocker);color:var(--tinte)}
-.unt{margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:16px 40px;flex-wrap:wrap}
-.unt p{font-size:17.5px;min-height:1.55em}
-.unt p b{color:var(--ocker);font-weight:600}
-.sp .btn{background:#fff;border-color:#fff;color:var(--tinte)}
-@media (hover:hover){.sk:hover .sk-b img{transform:scale(1.035)}.arten button:not(.an):hover{background:rgba(255,255,255,.1)}.sp .btn:hover{background:var(--ocker);border-color:var(--ocker);color:var(--tinte)}}
+/* ---------- Galerie ---------- */
+.rail-wrap{position:relative;margin-top:36px}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px;overscroll-behavior-x:contain}
+.rail::-webkit-scrollbar{display:none}
+.shot{flex:0 0 calc((100% - 36px)/3);scroll-snap-align:start;margin:0;cursor:zoom-in}
+.shot .f{border-radius:16px;overflow:hidden;aspect-ratio:4/5;background:var(--card)}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.shot figcaption{margin-top:12px;font-size:15.5px;color:var(--ink-2)}
+.shot figcaption b{color:var(--ink);font-weight:600}
+@media (hover:hover){.shot:hover img{transform:scale(1.035)}}
+.arrow{position:absolute;top:calc(50% - 22px);transform:translateY(-50%);width:50px;height:50px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 95%,transparent);cursor:pointer;display:grid;place-items:center;z-index:2;transition:background-color .2s,border-color .2s,opacity .2s}
+.arrow svg{width:20px;height:20px}
+.arrow.l{left:-25px}.arrow.r{right:-25px}
+.arrow[disabled]{opacity:.3;cursor:default}
+@media (hover:hover){.arrow:not([disabled]):hover{border-color:var(--red);background:var(--red-soft)}}
+.dots{display:none;justify-content:center;gap:8px;margin-top:16px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:background-color .2s,transform .2s}
+.dots i.on{background:var(--red);transform:scale(1.25)}
 
-/* Karte */
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(22px,2.4vw,34px)}
-.tab{border:0;background:var(--hell);border-radius:999px;padding:11px 18px;font-weight:500;font-size:15.5px;line-height:1.3;transition:background-color .2s,color .2s}
-.tab[aria-selected=true]{background:var(--tinte);color:#fff}
-@media (hover:hover){.tab:not([aria-selected=true]):hover{background:var(--ocker2)}}
-.kt{display:grid;grid-template-columns:minmax(0,.42fr) minmax(0,1fr);gap:clamp(22px,2.6vw,44px);margin-top:24px}
-.kt-b{position:relative;border-radius:24px;overflow:hidden;background:var(--hell);min-height:560px}
-.kt-b img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s var(--ease)}
-.kt-b img.an{opacity:1}
-.liste{display:none;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:8px 14px;height:100%;animation:auf .35s var(--ease)}
-.liste.an{display:grid}
-@keyframes auf{from{opacity:0}to{opacity:1}}
-.g{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:9px 18px;border-radius:14px;background:var(--hell);min-height:66px;transition:background-color .2s}
-.g h3{font:600 16.5px/1.3 Onest,sans-serif}
-.g p{color:var(--leise);font-size:14.5px;line-height:1.35;margin-top:1px}
-.g b{font-weight:700;font-size:17px;white-space:nowrap}
-.liste.kurz .g{padding:12px 24px}.liste.kurz .g h3{font-size:20px}.liste.kurz .g p{font-size:16px}.liste.kurz .g b{font-size:21px}
-.g.ruf{background:var(--ocker);color:var(--tinte);text-decoration:none}.g.ruf p{color:var(--tinte)}
-@media (max-width:640px){.g.ruf{display:none}}
-@media (hover:hover){.g:hover{background:#f6e3b6}.g:hover p{color:var(--tinte)}}
-.kfuss{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 30px;color:var(--leise);font-size:15px;margin-top:18px}
-.kfuss a{color:var(--tinte);font-weight:600;text-underline-offset:4px;transition:text-decoration-thickness .2s}
-@media (hover:hover){.kfuss a:hover{text-decoration-thickness:3px}}
+/* ---------- Willkommen (Bewertungen) ---------- */
+.welcome{text-align:center}
+.welcome .word{font-family:Cinzel,serif;font-weight:700;font-size:clamp(32px,8.6vw,140px);letter-spacing:.1em;line-height:1;
+  color:transparent;-webkit-text-stroke:1.2px color-mix(in srgb,var(--ink) 55%,transparent);margin:6px 0 0;user-select:none}
+.quotes{position:relative;max-width:860px;margin:-0.2em auto 0}
+.qtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.qtrack::-webkit-scrollbar{display:none}
+.q{flex:0 0 100%;scroll-snap-align:center;padding:10px 64px;margin:0}
+.q blockquote{margin:0;font-family:Cinzel,serif;font-size:clamp(21px,2.5vw,30px);line-height:1.4;letter-spacing:.01em}
+.q figcaption{margin-top:16px;color:var(--ink-2);font-size:15px}
+.quotes .arrow{top:50%}
+.quotes .arrow.l{left:-10px}.quotes .arrow.r{right:-10px}
+.qdots{display:flex;justify-content:center;gap:8px;margin-top:20px}
+.qdots button{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:var(--line);cursor:pointer;transition:background-color .2s,transform .2s}
+.qdots button.on{background:var(--red);transform:scale(1.2)}
+.total{margin-top:22px;font-size:15.5px;color:var(--ink-2)}
+.total a{text-decoration:none;border-bottom:1px solid var(--line);transition:color .2s,border-color .2s}
+@media (hover:hover){.total a:hover{color:var(--red);border-color:var(--red)}}
 
-/* Bilder */
-.bi{background:var(--hell)}
-.rail-w{position:relative;margin-top:clamp(24px,2.8vw,40px);padding:0 64px;margin-left:-12px;margin-right:-12px}
-.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;border-radius:20px}
-.rail::-webkit-scrollbar,.qt::-webkit-scrollbar,.tabs::-webkit-scrollbar{display:none}
-.shot{flex:0 0 calc((100% - 32px)/3);scroll-snap-align:start;border:0;background:none;padding:0;text-align:left}
-.shot .f{display:block;border-radius:20px;overflow:hidden;aspect-ratio:4/4.6}
-.shot img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
-.shot .u{display:block;font-weight:600;font-size:16.5px;margin:12px 2px 2px}
-@media (hover:hover){.shot:hover img{transform:scale(1.04)}}
-.pf{position:absolute;top:50%;width:48px;height:48px;margin-top:-24px;border-radius:50%;border:0;background:var(--tinte);color:#fff;display:grid;place-items:center;transition:background-color .2s,opacity .2s}
-.pf svg{width:20px;height:20px}
-.pf.l{left:0}.pf.r{right:0}
-.rail-w .pf{top:calc(50% - 18px)}
-.pf[disabled]{opacity:.22;cursor:default}
-@media (hover:hover){.pf:not([disabled]):hover{background:#4a3a58}}
-.dots{display:none;justify-content:center;gap:2px;margin-top:16px}
-.dots button{border:0;background:none;padding:8px 5px}
-.dots i{display:block;width:9px;height:9px;border-radius:50%;background:var(--tinte);opacity:.25;transition:opacity .2s,transform .2s}
-.dots .an i{opacity:1;transform:scale(1.15)}
+/* ---------- Öffnungszeiten & Anfahrt ---------- */
+.visit{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4vw,64px);align-items:start;margin-top:36px}
+.hours{list-style:none;margin:0;padding:0}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:13px 14px;margin:0 -14px;border-radius:10px;cursor:pointer;border:1px solid transparent;border-bottom-color:var(--line);transition:background-color .2s,border-color .2s}
+.hrow .d{font-weight:600}
+.hrow .t{font-variant-numeric:tabular-nums;font-weight:500;text-align:right}
+.hrow small{display:block;font-size:13px;color:var(--red);font-weight:600}
+.hrow.today{background:var(--card)}
+.hrow.today .d::after{content:"Heute";margin-left:10px;font:700 11px/1 "Spline Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff8ec;background:var(--red);padding:4px 7px 3px;border-radius:999px;vertical-align:2px}
+.hrow.sel{border-color:var(--red);background:var(--card-h)}
+@media (hover:hover){.hrow:hover{border-color:color-mix(in srgb,var(--red) 60%,transparent);background:var(--card-h)}}
+.map{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card);aspect-ratio:16/10}
+.map{position:relative}
+.map iframe{width:100%;height:100%;border:0;display:block}
+.map iframe[hidden]{display:none}
+.map-facade{all:unset;display:block;position:absolute;inset:0;cursor:pointer}
+.map-facade img{width:100%;height:100%;object-fit:cover;display:block}
+.map-hint{position:absolute;left:12px;bottom:12px;background:#fff;color:var(--ink);font:600 14px/1 "Spline Sans",sans-serif;padding:10px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(30,23,19,.2);transition:background-color .2s,color .2s}
+@media (hover:hover){.map-facade:hover .map-hint{background:var(--red);color:#fff8ec}}
+.map-facade:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.addr{margin-top:20px;font-size:17px}
+.addr strong{font-weight:600}
+.addr .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
 
-/* Stimmen */
-.st{background:var(--ocker)}
-.st-g{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(30px,6vw,110px);align-items:center}
-.note b{display:block;font:900 clamp(104px,14vw,212px)/.8 var(--kopf);font-variant-numeric:lining-nums;letter-spacing:-.05em}
-.note .stern{display:block;font-size:26px;margin-top:22px}
-.note a{display:inline-block;font-weight:600;margin-top:4px;text-underline-offset:4px}
-@media (hover:hover){.note a:hover{text-decoration-thickness:3px}}
-.qs{position:relative;padding:0 66px;min-width:0}
-.qt{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
-.q{flex:0 0 100%;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;padding:4px}
-.q blockquote{font:600 clamp(23px,2.25vw,34px)/1.28 var(--kopf);letter-spacing:-.008em;text-wrap:pretty}
-.q figcaption{margin-top:18px;font-weight:600}
-.qs .dots{display:flex}
+footer{padding:18px clamp(18px,4vw,40px);max-width:1320px;margin:48px auto 24px;width:calc(100% - 2*clamp(18px,5vw,72px));color:var(--ink);font-size:15px;font-weight:500;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:rgba(251,247,240,.94);border:1px solid var(--line);border-radius:14px}
+footer .logo{font-size:22px;margin:0;color:var(--ink);font-weight:700}
 
-/* Besuch */
-.be{padding-top:clamp(52px,6vw,96px);padding-bottom:clamp(52px,6vw,96px)}
-.be-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.62fr);gap:clamp(24px,4vw,72px);align-items:stretch}
-.be-t{display:flex;flex-direction:column;justify-content:space-between;gap:22px}
-.zeit{font:800 clamp(34px,4.3vw,62px)/1 var(--kopf);letter-spacing:-.02em;font-variant-numeric:lining-nums;margin-top:14px}
-.zeit small{display:block;font:500 17px/1.4 Onest,sans-serif;letter-spacing:0;margin-bottom:6px;color:var(--leise)}
-.tage{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
-.tage button{border:0;background:var(--hell);border-radius:12px;padding:10px 0;font-weight:600;position:relative;transition:background-color .2s,color .2s}
-.tage button.an{background:var(--ocker)}
-.tage button.heute::after{content:"";position:absolute;left:50%;bottom:5px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:currentColor}
-@media (hover:hover){.tage button:not(.an):hover{background:var(--lin)}}
-.adr{display:flex;flex-wrap:wrap;gap:10px 44px;font-size:18px}
-.adr a{text-decoration:none;font-weight:600}
-@media (hover:hover){.adr a:hover{text-decoration:underline;text-underline-offset:4px}}
-.adr span{display:block;color:var(--leise);font-size:15px}
-.be .cta{margin:0}
-.karte-b{position:relative;display:block;border-radius:24px;overflow:hidden;min-height:400px;background:var(--hell)}
-.karte-b img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform 1s var(--ease)}
-.karte-b span{position:absolute;left:16px;bottom:16px;background:#fff;color:var(--tinte);border-radius:999px;padding:10px 18px;font-weight:600;font-size:15px;transition:background-color .2s}
-@media (hover:hover){.karte-b:hover img{transform:scale(1.04)}.karte-b:hover span{background:var(--ocker)}}
+/* ---------- Lightbox ---------- */
+.lb{position:fixed;inset:0;z-index:80;background:rgba(12,9,7,.94);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .3s}
+.lb.on{opacity:1;pointer-events:auto}
+.lb img{max-width:94vw;max-height:88vh;border-radius:10px;object-fit:contain}
+.lb button{position:absolute;top:18px;right:18px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(238,227,200,.3);background:transparent;color:#EEE3C8;font-size:24px;cursor:pointer;transition:background-color .2s}
+@media (hover:hover){.lb button:hover{background:rgba(216,50,42,.35)}}
 
-footer{background:var(--tinte);color:#d9d0e0;font-size:14.5px}
-footer .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 26px;padding-top:14px;padding-bottom:14px}
-footer button{border:0;background:none;padding:8px 10px;text-decoration:underline;text-underline-offset:4px;color:#fff;transition:color .2s}
-footer a{color:#fff;text-underline-offset:4px;white-space:nowrap;transition:color .2s}
-@media (hover:hover){footer button:hover,footer a:hover{color:var(--ocker)}}
-
-dialog{border:0;border-radius:22px;padding:30px;max-width:min(520px,92vw);width:100%;color:var(--tinte);background:#fff}
-dialog::backdrop{background:rgba(20,13,26,.7)}
-dialog h2{font-size:30px;margin-bottom:14px}
-dialog p{margin-top:10px;font-size:16px}
-.zu{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:var(--hell);display:grid;place-items:center;transition:background-color .2s}
-.zu svg{width:18px;height:18px}
-@media (hover:hover){.zu:hover{background:var(--ocker)}}
-dialog.bild{background:none;max-width:none;width:auto;padding:0;border-radius:18px;overflow:hidden}
-dialog.bild img{max-width:92vw;max-height:86vh}
-dialog.bild .zu{background:#fff}
-
-.rv{opacity:0;transform:translateY(20px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+/* ---------- Einblenden ---------- */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
 
-@media (max-width:1180px){.nav{display:none}}
-@media (max-width:1180px) and (min-width:901px){.sk{grid-template-columns:1fr}.sk-b{height:300px;min-height:0}}
-@media (max-width:900px){
-  .hero .w{grid-template-columns:1fr;height:auto;min-height:0;gap:26px;padding-bottom:26px;padding-top:26px}
-  .drei{height:min(46svh,420px)}
-  h1{font-size:clamp(38px,12.4vw,92px)}
-  .paar{grid-template-columns:1fr}
-  .kt{grid-template-columns:1fr}.kt-b{min-height:0;aspect-ratio:4/3}
-  
-  .shot{flex-basis:calc((100% - 16px)/2)}
-  .st-g{grid-template-columns:1fr;gap:34px}.st-g>*{min-width:0}
-  .note{display:grid;grid-template-columns:auto 1fr;column-gap:24px;align-items:center}.note b{grid-row:1/3}.note .stern{margin:0;align-self:end}.note a{align-self:start;justify-self:start}
-  .be-g{grid-template-columns:1fr}.karte-b{width:100%;min-height:0;aspect-ratio:4/3}
+/* ---------- Tablet ---------- */
+@media (max-width:1100px){
+  .nav{display:none}
 }
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;min-height:0}
+  .hero-img{order:-1;height:min(62svh,620px)}
+  .hero-img img{object-position:50% 0%}
+  .hero-img::after{background:linear-gradient(0deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 30%,transparent) 30%,transparent 60%)}
+  .hero-txt{padding-top:0;margin-top:-170px;position:relative;z-index:2}
+  .visit{grid-template-columns:1fr}
+  .shot{flex-basis:calc((100% - 18px)/2)}
+  .arrow.l{left:-12px}.arrow.r{right:-12px}
+}
+/* ---------- Telefon ---------- */
 @media (max-width:640px){
   body{font-size:16.5px}
-  .mk{font-size:12px}
-  .head .w{height:64px;gap:8px}
-  .logo img{height:42px}
-  .head .btn{padding:0;width:44px}.head .btn span{display:none}
-  .lang button{padding:9px 9px}
-  .hero .cta .btn{flex:1 1 auto}
-  .drei{gap:7px;height:300px}.drei button{border-radius:16px}.drei span{left:12px;bottom:10px;font-size:18px}
-  .sk{grid-template-columns:38% 1fr;border-radius:20px}.sk-t{padding:18px 16px}.sk h3{font-size:25px}.arten button{font-size:15.5px;padding:9px 8px;gap:8px}.arten{margin-left:-8px;margin-right:-8px}.sk-t>p{font-size:15px}
-  .unt .btn{width:100%}
-  .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:calc(-1*var(--rand));margin-right:calc(-1*var(--rand));padding:0 var(--rand)}.tab{flex:none}
-  .liste{grid-template-columns:1fr;height:auto;grid-auto-rows:auto}.g{padding:9px 14px;min-height:60px}
-  .rail-w{padding:0;margin-left:0;margin-right:calc(-1*var(--rand))}.rail{border-radius:20px 0 0 20px;gap:12px}.shot{flex-basis:82%}.pf{display:none}.rail-w .dots{display:flex;margin-right:var(--rand)}
-  .qs{padding:0}.q{justify-content:flex-start}
-  .be .cta .btn{flex:1 1 auto}
-  footer .w{justify-content:center;text-align:center}
+  .bar{font-size:12px;padding:6px 12px}
+  .head{gap:10px;padding:10px 16px}
+  .logo{font-size:22px}
+  .logo small{font-size:9.5px}
+  .head .btn{padding:10px 14px;font-size:14.5px}
+  .head .btn span{display:none}
+  .toggle{padding:8px 11px}
+  .toggle .t{display:none}
+  .hero-img{height:48svh}
+  .hero-txt{margin-top:-120px;padding-bottom:30px}
+  .hero h1{font-size:64px}
+  .hero h1 span{margin-top:14px;letter-spacing:.3em}
+  .hero .claim{margin-top:22px}
+  .hero .cta .btn{flex:1 1 auto;justify-content:center}
+  .panel{grid-template-columns:1fr}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-18px;margin-right:-18px;padding:0 18px}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:none}
+  .shot{flex-basis:84%}
+  .arrow{display:none}
+  .dots{display:flex}
+  .q{padding:6px 4px}
+  .welcome .word{margin-top:4px}
+  .quotes{margin-top:10px}
 }
-@media (max-width:640px){h1{font-size:10.8vw}}
-@media (max-width:350px){.note{column-gap:14px}.note b{font-size:80px}.note .stern{font-size:20px}.drei span{left:8px;font-size:15.5px}.sk{grid-template-columns:1fr}.sk-b{height:220px;min-height:0}.ig{width:36px}.head .w{gap:4px}}
+/* Erster Bildschirm ohne Foto – gilt auch für Tablet/Telefon */
+@media (max-width:980px){.hero-txt{margin-top:0;padding-top:calc(var(--top-h,110px) + 48px)}}
+@media (max-width:640px){.hero-txt{padding-top:calc(var(--top-h,110px) + 40px);padding-bottom:40px}.hero h1{font-size:76px}}
 </style>
-<script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
+<style id="jr-fuss-css">.jr-fuss a{color:inherit!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:2px!important;border:0!important;background:none!important;box-shadow:none!important}.jr-fuss a{white-space:nowrap}.jr-fuss a:hover{opacity:.75}.jr-fuss-z{display:block;width:100%;flex-basis:100%;text-align:center;font-size:13px;line-height:1.5;padding:10px 16px 12px}</style><style>.hero h1{font-size:clamp(84px,min(11.4vw,20vh),172px);letter-spacing:.16em;margin-left:.16em}.head .ig{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:var(--ink);transition:background-color .2s,color .2s;flex:none}.head .ig svg{width:22px;height:22px}.head .ig:hover{background:var(--red);color:#fff8ec}
+a.map{display:block}a.map img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block;transition:transform .5s var(--ease)}a.map:hover img{transform:scale(1.035)}a.map:hover .map-hint{background:var(--red);color:#fff8ec}
+.kfuss{margin:22px 0 0;color:var(--ink-2);font-size:15px;line-height:1.6}.kfuss a{color:var(--ink);font-weight:600;text-underline-offset:3px}.kfuss a:hover{color:var(--red)}
+@media(min-width:1340px){.rail-wrap .arrow.l{left:-62px}.rail-wrap .arrow.r{right:-62px}}@media(min-width:641px) and (max-width:1339px){.rail-wrap{padding:0 60px}.rail-wrap .arrow.l{left:0}.rail-wrap .arrow.r{right:0}}
+@media(max-width:700px){.hero h1{font-size:clamp(46px,15.4vw,100px);letter-spacing:.07em;margin-left:.07em}.logo{letter-spacing:.16em}.logo small{letter-spacing:.2em}}
+@media(max-width:380px){.head .ig{width:30px}.head .logo{font-size:18px}.head .logo small{font-size:8.5px}}</style><script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
 </head>
 <body>
 
 <div class="top" id="top">
-  <div class="mk" id="mk" role="note"><span data-en="Website draft by">Website-Entwurf von</span> <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <span data-en="for&amp;nbsp;viewing&amp;nbsp;only">nur&nbsp;zur&nbsp;Ansicht</span></div>
-  <header class="head"><div class="w">
-    <a class="logo" href="#start" aria-label="Harput Kebap Haus, nach oben" data-en-label="Harput Kebap Haus, back to top"><img src="img/logo.webp" width="900" height="552" alt="Harput"></a>
-    <nav class="nav" aria-label="Hauptnavigation" data-en-label="Main navigation">
-      <a href="#spiesse" data-en="The spits">Die Spieße</a><a href="#karte" data-en="Menu">Karte</a><a href="#bilder" data-en="Photos">Bilder</a><a href="#stimmen" data-en="Reviews">Stimmen</a><a href="#besuch" data-en="Visit">Besuch</a>
+  <div class="bar" id="bar"><b>Website-Entwurf von Julia &amp; Robin Mirku</b> · nur zur Ansicht. <span class="bar-lang">Gefällt Ihnen der Entwurf? Haben Sie schon eine Website, setzen wir ihn auf Wunsch auf Ihre bestehende Adresse. Der Link bleibt gleich, nur das Aussehen ändert sich.</span></div>
+  <header class="head">
+    <a class="logo" href="#start" aria-label="Harput, nach oben">HARPUT<small>KEBAP HAUS</small></a>
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a href="#karte">Speisekarte</a>
+      <a href="#gaeste">Bewertungen</a>
+      <a href="#bilder">Bilder</a>
+      <a href="#zeiten">Öffnungszeiten</a>
     </nav>
-    <div class="lang" role="group" aria-label="Sprache" data-en-label="Language"><button type="button" data-lang="de" aria-pressed="true">DE</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
     <a class="ig" href="https://www.instagram.com/harputpizzakebap/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor"/></svg></a>
-    <a class="btn" href="tel:+4977318857769" aria-label="Anrufen, 07731 8857769" data-en-label="Call 07731 8857769"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.200.2 2.400.6 3.600.1.300 0 .7-.2 1z"/></svg><span data-en="Call">Anrufen</span></a>
-  </div></header>
+    <div class="lang" role="group" aria-label="Sprache"><button type="button" data-lang="de" aria-pressed="true" lang="de">DE</button><button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button></div>
+    <a class="btn btn-red" href="tel:+4977318857769"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>Anrufen</span></a>
+  </header>
 </div>
 
 <main id="start">
 
-<section class="hero" aria-label="Harput Kebap Haus"><div class="w">
-  <div class="hero-t">
-    <h1 data-en="From&nbsp;the&nbsp;spit&lt;br&gt;into&nbsp;fresh&nbsp;bread">Vom&nbsp;Spieß&nbsp;ins<br>frische&nbsp;Brot</h1>
-    <p data-en="Oven-fresh bread, homemade sauces and two kinds of meat to choose&amp;nbsp;from.">Ofenfrisches Brot, hausgemachte Soßen und zwei Sorten Fleisch zur&nbsp;Wahl.</p>
+
+<section class="hero" aria-label="Harput Kebap Haus">
+  <div class="hero-txt">
+    <h1>HARPUT<span>Kebap Haus · Singen</span></h1>
+    <p class="claim">Frisch vom Grill ins warme Brot.</p>
+    <div class="status" id="status"><i></i><span>Öffnungszeiten werden geladen</span></div>
     <div class="cta">
-      <a class="btn" href="tel:+4977318857769"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.600 6.600l2.200-2.200c.300-.300.700-.400 1-.200 1.200.400 2.400.600 3.600.600.600 0 1 .400 1 1V20c0 .600-.400 1-1 1A17 17 0 0 1 3 4c0-.600.400-1 1-1h3.500c.600 0 1 .400 1 1 0 1.200.200 2.400.600 3.600.100.300 0 .700-.200 1z"/></svg>07731 8857769</a>
-      <a class="btn leer" href="#karte" data-en="See the menu">Zur Karte</a>
+      <a class="btn btn-red" href="tel:+4977318857769"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Anrufen</a>
+      <a class="btn btn-line" href="https://www.google.com/maps/dir/?api=1&amp;destination=Harput+Kebap+Haus+Singen" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Route</a>
     </div>
-    <div class="fakt"><span id="status"><i class="punkt"></i><span></span></span><a href="#stimmen"><b data-en="4.9">4,9</b> <span class="stern" aria-hidden="true">★★★★★</span> <span data-en="683&amp;nbsp;Google reviews">683&nbsp;Google-Bewertungen</span></a></div>
+    <div class="facts">
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Harput+Kebap+Haus+Singen" target="_blank" rel="noopener"><strong>August-Ruf-Straße&nbsp;1</strong>, 78224&nbsp;Singen</a>
+      <a href="tel:+4977318857769"><strong>07731&nbsp;8857769</strong></a>
+      <span><span class="stars">★★★★★</span> 4,9 · 683 Google-Bewertungen</span>
+    </div>
   </div>
-  <div class="drei" id="drei">
-    <button type="button" aria-pressed="false" aria-label="Spieß" data-en-label="Spit"><img class="i0" src="img/spiess.webp" alt="" fetchpriority="high"><span data-en="Spit">Spieß</span></button>
-    <button type="button" aria-pressed="false" aria-label="Brot" data-en-label="Bread"><img class="i1" src="img/brot.webp" alt=""><span data-en="Bread">Brot</span></button>
-    <button type="button" class="an" aria-pressed="true" aria-label="Döner" data-en-label="Döner"><img class="i2" src="img/doener.webp" alt=""><span>Döner</span></button>
+</section>
+
+<nav class="secnav v-new-only" aria-label="Abschnitte"><a href="#karte">Speisekarte</a><a href="#bilder">Bilder</a><a href="#gaeste">Bewertungen</a><a href="#zeiten">Zeiten</a></nav>
+
+
+<section id="karte" aria-labelledby="karte-h">
+  <div class="menu-head rv">
+    <div>
+      <p class="kicker">Speisekarte</p>
+      <h2 class="h2" id="karte-h">Was auf der Karte steht</h2>
+      <p class="lead">Zwei Sorten Fleisch vom Grill: Drehspieß nach Döner Kebap Art oder Yaprak, geschichtet aus Scheiben vom Jungbullen. <b>Rot markiert:</b> was Gäste in ihren Bewertungen besonders loben.</p>
+    </div>
   </div>
-</div></section>
-
-<section class="sp dunkel" id="spiesse"><div class="w">
-  <div class="kopfz rv"><h2 data-en="Two spits, your choice">Zwei Spieße, Sie wählen</h2><p data-en="With iceberg lettuce, tomatoes, coleslaw and&amp;nbsp;onions.">Mit Eisbergsalat, Tomaten, Krautsalat und&nbsp;Zwiebeln.</p></div>
-  <div class="paar rv" id="paar">
-    <article class="sk"><div class="sk-b"><img src="img/spiess-links.webp" alt="Drehspieß am Grill" data-en-alt="Döner spit at the grill" loading="lazy"></div><div class="sk-t"><h3>Drehspieß</h3><p data-en="Minced meat spit, döner style. The&amp;nbsp;classic.">Hackfleisch nach Döner Kebap Art. Der&nbsp;Klassiker.</p><ul class="arten" data-s="0"></ul></div></article>
-    <article class="sk"><div class="sk-b"><img src="img/spiess-rechts.webp" alt="Yaprak Spieß am Grill" data-en-alt="Yaprak spit at the grill" loading="lazy"></div><div class="sk-t"><h3>Yaprak</h3><p data-en="Whole slices of young bull beef, stacked by&amp;nbsp;layer.">Scheiben vom Jungbullen, Lage für Lage&nbsp;geschichtet.</p><ul class="arten" data-s="1"></ul></div></article>
+  <div class="tabs rv" role="tablist" aria-label="Kategorien">
+    <button class="tab" role="tab" aria-selected="true" aria-controls="p0" id="t0">Gäste-Lieblinge</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="p1" id="t1">Drehspieß</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="p2" id="t2">Yaprak</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="p3" id="t3">Pizza</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="p4" id="t4">Pide</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="p5" id="t5">Lahmacun &amp; Seele</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="p6" id="t6">Falafel &amp; Salat</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="p7" id="t7">Snacks &amp; Getränke</button>
   </div>
-  <div class="unt rv"><p id="wahl" aria-live="polite"></p><a class="btn" href="tel:+4977318857769" data-en="Order by phone">Telefonisch bestellen</a></div>
-</div></section>
-
-<section id="karte"><div class="w">
-  <div class="kopfz rv"><h2 data-en="Our menu">Unsere Karte</h2><p data-en="All dishes also to take away.">Alle Gerichte auch zum Mitnehmen.</p></div>
-  <div class="tabs rv" id="tabs" role="tablist" aria-label="Speisekarte" data-en-label="Menu"></div>
-  <div class="kt rv"><div class="kt-b" id="ktb" aria-hidden="true"></div><div id="listen"></div></div>
-  <div class="kfuss"><span data-en="Prices in euros from the printed menu, as of November&amp;nbsp;2025. Every extra side 1.00.&lt;br&gt;Allergens and additives are listed on the menu in the&amp;nbsp;shop.">Preise in Euro laut gedruckter Karte, Stand November&nbsp;2025. Jede weitere Beilage 1,00.<br>Allergene und Zusatzstoffe stehen auf der Karte im&nbsp;Lokal.</span><a href="https://www.lieferando.de/speisekarte/harput-doner-78224" target="_blank" rel="noopener" data-en="Order online for pickup">Online zur Abholung bestellen</a></div>
-</div></section>
-
-<section class="bi" id="bilder"><div class="w">
-  <div class="kopfz rv"><h2 data-en="Fresh on the plate">Frisch auf den Tisch</h2></div>
-  <div class="rail-w rv"><button class="pf l" type="button" data-r="-1" aria-label="Vorheriges Bild" data-en-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <div class="rail" id="rail"></div>
-  <button class="pf r" type="button" data-r="1" aria-label="Nächstes Bild" data-en-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><div class="dots" id="rd"></div></div>
-</div></section>
-
-<section class="st" id="stimmen"><div class="w st-g">
-  <div class="note rv"><b data-en="4.9">4,9</b><span class="stern" aria-hidden="true">★★★★★</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Harput+Kebap+Haus+Singen" target="_blank" rel="noopener" data-en="683&amp;nbsp;reviews on&amp;nbsp;Google">683&nbsp;Bewertungen auf&nbsp;Google</a></div>
-  <div class="qs rv"><button class="pf l" type="button" data-q="-1" aria-label="Vorherige Bewertung" data-en-label="Previous review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <div class="qt" id="qt">
-    <figure class="q"><blockquote lang="de">„Super leckeres Essen, das Brot ist frisch gebacken! Der (ich nehme an) Geschäftsführer, war äusserst aufmerksam und freundlich Kunden wie auch Mitarbeitern gegenüber. Vielen&nbsp;Dank!“</blockquote><figcaption>Argjira Millaku</figcaption></figure>
-    <figure class="q"><blockquote lang="de">„Sehr leckeres Essen, besonders die Pizza und die Döner! Hervorragender Service, alles von hoher Qualität und ein ausgezeichnetes Preis-Leistungs-Verhältnis. Absolut&nbsp;empfehlenswert!“</blockquote><figcaption>Elena Angelena</figcaption></figure>
-    <figure class="q"><blockquote lang="de">„Geschmack vom Scheibenfleisch war sehr gut und der Rest vom Döner war auch sehr lecker. Gute Qualität. Sauberer Laden und netter Besitzer. Die Portion hat satt gemacht und Preis Leistung stimmt für&nbsp;mich“</blockquote><figcaption>sebb b</figcaption></figure>
-    <figure class="q"><blockquote lang="de">„Der Falafeldöner war sehr lecker. Die Falafel wurde extra kleingemacht, damit überall etwas ist. Die Bedienungen waren sehr nett und lustig. Ich würde jederzeit wieder&nbsp;hingehen.“</blockquote><figcaption>Anke Rösch</figcaption></figure>
-    <figure class="q"><blockquote lang="de">„Ich habe mir eine Pizza Schinken bestellt. Sie war sehr schnell fertig und hat gut geschmeckt. Das Personal war außerdem sehr&nbsp;freundlich.“</blockquote><figcaption>Beatriz de los Santos</figcaption></figure>
+  <div class="panels rv" id="panels">
+    <div class="panel on" role="tabpanel" id="p0" aria-labelledby="t0">
+      <div class="item"><h3>Original Kebap <span class="praise">Von Gästen gelobt</span></h3><p>Im Fladenbrot</p><span class="price">9,00</span></div>
+      <div class="item"><h3>Drehspieß Kebap <span class="praise">Von Gästen gelobt</span></h3><p>Im Fladenbrot</p><span class="price">7,50</span></div>
+      <div class="item"><h3>Falafel <span class="praise">Von Gästen gelobt</span></h3><p>Im Fladenbrot</p><span class="price">7,50</span></div>
+      <div class="item"><h3>Pizza Schinken <span class="praise">Von Gästen gelobt</span></h3><p>Mit Putenschinken</p><span class="price">9,00</span></div>
+    </div>
+    <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
+      <div class="item"><h3>Drehspieß Kebap</h3><p>Im Fladenbrot</p><span class="price">7,50</span></div>
+      <div class="item"><h3>Drehspieß Kebap</h3><p>Mit Weichkäse im Fladenbrot</p><span class="price">8,50</span></div>
+      <div class="item"><h3>Drehspieß Kebap klein</h3><p>Im Fladenbrot</p><span class="price">4,50</span></div>
+      <div class="item"><h3>Drehspieß Kebap Box</h3><p>Mit Pommes</p><span class="price">7,50</span></div>
+      <div class="item"><h3>Vegetarischer Kebap</h3><p>Mit Salat, Soße und Weichkäse</p><span class="price">7,50</span></div>
+      <div class="item"><h3>Vegetarischer Kebap</h3><p>Mit Salat und Soße</p><span class="price">7,00</span></div>
+      <div class="item"><h3>Yufka Drehspieß Kebap</h3><p>Im Rollteig</p><span class="price">8,50</span></div>
+      <div class="item"><h3>Yufka vegetarisch</h3><p>Mit Käse</p><span class="price">8,00</span></div>
+      <div class="item"><h3>Yufka vegetarisch</h3><p>Ohne Käse</p><span class="price">7,50</span></div>
+      <div class="item"><h3>Drehspieß Kebap Teller</h3><p>Mit Salat</p><span class="price">11,00</span></div>
+      <div class="item"><h3>Drehspieß Kebap Teller</h3><p>Mit Salat und Pommes</p><span class="price">12,00</span></div>
+    </div>
+    <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2">
+      <div class="item"><h3>Original Kebap <span class="praise">Von Gästen gelobt</span></h3><p>Im Fladenbrot</p><span class="price">9,00</span></div>
+      <div class="item"><h3>Original Kebap klein</h3><p>Im Fladenbrot</p><span class="price">5,00</span></div>
+      <div class="item"><h3>Original Yufka</h3><p>Im Rollteig</p><span class="price">9,90</span></div>
+      <div class="item"><h3>Original Kebap Box</h3><span class="price">9,00</span></div>
+      <div class="item"><h3>Yaprak Kebap Teller</h3><p>Mit Salat</p><span class="price">12,50</span></div>
+      <div class="item"><h3>Yaprak Kebap Teller</h3><p>Mit Salat und Pommes</p><span class="price">13,50</span></div>
+    </div>
+    <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3">
+      <div class="item"><h3>Margherita</h3><span class="price">8,00</span></div>
+      <div class="item"><h3>Zwiebeln</h3><span class="price">9,00</span></div>
+      <div class="item"><h3>Champignon</h3><p>Mit frischen Pilzen</p><span class="price">9,00</span></div>
+      <div class="item"><h3>Salami</h3><p>Mit Rinder-Putensalami</p><span class="price">9,00</span></div>
+      <div class="item"><h3>Schinken <span class="praise">Von Gästen gelobt</span></h3><p>Mit Putenschinken</p><span class="price">9,00</span></div>
+      <div class="item"><h3>Sucuk</h3><p>Mit türkischer Knoblauchwurst</p><span class="price">11,00</span></div>
+      <div class="item"><h3>Kebap Pizza</h3><p>Mit Drehspieß Kebap</p><span class="price">11,00</span></div>
+      <div class="item"><h3>Thunfisch</h3><p>Mit Zwiebeln</p><span class="price">11,00</span></div>
+      <div class="item"><h3>Vegetarisch</h3><p>Mit Peperoni, Zwiebeln und Pilzen</p><span class="price">11,00</span></div>
+      <div class="item"><h3>Schinken und Champignons</h3><p>Mit Putenschinken</p><span class="price">11,00</span></div>
+      <div class="item"><h3>Salami und Champignons</h3><p>Mit Rinder-Putensalami</p><span class="price">11,00</span></div>
+      <div class="item"><h3>Salami und Schinken</h3><p>Mit Rinder-Putensalami und Putenschinken</p><span class="price">11,00</span></div>
+      <div class="item"><h3>Pizza Yaprak</h3><p>Mit Yaprak Fleisch</p><span class="price">12,50</span></div>
+      <div class="item"><h3>Pizza Harput</h3><p>Mit Drehspieß Kebap, Zwiebeln und Champignons</p><span class="price">13,00</span></div>
+    </div>
+    <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4">
+      <div class="item"><h3>Pide</h3><p>Mit Käse</p><span class="price">8,00</span></div>
+      <div class="item"><h3>Pide</h3><p>Mit Weichkäse</p><span class="price">9,00</span></div>
+      <div class="item"><h3>Pide</h3><p>Mit gewürztem Hackfleisch</p><span class="price">10,00</span></div>
+      <div class="item"><h3>Pide</h3><p>Mit Rinder-Putensalami und Käse</p><span class="price">9,00</span></div>
+      <div class="item"><h3>Pide</h3><p>Mit Putenschinken und Käse</p><span class="price">9,00</span></div>
+      <div class="item"><h3>Pide</h3><p>Mit Putenschinken, Ei und Käse</p><span class="price">10,50</span></div>
+      <div class="item"><h3>Pide</h3><p>Mit Sucuk, türkischer Knoblauchwurst</p><span class="price">11,00</span></div>
+      <div class="item"><h3>Pide</h3><p>Mit Drehspieß Kebap</p><span class="price">11,00</span></div>
+      <div class="item"><h3>Pide Harput</h3><p>Mit Drehspieß Kebap, Champignons und Zwiebeln</p><span class="price">13,00</span></div>
+    </div>
+    <div class="panel" role="tabpanel" id="p5" aria-labelledby="t5">
+      <div class="item"><h3>Lahmacun</h3><p>Mit Salat</p><span class="price">7,50</span></div>
+      <div class="item"><h3>Lahmacun</h3><p>Mit Kebapfleisch und Salat</p><span class="price">9,00</span></div>
+      <div class="item"><h3>Lahmacun</h3><p>Mit Yaprak Fleisch</p><span class="price">10,00</span></div>
+      <div class="item"><h3>Seele</h3><p>Mit Käse</p><span class="price">8,00</span></div>
+      <div class="item"><h3>Seele</h3><p>Mit Weichkäse und Knoblauch</p><span class="price">9,00</span></div>
+      <div class="item"><h3>Seele</h3><p>Mit Putenschinken</p><span class="price">9,00</span></div>
+      <div class="item"><h3>Seele</h3><p>Mit Rinder-Putensalami</p><span class="price">9,00</span></div>
+      <div class="item"><h3>Seele</h3><p>Mit Champignons</p><span class="price">9,00</span></div>
+      <div class="item"><h3>Seele</h3><p>Mit Sucuk, türkischer Knoblauchwurst</p><span class="price">11,00</span></div>
+      <div class="item"><h3>Seele vegetarisch</h3><p>Mit Peperoni, Pilzen und Zwiebeln</p><span class="price">11,00</span></div>
+      <div class="item"><h3>Seele</h3><p>Mit Drehspieß Kebap</p><span class="price">11,00</span></div>
+      <div class="item"><h3>Seele</h3><p>Mit Thunfisch und Zwiebeln</p><span class="price">11,00</span></div>
+      <div class="item"><h3>Seele</h3><p>Mit Yaprak Fleisch</p><span class="price">12,50</span></div>
+      <div class="item"><h3>Seele Harput</h3><p>Mit Drehspieß Kebap, Champignons und Zwiebeln</p><span class="price">13,00</span></div>
+    </div>
+    <div class="panel" role="tabpanel" id="p6" aria-labelledby="t6">
+      <div class="item"><h3>Falafel <span class="praise">Von Gästen gelobt</span></h3><p>Im Fladenbrot</p><span class="price">7,50</span></div>
+      <div class="item"><h3>Falafel</h3><p>Im Rollteig</p><span class="price">8,50</span></div>
+      <div class="item"><h3>Falafel Teller</h3><p>Mit Salat und Soße</p><span class="price">10,00</span></div>
+      <div class="item"><h3>Falafel Teller</h3><p>Mit Salat und Pommes</p><span class="price">11,00</span></div>
+      <div class="item"><h3>Gemischter Salat</h3><p>Mit Eisbergsalat, Gurken, Zwiebeln und Kraut</p><span class="price">7,50</span></div>
+      <div class="item"><h3>Hirtensalat</h3><p>Mit Eisbergsalat, Gurken, Tomaten, Peperoni und Weichkäse</p><span class="price">8,00</span></div>
+      <div class="item"><h3>Thunfisch Salat</h3><p>Mit Eisbergsalat, Tomaten und Zwiebeln</p><span class="price">8,00</span></div>
+    </div>
+    <div class="panel" role="tabpanel" id="p7" aria-labelledby="t7">
+      <div class="item"><h3>Portion Pommes</h3><span class="price">4,00</span></div>
+      <div class="item"><h3>Chicken Nuggets Box</h3><span class="price">7,50</span></div>
+      <div class="item"><h3>Chicken Nuggets Teller</h3><p>Mit Salat und Pommes</p><span class="price">10,50</span></div>
+      <div class="item"><h3>Wasser</h3><p>Still oder mit Kohlensäure, 0,5 l, inkl. Pfand</p><span class="price">2,00</span></div>
+      <div class="item"><h3>Cola, Fanta, Mezzo Mix</h3><p>Dose 0,33 l, inkl. Pfand</p><span class="price">2,50</span></div>
+      <div class="item"><h3>Uludağ</h3><p>0,33 l, inkl. Pfand</p><span class="price">2,50</span></div>
+      <div class="item"><h3>Ayran</h3><p>0,2 l</p><span class="price">2,00</span></div>
+      <div class="item"><h3>Red Bull</h3><p>0,25 l, inkl. Pfand</p><span class="price">2,90</span></div>
+      <div class="item"><h3>Getränke in der Flasche</h3><p>0,5 l, inkl. Pfand</p><span class="price">2,90</span></div>
+      <div class="item"><h3>Türkischer Kaffee</h3><span class="price">2,90</span></div>
+      <div class="item"><h3>Tee</h3><p>Groß</p><span class="price">2,50</span></div>
+    </div>
   </div>
-  <button class="pf r" type="button" data-q="1" aria-label="Nächste Bewertung" data-en-label="Next review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><div class="dots" id="qd"></div></div>
-</div></section>
+  <p class="kfuss">Preise in Euro laut gedruckter Karte, November 2025. Jede weitere Beilage 1,00. <span>Allergene und Zusatzstoffe stehen auf der Karte im Lokal.</span> <a href="https://www.lieferando.de/speisekarte/harput-doner-78224" target="_blank" rel="noopener">Online zur Abholung bestellen</a></p>
+</section>
 
-<section class="be" id="besuch"><div class="w be-g">
-  <div class="be-t">
-    <div><h2 data-en="Open every day">Jeden Tag geöffnet</h2><p class="zeit" id="zeit" aria-live="polite"></p></div>
-    <div class="tage" id="tage" role="group" aria-label="Öffnungszeiten" data-en-label="Opening hours"></div>
-    <div class="adr"><div><span data-en="Address">Adresse</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Harput+Kebap+Haus+Singen" target="_blank" rel="noopener">August-Ruf-Straße&nbsp;1, 78224&nbsp;Singen</a></div><div><span data-en="Phone">Telefon</span><a href="tel:+4977318857769">07731&nbsp;8857769</a></div></div>
-    <div class="cta"><a class="btn" href="tel:+4977318857769" data-en="Call">Anrufen</a><a class="btn leer" href="https://www.google.com/maps/dir/?api=1&amp;destination=Harput+Kebap+Haus+Singen" target="_blank" rel="noopener" data-en="Get directions">Route planen</a></div>
+
+<section id="bilder" aria-labelledby="bilder-h">
+  <div class="rv">
+    <p class="kicker">Bei Harput</p>
+    <h2 class="h2" id="bilder-h">Drinnen und auf dem Teller</h2>
   </div>
-  <a class="karte-b" href="https://www.google.com/maps/search/?api=1&amp;query=Harput+Kebap+Haus+Singen" target="_blank" rel="noopener"><img src="img/haus.webp" alt="Eingang mit dem Schriftzug Harput Döner" data-en-alt="Entrance with the Harput Döner sign" loading="lazy"><span data-en="Open in Google Maps">In Google Maps öffnen</span></a>
-</div></section>
+  <div class="rail-wrap rv">
+    <button class="arrow l" type="button" aria-label="Vorheriges Bild" data-dir="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <div class="rail" id="rail">
+      <figure class="shot"><div class="f"><img src="img/saal-700.webp" data-full="img/saal.webp" alt="Gastraum mit Holztischen und hellen Stühlen" loading="lazy"></div><figcaption><b>Gemütlich drinnen</b>, hell und modern</figcaption></figure>
+      <figure class="shot"><div class="f"><img src="img/spiesse-700.webp" data-full="img/spiesse.webp" alt="Zwei Drehspieße am Grill" loading="lazy"></div><figcaption><b>Zwei am Grill</b>, Drehspieß und Yaprak</figcaption></figure>
+      <figure class="shot"><div class="f"><img src="img/yufka-700.webp" data-full="img/yufka.webp" alt="Gerollte Yufka mit Fleisch und Salat" loading="lazy"></div><figcaption><b>Gerollt</b>, Yufka im dünnen Teig</figcaption></figure>
+      <figure class="shot"><div class="f"><img src="img/yaprak-teller-700.webp" data-full="img/yaprak-teller.webp" alt="Yaprak Teller mit Salat und Pommes" loading="lazy"></div><figcaption><b>Auf dem Teller</b>, mit Salat und Pommes</figcaption></figure>
+      <figure class="shot"><div class="f"><img src="img/brote-700.webp" data-full="img/brote.webp" alt="Frisch gebackene Fladenbrote" loading="lazy"></div><figcaption><b>Das Brot</b>, ofenfrisch</figcaption></figure>
+      <figure class="shot"><div class="f"><img src="img/pizza-700.webp" data-full="img/pizza.webp" alt="Pizza aus dem Ofen" loading="lazy"></div><figcaption><b>Pizza</b>, aus dem Ofen</figcaption></figure>
+      <figure class="shot"><div class="f"><img src="img/pide-zwei-700.webp" data-full="img/pide-zwei.webp" alt="Zwei Pide mit Käse" loading="lazy"></div><figcaption><b>Pide</b>, mit viel Käse</figcaption></figure>
+    </div>
+    <button class="arrow r" type="button" aria-label="Nächstes Bild" data-dir="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+    <div class="dots" id="railDots"></div>
+  </div>
+</section>
+
+
+<section class="welcome" id="gaeste" aria-labelledby="gaeste-h">
+  <p class="kicker rv" id="gaeste-h">Was Gäste sagen</p>
+  <p class="word rv" aria-hidden="true">Willkommen</p>
+  <div class="quotes rv">
+    <button class="arrow l" type="button" aria-label="Vorherige Bewertung" data-q="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <div class="qtrack" id="qtrack">
+      <figure class="q"><blockquote>„Sehr leckeres Essen, besonders die Pizza und die Döner! Hervorragender Service, alles von hoher Qualität und ein ausgezeichnetes Preis-Leistungs-Verhältnis. Absolut&nbsp;empfehlenswert!“</blockquote><figcaption><span class="stars">★★★★★</span> Elena Angelena · Google</figcaption></figure>
+      <figure class="q"><blockquote>„Super leckeres Essen, das Brot ist frisch gebacken! Der (ich nehme an) Geschäftsführer, war äusserst aufmerksam und freundlich Kunden wie auch Mitarbeitern gegenüber. Vielen&nbsp;Dank!“</blockquote><figcaption><span class="stars">★★★★★</span> Argjira Millaku · Google</figcaption></figure>
+      <figure class="q"><blockquote>„Der Falafeldöner war sehr lecker. Die Falafel wurde extra kleingemacht, damit überall etwas ist. Die Bedienungen waren sehr nett und lustig. Ich würde jederzeit wieder&nbsp;hingehen.“</blockquote><figcaption><span class="stars">★★★★★</span> Anke Rösch · Google</figcaption></figure>
+      <figure class="q"><blockquote>„Geschmack vom Scheibenfleisch war sehr gut und der Rest vom Döner war auch sehr lecker. Gute Qualität. Sauberer Laden und netter Besitzer. Die Portion hat satt gemacht und Preis Leistung stimmt für&nbsp;mich“</blockquote><figcaption><span class="stars">★★★★★</span> sebb b · Google</figcaption></figure>
+      <figure class="q"><blockquote>„Ich habe mir eine Pizza Schinken bestellt. Sie war sehr schnell fertig und hat gut geschmeckt. Das Personal war außerdem sehr&nbsp;freundlich.“</blockquote><figcaption><span class="stars">★★★★★</span> Beatriz de los Santos · Google</figcaption></figure>
+    </div>
+    <button class="arrow r" type="button" aria-label="Nächste Bewertung" data-q="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+    <div class="qdots" id="qdots"></div>
+  </div>
+  <p class="total rv">Alle Bewertungen auf <a href="https://www.google.com/maps/search/?api=1&amp;query=Harput+Kebap+Haus+Singen" target="_blank" rel="noopener">Google</a></p>
+</section>
+
+
+<section id="zeiten" aria-labelledby="zeiten-h">
+  <div class="rv">
+    <p class="kicker">Öffnungszeiten &amp; Anfahrt</p>
+    <h2 class="h2" id="zeiten-h">Wann und wo</h2>
+  </div>
+  <div class="visit">
+    <div class="rv">
+      <ul class="hours" id="hours" aria-label="Öffnungszeiten"></ul>
+      <p class="lead" style="font-size:16px">Vor Ort genießen oder mitnehmen.</p>
+    </div>
+    <div class="rv">
+      <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Harput+Kebap+Haus+Singen" target="_blank" rel="noopener" aria-label="Harput Kebap Haus in Google Maps öffnen"><img src="img/haus.webp" alt="Eingang mit dem Schriftzug Harput Döner" loading="lazy" decoding="async"><span class="map-hint">In Google Maps öffnen</span></a>
+      <div class="addr">
+        <strong>Harput Kebap Haus</strong><br>August-Ruf-Straße&nbsp;1, 78224&nbsp;Singen
+        <div class="cta">
+          <a class="btn btn-red" href="https://www.google.com/maps/dir/?api=1&amp;destination=Harput+Kebap+Haus+Singen" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Route planen</a>
+          <a class="btn btn-line" href="tel:+4977318857769"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>07731&nbsp;8857769</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 </main>
 
-<footer><div class="w"><span>Harput Kebap Haus</span><span><button type="button" data-dlg="imp" data-en="Legal notice">Impressum</button><button type="button" data-dlg="dat" data-en="Privacy">Datenschutz</button></span><span><span data-en="Website by">Website von</span> <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></span></div></footer>
+<footer>
+  <span class="logo">HARPUT</span>
+  <span class="fuss-r"><span>Harput Kebap Haus</span><nav class="recht-links" aria-label="Rechtliches"><a href="#impressum" data-dlg="dlg-impressum">Impressum</a><a href="#datenschutz" data-dlg="dlg-datenschutz">Datenschutz</a></nav></span>
+  <span class="jr-fuss jr-fuss-z">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></span>
+</footer>
 
-<dialog id="imp" aria-labelledby="imp-h"><button class="zu" type="button" aria-label="Schließen" data-en-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <h2 id="imp-h" data-en="Legal notice">Impressum</h2>
-  <p>Harput Döner UG (haftungsbeschränkt) &amp; Co. KG<br>August-Ruf-Straße 1<br>78224 Singen</p>
-  <p><span data-en="Represented by">Vertretungsberechtigt</span>: Elsa Demir<br><span data-en="Phone">Telefon</span>: <a href="tel:+4977318857769">07731 8857769</a></p>
-  <p>Amtsgericht Freiburg i. Br., HRA 708659<br><span data-en="VAT ID">USt-IdNr.</span>: DE368926896</p></dialog>
-<dialog id="dat" aria-labelledby="dat-h"><button class="zu" type="button" aria-label="Schließen" data-en-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <h2 id="dat-h" data-en="Privacy">Datenschutz</h2>
-  <p data-en="This website sets no cookies and has no contact form. The host briefly stores technically necessary access data such as the IP&amp;nbsp;address.">Diese Website setzt keine Cookies und hat kein Kontaktformular. Der Webhoster speichert kurzzeitig technisch notwendige Zugriffsdaten wie die IP&#8209;Adresse.</p>
-  <p data-en="Links lead to Google Maps, Instagram and Lieferando. Their own privacy policies apply&amp;nbsp;there.">Links führen zu Google Maps, Instagram und Lieferando. Dort gelten deren eigene&nbsp;Datenschutzbestimmungen.</p>
-  <p><span data-en="Responsible">Verantwortlich</span>: Harput Döner UG (haftungsbeschränkt) &amp; Co. KG, 07731&nbsp;8857769</p></dialog>
-<dialog class="bild" id="gross" aria-label="Bild" data-en-label="Photo"><button class="zu" type="button" aria-label="Schließen" data-en-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><img alt=""></dialog>
+<dialog class="recht" id="dlg-impressum" aria-labelledby="t-impressum">
+  <button class="zu" type="button" aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <h3 id="t-impressum">Impressum</h3>
+  <p><b>Harput Döner UG (haftungsbeschränkt) &amp; Co. KG</b><br>August-Ruf-Straße 1<br>78224 Singen</p>
+  <p>Vertretungsberechtigt: Elsa Demir<br>Telefon: <a href="tel:+4977318857769">07731 8857769</a></p>
+  <p>Amtsgericht Freiburg i. Br., HRA 708659<br>USt-IdNr.: DE368926896</p>
+</dialog>
+
+<dialog class="recht" id="dlg-datenschutz" aria-labelledby="t-datenschutz">
+  <button class="zu" type="button" aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <h3 id="t-datenschutz">Datenschutz</h3>
+  <p>Diese Website setzt keine Cookies und hat kein Kontaktformular. Persönliche Daten werden nicht gespeichert.</p>
+  <p>Beim Aufruf speichert der Webhoster technisch notwendige Zugriffsdaten (z. B. IP-Adresse, Zeitpunkt) für kurze Zeit. Schriften werden von Google Fonts geladen.</p>
+  <p>Die Links führen zu Google Maps, Instagram und Lieferando. Dort gelten deren eigene Datenschutzbestimmungen.</p>
+  <p>Die gewählte Sprache (DE/EN) wird nur im Browser gespeichert.</p>
+  <p>Fragen zum Datenschutz: <a href="tel:+4977318857769">07731 8857769</a></p>
+</dialog>
+
+<a class="fab v-new-only" href="tel:+4977318857769" aria-label="Anrufen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+
+<div class="lb" id="lb" aria-hidden="true"><img alt=""><button type="button" aria-label="Schließen">×</button></div>
 
 <script>
 (()=>{
-const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-let L='de'; const t=(d,e)=>L==='en'?e:d, pr=n=>{const s=n.toFixed(2);return L==='en'?s:s.replace('.',',')};
-const ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches, gl=ruhig?'auto':'smooth';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 
-/* Kopf: runter weg, rauf wieder da */
-const top=$('#top'),mk=$('#mk');let th=0,mh=0,ly=scrollY;
-function mess(){th=top.offsetHeight;mh=mk.getBoundingClientRect().height;document.documentElement.style.setProperty('--top-h',th+'px')}
-mess();addEventListener('resize',mess);document.fonts&&document.fonts.ready.then(mess);
-addEventListener('scroll',()=>{const y=scrollY;top.classList.toggle('weg',y>12);
-  if(y<12)top.style.transform='';else if(y>ly+4&&y>th)top.style.transform=`translateY(${-th-30}px)`;else if(y<ly-4)top.style.transform=`translateY(${-mh}px)`;ly=y},{passive:true});
-$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const z=$(a.getAttribute('href'));scrollTo({top:a.getAttribute('href')==='#start'?0:z.getBoundingClientRect().top+scrollY,behavior:gl})}));
+/* ---------- Kopf gleitet sanft ---------- */
+const top=$('#top'), bar=$('#bar');
+let barH=0, topH=0, lastY=scrollY, hst='full';
+function measure(){barH=bar.offsetHeight; topH=top.offsetHeight; document.documentElement.style.setProperty('--top-h',topH+'px');}
+measure(); addEventListener('resize',measure);
+function setTop(s){ if(s===hst) return; hst=s;
+  top.style.transform = s==='full' ? 'translateY(0)' : s==='nobar' ? `translateY(${-barH}px)` : `translateY(${-topH-4}px)`; }
+addEventListener('scroll',()=>{ const y=scrollY;
+  if(y<12) setTop('full');
+  else if(y>lastY+4 && y>topH*2) setTop('hidden');
+  else if(y<lastY-4) setTop('nobar');
+  else if(hst==='full') setTop('nobar');
+  lastY=y; },{passive:true});
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href'); const t=id==='#start'?document.body:$(id); if(!t)return; e.preventDefault();
+  const y=id==='#start'?0:t.getBoundingClientRect().top+scrollY-70; window.scrollTo({top:y,behavior:'smooth'});}));
 
-/* Einblenden */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
-$$('.rv').forEach(e=>io.observe(e));
-addEventListener('scroll',()=>requestAnimationFrame(()=>$$('.rv:not(.in)').forEach(e=>{if(e.getBoundingClientRect().top<innerHeight*.9)e.classList.add('in')})),{passive:true});
+/* ---------- Einblenden ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -8% 0px'});
+$$('.rv').forEach(el=>io.observe(el));
+// Sicherheitsnetz: nichts bleibt unsichtbar, auch bei sehr schnellem Scrollen
+let rvPend=false; function rvNet(){ if(rvPend) return; rvPend=true; requestAnimationFrame(()=>{rvPend=false; const left=$$('.rv:not(.in)');
+  left.forEach(el=>{if(el.getBoundingClientRect().top<innerHeight)el.classList.add('in');}); if(!left.length) removeEventListener('scroll',rvNet);});}
+addEventListener('scroll',rvNet,{passive:true});
+/* Karte: Vorschaubild; die Google-Karte lädt erst nach Antippen (beim Scrollen wird nichts Schweres gestartet) */
+(function(){const b=$('.map-facade'), f=$('.map iframe'); if(!b||!f) return;
+  b.addEventListener('click',()=>{ f.src=f.dataset.src; f.hidden=false; b.remove(); });
+})();
+/* ---------- Speisekarte: Tabs ---------- */
+const tabs=$$('.tab'), panels=$('#panels');
+function fixH(){ panels.style.minHeight=''; if(innerWidth<=640) return; let m=0; $$('.panel',panels).forEach(p=>{const was=p.classList.contains('on'); p.classList.add('on'); m=Math.max(m,p.offsetHeight); if(!was)p.classList.remove('on');}); }
+fixH(); addEventListener('resize',fixH); document.fonts&&document.fonts.ready.then(fixH);
+function showTab(t){tabs.forEach(x=>x.setAttribute('aria-selected',x===t)); $$('.panel').forEach(p=>p.classList.toggle('on',p.id===t.getAttribute('aria-controls')));}
+tabs.forEach(t=>t.addEventListener('click',()=>{showTab(t); t.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});}));
 
-/* Spieß, Brot, Döner */
-const dr=$$('#drei button');
-const zeig=b=>dr.forEach(x=>{x.classList.toggle('an',x===b);x.setAttribute('aria-pressed',x===b)});
-dr.forEach(b=>{b.addEventListener('click',()=>zeig(b));b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')zeig(b)})});
+/* ---------- Galerie: je ein Bild weiter ---------- */
+const rail=$('#rail'), dots=$('#railDots'); let shots=[];
+function refreshShots(){shots=$$('.shot',rail).filter(x=>getComputedStyle(x).display!=='none'); dots.innerHTML=''; shots.forEach(()=>dots.appendChild(document.createElement('i')));}
+refreshShots();
+function step(){return shots[1].offsetLeft-shots[0].offsetLeft;}
+function idx(){return Math.round(rail.scrollLeft/step());}
+function railUI(){const i=idx(); $$('i',dots).forEach((d,k)=>d.classList.toggle('on',k===i));
+  $('.arrow.l',rail.parentNode).disabled=rail.scrollLeft<4; $('.arrow.r',rail.parentNode).disabled=rail.scrollLeft>rail.scrollWidth-rail.clientWidth-4;}
+rail.addEventListener('scroll',()=>requestAnimationFrame(railUI),{passive:true}); railUI();
+$$('.rail-wrap .arrow').forEach(a=>a.addEventListener('click',()=>rail.scrollTo({left:(idx()+ +a.dataset.dir)*step(),behavior:'smooth'})));
 
-/* Zwei Spieße */
-const ART=[['Im Fladenbrot','In flatbread',7.5,9],['Klein','Small',4.5,5],['Yufka im Rollteig','Yufka wrap',8.5,9.9],['Box','Box',7.5,9],['Teller mit Salat','Plate with salad',11,12.5],['Teller mit Salat und Pommes','Plate with salad and fries',12,13.5]];
-let wahl=[1,0];const SN=['Drehspieß','Yaprak'];
-$$('.arten').forEach(u=>ART.forEach((a,i)=>{const s=+u.dataset.s,li=document.createElement('li');li.innerHTML='<button type="button"><span></span><b></b></button>';li.firstChild.addEventListener('click',()=>{wahl=[s,i];malArt()});u.append(li)}));
-function malArt(){$$('.arten').forEach(u=>$$('button',u).forEach((b,i)=>{const a=ART[i],s=+u.dataset.s,an=wahl[0]===s&&wahl[1]===i;b.children[0].textContent=t(a[0],a[1]);b.children[1].textContent=pr(a[2+s])+' €';b.classList.toggle('an',an);b.setAttribute('aria-pressed',an)}));
-  const kl=x=>x.replace(/^(Im|In|Klein|Small)\b/,m=>m.toLowerCase());const a=ART[wahl[1]];$('#wahl').innerHTML=t('Ihre Wahl','Your choice')+': <b>'+SN[wahl[0]]+', '+kl(t(a[0],a[1]))+'</b>, '+pr(a[2+wahl[0]])+' €'}
 
-/* Karte: [Name, Zusatz, Preis, EN-Name, EN-Zusatz] */
-const K=[
-['Beliebt','Popular','teller',[['Original Kebap','Yaprak im Fladenbrot',9,'Original Kebap','Yaprak in flatbread'],['Kebap Teller','mit Salat und Pommes',12,'Kebap Plate','with salad and fries'],['Pizza Yaprak','mit Yaprak Fleisch',12.5,'Pizza Yaprak','with yaprak beef'],['Pide Drehspieß','mit Drehspieß Kebap',11,'Pide Drehspieß','with döner meat'],['Falafel Teller','mit Salat und Pommes',11,'Falafel Plate','with salad and fries']]],
-['Drehspieß','Drehspieß','doener-sosse',[['Drehspieß Kebap','im Fladenbrot',7.5,'Drehspieß Kebap','in flatbread'],['Drehspieß Kebap','mit Weichkäse im Fladenbrot',8.5,'Drehspieß Kebap','with soft cheese in flatbread'],['Drehspieß Kebap klein','im Fladenbrot',4.5,'Small Drehspieß Kebap','in flatbread'],['Drehspieß Kebap Box','mit Pommes',7.5,'Drehspieß Kebap Box','with fries'],['Vegetarischer Kebap','mit Salat, Soße und Weichkäse',7.5,'Vegetarian Kebap','with salad, sauce and soft cheese'],['Vegetarischer Kebap','mit Salat und Soße',7,'Vegetarian Kebap','with salad and sauce'],['Yufka Drehspieß Kebap','im Rollteig',8.5,'Yufka Drehspieß Kebap','rolled in thin dough'],['Yufka vegetarisch','mit Käse',8,'Vegetarian Yufka','with cheese'],['Yufka vegetarisch','ohne Käse',7.5,'Vegetarian Yufka','without cheese'],['Drehspieß Kebap Teller','mit Salat',11,'Drehspieß Kebap Plate','with salad'],['Drehspieß Kebap Teller','mit Salat und Pommes',12,'Drehspieß Kebap Plate','with salad and fries']]],
-['Yaprak','Yaprak','yaprak-teller',[['Original Kebap','im Fladenbrot',9,'Original Kebap','in flatbread'],['Original Kebap klein','im Fladenbrot',5,'Small Original Kebap','in flatbread'],['Original Yufka','im Rollteig',9.9,'Original Yufka','rolled in thin dough'],['Original Kebap Box','',9,'Original Kebap Box',''],['Yaprak Kebap Teller','mit Salat',12.5,'Yaprak Kebap Plate','with salad'],['Yaprak Kebap Teller','mit Salat und Pommes',13.5,'Yaprak Kebap Plate','with salad and fries']]],
-['Pizza','Pizza','pizza',[['Margherita','',8,'Margherita',''],['Zwiebeln','',9,'Onion',''],['Champignon','mit frischen Pilzen',9,'Mushroom','with fresh mushrooms'],['Salami','mit Rinder-Putensalami',9,'Salami','with beef and turkey salami'],['Schinken','mit Putenschinken',9,'Ham','with turkey ham'],['Sucuk','mit türkischer Knoblauchwurst',11,'Sucuk','with Turkish garlic sausage'],['Kebap Pizza','mit Drehspieß Kebap',11,'Kebap Pizza','with döner meat'],['Thunfisch','mit Zwiebeln',11,'Tuna','with onions'],['Vegetarisch','mit Peperoni, Zwiebeln und Pilzen',11,'Vegetarian','with peppers, onions and mushrooms'],['Schinken und Champignons','mit Putenschinken',11,'Ham and Mushroom','with turkey ham'],['Salami und Champignons','mit Rinder-Putensalami',11,'Salami and Mushroom','with beef and turkey salami'],['Salami und Schinken','mit Rinder-Putensalami und Putenschinken',11,'Salami and Ham','with beef and turkey salami, turkey ham'],['Pizza Yaprak','mit Yaprak Fleisch',12.5,'Pizza Yaprak','with yaprak beef'],['Pizza Harput','mit Drehspieß Kebap, Zwiebeln und Champignons',13,'Pizza Harput','with döner meat, onions and mushrooms']]],
-['Pide','Pide','pide-zwei',[['Pide','mit Käse',8,'Pide','with cheese'],['Pide','mit Weichkäse',9,'Pide','with soft cheese'],['Pide','mit gewürztem Hackfleisch',10,'Pide','with seasoned minced meat'],['Pide','mit Rinder-Putensalami und Käse',9,'Pide','with beef and turkey salami, cheese'],['Pide','mit Putenschinken und Käse',9,'Pide','with turkey ham and cheese'],['Pide','mit Putenschinken, Ei und Käse',10.5,'Pide','with turkey ham, egg and cheese'],['Pide','mit Sucuk, türkischer Knoblauchwurst',11,'Pide','with sucuk, Turkish garlic sausage'],['Pide','mit Drehspieß Kebap',11,'Pide','with döner meat'],['Pide Harput','mit Drehspieß Kebap, Champignons und Zwiebeln',13,'Pide Harput','with döner meat, mushrooms and onions']]],
-['Lahmacun & Seele','Lahmacun & Seele','lahmacun',[['Lahmacun','mit Salat',7.5,'Lahmacun','with salad'],['Lahmacun','mit Kebapfleisch und Salat',9,'Lahmacun','with döner meat and salad'],['Lahmacun','mit Yaprak Fleisch',10,'Lahmacun','with yaprak beef'],['Seele','mit Käse',8,'Seele','baked bread with cheese'],['Seele','mit Weichkäse und Knoblauch',9,'Seele','with soft cheese and garlic'],['Seele','mit Putenschinken',9,'Seele','with turkey ham'],['Seele','mit Rinder-Putensalami',9,'Seele','with beef and turkey salami'],['Seele','mit Champignons',9,'Seele','with mushrooms'],['Seele','mit Sucuk, türkischer Knoblauchwurst',11,'Seele','with sucuk, Turkish garlic sausage'],['Seele vegetarisch','mit Peperoni, Pilzen und Zwiebeln',11,'Vegetarian Seele','with peppers, mushrooms and onions'],['Seele','mit Drehspieß Kebap',11,'Seele','with döner meat'],['Seele','mit Thunfisch und Zwiebeln',11,'Seele','with tuna and onions'],['Seele','mit Yaprak Fleisch',12.5,'Seele','with yaprak beef'],['Seele Harput','mit Drehspieß Kebap, Champignons und Zwiebeln',13,'Seele Harput','with döner meat, mushrooms and onions']]],
-['Falafel & Salat','Falafel & Salad','salat',[['Falafel','im Fladenbrot',7.5,'Falafel','in flatbread'],['Falafel','im Rollteig',8.5,'Falafel','rolled in thin dough'],['Falafel Teller','mit Salat und Soße',10,'Falafel Plate','with salad and sauce'],['Falafel Teller','mit Salat und Pommes',11,'Falafel Plate','with salad and fries'],['Gemischter Salat','mit Eisbergsalat, Gurken, Zwiebeln und Kraut',7.5,'Mixed Salad','with iceberg lettuce, cucumber, onions and cabbage'],['Hirtensalat','mit Eisbergsalat, Gurken, Tomaten, Peperoni und Weichkäse',8,'Shepherd’s Salad','with iceberg lettuce, cucumber, tomatoes, peppers and soft cheese'],['Thunfisch Salat','mit Eisbergsalat, Tomaten und Zwiebeln',8,'Tuna Salad','with iceberg lettuce, tomatoes and onions']]],
-['Snacks & Getränke','Snacks & Drinks','bank',[['Portion Pommes','',4,'Portion of Fries',''],['Chicken Nuggets Box','',7.5,'Chicken Nuggets Box',''],['Chicken Nuggets Teller','mit Salat und Pommes',10.5,'Chicken Nuggets Plate','with salad and fries'],['Wasser','still oder mit Kohlensäure, 0,5 l, inkl. Pfand',2,'Water','still or sparkling, 0.5 l, deposit included'],['Cola, Fanta, Mezzo Mix','Dose 0,33 l, inkl. Pfand',2.5,'Cola, Fanta, Mezzo Mix','can 0.33 l, deposit included'],['Uludağ','0,33 l, inkl. Pfand',2.5,'Uludağ','0.33 l, deposit included'],['Ayran','0,2 l',2,'Ayran','0.2 l'],['Red Bull','0,25 l, inkl. Pfand',2.9,'Red Bull','0.25 l, deposit included'],['Getränke in der Flasche','0,5 l, inkl. Pfand',2.9,'Bottled drinks','0.5 l, deposit included'],['Türkischer Kaffee','',2.9,'Turkish Coffee',''],['Tee','groß',2.5,'Tea','large']]]
-];
-const tabs=$('#tabs'),ktb=$('#ktb'),ls=$('#listen');
-K.forEach((k,i)=>{const b=document.createElement('button');b.type='button';b.className='tab';b.id='t'+i;b.setAttribute('role','tab');b.setAttribute('aria-controls','p'+i);b.onclick=()=>{tab(i);const x=b.offsetLeft-(tabs.clientWidth-b.offsetWidth)/2;tabs.scrollTo({left:x,behavior:gl})};tabs.append(b);
-  const im=new Image();im.loading='lazy';im.alt='';im.src='img/'+k[2]+'.webp';ktb.append(im);
-  const d=document.createElement('div');d.className='liste'+(k[3].length<8?' kurz':'');d.id='p'+i;d.setAttribute('role','tabpanel');d.setAttribute('aria-labelledby','t'+i);ls.append(d)});
-let ti=0;
-function tab(i){ti=i;$$('.tab').forEach((b,j)=>b.setAttribute('aria-selected',i===j));$$('img',ktb).forEach((m,j)=>m.classList.toggle('an',i===j));$$('.liste').forEach((l,j)=>l.classList.toggle('an',i===j))}
-function malKarte(){const s=x=>x.replace('&','&amp;');K.forEach((k,i)=>{$('#t'+i).textContent=t(k[0],k[1]);$('#p'+i).innerHTML=k[3].map(g=>{const n=t(g[0],g[3]),z=t(g[1],g[4]);return '<div class="g"><div><h3>'+s(n)+'</h3>'+(z?'<p>'+z+'</p>':'')+'</div><b>'+pr(g[2])+'</b></div>'}).join('')+(k[3].length%2?'<a class="g ruf" href="tel:+4977318857769"><div><h3>'+t('Telefonisch bestellen','Order by phone')+'</h3><p>07731 8857769</p></div></a>':'')});hoehe()}
-function hoehe(){ls.style.minHeight='';if(innerWidth<=640)return;let m=0;$$('.liste').forEach(l=>{const a=l.classList.contains('an');l.classList.add('an');l.style.height='auto';m=Math.max(m,l.offsetHeight);l.style.height='';if(!a)l.classList.remove('an')});
-  const gross=innerWidth>900;if(gross)m=Math.max(m,560);ls.style.height=m+'px';ktb.style.height=gross?m+'px':''}
-addEventListener('resize',()=>{if(innerWidth<=640)ls.style.height=ktb.style.height='';hoehe()});document.fonts&&document.fonts.ready.then(hoehe);
+[$('#rail'),$('#qtrack')].forEach(el=>{ let acc=0, locked=false, quiet=0;
+  const stepW=()=>el===rail?step():qt.clientWidth, cur=()=>Math.round(el.scrollLeft/stepW());
+  el.addEventListener('wheel',e=>{
+    const k=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;
+    if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){ if(e.deltaX!==0){ e.preventDefault(); window.scrollBy(0,e.deltaY*k); } return; }
+    if(e.deltaX===0) return;
+    e.preventDefault(); clearTimeout(quiet); quiet=setTimeout(()=>{acc=0; locked=false;},220);
+    if(locked) return; acc+=e.deltaX*k;
+    if(Math.abs(acc)>=30){ locked=true; const n=Math.max(0,Math.min((el===rail?shots:qs).length-1,cur()+(acc>0?1:-1)));
+      el.scrollTo({left:n*stepW(),behavior:'smooth'}); }
+  },{passive:false}); });
 
-/* Bilder */
-const B=[['yufka','Yufka, frisch gerollt','Yufka, freshly rolled'],['brote','Fladenbrot aus dem Ofen','Flatbread from the oven'],['falafel','Falafel im Fladenbrot','Falafel in flatbread'],['saal','Platz zum Sitzen','Room to sit down'],['sucuk','Pizza mit Sucuk','Pizza with sucuk'],['spiesse','Beide Spieße am Grill','Both spits at the grill']];
-const rail=$('#rail'),rd=$('#rd'),gr=$('#gross');
-B.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.className='shot';b.innerHTML='<span class="f"><img loading="lazy" src="img/'+x[0]+'.webp" alt=""></span><span class="u"></span>';b.onclick=()=>{const m=$('img',gr);m.src='img/'+x[0]+'.webp';m.alt=t(x[1],x[2]);gr.showModal()};rail.append(b);
-  const d=document.createElement('button');d.type='button';d.innerHTML='<i></i>';d.onclick=()=>zuB(i);rd.append(d)});
-const sh=$$('.shot'),schr=()=>sh[1].offsetLeft-sh[0].offsetLeft,bi=()=>Math.round(rail.scrollLeft/schr()),zuB=i=>rail.scrollTo({left:i*schr(),behavior:gl});
-function bUI(){const i=bi(),ende=rail.scrollLeft>rail.scrollWidth-rail.clientWidth-6;$$('button',rd).forEach((d,k)=>d.classList.toggle('an',k===(ende&&innerWidth<=640?sh.length-1:i)));$('[data-r="-1"]').disabled=rail.scrollLeft<6;$('[data-r="1"]').disabled=ende}
-rail.addEventListener('scroll',()=>requestAnimationFrame(bUI),{passive:true});$$('[data-r]').forEach(p=>p.onclick=()=>zuB(bi()+ +p.dataset.r));
+/* ---------- Lightbox (schliesst beim Scrollen, hält die Seite nie fest) ---------- */
+const lb=$('#lb'), lbImg=$('img',lb);
+function closeLb(){lb.classList.remove('on');lb.setAttribute('aria-hidden','true');}
+$$('.shot',rail).forEach(s=>s.addEventListener('click',()=>{const im=$('img',s); lbImg.src=im.dataset.full; lbImg.alt=im.alt; lb.classList.add('on'); lb.setAttribute('aria-hidden','false');}));
+lb.addEventListener('click',closeLb); addEventListener('keydown',e=>{if(e.key==='Escape')closeLb();});
+lb.addEventListener('wheel',closeLb,{passive:true}); lb.addEventListener('touchmove',closeLb,{passive:true});
 
-/* Stimmen */
-const qt=$('#qt'),qs=$$('.q'),qd=$('#qd'),qi=()=>Math.round(qt.scrollLeft/qt.clientWidth),zuQ=i=>qt.scrollTo({left:i*qt.clientWidth,behavior:gl});
-qs.forEach((_,i)=>{const d=document.createElement('button');d.type='button';d.innerHTML='<i></i>';d.onclick=()=>zuQ(i);qd.append(d)});
-function qUI(){const i=qi();$$('button',qd).forEach((d,k)=>d.classList.toggle('an',k===i));$('[data-q="-1"]').disabled=i===0;$('[data-q="1"]').disabled=i===qs.length-1}
-qt.addEventListener('scroll',()=>requestAnimationFrame(qUI),{passive:true});$$('[data-q]').forEach(p=>p.onclick=()=>zuQ(qi()+ +p.dataset.q));
 
-/* Ein Wisch = ein Bild; senkrecht scrollt immer die Seite */
-[[rail,bi,zuB,B.length],[qt,qi,zuQ,qs.length]].forEach(([el,cur,zu,n])=>{let acc=0,zu2=false,r=0;el.addEventListener('wheel',e=>{const k=e.deltaMode===1?16:1;if(Math.abs(e.deltaY)>=Math.abs(e.deltaX)){if(e.deltaX!==0){e.preventDefault();scrollBy(0,e.deltaY*k)}return}
-  e.preventDefault();clearTimeout(r);r=setTimeout(()=>{acc=0;zu2=false},220);if(zu2)return;acc+=e.deltaX*k;if(Math.abs(acc)>=30){zu2=true;zu(Math.max(0,Math.min(n-1,cur()+(acc>0?1:-1))))}},{passive:false})});
+document.querySelectorAll('.tabs').forEach(el=>el.addEventListener('wheel',e=>{const k=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;if(e.ctrlKey||e.deltaX===0||Math.abs(e.deltaY)<Math.abs(e.deltaX))return;e.preventDefault();window.scrollBy(0,e.deltaY*k);},{passive:false}));
 
-/* Zeiten: 0 = Sonntag */
-const AUF=[12,11,11,11,11,11,11],ZU=23,TG=[['Sonntag','Sunday'],['Montag','Monday'],['Dienstag','Tuesday'],['Mittwoch','Wednesday'],['Donnerstag','Thursday'],['Freitag','Friday'],['Samstag','Saturday']];
-function jetzt(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),g=x=>p.find(y=>y.type===x).value;return{d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday')),h:+g('hour')+g('minute')/60}}
-let tag=jetzt().d;const tage=$('#tage');
-[1,2,3,4,5,6,0].forEach(d=>{const b=document.createElement('button');b.type='button';b.dataset.d=d;b.onclick=()=>{tag=d;malZeit()};tage.append(b)});
-function malZeit(){const j=jetzt(),st=$('#status');const off=j.h>=AUF[j.d]&&j.h<ZU;st.classList.toggle('offen',off);
-  $('span',st).textContent=off?t('Jetzt geöffnet bis 23 Uhr','Open now until 11 pm'):j.h<AUF[j.d]?t('Öffnet heute um '+AUF[j.d]+' Uhr','Opens today at '+(AUF[j.d]===12?'noon':'11 am')):t('Öffnet morgen um '+AUF[(j.d+1)%7]+' Uhr','Opens tomorrow at '+(AUF[(j.d+1)%7]===12?'noon':'11 am'));
-  $$('button',tage).forEach(b=>{const d=+b.dataset.d;b.textContent=t(TG[d][0].slice(0,2),TG[d][1].slice(0,3));b.setAttribute('aria-label',t(TG[d][0],TG[d][1]));b.classList.toggle('an',d===tag);b.classList.toggle('heute',d===j.d);b.setAttribute('aria-pressed',d===tag)});
-  $('#zeit').innerHTML='<small>'+t(TG[tag][0],TG[tag][1])+(tag===j.d?t(', heute',', today'):'')+'</small>'+t(AUF[tag]+' bis 23 Uhr',(AUF[tag]===12?'Noon':'11 am')+' to 11 pm')}
-setInterval(malZeit,60000);
+/* ---------- Bewertungen: je eine ---------- */
+const qt=$('#qtrack'), qs=$$('.q',qt), qd=$('#qdots');
+qs.forEach((_,i)=>{const b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label','Bewertung '+(i+1)); b.addEventListener('click',()=>qt.scrollTo({left:i*qt.clientWidth,behavior:'smooth'})); qd.appendChild(b);});
+function qi(){return Math.round(qt.scrollLeft/qt.clientWidth);}
+function qUI(){const i=qi(); $$('button',qd).forEach((b,k)=>b.classList.toggle('on',k===i)); $('[data-q="-1"]').disabled=i===0; $('[data-q="1"]').disabled=i===qs.length-1;}
+qt.addEventListener('scroll',()=>requestAnimationFrame(qUI),{passive:true}); qUI();
+$$('[data-q]').forEach(a=>a.addEventListener('click',()=>qt.scrollTo({left:(qi()+ +a.dataset.q)*qt.clientWidth,behavior:'smooth'})));
 
-/* Fenster */
-$$('[data-dlg]').forEach(b=>b.onclick=()=>$('#'+b.dataset.dlg).showModal());
-$$('dialog').forEach(d=>{$('.zu',d).onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close()})});
+/* ---------- Öffnungszeiten ---------- */
+// 0=So … 6=Sa
+const CLOSE=[23,23,23,23,23,23,23], OPEN=[12,11,11,11,11,11,11];
+const NAMES=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+const SHORT=['So','Mo','Di','Mi','Do','Fr','Sa'];
+function zurich(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+  const g=t=>p.find(x=>x.type===t).value; const wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday'));
+  return {d:wd,t:(+g('hour')%24)+(+g('minute'))/60};}
+function fmtClose(c){return c+' Uhr';}
+function state(){const z=zurich(); const prev=(z.d+6)%7;
+  if(z.t<CLOSE[prev]-24) return {open:true,until:CLOSE[prev]-24-z.t,close:CLOSE[prev],day:prev,z};
+  if(z.t>=OPEN[z.d] && z.t<CLOSE[z.d]) return {open:true,until:CLOSE[z.d]-z.t,close:CLOSE[z.d],day:z.d,z};
+  return {open:false,next:z.t<OPEN[z.d]?OPEN[z.d]:OPEN[(z.d+1)%7],z};}
+function dur(h){const m=Math.round(h*60), H=Math.floor(m/60), M=m%60; return [H?H+' Std.':'',M?M+' Min.':''].filter(Boolean).join(' ')||'1 Min.';}
+let st=state(); const stEl=$('#status'), forceNight=/[?&]nacht=1/.test(location.search);
+function isNight(){ if(forceNight) return true; if(!st.open||st.close<=24) return false; return st.z.t>=20 || st.z.d!==st.day; }
+function paintStatus(){ const en=document.documentElement.lang.indexOf('en')===0, nn=document.documentElement.classList.contains('v-new')&&isNight();
+  stEl.classList.toggle('on',st.open||nn); stEl.classList.toggle('night',nn);
+  const de=nn?'Heute Nacht bis 5 Uhr':st.open?'Jetzt offen · bis '+fmtClose(st.close):'Geschlossen · öffnet um '+st.next+' Uhr';
+  $('span',stEl).textContent=(en&&EN[de])?EN[de]:de; }
 
-/* Sprache */
-const tx=$$('[data-en]').map(e=>[e,e.innerHTML,e.dataset.en]),at=[...$$('[data-en-label]').map(e=>[e,'aria-label',e.getAttribute('aria-label'),e.dataset.enLabel]),...$$('[data-en-alt]').map(e=>[e,'alt',e.alt,e.dataset.enAlt])];
-const ME={de:[document.title,$('meta[name=description]').content],en:['Harput Kebap Haus, Singen','Harput Kebap Haus in Singen. Döner, yufka, pizza, pide and lahmacun with oven-fresh bread and homemade sauces.']};
-function sprache(l){L=l;document.documentElement.lang=l==='en'?'en-GB':'de';tx.forEach(([e,d,n])=>{e.innerHTML=l==='en'?n:d});at.forEach(([e,a,d,n])=>e.setAttribute(a,l==='en'?n:d));
-  document.title=ME[l][0];$('meta[name=description]').content=ME[l][1];$$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
-  malArt();malKarte();malZeit();sh.forEach((b,i)=>{$('.u',b).textContent=t(B[i][1],B[i][2]);$('img',b).alt=t(B[i][1],B[i][2])});
-  $$('button',rd).forEach((d,i)=>d.setAttribute('aria-label',t('Bild ','Photo ')+(i+1)));$$('button',qd).forEach((d,i)=>d.setAttribute('aria-label',t('Bewertung ','Review ')+(i+1)));
-  mess();bUI();qUI();try{localStorage.setItem('harput-lang',l)}catch(e){}}
-$$('.lang button').forEach(b=>b.onclick=()=>sprache(b.dataset.lang));
-let sp='de';try{sp=localStorage.getItem('harput-lang')||'de'}catch(e){}
-tab(0);sprache(sp==='en'?'en':'de');
+setInterval(()=>{st=state();paintStatus();},60000);
+
+// Öffnungszeiten als Liste: heute markiert, Klick wählt einen Tag
+const hours=$('#hours'), T=d=>OPEN[d]+':00 bis 23:00';
+const today=st.open?st.day:st.z.d;
+[1,2,3,4,5,6,0].forEach(d=>{const li=document.createElement('li'); li.className='hrow'+(d===today?' today':''); li.tabIndex=0;
+  li.innerHTML='<span class="d">'+NAMES[d]+(CLOSE[d]>24?'<span class="nacht v-new-only">bis 5 Uhr früh</span>':'')+'</span><span class="t">'+T(d)+'</span>';
+  const pick=()=>{$$('.hrow',hours).forEach(x=>x.classList.toggle('sel',x===li));};
+  li.addEventListener('click',pick); li.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});
+  hours.appendChild(li);});
+
+/* ---------- Impressum / Datenschutz ---------- */
+$$('[data-dlg]').forEach(a=>a.addEventListener('click',e=>{const d=document.getElementById(a.dataset.dlg); if(d&&d.showModal){e.preventDefault(); d.showModal();}}));
+$$('dialog.recht').forEach(d=>{$('.zu',d).addEventListener('click',()=>d.close()); d.addEventListener('click',e=>{if(e.target===d)d.close();});});
+
+/* ---------- Sprache DE/EN (Auswahl wird gespeichert) ---------- */
+const EN={"Website von": "Website by", "Besuchen Sie unsere Website": "Visit our website", "Website-Entwurf von Julia & Robin Mirku": "Website draft by Julia & Robin Mirku", "· nur zur Ansicht.": "· preview only.", "Speisekarte": "Menu", "Bewertungen": "Reviews", "Bilder": "Photos", "Öffnungszeiten": "Opening hours", "Anrufen": "Call", "Öffnungszeiten werden geladen": "Loading opening hours", "Route": "Directions", "Rot markiert:": "Marked in red:", "was Gäste in ihren Bewertungen besonders loben.": "what guests praise most in their reviews.", "Kebab Spezial": "Special kebabs", "Box & Pommes": "Boxes & chips", "Fladenbrot": "Flatbread Wrap", "Kleiner Kebab": "Small Kebab", "Von Gästen gelobt": "Guest favourite", "Vegi Falafel": "Veggie Falafel", "Falafel mit Salat": "Falafel with salad", "Mit Sucuk, der türkischen Wurst": "With sucuk, a Turkish sausage", "Schnitzelbrot": "Schnitzel Sandwich", "Schnitzel im Brot, mit Salat": "Schnitzel in bread, with salad", "Lahmacun gerollt": "Lahmacun Wrap", "Mit Salat · mit Kebabfleisch + 3.00": "With salad · add kebab meat + 3.00", "Mit Gyrosfleisch": "With gyros meat", "Mit Jalapeños und Mais": "With jalapeños and sweetcorn", "Mit Mozzarella und Pommes frites": "With mozzarella and chips", "Schweizer Kebab": "Swiss Kebab", "Mit Raclettekäse und Speck": "With raclette cheese and bacon", "Mit Ei und Raclettekäse": "With egg and raclette cheese", "Griechischer Kebab": "Greek Kebab", "Mit Fetakäse": "With feta cheese", "Mit Ananas": "With pineapple", "Vegi Kebab": "Veggie Kebab", "Falafel und Käse mit Salat": "Falafel and cheese with salad", "Pide – das türkische Schiffchen aus dem Ofen.": "Pide – the Turkish boat-shaped flatbread, baked in the oven.", "Mit Mozzarella": "With mozzarella", "Pide Feta & Spinat": "Pide Feta & Spinach", "Mit Fetakäse und Spinat": "With feta cheese and spinach", "Pide Hackfleisch": "Pide Minced Meat", "Mit Hackfleisch und Mozzarella": "With minced meat and mozzarella", "Mit Sucuk, Fetakäse und Ei": "With sucuk, feta cheese and egg", "Pizza-Combo: jede Pizza mit einem Getränk (0,33 l).": "Pizza combo: every pizza comes with a drink (0.33 l).", "Die scharfe Pizza": "The spicy pizza", "Mit Salami": "With salami", "Rind-Salami": "Beef Salami", "Mit Rindssalami": "With beef salami", "Mit Schinken und Champignons": "With ham and mushrooms", "120 g, mit Salat, Zwiebeln, Tomaten und Haussauce": "120 g, with lettuce, onions, tomatoes and house sauce", "120 g, mit Salat, Zwiebeln, Tomaten, Käse und Haussauce": "120 g, with lettuce, onions, tomatoes, cheese and house sauce", "120 g, mit Salat, Zwiebeln, Tomaten, Raclettekäse, Speck und Haussauce": "120 g, with lettuce, onions, tomatoes, raclette cheese, bacon and house sauce", "Haus Burger": "House Burger", "2 × 120 g, Doppelburger mit Speck, Salat, Zwiebeln, Tomaten, Raclettekäse, Ei und Haussauce": "2 × 120 g, double burger with bacon, lettuce, onions, tomatoes, raclette cheese, egg and house sauce", "Kebab-Box": "Kebab Box", "Vegi-Box Käse": "Veggie Box with Cheese", "Mit Salat und Pommes frites": "With salad and chips", "Vegi-Box Falafel": "Veggie Box with Falafel", "Chicken-Nuggets": "Chicken Nuggets", "6 Stück, mit Pommes frites": "6 pieces, with chips", "Fischknusperli": "Crispy Fish Bites", "Mit Pommes frites": "With chips", "Portion Pommes klein": "Small Portion of Chips", "Pommes frites": "Chips", "Portion Pommes gross": "Large Portion of Chips", "Drinnen und auf dem Teller": "Inside and on the plate", "Gemütlich drinnen": "Cosy inside", "Die Theke": "The counter", "– Fleisch frisch vom Spiess": "– meat fresh from the spit", "Gerollt": "Rolled", "– im Fladenbrot": "– in flatbread", "Auf dem Teller": "On the plate", "– mit Salat und Pommes": "– with salad and chips", "– für Käse-Fans": "– for cheese lovers", "– aus dem Ofen": "– fresh from the oven", "Was Gäste sagen": "What guests say", "Willkommen": "Welcome", "Google-Bewertung": "Google review · original in German", "Alle Bewertungen auf": "All reviews on", "Öffnungszeiten & Anfahrt": "Opening hours & directions", "Wann und wo": "When and where", "Montag": "Monday", "Dienstag": "Tuesday", "Mittwoch": "Wednesday", "Donnerstag": "Thursday", "Freitag": "Friday", "Samstag": "Saturday", "Sonntag": "Sunday", "Vor Ort genießen oder mitnehmen.": "Enjoy it here or take it away.", "Route planen": "Get directions", "Hauptnavigation": "Main navigation", "Kategorien": "Categories", "Vorheriges Bild": "Previous photo", "Nächstes Bild": "Next photo", "Theke mit den Menütafeln": "Counter with the menu boards", "Gerollter Dürüm": "Rolled dürüm", "Pizza aus dem Ofen": "Pizza fresh from the oven", "Vorherige Bewertung": "Previous review", "Nächste Bewertung": "Next review", "Bewertung 1": "Review 1", "Bewertung 2": "Review 2", "Bewertung 3": "Review 3", "Bewertung 4": "Review 4", "Bewertung 5": "Review 5", "Schließen": "Close", "Sprache": "Language", "Impressum": "Legal notice", "Datenschutz": "Privacy", "Rechtliches": "Legal", "Schweiz": "Switzerland", "Telefon:": "Phone:", "Website-Entwurf von Julia & Robin Mirku, Flawil.": "Website draft by Julia & Robin Mirku, Flawil.", "Diese Website setzt keine Cookies und hat kein Kontaktformular. Persönliche Daten werden nicht gespeichert.": "This website sets no cookies and has no contact form. No personal data is stored.", "Beim Aufruf speichert der Webhoster technisch notwendige Zugriffsdaten (z. B. IP-Adresse, Zeitpunkt) für kurze Zeit. Schriften werden von Google Fonts geladen.": "When the site is visited, the web host briefly stores technically necessary access data (e.g. IP address, time). Fonts are loaded from Google Fonts.", "Die Links führen zu Google Maps, Instagram und Lieferando. Dort gelten deren eigene Datenschutzbestimmungen.": "The links lead to Google Maps, Instagram and Lieferando. Their own privacy policies apply there.", "Die gewählte Sprache (DE/EN) wird nur im Browser gespeichert.": "The selected language (DE/EN) is stored only in the browser.", "Fragen zum Datenschutz:": "Privacy questions:", "Gäste-Lieblinge": "Guest favourites", "Zeiten": "Hours", "Abschnitte": "Sections", "Draussen sitzen": "Sitting outside", "Interaktive Karte öffnen": "Open interactive map", "Gefällt Ihnen der Entwurf? Haben Sie schon eine Website, setzen wir ihn auf Wunsch auf Ihre bestehende Adresse. Der Link bleibt gleich, nur das Aussehen ändert sich.": "Like this draft? If you already have a website, we can put it on your existing address. The link stays the same, only the look changes.", "Pizza Schinken": "Ham Pizza", "Falafel & Salat": "Falafel & Salad", "Snacks & Getränke": "Snacks & Drinks", "Im Fladenbrot": "In flatbread", "Mit Putenschinken": "With turkey ham", "Mit Weichkäse im Fladenbrot": "With soft cheese in flatbread", "Drehspieß Kebap klein": "Small Drehspieß Kebap", "Mit Pommes": "With fries", "Vegetarischer Kebap": "Vegetarian Kebap", "Mit Salat, Soße und Weichkäse": "With salad, sauce and soft cheese", "Mit Salat und Soße": "With salad and sauce", "Im Rollteig": "Rolled in thin dough", "Yufka vegetarisch": "Vegetarian Yufka", "Mit Käse": "With cheese", "Ohne Käse": "Without cheese", "Drehspieß Kebap Teller": "Drehspieß Kebap Plate", "Mit Salat": "With salad", "Mit Salat und Pommes": "With salad and fries", "Original Kebap klein": "Small Original Kebap", "Yaprak Kebap Teller": "Yaprak Kebap Plate", "Zwiebeln": "Onion", "Champignon": "Mushroom", "Mit frischen Pilzen": "With fresh mushrooms", "Mit Rinder-Putensalami": "With beef and turkey salami", "Schinken": "Ham", "Mit türkischer Knoblauchwurst": "With Turkish garlic sausage", "Mit Drehspieß Kebap": "With döner meat", "Thunfisch": "Tuna", "Mit Zwiebeln": "With onions", "Vegetarisch": "Vegetarian", "Mit Peperoni, Zwiebeln und Pilzen": "With peppers, onions and mushrooms", "Schinken und Champignons": "Ham and Mushroom", "Salami und Champignons": "Salami and Mushroom", "Salami und Schinken": "Salami and Ham", "Mit Rinder-Putensalami und Putenschinken": "With beef and turkey salami, turkey ham", "Mit Yaprak Fleisch": "With yaprak beef", "Mit Drehspieß Kebap, Zwiebeln und Champignons": "With döner meat, onions and mushrooms", "Mit Weichkäse": "With soft cheese", "Mit gewürztem Hackfleisch": "With seasoned minced meat", "Mit Rinder-Putensalami und Käse": "With beef and turkey salami, cheese", "Mit Putenschinken und Käse": "With turkey ham and cheese", "Mit Putenschinken, Ei und Käse": "With turkey ham, egg and cheese", "Mit Sucuk, türkischer Knoblauchwurst": "With sucuk, Turkish garlic sausage", "Mit Drehspieß Kebap, Champignons und Zwiebeln": "With döner meat, mushrooms and onions", "Mit Kebapfleisch und Salat": "With döner meat and salad", "Mit Weichkäse und Knoblauch": "With soft cheese and garlic", "Mit Champignons": "With mushrooms", "Seele vegetarisch": "Vegetarian Seele", "Mit Peperoni, Pilzen und Zwiebeln": "With peppers, mushrooms and onions", "Mit Thunfisch und Zwiebeln": "With tuna and onions", "Falafel Teller": "Falafel Plate", "Gemischter Salat": "Mixed Salad", "Mit Eisbergsalat, Gurken, Zwiebeln und Kraut": "With iceberg lettuce, cucumber, onions and cabbage", "Hirtensalat": "Shepherd’s Salad", "Mit Eisbergsalat, Gurken, Tomaten, Peperoni und Weichkäse": "With iceberg lettuce, cucumber, tomatoes, peppers and soft cheese", "Thunfisch Salat": "Tuna Salad", "Mit Eisbergsalat, Tomaten und Zwiebeln": "With iceberg lettuce, tomatoes and onions", "Portion Pommes": "Portion of Fries", "Chicken Nuggets Teller": "Chicken Nuggets Plate", "Wasser": "Water", "Still oder mit Kohlensäure, 0,5 l, inkl. Pfand": "Still or sparkling, 0.5 l, deposit included", "Dose 0,33 l, inkl. Pfand": "Can 0.33 l, deposit included", "0,33 l, inkl. Pfand": "0.33 l, deposit included", "0,2 l": "0.2 l", "0,25 l, inkl. Pfand": "0.25 l, deposit included", "Getränke in der Flasche": "Bottled drinks", "0,5 l, inkl. Pfand": "0.5 l, deposit included", "Türkischer Kaffee": "Turkish Coffee", "Tee": "Tea", "Groß": "Large", "Gastraum mit Holztischen und hellen Stühlen": "Dining room with wooden tables and light chairs", "Zwei Drehspieße am Grill": "Two spits at the grill", "Zwei am Grill": "Two at the grill", "Gerollte Yufka mit Fleisch und Salat": "Rolled yufka with meat and salad", "Yaprak Teller mit Salat und Pommes": "Yaprak plate with salad and fries", "Frisch gebackene Fladenbrote": "Freshly baked flatbreads", "Das Brot": "The bread", "Zwei Pide mit Käse": "Two pide with cheese", ", hell und modern": ", bright and modern", ", Drehspieß und Yaprak": ", Drehspieß and yaprak", ", Yufka im dünnen Teig": ", yufka in thin dough", ", mit Salat und Pommes": ", with salad and fries", ", ofenfrisch": ", fresh from the oven", ", aus dem Ofen": ", from the oven", ", mit viel Käse": ", with plenty of cheese", "Frisch vom Grill ins warme Brot.": "Fresh from the grill into warm bread.", "Jetzt offen · bis 23 Uhr": "Open now · until 11 pm", "Geschlossen · öffnet um 11 Uhr": "Closed · opens at 11 am", "Geschlossen · öffnet um 12 Uhr": "Closed · opens at noon", "4,9 · 683 Google-Bewertungen": "4.9 · 683 Google reviews", "Was auf der Karte steht": "What’s on the menu", "Zwei Sorten Fleisch vom Grill: Drehspieß nach Döner Kebap Art oder Yaprak, geschichtet aus Scheiben vom Jungbullen.": "Two kinds of meat from the grill: classic döner-style Drehspieß or yaprak, layered from slices of young bull beef.", "Preise in Euro laut gedruckter Karte, November 2025. Jede weitere Beilage 1,00.": "Prices in euros from the printed menu, November 2025. Every extra side 1.00.", "Allergene und Zusatzstoffe stehen auf der Karte im Lokal.": "Allergens and additives are listed on the menu in the shop.", "Online zur Abholung bestellen": "Order online for pickup", "Bei Harput": "At Harput", "In Google Maps öffnen": "Open in Google Maps", "Harput Kebap Haus in Google Maps öffnen": "Open Harput Kebap Haus in Google Maps", "Eingang mit dem Schriftzug Harput Döner": "Entrance with the Harput Döner sign", "Harput, nach oben": "Harput, back to top", "11:00 bis 23:00": "11 am to 11 pm", "12:00 bis 23:00": "noon to 11 pm", "Vertretungsberechtigt: Elsa Demir": "Represented by: Elsa Demir", "USt-IdNr.: DE368926896": "VAT ID: DE368926896"};
+const META={de:{title:document.title,desc:document.querySelector('meta[name=description]').content},
+ en:{title:'Harput Kebap Haus · Singen',desc:'Harput Kebap Haus, August-Ruf-Straße 1, Singen. Döner, yaprak, pizza, pide and lahmacun. Open every day until 11 pm.'}};
+const tnodes=[], anodes=[];
+(function collect(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement; if(!p||p.closest('script,style,blockquote,.price,.stars,#status'))return 2; return EN[n.nodeValue.trim()]!==undefined?1:2;}});
+  let n; while(n=w.nextNode()) tnodes.push([n,n.nodeValue]);
+  $$('[alt],[aria-label],[title]').forEach(e=>['alt','aria-label','title'].forEach(a=>{const v=e.getAttribute(a); if(v&&EN[v]!==undefined) anodes.push([e,a,v]);}));})();
+function tr(de,l){const k=de.trim(); if(l!=='en'||EN[k]===undefined) return de; return de.replace(k,EN[k]);}
+function setLang(l,keep){
+  const hb=Math.max(0,top.getBoundingClientRect().bottom);
+  const anchor=keep&&scrollY>4?[...document.querySelectorAll('main h1,main h2,main h3,main .kicker,main p,main .tab,main .item,main .hrow,main figure,main .map,footer')].find(x=>{const r=x.getBoundingClientRect(); return r.height>0&&r.top>=hb-2;}):null, before=anchor?anchor.getBoundingClientRect().top:0;
+  document.documentElement.lang=l==='en'?'en-GB':'de';
+  tnodes.forEach(([n,de])=>{n.nodeValue=tr(de,l);}); anodes.forEach(([e,a,de])=>e.setAttribute(a,tr(de,l)));
+  $$('.price').forEach(p=>{p.textContent=l==='en'?p.textContent.replace(',','.'):p.textContent.replace('.',',');});
+  document.title=META[l].title; document.querySelector('meta[name=description]').content=META[l].desc;
+  $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
+  measure(); fixH(); railUI(); qUI(); paintStatus();
+  if(anchor){const d=anchor.getBoundingClientRect().top-before; if(Math.abs(d)>1) window.scrollBy(0,d);}
+  try{localStorage.setItem('harput-lang',l);}catch(e){}
+}
+$$('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang,true)));
+let saved='de'; try{saved=localStorage.getItem('harput-lang')||'de';}catch(e){}
+if(saved==='en') setLang('en',false);
+
+
+const tabsEl=$('.tabs'); function tabsFade(){tabsEl.classList.toggle('end',tabsEl.scrollLeft>tabsEl.scrollWidth-tabsEl.clientWidth-4);}
+tabsEl.addEventListener('scroll',tabsFade,{passive:true});
+const fab=$('.fab'); addEventListener('scroll',()=>fab.classList.toggle('show',scrollY>300),{passive:true});
+showTab($('#t0')); refreshShots(); railUI(); fixH(); tabsFade(); paintStatus(); fab.classList.toggle('show',scrollY>300);
+
 })();
 </script>
 </body>
 </html>
+
