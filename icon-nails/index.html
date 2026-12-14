@@ -4539,7 +4539,7 @@ if(document.documentElement.lang==='en')window.__konfLang('en');
   const mq=matchMedia('(max-width:900px)');
   const grid=document.querySelector('#setgrid');
   /* Telefon/Tablet: gleiche Breite wie vorher (ganze Rasterbreite), damit darunter nichts verrutscht */
-  const place=()=>{if(mq.matches){if(res.parentNode!==stage)kopie.after(res);const gw=grid.clientWidth,sw=stage.clientWidth;res.style.width=gw+'px';res.style.marginLeft=((sw-gw)/2)+'px';const acts=document.querySelector('#setActs');if(acts&&acts.parentNode===stage)home.appendChild(acts)}else{res.style.width='';res.style.marginLeft='';if(res.parentNode!==home)home.insertBefore(res,next)}};
+  const place=()=>{if(mq.matches){if(res.parentNode!==stage)kopie.after(res);const gw=grid.clientWidth,sw=stage.clientWidth;res.style.width=gw+'px';res.style.marginLeft=((sw-gw)/2)+'px';const acts=document.querySelector('#setActs');if(acts&&acts.parentNode===stage)home.appendChild(acts)}else{res.style.width='';res.style.marginLeft='';if(res.parentNode!==home)home.insertBefore(res,next&&next.parentNode===home?next:null)}};
   place();mq.addEventListener('change',place);addEventListener('resize',place);
 })();
 </script>
@@ -4611,10 +4611,19 @@ H.dataset.bg='2';
 function y(){G.forEach(function(g){var t=g.getBoundingClientRect().top+scrollY;g.style.setProperty('--f1y',(-Math.round(t)%640)+'px')})}
 function set(v){H.setAttribute('data-ft',v);document.querySelectorAll('#ftsw button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.ft===v?'true':'false')});if(v!=='0')y()}
 document.querySelectorAll('#ftsw button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.ft)})});
-addEventListener('load',y);addEventListener('resize',y);set('0');
+addEventListener('load',y);addEventListener('resize',y);set('0');if(/[?&]faktur/.test(location.search))H.classList.add('ftsw-on');
 var W=document.getElementById('ftsw'),BB=document.getElementById('bookbar'),q=0;
 function bb(){q=0;if(!BB||innerWidth>700){W.style.removeProperty('--ftb');return}var r=BB.getBoundingClientRect(),v=r.height&&r.top<innerHeight-4;W.style.setProperty('--ftb',v?(innerHeight-r.top+8)+'px':'8px')}
 function tick(){if(!q){q=1;requestAnimationFrame(bb)}}
 addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);if(BB)BB.addEventListener('transitionend',tick);tick()})();</script>
+<style id="jr-nagel-css">/* 14.12: Menü, Querformat, kleine Fehler */
+@media (min-width:901px) and (max-height:560px){
+html body #atelier #stage .result.res-kopie{left:-90px;right:-90px;padding:10px 14px!important;grid-template-columns:minmax(0,1fr) auto}
+html body #atelier #stage .result.res-kopie .name{height:auto;max-height:none;display:block;overflow:visible;font-size:13px;line-height:1.3}
+html body #atelier #stage .result.res-kopie .ex{font-size:12px}
+html body #atelier #stage .result.res-kopie .price{font-size:30px}}
+@media (min-width:901px) and (max-width:1100px){html body .akt-cols{columns:1}}
+html:not(.ftsw-on) #ftsw{display:none}
+</style>
 </body>
 </html>
