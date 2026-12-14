@@ -1247,7 +1247,7 @@ html.tex-on[data-ft="05"] .grain:before{opacity:.5}
 <div class="set-grid" id="setgrid">
       <div class="stage reveal" id="stage">
         <div class="frame">
-          <img class="ph on" id="phA" alt="Beispielbild Nagelset" src="https://julia-mirku.github.io/custom-nails/img/set_02.webp">
+          <img class="ph on" id="phA" alt="Beispielbild Nagelset" src="/shared/nagelbilder/set_02.webp">
           <img class="ph" id="phB" alt="" aria-hidden="true">
           <span class="st-note" id="stNote" hidden></span>
         </div>
@@ -1289,7 +1289,7 @@ html.tex-on[data-ft="05"] .grain:before{opacity:.5}
   
   </div>
 </section>
-<div class="mini" id="mini" aria-hidden="true"><img id="miniImg" src="https://julia-mirku.github.io/custom-nails/img/set_02.webp" alt=""><span class="mini-t"><small id="miniK">Ihr Set</small><b id="miniCap"></b></span><span class="mini-p" id="miniP"></span></div>
+<div class="mini" id="mini" aria-hidden="true"><img id="miniImg" src="/shared/nagelbilder/set_02.webp" alt=""><span class="mini-t"><small id="miniK">Ihr Set</small><b id="miniCap"></b></span><span class="mini-p" id="miniP"></span></div>
 
 <!-- PROGRAMM -->
 <section class="sec grain" id="programm">
@@ -4370,7 +4370,7 @@ function update(user){
   showPhoto();
 }
 /* Bildwechsel: neues Foto blendet über dem alten ein, das alte bleibt stehen – kein Aufhellen, kein Abdunkeln */
-const SRC=n=>n.includes('.')?'https://julia-mirku.github.io/custom-nails/img/'+n:'https://julia-mirku.github.io/custom-nails/img/set_'+n+'.webp';
+const SRC=n=>n.includes('.')?'/shared/nagelbilder/'+n:'/shared/nagelbilder/set_'+n+'.webp';
 let pBase=$('#phA'),pTop=$('#phB'),curSrc=pBase.getAttribute('src'),tok=0,fadeT=0;
 [pBase,pTop].forEach(i=>{i.style.transition='none';i.style.transform='none'});
 pBase.style.opacity=1;pBase.style.zIndex=1;pTop.style.opacity=0;pTop.style.zIndex=2;
