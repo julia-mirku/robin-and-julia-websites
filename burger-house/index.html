@@ -1565,7 +1565,7 @@ function bauSchichten(){var mitte=[].slice.call(bb.children).slice(1,-1).filter(
 function abgleichen(){
   [].forEach.call(document.querySelectorAll(".gericht .plus"),function(b){
     var n=menge(schluessel(b.dataset.name,b.dataset.schichten.split(","))),mi=b.parentNode.querySelector(".minus"),g=b.closest(".gericht");
-    b.setAttribute("data-n",Math.max(1,n));/* Gericht: Zähler mindestens 1 (Regel Julia), Beilagen ab 0 */
+    b.setAttribute("data-n",n);/* Zähler beginnt rot bei 0 (Julia 14.12.2026) */
     if(mi)mi.hidden=n<1;if(g)g.classList.toggle("hat-minus",n>0);
     b.setAttribute("aria-label",b.dataset.name+(n?" – "+n+" auf der Liste, noch eins dazu":" auf die Abholliste"));
   });
