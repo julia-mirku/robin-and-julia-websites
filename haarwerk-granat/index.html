@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="de" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google" content="notranslate">
+<meta name="robots" content="noindex, nofollow">
+<title>Bubble Cut · Schaffhausen · Coiffeur mit Plopp (Muster)</title>
+<meta name="description" content="Musterseite eines Coiffeursalons (fiktiv) – Julia &amp; Robin Mirku.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#FF2E88;--pink2:#FF5FA2;--gum:#FFB3D6;--blush:#FFE4F1;--cream:#FFF5FA;--plum:#2B0A1E;--plum2:#5A2347;--mint:#2FE0B0;--lemon:#FFE45C;--ease:cubic-bezier(.22,.8,.3,1);--boing:cubic-bezier(.3,1.7,.45,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Fredoka,system-ui,sans-serif;color:var(--plum);background:var(--blush);line-height:1.5;overflow-x:hidden;-webkit-tap-highlight-color:transparent;
+ background-image:radial-gradient(rgba(255,46,136,.16) 1.6px,transparent 1.8px);background-size:22px 22px}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus:not(:focus-visible){outline:none}
+:focus-visible{outline:3px solid var(--plum);outline-offset:3px;border-radius:12px}
+.wrap{width:min(1220px,100% - 48px);margin-inline:auto}
+/* header */
+.top{position:sticky;top:0;z-index:40;padding:12px 0}
+.top .wrap{display:flex;align-items:center;gap:14px;background:var(--cream);border:3px solid var(--plum);border-radius:999px;padding:8px 10px 8px 22px;box-shadow:5px 5px 0 var(--plum)}
+.logo{font-family:Shrikhand,cursive;font-size:30px;color:var(--pink);line-height:1;letter-spacing:.01em;transform:rotate(-3deg);display:inline-block}
+.logo i{font-style:normal;color:var(--plum)}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{padding:9px 15px;border-radius:999px;font-weight:600;font-size:16px;transition:background .2s,color .2s,transform .2s var(--boing)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 24px;border-radius:999px;font-weight:700;font-size:16px;background:var(--pink);color:#fff;border:3px solid var(--plum);box-shadow:4px 4px 0 var(--plum);transition:transform .2s var(--boing),box-shadow .2s,background .2s;white-space:nowrap}
+.btn svg{width:18px;height:18px}
+.btn.alt{background:var(--mint);color:var(--plum)}
+.btn.w{background:#fff;color:var(--plum)}
+@media (hover:hover){
+ .nav a:hover{background:var(--gum);transform:rotate(-2deg) scale(1.05)}
+ .btn:hover{transform:translate(-2px,-2px) rotate(-1.5deg);box-shadow:7px 7px 0 var(--plum)}
+ .btn.alt:hover{background:#5BF0C6}.btn:not(.alt):not(.w):hover{background:#FF4797}
+}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--plum)}
+/* sound toggle */
+.snd{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#fff;color:var(--plum);border:3px solid var(--plum);box-shadow:3px 3px 0 var(--plum);transition:transform .2s var(--boing),box-shadow .2s,background .2s}
+.snd svg{width:20px;height:20px}.snd .w{transition:opacity .2s}.snd .x{opacity:0;transition:opacity .2s}
+.snd[aria-pressed=false] .w{opacity:0}.snd[aria-pressed=false] .x{opacity:1}.snd[aria-pressed=false]{background:var(--cream)}
+@media (hover:hover){.snd:hover{transform:rotate(-8deg) scale(1.06);background:var(--gum)}}
+.snd:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--plum)}
+/* bubbles */
+.bub{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0 9%,rgba(255,255,255,0) 10%),radial-gradient(circle at 50% 50%,var(--gum),var(--pink2) 78%,var(--pink) 100%);box-shadow:inset -8px -10px 0 rgba(255,46,136,.35);transform:scale(0);transition:transform .9s var(--boing);pointer-events:auto;cursor:pointer}
+.in .bub,.bub.in{transform:scale(1)}
+.bub.pop{animation:pop .45s ease forwards}
+@keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.25);opacity:1}100%{transform:scale(1.5);opacity:0}}
+.spark{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--pink);pointer-events:none;animation:spark .55s ease-out forwards}
+@keyframes spark{to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
+/* hero */
+.hero{position:relative;padding:26px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;min-height:min(calc(100svh - 110px),700px)}
+.kick{display:inline-block;background:var(--lemon);border:3px solid var(--plum);border-radius:999px;padding:6px 16px;font-weight:700;font-size:15px;transform:rotate(-2deg);margin-bottom:18px}
+h1,h2{font-family:Shrikhand,cursive;font-weight:400;line-height:1.02;letter-spacing:.005em}
+h1{font-size:clamp(46px,min(6.4vw,10.5vh),98px);color:var(--plum)}
+h1 .p{color:var(--pink);position:relative;display:inline-block;z-index:1}
+h1 .p .gum{position:absolute;left:58%;top:52%;width:1.2em;height:1.2em;margin:-.6em 0 0 -.6em;z-index:-1;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff 0 8%,transparent 9%),radial-gradient(circle,var(--gum),var(--pink2));opacity:.85;transform:scale(0);animation:blow 1.4s var(--boing) 1s forwards}
+@keyframes blow{0%{transform:scale(0)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+h2{font-size:clamp(36px,4.2vw,62px)}
+h2 em{font-style:normal;color:var(--pink)}
+.lead{font-size:20px;max-width:540px;margin:22px 0 26px;color:var(--plum2)}
+.ctas{display:flex;flex-wrap:wrap;gap:14px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chip{display:inline-flex;gap:10px;align-items:center;padding:10px 16px;border-radius:18px;background:var(--cream);border:2.5px solid var(--plum);font-size:15px;line-height:1.3;transition:transform .25s var(--boing),background .2s}
+.chip b{display:block;font-weight:700}
+.chip .dot{width:10px;height:10px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(47,224,176,.25);flex:none}
+.chip .dot.zu{background:var(--pink)}
+@media (hover:hover){a.chip:hover{transform:rotate(-3deg) scale(1.04);background:var(--gum)}}
+.blob{position:relative;height:100%;max-height:640px;min-height:440px}
+.blob .ph{position:absolute;inset:4% 4% 4% 8%;border-radius:58% 42% 52% 48% / 46% 56% 44% 54%;overflow:hidden;border:4px solid var(--plum);box-shadow:10px 10px 0 var(--pink);transform:rotate(3deg) scale(.6);opacity:0;transition:transform 1.1s var(--boing),opacity .5s}
+.blob.in .ph{transform:rotate(3deg) scale(1);opacity:1}
+.blob .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.stk{position:absolute;z-index:3;background:#fff;border:3px solid var(--plum);border-radius:16px;padding:10px 14px;font-weight:700;font-size:15px;line-height:1.2;box-shadow:4px 4px 0 var(--plum);transform:scale(0) rotate(0);transition:transform .7s var(--boing)}
+.stk small{display:block;font-weight:500;font-size:13px}
+.blob.in .stk{transform:scale(1) rotate(var(--r))}
+.blob.in .stk.s2{transition-delay:.25s}.blob.in .stk.s3{transition-delay:.45s}
+.stk.s1{--r:-8deg;left:0;top:14%;background:var(--lemon)}
+.stk.s2{--r:6deg;right:0;top:46%;background:var(--mint)}
+.stk.s3{--r:-4deg;left:12%;bottom:4%}
+@media (hover:hover){.blob.in .stk:hover{transform:scale(1.08) rotate(0)}}
+/* sections */
+section{position:relative;padding:76px 0}
+.head{position:relative;margin-bottom:30px}
+.head .bub{width:90px;height:90px;right:6%;top:-24px}
+.head p{font-size:18px;color:var(--plum2);max-width:600px;margin-top:10px}
+/* prices */
+.tog{display:inline-flex;border:3px solid var(--plum);border-radius:999px;background:#fff;padding:4px;box-shadow:4px 4px 0 var(--plum);margin-bottom:24px}
+.tog button{padding:10px 26px;border-radius:999px;font-weight:700;font-size:16px;transition:background .25s,color .25s}
+.tog button.on{background:var(--pink);color:#fff}
+@media (hover:hover){.tog button:not(.on):hover{background:var(--gum)}}
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border:3px solid var(--plum);border-radius:26px;padding:22px 22px 14px;box-shadow:6px 6px 0 var(--plum);transition:transform .3s var(--boing),box-shadow .3s}
+.card:nth-child(3n+1){--t:-1.2deg}.card:nth-child(3n+2){--t:1deg}.card:nth-child(3n){--t:-.6deg}
+.card{transform:rotate(var(--t))}
+.card h3{font-family:Shrikhand;font-weight:400;font-size:24px;color:var(--pink);margin-bottom:8px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:2px dashed rgba(43,10,30,.14);font-size:16px}
+.row b{font-weight:700;white-space:nowrap}
+.row small{display:block;font-size:13px;color:var(--plum2)}
+@media (hover:hover){.card:hover{transform:rotate(0) translateY(-4px);box-shadow:9px 9px 0 var(--pink)}}
+[hidden]{display:none!important}
+/* steps */
+.steps{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.sb{display:grid;gap:14px}
+.s{display:flex;gap:16px;align-items:center;background:#fff;border:3px solid var(--plum);border-radius:999px;padding:12px 24px 12px 12px;box-shadow:5px 5px 0 var(--plum);transition:transform .3s var(--boing)}
+.s:nth-child(2){margin-left:40px}.s:nth-child(3){margin-left:80px}
+.s i{flex:none;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:Shrikhand;font-size:28px;color:#fff;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.9) 0 9%,transparent 10%),var(--pink)}
+.s b{display:block;font-size:19px}
+.s span{font-size:15px;color:var(--plum2)}
+@media (hover:hover){.s:hover{transform:rotate(-1.5deg) scale(1.02)}}
+.simg{border:4px solid var(--plum);border-radius:40px 40px 40px 120px;overflow:hidden;box-shadow:10px 10px 0 var(--mint);aspect-ratio:4/3.4;cursor:zoom-in}
+.simg img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+@media (hover:hover){.simg:hover img{transform:scale(1.05)}}
+/* rails */
+.rail-wrap{position:relative;padding-inline:76px}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 2*20px)/3);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 8px 14px;overscroll-behavior-x:contain}
+.rail::-webkit-scrollbar{display:none}
+.rail>*{scroll-snap-align:start}
+.arr{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--lemon);border:3px solid var(--plum);box-shadow:3px 3px 0 var(--plum);transition:transform .25s var(--boing),opacity .2s,background .2s}
+.arr svg{width:22px;height:22px}
+.arr.l{left:6px}.arr.r{right:6px}
+.arr[disabled]{opacity:0;pointer-events:none}
+@media (hover:hover){.arr:hover{transform:translateY(-50%) scale(1.12) rotate(-6deg);background:var(--mint)}}
+.dots{display:none;justify-content:center;gap:7px;margin-top:10px}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--gum);border:2px solid var(--plum);transition:background .2s,width .3s}
+.dots i.on{background:var(--pink);width:22px;border-radius:6px}
+.shot{border:3px solid var(--plum);border-radius:28px;overflow:hidden;aspect-ratio:4/3.3;box-shadow:6px 6px 0 var(--pink);cursor:zoom-in;position:relative;transition:transform .3s var(--boing)}
+.shot img{width:100%;height:100%;object-fit:cover}
+.shot span{position:absolute;left:12px;bottom:12px;background:#fff;border:2.5px solid var(--plum);border-radius:999px;padding:5px 12px;font-weight:700;font-size:14px;transform:rotate(-3deg)}
+@media (hover:hover){.shot:hover{transform:rotate(-1.5deg) scale(1.02)}}
+.rv{background:#fff;border:3px solid var(--plum);border-radius:30px 30px 30px 6px;padding:24px;box-shadow:6px 6px 0 var(--plum);display:flex;flex-direction:column;gap:12px;transition:transform .3s var(--boing)}
+.rv .st{color:var(--pink);font-size:20px;letter-spacing:2px}
+.rv q{quotes:"„" "“";font-size:17px}
+.rv .who{margin-top:auto;font-weight:700}
+.rv .who small{font-weight:500;color:var(--plum2)}
+@media (hover:hover){.rv:hover{transform:rotate(1.2deg)}}
+/* contact */
+.kon{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:stretch}
+.box{background:#fff;border:3px solid var(--plum);border-radius:32px;padding:30px;box-shadow:8px 8px 0 var(--plum)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:18px 0 10px}
+.week button{padding:10px 0 8px;border-radius:16px;border:2.5px solid var(--plum);background:var(--cream);font-weight:700;display:flex;flex-direction:column;align-items:center;gap:1px;transition:background .2s,transform .2s var(--boing)}
+.week button small{font-weight:500;font-size:11px}
+.week button.zu{opacity:.55}
+.week button.on{background:var(--pink);color:#fff}
+@media (hover:hover){.week button:not(.on):hover{background:var(--gum);transform:translateY(-2px)}}
+.day{font-size:18px;padding:12px 16px;border-radius:16px;background:var(--blush);border:2px dashed var(--plum)}
+.kl{display:grid;gap:10px;margin-top:18px}
+.kl a{display:flex;gap:12px;align-items:center;padding:13px 16px;border-radius:18px;border:2.5px solid var(--plum);font-weight:600;transition:background .2s,transform .25s var(--boing)}
+.kl svg{width:20px;height:20px;color:var(--pink);flex:none}
+@media (hover:hover){.kl a:hover{background:var(--gum);transform:rotate(-1deg)}}
+.kimg{border:4px solid var(--plum);border-radius:120px 32px 32px 32px;overflow:hidden;box-shadow:10px 10px 0 var(--pink);min-height:420px;position:relative;cursor:zoom-in}
+.kimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+footer{padding:40px 0 50px;text-align:center;font-weight:600}
+footer .logo{font-size:36px;margin-bottom:8px}
+footer p{color:var(--plum2);font-size:14px}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(43,10,30,.92);display:none;place-items:center}
+.lb.open{display:grid}
+.lb img{max-width:94vw;max-height:88vh;border-radius:20px;border:4px solid #fff;transition:transform .35s var(--ease)}
+.lb img.z{transform:scale(1.8)}
+.lb .x{position:absolute;top:14px;right:14px;width:48px;height:48px;border-radius:50%;background:var(--pink);color:#fff;font-size:28px;border:3px solid #fff}
+.js .up{opacity:0;transform:translateY(30px) scale(.97);transition:opacity .7s var(--ease),transform .8s var(--boing)}
+.js .up.in{opacity:1;transform:none}
+.deco{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.deco .bub{pointer-events:auto}
+.hero .wrap,section .wrap{position:relative;z-index:1}
+@media (max-width:1100px){.pg{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){
+ .nav{display:none}.top .snd{margin-left:auto}.top .snd+.call{margin-left:0}
+ .hero .wrap,.steps,.kon{grid-template-columns:1fr}
+ .hero .wrap{min-height:0}
+ .blob{min-height:0;height:auto;aspect-ratio:1/1;max-height:520px}
+ .rail{grid-auto-columns:44%}
+ .rail-wrap{padding-inline:0}.arr{display:none}.dots{display:flex}
+}
+@media (max-width:640px){
+ .wrap{width:calc(100% - 32px)}
+ .top{padding:8px 0}.top .wrap{padding:6px 6px 6px 16px;box-shadow:3px 3px 0 var(--plum)}
+ .logo{font-size:24px}
+ .snd{width:38px;height:38px;box-shadow:2px 2px 0 var(--plum)}.snd svg{width:18px;height:18px}
+ .top .call{padding:9px 14px;font-size:14px;box-shadow:2px 2px 0 var(--plum)}.top .call .t{display:none}
+ .hero{padding:14px 0 26px}.hero .wrap{gap:14px}
+ .hero .wrap>div:first-child{display:flex;flex-direction:column}.hero h1{order:1}.hero .chips{order:2;margin:14px 0 0}.hero .lead{order:3}.hero .ctas{order:4}
+ .hero .kick{align-self:flex-start}
+ .blob{order:-1;aspect-ratio:4/3.1;max-height:none}
+ .blob .ph{inset:4% 8% 6% 8%}
+ .stk{font-size:13px;padding:7px 10px}.stk small{font-size:11.5px}
+ .stk.s2{top:40%}.stk.s3{display:none}
+ h1{font-size:clamp(40px,12vw,54px)}
+ .kick{font-size:13px;margin-bottom:10px}
+ .lead{font-size:17px;margin:14px 0 18px}
+ .chips{margin-top:16px}.chip{flex:1 1 calc(50% - 10px);font-size:14px}
+ .ctas .btn{flex:1 1 auto;justify-content:center}
+ section{padding:52px 0}
+ .head .bub{width:60px;height:60px;top:-18px;right:2%}
+ .pg{grid-template-columns:1fr}.card{transform:none}
+ .s,.s:nth-child(2),.s:nth-child(3){margin-left:0;border-radius:28px}
+ .rail{grid-auto-columns:84%;gap:14px}
+ .arr{display:none}.dots{display:flex}.rail-wrap{padding-inline:0}
+ .kimg{min-height:0;aspect-ratio:4/3;width:100%;align-self:start}
+ .box{padding:22px}
+ .week button{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bub,.stk{transform:none}.blob .ph{transform:rotate(3deg);opacity:1}h1 .p .gum{transform:none}.js .up{opacity:1;transform:none}}
+</style>
+<style id="jr-fuss-css">/* 06.12 Julia: Fusszeile mit Link zu uns statt Entwurf-Leiste */.jr-fuss a{color:inherit!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:2px!important;border:0!important;background:none!important;box-shadow:none!important}.jr-fuss a{white-space:nowrap}.jr-fuss a:hover{opacity:.75}.jr-fuss-z{display:block;width:100%;flex-basis:100%;text-align:center;font-size:13px;line-height:1.5;padding:10px 16px 12px}</style><script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
+<script defer src="/shared/umami-events.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#start" aria-label="Bubble Cut – nach oben">Bubble<i>Cut</i></a>
+  <nav class="nav" aria-label="Navigation"><a href="#preise">Preise</a><a href="#beratung">Extensions</a><a href="#salon">Salon</a><a href="#kontakt">Kontakt</a></nav>
+  <button class="snd" type="button" aria-pressed="true" aria-label="Plopp-Sound ein/aus" title="Plopp-Sound ein/aus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="x" d="m16 9 6 6m0-6-6 6"/></svg></button>
+  <a class="btn call" href="tel:+41520004711"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="t">052 000 47 11</span></a>
+</div></header>
+
+<main id="start">
+<section class="hero">
+  <div class="deco"><span class="bub" style="width:46px;height:46px;left:44%;top:8%"></span><span class="bub" style="width:70px;height:70px;right:3%;bottom:4%"></span></div>
+  <div class="wrap">
+    <div>
+      <span class="kick">Coiffeur · Barber · Extensions</span>
+      <h1>Haare, die <span class="p">Plopp<span class="gum"></span></span> machen.</h1>
+      <p class="lead">Schnitt, Farbe, Balayage und Extensions mit ordentlich Wumms – und eine Barber-Ecke für die Jungs. Bei uns gibt’s Kaffee, laute Lieblingssongs und ehrliche Beratung. Gratis.</p>
+      <div class="ctas"><a class="btn" href="tel:+41520004711">Termin klarmachen</a><a class="btn alt" href="#beratung">Gratis beraten lassen</a></div>
+      <div class="chips">
+        <a class="chip" href="#kontakt">📍<span><b>Rheinbogen 12</b>8200 Schaffhausen</span></a>
+        <div class="chip js-today"><span class="dot"></span><span><b class="st">Heute offen</b><span class="hs">Di – Fr 10–19 · Sa 9–15</span></span></div>
+        <a class="chip" href="#stimmen">💖<span><b>4,9 von 5</b>126 Bewertungen</span></a>
+      </div>
+    </div>
+    <div class="blob">
+      <div class="ph"><img src="img/hero.webp" alt="Lange, glänzende blonde Wellen im rosa Salon-Stuhl" fetchpriority="high"></div>
+      <span class="stk s1">Mini-Tapes<small>ab CHF 390</small></span>
+      <span class="stk s2">Barber-Ecke<small>Schnitt ab CHF 42</small></span>
+      <span class="stk s3">Beratung<small>immer gratis</small></span>
+    </div>
+  </div>
+</section>
+
+<section id="preise">
+  <div class="wrap">
+    <div class="head up"><h2>Preise ohne <em>Kleingedrucktes</em></h2><p>Damen oder Herren? Tippen, schauen, Termin machen.</p><span class="bub"></span></div>
+    <div class="tog up" role="tablist"><button class="on" data-g="d" role="tab" aria-selected="true">Damen</button><button data-g="h" role="tab" aria-selected="false">Herren</button></div>
+    <div class="pg up" data-p="d">
+      <div class="card"><h3>Cut &amp; Föhn</h3><div class="row">Bubble-Cut lang<b>CHF 88</b></div><div class="row">Bubble-Cut kurz bis Kinn<b>CHF 68</b></div><div class="row">Pony nachschneiden<b>CHF 12</b></div><div class="row">Föhnfrisur ohne Schnitt<b>CHF 44</b></div></div>
+      <div class="card"><h3>Farbe &amp; Blond</h3><div class="row">Ansatz auffrischen<b>ab CHF 72</b></div><div class="row">Ganzfarbe<b>ab CHF 94</b></div><div class="row">Toner-Kick<b>CHF 36</b></div><div class="row">Foliensträhnen<b>ab CHF 128</b></div><div class="row">Freihand-Balayage<b>ab CHF 178</b></div></div>
+      <div class="card"><h3>Extensions</h3><div class="row"><span>Bonding-Strähnen<small>100 Stück</small></span><b>CHF 540</b></div><div class="row"><span>Mini-Tapes<small>20 Stück</small></span><b>CHF 390</b></div><div class="row">Extensions-Check nach 6 Wochen<b>CHF 58</b></div><div class="row">Entfernen<b>CHF 52</b></div></div>
+      <div class="card"><h3>Kopf-Spa</h3><div class="row">Feuchtigkeitskur<b>CHF 24</b></div><div class="row">Kopfhaut-Detox mit Massage<b>CHF 42</b></div><div class="row">Glanz-Versiegelung<b>CHF 32</b></div></div>
+      <div class="card"><h3>Styling-Extras</h3><div class="row">Beach Waves<b>CHF 34</b></div><div class="row">Flechtfrisur<b>ab CHF 28</b></div><div class="row">Party-Hochsteckfrisur<b>ab CHF 78</b></div></div>
+      <div class="card"><h3>Pink-Specials</h3><div class="row">Pastell-Strähne<b>ab CHF 48</b></div><div class="row">Neon-Spitzen<b>ab CHF 62</b></div></div>
+    </div>
+    <div class="pg up" data-p="h" hidden>
+      <div class="card"><h3>Barber-Basics</h3><div class="row">Herrenschnitt<b>CHF 42</b></div><div class="row">Skin Fade<b>CHF 46</b></div><div class="row">Maschine eine Länge<b>CHF 22</b></div></div>
+      <div class="card"><h3>Bart</h3><div class="row">Bart in Form<b>CHF 26</b></div><div class="row"><span>Heisses Handtuch &amp; Messer<small>klassische Rasur</small></span><b>CHF 40</b></div><div class="row">Schnitt + Bart Combo<b>CHF 64</b></div></div>
+      <div class="card"><h3>Kids</h3><div class="row">bis 10 Jahre<b>CHF 26</b></div><div class="row">11 – 15 Jahre<b>CHF 32</b></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="beratung">
+  <div class="wrap steps">
+    <div class="up">
+      <div class="head"><h2>Extensions? <em>Erst quatschen.</em></h2><p>Schreib uns oder komm vorbei – das erste Gespräch kostet nichts. Wir schauen gemeinsam auf:</p></div>
+      <div class="sb">
+        <div class="s"><i>1</i><span><b>Farbe</b>Wir halten Strähnen an dein Haar</span></div>
+        <div class="s"><i>2</i><span><b>Länge</b>Wie viel mehr soll's werden</span></div>
+        <div class="s"><i>3</i><span><b>Pflege</b>Was du zu Hause tun musst</span></div>
+      </div>
+      <div class="ctas" style="margin-top:26px"><a class="btn" href="tel:+41520004711">Beratung klarmachen</a></div>
+    </div>
+    <figure class="simg up" data-lb><img src="img/extensions.webp" alt="Strähnen-Wand von Blond bis Pink an mintgrüner Lochwand" loading="lazy"></figure>
+  </div>
+</section>
+
+<section id="salon">
+  <div class="wrap">
+    <div class="head up"><h2>Unser <em>Wohnzimmer</em></h2><p>Samtsofa, Pflege-Wand, Barber-Ecke – schau dich um.</p><span class="bub"></span></div>
+    <div class="rail-wrap up">
+      <button class="arr l" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="rail">
+        <figure class="shot" data-lb><img src="img/lounge.webp" alt="Lounge mit rosa Samtsofa und Neon-Blase" loading="lazy"><span>Die Lounge</span></figure>
+        <figure class="shot" data-lb><img src="img/barber.webp" alt="Mintgrüner Barber-Stuhl vor pinker Wand" loading="lazy"><span>Barber-Ecke</span></figure>
+        <figure class="shot" data-lb><img src="img/pflege.webp" alt="Pflege-Wand mit Pastell-Flaschen" loading="lazy"><span>Pflege-Wand</span></figure>
+        <figure class="shot" data-lb><img src="img/platz.webp" alt="Styling-Platz mit rundem Leuchtspiegel" loading="lazy"><span>Dein Platz</span></figure>
+      </div>
+      <button class="arr r" aria-label="Weiter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="dots"></div>
+    </div>
+  </div>
+</section>
+
+<section id="stimmen">
+  <div class="wrap">
+    <div class="head up"><h2>Sagen die <em>Leute</em></h2><span class="bub"></span></div>
+    <div class="rail-wrap up">
+      <button class="arr l" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="rail">
+        <div class="rv"><span class="st">★★★★★</span><q>Ich hatte nur ein Pinterest-Foto dabei, rausgegangen bin ich mit exakt dem Balayage. Plus Bubble Tea!</q><div class="who">Mia R. <small>· Balayage</small></div></div>
+        <div class="rv"><span class="st">★★★★★</span><q>Die Mini-Tapes spürt man gar nicht. Keiner hat gemerkt, dass das nicht meine Haare sind.</q><div class="who">Jule P. <small>· Extensions</small></div></div>
+        <div class="rv"><span class="st">★★★★★</span><q>Fade sitzt, Musik laut, Termin am gleichen Tag bekommen. Komme wieder.</q><div class="who">Tobi M. <small>· Barber</small></div></div>
+        <div class="rv"><span class="st">★★★★★</span><q>Ich wollte Pink, aber nicht zu viel – genau so ist es geworden. Super Beratung.</q><div class="who">Hanna B. <small>· Schnitt &amp; Farbe</small></div></div>
+        <div class="rv"><span class="st">★★★★★</span><q>Mein Kleiner hatte Angst vorm Coiffeur. Hier wollte er gar nicht mehr gehen.</q><div class="who">Kerstin L. <small>· Kids</small></div></div>
+      </div>
+      <button class="arr r" aria-label="Weiter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="dots"></div>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="wrap kon">
+    <div class="box up">
+      <h2>Komm <em>rum!</em></h2>
+      <div class="week" aria-label="Öffnungszeiten"></div><div class="day"></div>
+      <div class="kl">
+        <a href="tel:+41520004711"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>052 000 47 11</a>
+        <a href="#kontakt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Rheinbogen 12, 8200 Schaffhausen</a>
+      </div>
+    </div>
+    <figure class="kimg up" data-lb><img src="img/salon.webp" alt="Salon mit drei Plätzen und runden Spiegeln" loading="lazy"></figure>
+  </div>
+</section>
+</main>
+
+<footer><div class="logo">Bubble<i>Cut</i></div><p>Musterseite – Namen und Angaben fiktiv.</p><p class="jr-fuss">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></p></footer>
+<div class="lb" role="dialog" aria-modal="true" aria-label="Foto"><button class="x" aria-label="Schliessen">×</button><img alt=""></div>
+
+<script>
+document.documentElement.classList.add('js');document.body.classList.add('js');
+const $$=(s,c=document)=>[...c.querySelectorAll(s)];
+/* plopp sound (Web Audio, ohne Dateien) */
+const SND=(()=>{let ac=null,on=true,t=[];try{on=localStorage.getItem('bc-snd')!=='0'}catch(e){}
+ const btn=document.querySelector('.snd'),set=v=>{on=v;btn.setAttribute('aria-pressed',v);try{localStorage.setItem('bc-snd',v?'1':'0')}catch(e){}};set(on);
+ const unlock=()=>{try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;if(!ac)ac=new C();if(ac.state!=='running')ac.resume();const s=ac.createBufferSource();s.buffer=ac.createBuffer(1,1,22050);s.connect(ac.destination);s.start(0)}catch(e){}};
+ ['pointerdown','touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,unlock,{capture:true,passive:true}));
+ btn.addEventListener('click',()=>{set(!on);if(on)setTimeout(()=>play(1.1),30)});
+ function play(k=1){if(!on||!ac||ac.state!=='running')return;const n=performance.now();t=t.filter(x=>n-x<1000);if(t.length>=3||(t.length&&n-t[t.length-1]<250))return;t.push(n);
+  try{const now=ac.currentTime,f=(520+Math.random()*260)*k,o=ac.createOscillator(),g=ac.createGain(),out=ac.createGain();out.gain.value=.33;out.connect(ac.destination);
+   o.type='sine';o.frequency.setValueAtTime(f*.55,now);o.frequency.exponentialRampToValueAtTime(f*1.6,now+.012);o.frequency.exponentialRampToValueAtTime(f*.7,now+.09);
+   g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(.32,now+.004);g.gain.exponentialRampToValueAtTime(.0001,now+.11);o.connect(g).connect(out);o.start(now);o.stop(now+.13);
+   const len=Math.floor(ac.sampleRate*.02),b=ac.createBuffer(1,len,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3);
+   const ns=ac.createBufferSource(),bp=ac.createBiquadFilter(),ng=ac.createGain();ns.buffer=b;bp.type='bandpass';bp.frequency.value=f*3;bp.Q.value=1.2;ng.gain.value=.18;ns.connect(bp).connect(ng).connect(out);ns.start(now)}catch(e){}}
+ return{play}})();
+/* pop bubbles */
+function pop(b){if(b.classList.contains('pop'))return;const sn=performance.now();if(!(sn-(b._st||0)<1000)){b._st=sn;SND.play()}const r=b.getBoundingClientRect(),host=b.offsetParent||document.body,hr=host.getBoundingClientRect();
+ for(let i=0;i<8;i++){const s=document.createElement('span');s.className='spark';const a=i/8*Math.PI*2,d=r.width*.7;s.style.left=(r.left-hr.left+r.width/2-4)+'px';s.style.top=(r.top-hr.top+r.height/2-4)+'px';s.style.setProperty('--x',Math.cos(a)*d+'px');s.style.setProperty('--y',Math.sin(a)*d+'px');host.appendChild(s);setTimeout(()=>s.remove(),600)}
+ b.classList.add('pop');setTimeout(()=>{b.classList.remove('pop','in');b.style.transform='scale(0)';setTimeout(()=>{b.style.transform='';b.classList.add('in')},2200)},450)}
+$$('.bub').forEach(b=>{b.addEventListener('click',()=>pop(b));if(matchMedia('(hover:hover)').matches)b.addEventListener('mouseenter',()=>pop(b))});
+/* hours */
+const H={1:null,2:[10,19],3:[10,19],4:[10,20],5:[10,19],6:[9,15],0:null},DN=['So','Mo','Di','Mi','Do','Fr','Sa'],DL=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Zurich'})),td=now.getDay(),hr=now.getHours()+now.getMinutes()/60,f=h=>h+' Uhr';
+$$('.js-today').forEach(el=>{const st=el.querySelector('.st'),hs=el.querySelector('.hs'),dot=el.querySelector('.dot'),h=H[td];
+ if(h&&hr>=h[0]&&hr<h[1]){st.textContent='Jetzt offen!';hs.textContent='heute bis '+f(h[1])}
+ else{dot.classList.add('zu');let n=td,k=0;do{n=(n+1)%7;k++}while(!H[n]);if(h&&hr<h[0]){st.textContent='Heute ab '+f(h[0]);hs.textContent='bis '+f(h[1])}else{st.textContent='Gerade zu';hs.textContent=(k===1?'morgen':DL[n])+' ab '+f(H[n][0])}}});
+const wk=document.querySelector('.week'),dy=document.querySelector('.day');
+[1,2,3,4,5,6,0].forEach(d=>{const b=document.createElement('button');b.type='button';b.dataset.d=d;b.innerHTML=DN[d]+'<small>'+(H[d]?H[d][0]+'–'+H[d][1]:'zu')+'</small>';if(!H[d])b.classList.add('zu');wk.appendChild(b)});
+const pick=d=>{$$('button',wk).forEach(b=>b.classList.toggle('on',+b.dataset.d===d));dy.innerHTML=(d===td?'<b>Heute</b> · ':'')+DL[d]+': '+(H[d]?'<b>'+H[d][0]+' – '+H[d][1]+' Uhr</b>':'zu – wir chillen')};
+wk.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.d)});pick(td);
+/* prices toggle */
+document.querySelector('.tog').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('.tog button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});$$('[data-p]').forEach(p=>{p.hidden=p.dataset.p!==b.dataset.g;p.classList.add('in')})});
+/* rails */
+$$('.rail-wrap').forEach(w=>{const r=w.querySelector('.rail'),l=w.querySelector('.arr.l'),rt=w.querySelector('.arr.r'),dots=w.querySelector('.dots');
+ const step=()=>r.children[0].getBoundingClientRect().width+parseFloat(getComputedStyle(r).columnGap||20);dots.innerHTML=[...r.children].map(()=>'<i></i>').join('');
+ const upd=()=>{l.disabled=r.scrollLeft<4;rt.disabled=r.scrollLeft>r.scrollWidth-r.clientWidth-4;const i=Math.round(r.scrollLeft/step());[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i))};
+ l.onclick=()=>r.scrollBy({left:-step(),behavior:'smooth'});rt.onclick=()=>r.scrollBy({left:step(),behavior:'smooth'});r.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd()});
+/* lightbox */
+const lb=document.querySelector('.lb'),li=lb.querySelector('img');
+document.addEventListener('click',e=>{const fg=e.target.closest('[data-lb]');if(!fg)return;const im=fg.querySelector('img');li.src=im.src;li.alt=im.alt;li.classList.remove('z');lb.classList.add('open');document.body.style.overflow='hidden'});
+li.addEventListener('click',e=>{e.stopPropagation();li.classList.toggle('z')});lb.addEventListener('click',()=>{lb.classList.remove('open');document.body.style.overflow=''});
+addEventListener('keydown',e=>{if(e.key==='Escape'){lb.classList.remove('open');document.body.style.overflow=''}});
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');$$('.bub',x.target).forEach(b=>b.classList.add('in'));io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
+$$('.up,.blob,.deco,.head').forEach(el=>io.observe(el));
+</script>
+<style id="jr-back-css">#jr-back{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:inline-flex;align-items:center;gap:7px;padding:9px 15px 9px 12px;border-radius:999px;background:rgba(22,22,24,.86);color:#fff!important;font:600 14px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.01em;text-decoration:none!important;box-shadow:0 6px 18px -6px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.14) inset;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background-color .2s ease,transform .2s ease}#jr-back:hover,#jr-back:focus-visible{background:#000;transform:translateY(-1px)}#jr-back:focus-visible{outline:2px solid #fff;outline-offset:2px}#jr-back span[aria-hidden]{font-size:16px;line-height:1}@media (max-width:600px){#jr-back{left:12px;bottom:calc(16px + env(safe-area-inset-bottom,0px));padding:8px 13px 8px 10px;font-size:13px}}@media print{#jr-back{display:none}}</style><a id="jr-back" href="https://webstudio-mirku.ch/#muster" lang="de"><span aria-hidden="true">←</span><b style="font-weight:600" data-jrb>Zurück zu Julia &amp; Robin Mirku</b></a><script>(function(){var b=document.querySelector("#jr-back [data-jrb]");if(!b)return;var T={de:"Zurück zu Julia & Robin Mirku",en:"Back to Julia & Robin Mirku",fr:"Retour à Julia & Robin Mirku"};function s(){var l=(document.documentElement.lang||"de").slice(0,2).toLowerCase();b.textContent=T[l]||T.de;var a=b.parentNode;a.lang=T[l]?l:"de";a.href="https://webstudio-mirku.ch/"+(l==="en"||l==="fr"?"?lang="+l:"")+"#muster";}s();new MutationObserver(s).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});})();</script></body>
+</html>
