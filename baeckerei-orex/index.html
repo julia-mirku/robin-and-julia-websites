@@ -1296,5 +1296,8 @@ kopf.addEventListener('focusin',()=>kopf.classList.remove('fort'));
 BAND.forEach(id=>{const el=document.getElementById(id);el.addEventListener('wheel',e=>{if(e.ctrlKey)return;const dx=e.deltaX,dy=e.deltaY,k=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1,voll=el.scrollWidth-el.clientWidth>2;if(voll&&Math.abs(dx)>=Math.abs(dy))return;if(!dy){if(!voll)e.preventDefault();return}e.preventDefault();window.scrollBy({top:dy*k,left:0,behavior:'instant'})},{passive:false})});
 
 </script>
+<style id="jr-quer-css">/* 14.12: Telefon quer und kleines Tablet, nichts überlappt */
+@media (min-width:768px) and (max-width:899px){html body .catbild{min-height:300px}}
+</style>
 </body>
 </html>
