@@ -1539,29 +1539,16 @@ if(H.classList.contains('sv')){(()=>{const stg=$('#aktStage');if(!stg)return;con
   const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let cur=rm?1:0,tgt=cur,force=null,raf=0;
   const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
   function target(){const r=stg.getBoundingClientRect(),vh=innerHeight;const a=vh*.9,b=Math.max(vh/2-r.height/2,vh*.22);const p=(a-r.top)/Math.max(1,a-Math.max(b,-r.height));return Math.max(0,Math.min(1,p))}
-  /* Raffvorhang: Bahnen bauen */
-  let N=0,W=0,Hh=0,bw=0;const P=[L,R];
-  function build(){const r=stg.getBoundingClientRect();W=L.getBoundingClientRect().width||r.width*.51;Hh=r.height;N=innerWidth<700?11:16;bw=W/N;
-    P.forEach(pn=>{pn.innerHTML='';for(let i=0;i<N;i++){const d=document.createElement('span');d.className='st';d.style.width=(bw+1.5)+'px';d.style.left=(i*bw)+'px';
-      d.style.backgroundSize='auto '+Hh+'px';d.style.backgroundPosition=(-i*bw)+'px 0';pn.appendChild(d)}
-      const c=document.createElement('span');c.className='cord';c.innerHTML='<i></i>';pn.appendChild(c)})}
-  const lift=(u,e)=>e*(.10+.86*Math.pow(u,1.35));          /* Anteil der Höhe, um den der Saum angehoben ist */
-  function draw(){if(!N)build();const G=.045;              /* gerafft bleiben 17 % der Bahnbreite am Rand */
-    const ex=Math.max(0,Math.min(1,(cur-.86)/.14)),EX=-(W*G+26)*(ex*ex*(3-2*ex));   /* am Schluss gleitet die Raffung hinter den Kartenrand */
-    P.forEach(pn=>{const st=pn.children;let x=EX;
-      const EE=[];for(let i=0;i<N;i++){const u=i/(N-1),dl=.26*(1-u);const q=Math.max(0,Math.min(1,(cur-dl)/(1-dl)));EE.push(q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2)}
-      for(let i=0;i<N;i++){const e=EE[i];
-        const sc=1-(1-G)*e, w=bw*sc;
-        const lu=(i-.5)/(N-1),ru=(i+.5)/(N-1);
-        const eL=i?(EE[i-1]+e)/2:e,eR=i<N-1?(EE[i+1]+e)/2:e;const yl=100*(1-lift(Math.max(0,lu),eL)),yr=100*(1-lift(Math.min(1,ru),eR));
-        const wave=0;
-        const d=st[i];d.style.transform=`translate(${x.toFixed(2)}px,${wave.toFixed(2)}px) scaleX(${sc.toFixed(4)})`;
-        d.style.left='0px';d.style.clipPath=`polygon(0 0,100% 0,100% ${yr.toFixed(2)}%,0 ${yl.toFixed(2)}%)`;
-        d.style.setProperty('--s',(Math.min(1,e*1.25)).toFixed(3));x+=w}
-      const c=st[N];const eo=Math.max(0,Math.min(1,(cur-.45)/.4));const cy=Hh*.56;
-      c.style.opacity=eo.toFixed(3);c.style.top=cy+'px';c.style.width=(W*G*1.05)+'px';c.style.transform=`translateX(${EX.toFixed(2)}px) scaleX(${(.3+.7*eo).toFixed(3)})`})}
+  /* 14.12 Mond statt Vorhang: der Mond geht auf und öffnet sich über der Preisliste */
+  const na=document.createElement('span');na.className='nacht';na.innerHTML='<span class="nacht-h"></span><span class="nacht-r"></span><span class="nacht-m"></span>';stg.appendChild(na);
+  const [nh,nr,nm]=na.children;let N=0,W=0,Hh=0,R0=0,RM=0;const kl=x=>Math.max(0,Math.min(1,x));
+  function build(){W=stg.clientWidth;Hh=stg.clientHeight;R0=Math.min(W,Hh)*.27;RM=Math.hypot(W,Hh)/2+30;N=1;nm.style.width=nm.style.height=2*R0+'px';nm.style.margin=-R0+'px 0 0 '+-R0+'px'}
+  function draw(){if(!N)build();const a=ease(kl(cur/.34)),b=ease(kl((cur-.3)/.7)),R=R0+(RM-R0)*b,y=(1-a)*Hh*.42;
+    nm.style.transform=`translateY(${y.toFixed(1)}px) scale(${(R/R0).toFixed(4)})`;nm.style.opacity=(kl(a*1.6)*(1-kl(b/.3))).toFixed(3);
+    nr.style.width=nr.style.height=(2*R).toFixed(1)+'px';nr.style.margin=(-R).toFixed(1)+'px 0 0 '+(-R).toFixed(1)+'px';nr.style.opacity=(kl(b*12)*(1-kl((b-.75)/.25))).toFixed(3);
+    const m=b>0?`radial-gradient(circle at 50% 50%,transparent ${(R-1).toFixed(1)}px,#000 ${R.toFixed(1)}px)`:'none';nh.style.webkitMaskImage=m;nh.style.maskImage=m}
   addEventListener('resize',()=>{N=0;drawn=-1;draw()});
-  let opened=false,drawn=-1;function tick(){raf=0;const tg=rm?1:(opened&&force===null?1:target());if(!opened&&tg>.12)opened=true;tgt=force!==null?force:(opened?1:tg);const k=force!==null?.2:.075;const d=tgt-cur;const lim=opened?.012:.022;const st=Math.max(-lim,Math.min(lim,d*k));cur=Math.abs(d)<.0008?tgt:cur+(force!==null?d*k:st);if(cur!==drawn){drawn=cur;draw()}stg.classList.toggle('vh-off',cur>=1&&tgt>=1);if(cur!==tgt)raf=requestAnimationFrame(tick)}
+  let opened=false,drawn=-1;function tick(){raf=0;const tg=rm?1:(opened&&force===null?1:target());if(!opened&&tg>.12)opened=true;tgt=force!==null?force:(opened?1:tg);const k=force!==null?.2:.075;const d=tgt-cur;const lim=opened?.0095:.022;const st=Math.max(-lim,Math.min(lim,d*k));cur=Math.abs(d)<.0008?tgt:cur+(force!==null?d*k:st);if(cur!==drawn){drawn=cur;draw()}stg.classList.toggle('vh-off',cur>=1&&tgt>=1);if(cur!==tgt)raf=requestAnimationFrame(tick)}
   const kick=()=>{if(!raf)raf=requestAnimationFrame(tick)};
   addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);draw();kick();
   /* Aktwechsel: kurz zu, dann wieder offen – weich, ohne Klassen-Sprung */
@@ -4504,5 +4491,33 @@ html body #atelier #stage .result.res-kopie .name{height:auto;max-height:none;di
 html body #atelier #stage .result.res-kopie .ex{font-size:12px}
 html body #atelier #stage .result.res-kopie .price{font-size:30px}}
 </style>
+<style id="juli-14-12">
+/* 14.12: Mond statt Vorhang vor den Preisen, Mondphasen statt Vorhangbogen, mehr Funkeln, Bewertungen in hellem Gelb */
+html .akt-stage .vh{display:none!important}
+.nacht{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden;border-radius:inherit}
+.vh-off .nacht{visibility:hidden}
+.nacht-h{position:absolute;inset:0;background:
+ radial-gradient(circle,#fff 0 1px,transparent 1.6px) 0 0/173px 131px,radial-gradient(circle,rgba(255,241,190,.95) 0 1.3px,transparent 2px) 61px 47px/241px 187px,radial-gradient(circle,rgba(200,210,240,.8) 0 .8px,transparent 1.4px) 23px 83px/97px 113px,
+ radial-gradient(70% 90% at 50% 50%,#343C58 0,#1D2130 62%,#151821 100%)}
+.nacht-m{position:absolute;left:50%;top:50%;border-radius:50%;background:url(img/mond_14-12.webp) center/100% 100%;box-shadow:0 0 34px 6px rgba(255,240,186,.5),0 0 120px 34px rgba(255,236,170,.22);will-change:transform,opacity}
+.nacht-r{position:absolute;left:50%;top:50%;border-radius:50%;box-shadow:0 0 0 2px rgba(255,240,190,.9),0 0 34px 8px rgba(255,236,170,.55),inset 0 0 40px 6px rgba(255,240,190,.35)}
+.loge:before{height:26px;top:16px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22304%22%20height%3D%2218%22%20viewBox%3D%220%200%20304%2018%22%3E%3Ccircle%20cx%3D%2219%22%20cy%3D%229%22%20r%3D%227%22%20fill%3D%22none%22%20stroke%3D%22%23B4BCD1%22%20stroke-opacity%3D%22.45%22/%3E%3Ccircle%20cx%3D%2257%22%20cy%3D%229%22%20r%3D%227%22%20fill%3D%22none%22%20stroke%3D%22%23B4BCD1%22%20stroke-opacity%3D%22.45%22/%3E%3Cpath%20d%3D%22M57%202A7%207%200%200%201%2057%2016A3.9%207%200%200%200%2057%202Z%22%20fill%3D%22%23FBF2C8%22/%3E%3Ccircle%20cx%3D%2295%22%20cy%3D%229%22%20r%3D%227%22%20fill%3D%22none%22%20stroke%3D%22%23B4BCD1%22%20stroke-opacity%3D%22.45%22/%3E%3Cpath%20d%3D%22M95%202A7%207%200%200%201%2095%2016A0.0%207%200%200%201%2095%202Z%22%20fill%3D%22%23FBF2C8%22/%3E%3Ccircle%20cx%3D%22133%22%20cy%3D%229%22%20r%3D%227%22%20fill%3D%22none%22%20stroke%3D%22%23B4BCD1%22%20stroke-opacity%3D%22.45%22/%3E%3Cpath%20d%3D%22M133%202A7%207%200%200%201%20133%2016A4.2%207%200%200%201%20133%202Z%22%20fill%3D%22%23FBF2C8%22/%3E%3Ccircle%20cx%3D%22171%22%20cy%3D%229%22%20r%3D%227%22%20fill%3D%22%23FBF2C8%22/%3E%3Ccircle%20cx%3D%22209%22%20cy%3D%229%22%20r%3D%227%22%20fill%3D%22none%22%20stroke%3D%22%23B4BCD1%22%20stroke-opacity%3D%22.45%22/%3E%3Cpath%20d%3D%22M209%202A7%207%200%200%200%20209%2016A4.2%207%200%200%200%20209%202Z%22%20fill%3D%22%23FBF2C8%22/%3E%3Ccircle%20cx%3D%22247%22%20cy%3D%229%22%20r%3D%227%22%20fill%3D%22none%22%20stroke%3D%22%23B4BCD1%22%20stroke-opacity%3D%22.45%22/%3E%3Cpath%20d%3D%22M247%202A7%207%200%200%200%20247%2016A0.0%207%200%200%200%20247%202Z%22%20fill%3D%22%23FBF2C8%22/%3E%3Ccircle%20cx%3D%22285%22%20cy%3D%229%22%20r%3D%227%22%20fill%3D%22none%22%20stroke%3D%22%23B4BCD1%22%20stroke-opacity%3D%22.45%22/%3E%3Cpath%20d%3D%22M285%202A7%207%200%200%200%20285%2016A3.9%207%200%200%201%20285%202Z%22%20fill%3D%22%23FBF2C8%22/%3E%3C/svg%3E") center/auto 18px repeat-x;opacity:.9}
+.loge:after{display:none}
+.funkel{position:absolute;width:15px;height:15px;margin:-7.5px 0 0 -7.5px;pointer-events:none;opacity:0;background:radial-gradient(circle,#fff 0 12%,rgba(255,255,255,.55) 22%,transparent 46%);filter:drop-shadow(0 0 3px #fff)}
+.funkel:before{content:"";position:absolute;inset:-3px;background:#fff;clip-path:polygon(50% 0,54% 46%,100% 50%,54% 54%,50% 100%,46% 54%,0 50%,46% 46%)}
+.drips.vis.flow .funkel,.drips.vis .funkel{animation:funkel var(--t) ease-in-out var(--v) infinite}
+@keyframes funkel{0%,62%,100%{opacity:0;transform:scale(.2) rotate(0)}78%{opacity:1;transform:scale(1) rotate(28deg)}}
+@keyframes shimG{0%,100%{opacity:.1}50%{opacity:.95}}
+.drips svg.shim{animation-duration:2.1s}
+html #kritiken{background:radial-gradient(60% 70% at 50% 62%,rgba(246,235,178,.6),transparent 75%),var(--papier)!important}
+#kritiken .kq{background:linear-gradient(165deg,#FDF9E6,#F5ECC0);border-color:rgba(190,164,74,.34);box-shadow:0 22px 40px -32px rgba(120,100,30,.55)}
+#kritiken .kq .st{color:#C79A1E}
+@media (hover:hover){.live #kritiken .kq:hover,#kritiken.live .kq:hover{border-color:#D9BE5C;box-shadow:0 0 0 6px rgba(244,232,176,.6)}}
+@media (prefers-reduced-motion:reduce){.funkel{display:none}}
+</style>
+<script>/* 14.12 Funkelsterne auf den Glitzertropfen */
+(()=>{const d=document.getElementById('drips');if(!d)return;const sv=d.querySelector('svg');let k=0;const rnd=()=>{k=(k*9301+49297)%233280;return k/233280};
+ sv.querySelectorAll('path.dr').forEach((p,i)=>{const q=p.getAttribute('d').match(/-?[\d.]+/g).map(Number),x=(q[0]+q[q.length-2])/2,y=Math.max(...q.filter((_,n)=>n%2).slice(0,6));
+  for(let n=0;n<(y>30?2:1);n++){const s=document.createElement('span');s.className='funkel';s.style.left=((x+(rnd()-.5)*9)/14.4)+'%';s.style.top=Math.min(96,(y*(.25+.75*rnd()))/1.2)+'%';s.style.setProperty('--t',(2.6+rnd()*2.6).toFixed(2)+'s');s.style.setProperty('--v',(-rnd()*5).toFixed(2)+'s');d.appendChild(s)}})})();</script>
 </body>
 </html>
