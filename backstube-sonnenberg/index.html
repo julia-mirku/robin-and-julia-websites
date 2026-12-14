@@ -1,0 +1,922 @@
+<!doctype html>
+<html lang="de-CH" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google" content="notranslate">
+<meta name="robots" content="noindex, nofollow">
+<title>Backstube Sonnenberg · Holzofen ohne Gluten · Gais & Bühler</title>
+<meta name="description" content="Musterentwurf einer Website für eine Bäckerei mit glutenfreiem Onlineshop. Namen und Angaben sind fiktiv.">
+<meta property="og:title" content="Backstube Sonnenberg · Musterentwurf">
+<meta property="og:description" content="Musterentwurf – Namen und Angaben fiktiv.">
+
+<link rel="icon" href="img/favicon_s.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:ital,wght@0,500;0,700;1,500;1,700&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mehl:#FFFCF5; --creme:#F8F0E2; --kruste:#3A2317; --kruste2:#5B3A26; --rot:#2F6B4F; --rot2:#245640;
+  --gold:#E0A43A; --goldhell:#F7DDA2; --kraft:#C79F72; --kraft2:#E9D3B4; --text:#2E1F16; --muted:#7A6455;
+  --r:18px; --ease:cubic-bezier(.22,.8,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"Golos Text",system-ui,sans-serif;color:var(--text);background:var(--mehl);line-height:1.5;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus:not(:focus-visible){outline:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
+h1,h2,h3,.serif{font-family:"Zilla Slab",Georgia,serif;letter-spacing:-.01em}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+
+/* Plakette Entwurf */
+.draft{background:var(--kruste);color:var(--kraft2);font-size:13px;text-align:center;padding:7px 16px;line-height:1.35}
+.draft b{color:var(--goldhell);font-weight:600}
+
+/* Header */
+header.top{position:sticky;top:0;z-index:50;background:rgba(255,252,245,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(58,35,23,.07)}
+.top .wrap{display:flex;align-items:center;gap:18px;height:66px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:34px;height:auto}
+.brand .n{font-family:"Zilla Slab",serif;font-weight:700;font-size:24px;line-height:1;color:var(--kruste)}
+.brand .s{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:3px}
+nav.main{display:flex;gap:4px;margin-left:auto}
+nav.main a{text-decoration:none;font-weight:600;font-size:15px;padding:8px 12px;border-radius:999px;transition:background .2s,color .2s}
+.paketbtn{display:flex;align-items:center;gap:8px;padding:9px 14px 9px 12px;border-radius:999px;background:var(--kruste);color:var(--mehl);font-weight:600;font-size:15px;transition:box-shadow .2s,background .2s,transform .2s}
+.paketbtn svg{width:22px;height:22px}
+.paketbtn .cnt{min-width:22px;height:22px;border-radius:11px;background:var(--gold);color:var(--kruste);font-size:13px;display:grid;place-items:center;padding:0 6px;font-weight:700}
+.paketbtn.bump{animation:bump .5s var(--ease)}
+@keyframes bump{40%{transform:scale(1.12)}}
+.burger{display:none;width:44px;height:44px;border-radius:12px}
+.burger span{display:block;width:22px;height:2px;background:var(--kruste);margin:5px auto;border-radius:2px}
+@media (hover:hover){
+  nav.main a:hover{background:var(--creme);color:var(--rot)}
+  .paketbtn:hover{box-shadow:0 0 0 5px rgba(224,164,58,.28);background:#4a2d1e}
+}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;transition:box-shadow .2s,background .2s,transform .2s,color .2s;cursor:pointer;white-space:nowrap}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.rot{background:var(--rot);color:#fff}
+.btn.hell{background:var(--mehl);color:var(--kruste);box-shadow:inset 0 0 0 1.5px rgba(58,35,23,.18)}
+.btn.glas{background:rgba(255,252,245,.14);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45);backdrop-filter:blur(6px)}
+@media (hover:hover){
+  .btn.rot:hover{background:#3A7E5E;box-shadow:0 0 0 6px rgba(47,107,79,.18),0 10px 28px -10px rgba(47,107,79,.7)}
+  .btn.hell:hover{background:#fff;box-shadow:inset 0 0 0 1.5px var(--gold),0 0 0 6px rgba(224,164,58,.18)}
+  .btn.glas:hover{background:rgba(255,252,245,.26);box-shadow:inset 0 0 0 1.5px #fff,0 0 22px rgba(255,231,163,.35)}
+}
+.btn:active{transform:scale(.97)}
+
+/* HERO A — Mehl */
+.heroA{position:relative;min-height:min(calc(100svh - 100px),860px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#2a1a10}
+.heroA .bg{position:absolute;inset:0;overflow:hidden}
+.heroA .bg img{width:100%;height:100%;object-fit:cover;object-position:55% 50%;transform:scale(1.04);animation:hz 1.6s var(--ease) forwards}
+@keyframes hz{to{transform:scale(1)}}
+.heroA .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(30,17,10,.5) 0%,rgba(30,17,10,.25) 32%,rgba(30,17,10,0) 46%),linear-gradient(0deg,rgba(30,17,10,.25),rgba(30,17,10,0) 26%)}
+.heroA h1,.heroA p.lead,.heroA .kick,.heroA .adr{text-shadow:0 1px 3px rgba(30,17,10,.35),0 1px 18px rgba(30,17,10,.5)}
+/* Buchstaben auf hellem Foto nicht verlieren (Julia Nr. 136, 25.11): dichter Schatten/Hof, kleiner Text etwas kräftiger, Glas-Knopf mit Unterlage */
+@media (min-width:768px){.heroA h1{text-shadow:0 0 2px rgba(30,17,10,.55),0 1px 6px rgba(30,17,10,.55),0 2px 22px rgba(30,17,10,.6)}.heroA p.lead,.heroA .adr{text-shadow:0 0 1px rgba(30,17,10,.9),0 0 3px rgba(30,17,10,.85),0 0 8px rgba(30,17,10,.7),0 1px 16px rgba(30,17,10,.6)}.heroA p.lead{font-weight:500;color:#fff;text-shadow:0 0 1px rgba(30,17,10,.95),0 0 3px rgba(30,17,10,.9),0 0 9px rgba(30,17,10,.75),0 1px 18px rgba(30,17,10,.6)}.heroA .adr{font-weight:600;color:#FFF6EA}.heroA .adr span{opacity:.6}.heroA .btn.glas{background:rgba(30,17,10,.42);box-shadow:inset 0 0 0 2px rgba(255,255,255,.8);text-shadow:0 0 6px rgba(30,17,10,.5)}.heroA .kick{text-shadow:0 0 1px rgba(30,17,10,1),0 0 2px rgba(30,17,10,1),0 0 4px rgba(30,17,10,.95),0 0 8px rgba(30,17,10,.8),0 0 16px rgba(30,17,10,.6)}.heroA h1 em{text-shadow:0 0 2px rgba(30,17,10,.7),0 0 6px rgba(30,17,10,.6),0 2px 22px rgba(30,17,10,.6)}.heroA .in>div:first-child{position:relative}.heroA .in>div:first-child::before{content:"";position:absolute;inset:-70px -70px -30px -60px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(30,17,10,.32),rgba(30,17,10,.18) 60%,rgba(30,17,10,0))}}
+.heroA .in{position:relative;width:min(1240px,100% - 48px);margin:0 auto;padding:60px 0 34px;display:grid;grid-template-columns:minmax(0,600px) 1fr;gap:32px;align-items:end}
+.kick{display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--goldhell)}
+.kick i{width:28px;height:2px;background:var(--gold);display:block}
+.heroA h1{font-size:clamp(40px,5.4vw,78px);line-height:.98;font-weight:700;margin:16px 0 18px}
+.heroA h1 em{font-style:italic;font-weight:500;color:var(--goldhell)}
+.heroA p.lead{font-size:19px;max-width:520px;color:#F3E7D8}
+.heroA .cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 24px}
+.heute{display:flex;flex-wrap:wrap;gap:10px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(20,11,6,.45);backdrop-filter:blur(8px);font-size:14px;color:#fff;text-decoration:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);transition:box-shadow .2s,background .2s}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:#7BD88F;box-shadow:0 0 0 3px rgba(123,216,143,.25)}
+.pill .dot.zu{background:#E9897F;box-shadow:0 0 0 3px rgba(233,137,127,.25)}
+.pill b{font-weight:700}
+@media (hover:hover){.pill:hover{background:rgba(20,11,6,.62);box-shadow:inset 0 0 0 1px var(--gold),0 0 18px rgba(224,164,58,.25)}}
+.adr{margin-top:12px;font-size:13.5px;color:#EADCC9;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.adr a{text-decoration:none;border-bottom:1px dotted rgba(255,255,255,.35);transition:color .2s,border-color .2s}
+.adr span{opacity:.4}
+.heroB .adr{color:var(--kruste2)}.heroB .adr a{border-color:rgba(58,35,23,.3)}
+@media (hover:hover){.adr a:hover{color:var(--goldhell);border-color:var(--gold)}.heroB .adr a:hover{color:var(--rot)}}
+.gfbild img,.catbild img{transition:transform .6s var(--ease)}
+@media (hover:hover){.gfbild:hover img,.catbild:hover img{transform:scale(1.04)}.gfbild{cursor:zoom-in}}
+
+.theke{display:flex;flex-direction:column;gap:12px;justify-self:end;width:min(330px,100%)}
+.theke .t{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--goldhell);display:flex;justify-content:space-between}
+.mini{display:flex;align-items:center;gap:12px;background:rgba(255,252,245,.95);color:var(--text);border-radius:16px;padding:8px 10px 8px 8px;box-shadow:0 18px 40px -22px rgba(0,0,0,.6);animation:minIn .7s var(--ease) backwards;transition:box-shadow .2s,transform .2s}
+.mini:nth-child(2){animation-delay:.35s}.mini:nth-child(3){animation-delay:.5s}.mini:nth-child(4){animation-delay:.65s}
+@keyframes minIn{from{transform:translateX(30px)}}
+.mini img{width:64px;height:52px;object-fit:cover;border-radius:10px;cursor:zoom-in}
+.mini .nm{font-weight:700;font-size:15px;line-height:1.2}
+.mini .gf{font-size:12px;color:var(--muted)}
+.mini .pr{margin-left:auto;font-family:"Zilla Slab",serif;font-weight:700;font-size:17px;white-space:nowrap}
+.plus{width:36px;height:36px;border-radius:50%;background:var(--rot);color:#fff;display:grid;place-items:center;flex:none;transition:box-shadow .2s,background .2s,transform .2s}
+.plus svg{width:18px;height:18px}
+@media (hover:hover){.ready .mini:hover{box-shadow:0 0 0 2px var(--gold),0 18px 40px -22px rgba(0,0,0,.6)}.plus:hover{background:#3A7E5E;box-shadow:0 0 0 5px rgba(47,107,79,.2)}}
+.plus:active{transform:scale(.9)}
+/* «+» → kompakte Kapsel «− n +» an derselben Stelle; Kartengrösse bleibt gleich (Julia 25.11, Nr. 124 + Nr. 130) */
+.stp{--h:36px;display:flex;align-items:center;justify-content:flex-end;width:calc(var(--h)*2 + 18px);height:var(--h);flex:none;border-radius:999px;transition:background .2s,box-shadow .2s}
+.stp .minus,.stp .q{display:none}
+.stp.hat{background:#fff;box-shadow:inset 0 0 0 1.5px rgba(58,35,23,.22);justify-content:space-between;padding:0 3px}
+.stp.hat .minus{display:grid}.stp.hat .q{display:block;flex:1}
+.stp.hat .plus,.stp.hat .minus{width:calc(var(--h) - 6px);height:calc(var(--h) - 6px)}
+.minus{border-radius:50%;background:var(--creme);color:var(--kruste);place-items:center;flex:none;transition:box-shadow .2s,transform .2s}
+.minus svg{width:15px;height:15px}
+.minus:active{transform:scale(.9)}
+@media (hover:hover){.minus:hover{box-shadow:inset 0 0 0 1.5px var(--kruste)}}
+.stp .q{text-align:center;font-family:"Zilla Slab",serif;font-weight:700;font-size:16px;line-height:1;color:var(--kruste)}
+article.karte .unt{display:block}
+@media (min-width:768px) and (max-height:800px){.karte .stp{--h:30px;width:76px}body .karte .plus{width:30px;height:30px}body .karte .stp.hat .plus,body .karte .stp.hat .minus{width:25px;height:25px}.karte .zr{margin-top:1px}body article.karte .unt{padding:7px 10px 7px 14px}}
+@media (max-width:379px){body .karte .stp{width:70px}body .karte .stp.hat{padding:0 2px}body .karte .stp.hat .plus,body .karte .stp.hat .minus{width:26px;height:26px}body .karte .zr .pr{font-size:14px}body article.karte .unt{padding:10px 8px}}
+.karte .zr{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:4px}
+.karte .zr .plus{margin-left:0}
+
+/* HERO B — Theke im Kreis */
+.heroB{display:none;position:relative;min-height:min(calc(100svh - 100px),860px);background:radial-gradient(120% 90% at 78% 40%,#FFF6E1 0%,var(--creme) 55%,#EFDFC6 100%);overflow:hidden}
+.heroB .in{width:min(1240px,100% - 48px);margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;min-height:inherit;padding:40px 0}
+.heroB h1{font-size:clamp(42px,5.6vw,84px);line-height:.95;font-weight:700;color:var(--kruste);margin:16px 0 18px}
+.heroB h1 span{color:var(--rot);font-style:italic;font-weight:600}
+.heroB .kick{color:var(--rot)}
+.heroB .kick i{background:var(--rot)}
+.heroB p.lead{font-size:19px;color:var(--kruste2);max-width:500px}
+.heroB .cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 22px}
+.heroB .pill{background:#fff;color:var(--text);box-shadow:inset 0 0 0 1px rgba(58,35,23,.12)}
+.teller{position:relative;aspect-ratio:1;width:min(560px,100%);justify-self:center}
+.teller .ring{position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from 0deg,#fff 0 4deg,#F6EBD8 4deg 8deg);mask:radial-gradient(circle,transparent 61%,#000 61.5%,#000 69%,transparent 69.5%);-webkit-mask:radial-gradient(circle,transparent 61%,#000 61.5%,#000 69%,transparent 69.5%)}
+.teller .disk{position:absolute;inset:8%;border-radius:50%;overflow:hidden;box-shadow:0 40px 80px -40px rgba(58,35,23,.55)}
+.teller .disk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08) rotate(-4deg);transition:opacity .8s,transform 1.2s var(--ease)}
+.teller .disk img.on{opacity:1;transform:none}
+.teller .preis{position:absolute;right:2%;bottom:12%;background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 20px 40px -20px rgba(58,35,23,.5);display:flex;align-items:center;gap:12px;min-width:220px}
+.teller .preis .nm{font-weight:700}.teller .preis .pr{font-family:"Zilla Slab",serif;font-weight:700;font-size:20px;color:var(--rot)}
+.teller .nav{position:absolute;left:4%;bottom:12%;display:flex;gap:8px}
+.teller .nav button{width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 10px 24px -12px rgba(58,35,23,.5);display:grid;place-items:center;transition:box-shadow .2s}
+@media (hover:hover){.teller .nav button:hover{box-shadow:0 0 0 4px rgba(224,164,58,.35)}}
+body.hb .heroA{display:none}body.hb .heroB{display:block}
+
+/* Backtage-Leiste */
+.tage{background:linear-gradient(180deg,#2a1a10 0%,var(--kruste) 100%);color:#F6EADB;padding:22px 0 18px;position:relative}
+body.hb .tage{background:var(--kruste)}
+.tage .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center}
+.tage h2{font-size:22px;font-weight:700;line-height:1.15;color:#fff}
+.tage h2 small{display:block;font-family:"Golos Text",sans-serif;font-size:13px;font-weight:500;color:var(--kraft2);margin-top:4px;letter-spacing:0}
+.woche{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.tag{position:relative;border-radius:14px;padding:10px 4px 9px;text-align:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);transition:box-shadow .2s,background .2s;cursor:pointer}
+.tag b{display:block;font-size:15px}
+.tag span{display:block;font-size:11px;color:var(--kraft2);margin-top:2px}
+.tag.bt:after{content:"";position:absolute;top:6px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.tag.sel{background:var(--mehl);color:var(--kruste);box-shadow:none}
+.tag.sel span{color:var(--muted)}
+@media (hover:hover){.tag:not(.sel):hover{box-shadow:inset 0 0 0 1.5px var(--gold);background:#3f271a}}
+.zeiten{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-width:380px}
+.ort{background:rgba(255,255,255,.06);border-radius:14px;padding:10px 14px;transition:background .2s,box-shadow .2s}
+.ort .o{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--kraft2);font-weight:700}
+.ort .h{font-family:"Zilla Slab",serif;font-size:19px;font-weight:600;color:#fff;line-height:1.25}
+.ort .x{font-size:12.5px;color:var(--goldhell)}
+@media (hover:hover){.ort:hover{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(224,164,58,.5)}}
+.bthint{grid-column:1/-1;font-size:14px;color:var(--kraft2);display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.bthint i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-right:6px}
+.bthint b{color:#fff}
+
+/* Sections */
+section{position:relative}
+.sec{padding:46px 0}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:26px}
+.sh h2{font-size:clamp(32px,3.6vw,50px);line-height:1.02;font-weight:700;color:var(--kruste)}
+.sh h2 em{font-style:italic;font-weight:500;color:var(--rot)}
+.sh p{color:var(--muted);max-width:460px;font-size:16.5px}
+.fade{transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .fade{opacity:0;transform:translateY(26px)}
+.js .fade.in{opacity:1;transform:none}
+
+/* SHOP */
+.shop{background:linear-gradient(180deg,var(--kruste) 0,var(--creme) 70px,var(--creme) calc(100% - 90px),var(--mehl) 100%);padding-top:64px}
+.shopbar{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin-bottom:18px}
+.kats{display:flex;gap:8px;flex-wrap:wrap}
+.kat{padding:9px 15px;border-radius:999px;background:#fff;font-weight:600;font-size:14.5px;box-shadow:inset 0 0 0 1px rgba(58,35,23,.12);transition:box-shadow .2s,background .2s,color .2s;white-space:nowrap}
+.kat small{color:var(--muted);font-weight:500;margin-left:4px}
+.kat.sel{background:var(--kruste);color:#fff;box-shadow:none}
+.kat.sel small{color:var(--kraft2)}
+@media (hover:hover){.kat:not(.sel):hover{box-shadow:inset 0 0 0 1.5px var(--gold),0 0 0 4px rgba(224,164,58,.14)}}
+.shr{display:flex;flex-direction:column;align-items:flex-end;gap:12px}.shr p{text-align:right}
+.such{position:relative}
+.such input{font:inherit;font-size:15px;padding:10px 14px 10px 38px;border-radius:999px;border:0;background:#fff;box-shadow:inset 0 0 0 1px rgba(58,35,23,.14);width:230px;transition:box-shadow .2s}
+.such input:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--gold),0 0 0 4px rgba(224,164,58,.18)}
+.such svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--muted)}
+.regalwrap{position:relative}
+.regal{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:calc((100% - 4*16px)/5);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 10px;scrollbar-width:none}
+.regal::-webkit-scrollbar{display:none}
+.karte{scroll-snap-align:start;background:#fff;border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 rgba(58,35,23,.06),0 14px 30px -24px rgba(58,35,23,.5);transition:box-shadow .25s,transform .25s}
+.karte .bild{position:relative;aspect-ratio:3/2;overflow:hidden;cursor:zoom-in;background:var(--creme)}
+.karte .bild img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.badge{position:absolute;left:10px;top:10px;display:flex;align-items:center;gap:5px;background:rgba(255,252,245,.94);border-radius:999px;padding:4px 9px 4px 6px;font-size:11.5px;font-weight:700;color:var(--kruste)}
+.badge svg{width:15px;height:15px}
+.badge.nogf{background:rgba(58,35,23,.82);color:var(--goldhell)}
+.karte .unt{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px}
+.karte .nm{font-weight:700;font-size:15.5px;line-height:1.2}
+.karte .pr{font-family:"Zilla Slab",serif;font-weight:700;font-size:18px;color:var(--kruste);margin-top:2px;display:inline-block;transition:color .2s,transform .2s}
+.karte .plus{margin-left:auto}
+@media (hover:hover){
+  .karte:hover{box-shadow:0 0 0 2px rgba(224,164,58,.55),0 22px 40px -24px rgba(58,35,23,.6);transform:translateY(-3px)}
+  .karte:hover .bild img{transform:scale(1.05)}
+  .karte .pr:hover,.mini .pr:hover{color:var(--rot);transform:scale(1.06)}
+}
+.pfeil{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;background:#fff;box-shadow:0 14px 30px -14px rgba(58,35,23,.55);display:grid;place-items:center;z-index:3;transition:box-shadow .2s,opacity .2s}
+.pfeil svg{width:22px;height:22px}
+.pfeil.l{left:-26px}.pfeil.r{right:-26px}
+.pfeil[disabled]{opacity:.35;pointer-events:none}
+@media (min-width:1380px){.pfeil.l{left:-70px}.pfeil.r{right:-70px}}
+@media (min-width:1101px) and (max-width:1379px){.pfeil.l{left:-16px}.pfeil.r{right:-16px}}
+@media (hover:hover){.pfeil:hover{box-shadow:0 0 0 5px rgba(224,164,58,.3),0 14px 30px -14px rgba(58,35,23,.55)}}
+.leer{padding:40px;text-align:center;color:var(--muted);grid-row:1/-1}
+.versand{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:20px;font-size:14.5px;color:var(--kruste2)}
+.versand span{display:flex;align-items:center;gap:8px}
+.versand svg{width:20px;height:20px;color:var(--rot)}
+
+/* Paket (Warenkorb) */
+.schleier{position:fixed;inset:0;background:rgba(30,17,10,.42);opacity:0;pointer-events:none;transition:opacity .3s;z-index:80}
+.paket{position:fixed;top:0;right:0;bottom:0;width:min(430px,100%);background:var(--mehl);z-index:90;transform:translateX(104%);transition:transform .45s var(--ease),box-shadow .45s;display:flex;flex-direction:column;visibility:hidden}
+body.paketauf .paket{transform:none;visibility:visible;box-shadow:-30px 0 60px -30px rgba(0,0,0,.4)}body.paketauf .schleier{opacity:1;pointer-events:auto}
+.paket .kopf{padding:20px 22px 16px;display:flex;align-items:center;gap:14px;border-bottom:1px solid rgba(58,35,23,.08)}
+.kiste{width:54px;height:46px;flex:none;position:relative}
+.paket .kopf h3{font-size:24px;font-weight:700;color:var(--kruste);line-height:1.05}
+.paket .kopf h3 small{display:block;font-family:"Golos Text",sans-serif;font-size:13px;font-weight:500;color:var(--muted);margin-top:3px}
+.zu{margin-left:auto;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;transition:background .2s,box-shadow .2s}
+@media (hover:hover){.zu:hover{background:var(--creme);box-shadow:0 0 0 3px rgba(224,164,58,.25)}}
+.paket .liste{flex:1;overflow:auto;padding:8px 22px}
+.pos{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dashed rgba(58,35,23,.14)}
+.pos img{width:58px;height:46px;border-radius:10px;object-fit:cover}
+.pos .nm{font-weight:700;font-size:15px;line-height:1.2}
+.pos .ep{font-size:13px;color:var(--muted)}
+.menge{margin-left:auto;display:flex;align-items:center;gap:6px}
+.menge button{width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px rgba(58,35,23,.15);font-weight:700;transition:box-shadow .2s}
+@media (hover:hover){.menge button:hover{box-shadow:inset 0 0 0 1.5px var(--gold),0 0 0 3px rgba(224,164,58,.18)}}
+.menge b{min-width:20px;text-align:center}
+.pos .sum{width:70px;text-align:right;font-family:"Zilla Slab",serif;font-weight:700}
+.paket .leerpaket{padding:18px 0 30px;text-align:center;color:var(--muted)}
+.paket .leerpaket img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;margin-bottom:16px}
+.paket .leerpaket b{display:block;font-family:"Zilla Slab",serif;font-size:22px;color:var(--kruste);margin-bottom:6px}
+.paket .fuss{padding:16px 22px 22px;background:var(--creme);border-top:1px solid rgba(58,35,23,.08)}
+.zeile{display:flex;justify-content:space-between;font-size:15px;padding:3px 0}
+.zeile.tot{font-family:"Zilla Slab",serif;font-weight:700;font-size:22px;color:var(--kruste);padding-top:8px}
+.backinfo{display:flex;gap:10px;background:#fff;border-radius:12px;padding:10px 12px;font-size:13.5px;margin:10px 0 14px;color:var(--kruste2)}
+.backinfo svg{width:20px;height:20px;flex:none;color:var(--gold)}
+.paket .btn{width:100%;justify-content:center}
+.demo{font-size:12.5px;color:var(--muted);text-align:center;margin-top:8px;min-height:18px}
+.flieg{position:fixed;z-index:120;border-radius:12px;pointer-events:none;object-fit:cover;transition:transform .7s cubic-bezier(.5,-0.2,.6,1),opacity .7s;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.paketfab{display:none}
+
+/* Glutenfrei seit 1991 */
+.gfsec{background:var(--mehl)}
+.gfgrid>*,.catgrid>*,.cgrid>*,.heroA .in>*,.heroB .in>*{min-width:0}
+.gfgrid{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.gfbild{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:1/1;max-height:620px}
+.gfbild img{width:100%;height:100%;object-fit:cover}
+.gfbild .st{position:absolute;left:18px;bottom:18px;right:18px;background:rgba(255,252,245,.94);border-radius:16px;padding:14px 16px;font-size:14.5px;color:var(--kruste2)}
+.gfbild .st b{font-family:"Zilla Slab",serif;color:var(--kruste);font-size:17px}
+.gftext h2{font-size:clamp(32px,3.6vw,50px);line-height:1.02;font-weight:700;color:var(--kruste);margin-bottom:16px}
+.gftext h2 em{font-style:italic;font-weight:500;color:var(--rot)}
+.gftext p{font-size:17px;color:var(--kruste2);margin-bottom:14px}
+.fakten{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:22px 0}
+.fakt{background:var(--creme);border-radius:16px;padding:14px 16px;transition:box-shadow .2s,background .2s}
+.fakt b{display:block;font-family:"Zilla Slab",serif;font-size:30px;font-weight:700;color:var(--rot);line-height:1.05}
+.fakt span{font-size:14px;color:var(--kruste2)}
+@media (hover:hover){.fakt:hover{background:#fff;box-shadow:0 0 0 2px rgba(224,164,58,.5),0 0 22px rgba(224,164,58,.18)}}
+.zert{margin-top:6px;opacity:.9;width:100%;max-width:520px;border-radius:8px;background:#fff;padding:8px}
+
+/* Cafés */
+.cafes{background:linear-gradient(180deg,var(--mehl) 0,var(--creme) 90px,var(--creme) 100%)}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.cafe{background:#fff;border-radius:24px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;box-shadow:0 20px 50px -36px rgba(58,35,23,.6);transition:box-shadow .25s,transform .25s}
+.cafe .cb{position:relative;min-height:340px;cursor:zoom-in;overflow:hidden}
+.cafe .cb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.cafe .ci{padding:24px 22px;display:flex;flex-direction:column;gap:10px}
+.cafe .ort2{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--rot)}
+.cafe h3{font-size:27px;line-height:1.05;font-weight:700;color:var(--kruste)}
+.cafe p{font-size:15px;color:var(--kruste2)}
+.cafe .pl{display:flex;gap:8px;flex-wrap:wrap}
+.cafe .pl span{background:var(--creme);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:600}
+.cafe .zit{margin-top:auto;font-family:"Zilla Slab",serif;font-style:italic;font-size:16px;color:var(--kruste);border-left:3px solid var(--gold);padding-left:12px}
+.cafe .zit small{display:block;font-family:"Golos Text",sans-serif;font-style:normal;font-size:12.5px;color:var(--muted);margin-top:4px}
+.cafe .acts{display:flex;gap:8px;flex-wrap:wrap}
+.cafe .acts .btn{padding:10px 15px;font-size:14.5px}
+@media (hover:hover){.cafe:hover{box-shadow:0 0 0 2px rgba(224,164,58,.45),0 26px 60px -36px rgba(58,35,23,.7);transform:translateY(-3px)}.cafe:hover .cb img{transform:scale(1.04)}}
+
+/* Catering */
+.cat{background:linear-gradient(180deg,var(--creme) 0,#F3E4CC 45%,#F3E4CC 70%,var(--mehl) 100%)}
+.catgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:stretch}
+.catbild{border-radius:28px;overflow:hidden;position:relative;min-height:420px;cursor:zoom-in}
+.catbild img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.catbild .lab{position:absolute;left:16px;top:16px;background:var(--rot);color:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
+.planer{background:#fff;border-radius:28px;padding:28px;box-shadow:0 24px 60px -40px rgba(58,35,23,.6)}
+.cath{font-size:clamp(30px,3vw,42px);line-height:1.02;font-weight:700;color:var(--kruste);margin-bottom:8px}.cath em{font-style:italic;font-weight:500;color:var(--rot);display:block}
+.catp{color:var(--kruste2);font-size:15px}
+.planer .q{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--muted);margin:14px 0 7px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:7px 13px;border-radius:999px;background:var(--creme);font-weight:600;font-size:14px;transition:box-shadow .2s,background .2s,color .2s}
+.chip.sel{background:var(--kruste);color:#fff}
+@media (hover:hover){.chip:not(.sel):hover{box-shadow:inset 0 0 0 1.5px var(--gold),0 0 0 4px rgba(224,164,58,.15);background:#fff}}
+.gaeste{display:flex;align-items:center;gap:16px}
+.gaeste input{flex:1;accent-color:var(--rot);height:28px;cursor:pointer}
+.gaeste b{font-family:"Zilla Slab",serif;font-size:26px;min-width:84px;color:var(--kruste)}
+.schalter{display:flex;align-items:center;gap:12px;cursor:pointer;font-weight:600;font-size:15px;user-select:none}
+.schalter i{width:48px;height:28px;border-radius:14px;background:#DCCDB8;position:relative;transition:background .25s,box-shadow .2s}
+.schalter i:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .25s var(--ease)}
+.schalter.on i{background:var(--rot)}.schalter.on i:after{transform:translateX(20px)}
+@media (hover:hover){.schalter:hover i{box-shadow:0 0 0 4px rgba(224,164,58,.22)}}
+.vorschau{margin-top:18px;background:var(--creme);border-radius:16px;padding:14px 16px;font-size:14.5px;color:var(--kruste2)}
+.vorschau b{color:var(--kruste)}
+.planer .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+
+/* Seit 1991 */
+.chronik{background:var(--mehl)}
+.jahre{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3*18px)/4);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:4px 2px 10px}
+.jahre::-webkit-scrollbar{display:none}
+.jahr{scroll-snap-align:start;scroll-snap-stop:always;border-radius:22px;overflow:hidden;background:var(--creme);display:flex;flex-direction:column;transition:box-shadow .25s,transform .25s}
+.jahr .jb{aspect-ratio:4/3;overflow:hidden;cursor:zoom-in}
+.jahr .jb img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.jahr .jt{padding:22px 20px 24px}.jahr{min-height:220px}
+.jahr .z{font-family:"Zilla Slab",serif;font-weight:700;font-size:38px;color:var(--rot);line-height:1}
+.jahr h3{font-size:18px;font-weight:700;color:var(--kruste);margin:6px 0 4px;font-family:"Golos Text",sans-serif}
+.jahr p{font-size:14.5px;color:var(--kruste2)}
+@media (hover:hover){.jahr:hover{box-shadow:0 0 0 2px rgba(224,164,58,.5),0 20px 40px -26px rgba(58,35,23,.6);transform:translateY(-3px)}.jahr:hover .jb img{transform:scale(1.05)}}
+
+/* Stimmen */
+.stimmen{background:linear-gradient(180deg,var(--mehl) 0,var(--kruste) 70px,var(--kruste) 100%);color:#F3E7D8;padding-top:62px}
+.stimmen .sh h2{color:#fff}.stimmen .sh h2 em{color:var(--goldhell)}
+.stimmen .sh p{color:var(--kraft2)}
+.sterne{display:flex;align-items:center;gap:12px;font-size:15px}
+.sterne b{font-family:"Zilla Slab",serif;font-size:44px;color:var(--goldhell);line-height:1}
+.zitate{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 2*18px)/3);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:4px 2px 10px}
+.zitate::-webkit-scrollbar{display:none}
+.zitat{scroll-snap-align:start;scroll-snap-stop:always;background:rgba(255,255,255,.06);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px;transition:background .25s,box-shadow .25s}
+.zitat q{font-family:"Zilla Slab",serif;font-size:19px;line-height:1.35;color:#fff;quotes:"«" "»"}
+.zitat .w{margin-top:auto;font-size:13.5px;color:var(--kraft2)}
+.zitat .w b{color:var(--goldhell)}
+.zitat .s{color:var(--gold);letter-spacing:2px}
+@media (hover:hover){.zitat:hover{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(224,164,58,.55),0 0 30px rgba(224,164,58,.12)}}
+.stimmen .pfeil{background:var(--mehl)}
+
+/* Kontakt */
+.kontakt{background:var(--kruste);color:#F3E7D8;padding:10px 0 50px}
+.kgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px}
+.kk{background:rgba(255,255,255,.06);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:8px;transition:background .25s,box-shadow .25s}
+@media (hover:hover){.kk:hover{background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1px rgba(224,164,58,.5)}}
+.kk h3{font-size:24px;color:#fff;font-weight:700}
+.kk .o{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--goldhell)}
+.kk a.tel{font-family:"Zilla Slab",serif;font-size:22px;color:#fff;text-decoration:none}
+.kk .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.kk .btn{padding:10px 15px;font-size:14.5px}
+.kk .btn.glas{color:#fff}
+.kk ul{list-style:none;font-size:14.5px}
+.kk ul li{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px dashed rgba(255,255,255,.1)}
+footer{background:#24150D;color:var(--kraft2);font-size:13.5px;padding:22px 0 30px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
+footer img{width:24px}
+
+/* Lightbox */
+.lb{position:fixed;inset:0;background:rgba(20,11,6,.94);z-index:200;display:none;align-items:center;justify-content:center;overflow:auto;touch-action:pinch-zoom}
+.lb.auf{display:flex}
+.lb img{max-width:94vw;max-height:88vh;border-radius:12px;cursor:zoom-in;transition:transform .35s var(--ease)}
+.lb.zoom img{transform:scale(1.9);cursor:zoom-out}
+.lb .x{position:fixed;top:14px;right:14px;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;z-index:2}
+.lb .cap{position:fixed;bottom:16px;left:0;right:0;text-align:center;color:#fff;font-size:15px}
+
+/* Mobile Menü */
+.mmenu{position:fixed;inset:0;z-index:95;background:var(--mehl);display:flex;flex-direction:column;padding:80px 24px 30px;gap:6px;transform:translateY(-102%);transition:transform .4s var(--ease)}
+body.menu .mmenu{transform:none}
+.mmenu a{font-family:"Zilla Slab",serif;font-size:32px;font-weight:700;text-decoration:none;color:var(--kruste);padding:6px 0}
+.mmenu .zu{position:absolute;top:14px;right:16px}
+
+@media (min-width:768px) and (max-height:800px){.heroA h1{font-size:clamp(40px,4.4vw,60px);margin:10px 0 12px}.heroA p.lead{font-size:17px}.heroA .cta{margin:18px 0 16px}.heroA .in{padding:30px 0 26px}.mini{padding:6px 8px 6px 6px}.mini img{height:44px}.heroB h1{font-size:clamp(40px,4.6vw,64px)}}
+/* Tablet */
+@media (max-width:1100px){
+  nav.main{display:none}.burger{display:block}
+  .top .wrap{gap:10px}.paketbtn{margin-left:auto}
+  .tage .wrap{grid-template-columns:1fr;gap:14px}
+  .zeiten{min-width:0}
+  .regal{grid-auto-columns:calc((100% - 2*16px)/3)}
+  .karte .bild{aspect-ratio:4/3}
+  .gfgrid,.catgrid{grid-template-columns:1fr 1fr;gap:28px}
+  .cafe{grid-template-columns:1fr}.cafe .cb{min-height:200px}.cafe .ci{padding:18px}
+  .jahre{grid-auto-columns:calc((100% - 2*18px)/3)}
+  .zitate{grid-auto-columns:calc((100% - 18px)/2)}
+  .kgrid{grid-template-columns:1fr 1fr}
+  .heroA .in{grid-template-columns:1fr 300px}
+  .pfeil.l{left:-14px}.pfeil.r{right:-14px}
+}
+@media (max-width:860px){
+  .gfgrid,.catgrid,.cgrid{grid-template-columns:1fr}
+  .gfbild{aspect-ratio:16/10}
+  .catbild{min-height:300px}
+  .heroB .in{grid-template-columns:1fr;gap:10px}
+  .teller{width:min(440px,100%)}
+}
+/* Telefon */
+@media (max-width:767px){
+  .wrap{width:calc(100% - 32px)}
+  .draft{font-size:12px;padding:6px 12px}
+  .top .wrap{height:58px}
+  .brand .n{font-size:21px}.brand .s{font-size:10px}.brand img{width:28px}
+  .paketbtn .t{display:none}.paketbtn{padding:9px 12px}
+  .heroA{min-height:0;max-height:none;display:block;background:var(--kruste)}
+  .heroA .bg{position:relative;height:33svh;min-height:220px;overflow:hidden}
+  .heroA .bg img{object-position:50% 52%}
+  .heroA .bg:after{background:linear-gradient(0deg,var(--kruste) 0%,var(--kruste) 4%,rgba(58,35,23,.28) 26%,rgba(58,35,23,0) 48%)}
+  .heroA .in{grid-template-columns:1fr;padding:0 0 20px;margin-top:-44px;gap:14px;width:calc(100% - 32px)}
+  .heroA h1{font-size:33px;margin:8px 0 10px}
+  .heroA h1 br{display:none}
+  .heroA p.lead{font-size:15.5px}
+  .heroA .cta{margin:16px 0 14px;gap:10px}
+  .heroA .cta .btn{flex:1;justify-content:center;padding:13px 14px;font-size:15px}
+  .adr{font-size:12.5px;margin-top:8px}.adr span{display:none}
+  .heute{gap:8px}.pill{font-size:13px;padding:7px 11px}
+  .theke{justify-self:stretch;width:auto;flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 4px;scroll-padding:0 16px;scrollbar-width:none;flex-wrap:nowrap}
+  .theke::-webkit-scrollbar{display:none}
+  .theke .t{display:none}
+  .mini{flex:0 0 78%;scroll-snap-align:start;scroll-snap-stop:always}
+  .heroB{min-height:0;max-height:none}
+  .heroB .in{padding:18px 0 26px}
+  .heroB h1{font-size:36px}
+  .heroB p.lead{font-size:15.5px}
+  .heroB .in{gap:6px}
+  .heroB .cta{flex-wrap:nowrap;gap:10px}.heroB .cta .btn{flex:1;justify-content:center;padding:13px 12px;font-size:15px}
+  .teller{width:66vw;order:-1}
+  .teller .preis{min-width:0;right:-2%;bottom:4%;padding:8px 10px}
+  .teller .nav{display:none}
+  .woche{gap:5px}.tag{padding:8px 2px}.tag b{font-size:14px}.tag span{font-size:10px}
+  .zeiten{grid-template-columns:1fr 1fr;gap:8px}.ort{padding:9px 11px}.ort .h{font-size:15px}
+  .sec{padding:28px 0}
+  .shop{padding-top:46px}
+  .regal{grid-auto-columns:46%}
+  .sh{flex-direction:column;align-items:flex-start;gap:8px;margin-bottom:18px}
+  .kats{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none;width:calc(100% + 32px)}
+  .kats::-webkit-scrollbar{display:none}
+  .shr{align-items:stretch;width:100%}.shr p{text-align:left}.such{width:100%}.such input{width:100%}
+  .regal{grid-auto-columns:46%;gap:12px;margin:0 -16px;padding:4px 16px 10px;scroll-padding:0 16px}
+  .karte .unt{padding:10px;gap:6px}.karte .nm{font-size:14px}.karte .pr{font-size:16px}
+  .karte .plus{width:34px;height:34px}.karte .stp{--h:34px;width:80px}.karte .stp.hat{padding:0 3px}.karte .stp.hat .plus,.karte .stp.hat .minus{width:28px;height:28px}.karte .zr{gap:4px}.karte .zr .pr{white-space:nowrap;font-size:15px}
+  .pfeil{display:none}
+  .paketfab{display:flex;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;box-shadow:0 14px 30px -10px rgba(0,0,0,.45);opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .3s,transform .3s}
+  .paketfab.zeig{opacity:1;transform:none;pointer-events:auto}
+  .paket{top:auto;height:86svh;width:100%;border-radius:22px 22px 0 0;transform:translateY(104%)}
+  .cafe{grid-template-columns:1fr}.cafe .cb{min-height:220px}
+  .jahre{grid-auto-columns:78%;margin:0 -16px;padding:4px 16px 10px;scroll-padding:0 16px}
+  .zitate{grid-auto-columns:84%;margin:0 -16px;padding:4px 16px 10px;scroll-padding:0 16px}
+  .kgrid{grid-template-columns:1fr}
+  .fakten{grid-template-columns:1fr 1fr}.fakt b{font-size:24px}
+  .planer{padding:20px}
+  .gaeste b{font-size:22px;min-width:70px}
+  .stimmen{padding-top:40px}
+  footer{padding-bottom:90px}
+  .punkte{display:flex;justify-content:center;gap:7px;margin-top:10px}
+}
+.punkte{display:none}
+@media (max-width:767px){.punkte{display:flex}}
+.punkte i{width:7px;height:7px;border-radius:50%;background:rgba(58,35,23,.2);transition:background .2s,width .2s}
+.punkte i.on{background:var(--rot);width:18px;border-radius:4px}
+.stimmen .punkte i{background:rgba(255,255,255,.25)}.stimmen .punkte i.on{background:var(--gold)}
+
+/* 18h: eine Atmosphäre – nach dem Foto nur noch helle Töne, ein langer weicher Übergang */
+:root{--ks:600px;--kw:max(100vw,1100px)}
+@media (max-width:767px){:root{--ks:420px;--kw:900px}}
+body{background:var(--creme)}
+.shop,.gfsec,.cafes,.cat,.chronik,.stimmen,.kontakt{background:transparent}
+.heroA::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:171px;background:var(--creme);-webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.55) 58%,#000 calc(100% - 14px));mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.55) 58%,#000 calc(100% - 14px));pointer-events:none;z-index:1}
+.heroA .in{z-index:2;padding-bottom:150px}
+.tage,body.hb .tage{background:transparent;color:var(--text);padding:8px 0 10px;margin-top:-2px;position:relative;z-index:3}
+.tage h2{color:var(--kruste)}.tage h2 small{color:var(--muted)}
+.tag{box-shadow:inset 0 0 0 1px rgba(58,35,23,.16);background:#fff}.tag span{color:var(--muted)}
+.tag.sel{background:var(--kruste);color:#fff}.tag.sel span{color:var(--kraft2)}
+/* Tage: Hover = dunkle Rahmenlinie + leichter Lift, nie durchsichtig (Julia 25.11, Nr. 123) */
+.tag{transition:box-shadow .2s,background .2s,transform .2s}
+@media (hover:hover){.tag:not(.sel):hover{background:#fff;box-shadow:inset 0 0 0 2px var(--kruste),0 10px 22px -14px rgba(58,35,23,.55);transform:translateY(-2px)}}
+.ort{background:#fff;box-shadow:0 10px 24px -20px rgba(58,35,23,.5)}.ort .o{color:var(--muted)}.ort .h{color:var(--kruste)}.ort .x{color:var(--rot)}
+.bthint{color:var(--muted)}.bthint b{color:var(--kruste)}
+@media (hover:hover){.ort:hover{background:#fff;box-shadow:0 0 0 2px rgba(224,164,58,.5)}}
+.shop{padding-top:40px}
+.stimmen{color:var(--text);padding-top:46px}
+.stimmen .sh h2{color:var(--kruste)}.stimmen .sh h2 em{color:var(--rot)}.stimmen .sh p{color:var(--muted)}
+.sterne b{color:var(--rot)}
+.zitat{background:#fff;box-shadow:0 16px 36px -28px rgba(58,35,23,.55)}.zitat q{color:var(--kruste)}.zitat .w{color:var(--muted)}.zitat .w b{color:var(--kruste)}
+@media (hover:hover){.zitat:hover{background:#fff;box-shadow:0 0 0 2px rgba(224,164,58,.5),0 16px 36px -28px rgba(58,35,23,.55)}}
+.stimmen .punkte i{background:rgba(58,35,23,.2)}.stimmen .punkte i.on{background:var(--rot)}
+.stimmen .pfeil{background:#fff}
+.kontakt{color:var(--text);padding:10px 0 46px}
+.kk{background:#fff;box-shadow:0 16px 36px -28px rgba(58,35,23,.55)}.kk h3{color:var(--kruste)}.kk .o{color:var(--rot)}.kk a.tel{color:var(--kruste)}
+.kk ul li{border-bottom:1px dashed rgba(58,35,23,.14)}
+.kk .btn.glas{background:var(--mehl);color:var(--kruste);box-shadow:inset 0 0 0 1.5px rgba(58,35,23,.18);backdrop-filter:none}
+@media (hover:hover){.kk:hover{background:#fff;box-shadow:0 0 0 2px rgba(224,164,58,.5)}.kk .btn.glas:hover{background:#fff;box-shadow:inset 0 0 0 1.5px var(--gold),0 0 0 6px rgba(224,164,58,.18)}}
+footer{background:transparent;color:var(--muted);border-top:0}
+.fakt{background:#fff;box-shadow:0 10px 24px -20px rgba(58,35,23,.45)}
+.pfeil.weg{display:none}
+.mini>div{min-width:0;flex:1 1 auto}.mini .nm{hyphens:auto;-webkit-hyphens:auto}.mini .plus,.mini img{flex:none}.mini .pr{margin-left:0}
+.karte .unt>div{min-width:0}.karte .nm{hyphens:auto;-webkit-hyphens:auto}.karte .unt .plus{flex:none}
+.jahre{grid-auto-columns:calc((100% - 3*18px)/4)}
+@media (max-width:1100px){.jahre{grid-auto-columns:calc((100% - 2*18px)/3)}}
+@media (max-width:767px){
+  .heroA::after{height:110px}
+  .heroA .in{padding-bottom:84px}
+  .shop{padding-top:22px}
+  .stimmen{padding-top:28px}
+  .jahre{grid-auto-columns:78%}
+}
+/* 1024: Kontakt-Karte 3 über die volle Breite, kein Loch rechts (Holly 25.11) */
+@media (min-width:768px) and (max-width:1100px){.kgrid .kk:nth-child(3){grid-column:1/-1}}
+/* niedrige Bildschirme (1280×720): Laden und Catering passen in einen Bildschirm (18a) */
+@media (min-width:768px) and (max-height:800px){
+  .shop{padding-top:22px;padding-bottom:22px}
+  .shop .sh{margin-bottom:12px}.shop .sh h2{font-size:clamp(28px,3vw,40px)}
+  .shopbar{margin-bottom:10px}
+  .karte .bild{aspect-ratio:2/1}
+  .cat{padding-top:24px;padding-bottom:24px}
+  .planer{padding:20px 22px}
+  .cath{font-size:clamp(26px,2.6vw,36px);margin-bottom:4px}
+  .catp{font-size:14px}
+  .planer .q{margin:9px 0 5px}
+  .chips{gap:6px}.chip{padding:5px 11px;font-size:13.5px}
+  .gaeste input{height:22px}.gaeste b{font-size:22px}
+  .vorschau{margin-top:10px;padding:10px 14px}
+  .catbild{min-height:0}
+}
+/* Tablet hochkant wie Telefon (Julia 23.11): Touch bis 1100 px – wischen + Punkte, keine Pfeile */
+@media (max-width:1100px) and (pointer:coarse){.pfeil{display:none!important}.punkte{display:flex;justify-content:center;gap:7px;margin-top:10px}}
+/* Sprungmarken: Überschrift nicht unter der Kopfzeile (Prüfer 25.11) */
+main>section[id],body>section[id]{scroll-margin-top:84px}
+@media (max-width:767px){main>section[id],body>section[id]{scroll-margin-top:70px}}
+/* Kopfzeile dicht: nichts scheint durch (Holly 25.11) */
+header.top{background:var(--mehl);backdrop-filter:none;-webkit-backdrop-filter:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .fade{opacity:1;transform:none}.mini{opacity:1;transform:none}}
+.mini>div{min-width:0;flex:1 1 auto}.mini .nm{hyphens:auto;-webkit-hyphens:auto}@media(max-width:600px){.mini .nm{font-size:14px}}.mini .plus,.mini img{flex:none}.karte .unt>div{min-width:0}.karte .nm{hyphens:auto;-webkit-hyphens:auto}.karte .unt .plus{flex:none}.mini .pr{margin-left:0}@media (min-width:768px) and (max-height:800px){.shop{padding-top:14px;padding-bottom:14px}.shop .sh h2{font-size:clamp(26px,2.5vw,34px)}}</style>
+<style id="jr-fuss-css">/* 06.12 Julia: Fusszeile mit Link zu uns statt Entwurf-Leiste */.jr-fuss a{color:inherit!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:2px!important;border:0!important;background:none!important;box-shadow:none!important}.jr-fuss a{white-space:nowrap}.jr-fuss a:hover{opacity:.75}.jr-fuss-z{display:block;width:100%;flex-basis:100%;text-align:center;font-size:13px;line-height:1.5;padding:10px 16px 12px}</style><script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
+<script defer src="/shared/umami-events.js"></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Backstube Sonnenberg – nach oben"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#E0A43A"/><path d="M6 27c5-6 9-9 14-9s9 3 14 9" fill="none" stroke="#3A2317" stroke-width="2.4" stroke-linecap="round"/><path d="M11 31h18" stroke="#3A2317" stroke-width="2.4" stroke-linecap="round"/></svg><span><span class="n">Sonnenberg</span><span class="s">Backstube · Konditorei</span></span></a>
+    <nav class="main">
+      <a href="#shop">Ofenladen</a><a href="#cafes">Kafistuben</a><a href="#catering">Anlässe</a><a href="#seit1991">Geschichte</a><a href="#kontakt">Kontakt</a>
+    </nav>
+    <button class="paketbtn" data-paket aria-label="Paket öffnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9M7.5 5.2l9 4.6"/></svg><span class="t">Paket</span><span class="cnt" data-cnt>0</span></button>
+    <button class="burger" aria-label="Menü" id="burger"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="mmenu" id="mmenu">
+  <button class="zu" id="mzu" aria-label="Menü schliessen"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  <a href="#shop">Ofenladen</a><a href="#cafes">Kafistuben</a><a href="#catering">Anlässe</a><a href="#seit1991">Geschichte</a><a href="#kontakt">Kontakt</a>
+  <div style="margin-top:auto;display:grid;gap:10px">
+    <a class="btn rot" href="tel:+41710001234" style="font-family:"Golos Text";font-size:16px;color:#fff;justify-content:center">Gais anrufen · 071 000 12 34</a>
+    <a class="btn hell" href="tel:+41710005678" style="font-family:"Golos Text";font-size:16px;justify-content:center">Bühler anrufen · 071 000 56 78</a>
+  </div>
+</div>
+
+<main id="top">
+
+<section class="heroA" id="heroA">
+  <div class="bg"><picture><source media="(max-width:767px)" srcset="img/s_hero_m.webp"><img src="img/s_hero_l.webp" alt="Brote in der Auslage der Backstube" fetchpriority="high"></picture></div>
+  <div class="in">
+    <div>
+      <span class="kick"><i></i>Holzofen · Hirse-Sauerteig</span>
+      <h1>Langsam gebacken.<br> <em>Ganz ohne Gluten.</em></h1>
+      <p class="lead">Jeder Teig ruht 24 Stunden, dann kommt er in den Holzofen am Dorfplatz. Brot und Kuchen verschicken wir schweizweit, und zwei Kafistuben schenken aus.</p>
+      <div class="cta">
+        <a class="btn rot" href="#shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg>Brot bestellen</a>
+        <a class="btn glas" href="#cafes">Kafistuben</a>
+      </div>
+      <div class="heute" data-heute></div>
+      <div class="adr"><a href="https://maps.google.com/?q=Gais+AR" target="_blank" rel="noopener">Dorfplatz 7, Gais</a> · <a href="tel:+41710001234">071 000 12 34</a><span>|</span><a href="https://maps.google.com/?q=B%C3%BChler+AR" target="_blank" rel="noopener">Bahnhofstrasse 4, Bühler</a> · <a href="tel:+41710005678">071 000 56 78</a></div>
+    </div>
+    <div class="theke" data-theke><div class="t"><span>Aus dem Ofen</span><span>ohne Gluten</span></div></div>
+  </div>
+</section>
+
+
+<section class="heroB" id="heroB">
+  <div class="in">
+    <div>
+      <span class="kick"><i></i>Holzofen · seit 1991</span>
+      <h1>Feuer, Zeit, Teig.<br><span>Sonst nichts.</span></h1>
+      <p class="lead">Holzofenbrot mit Hirse-Sauerteig, 24 Stunden geführt – vom Buchweizenlaib bis zur Rüeblitorte, per Paket oder in unseren Kafistuben in Gais und Bühler.</p>
+      <div class="cta">
+        <a class="btn rot" href="#shop">Brot bestellen</a>
+        <a class="btn hell" href="#cafes">Cafés &amp; Läden</a>
+      </div>
+      <div class="heute" data-heute></div>
+      <div class="adr"><a href="https://maps.google.com/?q=Gais+AR" target="_blank" rel="noopener">Dorfplatz 7, Gais</a> · <a href="tel:+41710001234">071 000 12 34</a><span>|</span><a href="https://maps.google.com/?q=B%C3%BChler+AR" target="_blank" rel="noopener">Bahnhofstrasse 4, Bühler</a> · <a href="tel:+41710005678">071 000 56 78</a></div>
+    </div>
+    <div class="teller" id="teller">
+      <div class="ring"></div>
+      <div class="disk" id="disk"></div>
+      <div class="preis" id="ttag"></div>
+      <div class="nav"><button id="tl" aria-label="Vorheriges"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button><button id="tr" aria-label="Nächstes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="tage" id="zeiten">
+  <div class="wrap">
+    <h2>Wochenplan<small>Einen Tag wählen – Gais und Bühler</small></h2>
+    <div class="woche" id="woche"></div>
+    <div class="zeiten" id="zeiten2"></div>
+    <div class="bthint" id="bthint"></div>
+  </div>
+</section>
+
+
+<section class="sec shop" id="shop">
+  <div class="wrap">
+    <div class="sh fade">
+      <h2>Aus dem Holzofen.<br><em>Ins Paket und ab die Post.</em></h2>
+      <div class="shr"><p>Mit eigenem Hirse-Sauerteig, ohne Weizen, Roggen und Gerste. Bild antippen zeigt es gross, <b>+</b> packt es ein.</p><label class="such"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="such" type="search" placeholder="Suchen: Brot, Cookies …" aria-label="Produkte suchen"></label></div>
+    </div>
+    <div class="shopbar fade">
+      <div class="kats" id="kats"></div>
+    </div>
+    <div class="regalwrap fade">
+      <button class="pfeil l" data-l="regal" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="regal" id="regal"></div>
+      <button class="pfeil r" data-r="regal" aria-label="Weiter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="punkte" data-p="regal"></div>
+    <div class="versand fade">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/></svg>Versand CHF 9.90 – ab CHF 80 portofrei</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Versand Dienstag bis Freitag</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>Bis 12 Uhr bestellt – am nächsten Backtag gebacken</span>
+    </div>
+  </div>
+</section>
+
+
+<section class="sec gfsec" id="glutenfrei">
+  <div class="wrap gfgrid">
+    <div class="gfbild fade" data-zoom="img/s_backstube_l.webp"><img src="img/s_backstube.webp" alt="Glutenfreier Teig und verschiedene Mehlsorten" loading="lazy">
+      <div class="st"><b>Unser Hirse-Sauerteig</b> wird seit 1991 jeden Abend gefüttert – er ist älter als die zweite Generation.</div></div>
+    <div class="gftext fade">
+      <h2>Zeit ist unsere <em>wichtigste Zutat.</em></h2>
+      <p>1991 hat die Familie Sonnenberg den Holzofen am Dorfplatz in Gais zum ersten Mal angefeuert. Gebacken wird mit Buchweizen, Hirse, Mais und Kastanie – Weizen kommt nicht in den Teig.</p>
+      <p>Jeder Teig ruht mindestens 24 Stunden, bevor er in den Ofen kommt. So wird die Krume feucht und das Brot hält länger frisch.</p>
+      <div class="fakten">
+        <div class="fakt"><b>1991</b><span>erstes Feuer im Holzofen am Dorfplatz</span></div>
+        <div class="fakt"><b>24 h</b><span>Teigruhe für jedes Brot</span></div>
+        <div class="fakt"><b>Di · Mi · Fr</b><span>Ofentage für den Versand</span></div>
+        <div class="fakt"><b>0 g</b><span>Gluten in unseren Teigen</span></div>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+
+<section class="sec cafes" id="cafes">
+  <div class="wrap">
+    <div class="sh fade"><h2>Zwei Kafistuben.<br><em>Mit Ofenwärme.</em></h2><p>In Gais sitzt man auf der Terrasse am Dorfplatz, in Bühler in der kleinen Stube mit Blick ins Grüne. Auf dem Tisch: Brot vom Morgen, Konfi aus dem eigenen Topf und Kaffee aus der Dorfrösterei.</p></div>
+    <div class="cgrid">
+      <article class="cafe fade">
+        <div class="cb" data-zoom="img/s_cafe_l.webp"><img src="img/s_cafe.webp" alt="Café am Dorfplatz" loading="lazy"></div>
+        <div class="ci">
+          <span class="ort2">Gais · Dorfplatz 7</span>
+          <h3>Café am Dorfplatz</h3>
+          <div class="pl"><span>22 Plätze</span><span>Terrasse</span><span>seit 2019</span></div>
+          <p data-cafe="w"></p>
+          <div class="zit">Das Zmorge mit frischen Gipfeli ist jeden Samstag unser Ritual.<small>Simone K. (fiktiv)</small></div>
+          <div class="acts"><a class="btn rot" href="tel:+41710001234">Telefon</a><a class="btn hell" href="https://maps.google.com/?q=Gais+AR" target="_blank" rel="noopener">Wegbeschreibung</a></div>
+        </div>
+      </article>
+      <article class="cafe fade">
+        <div class="cb" data-zoom="img/s_kafistube_l.webp"><img src="img/s_kafistube.webp" alt="Kafi-Stube Bühler" loading="lazy"></div>
+        <div class="ci">
+          <span class="ort2">Bühler · Bahnhofstrasse 4</span>
+          <h3>Kafi-Stube Bühler</h3>
+          <div class="pl"><span>14 Plätze</span><span>seit 2024</span><span>Mo Ruhetag</span></div>
+          <p data-cafe="u"></p>
+          <div class="zit">Kleine Stube, grosser Kaffee – und immer ein freundliches Wort.<small>Reto B. (fiktiv)</small></div>
+          <div class="acts"><a class="btn rot" href="tel:+41710005678">Telefon</a><a class="btn hell" href="https://maps.google.com/?q=B%C3%BChler+AR" target="_blank" rel="noopener">Wegbeschreibung</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<section class="sec cat" id="catering">
+  <div class="wrap">
+    <div class="catgrid">
+      <div class="catbild fade" data-zoom="img/s_catering_l.webp"><picture><source media="(max-width:767px)" srcset="img/s_catering_m.webp"><img src="img/s_catering.webp" alt="Apéro-Buffet" loading="lazy"></picture><span class="lab">Aus dem Ofen</span></div>
+      <div class="planer fade">
+        <h2 class="cath">Für Ihren Anlass. <em>Ganz ohne Gluten.</em></h2>
+        <p class="catp">Belegte Holzofenbrote, Fladen vom Blech, kleine Wähen und Tartelettes – für Sitzung, Taufe oder Dorffest. Sagen Sie uns, was Sie planen, wir schicken ein Angebot.</p>
+        <div class="q">Was planen Sie?</div>
+        <div class="chips" id="artchips"></div>
+        <div class="q">Wofür?</div>
+        <div class="chips" id="anlasschips"></div>
+        <div class="q">Wie viele Personen?</div>
+        <div class="gaeste"><input type="range" id="gaeste" min="10" max="200" step="5" value="40" aria-label="Anzahl Gäste"><b id="gzahl">40</b></div>
+        <div class="q">Vegan</div>
+        <div class="schalter" id="gfschalter" role="switch" aria-checked="false" tabindex="0"><i></i><span>Einige essen vegan</span></div>
+        <div class="vorschau" id="vorschau"></div>
+        <div class="acts"><a class="btn rot" id="mailcat" href="#">Angebot anfragen</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="sec chronik" id="seit1991">
+  <div class="wrap">
+    <div class="sh fade"><h2>Unsere Geschichte.<br><em>In vier Schritten.</em></h2><p>Vom ersten Ofenfeuer bis zur zweiten Kafistube.</p></div>
+    <div class="regalwrap fade">
+      <button class="pfeil l" data-l="jahre" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="jahre" id="jahre">
+        <article class="jahr"><div class="jt"><span class="z">1991</span><h3>Das erste Ofenfeuer</h3><p>Der Holzofen am Dorfplatz in Gais brennt – von Anfang an ohne Weizen.</p></div></article>
+        <article class="jahr"><div class="jt"><span class="z">2006</span><h3>Die Konditorei in Bühler</h3><p>Torten, Tartelettes und Guetzli bekommen ein eigenes Haus.</p></div></article>
+        <article class="jahr"><div class="jt"><span class="z">2015</span><h3>Das erste Paket</h3><p>Brot geht auf die Reise – dienstags bis freitags, frisch aus dem Ofen.</p></div></article>
+        <article class="jahr"><div class="jt"><span class="z">2019 · 2024</span><h3>Zwei Kafistuben</h3><p>2019 in Gais, 2024 in Bühler – mit Brot vom Morgen auf dem Tisch.</p></div></article>
+      </div>
+      <button class="pfeil r" data-r="jahre" aria-label="Weiter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="punkte" data-p="jahre"></div>
+  </div>
+</section>
+
+
+<section class="sec stimmen" id="stimmen">
+  <div class="wrap">
+    <div class="sh fade"><h2>«Wie früher <em>beim Dorfbeck.</em>»</h2><div class="sterne"><b>5,0</b><span><span style="color:var(--gold);letter-spacing:2px">★★★★★</span><br>Bewertungen (fiktiv)</span></div></div>
+    <div class="regalwrap fade">
+      <button class="pfeil l" data-l="zitate" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="zitate" id="zitate">
+        <div class="zitat"><span class="s">★★★★★</span><q>Endlich Brot, das nicht nach Kompromiss schmeckt. Das Buchweizenbrot ist bei uns jede Woche dabei.</q><span class="w"><b>Andrea M.</b> · fiktiv</span></div>
+        <div class="zitat"><span class="s">★★★★★</span><q>Seit drei Jahren bestellen wir jede Woche – das Paket kommt zuverlässig am nächsten Tag.</q><span class="w"><b>Thomas W.</b> · fiktiv</span></div>
+        <div class="zitat"><span class="s">★★★★★</span><q>Den Holzofen riecht man schon vor der Tür – und das Kastanienbrot ist jeden Samstag ausverkauft.</q><span class="w"><b>Claudia R.</b> · fiktiv</span></div>
+        <div class="zitat"><span class="s">★★★★★</span><q>Die glutenfreien Guetzli sind an Weihnachten bei uns jedes Jahr zuerst weg.</q><span class="w"><b>Marco S.</b> · fiktiv</span></div>
+        <div class="zitat"><span class="s">★★★★★</span><q>Seit der Zöliakie-Diagnose wieder Freude am Frühstücksbrot.</q><span class="w"><b>Daniela F.</b> · fiktiv</span></div>
+        <div class="zitat"><span class="s">★★★★★</span><q>Unser Firmen-Apéro war liebevoll gemacht – auch für die glutenfreien Gäste.</q><span class="w"><b>Peter H.</b> · fiktiv</span></div>
+        <div class="zitat"><span class="s">★★★★★</span><q>Feine Gipfeli und ein Kafi mit Aussicht.</q><span class="w"><b>Ursula L.</b> · fiktiv</span></div>
+      </div>
+      <button class="pfeil r" data-r="zitate" aria-label="Weiter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="punkte" data-p="zitate"></div>
+  </div>
+</section>
+
+
+<section class="kontakt" id="kontakt">
+  <div class="wrap kgrid">
+    <div class="kk fade"><span class="o">Hauptgeschäft</span><h3>Gais</h3><span>Dorfplatz 7 · 9056 Gais AR</span><a class="tel" href="tel:+41710001234">071 000 12 34</a><ul data-std="w"></ul><div class="acts"><a class="btn rot" href="tel:+41710001234">Telefon</a><a class="btn glas" href="https://maps.google.com/?q=Gais+AR" target="_blank" rel="noopener">Wegbeschreibung</a></div></div>
+    <div class="kk fade"><span class="o">Konditorei &amp; Kafistube</span><h3>Bühler</h3><span>Bahnhofstrasse 4 · 9055 Bühler</span><a class="tel" href="tel:+41710005678">071 000 56 78</a><ul data-std="u"></ul><div class="acts"><a class="btn rot" href="tel:+41710005678">Telefon</a><a class="btn glas" href="https://maps.google.com/?q=B%C3%BChler+AR" target="_blank" rel="noopener">Wegbeschreibung</a></div></div>
+    <div class="kk fade"><span class="o">Pakete &amp; Anlässe</span><h3>Per Mail</h3><a class="tel" href="mailto:info@backstube-sonnenberg.ch" style="font-size:19px">info@backstube-sonnenberg.ch</a><span style="font-size:14.5px">Musterentwurf – Namen, Adressen und Telefonnummern sind fiktiv.</span><span style="font-size:14.5px">Pakete gehen dienstags bis freitags raus.</span><div class="acts"><a class="btn rot" href="#shop">Ofenladen</a><a class="btn glas" href="#catering">Anlässe</a></div></div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><svg viewBox="0 0 40 40" width="24" height="24" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#E0A43A"/><path d="M6 27c5-6 9-9 14-9s9 3 14 9" fill="none" stroke="#3A2317" stroke-width="2.4" stroke-linecap="round"/><path d="M11 31h18" stroke="#3A2317" stroke-width="2.4" stroke-linecap="round"/></svg><span>Backstube Sonnenberg · Gais AR</span><span>Musterentwurf – Namen und Angaben fiktiv, Fotos als Symbolbilder.</span></div><div class="jr-fuss jr-fuss-z">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></div></footer>
+
+
+<div class="schleier" data-zu></div>
+<aside class="paket" aria-label="Ihr Paket">
+  <div class="kopf">
+    <svg class="kiste" viewBox="0 0 54 46"><path d="M4 14 27 4l23 10v20L27 44 4 34z" fill="#C79F72"/><path d="M4 14l23 10 23-10M27 24v20" fill="none" stroke="#9C7650" stroke-width="1.5"/><path d="M15 9.2 38 19.3" stroke="#2F6B4F" stroke-width="4"/></svg>
+    <h3>Ihr Paket<small data-anz>ist bereit</small></h3>
+    <button class="zu" data-zu aria-label="Paket schliessen"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  </div>
+  <div class="liste" id="liste"></div>
+  <div class="fuss">
+    <div class="zeile"><span>Waren</span><span data-zw>CHF 0.00</span></div>
+    <div class="zeile"><span>Versand</span><span data-vs>CHF 9.90</span></div>
+    <div class="zeile tot"><span>Zu bezahlen</span><span data-tot>CHF 0.00</span></div>
+    <div class="backinfo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-bi></span></div>
+    <button class="btn rot" id="kasse">Paket bestellen</button>
+    <div class="demo" id="demo"></div>
+  </div>
+</aside>
+<button class="paketbtn paketfab" data-paket aria-label="Paket öffnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg><span class="cnt" data-cnt>0</span></button>
+
+<div class="lb" id="lb"><button class="x" aria-label="Schliessen"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 5l14 14M19 5 5 19"/></svg></button><img alt=""><div class="cap"></div></div>
+
+<script>
+document.documentElement.classList.add('js');document.body.classList.add('js');
+const P=[[1,"Buchweizenbrot",7.4,"brot"],[2,"Kastanienbrot",8.2,"brot"],[3,"Hirse-Sonnenblumenbrot",7.6,"brot"],[4,"Quinoa-Toast",6.9,"brot"],[5,"Leinsamenbrötli 4 Stk.",6.4,"brot"],[6,"Mais-Focaccia mit Rosmarin",5.8,"salzig"],[7,"Buttergipfeli 4 Stk.",7.2,"suess"],[8,"Nussschnecke",4.2,"suess"],[9,"Mandelhörnchen",3.8,"suess"],[10,"Haselnuss-Cookies 6 Stk.",6.6,"guetzli"],[11,"Mailänderli 200 g",8.4,"guetzli"],[12,"Brunsli 200 g",8.9,"guetzli"],[13,"Zitronen-Tartelette",4.6,"kuchen"],[14,"Rüeblitorte klein",24.0,"kuchen"],[15,"Schoggikuchen",16.8,"kuchen"],[16,"Apfelstrudel",13.5,"kuchen"],[17,"Käsewähe",9.8,"salzig"],[18,"Spinat-Quiche",10.4,"salzig"],[19,"Pizzaboden 2 Stk.",6.2,"zutaten"],[20,"Brotbackmischung 1 kg",11.9,"zutaten"]];
+const KAT=[['brot','Brot'],['suess','Gipfeli & Gebäck'],['guetzli','Guetzli'],['kuchen','Kuchen & Torten'],['salzig','Salziges'],['zutaten','Backzutaten']];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const chf=n=>'CHF '+n.toFixed(2);
+const ear='<svg viewBox="0 0 24 24" fill="none" stroke="#2F6B4F" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 19V8M12 10c-2-1-3-3-3-5 2 1 3 2 3 5zm0 0c2-1 3-3 3-5-2 1-3 2-3 5zm0 4c-2-1-3-3-3-5 2 1 3 2 3 5zm0 0c2-1 3-3 3-5-2 1-3 2-3 5z"/><path d="M5 5l14 14"/></svg>';
+const plusSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>';
+const minusSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/></svg>';
+const knopf=(id,lab,st)=>`<span class="stp" data-stp="${id}"${st?` style="${st}"`:''}><button class="minus" data-m="${id}" aria-label="${lab} weniger">${minusSvg}</button><b class="q"></b><button class="plus" data-add="${id}" aria-label="${lab} ins Paket">${plusSvg}</button></span>`;
+function stp(){$$('[data-stp]').forEach(s=>{const q=korb[s.dataset.stp]||0;s.classList.toggle('hat',q>0);s.querySelector('.q').textContent=q||''})}
+const urlv=new URLSearchParams(location.search);
+if(urlv.get('hero')==='b')document.body.classList.add('hb');
+
+/* Öffnungszeiten */
+const STD={w:{1:[[390,1080]],2:[[390,1080]],3:[[390,1080]],4:[[390,1080]],5:[[390,1080]],6:[[390,840]],0:[[480,690]]},
+           u:{1:[],2:[[420,720],[870,1080]],3:[[420,720],[870,1080]],4:[[420,720],[870,1080]],5:[[420,720],[870,1080]],6:[[420,780]],0:[]}};
+const BACK=[2,3,5];const TN=['So','Mo','Di','Mi','Do','Fr','Sa'],TL=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+const hm=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
+function slots(o,d,date){let s=STD[o][d];if(s==='so'){const mo=(date||new Date()).getMonth();return(mo>=10||mo<=3)?[[420,660]]:[]}return s}
+const fmt=s=>s.length?s.map(x=>hm(x[0])+'–'+hm(x[1])).join(' · '):'geschlossen';
+const now=new Date();const today=now.getDay();const nm=now.getHours()*60+now.getMinutes();
+function status(o){const s=slots(o,today);for(const x of s){if(nm>=x[0]&&nm<x[1])return{open:true,t:'offen bis '+hm(x[1])};if(nm<x[0])return{open:false,t:'öffnet '+hm(x[0])}}
+  for(let i=1;i<8;i++){const d=(today+i)%7,dt=new Date(now.getTime()+i*864e5),s2=slots(o,d,dt);if(s2.length)return{open:false,t:'öffnet '+(i===1?'morgen':TN[d])+' '+hm(s2[0][0])}}return{open:false,t:'geschlossen'}}
+function nextBack(){for(let i=0;i<8;i++){const d=(today+i)%7;if(BACK.includes(d)){const dt=new Date(now.getTime()+i*864e5);return {i,d,txt:(i===0?'heute':i===1?'morgen':TL[d])+', '+dt.getDate()+'.'+(dt.getMonth()+1)+'.'}}}}
+$$('[data-heute]').forEach(el=>{const w=status('w'),u=status('u');
+  el.innerHTML=`<a class="pill" href="tel:+41710001234"><span class="dot ${w.open?'':'zu'}"></span><b>Gais</b> ${w.t}</a><a class="pill" href="tel:+41710005678"><span class="dot ${u.open?'':'zu'}"></span><b>Bühler</b> ${u.t}</a>`});
+const woche=$('#woche');[1,2,3,4,5,6,0].forEach(d=>{const b=document.createElement('button');b.className='tag'+(BACK.includes(d)?' bt':'')+(d===today?' sel':'');b.dataset.d=d;b.innerHTML=`<b>${TN[d]}</b><span>${d===today?'heute':BACK.includes(d)?'Backtag':'&nbsp;'}</span>`;b.onclick=()=>zeigTag(d);woche.appendChild(b)});
+function zeigTag(d){$$('.tag').forEach(t=>t.classList.toggle('sel',+t.dataset.d===d));
+  const extra='';
+  $('#zeiten2').innerHTML=`<div class="ort"><div class="o">Gais</div><div class="h">${fmt(slots('w',d))}</div></div><div class="ort"><div class="o">Bühler</div><div class="h">${fmt(slots('u',d))}</div>${extra}</div>`;
+  const nb=nextBack();$('#bthint').innerHTML=`<span><i></i>${BACK.includes(d)?'<b>'+TL[d]+': Ofentag für den Versand.</b>':TL[d]+': kein Versand-Ofen.'}</span><span>Nächster Ofentag: <b>${nb.txt}</b></span><span>Bis 12 Uhr bestellt – am nächsten Backtag gebacken</span>`}
+zeigTag(today);
+$$('[data-std]').forEach(ul=>{const o=ul.dataset.std;ul.innerHTML=[[2,'Di–Fr'],[1,'Montag'],[6,'Samstag'],[0,'Sonntag']].map(([d,l])=>`<li><span>${l}</span><span>${fmt(slots(o,d,new Date(2026,5,1)))}</span></li>`).join('')});
+$('[data-cafe="w"]').textContent='Mo–Fr 6:30–18:00 · Sa 6:30–14:00 · So 8:00–11:30.';
+$('[data-cafe="u"]').textContent='Di–Fr 7:00–12:00 und 14:30–18:00 · Sa 7:00–13:00 · So und Mo geschlossen.';
+
+/* Paket */
+let korb={};try{korb=JSON.parse(localStorage.getItem('sonnPaket')||'{}')}catch(e){}
+const byId=id=>P.find(p=>p[0]===id);
+function save(){try{localStorage.setItem('sonnPaket',JSON.stringify(korb))}catch(e){}}
+function render(){const ids=Object.keys(korb).filter(k=>korb[k]>0);let n=0,zw=0;
+  $('#liste').innerHTML=ids.length?ids.map(k=>{const p=byId(+k),q=korb[k];n+=q;zw+=q*p[2];return `<div class="pos"><img src="img/p/${String(p[0]).padStart(3,'0')}.webp" alt=""><div><div class="nm">${p[1]}</div><div class="ep">${chf(p[2])}</div></div><div class="menge"><button data-m="${k}" aria-label="weniger">−</button><b>${q}</b><button data-pl="${k}" aria-label="mehr">+</button></div><div class="sum">${q*p[2]>0?(q*p[2]).toFixed(2):''}</div></div>`}).join(''):'<div class="leerpaket"><b>Das Paket wartet</b>Mit + kommt ein Brot hinein</div>';
+  $$('[data-cnt]').forEach(c=>c.textContent=n);
+  $('[data-anz]').textContent=n?n+(n===1?' Artikel':' Artikel')+' · glutenfrei gebacken':'noch leer';
+  const vs=n?(zw>=80?0:9.9):0;$('[data-zw]').textContent=chf(zw);$('[data-vs]').textContent=n?chf(vs):'–';$('[data-tot]').textContent=chf(zw+vs);
+  const nb=nextBack();$('[data-bi]').innerHTML=`Der Ofen brennt für Pakete am <b>Di, Mi und Fr</b> – was morgens gebacken ist, geht mittags zur Post. Ab CHF 80 ohne Porto.`;
+  $('.paketfab').classList.toggle('zeig',n>0||scrollY>innerHeight*.8);stp()}
+function add(id,fromImg){korb[id]=(korb[id]||0)+1;save();render();
+  const tgt=innerWidth<768?$('.paketfab'):$('header .paketbtn');
+  if(fromImg&&tgt){const r=fromImg.getBoundingClientRect(),t=tgt.getBoundingClientRect();const f=fromImg.cloneNode();f.className='flieg';Object.assign(f.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});document.body.appendChild(f);
+    requestAnimationFrame(()=>{f.style.transform=`translate(${t.left+t.width/2-r.left-r.width/2}px,${t.top+t.height/2-r.top-r.height/2}px) scale(${Math.max(.12,28/r.width)})`;f.style.opacity='.4'});
+    setTimeout(()=>{f.remove();$$('.paketbtn').forEach(b=>{b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')})},720)}}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){const card=a.closest('.karte,.mini');add(+a.dataset.add,card?card.querySelector('img'):(a.closest('.teller')?document.querySelector('#disk img.on'):null));return}
+  const m=e.target.closest('[data-m]');if(m){korb[m.dataset.m]--;if(korb[m.dataset.m]<=0)delete korb[m.dataset.m];save();render();return}
+  const pl=e.target.closest('[data-pl]');if(pl){korb[pl.dataset.pl]++;save();render();return}
+  if(e.target.closest('[data-paket]')){document.body.classList.add('paketauf');return}
+  if(e.target.closest('[data-zu]')){document.body.classList.remove('paketauf');return}
+  const z=e.target.closest('[data-zoom]');if(z){lb(z.dataset.zoom,z.dataset.cap||'')}});
+$('#kasse').onclick=()=>{$('#demo').textContent='Dies ist ein Muster – bestellt wird hier noch nichts.'};
+render();
+
+/* Theke Hero A */
+const THEKE=[1,7,14];
+$('[data-theke]').insertAdjacentHTML('beforeend',THEKE.map(id=>{const p=byId(id);const f=String(id).padStart(3,'0');return `<div class="mini"><img src="img/p/${f}.webp" alt="${p[1]}" data-zoom="img/pl/${f}.webp" data-cap="${p[1]} · ${chf(p[2])}"><div><div class="nm">${p[1]}</div><div class="gf">glutenfrei</div></div><span class="pr">${p[2].toFixed(2)}</span>${knopf(id,p[1])}</div>`}).join(''));stp();
+setTimeout(()=>document.body.classList.add('ready'),1300);
+
+/* Hero B Teller */
+const TEL=[1,7,14,13,15,10];let ti=0;
+$('#disk').innerHTML=TEL.map((id,i)=>`<img src="img/pl/${String(id).padStart(3,'0')}.webp" alt="${byId(id)[1]}" class="${i?'':'on'}" ${i>1?'loading="lazy"':''}>`).join('');
+function tel(i){ti=(i+TEL.length)%TEL.length;$$('#disk img').forEach((im,k)=>im.classList.toggle('on',k===ti));const p=byId(TEL[ti]);$('#ttag').innerHTML=`<div><div class="nm">${p[1]}</div><div class="pr">${chf(p[2])}</div></div>${knopf(p[0],p[1],'margin-left:auto')}`;stp()}
+tel(0);$('#tl').onclick=()=>tel(ti-1);$('#tr').onclick=()=>tel(ti+1);
+let tsx=null;$('#disk').addEventListener('touchstart',e=>tsx=e.touches[0].clientX,{passive:true});$('#disk').addEventListener('touchend',e=>{if(tsx==null)return;const dx=e.changedTouches[0].clientX-tsx;if(Math.abs(dx)>40)tel(ti+(dx<0?1:-1));tsx=null});
+$('#disk').onclick=()=>tel(ti+1);
+
+/* Shop */
+let kat='brot',q='';
+$('#kats').innerHTML=KAT.map(([k,l])=>`<button class="kat${k===kat?' sel':''}" data-k="${k}">${l}<small>${P.filter(p=>p[3]===k).length}</small></button>`).join('');
+$('#kats').onclick=e=>{const b=e.target.closest('.kat');if(!b)return;kat=b.dataset.k;q='';$('#such').value='';$$('.kat').forEach(x=>x.classList.toggle('sel',x===b));shop()};
+$('#such').oninput=e=>{q=e.target.value.trim().toLowerCase();$$('.kat').forEach(x=>x.classList.toggle('sel',!q&&x.dataset.k===kat));shop()};
+function shop(){const list=q?P.filter(p=>p[1].toLowerCase().includes(q)):P.filter(p=>p[3]===kat);const r=$('#regal');
+  r.innerHTML=list.length?list.map(p=>{const f=String(p[0]).padStart(3,'0'),gf=p[3]!=='biber'&&p[0]!==0;return `<article class="karte"><div class="bild" data-zoom="img/pl/${f}.webp" data-cap="${p[1]} · ${chf(p[2])}"><img src="img/p/${f}.webp" alt="${p[1]}" loading="lazy">${gf?`<span class="badge">${ear}glutenfrei</span>`:p[3]==='biber'?'<span class="badge nogf">mit Gluten</span>':''}</div><div class="unt"><div class="nm">${p[1]}</div><div class="zr"><span class="pr">${chf(p[2])}</span>${knopf(p[0],p[1])}</div></div></article>`}).join(''):'<div class="leer">Nichts gefunden – versuchen Sie «Brot», «Kuchen» oder «Cookies».</div>';
+  r.scrollLeft=0;reihen();upd('regal');stp()}
+/* wenige Produkte: eine volle Reihe statt halb leerer Doppelreihe (Prüfer 25.11) */
+function reihen(){const r=$('#regal');r.style.gridTemplateRows='';if(innerWidth<768)return;const c=r.firstElementChild;if(!c||!c.classList.contains('karte'))return;const g=parseFloat(getComputedStyle(r).columnGap)||16;const cols=Math.max(1,Math.round((r.clientWidth+g)/(c.getBoundingClientRect().width+g)));if(r.children.length<=cols)r.style.gridTemplateRows='auto'}
+let _bw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==_bw){_bw=innerWidth;reihen();upd('regal')}});
+shop();
+
+/* Ribbons: Pfeile (1 Karte), Punkte */
+function step(el){const c=el.querySelector(':scope > *');if(!c)return el.clientWidth;const g=parseFloat(getComputedStyle(el).columnGap)||16;return c.getBoundingClientRect().width+g}
+function upd(id){const el=document.getElementById(id);if(!el)return;const max=el.scrollWidth-el.clientWidth-2;
+  $$(`[data-l="${id}"]`).forEach(b=>b.disabled=el.scrollLeft<=2);$$(`[data-l="${id}"],[data-r="${id}"]`).forEach(b=>b.classList.toggle('weg',max<=2));$$(`[data-r="${id}"]`).forEach(b=>b.disabled=el.scrollLeft>=max);
+  const pk=$(`[data-p="${id}"]`);if(pk){const s=step(el),n=Math.max(1,Math.round(max/s)+1),cur=Math.round(el.scrollLeft/s);const cap=Math.min(n,12);pk.innerHTML=Array.from({length:cap},(_,i)=>`<i class="${i===Math.min(cur,cap-1)?'on':''}"></i>`).join('')}}
+['regal','jahre','zitate'].forEach(id=>{const el=document.getElementById(id);let t;el.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>upd(id),60)},{passive:true});upd(id)});
+document.addEventListener('click',e=>{const l=e.target.closest('[data-l]'),r=e.target.closest('[data-r]');const b=l||r;if(!b)return;const el=document.getElementById(b.dataset.l||b.dataset.r);el.scrollBy({left:(l?-1:1)*step(el),behavior:'smooth'})});
+addEventListener('resize',()=>['regal','jahre','zitate'].forEach(upd));
+
+/* Catering */
+const ARTEN=['Apéro','Zmorge-Buffet','Fladenbuffet','Sitzungsplatte','Wähenblech','Tarteletten','Ofenkurs'];
+const ANL=['Sitzung','Geburtstag','Hochzeit','Taufe','Vereinsfest','Abdankung'];
+let art=new Set(['Apéro']),anl='Sitzung',gst=40,gfOn=false;
+$('#artchips').innerHTML=ARTEN.map(a=>`<button class="chip${art.has(a)?' sel':''}" data-a="${a}">${a}</button>`).join('');
+$('#anlasschips').innerHTML=ANL.map(a=>`<button class="chip${a===anl?' sel':''}" data-n="${a}">${a}</button>`).join('');
+$('#artchips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const a=b.dataset.a;art.has(a)&&art.size>1?art.delete(a):art.add(a);b.classList.toggle('sel',art.has(a));cv()};
+$('#anlasschips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;anl=b.dataset.n;$$('#anlasschips .chip').forEach(c=>c.classList.toggle('sel',c===b));cv()};
+$('#gaeste').oninput=e=>{gst=+e.target.value;$('#gzahl').textContent=gst;cv()};
+const sw=$('#gfschalter');const tog=()=>{gfOn=!gfOn;sw.classList.toggle('on',gfOn);sw.setAttribute('aria-checked',gfOn);cv()};sw.onclick=tog;sw.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();tog()}};
+function cv(){const a=[...art].join(', ');$('#vorschau').innerHTML=`<b>${a}</b> für <b>${anl}</b> · <b>${gst} Personen</b>${gfOn?' · <b>mit veganen Teilen</b>':''}.`;
+  const body=`Grüezi Sonnenberg-Team\n\nWir planen: ${a}\nAnlass: ${anl}\nGäste: ca. ${gst}\nVegan: ${gfOn?'ja, für einige Personen':'nein'}\nDatum: \nOrt: \n\nFreundliche Grüsse`;
+  $('#mailcat').href='mailto:info@backstube-sonnenberg.ch?subject='+encodeURIComponent('Catering-Anfrage: '+anl)+'&body='+encodeURIComponent(body)}
+cv();
+
+/* Lightbox */
+const L=$('#lb');function lb(src,cap){L.querySelector('img').src=src;L.querySelector('.cap').textContent=cap;L.classList.add('auf');L.classList.remove('zoom')}
+L.onclick=e=>{if(e.target.tagName==='IMG'&&matchMedia('(hover:hover)').matches){L.classList.toggle('zoom');return}if(e.target.tagName!=='IMG')L.classList.remove('auf')};
+addEventListener('keydown',e=>{if(e.key==='Escape'){L.classList.remove('auf');document.body.classList.remove('paketauf','menu')}});
+
+/* Menü */
+$('#burger').onclick=()=>document.body.classList.add('menu');$('#mzu').onclick=()=>document.body.classList.remove('menu');$$('#mmenu a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('menu')));
+
+/* Einblenden (einmal) */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px'});
+if(urlv.has('shot'))$$('.fade').forEach(el=>{el.style.transition='none';el.classList.add('in')});else $$('.fade').forEach(el=>io.observe(el));
+addEventListener('scroll',()=>{$('.paketfab').classList.toggle('zeig',Object.values(korb).some(v=>v>0)||scrollY>innerHeight*.8)},{passive:true});
+</script>
+<style id="jr-back-css">#jr-back{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:inline-flex;align-items:center;gap:7px;padding:9px 15px 9px 12px;border-radius:999px;background:rgba(22,22,24,.86);color:#fff!important;font:600 14px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.01em;text-decoration:none!important;box-shadow:0 6px 18px -6px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.14) inset;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background-color .2s ease,transform .2s ease}#jr-back:hover,#jr-back:focus-visible{background:#000;transform:translateY(-1px)}#jr-back:focus-visible{outline:2px solid #fff;outline-offset:2px}#jr-back span[aria-hidden]{font-size:16px;line-height:1}@media (max-width:600px){#jr-back{left:12px;bottom:calc(16px + env(safe-area-inset-bottom,0px));padding:8px 13px 8px 10px;font-size:13px}}@media print{#jr-back{display:none}}</style><a id="jr-back" href="https://webstudio-mirku.ch/#muster" lang="de"><span aria-hidden="true">←</span><b style="font-weight:600" data-jrb>Zurück zu Julia &amp; Robin Mirku</b></a><script>(function(){var b=document.querySelector("#jr-back [data-jrb]");if(!b)return;var T={de:"Zurück zu Julia & Robin Mirku",en:"Back to Julia & Robin Mirku",fr:"Retour à Julia & Robin Mirku"};function s(){var l=(document.documentElement.lang||"de").slice(0,2).toLowerCase();b.textContent=T[l]||T.de;var a=b.parentNode;a.lang=T[l]?l:"de";a.href="https://webstudio-mirku.ch/"+(l==="en"||l==="fr"?"?lang="+l:"")+"#muster";}s();new MutationObserver(s).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});})();</script><style id="crop-fix">#glutenfrei img[src$="s_backstube.webp"]:not(#zz){object-position:25% 50%}</style>
+</body>
+</html>
