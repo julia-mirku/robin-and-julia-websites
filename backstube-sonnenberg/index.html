@@ -918,5 +918,13 @@ if(urlv.has('shot'))$$('.fade').forEach(el=>{el.style.transition='none';el.class
 addEventListener('scroll',()=>{$('.paketfab').classList.toggle('zeig',Object.values(korb).some(v=>v>0)||scrollY>innerHeight*.8)},{passive:true});
 </script>
 <style id="jr-back-css">#jr-back{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:inline-flex;align-items:center;gap:7px;padding:9px 15px 9px 12px;border-radius:999px;background:rgba(22,22,24,.86);color:#fff!important;font:600 14px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.01em;text-decoration:none!important;box-shadow:0 6px 18px -6px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.14) inset;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background-color .2s ease,transform .2s ease}#jr-back:hover,#jr-back:focus-visible{background:#000;transform:translateY(-1px)}#jr-back:focus-visible{outline:2px solid #fff;outline-offset:2px}#jr-back span[aria-hidden]{font-size:16px;line-height:1}@media (max-width:600px){#jr-back{left:12px;bottom:calc(16px + env(safe-area-inset-bottom,0px));padding:8px 13px 8px 10px;font-size:13px}}@media print{#jr-back{display:none}}</style><a id="jr-back" href="https://webstudio-mirku.ch/#muster" lang="de"><span aria-hidden="true">←</span><b style="font-weight:600" data-jrb>Zurück zu Julia &amp; Robin Mirku</b></a><script>(function(){var b=document.querySelector("#jr-back [data-jrb]");if(!b)return;var T={de:"Zurück zu Julia & Robin Mirku",en:"Back to Julia & Robin Mirku",fr:"Retour à Julia & Robin Mirku"};function s(){var l=(document.documentElement.lang||"de").slice(0,2).toLowerCase();b.textContent=T[l]||T.de;var a=b.parentNode;a.lang=T[l]?l:"de";a.href="https://webstudio-mirku.ch/"+(l==="en"||l==="fr"?"?lang="+l:"")+"#muster";}s();new MutationObserver(s).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});})();</script><style id="crop-fix">#glutenfrei img[src$="s_backstube.webp"]:not(#zz){object-position:25% 50%}</style>
+<style id="jr-quer-css">/* 14.12: Telefon quer und kleines Tablet, nichts überlappt */
+.mmenu{overflow-y:auto;overscroll-behavior:contain}
+html body:not(.menu) .mmenu{visibility:hidden;transition:transform .4s var(--ease),visibility 0s linear .4s}
+html body.menu .mmenu{visibility:visible}
+@media (max-height:500px){.mmenu{padding:58px 24px 18px;gap:0}.mmenu a{font-size:24px;padding:5px 0}}
+@media (max-height:500px){.mmenu .btn{font-size:15px!important;padding:10px 16px}}
+@media (min-width:768px) and (max-width:899px){html body .catbild{min-height:300px}}
+</style>
 </body>
 </html>
