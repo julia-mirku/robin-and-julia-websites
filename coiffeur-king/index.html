@@ -1878,5 +1878,8 @@ html body .hours{background:linear-gradient(to bottom,rgba(33,30,25,0) 0,rgba(33
 function list(){return L||[];}function grab(){L=document.getAnimations().filter(function(a){try{return a.effect&&a.effect.getTiming().iterations===Infinity&&a.playState==="running";}catch(e){return false;}});return L;}
 function end(){on=false;list().forEach(function(a){try{a.play();}catch(e){}});}
 addEventListener("scroll",function(){if(!on){on=true;grab().forEach(function(a){try{a.pause();}catch(e){}});}clearTimeout(t);t=setTimeout(end,180);},{passive:true});})();</script>
+<style id="jr-quer-css">/* 14.12: Telefon quer und kleines Tablet, nichts überlappt */
+@media (orientation:landscape) and (max-height:500px) and (max-width:1099px){html body .head{top:0}html body .head-in{grid-template-columns:auto 1fr auto!important}html body .tools{grid-row:1;grid-column:3}}
+</style>
 </body>
 </html>
