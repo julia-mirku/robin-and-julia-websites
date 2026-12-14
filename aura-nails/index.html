@@ -1111,5 +1111,8 @@ if(matchMedia('(hover:hover)').matches){
 <script>/* Höhe der Entwurf-Zeile nachmessen, wenn Schrift geladen / Breite ändert – nichts wird verdeckt */(()=>{const b=document.getElementById("entwurfBand"),h=document.documentElement;if(!b||!window.ResizeObserver)return;new ResizeObserver(()=>{if(!h.classList.contains("nb-off"))h.style.setProperty("--nb",b.offsetHeight+"px")}).observe(b)})();</script>
 <script>/* schraeg-02-12: Rad/Touchpad schräg über der Formen-Reihe (Telefonbreite) = die Seite scrollt */document.querySelectorAll('.fb-menu').forEach(function(el){el.addEventListener('wheel',function(e){var k=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;if(e.ctrlKey||e.deltaX===0||Math.abs(e.deltaY)<Math.abs(e.deltaX))return;e.preventDefault();window.scrollBy(0,e.deltaY*k);},{passive:false});});</script>
 <script>/* 06.12 Putz-Textur: Kachel in allen Blöcken auf die Seite ausrichten (keine Nähte) */(function(){var q=document.querySelectorAll("#team,#farbwand,#studio,#besuch");function a(){var Y=scrollY;q.forEach(function(e){e.style.setProperty("--putz-y",-Math.round(e.getBoundingClientRect().top+Y)+"px")})}a();addEventListener("load",a);addEventListener("resize",a);if(window.ResizeObserver)new ResizeObserver(a).observe(document.body)})()</script>
+<style id="jr-nagel-css">/* 14.12: Menü, Querformat, kleine Fehler */
+@media (min-width:700px) and (max-width:1100px){html body .ig-card{grid-template-columns:auto 1fr;grid-template-areas:"ico txt" "grid grid" "btn btn"}html body .ig-btn{text-align:center}}
+</style>
 </body>
 </html>
