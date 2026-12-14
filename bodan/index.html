@@ -920,5 +920,9 @@ setz();W.addEventListener('load',setz);W.addEventListener('resize',setz);if(D.fo
 const mass=()=>{on=innerWidth>=900;if(!on){z.style.translate='';g.style.paddingBottom='';return}sh=Math.max(0,Math.round(r.offsetTop-z.offsetTop));const res=Math.max(0,z.offsetHeight+sh-L.offsetHeight)+'px';if(g.style.paddingBottom!==res){g.style.paddingBottom=res;dispatchEvent(new Event('resize'))}lauf()};
 const lauf=()=>{q=0;if(!on)return;const hh=(k?k.getBoundingClientRect().bottom:0)+18;const gt=g.getBoundingClientRect().top;sh=Math.max(0,Math.round(r.offsetTop-z.offsetTop));const past=hh-gt;const ty=Math.max(0,Math.min(sh,past));z.style.translate='0 '+ty+'px'};
 addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(lauf)},{passive:true});addEventListener('resize',mass);addEventListener('load',mass);new ResizeObserver(mass).observe(z);mass()})()</script>
+<style id="jr-quer-css">/* 14.12: Telefon quer und kleines Tablet, nichts überlappt */
+.kopf nav a,.kopf .tel span{white-space:nowrap}
+@media (min-width:900px) and (max-width:1100px){.kopf nav a{padding-left:9px;padding-right:9px}.kopf .tel{width:42px;padding:0}.kopf .tel span{display:none}}
+</style>
 </body>
 </html>
