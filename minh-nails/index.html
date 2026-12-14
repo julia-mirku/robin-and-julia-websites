@@ -885,7 +885,7 @@ async function intro(){
   $$('.hero h1 .w').forEach((w,i)=>anim(w,[{opacity:0,transform:'translateY(28px)'},{opacity:1,transform:'none'}],{duration:850,delay:120+i*110}));
   $$('.sw').forEach((t,i)=>anim(t,[{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:600,delay:520+i*50}));
   await wait(520+COLORS.length*50+650);
-  $$('.sw').forEach(t=>t.getAnimations().forEach(a=>{a.commitStyles();a.cancel()}));
+  $$('.sw').forEach(t=>{t.getAnimations().forEach(a=>a.cancel());t.style.opacity='1';t.style.transform='none'});
   $('#farbe').classList.add('ready');topEl.classList.add('ready');document.querySelector('footer').classList.add('ready');
   COLORS.forEach(c=>{const im=new Image();im.src='img/h/'+c.img+'.jpg'});
 }
