@@ -4424,7 +4424,7 @@ if(document.documentElement.lang==='en')window.__konfLang('en');
   const mq=matchMedia('(max-width:900px)');
   const grid=document.querySelector('#setgrid');
   /* Telefon/Tablet: gleiche Breite wie vorher (ganze Rasterbreite), damit darunter nichts verrutscht */
-  const place=()=>{if(mq.matches){if(res.parentNode!==stage)kopie.after(res);const gw=grid.clientWidth,sw=stage.clientWidth;res.style.width=gw+'px';res.style.marginLeft=((sw-gw)/2)+'px';const acts=document.querySelector('#setActs');if(acts&&acts.parentNode===stage)home.appendChild(acts)}else{res.style.width='';res.style.marginLeft='';if(res.parentNode!==home)home.insertBefore(res,next)}};
+  const place=()=>{if(mq.matches){if(res.parentNode!==stage)kopie.after(res);const gw=grid.clientWidth,sw=stage.clientWidth;res.style.width=gw+'px';res.style.marginLeft=((sw-gw)/2)+'px';const acts=document.querySelector('#setActs');if(acts&&acts.parentNode===stage)home.appendChild(acts)}else{res.style.width='';res.style.marginLeft='';if(res.parentNode!==home)home.insertBefore(res,next&&next.parentNode===home?next:null)}};
   place();mq.addEventListener('change',place);addEventListener('resize',place);
 })();
 </script>
@@ -4491,5 +4491,12 @@ H.dataset.bg='2';
    if(free&&H.classList.contains('v-new')&&inp){setTimeout(()=>{inp.focus({preventScroll:true});if(inp.value)gv.textContent='CHF '+inp.value},0)}}));
  inp&&inp.addEventListener('input',()=>{const n=Math.max(0,Math.round(+inp.value||0));gv.textContent=n?'CHF '+n:(en()?'Any amount':'Wunschbetrag');gv.classList.toggle('long',!n)});
  setV('new')})();</script>
+<style id="jr-nagel-css">/* 14.12: Menü, Querformat, kleine Fehler */
+@media (min-width:901px) and (max-height:560px){
+html body #atelier #stage .result.res-kopie{left:-90px;right:-90px;padding:10px 14px!important;grid-template-columns:minmax(0,1fr) auto}
+html body #atelier #stage .result.res-kopie .name{height:auto;max-height:none;display:block;overflow:visible;font-size:13px;line-height:1.3}
+html body #atelier #stage .result.res-kopie .ex{font-size:12px}
+html body #atelier #stage .result.res-kopie .price{font-size:30px}}
+</style>
 </body>
 </html>
