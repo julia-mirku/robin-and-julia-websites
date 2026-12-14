@@ -554,11 +554,9 @@ footer{background:transparent}
 <section class="sec gate" id="arbeiten">
   <div class="wrap head rv">
     <h2>Von <em>Nude</em> bis Violett</h2>
-    <p>Arbeiten aus dem Studio, nach Farbe sortiert. Ziehen Sie den Regler über den Farbverlauf, oder wischen Sie durch die&nbsp;Bilder.</p>
+    <p>Ein Farbfächer aus echten Arbeiten von Mimi. Antippen öffnet den&nbsp;Streifen.</p>
   </div>
-  <div class="ribbon rv" id="ribbon"></div>
-  <div class="track rv" id="track" role="slider" tabindex="0" aria-label="Farbverlauf" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="thumb" id="thumb"></span></div>
-  <div class="track-l rv"><span>hell</span><span>kräftig</span><span>dunkel</span></div>
+  <div class="wrap"><div class="faecher rv" id="faecher"></div></div>
 </section>
 
 <section class="sec gate" id="set">
@@ -596,21 +594,7 @@ footer{background:transparent}
 <div class="ks-mini" id="ksMini" aria-hidden="true"><img id="ksMiniImg" src="img/set_02.webp" alt=""></div>
 
 
-<section class="sec stapel gate" id="stapel">
-  <div class="wrap st-grid">
-    <div class="st-text rv">
-      <p class="kicker">Fotostapel</p>
-      <h2>Zum <em>Durchblättern</em></h2>
-      <p class="st-lead">Zwölf weitere Arbeiten aus dem Salon. Oberstes Foto antippen oder zur Seite schieben. Es wandert nach&nbsp;hinten.</p>
-    </div>
-    <div class="deck rv" id="deck" aria-roledescription="Fotostapel" aria-label="Fotostapel mit Arbeiten aus dem Minh Nail Salon"><span class="deck-hint" id="deckHint">Antippen oder zur Seite schieben</span></div>
-    <div class="st-side rv">
-      <p class="st-cap" id="stCap" aria-live="polite">&nbsp;</p>
-      <div class="st-ctl"><button class="pk" id="stPrev" type="button" aria-label="Vorheriges Foto"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span class="st-num" id="stNum">1 / 12</span><button class="pk" id="stNext" type="button" aria-label="Nächstes Foto"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
-      <a class="btn btn-line st-wa" id="stWa" href="https://wa.me/41764154339" target="_blank" rel="noopener">So etwas anfragen</a>
-    </div>
-  </div>
-</section>
+
 
 <section class="sec voices gate" id="stimmen">
   <div class="wrap v-grid">
@@ -745,25 +729,14 @@ const keyOpen=(el,fn)=>{el.addEventListener('click',fn);el.addEventListener('key
 keyOpen($('#stage'),()=>{if(swiped){swiped=false;return}openLB('img/h/'+cur.img+'.jpg')});
 keyOpen($('#vphoto'),()=>openLB('img/w/h2.jpg'));
 
-/* gallery ribbon, sorted light to dark */
-const SHOTS=[['h4','#EADBCF'],['h89','#F0D2CE'],['h296','#EEDDD2'],['h7','#E8D3C2'],['h279','#F28AB8'],['h291','#E79AB5'],['h36','#FF7A3D'],['h0','#B4223D'],['h116','#6E0F1C'],['h75','#3C1F4D']];
-const rib=$('#ribbon');
-SHOTS.forEach(([f,t])=>{const d=document.createElement('button');d.type='button';d.className='shot';d.dataset.t=t;d.style.setProperty('--i',SHOTS.findIndex(x=>x[0]===f)%6);d.setAttribute('aria-label','Foto gross ansehen');d.innerHTML='<img src="img/w/'+f+'.jpg" alt="Nageldesign aus dem Minh Nail Salon" loading="lazy" draggable="false">';d.addEventListener('click',()=>{if(rib.dataset.moved==='1')return;openLB('img/w/'+f+'.jpg')});rib.appendChild(d)});
-let dx=0,sl=0,down=false;
-rib.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;dx=e.clientX;sl=rib.scrollLeft;rib.dataset.moved='0'});
-window.addEventListener('pointermove',e=>{if(!down)return;const d=e.clientX-dx;if(Math.abs(d)>5){rib.dataset.moved='1';rib.classList.add('drag')}rib.scrollLeft=sl-d});
-window.addEventListener('pointerup',()=>{if(!down)return;down=false;rib.classList.remove('drag');setTimeout(()=>rib.dataset.moved='0',50)});
-const track=$('#track'),thumb=$('#thumb'),arb=$('#arbeiten');
-function syncThumb(){const m=rib.scrollWidth-rib.clientWidth;const p=m>0?rib.scrollLeft/m:0;thumb.style.left=(p*100)+'%';track.setAttribute('aria-valuenow',Math.round(p*100))}
-function tint(){const r=rib.getBoundingClientRect();const cx=r.left+r.width/2;let best=null,bd=1e9;rib.querySelectorAll('.shot').forEach(s=>{const b=s.getBoundingClientRect();const d=Math.abs(b.left+b.width/2-cx);if(d<bd){bd=d;best=s}});if(best)arb.style.setProperty('--tint',best.dataset.t)}
-let rafT=0;rib.addEventListener('scroll',()=>{if(rafT)return;rafT=requestAnimationFrame(()=>{rafT=0;syncThumb();tint()})},{passive:true});
-let tdrag=false;
-function trackTo(x,smooth){const r=track.getBoundingClientRect();const p=Math.min(1,Math.max(0,(x-r.left)/r.width));rib.scrollTo({left:p*(rib.scrollWidth-rib.clientWidth),behavior:smooth?'smooth':'auto'})}
-track.addEventListener('pointerdown',e=>{tdrag=true;track.setPointerCapture(e.pointerId);trackTo(e.clientX,true)});
-track.addEventListener('pointermove',e=>{if(tdrag)trackTo(e.clientX,false)});
-track.addEventListener('pointerup',()=>tdrag=false);track.addEventListener('pointercancel',()=>tdrag=false);
-track.addEventListener('keydown',e=>{if(e.key==='ArrowRight')rib.scrollBy({left:340,behavior:'smooth'});if(e.key==='ArrowLeft')rib.scrollBy({left:-340,behavior:'smooth'})});
-syncThumb();tint();
+/* Farbfächer 14.12: alle Farben auf einen Blick, der gewählte Streifen geht auf, nichts zum Blättern */
+const SHOTS=[['h4','Milchweiss','#EADBCF'],['h296','Nude','#EEDDD2'],['h89','Rosé','#F0D2CE'],['h291','Rosa','#E79AB5'],['h279','Pink','#F28AB8'],['h36','Orange','#FF7A3D'],['h0','Rot','#B4223D'],['h116','Bordeaux','#6E0F1C'],['h75','Violett','#3C1F4D']];
+const fae=$('#faecher'),arb=$('#arbeiten');
+const faeSet=i=>{[...fae.children].forEach((d,j)=>{d.classList.toggle('auf',i===j);d.setAttribute('aria-expanded',i===j)});arb.style.setProperty('--tint',SHOTS[i][2])};
+SHOTS.forEach(([f,n],i)=>{const d=document.createElement('button');d.type='button';d.className='streif';d.setAttribute('aria-label',n);d.innerHTML='<img src="img/w/'+f+'.jpg" alt="'+n+', Arbeit aus dem Minh Nail Salon" loading="lazy" draggable="false"><span>'+n+'</span>';
+  d.addEventListener('click',()=>{if(d.classList.contains('auf')&&!d.dataset.frisch)openLB('img/w/'+f+'.jpg');else faeSet(i)});
+  d.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&fae.classList.contains('ready')){faeSet(i)}});fae.appendChild(d)});
+faeSet(3);
 
 /* voices: real Google reviews, word for word (only ß→ss) */
 const REV=[
@@ -816,38 +789,6 @@ carTrack.tabIndex=0;
     last=Date.now();goSlide(curSlide()+1)},500)})();
 
 
-/* Fotostapel: the top photo goes to the back of the deck (click, arrow, drag). No wheel handling: the wheel always scrolls the page. */
-const DECK=[['h80','Rot, spitz gefeilt'],['h124','Hellblau mit Silber'],['h256','Mattgrün mit Gold'],['h157','Rosa French'],['h115','Kobaltblau'],['h276','Flieder mit Steinchen'],['h205','Klassisches Rot'],['h141','Weiss mit Glitzer'],['g32','Violett schimmernd'],['h298','Weiss mit Gold-Akzent'],['h206','French in Rosé'],['h134','Karamell mit Steinchen']];
-const deck=$('#deck'),stCap=$('#stCap'),stNum=$('#stNum'),stWa=$('#stWa');
-const cards=DECK.map(([f,n],i)=>{const c=document.createElement('div');c.className='card';c.innerHTML='<img src="img/s/'+f+'.jpg" alt="'+n+', Arbeit aus dem Minh Nail Salon" loading="'+(i<4?'eager':'lazy')+'" draggable="false">';deck.insertBefore(c,$('#deckHint'));return c});
-const TILT=[-2.5,3.2,-4.5,5,-1.2,3.8,-5.4,1.8];
-let order=cards.map((c,i)=>i),busy=false;
-function layDeck(){order.forEach((ci,pos)=>{const c=cards[ci];const t=TILT[ci%TILT.length];
-  c.style.zIndex=100-pos;c.classList.toggle('is-top',pos===0);c.classList.toggle('hide',pos>4);
-  c.style.setProperty('--r',(pos===0?0:t*1.5)+'deg');c.style.setProperty('--x',(pos===0?0:t*5)+'px');c.style.setProperty('--y',(pos*-4)+'px');c.style.setProperty('--s',(1-pos*.03).toFixed(3));c.setAttribute('aria-hidden',pos?'true':'false')});
-  const ci=order[0];stCap.classList.add('out');setTimeout(()=>{stCap.textContent=DECK[ci][1];stCap.classList.remove('out')},180);
-  stNum.textContent=(ci+1)+' / '+DECK.length;
-  stWa.href='https://wa.me/41764154339?text='+encodeURIComponent('Hallo Mimi, ich hätte gern einen Termin. Wie auf Ihrem Foto: '+DECK[ci][1]+'. Vielen Dank!')}
-function sendBack(dir){if(busy)return;busy=true;const c=cards[order[0]];hint(0);
-  c.style.setProperty('--x',(dir*115)+'%');c.style.setProperty('--r',(dir*14)+'deg');c.style.setProperty('--y','-10px');
-  setTimeout(()=>{order.push(order.shift());c.style.zIndex=1;layDeck();setTimeout(()=>busy=false,300)},330)}
-function bringBack(){if(busy)return;busy=true;hint(0);const ci=order.pop();order.unshift(ci);const c=cards[ci];
-  c.style.transition='none';c.style.zIndex=200;c.classList.remove('hide');c.style.setProperty('--x','-115%');c.style.setProperty('--r','-14deg');c.offsetWidth;c.style.transition='';
-  layDeck();setTimeout(()=>busy=false,500)}
-function hint(v){$('#deckHint').style.opacity=v}
-$('#stNext').addEventListener('click',()=>sendBack(1));
-$('#stPrev').addEventListener('click',bringBack);
-let dx0=null,dy0=0,dX=0,dragC=null,moved=false;
-deck.addEventListener('pointerdown',e=>{if(!deck.classList.contains('ready')||busy)return;const c=e.target.closest('.card.is-top');if(!c)return;dragC=c;dx0=e.clientX;dy0=e.clientY;dX=0;moved=false});
-addEventListener('pointermove',e=>{if(!dragC)return;dX=e.clientX-dx0;const dy=e.clientY-dy0;
-  if(!moved){if(Math.abs(dX)<6)return;if(Math.abs(dy)>Math.abs(dX)){dragC=null;return}moved=true;dragC.classList.add('drag');try{dragC.setPointerCapture(e.pointerId)}catch(_){}}
-  dragC.style.setProperty('--x',dX+'px');dragC.style.setProperty('--r',(dX/18)+'deg')});
-function endDrag(){if(!dragC)return;const c=dragC;dragC=null;c.classList.remove('drag');
-  if(!moved){sendBack(1);return}
-  if(Math.abs(dX)>70)sendBack(dX>0?1:-1);else{c.style.setProperty('--x','0px');c.style.setProperty('--r','0deg')}}
-addEventListener('pointerup',endDrag);addEventListener('pointercancel',()=>{if(dragC){dragC.classList.remove('drag');dragC.style.setProperty('--x','0px');dragC.style.setProperty('--r','0deg');dragC=null}});
-deck.tabIndex=0;deck.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='Enter'||e.key===' '){e.preventDefault();sendBack(1)}if(e.key==='ArrowLeft'){e.preventDefault();bringBack()}});
-layDeck();
 
 /* opening hours on the label */
 const DAYS=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
@@ -861,7 +802,7 @@ selDay(today);
 
 /* nav: thin aquamarine line glides to the section in view */
 const navLinks=$$('.nav a'),navLn=document.querySelector('.nav-ln');
-const spy=[['farbe','#farbe'],['leistungen','#leistungen'],['arbeiten','#arbeiten'],['stapel','#arbeiten'],['stimmen','#stimmen'],['besuch','#besuch']];
+const spy=[['farbe','#farbe'],['leistungen','#leistungen'],['arbeiten','#arbeiten'],['stimmen','#stimmen'],['besuch','#besuch']];
 function setNav(){let cur=null;for(const [id,h] of spy){const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<innerHeight*.42)cur=h}
   navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')===cur));
   const a=navLinks.find(x=>x.getAttribute('href')===cur);
@@ -959,5 +900,20 @@ fitSide();addEventListener('resize',fitSide);addEventListener('load',fitSide);mq
 update();
 })();
 </script>
+<style id="juli-14-12">
+/* 14.12: kleiner Schatten unter der Kopfzeile, Fotos Hände/Füsse höher, Farbfächer statt Band */
+html body .top{box-shadow:0 8px 20px -12px rgba(31,43,42,.38)}
+html body .col-ph{height:clamp(300px,40vh,400px)}
+.faecher{display:flex;gap:8px;height:clamp(380px,56vh,520px)}
+.streif{position:relative;flex:1 1 0;min-width:0;padding:0;border:0;border-radius:22px;overflow:hidden;cursor:pointer;background:#e6efec;transition:flex-grow .7s cubic-bezier(.22,.8,.24,1),box-shadow .3s}
+.streif img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.streif.auf{flex-grow:5.2;box-shadow:0 22px 40px -26px rgba(31,43,42,.55)}
+.streif span{position:absolute;left:12px;bottom:12px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.94);color:#1F2B2A;font-size:14px;font-weight:600;white-space:nowrap;opacity:0;transition:opacity .25s}
+.streif.auf span{opacity:1;transition-delay:.3s}
+.streif:focus-visible{outline:3px solid #2F7F79;outline-offset:3px}
+@media(max-width:760px){html body .col-ph{height:300px}.faecher{flex-direction:column;gap:6px;height:700px}.streif{border-radius:16px}.streif.auf{flex-grow:6.5}}
+@media(max-height:500px){html body .col-ph{height:240px}.faecher{height:300px}}
+@media(prefers-reduced-motion:reduce){.streif{transition:none}}
+</style>
 </body>
 </html>
