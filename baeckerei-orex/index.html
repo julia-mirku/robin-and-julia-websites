@@ -954,7 +954,7 @@ dialog .btn{margin-top:18px}
   <div class="bg"><picture><source media="(max-width:767px)" srcset="img/hero_brot_m.webp"><img src="img/hero_brot_l.webp" alt="Frisch gebackene Fladenbrote mit Schwarzkümmel" fetchpriority="high"></picture></div>
   <div class="in">
     <div>
-      <span class="kick"><i></i><span class="nw">Balkan Bäckerei · Konditorei · Grill</span></span>
+      <span class="kick"><i></i><span class="nw">Balkan-Bäckerei · Konditorei · Grill</span></span>
       <h1>Mit Liebe gebacken.<br> <em>Jeden Tag frisch.</em></h1>
       <p class="lead">Fladenbrot, Burek, Trileçe und Torten aus eigener Backstube. Dazu Kaffee, Softeis und Warmes vom&nbsp;Grill.</p>
       <div class="cta">
@@ -1145,10 +1145,10 @@ document.documentElement.classList.add('js');document.body.classList.add('js');
 const P=[
 ['burek-rind','Burek mit Rindfleisch','aus der runden Form, knusprig','burek',1],
 ['burek-kaese','Burek mit Käse','mild, cremig und blättrig','burek',0],
-['burek-schnecke','Burek Schnecke','mit Rindfleisch oder Käse','burek',0],
+['burek-schnecke','Burek-Schnecke','mit Rindfleisch','burek',1], ['burek-schnecke-kaese','Burek-Schnecke','mit Käse','burek',0],
 ['pizza-salami','Pizza Salami','als Stück, frisch vom Blech','burek',1],
 ['mini-pizza','Mini-Pizza','mit Käse und Wurst belegt','burek',1],
-['kaese-hotdog','Käse Hot Dog','im Teig gebacken','burek',1],
+['kaese-hotdog','Käse-Hotdog','im Teig gebacken','burek',1],
 ['fladenbrot','Fladenbrot','groß, rund und luftig','brot',0],
 ['fladenbrot-schwarzkuemmel','Fladenbrot klein','mit Schwarzkümmel','brot',0],
 ['semmel','Weiße Semmel','pur oder mit Sesam','brot',0],
@@ -1268,7 +1268,7 @@ $('#gaeste').oninput=e=>{gst=+e.target.value;$('#gzahl').textContent=gst;cv()};
 const sw=$('#frueh');const tog=()=>{fr=!fr;sw.classList.toggle('on',fr);sw.setAttribute('aria-checked',fr);cv()};sw.onclick=tog;sw.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();tog()}};
 function cv(){const L=ARTEN.filter(a=>art.has(a)),s=L.length>1?L.slice(0,-1).join(', ')+' und '+L[L.length-1]:L[0],[a,zu]=ANL[anl];
   $('#vorschau').innerHTML=`<b>${s}</b> ${zu} <b>${a}</b> für <b>${gst}&nbsp;Gäste</b>${fr?', Abholung am <b>Vormittag</b>':''}`;
-  const body=`Guten Tag liebes Orex-Team\n\nWir planen: ${s}\nAnlass: ${a}\nGäste: ca. ${gst}\nAbholung: ${fr?'am Vormittag':'nach Absprache'}\nDatum: \nTelefon: \n\nFreundliche Grüße`;
+  const body=`Guten Tag, liebes Orex-Team,\n\nWir planen: ${s}\nAnlass: ${a}\nGäste: ca. ${gst}\nAbholung: ${fr?'am Vormittag':'nach Absprache'}\nDatum: \nTelefon: \n\nFreundliche Grüße`;
   $('#mailcat').href='mailto:orexbalkanbrot@gmail.com?subject='+encodeURIComponent('Anfrage: '+a)+'&body='+encodeURIComponent(body)}
 cv();
 
