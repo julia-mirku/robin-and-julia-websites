@@ -1252,5 +1252,46 @@ html body{background-color:#202925;background-image:url(img/tuch.webp)}html body
 .wk-nowl{width:20px;height:20px;top:50%;bottom:auto;margin:-10px 0 0 -10px;border-radius:50%;z-index:3;background:radial-gradient(circle at 34% 28%,#fff 0 12%,#F3F0E6 42%,#BDB8A8 100%);box-shadow:0 6px 8px -3px rgba(0,0,0,.75)}
 @media(prefers-reduced-motion:no-preference){.js .wk .wk-nowl{transition:opacity .25s ease,transform .9s cubic-bezier(.15,.7,.25,1)}.js .wk:not(.done) .wk-nowl{transform:translateX(-70px)}}
 </style>
+<style id="hover-15-12">
+/* 15.12: mehr Reaktion beim Darüberfahren auf Texte und Blöcke, nur mit Maus */
+@media(hover:hover) and (pointer:fine){
+/* Überschriften und Menü: Linie läuft unter dem Text durch */
+main h2,.wk-t,.b-kopf h2{width:fit-content;max-width:100%}
+.wk-t,.top .nav a,.bk .nm,.gx-people .gx-name{background-image:linear-gradient(90deg,#C23A58,#DDE3E0);background-repeat:no-repeat;background-position:0 100%;background-size:0 2px;transition:background-size .45s cubic-bezier(.2,.7,.3,1),color .2s ease}
+main section h2{position:relative}
+main section h2::after{content:"";position:absolute;left:0;bottom:-7px;width:100%;height:3px;border-radius:2px;background:linear-gradient(90deg,#C23A58,#DDE3E0);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s cubic-bezier(.2,.7,.3,1)}
+main section h2:hover::after{transform:none}
+.wk-t:hover,.top .nav a:hover,.bk:hover .nm,.gx-people li:hover .gx-name{background-size:100% 2px}
+.gx-people .gx-name{width:fit-content}
+.dlg h2{width:auto}
+/* Schilder unter den Fotos, Zettel, Bewertung */
+.tag,.bon,.score-card{transition:translate .35s cubic-bezier(.2,.7,.3,1),filter .3s ease}
+.ph:hover .tag{filter:drop-shadow(0 12px 14px rgba(0,0,0,.55)) brightness(1.2)}
+.bon:hover{filter:drop-shadow(0 20px 20px rgba(0,0,0,.5)) brightness(1.12)}
+/* Billard, PlayStation, Schach, Kaffee */
+.w-liste li{cursor:default}
+.w-liste li.done,.w-liste li:not(.rv){transition:background-color .25s ease,border-color .25s ease,translate .3s cubic-bezier(.2,.7,.3,1)}
+.w-liste li:hover{background:rgba(201,210,205,.18);border-color:rgba(221,227,224,.65)}
+.w-liste svg{transition:transform .7s cubic-bezier(.2,.7,.3,1),background-color .25s ease}
+.w-liste li:hover svg{background:#A5304A}
+/* Häufig gelobt */
+.topics span{transition:background-color .2s ease,color .2s ease,translate .25s ease}
+.topics span:hover{background:#DDE3E0;color:#161B19}
+/* Adresse, Telefon, Instagram */
+.wk-info li>span,.wk-info li>a{transition:translate .25s cubic-bezier(.2,.7,.3,1),color .2s ease}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+.ph:hover .tag{translate:0 -6px}
+.bon:hover,.score-card:hover{translate:0 -4px}
+.w-liste li:hover{translate:0 -4px}
+.w-liste li:hover svg{transform:translateX(4px) rotate(360deg)}
+.topics span:hover{translate:0 -3px}
+.wk-info li:hover>span,.wk-info li:hover>a{translate:5px 0}
+.wk.done .wk-day:hover .wk-bar{animation:queue-stoss .75s cubic-bezier(.3,.6,.3,1)}
+.wk.done .wk-day.today:hover .wk-nowl{animation:kugel-stoss .95s .34s cubic-bezier(.2,.7,.3,1)}
+}
+@keyframes queue-stoss{0%{translate:0 0}45%{translate:-12px 0}66%{translate:7px 0}100%{translate:0 0}}
+@keyframes kugel-stoss{0%{translate:0 0}35%{translate:16px 0}100%{translate:0 0}}
+</style>
 </body>
 </html>
