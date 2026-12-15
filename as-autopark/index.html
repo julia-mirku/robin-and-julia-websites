@@ -235,6 +235,32 @@ dialog{border:0;color:var(--text);margin:auto;background:#fff;border-radius:18px
 @media(max-width:600px){.haken{grid-template-columns:minmax(0,1fr);gap:10px}.brett .zeile{margin-bottom:22px}.schild{padding:44px 22px 20px}}
 @media(prefers-reduced-motion:reduce){.js .anh{opacity:1!important}}
 </style>
+<style id="ideen-auto">
+/* Innenraum: genähtes Leder unter der ganzen Seite. Cremefarben mit petrolfarbener Naht, petrolfarben mit cremefarbener Naht */
+:root{--creme-leder:#e6d4b9}
+body{background:var(--creme-leder) url(img/leder_creme.webp) 50% 0/400px}
+main{position:relative}
+.ablauf{background:none}
+.dunkel,.brett{background:var(--petrol) url(img/leder_petrol.webp) 50% 0/400px}
+.leder{position:absolute;left:0;right:0;top:0;bottom:-2px;z-index:-1;overflow:hidden;pointer-events:none}
+.leder>div,.leder>svg{position:absolute;left:0;top:0;width:100%;height:100%}
+.leder .l-wange{background:rgba(128,92,52,.15)}
+.leder .l-petrol{background:url(img/leder_petrol.webp) 50% 0/400px}
+.leder .l-loch{background:radial-gradient(circle at 50% 50%,rgba(0,12,12,.85) 1.5px,rgba(0,12,12,0) 2.1px) 0 0/14px 14px,radial-gradient(circle at 50% 50%,rgba(0,12,12,.85) 1.5px,rgba(0,12,12,0) 2.1px) 7px 7px/14px 14px,radial-gradient(circle at 50% 58%,rgba(150,205,198,.3) 1.9px,rgba(150,205,198,0) 2.5px) 0 0/14px 14px,radial-gradient(circle at 50% 58%,rgba(150,205,198,.3) 1.9px,rgba(150,205,198,0) 2.5px) 7px 7px/14px 14px}
+.leder-an .dunkel,.leder-an .brett{background:none}
+.leder-an .brett::before{display:none}
+.fuss{background:linear-gradient(rgba(0,22,22,.5),rgba(0,22,22,.5)),url(img/leder_petrol.webp) 50% 0/400px}
+/* Schrift und Flächen auf dem Leder */
+#occasionen,#ablauf{--grund:#f5eee3}
+#occasionen .zeile p,#platz .zeile p,#occasionen .seiten,#occasionen .stand,#ablauf .stu p,#ablauf .stu cite{color:#34484a}
+#ablauf .stu>div.an{background:#faf5ec;box-shadow:0 10px 26px -10px rgba(72,52,28,.38)}
+.filter,.auto,.abl-r{box-shadow:0 12px 26px -10px rgba(72,52,28,.42)}
+.schnell button,.e-k select,.seiten button{box-shadow:0 4px 10px -4px rgba(72,52,28,.3)}
+.ein-b,.rechner,.kk{box-shadow:0 16px 30px -10px rgba(0,14,14,.6)}
+.platz .dots i{opacity:.42}
+@media(max-width:1023px){.filter{box-shadow:none}.autos{padding-bottom:26px;margin-bottom:-26px}}
+@media(hover:hover){#ablauf .stu>div:not(.an) button:hover{background:rgba(255,250,242,.55)}}
+</style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
 </head>
@@ -483,6 +509,61 @@ var WE={"Zürich":{"d":"M47.8 230.4 L47.8 230.4 L48.3 228.3 L45.9 225.3 L48.7 22
 function ort(n){var w=WE[n];$$("#navi g[role=button]").forEach(function(g){var x=g.dataset.o===n;g.classList.toggle("an",x);g.setAttribute("aria-pressed",x)});ak.setAttribute("d",w.d);var L=ak.getTotalLength();ak.style.transition="none";ak.style.strokeDasharray=L;ak.style.strokeDashoffset=L;void ak.getBoundingClientRect();ak.style.transition="stroke-dashoffset 1s cubic-bezier(.5,0,.2,1)";ak.style.strokeDashoffset=0;$("#nkm").textContent=w.km+" km, ca. "+w.min+" Min.";$("#nvon").textContent="ab "+n+", ohne Verkehr";$("#nroute").href="https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(n)+"&destination="+encodeURIComponent("AS Autopark GmbH, St. Gallerstrasse 188, 8404 Winterthur")}
 $$("#navi g[role=button]").forEach(function(g){g.onclick=function(){ort(g.dataset.o)};g.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();ort(g.dataset.o)}}});ort("Zürich");$("#navi svg").addEventListener("click",function(e){if(!e.target.closest("g[role=button]"))window.open($("#nroute").href,"_blank","noopener")});
 neu();if(document.fonts)document.fonts.ready.then(hoch);if(gross.addEventListener)gross.addEventListener("change",function(){blatt(false);hoch.ok=0;neu()});
+})();
+</script>
+<script id="ideen-auto-js">
+/* Nähte und Lederteile folgen den echten Abständen der Seite. Einmal gezeichnet, keine Daueranimation */
+(function(){
+var main=document.getElementById("top");if(!main||!window.ResizeObserver||!CSS.supports("clip-path",'path("M0 0L1 1Z")'))return;
+var L=document.createElement("div");L.className="leder";L.setAttribute("aria-hidden","true");
+L.innerHTML='<div class="l-wange"></div><div class="l-petrol"></div><div class="l-loch"></div><svg></svg>';main.appendChild(L);
+var wange=L.children[0],petrol=L.children[1],loch=L.children[2],svg=L.children[3],alt="";
+function r3(n){return Math.round(n*1e4)/1e4}
+function r(n){return Math.round(n*10)/10}
+function d(p){return "M"+p.map(function(a){return r(a[0])+" "+r(a[1])}).join("L")}
+/* Punkte entlang einer Bezierkurve, damit Nähte exakt parallel laufen */
+function bez(a,b,c,e){var n=Math.max(8,Math.ceil((Math.abs(a[0]-e[0])+Math.abs(a[1]-e[1]))/10)),o=[];for(var i=0;i<=n;i++){var t=i/n,u=1-t;o.push([0,1].map(function(k){return u*u*u*a[k]+3*u*u*t*b[k]+3*u*t*t*c[k]+t*t*t*e[k]}))}return o}
+function par(p,s){return p.map(function(a,i){var q=p[Math.max(0,i-1)],w=p[Math.min(p.length-1,i+1)],x=w[0]-q[0],y=w[1]-q[1],l=Math.hypot(x,y)||1;return[a[0]-y/l*s,a[1]+x/l*s]})}
+function st(w,c,o,x){return '<path d="'+x+'" stroke="'+c+'" stroke-width="'+w+'" stroke-opacity="'+o+'"/>'}
+function polster(p,c,o,max){var x=d(p),h="";for(var i=1;i<=16;i++)h+=st(r(max*Math.pow(i/16,1.5)),c,r3(o*.36),x);return h}
+function faden(p,hell){var x=d(p),f=hell?["#E4C49D","#fff0d8","#000f0f"]:["#0d4a49","#4f8a86","#5a3712"],g='stroke-dasharray="7 4"';
+ return '<g stroke-linecap="butt"><path d="'+x+'" stroke="'+f[2]+'" stroke-opacity="'+(hell?.3:.13)+'" stroke-width="7" '+g+'/><g transform="translate(.4 1.300)"><path d="'+x+'" stroke="'+f[2]+'" stroke-opacity=".5" stroke-width="2.200" '+g+'/></g><path d="'+x+'" stroke="'+f[0]+'" stroke-width="1.900" '+g+'/><g transform="translate(0 -.6)"><path d="'+x+'" stroke="'+f[1]+'" stroke-opacity=".6" stroke-width=".6" '+g+'/></g></g>'}
+function naht(p,a,b,br){/* a,b: Faden hell auf der einen und der anderen Seite */var x=d(p),dk=a&&b;
+ return polster(p,dk?"#000d0d":"#553a1a",dk?.085:.036,br)+'<g transform="translate(0 2.200)">'+st(1.6,dk?"#4c8783":"#fff6e6",dk?.45:.75,x)+'</g>'+st(3.6,dk?"#000a0a":"#4a3216",.38,x)+st(1.5,"#1a1208",.6,x)+faden(par(p,-7),a)+faden(par(p,7),b)}
+function bau(){
+ var W=main.clientWidth,H=main.offsetHeight,o=main.getBoundingClientRect().top,q=function(s){var e=main.querySelector(s),b=e.getBoundingClientRect();return{t:b.top-o,b:b.bottom-o}};
+ var oc=q("#occasionen"),ab=q("#ablauf"),ei=q("#eintausch"),pl=q("#platz"),br=q("#bewertungen"),ko=q("#kontakt"),inn=main.querySelector("#occasionen .w").getBoundingClientRect().left;
+ var key=[W,H,oc.t,ab.t,ei.t,pl.t,br.t,ko.t].map(Math.round).join();if(key===alt)return;alt=key;
+ var breit=W>1023,b=breit?Math.min(40,W*.026):15,m=breit?Math.max(17,inn*.3):0,pb=breit?170:80,h="";
+ function quer(y,k,x0,x1){x0=x0||0;x1=x1==null?W:x1;var w=x1-x0;return bez([x0,y-k],[x0+w*.28,y+k*.75],[x0+w*.72,y+k*.75],[x1,y-k])}
+ /* Sitzfläche und Lehne: Quernaht zwischen Autos und Ablauf */
+ var q1=quer(ab.t,b*.9,m,W-m),e1=quer(ei.t,-b),e2=quer(ei.b,b),k1=quer(br.t-(breit?18:10),-b);
+ /* Seitenwangen in dunklerem Creme */
+ function wg(y0,y1,s){var x=s<0?m:W-m,k=inn*.34*s*-1;return bez([x,y0],[x-k*.0,y0+(y1-y0)*.3],[x,y1-(y1-y0)*.3],[x,y1])}
+ function ecke(p,links){return p[links?0:p.length-1][1]}
+ var flW="",N=[];
+ if(breit)[[oc.t-4,ab.t-b*.9],[ab.t-b*.9,ei.t+b*.9],[ei.b-b*.9,br.t-18+b*.9]].forEach(function(z){[-1,1].forEach(function(s){var p=wg(z[0],z[1],s),x=s<0?0:W;flW+=d([[x,z[0]]].concat(p,[[x,z[1]]]))+"Z";N.push(p)})});
+ wange.style.display=breit?"":"none";wange.style.clipPath='path("'+(flW||"M0 0Z")+'")';
+ function cl(id,a,c){return '<clipPath id="'+id+'"><path d="'+d(a.concat(c.slice().reverse()))+'Z"/></clipPath>'}
+ var lb=ko.t-(breit?2:0),t2=quer(lb,b*.45);
+ h+=cl("lcA",[[0,oc.t],[W,oc.t]],e1)+cl("lcB",e2,k1)+cl("lcC",k1,t2);
+ N.forEach(function(p,i){h+='<g clip-path="url(#'+(i<4?"lcA":"lcB")+')">'+naht(p,0,0,90)+"</g>"});h+=naht(q1,0,0,pb);
+ /* Petrolfarbene Teile */
+ petrol.style.clipPath='path("'+d(e1.concat(e2.slice().reverse()))+"Z"+d(k1.concat([[W,H+4],[0,H+4]]))+'Z")';
+ /* Pfeifen im Sitzteil */
+ var n=breit?12:5,i,x,g="";for(i=1;i<n;i++){x=W*i/n;var bg=(i/n-.5)*(breit?46:16),y0=e1[Math.round((e1.length-1)*i/n)][1],y1=e2[Math.round((e2.length-1)*i/n)][1],p=bez([x,y0],[x+bg,y0+(y1-y0)*.33],[x+bg,y1-(y1-y0)*.33],[x,y1]);
+  g+=polster(p,"#000d0d",.05,breit?64:44)+'<g transform="translate(3 0)">'+st(1.6,"#5d9893",.15,d(p))+'</g>'+st(2.2,"#000a0a",.36,d(p))}
+ h+=g;
+ /* Gelochter Einsatz hinter dem Schlüsselbrett, die Wangen laufen weiter */
+ var innen=function(p){return p[0]>=m&&p[0]<=W-m},in2=t2.filter(innen),in1=k1.filter(innen),yl=in1[0][1];
+ loch.style.clipPath='path("'+d([[m,yl]].concat(in1,[[W-m,yl],[W-m,in2[0][1]]],in2.slice().reverse(),[[m,in2[0][1]]]))+'Z")';
+ if(breit)[m,W-m].forEach(function(x){h+='<g clip-path="url(#lcC)">'+naht(bez([x,yl-20],[x,yl+200],[x,lb-200],[x,lb+20]),1,1,90)+"</g>"});
+ h+=naht(t2,1,1,pb*.6);
+ /* Wo Creme und Petrol aufeinandertreffen */
+ h+=naht(e1,0,1,pb)+naht(e2,1,0,pb)+naht(k1,0,1,pb);
+ svg.setAttribute("viewBox","0 0 "+W+" "+H);svg.innerHTML='<g fill="none" stroke-linejoin="round">'+h+"</g>";
+ document.documentElement.classList.add("leder-an")}
+bau();new ResizeObserver(bau).observe(main);addEventListener("load",bau);if(document.fonts)document.fonts.ready.then(bau);
 })();
 </script>
 </body>
