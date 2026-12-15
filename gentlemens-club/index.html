@@ -238,8 +238,6 @@ dialog::backdrop{background:rgba(33,24,19,.72)}dialog h2{font-size:34px}dialog p
 @media (min-width:900px){.rv-r{display:flex;flex-direction:column}.quotes{flex:1}}
 
 </style>
-<script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
-<script defer src="/shared/umami-events.js"></script>
 <style id="gc-14-12">
 /* Block 2 ohne Lampen */
 .about .wrap{padding-top:64px}
@@ -284,6 +282,96 @@ dialog::backdrop{background:rgba(33,24,19,.72)}dialog h2{font-size:34px}dialog p
 @media (min-width:900px){.contact{padding-top:150px}.boden{border-radius:50% 50% 0 0/80px 80px 0 0}}
 @media (min-width:900px) and (max-height:760px){.contact{padding-top:96px}}
 </style>
+<style id="ideen-auto">
+/* 15.12: Unten geht ihre Spiegelwand weiter. Holz, Regale und Seil stammen aus dem eigenen Ladenfoto. */
+.wand{--ring:26px;--rise:74px;--in:40px;position:relative;margin-top:-82px;padding:142px 0 158px;background:#4a2a14 url(img/wand_holz.webp) 50% 0/1080px auto;display:grid;gap:84px}
+.wand>section{position:relative;padding:0}
+/* Licht von oben auf dem Holz, geht beim Ankommen einmal an */
+.wand>section::before{content:"";position:absolute;left:0;right:0;top:-72px;bottom:-40px;pointer-events:none;background:radial-gradient(ellipse 50% 360px at 50% 40px,rgba(255,190,104,.5),rgba(255,180,90,.2) 48%,rgba(255,180,90,0) 100%);mix-blend-mode:soft-light;-webkit-mask-image:linear-gradient(transparent,#000 90px);mask-image:linear-gradient(transparent,#000 90px)}
+.wand>section>.wrap{position:relative;max-width:1132px;padding:80px var(--in) 50px;
+ border-radius:50% 50% 5px 5px/var(--rise) var(--rise) 5px 5px;
+ }
+.wand>section>.wrap::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#f6ead3 url(img/putz_hell.webp) 50% 0/560px auto;
+ box-shadow:inset 0 16px 26px -8px rgba(60,32,12,.5),inset 10px 0 20px -10px rgba(60,32,12,.34),inset -10px 0 20px -10px rgba(60,32,12,.34)}
+/* Rahmen */
+.wand>section>.wrap::before{content:"";position:absolute;inset:calc(var(--ring)*-1);z-index:-2;border-radius:50% 50% 8px 8px/calc(var(--rise) + var(--ring)) calc(var(--rise) + var(--ring)) 8px 8px;background:url(img/rahmen_quer.webp) 50% 0/1391px auto no-repeat,url(img/rahmen_quer.webp) 50% 100%/1391px auto no-repeat,#8a5526 url(img/rahmen_holz.webp) 50% 0/760px auto;background-size:1391px calc(var(--rise) + var(--ring) + 4px),1391px var(--ring),760px auto;
+ box-shadow:inset 0 2px 1px rgba(255,214,150,.6),inset 2px 0 1px rgba(255,214,150,.25),inset -2px 0 1px rgba(30,14,4,.5),inset 0 -3px 3px rgba(30,14,4,.55),0 20px 30px -8px rgba(18,8,2,.75),0 3px 8px rgba(18,8,2,.6)}
+.wand>section>.wrap{isolation:isolate;z-index:1}
+.wand>section{isolation:isolate}
+/* Mit Skript: echter Segmentbogen mit Zimmermannsecken */
+.wand .w-ok.wrap{border-radius:0}
+.wand>section>.w-ok.wrap::before,.wand>section>.w-ok.wrap::after{border-radius:0;box-shadow:none}
+.wand>section>.w-ok.wrap::before{clip-path:var(--cr)}.wand>section>.w-ok.wrap::after{clip-path:var(--cp)}
+.w-schatten{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:-3}
+.w-schatten path,.w-seil path{fill:none;stroke-linejoin:round}
+/* Seil im Rahmen, wie an ihren Spiegeln */
+.w-seil{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:-1}
+/* Regale zwischen den Spiegeln */
+.w-regal{position:absolute;top:50%;width:min(calc(50vw - 606px),172px);aspect-ratio:200/524;transform:translateY(-50%);background:50% 0/cover no-repeat;border-radius:2px;box-shadow:0 18px 26px -8px rgba(18,8,2,.8),0 2px 7px rgba(18,8,2,.7);display:none}
+.w-l{right:calc(50% + 566px + var(--ring) + 7px)}.w-r{left:calc(50% + 566px + var(--ring) + 7px)}
+.w1{background-image:url(img/regal1.webp)}.w2{background-image:url(img/regal2.webp)}.w3{background-image:url(img/regal3.webp)}
+.hours .w-regal{aspect-ratio:200/291}.hours .w1{background-image:url(img/regal_h1.webp)}.hours .w3{background-image:url(img/regal_h3.webp)}
+.w-brett{display:none}
+@media (min-width:1400px){.w-regal{display:block}}
+@media (min-width:1700px){.w-l{right:calc(50% + 566px + var(--ring) + 34px)}.w-r{left:calc(50% + 566px + var(--ring) + 34px)}}
+.about{z-index:2;box-shadow:0 36px 28px -18px rgba(18,8,2,.8)}
+.wand{overflow-x:clip}
+.contact{margin-top:-82px;z-index:1}
+.boden{box-shadow:0 -14px 26px -6px rgba(18,8,2,.75)}
+/* Karten liegen am Putz, weicher warmer Schatten */
+.wand .sg-gr{box-shadow:0 0 0 7px var(--kachel),0 26px 38px -20px rgba(51,32,15,.95)}
+@media (min-width:900px){.wand .stand{margin-bottom:0}.wand .reviews .wrap,.wand .reviews>.wrap{column-gap:56px}.wand .hours>.wrap{padding-bottom:56px}.wand .tiles{grid-template-columns:minmax(0,1fr) 262px}.wand .tile{padding-left:26px;padding-right:26px}.wand .tile:not(.off) .days{grid-auto-columns:58px}.wand .tile:not(.off) .time{font-size:42px}.wand .off .time{font-size:27px}}
+@media (min-width:900px) and (max-width:1239px){.wand{--in:44px;--ring:16px}.wand>section>.wrap{max-width:none;margin:0 44px}.wand .tile:not(.off) .days{grid-auto-columns:48px}.wand .tile:not(.off) .time{font-size:30px}.wand .tiles{grid-template-columns:minmax(0,1fr) 226px}.wand .off .time{font-size:23px}.wand .tile{padding-left:18px;padding-right:18px;gap:14px}.wand .feat{min-height:116px}}
+@media (min-width:900px) and (max-width:1000px){.wand{--in:28px}.wand>section>.wrap{margin:0 34px}.wand .tile:not(.off) .days{grid-auto-columns:42px}.wand .tile:not(.off) .time{font-size:27px}}
+@media (max-width:899px){
+ .wand{--ring:14px;--rise:46px;--in:24px;margin-top:-47px;padding:88px 0 96px;gap:44px;background-size:620px auto}
+ .contact{margin-top:-48px}
+ .wand>section>.wrap{margin:0 26px;padding-top:50px;padding-bottom:34px}
+ .wand>section>.wrap::before{background-size:1000px calc(var(--rise) + var(--ring) + 3px),1000px var(--ring),420px auto}
+ .wand>section::before{top:-44px;background:radial-gradient(ellipse 80% 260px at 50% 30px,rgba(255,190,104,.5),rgba(255,180,90,.18) 50%,rgba(255,180,90,0) 100%)}
+}
+@media (max-width:599px){
+ .wand{--in:13px;--ring:10px;--rise:34px}
+ .wand>section>.wrap{margin:0 13px;padding-top:48px;padding-bottom:28px}
+ .w-brett{display:block;aspect-ratio:600/290;margin:-10px 0;background:50% 50%/100% 100% no-repeat;box-shadow:0 16px 20px -8px rgba(18,8,2,.8),0 2px 7px rgba(18,8,2,.7)}
+ .wba{background-image:url(img/regal_a.webp)}.wbb{background-image:url(img/regal_b.webp)}
+ .wand .board{padding-left:20px;padding-right:20px}
+}
+@media (max-width:379px){.wand{--in:10px;--ring:8px}.wand>section>.wrap{margin:0 10px}}
+/* Licht einmal an */
+.rv .wand>section::before{opacity:0;transition:opacity 1.3s ease .15s}
+.rv .wand>section.hell-an::before{opacity:1}
+.rv .w-regal,.rv .w-brett{filter:brightness(.5);transition:filter 1.3s ease .15s}
+.rv .hell-an .w-regal,.rv .w-brett.hell-an{filter:none}
+@media (prefers-reduced-motion:reduce){.wand *,.wand>section::before{transition:none!important}}
+/* ===== Haar und Bart: Rasierschaum auf Holz, das Messer folgt der Hand ===== */
+.paket{position:relative;display:grid;overflow:hidden;gap:0 14px;grid-template-columns:minmax(0,1fr) auto;align-items:center;background-size:cover}
+.schaum{position:relative;grid-column:1/-1;grid-row:2;height:190px;margin:6px -22px 10px;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.paket .btn{grid-column:1/-1;grid-row:3;justify-self:start;position:relative;z-index:3}
+.schaum canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.schaum .brand{position:absolute;left:50%;top:50%;width:min(66%,400px);height:auto;transform:translate(-50%,-50%);pointer-events:none;filter:brightness(0) invert(82%) sepia(38%) saturate(620%) hue-rotate(345deg) drop-shadow(0 -1px 0 rgba(20,8,0,.9))}
+.messer{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;will-change:transform;visibility:hidden}
+.messer svg{position:absolute;left:-150px;top:-70px;width:190px;height:190px;overflow:visible;filter:drop-shadow(-5px 9px 5px rgba(15,7,0,.5))}
+.schaum.fertig .messer{visibility:visible}
+@media (hover:hover) and (pointer:fine){.schaum.fertig{cursor:none}}
+@media (min-width:700px){
+.paket{grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:1fr auto auto 1fr;gap:14px 10px;min-height:270px;padding-top:0;padding-bottom:0}
+.paket>div:first-child{grid-column:1;grid-row:1/5;align-self:center;max-width:250px}
+.schaum{grid-column:2;grid-row:1/5;height:100%;min-height:270px;margin:0}
+.paket .big{grid-column:3;grid-row:2;justify-self:end}.paket .btn{grid-column:3;grid-row:3;justify-self:end}
+}
+@media (min-width:900px){.paket{min-height:300px;background-size:125% auto;background-position:0 90%}.paket .big{font-size:76px}.schaum{min-height:300px}}
+@media (max-width:389px){.paket{padding:20px 18px}.schaum{margin-left:-18px;margin-right:-18px}.paket h3{font-size:27px}.paket .big{font-size:42px}}
+/* Handspiegel: Wechsel ohne 3D, zeigt auch auf dem iPhone den anderen Schnitt */
+.hs .hs-d,.hs.um .hs-d{transform:none;transition:none;transform-style:flat}
+.hs .hs-d img,.hs .hs-d img+img{transform:rotate(14deg);backface-visibility:visible;-webkit-backface-visibility:visible;transition:opacity 0s .22s}
+.hs .hs-d img+img,.hs.um .hs-d img{opacity:0}.hs.um .hs-d img+img{opacity:1}
+.hs.war .hs-d{animation:hsa .5s ease}.hs.war.um .hs-d{animation-name:hsb}
+@keyframes hsa{50%{transform:scaleX(.02)}}@keyframes hsb{50%{transform:scaleX(.02)}}
+@media (prefers-reduced-motion:reduce){.hs .hs-d img,.hs .hs-d img+img{transition:none}}
+</style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
+<script defer src="/shared/umami-events.js"></script>
 </head>
 <body id="top">
 <div class="mk-hinweis" role="note"><span>Website-Entwurf von <a class="jr-link" href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · nur&nbsp;zur&nbsp;Ansicht</span></div>
@@ -327,8 +415,10 @@ dialog::backdrop{background:rgba(33,24,19,.72)}dialog h2{font-size:34px}dialog p
     </div>
   </section>
 
+  <div class="wand">
   <section class="prices" id="leistungen" aria-labelledby="h-leist">
-    <div class="wrap">
+    <i class="w-regal w-l w1" aria-hidden="true"></i><i class="w-regal w-r w2" aria-hidden="true"></i>
+    <div class="wrap"><svg class="w-schatten" aria-hidden="true"></svg><svg class="w-seil" aria-hidden="true"></svg>
       <div class="kopf r"><h2 class="h2" id="h-leist">Leistungen und Preise</h2><p>Ein Klick führt zur Online-Buchung</p></div>
       <div class="boards">
         <article class="board r" aria-labelledby="h-g1">
@@ -343,6 +433,7 @@ dialog::backdrop{background:rgba(33,24,19,.72)}dialog h2{font-size:34px}dialog p
         </article>
         <article class="paket r" aria-labelledby="h-p">
           <div><h3 id="h-p">Haar und Bart</h3><p>Beides in 50&nbsp;Minuten</p></div>
+          <div class="schaum" aria-hidden="true"><img class="brand" src="img/logo.svg" alt="" width="671" height="146"><canvas></canvas><div class="messer"><svg viewBox="-150 -70 190 190"><defs><linearGradient id="mk" x1="-30" x2="0" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8e9290"/><stop offset=".14" stop-color="#f3f4f1"/><stop offset=".24" stop-color="#a5aaa8"/><stop offset=".5" stop-color="#6d7372"/><stop offset=".74" stop-color="#c3c8c5"/><stop offset=".9" stop-color="#e9ebe8"/><stop offset=".93" stop-color="#fff"/><stop offset="1" stop-color="#dfe3e0"/></linearGradient><linearGradient id="mg" x1="-62" y1="28" x2="-50" y2="16" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#160d07"/><stop offset=".45" stop-color="#4b2b16"/><stop offset=".62" stop-color="#a9744a"/><stop offset=".75" stop-color="#53301a"/><stop offset="1" stop-color="#1d1009"/></linearGradient></defs><path d="M0 -47C-1 -50 -5 -51 -10 -50L-25 -46Q-30 -44 -30 -38V44Q-30 50 -25 56L-19 70Q-16 82 -17 92Q-17 101 -10 100Q-5 99 -5 90L-6 66Q-6 55 -2 50Q0 48 0 44Z" fill="url(#mk)" stroke="#4d5251" stroke-width=".7"/><path d="M-16 96C-30 92 -40 74 -62 50S-112 6 -134 -8Q-146 -17 -139 -26Q-131 -34 -119 -25C-96 -8 -68 14 -46 38S-14 74 -5 82Q0 90 -5 95Q-10 99 -16 96Z" fill="url(#mg)" stroke="#120a05" stroke-width=".8"/><path d="M-131 -24C-104 -5 -74 20 -52 43S-22 76 -13 85" fill="none" stroke="#d9a878" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round"/><g fill="#e5be6f" stroke="#70501c" stroke-width=".8"><circle cx="-11" cy="89" r="3.6"/><circle cx="-131" cy="-19" r="3"/></g><g class="rest"><path d="M-2 -44C6 -50 11 -42 10 -33C18 -30 17 -20 13 -15C20 -8 19 4 14 9C19 17 16 27 11 30C14 39 6 47 -2 43Z" fill="#fffaf0"/><path d="M-2 43C6 47 14 39 11 30C16 27 19 17 14 9C19 4 20 -8 13 -15" fill="none" stroke="#cdbb9d" stroke-width="2.2" stroke-opacity=".75"/></g></svg></div></div>
           <span class="big">43&nbsp;€</span>
           <a class="btn hell" href="https://www.planity.com/de-DE/barbershop-the-gentlemans-club-stuttgart-70178-xs6" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3v4M15.5 3v4M9 15l2.2 2 4-4"/></svg>Termin online</a>
         </article>
@@ -351,8 +442,10 @@ dialog::backdrop{background:rgba(33,24,19,.72)}dialog h2{font-size:34px}dialog p
     </div>
   </section>
 
+  <div class="w-brett wba" aria-hidden="true"></div>
   <section class="laden" id="laden" aria-labelledby="h-lad">
-    <div class="wrap">
+    <i class="w-regal w-l w3" aria-hidden="true"></i><i class="w-regal w-r w1" aria-hidden="true"></i>
+    <div class="wrap"><svg class="w-schatten" aria-hidden="true"></svg><svg class="w-seil" aria-hidden="true"></svg>
       <div class="kopf r"><h2 class="h2" id="h-lad">Laden und Schnitte</h2><p>Im Handspiegel: der Schnitt von&nbsp;hinten</p></div>
       <div class="sg r" role="group" aria-label="Fotos">
         <div class="sg-m"><button type="button" class="sg-gr" aria-label="Nächstes Foto"><img src="img/g1.webp" alt="Spiegelbögen aus Holz mit Barberstühlen" data-alt="Spiegelbögen aus Holz mit Barberstühlen" width="760" height="1013" class=da><img src="img/g3.webp" alt="" data-alt="Theke aus Holz mit beleuchteten Nischen" width="760" height="1013"><img src="img/g2.webp" alt="" data-alt="Lampen am Seil über dem Schachbrettboden" width="760" height="1013"><img src="img/g4.webp" alt="" data-alt="Arbeitsplätze entlang der Holzwand" width="760" height="1013"><img src="img/g5.webp" alt="" data-alt="Spiegelwand mit Regalen und Stühlen" width="760" height="1013"><img src="img/g6.webp" alt="" data-alt="Blick über den Schachbrettboden zur Theke" width="760" height="1013"><img src="img/g7.webp" alt="" data-alt="Barberstühle vor den Spiegelbögen" width="760" height="1013"><img src="img/g10.webp" alt="" data-alt="Eingang mit Wartebank" width="760" height="1013"></button><button type="button" class="hs" aria-label="Anderen Haarschnitt zeigen"><span class="hs-r"><span class="hs-d"><img src="img/g8.webp" alt="Haarschnitt mit ausrasiertem Nacken, von hinten" width="760" height="1014"><img src="img/g9.webp" alt="Längerer Haarschnitt, von hinten" width="760" height="1013"></span></span></button></div>
@@ -362,7 +455,8 @@ dialog::backdrop{background:rgba(33,24,19,.72)}dialog h2{font-size:34px}dialog p
   </section>
 
   <section class="reviews" id="bewertungen" aria-labelledby="h-bew">
-    <div class="wrap">
+    <i class="w-regal w-l w2" aria-hidden="true"></i><i class="w-regal w-r w3" aria-hidden="true"></i>
+    <div class="wrap"><svg class="w-schatten" aria-hidden="true"></svg><svg class="w-seil" aria-hidden="true"></svg>
       <div class="rv-l r">
         <h2 class="h2" id="h-bew">Bewertungen</h2>
         <svg class="note" viewBox="0 0 200 250" role="img" aria-label="4,8 von 5 Sternen"><linearGradient id="s8"><stop offset=".8" stop-color="#b9742a"/><stop offset=".8" stop-color="#dcc6a0"/></linearGradient><path class="a2" d="M16 246V100a84 84 0 0 1 168 0v146z"/><path class="a1" d="M6 246V100a94 94 0 0 1 188 0v146z"/><text x="100" y="138" text-anchor="middle">4,8</text><g class="st" transform="translate(40 160)"><path d="M12 1l3.2 6.9 7.5.9-5.6 5.1 1.5 7.4L12 17.6l-6.6 3.7 1.5-7.4L1.3 8.8l7.5-.9z"/><path transform="translate(24)" d="M12 1l3.2 6.9 7.5.9-5.6 5.1 1.5 7.4L12 17.6l-6.6 3.7 1.5-7.4L1.3 8.8l7.5-.9z"/><path transform="translate(48)" d="M12 1l3.2 6.9 7.5.9-5.6 5.1 1.5 7.4L12 17.6l-6.6 3.7 1.5-7.4L1.3 8.8l7.5-.9z"/><path transform="translate(72)" d="M12 1l3.2 6.9 7.5.9-5.6 5.1 1.5 7.4L12 17.6l-6.6 3.7 1.5-7.4L1.3 8.8l7.5-.9z"/><path fill="url(#s8)" transform="translate(96)" d="M12 1l3.2 6.9 7.5.9-5.6 5.1 1.5 7.4L12 17.6l-6.6 3.7 1.5-7.4L1.3 8.8l7.5-.9z"/></g></svg>
@@ -380,8 +474,10 @@ dialog::backdrop{background:rgba(33,24,19,.72)}dialog h2{font-size:34px}dialog p
     </div>
   </section>
 
+  <div class="w-brett wbb" aria-hidden="true"></div>
   <section class="hours" id="zeiten" aria-labelledby="h-zeit">
-    <div class="wrap">
+    <i class="w-regal w-l w1" aria-hidden="true"></i><i class="w-regal w-r w3" aria-hidden="true"></i>
+    <div class="wrap"><svg class="w-schatten" aria-hidden="true"></svg><svg class="w-seil" aria-hidden="true"></svg>
       <div class="kopf r"><h2 class="h2" id="h-zeit">Öffnungszeiten</h2><p id="pick" aria-live="polite"><span id="pick-d">Montag</span> <b id="pick-t">10.00–20.00 Uhr</b></p></div>
       <ul class="tiles">
         <li class="tile wk r" data-days="1 2 3 4 5 6"><span class="now">Heute</span><ul class="days"><li data-d="1"><button type="button" class="dbtn" data-d="1" aria-pressed="false" aria-label="Montag">Mo</button></li><li data-d="2"><button type="button" class="dbtn" data-d="2" aria-pressed="false" aria-label="Dienstag">Di</button></li><li data-d="3"><button type="button" class="dbtn" data-d="3" aria-pressed="false" aria-label="Mittwoch">Mi</button></li><li data-d="4"><button type="button" class="dbtn" data-d="4" aria-pressed="false" aria-label="Donnerstag">Do</button></li><li data-d="5"><button type="button" class="dbtn" data-d="5" aria-pressed="false" aria-label="Freitag">Fr</button></li><li data-d="6"><button type="button" class="dbtn" data-d="6" aria-pressed="false" aria-label="Samstag">Sa</button></li></ul><p class="time">10.00–20.00 Uhr</p></li>
@@ -389,6 +485,7 @@ dialog::backdrop{background:rgba(33,24,19,.72)}dialog h2{font-size:34px}dialog p
       </ul>
     </div>
   </section>
+  </div>
 
   <section class="contact" id="kontakt" aria-labelledby="h-kon">
     <div class="boden" aria-hidden="true"></div>
@@ -446,7 +543,7 @@ dialog::backdrop{background:rgba(33,24,19,.72)}dialog h2{font-size:34px}dialog p
   sgr.addEventListener("touchstart",function(e){sx=e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY]:null;},{passive:true});
   sgr.addEventListener("touchend",function(e){if(!sx)return;var q=e.changedTouches[0],x=q.clientX-sx[0],y=q.clientY-sx[1];sx=null;
     if(Math.abs(x)>40&&Math.abs(x)>Math.abs(y)*1.4){sw=Date.now();zeig(sn+(x<0?1:-1));}},{passive:true});
-  $(".hs").addEventListener("click",function(){this.classList.toggle("um");});
+  $(".hs").addEventListener("click",function(){this.classList.add("war");this.classList.toggle("um");});
   /* Zeiten, immer in Stuttgarter Zeit */
   var DN=["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"],Z=(function(){var r={};new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Berlin",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date()).forEach(function(x){r[x.type]=parseInt(x.value,10);});return r;})();
   var H=new Date(Z.year,Z.month-1,Z.day),d=H.getDay(),tiles=$$(".tile"),dbs=$$(".dbtn");
@@ -473,5 +570,140 @@ dialog::backdrop{background:rgba(33,24,19,.72)}dialog h2{font-size:34px}dialog p
 </style>
 <style>html .is-today .now:not(#zz){right:auto;transform:translateX(-50%)}</style>
 <script>(function(){function s(){var t=document.querySelector(".tile.is-today"),d=t&&t.querySelector(".d-today"),n=t&&t.querySelector(".now");if(!d)return;var a=t.getBoundingClientRect(),b=d.getBoundingClientRect(),x=b.left-a.left+b.width/2,w=n.offsetWidth/2;n.style.left=Math.max(w+4,x)+"px"}s();addEventListener("resize",s);document.fonts&&document.fonts.ready.then(s)})()</script>
+<script id="ideen-auto-js">(function(){
+/* Seil: gedrehte Straenge entlang des Bogens */
+var S="http://www.w3.org/2000/svg",ws=[].slice.call(document.querySelectorAll(".wand>section>.wrap"));
+function n(p,a){var e=document.createElementNS(S,"path");for(var k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;}
+function f(v){return v.toFixed(1);}
+/* Umriss: gerade Seiten, oben ein Kreissegment; g = Abstand nach aussen */
+function um(W,H,R,g,ox,oy){var r=(W*W/4+R*R)/(2*R)+g,h=W/2+g,y=r-g-Math.sqrt(r*r-h*h);
+ return "M"+f(ox-g)+" "+f(oy+H+g)+"V"+f(oy+y)+"A"+f(r)+" "+f(r)+" 0 0 1 "+f(ox+W+g)+" "+f(oy+y)+"V"+f(oy+H+g)+"Z";}
+function seil(w){var v=w.querySelector(".w-seil"),u=w.querySelector(".w-schatten"),W=w.offsetWidth,H=w.offsetHeight;if(v._w===W&&v._h===H)return;v._w=W;v._h=H;
+ var cs=getComputedStyle(w),R=parseFloat(cs.getPropertyValue("--rise")),G=parseFloat(cs.getPropertyValue("--ring")),d=W<560?5:6.5,i,id="w"+ws.indexOf(w);
+ [v,u].forEach(function(e){while(e.firstChild)e.removeChild(e.firstChild);e.setAttribute("viewBox","0 0 "+W+" "+H);});
+ w.style.setProperty("--cp",'path("'+um(W,H,R,0,0,0)+'")');w.style.setProperty("--cr",'path("'+um(W,H,R,G,G,G)+'")');w.classList.add("w-ok");
+ /* Schatten des Rahmens auf der Wand */
+ for(i=1;i<=9;i++)n(u,{d:um(W,H,R,G-6,0,12),stroke:"#140802","stroke-opacity":.085,"stroke-width":i*(W<560?4:6.4)});
+ /* Schatten des Rahmens auf dem Putz */
+ var c=document.createElementNS(S,"clipPath");c.id=id;n(c,{d:um(W,H,R,0,0,0)});v.appendChild(c);
+ for(i=1;i<=10;i++)n(v,{d:um(W,H,R,0,0,W<560?3:6),"clip-path":"url(#"+id+")",stroke:"#3c200c","stroke-opacity":.05,"stroke-width":i*(W<560?3.4:6)});
+ /* Kanten und Gehrung */
+ n(v,{d:um(W,H,R,G-1,0,1),stroke:"#e0ad68","stroke-opacity":.5,"stroke-width":1.4});
+ n(v,{d:um(W,H,R,G,0,0),stroke:"#1e0e04","stroke-opacity":.75,"stroke-width":1.2});
+ var o=um(W,H,R,G,0,0).match(/V([\d.-]+)A/)[1],k=um(W,H,R,0,0,0).match(/V([\d.-]+)A/)[1];
+ n(v,{d:"M0 "+k+"L"+-G+" "+o+"M"+W+" "+k+"L"+(W+G)+" "+o+"M0 "+H+"L"+-G+" "+(H+G)+"M"+W+" "+H+"L"+(W+G)+" "+(H+G),stroke:"#1e0e04","stroke-opacity":.8,"stroke-width":1.3});
+ var p=n(v,{d:um(W,H,R,0,0,0),stroke:"#4a3316","stroke-width":d+1}),L=p.getTotalLength(),st=d*.74,m=Math.round(L/st),q="",a,b,x,y,l,h=d*.34;
+ st=L/m;for(i=0;i<m;i++){a=p.getPointAtLength(i*st);b=p.getPointAtLength(Math.min(L,i*st+d*.8));x=b.x-a.x;y=b.y-a.y;l=Math.hypot(x,y)||1;x/=l;y/=l;
+  q+="M"+f(a.x+y*h)+" "+f(a.y-x*h)+"L"+f(a.x+x*d*.7-y*h)+" "+f(a.y+y*d*.7+x*h);}
+ n(v,{d:q,stroke:"#b29664","stroke-width":d*.37,"stroke-linecap":"round"});}
+function alle(){ws.forEach(seil);}alle();
+if("ResizeObserver" in window){var ro=new ResizeObserver(function(){requestAnimationFrame(alle);});ws.forEach(function(w){ro.observe(w);});}else addEventListener("resize",alle);
+var z=[].slice.call(document.querySelectorAll(".wand>section,.w-brett"));
+if("IntersectionObserver" in window){var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting||x.boundingClientRect.top<0){x.target.classList.add("hell-an");o.unobserve(x.target);}});},{rootMargin:"0px 0px -22% 0px"});z.forEach(function(x){o.observe(x);});}else z.forEach(function(x){x.classList.add("hell-an");});
+})();</script>
+<script id="ideen-messer-js">
+/* Haar und Bart: Rasierschaum als Hoehenfeld, das Messer nimmt ihn ab. Nur Schmuck: Preis, Text und Knopf liegen daneben. */
+(function(){
+  var box=document.querySelector(".schaum"),cv=box&&box.querySelector("canvas"),ms=box&&box.querySelector(".messer"),last=ms&&ms.querySelector(".rest");
+  if(!cv||!cv.getContext||!window.PointerEvent)return;
+  var cx=cv.getContext("2d"),ruhig=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var w,h,S,W,H,F,F0,FI,FE,M,L,img,X=0,Y=0,A=0,D=1,voll=0,dran=false,anim=0,lauf=0,timer=0,gezeigt=false;
+  function kl(v,a,b){return v<a?a:v>b?b:v}
+  /* weiches Rauschen */
+  var P=new Float32Array(65536),s=20261215;for(var i=0;i<65536;i++){s=(s*1664525+1013904223)>>>0;P[i]=s/4294967296;}
+  function nz(x,y){var a=Math.floor(x),b=Math.floor(y),u=x-a,v=y-b;u=u*u*(3-2*u);v=v*v*(3-2*v);
+    var p=P[(a&255)+((b&255)<<8)],q=P[(a+1&255)+((b&255)<<8)],r=P[(a&255)+((b+1&255)<<8)],t=P[(a+1&255)+((b+1&255)<<8)];
+    return (p+(q-p)*u)*(1-v)+(r+(t-r)*u)*v;}
+  function bau(){
+    w=box.clientWidth;h=box.clientHeight;S=Math.min(2,Math.max(1.5,window.devicePixelRatio||1));W=Math.round(w*S);H=Math.round(h*S);
+    cv.width=W;cv.height=H;F=new Float32Array(W*H);F0=new Float32Array(W*H);FI=new Float32Array(W*H);FE=new Float32Array(W*H);M=new Float32Array(W*H);img=cx.createImageData(W,H);
+    L=Math.round(h*(h<220?.46:.36));
+    var rx=w/2-16,ry=h/2-16,ec=Math.min(ry,86);
+    for(var y=0,k=0;y<H;y++)for(var x=0;x<W;x++,k++){
+      var px=x/S,py=y/S,qx=Math.abs(px-w/2)-rx+ec,qy=Math.abs(py-h/2)-ry+ec;
+      var d=ec-Math.sqrt(Math.max(qx,0)*Math.max(qx,0)+Math.max(qy,0)*Math.max(qy,0))-Math.min(Math.max(qx,qy),0);
+      d-=nz(px/38+9,py/34+3)*24+nz(px/15+40,py/15)*5;
+      FI[k]=nz(px/46,py/2.1+60);FE[k]=nz(px/19+11,py/30)*6+nz(px/7,py/9+20)*2.5-3;
+      if(d<=0)continue;
+      var t=Math.min(1,d/30),dom=Math.sqrt(1-(1-t)*(1-t));
+      /* Pinselzuege: grosse Boegen, leicht verzogen */
+      var wx=px+nz(px/60+5,py/60)*54,wy=py+nz(px/70,py/70+30)*64,z=Math.sin((wy*.95+Math.sin(wx/58)*26)/7.6);
+      var zug=z*1.5+(1-Math.sqrt(z*z+.06))*1.3,berg=nz(px/34+70,py/30)*12;
+      F0[k]=dom*(11+berg+zug)+ (nz(px*.8,py*.8)-.5)*.22+(nz(px/4,py/4)-.5)*.5;
+      if(F0[k]<0)F0[k]=0;
+    }
+    F.set(F0);M.fill(18);
+  }
+  function mal(x0,y0,x1,y1){
+    x0=kl(Math.floor(x0*S),0,W);y0=kl(Math.floor(y0*S),0,H);x1=kl(Math.ceil(x1*S),0,W);y1=kl(Math.ceil(y1*S),0,H);if(x1<=x0||y1<=y0)return;
+    var d=img.data,sh=Math.round(5*S),sv=Math.round(8*S);
+    for(var y=y0;y<y1;y++)for(var x=x0;x<x1;x++){
+      var k=y*W+x,v=F[k],o=k*4,a=v>=4?1:v/4;a=a*a*(3-2*a);
+      /* Schatten auf dem Holz, Licht von links oben */
+      var q=0;if(a<1&&y>=sv&&x>=sh){q=Math.min(1,F[k-sv*W-sh]/13)*.34+Math.min(1,F[k-(sv>>1)*W-(sh>>1)]/9)*.3;}
+      var gx=((x<W-1?F[k+1]:v)-(x?F[k-1]:v))*S*.5,gy=((y<H-1?F[k+W]:v)-(y?F[k-W]:v))*S*.5;
+      var n=1/Math.sqrt(gx*gx+gy*gy+1.5),li=(gx*.46+gy*.62+.98)*n,g=kl(.36+li*.72,.3,1.06);
+      var r=kl(255*Math.pow(g,.62),0,255),gr=kl(252*Math.pow(g,.74),0,252),b=kl(243*Math.pow(g,.95),0,244),al=a+(1-a)*q,f=al?a/al:0;
+      d[o]=r*f+20*(1-f);d[o+1]=gr*f+9*(1-f);d[o+2]=b*f+2*(1-f);d[o+3]=al*255;
+    }
+    cx.putImageData(img,0,0,x0,y0,x1-x0,y1-y0);
+  }
+  /* ein Messerstand: alles hinter der Schneide ist ab, an den Enden bleibt ein Wulst */
+  function ab(px,py){
+    var c=Math.cos(A),si=Math.sin(A),R=L/2+30,x0=kl(Math.floor((px-R)*S),0,W),x1=kl(Math.ceil((px+R)*S),0,W),y0=kl(Math.floor((py-R)*S),0,H),y1=kl(Math.ceil((py+R)*S),0,H),n=0;
+    for(var y=y0;y<y1;y++)for(var x=x0;x<x1;x++){
+      var dx=x/S-px,dy=y/S-py,u=(dx*c+dy*si)*D,v=-dx*si+dy*c;if(u>20||u<-29)continue;
+      var k=y*W+x,ev=Math.abs(v)-L/2+FE[k],eu=u>2?u-2+FE[k]*.5:u<-11?-11-u+FE[k]*.5:0;if(ev<0)ev=0;if(eu<0)eu=0;
+      if(!ev&&!eu){if(F[k]>1)n++;var f=FI[k]>.72?(FI[k]-.72)*2.4:0;if(F[k]>f)F[k]=f;}
+      else if(F[k]>1){var e=Math.sqrt(ev*ev+eu*eu);if(e<M[k]){M[k]=e;var t=Math.min(1,e/9),z=(F0[k]+Math.sin(e/18*Math.PI)*4)*Math.sqrt(1-(1-t)*(1-t));F[k]=z;}}
+    }
+    voll=Math.min(1,voll+n/(S*S*5200));
+  }
+  function stell(){ms.style.transform="translate("+X.toFixed(1)+"px,"+Y.toFixed(1)+"px) rotate("+A.toFixed(3)+"rad) scale("+(D*L/96).toFixed(3)+","+(L/96).toFixed(3)+")";
+    last.setAttribute("transform","scale("+(voll*1).toFixed(2)+" 1)");}
+  function zieh(nx,ny){
+    var dx=nx-X,dy=ny-Y,l=Math.sqrt(dx*dx+dy*dy);if(l<.5)return;
+    if(Math.abs(dx)>1.5&&Math.abs(dx)>Math.abs(dy)*.35){var nd=dx>0?1:-1;if(nd!==D){D=nd;voll=0;}}
+    var zi=kl(Math.atan2(dy*D,Math.abs(dx)+6)*D*D,-.5,.5)*D*D;zi=D>0?zi:-zi;
+    var ox=X,oy=Y,m=Math.ceil(l/4);
+    for(var i=1;i<=m;i++){A+=(zi-A)*.06;X=ox+dx*i/m;Y=oy+dy*i/m;ab(X,Y);}
+    var R=L/2+42;mal(Math.min(ox,X)-R,Math.min(oy,Y)-R,Math.max(ox,X)+R,Math.max(oy,Y)+R);stell();
+  }
+  function zug(y,bis,ms2,dann){cancelAnimationFrame(anim);lauf=1;X=-8;Y=y;D=1;A=0;voll=0;stell();var t0=0;
+    function s(t){if(!t0)t0=t;var q=Math.min(1,(t-t0)/ms2),e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;zieh(-8+(bis+8)*e,y+Math.sin(e*3)*5);if(q<1)anim=requestAnimationFrame(s);else{lauf=0;dann&&dann();}}
+    anim=requestAnimationFrame(s);}
+  function rest(){var a=0,b=0;for(var k=0;k<F.length;k+=37){if(F0[k]>4){b++;if(F[k]>4)a++;}}return b?a/b:0;}
+  function neu(weich){cancelAnimationFrame(anim);lauf=0;clearTimeout(timer);F.set(F0);M.fill(18);mal(0,0,w,h);X=w*.1;Y=h/2;A=0;D=1;voll=0;stell();
+    if(weich&&!ruhig&&cv.animate)cv.animate([{opacity:0},{opacity:1}],{duration:900,easing:"ease-out"});}
+  function anfang(){X=-8;Y=h/2;zieh(w*.56,h/2);}
+  /* ist fast alles ab und die Hand weg, kommt einmal frischer Schaum */
+  function spaeter(){clearTimeout(timer);timer=setTimeout(function(){if(!dran&&!lauf&&rest()<.2){neu(true);}},4500);}
+  /* Maus: das Messer liegt sofort in der Hand. Finger: quer ziehen rasiert, senkrecht scrollt die Seite. */
+  var ziel=null,raf=0,flug=0,st=null;
+  function tick(){raf=0;if(!ziel)return;
+    if(flug){var dx=ziel[0]-X,dy=ziel[1]-Y;if(ruhig||++flug>5||Math.sqrt(dx*dx+dy*dy)<14){X=ziel[0];Y=ziel[1];flug=0;stell();}else{X+=dx*.5;Y+=dy*.5;A*=.7;stell();raf=requestAnimationFrame(tick);}return;}
+    zieh(ziel[0],ziel[1]);}
+  function ort(e){var r=box.getBoundingClientRect();return [(e.clientX-r.left)*w/r.width,e.pointerType==="mouse"?(e.clientY-r.top)*h/r.height:kl((e.clientY-r.top)*h/r.height,L/2,h-L/2)];}
+  function los(e){cancelAnimationFrame(anim);lauf=0;dran=true;clearTimeout(timer);flug=1;ziel=ort(e);if(!raf)raf=requestAnimationFrame(tick);}
+  box.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse")los(e);});
+  box.addEventListener("pointerdown",function(e){if(e.pointerType!=="mouse")st=[e.clientX,e.clientY,0];});
+  box.addEventListener("pointermove",function(e){
+    if(e.pointerType!=="mouse"){if(!st)return;if(!st[2]){if(Math.abs(e.clientX-st[0])<6)return;st[2]=1;los(e);try{box.setPointerCapture(e.pointerId);}catch(x){}}}
+    else if(!dran){los(e);}
+    ziel=ort(e);if(!raf)raf=requestAnimationFrame(tick);});
+  function weg(e){if(e.type==="pointerup"){if(e.pointerType==="mouse")return;if(st&&!st[2]&&Math.abs(e.clientY-st[1])<8){var y=kl(ort(e)[1],L/2,h-L/2);if(ruhig){X=-8;Y=y;A=0;D=1;zieh(w*.94,y);}else zug(y,w*.94,900,spaeter);}}
+    st=null;if(dran){dran=false;spaeter();}}
+  ["pointerleave","pointerup","pointercancel"].forEach(function(n){box.addEventListener(n,weg);});
+  function start(){bau();neu(false);if(ruhig||gezeigt)anfang();box.classList.add("fertig");}
+  start();
+  /* Breite aendert sich (Schrift geladen, Fenster, Drehen): neu aufbauen */
+  var rt=0;function gr(){if(box.clientWidth!==w||box.clientHeight!==h){clearTimeout(rt);rt=setTimeout(function(){cancelAnimationFrame(anim);lauf=0;start();},80);}}
+  addEventListener("resize",gr);if(window.ResizeObserver)new ResizeObserver(gr).observe(box);
+  if("IntersectionObserver" in window){new IntersectionObserver(function(es){var e=es[es.length-1];
+    if(e.intersectionRatio>=.7&&!gezeigt){gezeigt=true;if(!ruhig&&!dran)setTimeout(function(){if(!dran)zug(h/2,w*.56,1300);},350);}
+    else if(!e.isIntersecting&&gezeigt&&!dran&&rest()<.75){neu(false);anfang();}
+  },{threshold:[0,.7]}).observe(box);}else anfang();
+})();
+</script>
 </body>
 </html>
