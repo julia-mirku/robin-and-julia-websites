@@ -249,6 +249,11 @@ main{position:relative}
 .leder .l-loch{background:radial-gradient(circle at 50% 50%,rgba(0,12,12,.85) 1.5px,rgba(0,12,12,0) 2.1px) 0 0/14px 14px,radial-gradient(circle at 50% 50%,rgba(0,12,12,.85) 1.5px,rgba(0,12,12,0) 2.1px) 7px 7px/14px 14px,radial-gradient(circle at 50% 58%,rgba(150,205,198,.3) 1.9px,rgba(150,205,198,0) 2.5px) 0 0/14px 14px,radial-gradient(circle at 50% 58%,rgba(150,205,198,.3) 1.9px,rgba(150,205,198,0) 2.5px) 7px 7px/14px 14px}
 .leder-an .dunkel,.leder-an .brett{background:none}
 .leder-an .brett::before{display:none}
+/* 15.12 Julia: der erste Block liegt auch auf Leder */
+.hero{background:var(--petrol) url(img/leder_petrol.webp) 50% 0/400px}
+.leder-an .hero{background:none}
+.kopf{background:var(--petrol) url(img/leder_petrol.webp) 50% 0/400px}
+.h-leiste{background:linear-gradient(rgba(0,22,22,.42),rgba(0,22,22,.42)),url(img/leder_petrol.webp) 50% 0/400px}
 .fuss{background:linear-gradient(rgba(0,22,22,.5),rgba(0,22,22,.5)),url(img/leder_petrol.webp) 50% 0/400px}
 /* Schrift und Flächen auf dem Leder */
 #occasionen,#ablauf{--grund:#f5eee3}
@@ -532,24 +537,24 @@ function naht(p,a,b,br){/* a,b: Faden hell auf der einen und der anderen Seite *
  return polster(p,dk?"#000d0d":"#553a1a",dk?.085:.036,br)+'<g transform="translate(0 2.200)">'+st(1.6,dk?"#4c8783":"#fff6e6",dk?.45:.75,x)+'</g>'+st(3.6,dk?"#000a0a":"#4a3216",.38,x)+st(1.5,"#1a1208",.6,x)+faden(par(p,-7),a)+faden(par(p,7),b)}
 function bau(){
  var W=main.clientWidth,H=main.offsetHeight,o=main.getBoundingClientRect().top,q=function(s){var e=main.querySelector(s),b=e.getBoundingClientRect();return{t:b.top-o,b:b.bottom-o}};
- var oc=q("#occasionen"),ab=q("#ablauf"),ei=q("#eintausch"),pl=q("#platz"),br=q("#bewertungen"),ko=q("#kontakt"),inn=main.querySelector("#occasionen .w").getBoundingClientRect().left;
+ var he=q(".hero"),oc=q("#occasionen"),ab=q("#ablauf"),ei=q("#eintausch"),pl=q("#platz"),br=q("#bewertungen"),ko=q("#kontakt"),inn=main.querySelector("#occasionen .w").getBoundingClientRect().left;
  var key=[W,H,oc.t,ab.t,ei.t,pl.t,br.t,ko.t].map(Math.round).join();if(key===alt)return;alt=key;
  var breit=W>1023,b=breit?Math.min(40,W*.026):15,m=breit?Math.max(17,inn*.3):0,pb=breit?170:80,h="";
  function quer(y,k,x0,x1){x0=x0||0;x1=x1==null?W:x1;var w=x1-x0;return bez([x0,y-k],[x0+w*.28,y+k*.75],[x0+w*.72,y+k*.75],[x1,y-k])}
  /* Sitzfläche und Lehne: Quernaht zwischen Autos und Ablauf */
- var q1=quer(ab.t,b*.9,m,W-m),e1=quer(ei.t,-b),e2=quer(ei.b,b),k1=quer(br.t-(breit?18:10),-b);
+ var hk=oc.t+(breit?15:13),h0=bez([0,hk],[W*.3,hk],[W*.7,hk],[W,hk]),q1=quer(ab.t,b*.9,m,W-m),e1=quer(ei.t,-b),e2=quer(ei.b,b),k1=quer(br.t-(breit?18:10),-b);
  /* Seitenwangen in dunklerem Creme */
  function wg(y0,y1,s){var x=s<0?m:W-m,k=inn*.34*s*-1;return bez([x,y0],[x-k*.0,y0+(y1-y0)*.3],[x,y1-(y1-y0)*.3],[x,y1])}
  function ecke(p,links){return p[links?0:p.length-1][1]}
  var flW="",N=[];
- if(breit)[[oc.t-4,ab.t-b*.9],[ab.t-b*.9,ei.t+b*.9],[ei.b-b*.9,br.t-18+b*.9]].forEach(function(z){[-1,1].forEach(function(s){var p=wg(z[0],z[1],s),x=s<0?0:W;flW+=d([[x,z[0]]].concat(p,[[x,z[1]]]))+"Z";N.push(p)})});
+ if(breit)[[hk-2,ab.t-b*.9],[ab.t-b*.9,ei.t+b*.9],[ei.b-b*.9,br.t-18+b*.9]].forEach(function(z){[-1,1].forEach(function(s){var p=wg(z[0],z[1],s),x=s<0?0:W;flW+=d([[x,z[0]]].concat(p,[[x,z[1]]]))+"Z";N.push(p)})});
  wange.style.display=breit?"":"none";wange.style.clipPath='path("'+(flW||"M0 0Z")+'")';
  function cl(id,a,c){return '<clipPath id="'+id+'"><path d="'+d(a.concat(c.slice().reverse()))+'Z"/></clipPath>'}
  var lb=ko.t-(breit?2:0),t2=quer(lb,b*.45);
- h+=cl("lcA",[[0,oc.t],[W,oc.t]],e1)+cl("lcB",e2,k1)+cl("lcC",k1,t2);
+ h+=cl("lcH",[[0,he.t],[W,he.t]],h0)+cl("lcA",h0,e1)+cl("lcB",e2,k1)+cl("lcC",k1,t2);
  N.forEach(function(p,i){h+='<g clip-path="url(#'+(i<4?"lcA":"lcB")+')">'+naht(p,0,0,90)+"</g>"});h+=naht(q1,0,0,pb);
  /* Petrolfarbene Teile */
- petrol.style.clipPath='path("'+d(e1.concat(e2.slice().reverse()))+"Z"+d(k1.concat([[W,H+4],[0,H+4]]))+'Z")';
+ petrol.style.clipPath='path("'+d([[0,-2],[W,-2]].concat(h0.slice().reverse()))+'Z'+d(e1.concat(e2.slice().reverse()))+"Z"+d(k1.concat([[W,H+4],[0,H+4]]))+'Z")';
  /* Pfeifen im Sitzteil */
  var n=breit?12:5,i,x,g="";for(i=1;i<n;i++){x=W*i/n;var bg=(i/n-.5)*(breit?46:16),y0=e1[Math.round((e1.length-1)*i/n)][1],y1=e2[Math.round((e2.length-1)*i/n)][1],p=bez([x,y0],[x+bg,y0+(y1-y0)*.33],[x+bg,y1-(y1-y0)*.33],[x,y1]);
   g+=polster(p,"#000d0d",.05,breit?64:44)+'<g transform="translate(3 0)">'+st(1.6,"#5d9893",.15,d(p))+'</g>'+st(2.2,"#000a0a",.36,d(p))}
@@ -560,6 +565,8 @@ function bau(){
  if(breit)[m,W-m].forEach(function(x){h+='<g clip-path="url(#lcC)">'+naht(bez([x,yl-20],[x,yl+200],[x,lb-200],[x,lb+20]),1,1,90)+"</g>"});
  h+=naht(t2,1,1,pb*.6);
  /* Wo Creme und Petrol aufeinandertreffen */
+ h+=breit?'<g clip-path="url(#lcH)">'+naht(bez([m,he.t-20],[m,he.t+(hk-he.t)*.33],[m,hk-(hk-he.t)*.33],[m,hk+20]),1,1,90)+"</g>":"";
+ h+=naht(h0,1,0,breit?70:50);
  h+=naht(e1,0,1,pb)+naht(e2,1,0,pb)+naht(k1,0,1,pb);
  svg.setAttribute("viewBox","0 0 "+W+" "+H);svg.innerHTML='<g fill="none" stroke-linejoin="round">'+h+"</g>";
  document.documentElement.classList.add("leder-an")}
