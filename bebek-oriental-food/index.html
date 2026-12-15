@@ -1078,8 +1078,8 @@ Es schmeckt sehr lecker und man fühlt sich einfach wohl hier. […]</blockquote
   function finish(){ if(done) return; done=true; root.classList.add('baked'); }
   setTimeout(function(){root.classList.add('ready')},reduce?0:900);
   var small=window.matchMedia('(max-width:620px)').matches&&!window.matchMedia('(orientation:landscape) and (max-height:520px)').matches;
-  var base='video/brot_'+(small?'hoch':'quer');
-  var VER='?v=16';   // bei jedem neuen Film hochzählen, sonst zeigt der Browser den alten aus dem Zwischenspeicher
+  var base='video/brot_'+(small?'hoch':'quer')+'_v2';
+  var VER='?v=17';   // bei jedem neuen Film hochzählen, sonst zeigt der Browser den alten aus dem Zwischenspeicher
   vid.poster=base+'.jpg'+VER;
   var conn=navigator.connection||{},save=!!conn.saveData;
   function tryPlay(){ var p=vid.play(); if(p&&p.catch) p.catch(function(){ if(vid.currentTime===0) showEnd(); finish(); }); }
