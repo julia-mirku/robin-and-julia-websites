@@ -482,8 +482,8 @@ $$("[data-dlg]").forEach(function(b){b.onclick=function(){zeigD($("#"+b.dataset.
 $$(".stu button").forEach(function(b,i){b.onclick=function(){$$(".stu>div").forEach(function(d,k){d.classList.toggle("an",k===i);$("button",d).setAttribute("aria-expanded",k===i)});$$(".abl-r img").forEach(function(m,k){m.classList.toggle("an",k===i)})}});
 
 /* Eintausch */
-var rs=$("#rauto"),rw=$("#rwert");rs.innerHTML=A.slice().sort(SO.ab).map(function(a){return '<option value="'+a.id+'">'+a.m+" "+a.s+", "+chf(a.p)+"</option>"}).join("");
-function rechne(){var a=by[rs.value],w=+rw.value,d=a.p-w;rw.style.setProperty("--p",w/300+"%");$("#rw").textContent=chf(w);$("#rl").textContent=d>=0?"Ihr Aufpreis":"Sie erhalten";$("#re").textContent=chf(Math.abs(d));$("#rwa").href=wa("ich möchte mein Auto eintauschen und interessiere mich für den "+a.n+" ("+chf(a.p)+"). Mein Auto schätze ich auf "+chf(w)+" Gerne schicke ich Ihnen Fotos.")}
+var rs=$("#rauto"),rw=$("#rwert");rs.innerHTML='<option value="">Keines, ich möchte nur verkaufen</option>'+A.slice().sort(SO.ab).map(function(a){return '<option value="'+a.id+'">'+a.m+" "+a.s+", "+chf(a.p)+"</option>"}).join("");
+function rechne(){var a=by[rs.value],w=+rw.value;if(!a){rw.style.setProperty("--p",w/300+"%");$("#rw").textContent=chf(w);$("#rl").textContent="Ihre Schätzung";$("#re").textContent=chf(w);$("#rwa").href=wa("ich möchte mein Auto verkaufen. Ich schätze es auf "+chf(w)+" Gerne schicke ich Ihnen Fotos.");return}var d=a.p-w;rw.style.setProperty("--p",w/300+"%");$("#rw").textContent=chf(w);$("#rl").textContent=d>=0?"Ihr Aufpreis":"Sie erhalten";$("#re").textContent=chf(Math.abs(d));$("#rwa").href=wa("ich möchte mein Auto eintauschen und interessiere mich für den "+a.n+" ("+chf(a.p)+"). Mein Auto schätze ich auf "+chf(w)+" Gerne schicke ich Ihnen Fotos.")}
 rs.onchange=rw.oninput=rechne;rs.value="20999762";rechne();
 
 /* Karussells: ein Schritt pro Klick */
