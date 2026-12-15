@@ -1299,5 +1299,166 @@ BAND.forEach(id=>{const el=document.getElementById(id);el.addEventListener('whee
 <style id="jr-quer-css">/* 14.12: Telefon quer und kleines Tablet, nichts überlappt */
 @media (min-width:768px) and (max-width:899px){html body .catbild{min-height:300px}}
 </style>
+<style id="ideen-auto">
+/* Bemehlter Backtisch unter der ganzen Seite, ab dem Ende der Öffnungszeiten */
+body{position:relative}
+#tisch{position:absolute;left:0;right:0;z-index:-1;overflow:hidden;pointer-events:none}
+#tisch .grund{position:absolute;left:0;right:0;top:420px;bottom:0;background:#F7EDDC}
+#tisch canvas{position:absolute;left:0;display:block}
+.js-tisch .jahr{background:#fff}
+</style>
+<script id="ideen-tisch">
+(()=>{
+/* Tisch aus Holz, darauf Mehl. C = weggewischt, R = aufgeschobener Rand. Gerechnet wird nur, was sichtbar ist oder berührt wurde. */
+const N=1024,TH=640,HEIL=14000,ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const lade=s=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0);ok(x.getImageData(0,0,N,N).data)}catch(e){no(e)}};i.onerror=no;i.src=s});
+/* feines Mehlkorn */
+const K=(()=>{const a=new Float32Array(N*N),b=new Float32Array(N*N);let z=12345;for(let i=0;i<N*N;i++){z=(Math.imul(z,1664525)+1013904223)|0;a[i]=(z>>>8)/16777216-.5}for(let i=0;i<N*N;i++)b[i]=(a[i]*1.5+a[(i+1)&(N*N-1)]*.7+a[(i+N)&(N*N-1)]*.7)*1.9;return b})();
+const st=(a,b,x)=>{x=(x-a)/(b-a);x=x<0?0:x>1?1:x;return x*x*(3-2*x)};
+Promise.all([lade('img/tisch.webp'),lade('img/mehl.webp')]).then(([W,M])=>{
+  const box=document.createElement('div');box.id='tisch';box.setAttribute('aria-hidden','true');box.innerHTML='<div class="grund"></div>';
+  document.body.prepend(box);document.documentElement.classList.add('js-tisch');
+  let T0=0,BW=0,BH=0,s=1,mob=false,rand=0,schutz=[],luecken=[],tiles=[],sig='',spuren=[];
+  const mehl=(x,y,k)=>M[(((y|0)&1023)*N+((x|0)&1023))*4+k];
+  const weich=(x,y,k)=>{const a=Math.floor(x),b=Math.floor(y),u=x-a,v=y-b;return((mehl(a,b,k)*(1-u)+mehl(a+1,b,k)*u)*(1-v)+(mehl(a,b+1,k)*(1-u)+mehl(a+1,b+1,k)*u)*v-128)/42};
+
+  function messen(){
+    const sy=scrollY,z=document.getElementById('zeiten').getBoundingClientRect();
+    T0=Math.max(z.bottom+sy-24,innerWidth<768?innerHeight:0);BW=document.documentElement.clientWidth;BH=Math.ceil(document.body.getBoundingClientRect().bottom+sy-T0);
+    mob=BW<768;s=mob?Math.min(2,devicePixelRatio||1):BW>1700?1:Math.min(1.5,devicePixelRatio||1);
+    const w=document.querySelector('#theke .wrap').getBoundingClientRect();rand=w.left;
+    /* Schrift, die direkt auf dem Tisch steht: hier bleibt das Mehl immer liegen */
+    schutz=[];const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const seen=new Set;
+    const zu='.karte,.starter,.cafe,.planer,.jahr,.zitat,.kk,.paket,.mmenu,.lb,dialog,header,.heroA,.draft,script,style,.fakt,.pfeil,.paketfab,#tisch,.catbild,.gfbild';
+    let n;while(n=tw.nextNode()){const p=n.parentElement;if(!n.data.trim()||seen.has(p)||p.closest(zu))continue;seen.add(p);const q=document.createRange();q.selectNodeContents(p);for(const r of q.getClientRects())if(r.width>2&&r.bottom+sy>T0-40)schutz.push([r.left,r.top+sy-T0,r.right,r.bottom+sy-T0])}
+    for(const e of document.querySelectorAll('.punkte,.nurgf,.such,footer img')){const r=e.getBoundingClientRect();if(r.height)schutz.push([r.left,r.top+sy-T0,r.right,r.bottom+sy-T0])}
+    /* Zwischenräume der Blöcke */
+    const se=[...document.querySelectorAll('main>section')].slice(2);
+    luecken=[];for(let i=1;i<se.length;i++){luecken.push(se[i].getBoundingClientRect().top+sy-T0)}
+  }
+  const frei=(x,y)=>{let d=1e9;for(const r of schutz){const dy=y<r[1]?r[1]-y:y>r[3]?y-r[3]:0;if(dy>=d)continue;const dx=x<r[0]?r[0]-x:x>r[2]?x-r[2]:0,e=Math.hypot(dx,dy);if(e<d)d=e}return mob?st(2,26,d):st(6,50,d)};
+
+  /* ruhige Grundlage: in der Mitte dick Mehl, am Rand und zwischen den Blöcken schaut das Holz durch */
+  function grundlage(x,y){
+    const n=weich(x*.62+90,y*.62+300,0),n2=weich(x*1.3,y*1.3+500,0);
+    const a=Math.min(x,BW-x);let e=0;
+    if(!mob)e=st(rand*1.02,-rand*.1,a+n*22+n2*5)*1.3;
+    else e=st(17,1,a+n*4)*1.25;
+    return e;
+  }
+  function kachel(i){
+    const w=Math.round(BW*s),y0=i*TH,h=Math.round(Math.min(TH,BH-y0)*s);if(h<2)return null;
+    const c=document.createElement('canvas');c.width=w;c.height=h;c.style.top=y0+'px';c.style.width=BW+'px';c.style.height=h/s+'px';
+    const t={i,c,w,h,H:h+2,y0:Math.round(y0*s)-1,x:c.getContext('2d')};
+    t.C=new Uint8Array(w*t.H);t.R=new Uint8Array(w*t.H);t.B=new Float32Array(w*t.H);
+    /* Grobraster, dazwischen gemittelt */
+    const G=mob?4:6,gw=Math.ceil(BW/G)+2,gh=Math.ceil(t.H/s/G)+2,E=new Float32Array(gw*gh),F=t.F=new Float32Array(gw*gh);t.G=G;t.gw=gw;
+    for(let b=0;b<gh;b++)for(let a=0;a<gw;a++){const X=a*G,Y=t.y0/s+b*G,f=frei(X,Y);F[b*gw+a]=f;E[b*gw+a]=grundlage(X,Y)*f}
+    t.E=E;
+    for(let y=0;y<t.H;y++){const v=y/s/G,b=v|0,fy=v-b,Y=(y+t.y0)/s;
+      for(let x=0;x<w;x++){const u=x/s/G,a=u|0,fx=u-a,k=b*gw+a;
+        const e=(E[k]*(1-fx)+E[k+1]*fx)*(1-fy)+(E[k+gw]*(1-fx)+E[k+gw+1]*fx)*fy;
+        const X=x/s;t.B[y*w+x]=1-e+(mehl(X*1.6,Y*1.6,1)-128)*.0011}}
+    malen(t,0,0,w,h);box.appendChild(c);return t}
+
+  function malen(t,x0,y0,x1,y1){
+    x0=Math.max(0,x0|0);y0=Math.max(0,y0|0);x1=Math.min(t.w,Math.ceil(x1));y1=Math.min(t.h,Math.ceil(y1));const bw=x1-x0,bh=y1-y0;if(bw<1||bh<1)return;
+    const im=t.x.createImageData(bw,bh),o=im.data,{w,C,R,B}=t,ob=mob?180:240,kg=mob?.11:.15;
+    const hh=k=>(B[k]+R[k]*.0021)*(1-C[k]*.0038);
+    let j=0;
+    for(let y=y0;y<y1;y++){const Y=(y+t.y0+1)/s;
+      for(let x=x0;x<x1;x++,j+=4){const k=(y+1)*w+x,X=x/s,l=x>0?k-1:k,r=x<w-1?k+1:k;
+        const H=hh(k),m=(((Y*1.0|0)&1023)*N+((X|0)&1023))*4,m2=(((y+t.y0)&1023)*N+(x&1023))*4;
+        const korn=K[m2>>2],kl=(M[m+1]-128)/42;
+        let d=H+korn*kg+kl*.035;d=d<.06?0:d>.82?1:(d-.06)/.76;d=d*d*(3-2*d);
+        /* Licht von links oben */
+        let li=((hh(r)-hh(l))+(hh(k+w)-hh(k-w)))*s*-2.0;li=li>.5?.5:li<-.5?-.5:li;
+        const sh=1+(-li)*-.34+korn*.022+kl*.01;
+        const u=k-3*w-3,sch=u>0?Math.max(0,Math.min(1,(hh(u)-H)*1.1)):0,ho=1-sch*.34;
+        const q=(((Y*.9|0)&1023)*N+((X*.9|0)&1023))*4;
+        const fr=249*sh,fg=240*sh,fb=224*sh;
+        o[j]=W[q]*ho*(1-d)+fr*d;o[j+1]=W[q+1]*ho*(1-d)+fg*d;o[j+2]=W[q+2]*ho*(1-d)+fb*d;
+        let al=255;if(Y<ob+60){const v=Y/ob+korn*.09+kl*.1+(M[(((Y*.6|0)&1023)*N+((X*.6|0)&1023))*4]-128)/42*.16;al=255*st(.28,.86,v)}
+        o[j+3]=al}}
+    t.x.putImageData(im,x0,y0)}
+
+  /* eine Fingerrille: Mitte frei, Mehl liegt als Wulst daneben */
+  function rille(ax,ay,bx,by,br,kraft,hit){
+    const re=br*2.3,L2=(bx-ax)**2+(by-ay)**2||1e-6;
+    const X0=Math.min(ax,bx)-re,X1=Math.max(ax,bx)+re,Y0=Math.min(ay,by)-re,Y1=Math.max(ay,by)+re;
+    for(let i=Math.max(0,Math.floor(Y0/TH));i<=Math.floor(Y1/TH);i++){const t=tiles[i];if(!t)continue;
+      const x0=Math.max(0,X0*s|0),x1=Math.min(t.w-1,X1*s|0),y0=Math.max(0,(Y0*s|0)-t.y0),y1=Math.min(t.H-1,(Y1*s|0)-t.y0);
+      for(let y=y0;y<=y1;y++){const py=(y+t.y0)/s;for(let x=x0;x<=x1;x++){const px=x/s;
+        let q=((px-ax)*(bx-ax)+(py-ay)*(by-ay))/L2;q=q<0?0:q>1?1:q;
+        const d=Math.hypot(px-ax-q*(bx-ax),py-ay-q*(by-ay))/br;if(d>2.3)continue;
+        const gu=px/t.G,gv=y/s/t.G,ga=gu|0,gb=gv|0,gx=gu-ga,gy=gv-gb,g=gb*t.gw+ga,F=t.F,f=((F[g]*(1-gx)+F[g+1]*gx)*(1-gy)+(F[g+t.gw]*(1-gx)+F[g+t.gw+1]*gx)*gy)*kraft;if(f<=.01)continue;const k=y*t.w+x;
+        if(d<1.15){const c=255*f*(1-st(.72,1.15,d+(mehl(px*2,py*2,1)-128)*.0022));if(c>t.C[k])t.C[k]=c}
+        if(d>.8){const r=235*f*st(.8,1.2,d)*(1-st(1.3,2.3,d));if(r>t.R[k])t.R[k]=r}}}
+      t.zeit=performance.now();t.an=true;const D=hit.get(t);if(D){D[0]=Math.min(D[0],x0);D[1]=Math.min(D[1],y0-1);D[2]=Math.max(D[2],x1+4);D[3]=Math.max(D[3],y1+4)}else hit.set(t,[x0-1,y0-2,x1+5,y1+5])}}
+  const zeigen=h=>h.forEach((d,t)=>malen(t,...d));
+  /* Hand: vier Finger nebeneinander */
+  const FI=()=>mob?[[-19,5.5],[-6.5,6.5],[6.5,6.5],[19,5]]:[[-31,8],[-10.5,9.5],[10.5,9.5],[31,7.5]];
+  let hand=null,warte=[];
+  function hin(x,y,neu,h,q){
+    if(neu||!hand){hand={x,y,w:null};return}
+    const dx=x-hand.x,dy=y-hand.y,l=Math.hypot(dx,dy);if(l<4)return;if(l>340){hand={x,y,w:null};return}
+    const z=Math.atan2(dy,dx);let w=hand.w;if(w===null)w=z;else{let a=z-w;a=Math.atan2(Math.sin(a),Math.cos(a));w+=a*Math.min(1,l/46)}
+    const w0=hand.w===null?w:hand.w;
+    FI().forEach(([o,b],i)=>{const v=[7,0,2,11][i]*-(mob?.6:1);
+      rille(hand.x-Math.sin(w0)*o+Math.cos(w0)*v,hand.y+Math.cos(w0)*o+Math.sin(w0)*v,x-Math.sin(w)*o+Math.cos(w)*v,y+Math.cos(w)*o+Math.sin(w)*v,...druck(b,i,q),h)});
+    hand={x,y,w}}
+  /* am Ende des Zugs heben sich die Finger nacheinander ab */
+  const druck=(b,i,q)=>{if(q===undefined)return[b,1];const e=[.8,.93,1,.87][i],k=1-st(e-.3,e,q);return[b*(.45+.55*k),k]}
+function tupfen(x,y){const h=new Map;rille(x-1,y-4,x+1,y+4,12,1,h);zeigen(h)}
+
+  /* Spuren, die schon da sind: eine Hand ist zwischen den Blöcken über den Tisch gefahren */
+  function zug(p){const h=new Map,a=hand;hand=null;const[x0,y0,x1,y1,b]=p,n=Math.max(8,Math.abs(x1-x0)/5|0);
+    for(let i=0;i<=n;i++){const q=i/n;hin(x0+(x1-x0)*q,y0+(y1-y0)*q-Math.sin(q*Math.PI)*b+Math.sin(q*6+x0)*(mob?2:4),i===0,h,q)}hand=a;return h}
+
+  function sorge(){
+    const y=scrollY-T0,a=Math.max(0,Math.floor((y-500)/TH)),b=Math.min(Math.ceil(BH/TH)-1,Math.floor((y+innerHeight+700)/TH));
+    for(let i=0;i<tiles.length;i++)if(tiles[i]&&(i<a-2||i>b+2)){tiles[i].c.remove();tiles[i].c.width=0;tiles[i]=null}
+    /* Sichtbares sofort, der Rest einzeln */
+    let offen=false;for(let i=a;i<=b;i++)if(!tiles[i]){const sicht=i*TH<y+innerHeight+80&&(i+1)*TH>y-80;if(sicht||!offen){tiles[i]=kachel(i);if(tiles[i])spur(i);if(!sicht)offen=true}}
+    if(offen)requestAnimationFrame(sorge)}
+  /* feste Abdrücke gehören zur Kachel, damit sie nach dem Zurückblättern wieder da sind */
+  function spur(i){spuren.forEach(p=>{const u=Math.abs(p[4])+70,o=Math.min(p[1],p[3])-u,v=Math.max(p[1],p[3])+u;if(v>i*TH&&o<(i+1)*TH){const al=tiles;tiles=al.map((t,k)=>k===i?t:null);const h=zug(p);tiles=al;zeigen(h);al[i].an=false}})}
+
+  function bauen(){messen();const n=[BW,Math.round(T0),BH,luecken.map(Math.round),schutz.length].join();if(n===sig)return;sig=n;
+    box.style.top=T0+'px';box.style.height=BH+'px';tiles.forEach(t=>t&&t.c.remove());tiles=[];hand=null;
+    const L=luecken,W=BW,r=rand;
+    /* von x, y nach x, y, Bogen */
+    spuren=mob?[[W+30,L[0]-40,W*.34,L[0]+4,-10],[-30,L[2]-22,W*.74,L[2]+2,10],[W+30,L[4]+8,W*.3,L[4],-8]]:
+      [[W+70,L[0]-190,W*.57,L[0]-14,-64],[-70,L[2]-170,W*.45,L[2]+4,-62],[W+70,L[4]-210,W*.56,L[4]+2,-70]];
+    spuren=spuren.filter(p=>p[1]===p[1]);sorge()}
+  bauen();
+
+  /* Maus wischt, ohne etwas abzufangen */
+  let plan=0;const los=()=>{plan=0;const h=new Map;warte.forEach(p=>hin(p[0],p[1],p[2],h));warte=[];zeigen(h)};
+  const merke=(x,y,n)=>{warte.push([x,y-T0,n]);if(!plan)plan=requestAnimationFrame(los)};
+  const ueber=e=>e.target.closest&&e.target.closest('dialog,.paket,.schleier,.lb,.mmenu');
+  let letzte=0;
+  addEventListener('pointermove',e=>{if(e.pointerType==='touch'||ueber(e))return;const n=performance.now();merke(e.pageX,e.pageY,n-letzte>400);letzte=n},{passive:true});
+  addEventListener('scroll',()=>{letzte=0;sorge()},{passive:true});
+  /* Finger: tippen = Abdruck, seitlich ziehen = Spur; senkrecht blättert die Seite wie immer */
+  let f0=null;
+  addEventListener('touchstart',e=>{if(e.touches.length>1||ueber(e)){f0=null;return}const t=e.touches[0];f0={x:t.clientX,y:t.clientY,s:scrollY,z:0,t:e.target}},{passive:true});
+  addEventListener('touchmove',e=>{if(!f0)return;const t=e.touches[0],dx=Math.abs(t.clientX-f0.x),dy=Math.abs(t.clientY-f0.y);
+    if(!f0.z){if(dx<8&&dy<8)return;if(dy>dx){f0=null;return}if(f0.t.closest('.regal,.jahre,.zitate,.kats,input')){f0=null;return}f0.z=1;merke(f0.x,f0.y+scrollY,true)}
+    merke(t.clientX,t.clientY+scrollY,false)},{passive:true});
+  addEventListener('touchend',()=>{if(f0&&!f0.z&&Math.abs(scrollY-f0.s)<4&&!f0.t.closest('a,button,input,label,[data-zoom],.karte,.cafe,.planer,.kk,.zitat,.jahr,.starter,.fakt'))tupfen(f0.x,f0.y+scrollY-T0);f0=null},{passive:true});
+  addEventListener('touchcancel',()=>{f0=null},{passive:true});
+
+  /* 14 Sekunden nach der letzten Berührung staubt frisches Mehl darüber, einmal, dann ist Ruhe */
+  setInterval(()=>{const n=performance.now();tiles.forEach((t,i)=>{if(!t||!t.an||n-t.zeit<HEIL)return;t.an=false;
+    const ende=()=>{t.C.fill(0);t.R.fill(0);malen(t,0,0,t.w,t.h);if(tiles[i]===t)spur(i)};
+    if(ruhig){ende();return}
+    let k=0;const st0=t.zeit,C=t.C.slice(),R=t.R.slice();const geh=()=>{if(tiles[i]!==t||t.zeit!==st0)return;k++;if(k>9){ende();return}const q=1-k/10;for(let j=0;j<C.length;j++){t.C[j]=C[j]*q;t.R[j]=R[j]*q}malen(t,0,0,t.w,t.h);setTimeout(geh,70)};geh()})},1500);
+
+  let tm;const neu=()=>{clearTimeout(tm);tm=setTimeout(bauen,60)};
+  new ResizeObserver(neu).observe(document.querySelector('main'));addEventListener('resize',neu);addEventListener('load',neu);if(document.fonts)document.fonts.ready.then(neu);
+}).catch(()=>{});
+})();
+</script>
 </body>
 </html>
