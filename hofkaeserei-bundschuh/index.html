@@ -737,6 +737,7 @@ dialog{border:0;border-radius:22px;padding:28px;max-width:min(520px,90vw);backgr
   
   <div class="shade"></div>
   <div class="kswitch" role="group" aria-label="Farbwelt: hell oder dunkel"><span class="kslab">Beide Farbwelten zum Ansehen</span><button type="button" data-k="h" aria-pressed="true">Hell</button><button type="button" data-k="d" aria-pressed="false">Dunkel</button></div>
+  <span class="symb">Symbolbild</span>
   <div class="hero-in"><div class="wrap">
     <span class="kick h-line">Käse aus der eigenen Hofkäserei</span>
     <h1 class="h-line d1">Willkommen im <em>Käslädle</em></h1>
@@ -759,7 +760,7 @@ dialog{border:0;border-radius:22px;padding:28px;max-width:min(520px,90vw);backgr
     <div class="whole"></div>
     
   </div>
-  <span class="symb">Symbolbild</span><div class="wrap pgrid">
+  <div class="wrap pgrid">
     <div class="ptxt rv"><span class="kick">Reifezeit</span><h2 data-nonb>Guter Bergkäse braucht Zeit</h2><p>Bei uns reift er neun oder achtzehn Monate. Je länger er liegt, desto kräftiger wird er.</p></div>
     <div class="medals">
       <div class="medal rv" data-swing><div class="disc b"><div class="in"><small>Bergkäse</small><b>9</b><small>Monate</small></div></div><h3>Der junge</h3><p>Noch geschmeidig und mild-würzig</p></div>
@@ -847,7 +848,7 @@ dialog{border:0;border-radius:22px;padding:28px;max-width:min(520px,90vw);backgr
     <div class="rail-wrap rv">
       <button class="arr l" id="al" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="rail" id="rail">
-        <article class="card"><q>Kleiner Familienbetrieb. Kleine aber doch umfangreiche Auswahl an Käsesorten. Freundliche Bedienung. Gutes PreisLeistungsverhältnis. Geschmacklich top. Einfach hingehen. Probieren.</q><div class="who"><b>Ralf Weng</b><span class="st">★★★★★</span></div></article>
+        <article class="card"><q>Kleiner Familienbetrieb. Kleine aber doch umfangreiche Auswahl an Käsesorten. Freundliche Bedienung. Gutes PreisLeistungs&shy;verhältnis. Geschmacklich top. Einfach hingehen. Probieren.</q><div class="who"><b>Ralf Weng</b><span class="st">★★★★★</span></div></article>
         <article class="card"><q>Hatten ein super schönes Frühstück, in einem wunderschönen Garten mit tollem, freundlichen Service. Danke</q><div class="who"><b>Angie Krieg</b><span class="st">★★★★★</span></div></article>
         <article class="card"><q>Kleine Hofkäserei mit super Käse. Geschmacklich sehr feine Käsesorten. Sehr zum empfehlen.</q><div class="who"><b>Thomas Alber</b><span class="st">★★★★★</span></div></article>
         <article class="card"><q>Brunch im Freien unter Obstbäumen, sehr gemütlich und romantisch. Toller Käse, sehr nettes Personal.</q><div class="who"><b>Wolfgang Eberle</b><span class="st">★★★★★</span></div></article>
@@ -1142,5 +1143,10 @@ html .kswitch.kfloat:not(#zz){position:fixed;top:calc(var(--hdr) + 8px);left:50%
 <style>.symb{position:absolute;right:14px;bottom:10px;z-index:3;font:500 13px/1.3 var(--f-body,system-ui);color:#fbf5e8;background:rgba(27,23,18,.62);border-radius:6px;padding:3px 8px;pointer-events:none}
 html .kswitch.kfloat:not(#zz){top:auto;bottom:14px;transition:opacity .25s}html .kswitch.kfloat.ruht:not(#zz){animation:none;opacity:0;pointer-events:none}</style>
 <script>(function(){var k=document.querySelector(".kswitch"),y=scrollY;if(!k)return;k.classList.add("ruht");addEventListener("scroll",function(){var d=scrollY-y;if(Math.abs(d)<8)return;k.classList.toggle("ruht",d>0);y=scrollY},{passive:true})})()</script>
+<style id="pruef-16-12">.rail .card{min-width:0}.rail .card q{hyphens:manual;-webkit-hyphens:manual}
+@media (min-width:641px) and (max-width:1290px){.rail .card{flex-basis:calc((100% - 20px)/2)}}
+@media (min-width:641px) and (max-width:920px){.rail .card q{font-size:18px}}
+@media (min-width:641px){html body .days .day small,html body .days .day.zu small,html body .days .day small span{font-size:12px!important;line-height:1.15!important}}
+html body .days .day .today:not(#zz){font-size:10.5px!important;letter-spacing:.02em}</style>
 </body>
 </html>
