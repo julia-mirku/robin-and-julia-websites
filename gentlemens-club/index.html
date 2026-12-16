@@ -425,6 +425,12 @@ background:linear-gradient(to bottom left,#0000 calc(50% - .7px),rgba(22,9,2,.8)
 @media(min-width:761px) and (max-width:899px){.contact .boden{background-size:620px auto;-webkit-mask-image:linear-gradient(#0000,#000 44px);mask-image:linear-gradient(#0000,#000 44px)}}
 @media(max-width:340px){.rv-l{column-gap:12px}.note{width:96px}.rv-l .btn{padding:0 10px;font-size:16px}.rv-l p b{font-size:20px}}
 @media(max-width:400px){.jr-fuss .pk{display:none}.jr-fuss{column-gap:.3em;row-gap:0}.jr-fuss .nz{flex-basis:100%;text-align:center}.foot{padding-bottom:10px}}
+
+/* "drueckt alles" 16.12: Tastaturrahmen sichtbar, Text wird beim Ziehen der Klinge nicht markiert */
+.boards [data-b],.hlampe,.sg button{scroll-margin-top:110px}
+.haus:focus-visible{outline-offset:-7px;outline-color:#fdf0d8}.haus:focus-visible::after{content:"";position:absolute;inset:0;border:4px solid var(--oliv);border-radius:inherit;pointer-events:none;z-index:2}
+.paket .btn:focus-visible{outline-color:#fdf0d8}
+@media(hover:hover) and (pointer:fine){.paket{user-select:none;-webkit-user-select:none}}
 </style>
 </head>
 <body id="top">
@@ -612,8 +618,8 @@ background:linear-gradient(to bottom left,#0000 calc(50% - .7px),rgba(22,9,2,.8)
   if(d===0||frei(H)||hh>=20){zu=true;t=(frei(H)?"Feiertag, ":"Geschlossen, ")+naechst();}else if(hh<10){zu=true;t="Heute ab 10 Uhr geöffnet";}else t="Jetzt geöffnet bis 20 Uhr";
   ht.textContent=t;$("#heute").classList.toggle("zu",zu);
   /* Impressum, Datenschutz */
-  $$("[data-dlg]").forEach(function(b){b.addEventListener("click",function(){document.getElementById(b.dataset.dlg).showModal();});});
-  $$("dialog").forEach(function(g){g.addEventListener("click",function(e){if(e.target===g||e.target.closest("[data-zu]"))g.close();});});
+  $$("[data-dlg]").forEach(function(b){b.addEventListener("click",function(){var g=document.getElementById(b.dataset.dlg),R=document.documentElement,l=innerWidth-R.clientWidth;g.auf=Date.now();g.showModal();R.style.overflow="hidden";if(l>0)R.style.paddingRight=l+"px";});});
+  $$("dialog").forEach(function(g){var neben=false,aus=function(e){var r=g.getBoundingClientRect();return e.target===g&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom);};g.addEventListener("pointerdown",function(e){neben=aus(e);});g.addEventListener("click",function(e){if(e.target.closest("[data-zu]")||(neben&&aus(e)&&Date.now()-g.auf>600))g.close();});g.addEventListener("close",function(){var s=document.documentElement.style;s.overflow="";s.paddingRight="";});});
 })();
 
 </script>
