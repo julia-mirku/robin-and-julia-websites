@@ -1184,13 +1184,24 @@ html body .cuts::after{-webkit-mask-image:linear-gradient(transparent,#000 220px
     N.textContent=n.join(' + ');P.textContent=sum+'.–';bon.classList.toggle('voll',w.length>0);neu.hidden=!w.length;tip.hidden=w.length>0}
   function mitte(e){var a=e.getBoundingClientRect(),t=T.getBoundingClientRect();return [a.left+a.width/2-t.left,a.top+a.height/2-t.top]}
   function zurueck(b){b.classList.remove('weg');b.setAttribute('aria-pressed','false');var k=b.querySelector('.kugel');k.getAnimations().forEach(function(a){a.cancel()});if(!rm)k.animate([{transform:'scale(.3)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:320,easing:'cubic-bezier(.2,.9,.3,1.2)'})}
+  /* Echter Stoss: die Weisse laeuft im Bogen genau an die Rueckseite der Kugel, beruehrt sie, erst dann rollt die Kugel ins naechste Loch */
   function rein(b){b.classList.add('weg');b.setAttribute('aria-pressed','true');var k=b.querySelector('.kugel');if(rm)return;
-    var m=mitte(b.querySelector('.platz')),w=mitte(W),z=L.map(mitte).sort(function(p,q){return Math.hypot(p[0]-m[0],p[1]-m[1])-Math.hypot(q[0]-m[0],q[1]-m[1])})[0];
-    var dx=m[0]-w[0],dy=m[1]-w[1],l=Math.hypot(dx,dy)||1,s=(l-k.offsetWidth*.8)/l;
     W.getAnimations().forEach(function(a){a.cancel()});
-    W.animate([{transform:'translate(0,0)'},{transform:'translate('+dx*s+'px,'+dy*s+'px)',offset:.35,easing:'ease-out'},{transform:'translate('+dx*s*.8+'px,'+dy*s*.8+'px)',offset:.5},{transform:'translate(0,0)'}],{duration:1150,easing:'cubic-bezier(.5,0,.7,.6)'});
-    var zx=z[0]-m[0],zy=z[1]-m[1];
-    k.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate('+zx+'px,'+zy+'px) rotate(300deg) scale(.82)',opacity:1,offset:.88},{transform:'translate('+zx+'px,'+zy+'px) rotate(320deg) scale(.3)',opacity:0}],{duration:620,delay:380,easing:'cubic-bezier(.2,.6,.5,1)',fill:'both'})}
+    var m=mitte(b.querySelector('.platz')),w=mitte(W),rk=b.querySelector('.platz').offsetWidth/2,rw=W.offsetWidth/2,z=L.map(mitte).sort(function(p,q){return Math.hypot(p[0]-m[0],p[1]-m[1])-Math.hypot(q[0]-m[0],q[1]-m[1])})[0];
+    var zx=z[0]-m[0],zy=z[1]-m[1],zl=Math.hypot(zx,zy)||1,ux=zx/zl,uy=zy/zl,hx=m[0]-ux*(rk+rw),hy=m[1]-uy*(rk+rw);
+    var and=B.filter(function(x){return x!==b&&!an(x)}).map(function(x){return mitte(x.querySelector('.platz'))}),best=null,i,d,n=26;
+    for(d=0;d<=260;d+=20)for(i=-2;i<=2;i++){var c=[hx-ux*d-uy*i*24*(d?1:0),hy-uy*d+ux*i*24*(d?1:0)],eng=0,pk=[],j,t,x,y,q;
+      for(j=0;j<=n;j++){t=j/n;x=(1-t)*(1-t)*w[0]+2*t*(1-t)*c[0]+t*t*hx;y=(1-t)*(1-t)*w[1]+2*t*(1-t)*c[1]+t*t*hy;pk.push([x-w[0],y-w[1]]);
+        q=rk+rw-Math.hypot(x-m[0],y-m[1]);if(q>1)eng+=q*3;and.forEach(function(o){q=rk+rw-Math.hypot(x-o[0],y-o[1]);if(q>0)eng+=q});if(x<rw+14||y<rw+14||x>T.offsetWidth-rw-14||y>T.offsetHeight-rw-14)eng+=6}
+      eng+=d*.05+Math.abs(i)*2;if(!best||eng<best.e)best={e:eng,p:pk}}
+    var p=best.p,lg=[0],i2;for(i2=1;i2<p.length;i2++)lg.push(lg[i2-1]+Math.hypot(p[i2][0]-p[i2-1][0],p[i2][1]-p[i2-1][1]));
+    var ges=lg[n]||1,T1=Math.round(Math.max(360,Math.min(680,ges*2.1))),e=p[n],fx=e[0]+ux*9,fy=e[1]+uy*9,T3=620,all=T1+260+T3;
+    function tr(a,c){return 'translate('+a.toFixed(1)+'px,'+c.toFixed(1)+'px)'}
+    var kf=p.map(function(a,j){return{transform:tr(a[0],a[1]),offset:Math.pow(lg[j]/ges,.72)*T1/all}});
+    kf[n].easing='ease-out';kf.push({transform:tr(fx,fy),offset:(T1+260)/all,easing:'cubic-bezier(.45,0,.3,1)'},{transform:tr(0,0),offset:1});
+    W.animate(kf,{duration:all});
+    var T2=Math.round(Math.max(430,Math.min(760,360+zl*2.2))),dreh=Math.round(zl/rk*57.3*(zx<0?-1:1));dreh=(dreh<0?-1:1)*Math.max(200,Math.abs(dreh));
+    k.animate([{transform:'translate(0,0) scale(1)',opacity:1,easing:'cubic-bezier(.15,.55,.55,1)'},{transform:'translate('+zx+'px,'+zy+'px) rotate('+dreh+'deg) scale(.84)',opacity:1,offset:.82,easing:'ease-in'},{transform:'translate('+zx+'px,'+zy+'px) rotate('+dreh*1.08+'deg) scale(.3)',opacity:0}],{duration:T2,delay:T1,fill:'both'})}
   /* ein Paket ersetzt die einzelnen Leistungen, Kinder kann immer dazu */
   function wahl(b){var k=+b.dataset.b;if(an(b)){zurueck(b);zettel();return}
     B.forEach(function(x){var y=+x.dataset.b;if(an(x)&&k!==3&&y!==3&&((k>3)||(y>3)))zurueck(x)});rein(b);zettel()}
@@ -1344,5 +1355,22 @@ main section h2:hover::after{transform:none}
 @keyframes queue-stoss{0%{translate:0 0}45%{translate:-12px 0}66%{translate:7px 0}100%{translate:0 0}}
 @keyframes kugel-stoss{0%{translate:0 0}35%{translate:16px 0}100%{translate:0 0}}
 </style>
+<div class="tuchbahn" aria-hidden="true"></div>
+<style id="tuch-16-12">
+/* Ein Tuch fuer die ganze Seite: gruen liegt unten, bordeaux als eigene Bahn darueber, weich ein- und ausgeblendet */
+html body{background-image:url(img/tuch_gruen_v2.webp);background-size:640px 640px;position:relative}
+html body .hero::before{background:none!important}
+html body .cuts,html body .warten,html body .voices,html body .gx-team,html body .visit,html body footer.foot{background:transparent!important}
+html body .cuts::after,html body .warten::after,html body .voices::after,html body .gx-team::after,html body .visit::after,html body footer.foot::after{content:none!important}
+.tuchbahn{position:absolute;left:0;right:0;top:0;bottom:0;z-index:-3;pointer-events:none;background:url(img/tuch_bordeaux_v2.webp) 50% 0/640px 640px;-webkit-mask-image:var(--m,linear-gradient(transparent,transparent));mask-image:var(--m,linear-gradient(transparent,transparent))}
+</style>
+<script id="tuch-js">
+(function(){var d=document.querySelector('.tuchbahn');if(!d)return;function q(s){return document.querySelector(s)}
+function y(e){var b=0;while(e){b+=e.offsetTop;e=e.offsetParent}return b}
+function m(){var c=q('.cuts'),w=q('.warten'),t=q('.gx-team'),v=q('.visit');if(!c||!w||!t||!v)return;
+ var cy=y(c),wy=y(w),wh=w.offsetHeight,ty=y(t),th=t.offsetHeight,vy=y(v),vh=v.offsetHeight,vor=Math.min(300,q('.hero').offsetHeight*.38);
+ d.style.setProperty('--m','linear-gradient('+[['transparent',cy-vor],['rgba(0,0,0,.3)',cy-vor*.6],['rgba(0,0,0,.8)',cy],['#000',cy+c.offsetHeight*.3],['#000',wy],['rgba(0,0,0,.62)',wy+wh*.26],['rgba(0,0,0,.2)',wy+wh*.6],['transparent',wy+wh*.92],['transparent',ty+th*.5],['rgba(0,0,0,.26)',vy],['rgba(0,0,0,.85)',vy+vh*.46],['#000',vy+vh*.8],['#000',vy+vh+900]].map(function(s){return s[0]+' '+Math.round(s[1])+'px'}).join(',')+')')}
+m();addEventListener('load',m);if(window.ResizeObserver)new ResizeObserver(m).observe(document.body)})();
+</script>
 </body>
 </html>
