@@ -754,7 +754,8 @@ footer{padding-top:132px}
 @media(max-width:900px){.stage .tag{top:93%;right:6%}.hero .htxt{margin-top:46px}}
 @media(max-width:620px){.stage .tag{right:50%;margin-right:-164px;padding:5px 13px 6px;gap:7px}.stage .tag .tr{font-size:16px}.stage .tag .gl{font-size:12.5px}}
 @media(max-width:900px) and (orientation:landscape) and (max-height:520px){.hero .htxt{margin-top:0}.stage .tag{top:88%;right:4%}}
-@media(max-width:335px){.bsatz.bsatz{min-height:145px}}
+@media(max-width:379px){.bsatz.bsatz{min-height:145px}}
+.bs2{display:inline-block}
 @media(max-width:440px){.bsatz{min-height:121px}}
 @media(max-width:379px){.stage .tag{margin-right:-139px;padding:5px 11px 6px;gap:5px}.stage .tag .tr{font-size:14px}.stage .tag .gl{font-size:11px}}
 @media(max-width:345px){.stage .tag{gap:9px}.stage .tag .tr{font-size:13.5px}.stage .tag .gl{font-size:10.6px}}
@@ -1312,7 +1313,7 @@ Es schmeckt sehr lecker und man fühlt sich einfach wohl hier. […]</blockquote
     var bau={basis:'brot',sauce:'doener'},bb=$('bbild');
     var TX={brot:['im hausgemachten Brot','in home-made bread'],duerum:['als Dürüm','as a dürüm'],teller:['auf dem Teller mit Pommes','on a plate with chips'],doener:['Döner','Döner'],falafel:['Falafel','Falafel']};
     function zeig(){ if(!bb)return;[].forEach.call(bb.querySelectorAll('.bz'),function(e){e.classList.toggle('an',e.dataset.b===bau.basis+'-'+bau.sauce)});
-      $('bsatz').innerHTML=dual(TX[bau.sauce][0]+' '+TX[bau.basis][0]+', dazu Salat und Sauce. Zum Bestellen genügt ein Anruf.',TX[bau.sauce][1]+' '+TX[bau.basis][1]+', with salad and sauce. A quick call is all it takes to order.');}
+      $('bsatz').innerHTML=dual(TX[bau.sauce][0]+' '+TX[bau.basis][0]+', dazu Salat und Sauce. <span class="bs2">Zum Bestellen genügt ein Anruf.</span>',TX[bau.sauce][1]+' '+TX[bau.basis][1]+', with salad and sauce. <span class="bs2">A quick call is all it takes to order.</span>');}
     [].forEach.call(document.querySelectorAll('.bau .wahl button'),function(b){b.addEventListener('click',function(){bau[b.dataset.g]=b.dataset.v;
       [].forEach.call(document.querySelectorAll('.bau .wahl button[data-g="'+b.dataset.g+'"]'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});zeig()})});
     zeig();
