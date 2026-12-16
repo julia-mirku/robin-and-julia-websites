@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="de" translate="no">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google" content="notranslate"><meta name="robots" content="noindex,nofollow">
+<title>Folienwerk Heilbronn</title>
+<meta name="description" content="Vollfolierung, Teilfolierung, Scheibentönung und Sternenhimmel bei Folienwerk Heilbronn.">
+<style>
+@font-face{font-family:"Mona Sans";src:url(mona-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--tinte:#1a1326;--grau:#5d5669;--vio:#4a1fc4;--mag:#cf1f8d;--ora:#ff7a1a;--hell:#f5f3f7}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:#fff;color:var(--tinte);font:400 17px/1.5 "Mona Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}p{text-wrap:pretty}
+:focus:not(:focus-visible){outline:none}:focus-visible{outline:3px solid var(--mag);outline-offset:3px;border-radius:10px}
+h1,h2{font-family:"Smooch Sans",sans-serif;font-weight:700;line-height:1;letter-spacing:-.045em}
+.entwurf{background:var(--tinte);color:#d6cfe2;font-size:13px;line-height:20px;text-align:center;padding:6px 16px}
+.halle{position:relative;height:calc(100svh - 32px);min-height:640px;max-height:1060px;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.buehne{position:relative;overflow:hidden;background:#e9e9e6 url(studio_1100_eben.webp) 50% 100%/auto 103.05%;user-select:none;-webkit-user-select:none}
+.buehne canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:ew-resize}
+.griff{position:absolute;top:0;left:0;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:#fff;box-shadow:0 8px 22px -6px #1a132699;display:grid;place-items:center;touch-action:pan-y;cursor:grab;transition:box-shadow .2s}.griff svg{width:26px;height:26px;stroke:var(--vio)}
+.kopf{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;align-items:center;gap:30px;padding:16px 44px}.marke img{display:block;width:72px;height:auto}.kopf nav{margin-left:auto;display:flex;gap:28px;font-weight:600}.kopf nav a{padding:8px 0;background:linear-gradient(90deg,var(--ora),var(--mag),var(--vio)) 0 100%/0 3px no-repeat;transition:background-size .25s}
+.wort{position:absolute;z-index:2;left:44px;top:104px;width:430px;pointer-events:none}
+h1{font-size:clamp(50px,4.7vw,88px)}.wort p{margin-top:18px;max-width:330px;color:#3f384c;font-size:18px}
+.leiste{display:flex;align-items:center;gap:24px;padding:18px 44px;background:#fff;position:relative;z-index:2}
+.folien{display:flex;gap:7px}.folien button{display:flex;align-items:center;gap:10px;padding:6px 12px 6px 6px;border-radius:999px;font-weight:500;font-size:16px;transition:.2s;white-space:nowrap;box-shadow:inset 0 0 0 1.500px #e3dfe9}
+.folien i{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle,#fff 0 22%,#cfc8da 23% 27%,#0000 28%),repeating-radial-gradient(circle,#0000 0 3px,#ffffff30 3px 4px),var(--f)}
+.folien button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--tinte);background:var(--hell)}
+.kn{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;border-radius:999px;background:var(--vio);color:#fff;font-weight:600;white-space:nowrap;transition:.2s}
+.stern{font-size:15px;line-height:1.3;white-space:nowrap}.stern svg{width:15px;height:15px;vertical-align:-2px;fill:#f0a21c}
+
+.himmel{padding:110px 44px 120px;background:var(--hell)}.hi{max-width:1352px;margin:auto;display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:70px;align-items:center}
+h2{font-size:clamp(34px,3.9vw,58px);white-space:nowrap}.hi p{margin:22px 0 30px;color:var(--grau);max-width:390px;font-size:18px}
+.dach{position:relative;height:560px;border-radius:34px;overflow:hidden;background:#0b0716}
+.dach canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:manipulation}
+.reg{display:grid;gap:8px}.reg label{display:flex;justify-content:space-between;font-weight:600}.reg label span{font-weight:400;color:var(--grau)}
+.zug{position:relative;height:44px;touch-action:pan-y;cursor:grab}.zug:before{content:"";position:absolute;left:0;right:0;top:19px;height:6px;border-radius:4px;background:linear-gradient(90deg,var(--vio),var(--mag)) 0/var(--p) 100% no-repeat,#dcd6e5}.zug b{position:absolute;left:var(--p);top:7px;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:#fff;box-shadow:0 3px 12px #1a132655,inset 0 0 0 3px var(--mag)}
+.licht{display:flex;gap:10px;margin-top:14px}.licht button{flex:1;min-height:46px;border-radius:999px;font-weight:600;box-shadow:inset 0 0 0 1.500px #d5cede;transition:.2s}.licht button[aria-pressed=true]{background:var(--tinte);color:#fff;box-shadow:none}
+@media(hover:hover){.kopf nav a:hover{background-size:100% 3px}.folien button:hover{background:var(--hell)}.kn:hover{background:#350fa0;box-shadow:0 0 0 4px #4a1fc42b}.griff:hover{box-shadow:0 0 0 6px #ffffff70,0 8px 22px -6px #1a132699}.licht button:not([aria-pressed=true]):hover{background:#fff}}
+@media(max-width:1360px) and (min-width:901px){.stern{display:none}.leiste{gap:16px;padding:14px 28px}.folien{gap:6px}.folien button{font-size:15px;padding-right:11px;gap:7px}.folien i{width:32px;height:32px}.kopf{padding:10px 28px}.marke img{width:56px}.wort{left:28px;top:82px;width:340px}h1{font-size:4.7vw}.wort p{font-size:16px;max-width:27vw;margin-top:12px}.himmel{padding:90px 28px}.hi{gap:40px}}
+@media(max-width:1180px) and (min-width:901px){.halle{height:auto;min-height:0;max-height:none}.buehne{height:56.800vw}.dach{height:460px}.folien{gap:2px}.folien button{flex-direction:column;gap:5px;padding:7px 8px 8px;border-radius:14px;font-size:14px;line-height:1.2;box-shadow:none}.folien i{width:36px;height:36px}}
+@media(max-width:900px){
+ .halle{height:auto;max-height:none;min-height:0;display:flex;flex-direction:column}
+ .kopf{position:static;order:0;padding:12px 18px 4px}.kopf nav a:first-child{display:none}.kopf nav a{padding:0 16px;min-height:42px;display:flex;align-items:center;border-radius:999px;background:var(--vio);color:#fff}
+ .wort{display:contents}h1{order:1;padding:12px 18px 16px;font-size:min(15vw,118px);line-height:.94}.wort p{order:4;margin:0;padding:6px 18px 26px;max-width:640px}
+ .buehne{order:2;height:56.800vw}.leiste{order:3;flex-wrap:wrap;padding:14px 18px 18px;gap:14px 10px;justify-content:space-between}
+ .folien{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 -8px;width:calc(100% + 16px)}.folien button{flex-direction:column;gap:7px;padding:10px 0 11px;border-radius:16px;font-size:16px;line-height:1.15;text-align:center;box-shadow:none}.folien i{width:46px;height:46px}
+ .kn{margin:0;padding:0 20px}.stern{font-size:14.500px}
+ .himmel{padding:64px 18px 72px}.hi{grid-template-columns:minmax(0,1fr);gap:26px}.dach{height:min(98vw,560px);margin:0 -6px;order:-1;border-radius:26px}h2{font-size:min(11.4vw,70px)}.hi p{margin:14px 0 22px;max-width:none}
+}
+@media(max-width:380px){.kn{flex:1 0 100%}.folien button{font-size:14.500px;letter-spacing:-.01em}.folien i{width:40px;height:40px}.kopf nav a{padding:0 13px;font-size:15px}}
+
+/* ===== weitere Bloecke ===== */
+.ig,.men{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--hell);color:var(--tinte);transition:.2s;flex:none}.ig svg,.men svg{width:21px;height:21px}.men{display:none}
+.bl{padding:110px 44px}.in{max-width:1352px;margin:auto}.lead{color:var(--grau);margin-top:20px;max-width:520px;font-size:18px}.bl h2{text-wrap:balance}
+#leistung{background:#fff}#arbeiten{background:var(--hell)}#stimmen{background:linear-gradient(var(--hell),#fff)}#kontakt{background:#fff}
+.lk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:44px;list-style:none;padding:0}.lk li{background:var(--hell);border-radius:22px;padding:28px 28px 30px;transition:box-shadow .25s,transform .25s}.lk i{display:block;width:44px;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--vio),var(--mag),var(--ora));margin-bottom:22px}.lk b{display:block;font:700 23px/1.15 "Smooch Sans",sans-serif;letter-spacing:-.03em}.lk span{display:block;color:var(--grau);margin-top:8px;text-wrap:balance}
+.hk{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}.zeile{display:inline-block;white-space:nowrap;font-weight:600;padding-bottom:4px;background:linear-gradient(90deg,var(--vio),var(--mag)) 0 100%/100% 3px no-repeat;transition:background-size .25s}
+.hg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:44px;align-items:start}.hg button{display:block;width:100%;text-align:left;padding:0}.hg .r{display:block;height:min(36vw - 40px,470px);border-radius:24px;overflow:hidden;background:#e4e0ea}.hg img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}.hg em{display:block;font-style:normal;font-weight:600;margin-top:12px}
+.sg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:44px 0 34px}.sg figure{background:#fff;border-radius:22px;padding:28px 28px 26px;display:flex;flex-direction:column;box-shadow:0 0 0 1px #1a13260f;transition:box-shadow .25s}.sg blockquote{font-size:21px;line-height:1.42;font-weight:500;text-wrap:balance}.sg figcaption{margin-top:auto;padding-top:22px;color:var(--grau);font-size:16px}.sg figcaption b{display:block;color:var(--tinte)}.sn{display:flex;gap:3px;margin-bottom:14px}.sn svg{width:17px;height:17px;fill:#f0a21c}
+.sv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:70px;align-items:stretch}.bi{position:relative;border-radius:28px;overflow:hidden;min-height:470px;background:#e4e0ea}.bi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.ok{display:flex;flex-direction:column}.schild{position:absolute;left:18px;right:18px;bottom:18px;background:#fffffff5;border-radius:18px;padding:18px 20px;display:flex;align-items:center;gap:18px}.schild div{flex:1;line-height:1.4}.schild b{display:block;font:700 20px/1.25 "Smooch Sans",sans-serif;letter-spacing:-.03em}.schild .kn{margin:0}
+.dt{width:100%;border-collapse:collapse;margin-top:28px}.dt td{padding:14px 0;border-top:1px solid #e1dce8}.dt td:first-child{color:var(--grau);width:150px;padding-right:14px}.dt td:last-child{font-weight:600}.dt a{transition:color .2s}
+.tun{display:flex;flex-wrap:wrap;gap:12px;margin-top:auto;padding-top:32px}.tun .kn{margin:0}.kn.hell{background:var(--hell);color:var(--tinte)}
+footer{background:var(--tinte);color:#cfc8da;padding:18px 44px;font-size:15px}footer .in{display:flex;align-items:center;gap:28px}footer b{font:700 17px/1 "Smooch Sans",sans-serif;color:#fff;letter-spacing:-.03em}footer nav{margin-left:auto;display:flex;gap:26px}footer a,footer button{padding:6px 0;transition:color .2s}
+dialog{border:0;padding:0;margin:auto;color:var(--tinte);background:none;max-width:none;max-height:none}dialog::backdrop{background:#120c1bff;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}.gross{width:min(96vw,1000px)}.gross .b{display:flex;align-items:center;justify-content:center;gap:24px}.gross img{display:block;height:min(78vh,860px);max-width:76vw;object-fit:contain;border-radius:22px}.gross p{color:#fff;text-align:center;margin-top:14px;font-weight:600}
+.pf,.zu{width:52px;height:52px;flex:none;border-radius:50%;background:#fff;display:grid;place-items:center;transition:background .2s}.pf svg,.zu svg{width:21px;height:21px}.zu{position:fixed;right:20px;top:20px;z-index:2}
+.blatt{background:#fff;border-radius:22px;padding:32px 34px;width:min(92vw,540px)}.blatt h2{font-size:30px;margin-bottom:14px;white-space:normal}.blatt p{color:var(--grau)}.blatt .kn{margin:22px 0 0}
+.mn{position:fixed;inset:0;width:100vw;height:100dvh;background:#fff;padding:96px 24px 30px}.mn a:not(.kn){display:block;font:700 27px/1.15 "Smooch Sans",sans-serif;letter-spacing:-.04em;padding:16px 0;border-top:1px solid #e1dce8}.mn .kn{width:100%;margin:26px 0 0}
+@media(hover:hover){.ig:hover,.men:hover{background:var(--tinte);color:#fff}.lk li:hover{box-shadow:0 24px 44px -30px #4a1fc488;transform:translateY(-3px)}.zeile:hover{background-size:40% 3px}.hg button:hover img,.bi:hover img{transform:scale(1.04)}.sg figure:hover{box-shadow:0 0 0 1px #1a13260f,0 24px 44px -30px #4a1fc488}.kn.hell:hover{background:var(--tinte);color:#fff;box-shadow:none}.dt a:hover{color:var(--vio)}footer a:hover,footer button:hover{color:#fff}.pf:hover,.zu:hover{background:var(--hell)}}
+@media(max-width:1360px){.kopf nav a:not(:last-child){display:none!important}.men{display:grid}.kopf{gap:12px}}
+@media(max-width:1180px){.bl{padding:90px 28px}.lk{gap:14px}.lk li{padding:24px 22px 26px}.lk b{font-size:20px}.sv{gap:36px}.sg,.hg{gap:16px}.sg figure{padding:24px 22px}.sg blockquote{font-size:18.500px}.hg .r{height:calc(40vw - 30px)}.schild{flex-wrap:wrap;gap:12px}.schild div{flex:1 1 100%}.dt td:first-child{width:110px}footer{padding:18px 28px}.bl h2{white-space:normal}}
+@media(max-width:900px){.bl{padding:64px 18px}.kopf .ig,.kopf .men{width:42px;height:42px}.lk{grid-template-columns:1fr 1fr}.sv{grid-template-columns:minmax(0,1fr)}.bi{min-height:0;height:min(100vw,640px);order:-1;margin:0 -6px;border-radius:24px}.tun .kn{flex:1}}
+@media(max-width:700px){
+ .lead{margin-top:14px}.hk{display:block}.hk .zeile{margin-top:16px}.lk{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:26px}.lk li{margin:0 -6px;padding:22px 22px 24px}
+ .hg{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:26px -18px 0;padding:0 18px;scrollbar-width:none;scroll-padding:18px}.hg::-webkit-scrollbar{display:none}.hg button{flex:0 0 84%;scroll-snap-align:start}.hg .r{height:calc((100vw - 36px)*1.05)}
+ .sg{grid-template-columns:minmax(0,1fr);gap:12px;margin:26px 0 28px}.sg figure{margin:0 -6px}.sg blockquote{font-size:20px}
+ .schild{left:12px;right:12px;bottom:12px;padding:14px 16px;flex-wrap:nowrap}.schild div{flex:1}.dt td{padding:12px 0}
+ footer{padding:18px}footer .in{flex-wrap:wrap;gap:8px 22px}footer b{flex:1 1 100%}footer nav{margin:0;gap:22px}
+ .gross .b{display:flex;gap:8px}.gross .pf{display:grid;width:42px;height:42px}.gross img{width:calc(100vw - 116px);max-width:none;height:auto;max-height:74vh}
+}
+@media(max-width:480px){.kopf .ig{display:none}}
+@media(max-width:360px){.kopf .men{width:40px;height:40px}.tun{flex-direction:column}.tun .kn{flex:none}.dt{font-size:16px}.dt td:first-child{width:86px}.schild{flex-wrap:wrap}.schild div{flex:1 1 100%}.zeile{font-size:16px}footer nav{gap:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style id="ideen-auto">
+/* Die gewaehlte Folie bezieht die ganze Seite. --s1..3 = helle Seitenfolie, --k = kraeftige Folie der Karten */
+:root{--s1:#bdd5e0;--s2:#dceaf0;--s3:#cbdfe8;--k:linear-gradient(100deg,#b9d4e1,#8db2c5);--kt:#1b1b1e;--r1:#86aabd;--r2:#bcd5e1;--r3:#759aae;--grau:#49414f}
+main{position:relative}
+.bahn{position:relative;isolation:isolate}
+#leistung,.himmel,#arbeiten,#stimmen,#kontakt{background:none}
+.grund{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.lage{position:absolute;inset:0;overflow:hidden}
+.schimmer{position:absolute;left:0;right:0;top:-1636px;bottom:0;background:repeating-linear-gradient(168deg,var(--s1) 0,var(--s2) 400px,var(--s3) 800px,var(--s2) 1200px,var(--s1) 1600px);will-change:transform}
+.lage:after{content:"";position:absolute;inset:0;background:url(falten.webp) 50% 0/1500px 1800px}
+.walze{position:absolute;top:0;bottom:0;left:0;width:54px;margin-left:-3px;display:none;background:linear-gradient(90deg,#0005 0,#0000 22%,#ffffffb8 36%,#fff3 44%,#0000 60%,#0006 100%),linear-gradient(90deg,var(--r1),var(--r2) 55%,var(--r3));box-shadow:16px 0 30px -6px #1a132666}
+
+/* Folienwahl noch einmal neben der Ueberschrift */
+.kopfz{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.traegt{flex:none;text-align:right}.traegt p{color:var(--grau);font-size:16px;margin-bottom:12px}.traegt p b{color:var(--tinte);font-weight:600}
+.proben{display:flex;gap:10px;justify-content:flex-end}
+.proben button{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle,#fff 0 20%,#cfc8da 21% 25%,#0000 26%),repeating-radial-gradient(circle,#0000 0 3px,#ffffff30 3px 4px),var(--f);box-shadow:0 0 0 3px #fff,0 6px 14px -4px #1a132666;transition:box-shadow .25s,transform .25s}
+.proben button[aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--tinte)}
+
+/* Leistungskarten: an der rechten Kante wartet die Rolle, beim Zeigen oder Tippen legt sie ihre Folie auf */
+.lk li{position:relative;overflow:hidden;background:#fffffff0;padding:30px 52px 32px 28px;cursor:pointer;min-height:148px;isolation:isolate;-webkit-user-select:none;user-select:none}
+.lk li>i{display:none}
+.lk .neu{position:absolute;inset:0;padding:inherit;margin:0;color:var(--kt);background:var(--k);clip-path:inset(0 0 0 100%);transition:clip-path .75s cubic-bezier(.45,.05,.25,1)}
+.lk .neu span{color:inherit}.lk .voll .neu:before,.lk .teil .neu:before,.lk .schrift .neu:before{content:"";position:absolute;inset:0;z-index:-1;background:url(falten.webp) 30% 20%/760px 912px;opacity:.24}
+.lk .rolle{position:absolute;inset:0;margin:0;pointer-events:none;transition:transform .75s cubic-bezier(.45,.05,.25,1)}
+.lk .rolle:after{content:"";position:absolute;right:0;top:0;bottom:0;width:22px;background:linear-gradient(90deg,#0004 0,#0000 24%,#ffffffb0 40%,#ffffff2e 50%,#0000 64%,#0005 100%),var(--rf,linear-gradient(var(--r1),var(--r2) 55%,var(--r3)));box-shadow:-7px 0 14px -3px #1a132638}
+.lk li.an .neu{clip-path:inset(0)}.lk li.an .rolle{transform:translateX(-101%)}
+/* Teilfolierung: nur der obere Teil, der Rest bleibt wie er ist */
+.lk .teil .neu{bottom:auto;height:var(--naht)}.lk .teil .rolle{bottom:auto;height:var(--naht)}
+/* Scheibentoenung */
+.lk .glas{--rf:linear-gradient(#57525f,#1d1826)}.lk .glas .neu{color:#fff;background:linear-gradient(112deg,#fff0 46%,#ffffff24 46.300%,#ffffff12 60%,#fff0 60.300%,#fff0 66%,#ffffff1c 66.300%,#fff0 73%),linear-gradient(#3c3646,#211b2c)}
+/* Lackschutzfolie: klar, nur Glanz */
+.lk .klar{--rf:linear-gradient(#eef4fa,#b9cbdc)}.lk .klar .neu{color:var(--tinte);background:linear-gradient(112deg,#fff0 30%,#fff 30.400%,#ffffffa0 47%,#fff0 47.400%,#fff0 54%,#ffffffd0 54.400%,#fff0 64%),linear-gradient(160deg,#dbe7f1,#b7cbdd);box-shadow:inset 0 0 0 2px #fff}
+/* Sternenhimmel */
+.lk .nacht{--rf:radial-gradient(circle at 8px 14px,#fff 0 1.200px,#0000 1.700px) 0 0/22px 31px,linear-gradient(#3a2c5c,#150e28)}.lk .nacht .neu{color:#fff;background:var(--sterne),linear-gradient(165deg,#35285a,#150e28 75%)}
+/* Beschriftung: das Firmenlogo als Aufkleber */
+.lk .schrift{padding-right:132px}.lk .schrift .neu:after{content:"";position:absolute;right:22px;top:50%;width:92px;height:92px;margin-top:-46px;border-radius:50%;background:#fff url(logo.webp) 50%/84px auto no-repeat;box-shadow:0 2px 5px #0005}
+
+.sg figure{background:#ffffffed}.ig,.men{background:var(--hell)}.licht button:not([aria-pressed=true]),.kn.hell{background:#fffffff0}.licht button:not([aria-pressed=true]){box-shadow:none}
+.zug:before{background:linear-gradient(90deg,var(--vio),var(--mag)) 0/var(--p) 100% no-repeat,#fff}
+.dt td{border-top-color:#1a132626}
+@media(hover:hover){.proben button:hover{transform:translateY(-3px)}.lk li:hover{transform:none}.kn.hell:hover{background:var(--tinte)}}
+@media(max-width:1180px){.kopfz{gap:24px}.proben button{width:48px;height:48px}.lk li{padding:26px 42px 28px 22px}.lk .schrift{padding-right:112px}.lk .schrift .neu:after{width:80px;height:80px;margin-top:-40px;background-size:73px auto;right:16px}}
+@media(max-width:900px){.kopfz{display:block}.traegt{text-align:left;margin-top:24px}.proben{justify-content:flex-start;gap:clamp(8px,2.600vw,14px)}.proben button{width:46px;height:46px}.walze{width:34px}.lage:after{background-size:1000px 1200px}}
+@media(max-width:700px){.lk li{padding:24px 50px 26px 22px;min-height:0}.lk .schrift{padding-right:116px}}
+@media(max-width:360px){.proben{gap:7px}.proben button{width:42px;height:42px}}
+
+/* ===== Erstes Bild: eine Folienbahn vom linken Rand ueber die Flaeche bis aufs Auto ===== */
+@font-face{font-family:"Smooch Sans";src:url(smooch-sans.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{--tinte:#1b1b1e;--hell:#f3f3ef;--vio:#1b1b1e;--mag:var(--r1);--kopfh:78px}
+h1,h2{font-family:"Smooch Sans",sans-serif;font-weight:500;letter-spacing:-.012em;line-height:.92}
+h2{font-size:clamp(46px,5.1vw,78px)}.blatt h2{font-size:38px}
+.halle{display:grid;grid-template:var(--kopfh) minmax(0,1fr) auto auto/minmax(0,44.500%) minmax(0,1fr);grid-template-areas:"k k" "w f" "r f" "t f";height:calc(100svh - 32px);min-height:690px;max-height:1060px;overflow:hidden;color:var(--kt);isolation:isolate;transition:color .5s .25s}
+.flaeche{position:absolute;inset:0;z-index:-1;background:var(--pa)}.flaeche:after{content:"";position:absolute;inset:0;background:url(falten.webp) 62% 40%/1350px 1620px;opacity:.26}
+.kopf{position:static;grid-area:k;padding:0 44px;display:flex;align-items:center;gap:20px;z-index:3}
+.marke{font:500 30px/1 "Smooch Sans",sans-serif;white-space:nowrap}.kopf nav a{color:inherit}.kopf .ig,.kopf .men{background:#ffffff26;color:inherit}
+.wort{position:static;grid-area:w;width:auto;padding:0 44px;align-self:center;z-index:2}
+h1{font-size:min(12vw,21vh,212px);line-height:.76;margin-left:-.035em}.wort p{color:inherit;max-width:540px;margin-top:34px;font-size:18px}
+.foto{grid-area:f;position:relative;background:#8d8b90;overflow:hidden}.foto img,.foto canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 78%;display:block}.foto canvas{touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.regal{grid-area:r;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:0 38px;z-index:2}
+.rl{display:flex;flex-direction:column;align-items:center;gap:12px;font-size:15px;line-height:1.2;font-weight:500;text-align:center}
+.rl i,.proben i{position:relative;display:block;width:48px;height:112px;border-radius:24px/8px;background:linear-gradient(90deg,#0007 0,#0002 16%,#ffffff8c 33%,#ffffff1f 46%,#0000 60%,#0006 100%),var(--f);box-shadow:0 14px 16px -8px #0007;transition:transform .35s cubic-bezier(.2,.8,.3,1),box-shadow .35s}
+.rl i:before,.proben i:before{content:"";position:absolute;left:0;right:0;top:0;height:16px;border-radius:50%;background:radial-gradient(50% 50%,#1b1b1e 0 30%,#cbb08a 32% 47%,#0000 49%),radial-gradient(50% 50%,#0000 60%,#ffffff40 62% 66%,#0000 68% 78%,#ffffff40 80% 84%,#0000 86%),var(--f);box-shadow:inset 0 0 0 1px #ffffff59}
+.rl span{padding-bottom:5px;background:linear-gradient(currentColor,currentColor) 50% 100%/0 2px no-repeat;transition:background-size .3s}
+.rl[aria-pressed=true] i{transform:translateY(-14px);box-shadow:0 30px 20px -14px #0008}.rl[aria-pressed=true] span{background-size:100% 2px}
+.tat{grid-area:t;display:flex;align-items:center;gap:26px;padding:30px 44px 38px;z-index:2}.halle .tat .kn{margin:0;background:#fff;color:#1b1b1e}.halle .stern{display:block}.halle .stern svg{fill:currentColor}
+.hwalze{position:absolute;z-index:4;left:0;top:var(--kopfh);bottom:-6px;width:46px;border-radius:23px/8px;background:linear-gradient(90deg,#0007 0,#0002 14%,#ffffffa6 31%,#ffffff30 41%,#0000 58%,#0007 100%),var(--wa);box-shadow:20px 0 34px -8px #000a,-5px 0 10px -4px #0006;will-change:transform;touch-action:pan-y;cursor:grab}
+.hwalze:before{content:"";position:absolute;left:0;right:0;top:0;height:16px;border-radius:50%;background:radial-gradient(50% 50%,#1b1b1e 0 30%,#cbb08a 32% 47%,#0000 49%),radial-gradient(50% 50%,#0000 60%,#ffffff40 62% 66%,#0000 68% 78%,#ffffff40 80% 84%,#0000 86%),var(--wa);box-shadow:inset 0 0 0 1px #ffffff59}
+.hwalze .griff{position:absolute;left:50%;top:57%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 6px 18px -4px #000a;transform:none}.hwalze .griff svg{width:24px;height:24px;stroke:#1b1b1e}
+@media(hover:hover){.rl:hover i{transform:translateY(-7px)}.rl[aria-pressed=true]:hover i{transform:translateY(-14px)}.halle .tat .kn:hover{background:#1b1b1e;color:#fff;box-shadow:none}.kn:hover{background:#3b3b42;box-shadow:none}.kopf .ig:hover,.kopf .men:hover{background:#fff;color:#1b1b1e}}
+@media(max-width:1360px) and (min-width:901px){.kopf,.wort{padding-left:30px;padding-right:30px}.regal{padding:0 22px}.tat{padding:26px 30px 32px}.rl{font-size:14px}.rl i{width:42px;height:98px}h1{font-size:min(11.800vw,20vh)}.wort p{font-size:16px;max-width:470px;margin-top:24px;text-wrap:balance}}
+@media(max-width:1180px) and (min-width:901px){.halle{height:min(100svh - 32px,820px)}.tat{flex-wrap:wrap;gap:14px 22px}.buehne{height:auto}}
+@media(max-width:900px){
+ :root{--kopfh:66px}
+ .halle{display:grid;grid-template:var(--kopfh) auto auto auto auto auto/minmax(0,1fr);grid-template-areas:"k" "h" "f" "r" "t" "p";height:auto;min-height:0;max-height:none}
+ .kopf{padding:0 18px}.marke{font-size:25px;margin-right:auto}.kopf nav a{white-space:nowrap;padding:0 13px;font-size:15.500px;background:#ffffff26;color:inherit}
+ .wort{display:contents}h1{grid-area:h;font-size:min(27.500vw,210px);padding:8px 18px 30px;z-index:2}.wort p{grid-area:p;padding:0 18px 34px;margin:0;max-width:none;font-size:17px;z-index:2}
+ .foto{height:min(98vw,720px)}.foto img,.foto canvas{object-position:50% 62%}
+ .regal{padding:38px 8px 0;gap:0;align-items:start}.rl i{width:42px;height:88px}.rl{font-size:14px;align-self:start}.rl span{width:min-content}.tat{padding:24px 18px 22px;gap:18px}
+ .hwalze{top:0;bottom:auto;width:36px;height:100px}.hwalze .griff{width:46px;height:46px;margin:-23px 0 0 -23px}
+ h2{font-size:min(14.500vw,84px)}
+}
+@media(max-width:380px){.rl{font-size:13.500px;letter-spacing:-.01em}.rl i{width:38px}.tat{gap:14px}.tat .kn{flex:none;padding:0 17px}.kopf .ig{display:none}}
+.proben button{width:auto;height:auto;background:none;box-shadow:none;border-radius:8px}.proben i{width:40px;height:84px}.proben button[aria-pressed=true]{box-shadow:none}.proben button[aria-pressed=true] i{transform:translateY(-12px);box-shadow:0 26px 16px -12px #0006}.traegt p{margin-bottom:24px}
+@media(hover:hover){.proben button:hover{transform:none}.proben button:hover i{transform:translateY(-6px)}.proben button[aria-pressed=true]:hover i{transform:translateY(-12px)}}
+.lk b{font-size:29px!important;letter-spacing:0!important;line-height:1.05!important}.schild b{font-size:25px!important;letter-spacing:0!important}footer b,.mn a:not(.kn){letter-spacing:0!important}footer b{font-size:22px!important}.mn a:not(.kn){font-size:34px!important}
+.lage:after{opacity:.6}.bi{background:#d9d9d6}
+.kopfz .lead{max-width:740px}
+@media(max-width:900px){.kopf{gap:12px}.wort p,.ok .lead{text-wrap:balance}}
+@media(max-width:380px){.kopf{gap:9px;padding:0 14px}.marke{font-size:22px}.kopf nav a{padding:0 11px;font-size:14.500px}}
+@media(max-width:345px){.kopf nav{display:none}}
+</style>
+</head>
+<body>
+<div class="entwurf">Website-Entwurf von Julia &amp; Robin Mirku · nur zur Ansicht</div>
+<main>
+<section class="halle" id="folierung">
+ <header class="kopf"><a class="marke" href="#folierung">Folienwerk Heilbronn</a><nav><a href="#leistung">Leistungen</a><a href="#sternenhimmel">Sternenhimmel</a><a href="#kontakt">Kontakt</a><a href="tel:+491773860166">0177 3860166</a></nav><a class="ig" href="https://www.instagram.com/folienwerkhn/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg></a><button class="men" data-auf="menue" aria-label="Menü öffnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></svg></button></header>
+ <div class="flaeche" aria-hidden="true"></div>
+ <div class="wort"><h1>Neu<br>angezogen</h1><p>Eine Folie ändert die Farbe und schützt den Lack darunter.<br>Wer sich sattsieht, zieht sie wieder ab.</p></div>
+ <div class="foto" id="bu"><img src="auto_s.webp" width="1000" height="1196" alt="Mercedes S-Klasse mit Folie im Studio von Folienwerk"><canvas id="c" aria-hidden="true"></canvas></div>
+ <div class="regal" id="fo" role="group" aria-label="Folie"></div>
+ <div class="tat"><a class="kn" href="tel:+491773860166">Folierung anfragen</a><div class="stern"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg> <b>4,9</b> bei<br>71 Google-Bewertungen</div></div>
+ <div class="hwalze" id="wz"><div class="griff" id="gr" role="slider" tabindex="0" aria-label="Folie über das Auto ziehen" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></div></div>
+</section>
+
+<div class="bahn"><div class="grund" aria-hidden="true"><div class="lage"><div class="schimmer"></div></div><div class="walze"></div></div>
+<section class="bl" id="leistung"><div class="in"><div class="kopfz"><div><h2>Was wir folieren</h2><p class="lead">Jede Folie wird passgenau für das Fahrzeug zugeschnitten, in präziser Handarbeit.<br>Auch eine Aufbereitung gehört dazu.</p></div><div class="traegt"><p>Diese Seite trägt gerade <b>Eisblau</b></p><div class="proben" role="group" aria-label="Folie der Seite"></div></div></div>
+ <ul class="lk"><li><i></i><b>Vollfolierung</b><span>Eine neue Farbe für das ganze Auto, der Lack darunter bleibt geschützt.</span></li><li><i></i><b>Teilfolierung</b><span>Dach, Spiegel, Chrom oder Embleme in einem neuen Ton.</span></li><li><i></i><b>Scheibentönung</b><span>Getönte Seiten- und Heckscheiben, passgenau eingesetzt.</span></li><li><i></i><b>Lackschutzfolie</b><span>Eine klare Folie hält Steinschlag und Kratzer vom Lack fern.</span></li><li><i></i><b>Sternenhimmel</b><span>Feine Lichtpunkte im Dachhimmel für Fahrten bei Nacht.</span></li><li><i></i><b>Beschriftung</b><span>Schrift und Logo für das Geschäftsauto.</span></li></ul></div></section>
+<section class="himmel" id="sternenhimmel"><div class="hi"><div><h2>Sterne über<br>dem Lenkrad</h2><p>Feine Lichtpunkte im Dachhimmel machen aus jeder Nachtfahrt einen Ausflug unter freiem Himmel.</p>
+ <div class="reg"><label>Sterne<span id="sn">420</span></label><div class="zug" id="zu" role="slider" tabindex="0" aria-label="Anzahl der Sterne" aria-valuemin="100" aria-valuemax="900"><b></b></div></div>
+ <div class="licht" role="group" aria-label="Lichtfarbe"><button data-s="0" aria-pressed="true">Weiß</button><button data-s="1" aria-pressed="false">Eisblau</button><button data-s="2" aria-pressed="false">Violett</button></div></div>
+ <div class="dach"><canvas id="h" role="img" aria-label="Blick vom Rücksitz nach vorn: Sternenhimmel im Autodach, darunter Frontscheibe, Innenspiegel und Lenkrad. Ein Tipp löst eine Sternschnuppe aus."></canvas></div></div></section>
+
+<section class="bl" id="arbeiten"><div class="in"><div class="hk"><h2>Frisch aus dem Studio</h2><a class="zeile" href="https://www.instagram.com/folienwerkhn/" target="_blank" rel="noopener">Mehr Autos auf Instagram</a></div>
+ <div class="hg" id="hg"><button aria-label="Mercedes C-Klasse größer ansehen"><span class="r"><img src="werk_c.webp" srcset="werk_c_k.webp 400w, werk_c.webp 795w" sizes="(max-width:700px) 84vw, 31vw" loading="lazy" alt="Mercedes C-Klasse"></span><em>Mercedes C-Klasse</em></button><button aria-label="BMW M2 größer ansehen"><span class="r"><img src="werk_2.webp" srcset="werk_2_k.webp 320w, werk_2.webp 640w" sizes="(max-width:700px) 84vw, 31vw" loading="lazy" alt="BMW M2"></span><em>BMW M2</em></button><button aria-label="Mercedes GLE größer ansehen"><span class="r"><img src="werk_3.webp" srcset="werk_3_k.webp 320w, werk_3.webp 640w" sizes="(max-width:700px) 84vw, 31vw" loading="lazy" alt="Mercedes GLE"></span><em>Mercedes GLE</em></button></div></div></section>
+
+<section class="bl" id="stimmen"><div class="in"><h2>Was Kunden erzählen</h2><div class="sg"><figure><div class="sn" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg></div><blockquote>„Der Innenraum ist jetzt kühler und die Optik sehr cool.“</blockquote><figcaption><b>Marlene Schneider</b>Scheibentönung</figcaption></figure><figure><div class="sn" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg></div><blockquote>„Ich habe meine Chrom-Teile in Schwarz folieren lassen und das Ergebnis ist wirklich top.“</blockquote><figcaption><b>Jason M</b>Chrom in Schwarz</figcaption></figure><figure><div class="sn" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.700 7 .7-5.300 4.800 1.500 7.100L12 17.600l-6.200 3.700 1.500-7.100L2 9.400l7-.7z"/></svg></div><blockquote>„Mein Hund zerkratzt jetzt die Stoßstange nicht mehr.“</blockquote><figcaption><b>Jenny Wahl-Henschel</b>Ladekantenschutz</figcaption></figure></div><a class="zeile" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Folienwerk+Heilbronn">4,9 bei 71 Bewertungen auf Google</a></div></section>
+
+<section class="bl" id="kontakt"><div class="in sv"><div class="bi"><img src="werk_1.webp" loading="lazy" alt="Schwarzer BMW 5er im Studio von Folienwerk"><div class="schild"><div><b>Folienwerk Heilbronn</b>Amsterdamer Str. 13/2<br>74081 Heilbronn</div><a class="kn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Folienwerk+Heilbronn+Amsterdamer+Str.+13%2F2+74081+Heilbronn">Route</a></div></div>
+ <div class="ok"><h2>Bis bald im Studio</h2><p class="lead">Ein kurzer Anruf genügt, dann finden wir einen Termin.<br>Wir freuen uns auf Ihr Auto.</p>
+ <table class="dt"><tbody><tr><td>Telefon</td><td><a href="tel:+491773860166">0177 3860166</a></td></tr><tr><td>Instagram</td><td><a href="https://www.instagram.com/folienwerkhn/" target="_blank" rel="noopener">@folienwerkhn</a></td></tr><tr><td>Bewertung</td><td>4,9 bei 71 Stimmen</td></tr></tbody></table>
+ <div class="tun"><a class="kn" href="tel:+491773860166">Termin anfragen</a><a class="kn hell" href="#folierung">Zurück zur Folie</a></div></div></div></section>
+</div>
+</main>
+<footer><div class="in"><b>Folienwerk Heilbronn</b><nav><a href="https://www.instagram.com/folienwerkhn/" target="_blank" rel="noopener">Instagram</a><button data-auf="imp">Impressum</button><button data-auf="dat">Datenschutz</button></nav></div></footer>
+
+<dialog class="gross" id="gross"><button class="zu" aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button><div class="b"><button class="pf" data-d="-1" aria-label="Vorheriges Bild"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="m15 4-8 8 8 8"/></svg></button><img alt=""><button class="pf" data-d="1" aria-label="Nächstes Bild"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="m9 4 8 8-8 8"/></svg></button></div><p></p></dialog>
+<dialog class="mn" id="menue" aria-label="Menü"><button class="zu" aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button><a href="#folierung">Folierung</a><a href="#leistung">Leistungen</a><a href="#sternenhimmel">Sternenhimmel</a><a href="#arbeiten">Arbeiten</a><a href="#kontakt">Kontakt</a><a href="https://www.instagram.com/folienwerkhn/" target="_blank" rel="noopener">Instagram</a><a class="kn" href="tel:+491773860166">0177 3860166</a></dialog>
+<dialog class="blatt" id="imp"><h2>Impressum</h2><p>Folienwerk Heilbronn GbR, Amsterdamer Str. 13/2, 74081 Heilbronn. Telefon 0177 3860166. Die vollständigen Angaben ergänzt der Betrieb vor der Veröffentlichung.</p><button class="kn">Schließen</button></dialog>
+<dialog class="blatt" id="dat"><h2>Datenschutz</h2><p>Dieser Entwurf speichert keine Daten. Die endgültige Erklärung folgt vor der Veröffentlichung.</p><button class="kn">Schließen</button></dialog>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* Folien: Name, Farbe, Art (0 Satin, 1 Farbwechsel, 2 Glanz, 3 Originalfoto), Rolle, Flaeche, Schrift, Seite hell x3 */
+const F=window.__F=[
+ ['Eisblau',[.42,.535,.61],0,'linear-gradient(#a3c2d2,#86aabd)','linear-gradient(115deg,#b4d0de,#8fb3c6 70%)','#1b1b1e',['#bdd5e0','#dceaf0','#cbdfe8']],
+ ['Satin Schwarz',[.085,.087,.095],0,'linear-gradient(#34353a,#222327)','linear-gradient(115deg,#3a3b40,#222327 70%)','#fff',['#c6c7ca','#dcdde0','#cfd0d3']],
+ ['Glanz Rot',[.50,.03,.05],2,'linear-gradient(#b3141f,#8a0c15)','linear-gradient(115deg,#a5121c,#730a12 70%)','#fff',['#e9c4c0','#f4dfda','#edd0cb']],
+ ['Steingrau',[.33,.345,.355],2,'linear-gradient(#7d8286,#63686c)','linear-gradient(115deg,#6d7276,#4d5256 70%)','#fff',['#c8cdd0','#dfe3e4','#d2d6d8']],
+ ['Farbwechsel',[.4,.2,.4],1,'linear-gradient(#4a3a86,#8a4480 50%,#c98468)','linear-gradient(125deg,#3b2f6d,#6b3570 52%,#a4593f)','#fff',['#d2c9e4','#ecd6dd','#f1ddcf']],
+ ['Satin Oliv',[.5,.5,.4],3,'linear-gradient(#85866a,#6f7055)','linear-gradient(115deg,#73745a,#585942 70%)','#fff',['#cdceb3','#e2e3d0','#d6d7c0']]];
+const W0=document.documentElement,halle=$('.halle'),fo=$('#fo'),bu=$('#bu'),cv=$('#c'),wz=$('#wz'),gr=$('#gr');let fl=$('.flaeche'),akt=0,alt=-1,altX=-9,u=-9,ziel=.70,lauf=0,mass0={l:0,w:1,h:1},neuFl=null,bereit=false,malen=()=>{};
+const farbe=i=>{const f=F[i];wz.style.setProperty('--wa',f[3]);W0.style.setProperty('--kt',f[5])};
+F.forEach((f,i)=>{const b=document.createElement('button');b.className='rl';b.innerHTML=`<i></i><span>${f[0].replace('Farbw','Farb\u00adw').replace('Steing','Stein\u00adg')}</span>`;b.setAttribute('aria-label',f[0]);b.firstChild.style.setProperty('--f',f[3]);b.setAttribute('aria-pressed',i==0);b.onclick=()=>waehle(i);fo.append(b)});
+const mass=()=>{const a=halle.getBoundingClientRect(),b=bu.getBoundingClientRect(),k=innerWidth<=900;mass0={l:b.left-a.left,w:b.width,h:b.height};if(k){wz.style.top=b.top-a.top-6+'px';wz.style.height=b.height+16+'px'}else wz.style.top=wz.style.height='';const d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(b.width*d);cv.height=Math.round(b.height*d)};
+const start=()=>-(mass0.l+wz.offsetWidth+30)/mass0.w;
+const stell=()=>{const px=mass0.l+u*mass0.w;wz.style.transform=`translateX(${px}px)`;gr.setAttribute('aria-valuenow',Math.round(Math.max(0,u)*100));
+ if(neuFl){const H=halle.clientWidth,l=mass0.l,hw=wz.offsetWidth/2,p=l>40?(px<=l?(px+hw)/H:(l+hw)/H+(1-(l+hw)/H)*(px-l)/(ziel*mass0.w)):(u-start())/(ziel-start());neuFl.style.clipPath=`inset(0 ${100-100*Math.max(0,Math.min(1,p))}% 0 0)`}malen()};
+const fest=()=>{if(neuFl){neuFl.style.clipPath='';fl.remove();fl=neuFl;neuFl=null}alt=-1;altX=-9};
+/* ein Zug: die Rolle laeuft vom linken Rand ueber die Flaeche aufs Auto */
+const zug=ms=>{cancelAnimationFrame(lauf);const a=start(),t0=performance.now();let um=false;const s=t=>{const q=Math.min(1,Math.max(0,(t-t0)/ms)),e=q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2;u=a+(ziel-a)*e;stell();if(q<1)lauf=requestAnimationFrame(s);else{lauf=0;fest();stell()}};if(ruhig){u=ziel;stell();fest();stell()}else{u=a;stell();lauf=requestAnimationFrame(s)}};
+const waehle=i=>{if(i==akt)return;if(neuFl)fest();alt=akt;altX=Math.max(u,-1);ziel=Math.max(u>.35&&!lauf?u:.70,.35);akt=i;$$('#fo button').forEach((x,j)=>x.setAttribute('aria-pressed',i==j));
+ neuFl=fl.cloneNode();neuFl.style.background=F[i][4];neuFl.style.clipPath='inset(0 100% 0 0)';fl.after(neuFl);farbe(i);bereit&&hol(i);zug(2100);window.__seite&&window.__seite(i)};window.__waehle=waehle;
+fl.style.background=F[0][4];farbe(0);
+/* Auto: Maske trennt lackierte Flaechen von Glas, Scheinwerfer, Grill und Raedern */
+const cx=cv.getContext('2d',{alpha:false}),lade=s=>new Promise((r,x)=>{const i=new Image;i.onload=()=>r(i);i.onerror=x;i.src=s});
+const BW=1000,BH=1196,bild=[];let C0=null,M0=null;const ss=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)},mx=(a,b,t)=>a+(b-a)*t;
+/* eine Folie als fertiges Bild: nur die Helligkeit des Fotos bleibt, dazu Farbe und Glanz der Folie */
+const foliere=(f,art)=>{const k=document.createElement('canvas');k.width=BW;k.height=BH;const x=k.getContext('2d'),D=x.createImageData(BW,BH),d=D.data;
+ const T=new Float32Array(256*3);for(let i=0;i<256;i++){const L=i/255,t=L/.5;for(let c=0;c<3;c++)T[i*3+c]=art==2?mx(f[c]*(Math.pow(Math.min(t,1.6),1.45)*.95+.05),[1,.97,.96][c],ss(.6,.92,L)*.62):mx(f[c]*Math.pow(Math.min(t,1.7),1.1)+Math.max(L-.36,0)*.34,1,ss(.7,1.05,L)*.45)}
+ const A=[.15,.13,.30],B=[.40,.20,.40],E=[.74,.46,.40],G=[1,.94,.9];
+ for(let p=0,n=BW*BH;p<n;p++){const i=p*4,w=M0[i]/255;d[i+3]=255;if(w<.004||art==3){d[i]=C0[i];d[i+1]=C0[i+1];d[i+2]=C0[i+2];continue}
+  const L=(C0[i]*.34+C0[i+1]*.5+C0[i+2]*.16)/255,l0=L*255,q=Math.min(254,l0|0),fr=l0-q;
+  if(art==1){const k=Math.max(0,Math.min(1,L*1.25-.12+((p%BW)/BW-.45)*.3)),s1=ss(.05,.5,k),s2=ss(.45,.95,k),h=.25+.75*Math.min(L/.5,1.5),g=ss(.66,1.05,L)*.55;for(let c=0;c<3;c++)d[i+c]=mx(C0[i+c],mx(mx(mx(A[c],B[c],s1),E[c],s2)*h,G[c],g)*255,w)}
+  else for(let c=0;c<3;c++)d[i+c]=mx(C0[i+c],mx(T[q*3+c],T[q*3+3+c],fr)*255,w)}
+ x.putImageData(D,0,0);return k};
+const hol=i=>bild[i+1]??(bild[i+1]=i<0?foliere([.68,.685,.69],2):foliere(F[i][1],F[i][2]));
+malen=()=>{if(!bereit)return;const a=mass0.w/mass0.h,ia=BW/BH,ky=innerWidth<=900?.62:.78,q=a>ia?[0,(BH-BW/a)*ky,BW,BW/a]:[(BW-BH*a)/2,0,BH*a,BH],R=wz.offsetWidth*.5/mass0.w,w=cv.width,h=cv.height;
+ cx.imageSmoothingQuality='high';const teil=(b,von,bis)=>{von=Math.max(0,von);bis=Math.min(1,bis);if(bis<=von)return;cx.save();cx.beginPath();cx.rect(Math.round(von*w),0,Math.round(bis*w)-Math.round(von*w),h);cx.clip();cx.drawImage(b,...q,0,0,w,h);cx.restore()};
+ const X=u+R,Y=alt<0?X:Math.max(X,altX+R);teil(hol(-1),Y,1);if(alt>=0)teil(hol(alt),X,Y);teil(hol(akt),0,X)};
+mass();u=ruhig?ziel:start();stell();
+Promise.all([lade('auto_s.webp'),lade('auto_s_maske.webp')]).then(([a,m])=>{const k=document.createElement('canvas');k.width=BW;k.height=BH;const x=k.getContext('2d',{willReadFrequently:true});x.drawImage(a,0,0,BW,BH);C0=x.getImageData(0,0,BW,BH).data;x.drawImage(m,0,0,BW,BH);M0=x.getImageData(0,0,BW,BH).data;bereit=true;malen();setTimeout(()=>{if(!neuFl&&!lauf)zug(2300)},ruhig?0:300);
+ /* uebrige Folien in Ruhe vorbereiten */let n=1;const vor=()=>{if(n<F.length){hol(n++);setTimeout(vor,120)}};setTimeout(vor,2900)}).catch(()=>{cv.remove();wz.style.display='none'});
+let zieht=false,x0=0,u0=0;const gz=v=>Math.max(.02,Math.min(1-wz.offsetWidth/mass0.w-.01,v));
+for(const el of[cv,wz]){el.addEventListener('pointerdown',e=>{if(lauf){cancelAnimationFrame(lauf);lauf=0}fest();zieht=true;x0=e.clientX;if(el==cv){const r=cv.getBoundingClientRect();u=gz((e.clientX-r.left-wz.offsetWidth/2)/r.width)}u=gz(u);u0=u;stell();try{el.setPointerCapture(e.pointerId)}catch{}});
+ el.addEventListener('pointermove',e=>{if(zieht){u=gz(u0+(e.clientX-x0)/mass0.w);stell()}});for(const n of['pointerup','pointercancel'])el.addEventListener(n,()=>zieht=false)}
+gr.addEventListener('keydown',e=>{const s={ArrowLeft:-.05,ArrowRight:.05}[e.key];if(s&&!lauf){e.preventDefault();u=gz(u+s);stell()}});
+new ResizeObserver(()=>{if(bu.clientWidth<200)return;mass();if(!lauf&&bereit)u=gz(u);stell()}).observe(halle);
+/* Sternenhimmel */
+(()=>{
+const c=$('#h'),x=c.getContext('2d'),zu=$('#zu');let W=1,H=1,n=420,fa=0,s=11,A=[],sn=null,lauf=0,v0=0;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+for(let i=0;i<900;i++){let a=rnd(),b=rnd();if(i%3==0){/* Milchstrasse */b=.30+a*.34+(rnd()+rnd()+rnd()-1.5)*.17}A.push([a,b,Math.pow(rnd(),5)*1.500+.55,.35+rnd()*.65,rnd()])}
+const C=[['255,255,255','255,236,205'],['190,228,255','120,190,255'],['214,180,255','255,130,220']];
+/* Blick vom Ruecksitz: Dachhimmel, Frontscheibe, Saeulen, Spiegel, Armaturen, Lenkrad */
+const dachweg=()=>{x.beginPath();x.moveTo(-2,-2);x.lineTo(W+2,-2);x.lineTo(W+2,H*.43);x.quadraticCurveTo(W*.95,H*.535,W*.865,H*.555);x.quadraticCurveTo(W*.5,H*.485,W*.135,H*.555);x.quadraticCurveTo(W*.05,H*.535,-2,H*.43);x.closePath()};
+const LI=[];for(let i=0;i<46;i++)LI.push([rnd(),rnd(),rnd(),rnd()]);
+const raum=()=>{const k=C[fa][0],v=(a,b,...c)=>{const g=x.createLinearGradient(0,a*H,0,b*H);c.forEach((f,i)=>g.addColorStop(i/(c.length-1),f));return g};
+ x.fillStyle='#0a0713';x.fillRect(0,0,W,H);
+ /* Seitenfenster */
+ for(const m of[0,1]){x.save();if(m){x.translate(W,0);x.scale(-1,1)}x.beginPath();x.moveTo(-2,H*.515);x.quadraticCurveTo(W*.045,H*.60,W*.072,H*.635);x.lineTo(W*.012,H*.86);x.lineTo(-2,H*.86);x.closePath();x.fillStyle=v(.5,.86,'#1b1c44','#51307a','#b0467c');x.fill();x.restore()}
+ /* Frontscheibe mit Nachtstrasse */
+ x.save();x.beginPath();x.moveTo(W*.150,H*.585);x.quadraticCurveTo(W*.5,H*.515,W*.850,H*.585);x.quadraticCurveTo(W*.915,H*.70,W*.955,H*.87);x.lineTo(W*.045,H*.87);x.quadraticCurveTo(W*.085,H*.70,W*.150,H*.585);x.closePath();x.clip();
+ x.fillStyle=v(.53,.765,'#15163b','#3d2a78','#a83f8e','#ff9a5c');x.fillRect(0,0,W,H*.765);x.fillStyle=v(.765,.87,'#2a1b3d','#120c20');x.fillRect(0,H*.765,W,H);
+ x.fillStyle='#1d1433';x.beginPath();x.moveTo(0,H*.77);LI.slice(0,24).forEach((l,i)=>{const X=i/23*W,y=H*(.765-.012-l[0]*.038*(.35+Math.abs(i/11.5-1)));x.lineTo(X,y);x.lineTo(X+W/23,y)});x.lineTo(W,H*.77);x.fill();
+ x.fillStyle='#3a2a52';x.beginPath();x.moveTo(W*.492,H*.765);x.lineTo(W*.508,H*.765);x.lineTo(W*.74,H*.88);x.lineTo(W*.20,H*.88);x.fill();
+ x.fillStyle='#ffe9c9';for(let i=0;i<5;i++){const a=.772+i*i*.0052,b=a+.006+i*.0035,q=.4988-(a-.765)*.30;x.beginPath();x.moveTo(W*(q-.0012-i*.0008),H*a);x.lineTo(W*(q+.0012+i*.0008),H*a);x.lineTo(W*(q-.003+.0016+i*.001),H*b);x.lineTo(W*(q-.003-.0016-i*.001),H*b);x.fill()}
+ LI.forEach((l,i)=>{const X=W*l[0],Y=H*(.728+l[1]*.05),q=(2+l[2]*6.5)*Math.min(1,W/700+.25);if(Math.abs(X/W-.5)<.03)return;x.fillStyle=['rgba(255,196,120,.50)','rgba(255,110,130,.42)','rgba(170,150,255,.42)'][i%3];x.beginPath();x.arc(X,Y,q,0,7);x.fill()});
+ x.strokeStyle='#ffffff12';x.lineWidth=W*.03;x.beginPath();x.moveTo(W*.70,H*.52);x.lineTo(W*.60,H*.88);x.stroke();x.restore();
+ /* Innenkanten der A-Saeulen */
+ x.lineWidth=1.600;x.strokeStyle=`rgba(${k},.30)`;x.beginPath();x.moveTo(W*.045,H*.87);x.quadraticCurveTo(W*.085,H*.70,W*.150,H*.585);x.quadraticCurveTo(W*.5,H*.515,W*.850,H*.585);x.quadraticCurveTo(W*.915,H*.70,W*.955,H*.87);x.stroke();
+ /* Armaturenbrett */
+ x.beginPath();x.moveTo(-2,H*.875);x.bezierCurveTo(W*.10,H*.838,W*.16,H*.800,W*.29,H*.800);x.bezierCurveTo(W*.41,H*.800,W*.42,H*.838,W*.52,H*.840);x.lineTo(W*.88,H*.845);x.quadraticCurveTo(W*.96,H*.85,W+2,H*.875);x.lineTo(W+2,H+2);x.lineTo(-2,H+2);x.closePath();x.fillStyle=v(.80,1,'#231a36','#0d0917','#07050d');x.fill();x.strokeStyle=`rgba(${k},.34)`;x.lineWidth=1.500;x.stroke();
+ /* Bildschirm und Duesen */
+ const bw=Math.min(W*.20,180),bh=Math.min(H*.088,50),bx=W*.5+W*.015,by=H*.868;x.beginPath();x.roundRect(bx,by,bw,bh,7);x.fillStyle='#17102a';x.fill();x.strokeStyle='#ffffff26';x.lineWidth=1.200;x.stroke();
+ const gg=x.createLinearGradient(bx,0,bx+bw,0);gg.addColorStop(0,'#4a1fc4');gg.addColorStop(.55,'#cf1f8d');gg.addColorStop(1,'#ff7a1a');x.strokeStyle=gg;x.lineWidth=2.400;x.lineJoin='round';x.beginPath();[[.10,.72],[.28,.72],[.42,.34],[.60,.34],[.72,.60],[.90,.28]].forEach((p,i)=>x[i?'lineTo':'moveTo'](bx+bw*p[0],by+bh*p[1]));x.stroke();
+ for(const q of[.800,.885]){x.beginPath();x.roundRect(W*q,H*.885,W*.065,H*.032,6);x.fillStyle='#05030a';x.fill();x.strokeStyle='#ffffff1c';x.lineWidth=1;x.stroke()}
+ /* Instrumente hinter dem Lenkrad */
+ const R=Math.min(W*.235,H*.33),cx=W*.285,cy=H*.80+R*.86;for(const q of[-.42,.42]){x.beginPath();x.arc(cx+q*R,H*.888,R*.215,2.5,6.92);x.strokeStyle=`rgba(${k},.75)`;x.lineWidth=2;x.stroke();x.beginPath();x.moveTo(cx+q*R,H*.888);x.lineTo(cx+q*R+R*.13*(q<0?-1:.6),H*.888-R*.11);x.strokeStyle='#ff7a1a';x.stroke()}
+ /* Lenkrad */
+ const dick=Math.max(11,R*.125);x.lineCap='round';x.strokeStyle='#05030a';x.lineWidth=dick+5;x.beginPath();x.arc(cx,cy,R,0,7);x.stroke();const lg=x.createLinearGradient(0,cy-R-dick,0,cy);lg.addColorStop(0,'#5a4a78');lg.addColorStop(.35,'#2a2040');lg.addColorStop(1,'#120c1e');x.strokeStyle=lg;x.lineWidth=dick;x.beginPath();x.arc(cx,cy,R,0,7);x.stroke();
+ x.strokeStyle=`rgba(${k},.55)`;x.lineWidth=1.700;x.beginPath();x.arc(cx,cy,R+dick*.30,3.75,5.67);x.stroke();
+ x.fillStyle='#1a1229';x.beginPath();x.moveTo(cx-R*.93,cy-R*.10);x.quadraticCurveTo(cx-R*.45,cy-R*.20,cx-R*.30,cy-R*.34);x.quadraticCurveTo(cx,cy-R*.48,cx+R*.30,cy-R*.34);x.quadraticCurveTo(cx+R*.45,cy-R*.20,cx+R*.93,cy-R*.10);x.lineTo(cx+R*.93,cy+R*.12);x.lineTo(cx-R*.93,cy+R*.12);x.closePath();x.fill();x.strokeStyle='#ffffff24';x.lineWidth=1.200;x.stroke();
+ /* Spiegel */
+ const mw=Math.min(W*.19,160),mh=mw*.27,my=H*.578;x.strokeStyle='#05030a';x.lineWidth=9;x.beginPath();x.moveTo(W*.5,H*.515);x.lineTo(W*.5,my+4);x.stroke();x.beginPath();x.roundRect(W*.5-mw/2,my,mw,mh,mh*.42);x.fillStyle='#05030a';x.fill();x.beginPath();x.roundRect(W*.5-mw/2+4,my+4,mw-8,mh-8,mh*.32);const mg=x.createLinearGradient(W*.5-mw/2,0,W*.5+mw/2,0);mg.addColorStop(0,'#2b2350');mg.addColorStop(.5,'#8d4a8f');mg.addColorStop(1,'#3a2a66');x.fillStyle=mg;x.fill();x.strokeStyle='#ffffff30';x.lineWidth=1;x.stroke()};
+const malen=()=>{const d=Math.min(devicePixelRatio||1,2);x.setTransform(d,0,0,d,0,0);raum();x.save();dachweg();x.clip();
+ const g=x.createRadialGradient(W*.5,-H*.15,H*.05,W*.5,H*.05,W*.7);g.addColorStop(0,'#322848');g.addColorStop(.55,'#1b1430');g.addColorStop(1,'#0e0919');x.fillStyle=g;x.fillRect(0,0,W,H*.6);
+ x.fillStyle='#ffffff08';for(let j=0;j<H*.58;j+=7)for(let i=(j/7%2)*3.5;i<W;i+=7)x.fillRect(i,j,1.200,1.200);
+ for(let i=0;i<n;i++){const[a,b,r0,l,m]=A[i],t=Math.max(0,b),Y=H*.565*Math.pow(t,.82),r=r0*(1.12-.42*Y/(H*.565)),X=W*(.5+(a-.5)*(1.16-.22*Y/(H*.565))),k=C[fa][m>.72?1:0];if(r0>.95){const q=x.createRadialGradient(X,Y,0,X,Y,r*6);q.addColorStop(0,`rgba(${k},${l*.5})`);q.addColorStop(1,`rgba(${k},0)`);x.fillStyle=q;x.fillRect(X-r*6,Y-r*6,r*12,r*12)}x.fillStyle=`rgba(${k},${l})`;x.beginPath();x.arc(X,Y,r,0,7);x.fill()}
+ if(sn){const t=sn.t,L=Math.min(W*.34,300),px=sn.x+sn.dx*t,py=sn.y+sn.dy*t,h=Math.hypot(sn.dx,sn.dy),al=Math.sin(Math.min(1,t)*Math.PI),ex=px-sn.dx/h*L*Math.min(1,t*2),ey=py-sn.dy/h*L*Math.min(1,t*2);const q=x.createLinearGradient(px,py,ex,ey);q.addColorStop(0,`rgba(${C[fa][0]},${al})`);q.addColorStop(1,`rgba(${C[fa][0]},0)`);x.strokeStyle=q;x.lineWidth=2.200;x.lineCap='round';x.beginPath();x.moveTo(px,py);x.lineTo(ex,ey);x.stroke()}
+ x.restore();
+ /* Dachkante mit feinem Lichtschein, Leseleuchte */
+ dachweg();x.strokeStyle='#05030a';x.lineWidth=7;x.stroke();x.strokeStyle=`rgba(${C[fa][0]},.22)`;x.lineWidth=1.300;x.stroke();
+ const lw=Math.min(W*.15,120);x.beginPath();x.roundRect(W*.5-lw/2,H*.462,lw,H*.052,9);x.fillStyle='#120c1e';x.fill();x.strokeStyle='#ffffff24';x.lineWidth=1.200;x.stroke();for(const q of[-.24,.24]){x.beginPath();x.arc(W*.5+q*lw,H*.488,Math.min(6,H*.012),0,7);x.fillStyle='#ffe4b8';x.fill()}};
+const tick=t=>{sn.t+=Math.min(.04,(t-v0)/1000||.016)*1.15;v0=t;if(sn.t>=1)sn=null;malen();lauf=sn?requestAnimationFrame(tick):0};
+const schuss=(a,b)=>{if(ruhig)return;sn={x:a,y:b,dx:(a>W/2?-1:1)*W*.46,dy:H*.24,t:0};if(!lauf){v0=performance.now();lauf=requestAnimationFrame(tick)}};
+c.addEventListener('click',e=>{const r=c.getBoundingClientRect();schuss(e.clientX-r.left,e.clientY-r.top)});
+const setz=v=>{n=Math.round(Math.max(100,Math.min(900,v))/20)*20;const p=(n-100)/8;zu.style.setProperty('--p',p+'%');zu.setAttribute('aria-valuenow',n);$('#sn').textContent=n;malen()};
+let z=false;const ort=e=>{const r=zu.getBoundingClientRect();setz(100+(e.clientX-r.left)/r.width*800)};zu.addEventListener('pointerdown',e=>{z=true;try{zu.setPointerCapture(e.pointerId)}catch{}ort(e)});zu.addEventListener('pointermove',e=>z&&ort(e));for(const k of['pointerup','pointercancel'])zu.addEventListener(k,()=>z=false);zu.addEventListener('keydown',e=>{const d={ArrowLeft:-40,ArrowRight:40}[e.key];if(d){e.preventDefault();setz(n+d)}});
+$$('[data-s]').forEach(b=>b.onclick=()=>{$$('[data-s]').forEach(y=>y.setAttribute('aria-pressed',y==b));fa=+b.dataset.s;malen();schuss(W*.25,H*.12)});
+new ResizeObserver(()=>{const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;c.width=W*d;c.height=H*d;setz(n)}).observe(c);
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){schuss(W*.22,H*.10);o.disconnect()}},{threshold:.6}).observe(c);
+})();
+})();
+</script>
+<script>
+(()=>{const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const g=$('#gross'),b=$$('#hg button');let i=0;const z=n=>{i=(n+b.length)%b.length;const e=$('em',b[i]).textContent;$('img',g).src=$('img',b[i]).getAttribute('src');$('img',g).alt=e;$('p',g).textContent=e};
+b.forEach((x,n)=>x.onclick=()=>{z(n);g.showModal()});$$('.pf',g).forEach(x=>x.onclick=()=>z(i+ +x.dataset.d));g.addEventListener('keydown',e=>{if(e.key=='ArrowRight')z(i+1);if(e.key=='ArrowLeft')z(i-1)});{const gi=$('img',g);let sx=null;gi.draggable=false;gi.style.touchAction='pan-y';gi.addEventListener('pointerdown',e=>{sx=e.clientX;try{gi.setPointerCapture(e.pointerId)}catch{}});gi.addEventListener('pointerup',e=>{if(sx!=null&&Math.abs(e.clientX-sx)>40)z(i+(e.clientX<sx?1:-1));sx=null});gi.addEventListener('pointercancel',()=>sx=null)}
+$$('[data-auf]').forEach(x=>x.onclick=()=>$('#'+x.dataset.auf).showModal());$$('dialog').forEach(x=>x.addEventListener('click',e=>{if(e.target==x||e.target.closest('.zu,.blatt .kn,.mn a'))x.close()}));
+})();
+</script>
+<script id="ideen-auto-js">
+/* Die Folie aus dem ersten Bild bezieht auch die Seite und die Karten */
+(()=>{const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],W=document.documentElement,ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const F=window.__F;/* Kartenfolie und Rollenfarben zu den Folien aus dem ersten Bild */
+const N=[['linear-gradient(100deg,#b9d4e1,#8db2c5)','#86aabd','#bcd5e1','#759aae'],['linear-gradient(100deg,#1d1d20,#3b3c42)','#2c2d31','#54555b','#1d1d20'],['linear-gradient(100deg,#7c0b13,#b3141f)','#9c101a','#cf3a43','#7c0b13'],['linear-gradient(100deg,#4f5458,#6c7175)','#6d7276','#989da0','#565b5f'],['linear-gradient(100deg,#3b2f6d,#743a74 58%,#ad6148)','#4a3a86','#8a4480','#c98468'],['linear-gradient(100deg,#50513b,#77785d)','#7b7c61','#a3a485','#5f6048']];
+const T=F.map((f,i)=>[f[6],N[i][0],f[5],N[i].slice(1)]);
+const gr=$('.grund'),wa=$('.walze'),pr=$('.proben'),na=$('.traegt b');let unten=$('.lage'),lauf=null,akt=0;
+const ton=(e,t)=>t[0].forEach((c,i)=>e.style.setProperty('--s'+(i+1),c));
+const setz=i=>{if(i==akt)return;akt=i;const t=T[i];
+ [...pr.children].forEach((b,j)=>b.setAttribute('aria-pressed',i==j));na.textContent=F[i][0];
+ t[3].forEach((c,j)=>W.style.setProperty('--r'+(j+1),c));W.style.setProperty('--k',t[1]);
+ if(lauf)lauf();
+ const neu=unten.cloneNode(true);ton(neu,t);unten.after(neu);
+ const fertig=()=>{if(!lauf)return;lauf=null;a.cancel();b.cancel();wa.style.display='none';alt.remove()},alt=unten;unten=neu;
+ const o={duration:ruhig?1:1500,easing:'cubic-bezier(.4,.05,.35,1)',fill:'both'},w=gr.clientWidth;wa.style.display='block';
+ const a=neu.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)'}],o),b=wa.animate([{transform:'translateX(0)'},{transform:`translateX(${w}px)`}],o);
+ lauf=fertig;b.onfinish=()=>lauf==fertig&&fertig()};
+F.forEach((f,i)=>{const p=document.createElement('button');p.innerHTML='<i></i>';p.firstChild.style.setProperty('--f',f[3]);p.setAttribute('aria-label',f[0]);p.title=f[0];p.setAttribute('aria-pressed',i==0);p.onclick=()=>window.__waehle(i);pr.append(p)});window.__seite=setz;
+/* Schimmer wandert mit dem Blickwinkel, also mit dem Scrollen */
+let bild=0;const P=1600/Math.cos(12*Math.PI/180),sch=()=>{bild=0;const y=(scrollY*.45)%P;$$('.schimmer').forEach(s=>s.style.transform=`translate3d(0,${y}px,0)`)};
+if(!ruhig)addEventListener('scroll',()=>{bild||(bild=requestAnimationFrame(sch))},{passive:true});
+/* Karten */
+let z=7;const r=()=>(z=z*16807%2147483647)/2147483647;W.style.setProperty('--sterne',Array.from({length:54},(_,i)=>{const g=.6+r()*r()*1.5,X=i%4?66+r()*33:r()*66,Y=i%4?r()*100:(i%8?r()*13:88+r()*11);return`radial-gradient(circle at ${X.toFixed(1)}% ${Y.toFixed(1)}%,rgba(255,255,255,${(.45+r()*.5).toFixed(2)}) 0 ${g.toFixed(1)}px,#0000 ${(g+.7).toFixed(1)}px)`}).join(','));
+const K=$$('.lk li'),art=['voll','teil','glas','klar','nacht','schrift'];
+K.forEach((l,i)=>{l.classList.add(art[i]);const n=document.createElement('div');n.className='neu';n.setAttribute('aria-hidden','true');n.append(...[...l.children].filter(e=>e.tagName!='I').map(e=>e.cloneNode(true)));const w=document.createElement('div');w.className='rolle';l.append(n,w);
+ l.addEventListener('pointerenter',e=>e.pointerType=='mouse'&&l.classList.add('an'));l.addEventListener('pointerleave',e=>e.pointerType=='mouse'&&l.classList.remove('an'));
+ let touch=false;l.addEventListener('pointerdown',e=>touch=e.pointerType!='mouse');l.addEventListener('click',()=>touch&&l.classList.toggle('an'))});
+const naht=()=>{const l=K[1],b=l.querySelector('b');l.style.setProperty('--naht',b.offsetTop+b.offsetHeight+5+'px')};new ResizeObserver(naht).observe(K[1]);document.fonts?.ready.then(naht);
+/* Ohne Maus: die Karte in der Bildmitte zieht sich selbst an */
+if(matchMedia('(hover:none)').matches){const io=new IntersectionObserver(E=>E.forEach(e=>e.target.classList.toggle('an',e.isIntersecting)),{rootMargin:'-46% 0px -46% 0px'});K.forEach(l=>io.observe(l))}
+})();
+</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
+<script defer src="/shared/umami-events.js"></script>
+</body></html>
