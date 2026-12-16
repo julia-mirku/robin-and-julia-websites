@@ -477,6 +477,9 @@ footer{background:transparent}
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
 <style id="julia-16-12">html body .car-track{overflow-y:hidden;overscroll-behavior-x:contain}.farbe16{position:absolute;left:0;top:0;width:100%;height:auto;display:block}</style>
+<style id="julia-16-12-c">.satz{display:block}
+@media (min-width:1001px) and (max-width:1279px){html body .mg4{--w:350px}}
+@media (max-width:900px){.car-track{align-items:stretch}.slide{display:flex;flex-direction:column}.slide cite{margin-top:auto}}</style>
 </head>
 <body>
 
@@ -526,7 +529,7 @@ footer{background:transparent}
   <div class="wrap">
     <div class="head rv">
       <h2>Hände <em>&amp;</em> Füsse</h2>
-      <p>Nagel- und Fusspflege bei Mimi, vom klassischen Lack bis zur Verlängerung mit Gel oder Acryl. Termine telefonisch oder per&nbsp;WhatsApp.</p>
+      <p>Nagel- und Fusspflege bei Mimi, vom klassischen Lack bis zur Verlängerung mit Gel oder Acryl. <span class="satz">Termine telefonisch oder&nbsp;per&nbsp;WhatsApp.</span></p>
     </div>
     <div class="svc-grid">
       <div class="col rv">
@@ -565,7 +568,7 @@ footer{background:transparent}
 
   <div class="wrap head rv">
     <h2>Von <em>Nude</em> bis Violett</h2>
-    <p>Ein Farbfächer aus echten Arbeiten von Mimi. Antippen öffnet den&nbsp;Streifen.</p>
+    <p>Ein Farbfächer aus echten Arbeiten&nbsp;von&nbsp;Mimi. <span class="satz">Antippen öffnet den&nbsp;Streifen.</span></p>
   </div>
   <div class="wrap"><div class="faecher rv" id="faecher"></div></div>
 </section>
@@ -771,19 +774,19 @@ const REV=[
  ['Mimi macht sehr schöne Nägel, Sie ist Freundlich und geht auf die Wünsche ein, ich kann sie nur weiterempfehlen.','Katrin Hiller'],
  ['Ich bin super zufrieden, ich war das erste mal bei ihr da meine alten nägel eine Katastrophe waren, sie hat meine nägel Gerettet.','Denise Lemke']
 ];
-const carTrack=$('#carTrack'),carDots=$('#carDots');
+const mqCar=matchMedia('(max-width:900px)'),carTrack=$('#carTrack'),carDots=$('#carDots');
 REV.forEach(([q,c],i)=>{
   const d=document.createElement('figure');d.className='slide';d.setAttribute('aria-label','Bewertung '+(i+1)+' von '+REV.length);
   d.innerHTML='<div class="st">★★★★★</div><blockquote>«'+q.replace(/ (\S+)$/,'\u00a0$1')+'»</blockquote><cite><b>'+c+'</b> · Google-Bewertung</cite>';carTrack.appendChild(d);
   const b=document.createElement('button');b.type='button';b.className='car-dot'+(i?'':' on');b.setAttribute('aria-label','Bewertung '+(i+1));b.addEventListener('click',()=>goSlide(i));carDots.appendChild(b);
 });
-function fitCar(i){const s=carTrack.children[i];if(s){carTrack.style.height=(s.offsetHeight+24)+'px';$('#car').style.setProperty('--pf',(6+[...carTrack.children].map(x=>x.offsetHeight).sort((a,b)=>a-b)[carTrack.children.length>>1]/2)+'px')}}
+function fitCar(i){const s=carTrack.children[i];if(s){carTrack.style.height=mqCar.matches?'auto':(s.offsetHeight+24)+'px';$('#car').style.setProperty('--pf',(6+[...carTrack.children].map(x=>x.offsetHeight).sort((a,b)=>a-b)[carTrack.children.length>>1]/2)+'px')}}
 function goSlide(i){const n=REV.length;const wrap=i<0||i>=n;i=(i+n)%n;fitCar(i);const left=carTrack.children[i].offsetLeft-carTrack.children[0].offsetLeft;if(wrap){carTrack.animate([{opacity:1},{opacity:.0}],{duration:180}).onfinish=()=>{carTrack.style.scrollBehavior='auto';carTrack.scrollLeft=left;carTrack.style.scrollBehavior='';carTrack.animate([{opacity:0},{opacity:1}],{duration:260})};return}carTrack.scrollTo({left,behavior:'smooth'})}
 function curSlide(){return Math.round(carTrack.scrollLeft/Math.max(1,carTrack.children[0].getBoundingClientRect().width+20))}
 let carRaf=0;carTrack.addEventListener('scroll',()=>{if(carRaf)return;carRaf=requestAnimationFrame(()=>{carRaf=0;const k=curSlide();$$('.car-dot').forEach((d,j)=>d.classList.toggle('on',j===k));$('#carCount').textContent=(k+1)+' / '+REV.length})},{passive:true});
 let carFit=0;carTrack.addEventListener('scroll',()=>{clearTimeout(carFit);carFit=setTimeout(()=>fitCar(curSlide()),140)},{passive:true});
 addEventListener('resize',()=>fitCar(curSlide()));fitCar(0);if(document.fonts)document.fonts.ready.then(()=>fitCar(curSlide()));
-const carCnt=$('#carCount'),carHome=carCnt.parentNode,carHomeNext=carCnt.nextElementSibling,mqCar=matchMedia('(max-width:900px)');
+const carCnt=$('#carCount'),carHome=carCnt.parentNode,carHomeNext=carCnt.nextElementSibling;
 const carNav=$('.car-nav');function placeCount(){const c=$('#car');c.appendChild(carCnt);if(mqCar.matches)carHome.appendChild(carNav);else c.insertBefore(carNav,c.firstChild)}
 placeCount();mqCar.addEventListener('change',()=>{placeCount();fitCar(curSlide())});
 $('#carPrev').addEventListener('click',()=>goSlide(curSlide()-1));
