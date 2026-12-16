@@ -969,7 +969,7 @@ html body .visit{background:linear-gradient(rgba(var(--w),.22),rgba(var(--w),.72
 html body footer.foot{background:rgba(var(--w),.84)!important}
 /* Nachtrag: das Tuch bleibt auf dem Bordeaux sichtbar */
 html body .cuts,html body .warten,html body .voices,html body .gx-team,html body .visit,html body footer.foot{position:relative;isolation:isolate}
-html body .cuts::after,html body .warten::after,html body .voices::after,html body .gx-team::after,html body .visit::after,html body footer.foot::after{content:"";display:block;position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(img/tuch_relief_v1.webp) 50% 0/640px 640px}
+html body .cuts::after,html body .warten::after,html body .voices::after,html body .gx-team::after,html body .visit::after,html body footer.foot::after{content:"";display:block;position:absolute;inset:0;z-index:-1;pointer-events:none;background:none}
 html body .warten::after{-webkit-mask-image:linear-gradient(#000,rgba(0,0,0,.45));mask-image:linear-gradient(#000,rgba(0,0,0,.45))}
 html body .voices::after{opacity:.45}html body .gx-team::after{-webkit-mask-image:linear-gradient(rgba(0,0,0,.45),#000);mask-image:linear-gradient(rgba(0,0,0,.45),#000)}
 /* Billard wie am 14.12: keine Linie unter den Namen der Kugeln */
@@ -1292,7 +1292,7 @@ html body .voices::before{background:radial-gradient(60% 60% at 85% 0%,var(--gol
 @media(max-width:899px){.row{row-gap:22px}}
 @media(min-width:900px) and (max-width:1120px){.ph .tag{font-size:11.5px;margin:-21px 0 0;padding:0}}
 @media(max-width:599px){.tag{margin:-21px 8px 0;font-size:13px}.bon{padding:20px 22px 22px}.score-card{padding:20px 24px}}
-html body{background-color:#202925;background-image:url(img/tuch.webp)}html body .hero-bg{background:transparent!important}
+html body{background-color:#202925}html body .hero-bg{background:transparent!important}
 .gx-people.drei li{padding-top:0;border-radius:12px}
 .gx-people.drei .mono{position:relative;left:0;top:0;z-index:1;width:74px;height:74px;margin:14px 0 44px;font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:21px;font-weight:800;line-height:1;color:#171B19;border:0;
  background:radial-gradient(circle at 33% 27%,rgba(255,255,255,.9) 0 5%,rgba(255,255,255,.28) 14%,transparent 34%),radial-gradient(circle at 60% 74%,rgba(0,0,0,.42),transparent 60%),var(--c);box-shadow:0 14px 16px -8px rgba(0,0,0,.65),inset 0 -6px 12px rgba(0,0,0,.35)}
@@ -1356,12 +1356,12 @@ main section h2:hover::after{transform:none}
 </style>
 <div class="tuchbahn" aria-hidden="true"></div>
 <style id="tuch-16-12">
-/* Ein Tuch fuer die ganze Seite: gruen liegt unten, bordeaux als eigene Bahn darueber, weich ein- und ausgeblendet */
-html body{background-image:url(img/tuch_gruen_v2.webp);background-size:640px 640px;position:relative}
+/* Faktur 1 (Putz) fuer die ganze Seite: gruen liegt unten, bordeaux als eigene Bahn darueber, weich ein- und ausgeblendet */
+html body{background-image:url(img/bg_putz_eleganz_gruen.webp);background-position:50% 0;background-size:640px 640px;position:relative}
 html body .hero::before{background:none!important}
 html body .cuts,html body .warten,html body .voices,html body .gx-team,html body .visit,html body footer.foot{background:transparent!important}
 html body .cuts::after,html body .warten::after,html body .voices::after,html body .gx-team::after,html body .visit::after,html body footer.foot::after{content:none!important}
-.tuchbahn{position:absolute;left:0;right:0;top:0;bottom:0;z-index:-3;pointer-events:none;background:url(img/tuch_bordeaux_v2.webp) 50% 0/640px 640px;-webkit-mask-image:var(--m,linear-gradient(transparent,transparent));mask-image:var(--m,linear-gradient(transparent,transparent))}
+.tuchbahn{position:absolute;left:0;right:0;top:0;bottom:0;z-index:-3;pointer-events:none;background:url(img/bg_putz_eleganz_bordeaux.webp) 50% 0/640px 640px;-webkit-mask-image:var(--m,linear-gradient(transparent,transparent));mask-image:var(--m,linear-gradient(transparent,transparent))}
 </style>
 <script id="tuch-js">
 (function(){var d=document.querySelector('.tuchbahn');if(!d)return;function q(s){return document.querySelector(s)}
