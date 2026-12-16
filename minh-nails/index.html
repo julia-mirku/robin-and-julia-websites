@@ -506,7 +506,8 @@ html body .lb{z-index:600}
 /* groessere Trefferflaeche, gleiches Bild */
 .car-dot,.pk{position:relative}.car-dot::after{content:"";position:absolute;inset:-14px -3.5px}.pk::after{content:"";position:absolute;inset:-5px}</style>
 <style id="julia-16-12-f">.lb:not(.open){visibility:hidden}html body .lb{transition:opacity .35s,visibility .35s}html body .lb.open{transition:opacity .35s,visibility 0s}
-.slide{scroll-snap-stop:always}</style>
+.slide{scroll-snap-stop:always}
+@media (max-width:900px){.ks-form{position:relative;min-height:124px}html body .ks-mini{position:absolute;right:4px;top:4px;bottom:auto;width:92px;z-index:2}}</style>
 </head>
 <body>
 
@@ -623,9 +624,9 @@ html body .lb{z-index:600}
         <div class="ks-ctrl"><h3>Farbe<span class="ks-hint" id="ksHint"></span></h3><div class="ks-seg" id="ksFin">
           <button type="button" data-v="nude" class="on">Nude</button><button type="button" data-v="milky">Milky</button><button type="button" data-v="french">French</button><button type="button" data-v="ombre">Ombré</button><button type="button" data-v="cat">Cat Eye</button><button type="button" data-v="chrome">Chrome</button>
         </div></div>
-        <div class="ks-ctrl"><h3>Form</h3><div class="ks-seg" id="ksForm">
+        <div class="ks-ctrl ks-form"><h3>Form</h3><div class="ks-seg" id="ksForm">
           <button type="button" data-v="mandel" class="on">Mandel</button><button type="button" data-v="eckig">Eckig</button>
-        </div></div>
+        </div><div class="ks-mini" id="ksMini" aria-hidden="true"><img id="ksMiniImg" src="img/set_02.webp" alt="" loading="lazy"></div></div>
         <div class="ks-res">
           <div><span class="kicker">Ihre Wahl</span><b id="ksRes">Medium · Nude · Mandel</b></div>
           <a class="btn btn-wa" id="ksWa" href="https://wa.me/41764154339" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2m0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2"/></svg>Per WhatsApp senden</a>
@@ -634,7 +635,6 @@ html body .lb{z-index:600}
     </div>
   </div>
 </section>
-<div class="ks-mini" id="ksMini" aria-hidden="true"><img id="ksMiniImg" src="img/set_02.webp" alt=""></div>
 
 
 
@@ -718,6 +718,10 @@ COLORS.forEach(c=>{
   b.innerHTML='<img src="img/w/'+c.k+'.jpg" alt="" width="160" height="200">';
   b.addEventListener('click',()=>choose(c.k));sws.appendChild(b);
 });
+const geladen=new Set(['h1']);
+function holFoto(c){if(geladen.has(c.img))return;geladen.add(c.img);const im=new Image();im.onerror=()=>geladen.delete(c.img);im.src='img/h/'+c.img+'.jpg'}
+function nahLaden(){const i=COLORS.indexOf(cur),n=COLORS.length;[1,n-1].forEach(d=>holFoto(COLORS[(i+d)%n]))}
+['pointerover','pointerdown','focusin'].forEach(a=>$('#farbe').addEventListener(a,e=>{const b=e.target.closest('.sw');if(b)holFoto(COLORS.find(c=>c.k===b.dataset.k));if(e.target.closest('#sws,#pkPrev,#pkNext,#stage')&&(a==='pointerdown'||e.pointerType!=='touch'))setTimeout(()=>COLORS.forEach(holFoto),120)}));
 const sA=$('#sA'),sB=$('#sB');let sTop=sA,fading=false,want=null;
 sA.classList.add('is-front');
 function setStage(c){
@@ -740,7 +744,7 @@ function choose(k){
   const c=COLORS.find(x=>x.k===k);if(!c||c===cur)return;cur=c;picked=true;
   $$('.sw').forEach(t=>{const on=t.dataset.k===k;t.classList.toggle('on',on);t.setAttribute('aria-checked',on)});
   $('#pickName').textContent=c.n;$('#capSw').src='img/w/'+c.k+'.jpg';
-  setStage(c);renderMsg();moveMark();
+  setStage(c);nahLaden();renderMsg();moveMark();
   const sw=$$('.sw')[COLORS.indexOf(c)];if(sw&&sws.scrollWidth>sws.clientWidth)sw.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
 }
 function moveMark(){$('#farbe').style.setProperty('--glow',cur.hex)}
@@ -858,7 +862,7 @@ async function intro(){
   await wait(520+COLORS.length*50+650);
   $$('.sw').forEach(t=>{t.getAnimations().forEach(a=>a.cancel());t.style.opacity='1';t.style.transform='none'});
   $('#farbe').classList.add('ready');topEl.classList.add('ready');document.querySelector('footer').classList.add('ready');
-  COLORS.forEach(c=>{const im=new Image();im.src='img/h/'+c.img+'.jpg'});
+  nahLaden();
 }
 let started=false;const go=()=>{if(started)return;started=true;reveal();intro()};
 if(sA.complete)go();else{sA.onload=go;setTimeout(go,3000)}
@@ -912,12 +916,9 @@ function update(){
 }
 /* kleine Vorschau am Telefon, wenn das grosse Bild aus dem Blick ist (wie Aura) */
 let stageVis=true,sideVis=false;
-function miniFree(){const H=innerHeight,W=innerWidth,top=H-14-120,left=W-14-100;
-  if($('#set').getBoundingClientRect().bottom<H)return false;
-  const rs=$$('#set .ks-seg button,#ksWa').map(e=>e.getBoundingClientRect());const g=document.createRange();$$('#set .ks-ctrl h3,.ks-res .kicker,#ksRes').forEach(e=>{g.selectNodeContents(e);rs.push(...g.getClientRects())});return !rs.some(r=>r.bottom>top&&r.top<H&&r.right>left)}
 const nailsOut=()=>{const r=$('#ksStage .ks-frame').getBoundingClientRect();return r.top+r.height*.4<110||r.top>innerHeight-60};
-const upMini=()=>$('#ksMini').classList.toggle('show',sideVis&&(!stageVis||nailsOut())&&live()&&miniFree());
-addEventListener('scroll',upMini,{passive:true});
+const upMini=()=>$('#ksMini').classList.toggle('show',sideVis&&(!stageVis||nailsOut()));
+addEventListener('scroll',upMini,{passive:true});['transitionend','animationend'].forEach(a=>grid.addEventListener(a,e=>{if(e.target.closest('.rv')===e.target)upMini()}));
 new IntersectionObserver(es=>es.forEach(e=>{stageVis=e.isIntersecting;upMini()}),{threshold:.15}).observe($('#ksStage .ks-frame'));
 new IntersectionObserver(es=>es.forEach(e=>{sideVis=e.isIntersecting;upMini()}),{threshold:0}).observe($('#ksGrid .ks-side'));
 /* Bilder vorladen, sobald der Block naht */
