@@ -787,6 +787,13 @@ html.neu .mbild .mb.on{opacity:1;visibility:visible;position:relative;transition
 .mb.in .ill .st{animation:illdraw .7s ease-out 1.25s forwards,illshow .15s linear 1.25s forwards}
 .mb.settled .ill .ln,.mb.settled .ill .st{animation:none;stroke-dasharray:none;stroke-dashoffset:0}
 .mb.settled .ill .fl,.mb.settled .ill .dt,.mb.settled .ill .st{animation:none;opacity:1}
+/* Foto bei der Adresse: feste Hoehe auch nach dem Drehen (Safari) */
+@media (max-width:820px){.kwrap{display:block}.karte{aspect-ratio:auto;height:0;min-height:0;box-sizing:content-box;width:calc(100% - 6px)!important;padding:0 0 calc(66.5% - 6px)}}
+/* Filter der Stimmen: eigene Zeile, Titel bleibt ganz */
+.tbar .gloss{flex:none}.tdots i[hidden]{display:none}
+@media (max-width:620px){.tbar{flex-wrap:wrap;row-gap:0}.tbar .tfilter{flex:1 0 100%;margin-top:4px}.tbar .tfilter button{display:block;margin:4px 0 0}}
+/* offenes Fenster: Seite dahinter bleibt stehen */
+html:has(dialog[open]){overflow:hidden;scrollbar-gutter:stable}dialog{overscroll-behavior:contain}
 /* 901-1180: Zeilen enden vor dem Bild statt darunter */
 @media (min-width:901px) and (max-width:1180px){.cols.one{max-width:min(760px,calc(100% - 292px))}}
 @media (max-width:344px){.bau .bcall{gap:7px;padding-left:12px;padding-right:12px;font-size:15px;white-space:nowrap}}
@@ -1255,17 +1262,17 @@ Es schmeckt sehr lecker und man fühlt sich einfach wohl hier. […]</blockquote
       var max=tr.scrollWidth-tr.clientWidth,x=tr.scrollLeft,f=tr.clientWidth/tr.scrollWidth;
       if(pv){pv.disabled=x<4; nx.disabled=x>max-4;}
       if(nav) nav.classList.toggle('aus',max<4);
-      if(dots&&nb){var b0=tr.querySelector('.tuete'),w0=b0.offsetWidth+(parseFloat(getComputedStyle(tr).columnGap)||14),k=x>max-4?nb-1:Math.min(nb-1,Math.round(x/w0)); [].forEach.call(dots.children,function(d,i){d.classList.toggle('an',i===k)});}
+      if(dots){nb=tr.querySelectorAll('.tuete:not([hidden])').length;[].forEach.call(dots.children,function(d,i){d.hidden=i>=nb||nb<2})} if(dots&&nb){var b0=tr.querySelector('.tuete:not([hidden])'),w0=b0.offsetWidth+(parseFloat(getComputedStyle(tr).columnGap)||14),k=x>max-4?nb-1:Math.min(nb-1,Math.round(x/w0)); [].forEach.call(dots.children,function(d,i){d.classList.toggle('an',i===k)});}
       if(bar){bar.classList.toggle('aus',max<4); pg.style.width=(f*100)+'%'; pg.style.transform='translateX('+(max>0?(x/max)*(1/f-1)*100:0)+'%)';}
     }
     if(pv){pv.addEventListener('click',function(){hop(-1)}); nx.addEventListener('click',function(){hop(1)});}
     var dlg=document.getElementById('tdlg');
-    function mehrPruefen(){ [].forEach.call(tr.querySelectorAll('.tuete'),function(t){var m=t.querySelector('.mehr2'),q=t.querySelector('blockquote'),sp=q.classList.contains('zwei')?q.querySelector(t.classList.contains('ueb')?'.t-de':'.t-or'):q; if(m) m.hidden=!(sp.scrollHeight>sp.clientHeight+2);}); }
+    function mehrPruefen(){ [].forEach.call(tr.querySelectorAll('.tuete'),function(t){var m=t.querySelector('.mehr2'),q=t.querySelector('blockquote'),sp=q.classList.contains('zwei')?q.querySelector(t.classList.contains('ueb')?'.t-de':'.t-or'):q; if(m&&!t.hidden) m.hidden=!(sp.scrollHeight>sp.clientHeight+2);}); }
     tr.addEventListener('click',function(e){var m=e.target.closest('.mehr2'); if(!m||!dlg) return; var t=m.closest('.tuete'),q=t.querySelector('blockquote'),sp=q.classList.contains('zwei')?q.querySelector(t.classList.contains('ueb')?'.t-de':'.t-or'):q;
       dlg.querySelector('figcaption').innerHTML=t.querySelector('figcaption').innerHTML; var dq=dlg.querySelector('blockquote'); dq.textContent=sp.textContent; dq.lang=sp.lang||q.lang||'';
       if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');});
     if(dlg){ dlg.querySelector('.tdx').addEventListener('click',function(){dlg.close?dlg.close():dlg.removeAttribute('open')}); dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); }); }
-    window.addEventListener('resize',mehrPruefen); window.addEventListener('load',mehrPruefen); setTimeout(mehrPruefen,300);
+    window.addEventListener('resize',mehrPruefen); tr.addEventListener('gefiltert',function(){tr.scrollLeft=0;requestAnimationFrame(function(){tr.scrollLeft=0;mehrPruefen();upd()})}); window.addEventListener('load',mehrPruefen); setTimeout(mehrPruefen,300);
     function reiheHoehe(){ tr.style.minHeight=''; var all=tr.querySelectorAll('.tuete'),h0=tr.offsetHeight,ue=[].filter.call(all,function(t){return !t.classList.contains('ueb')&&t.querySelector('.zwei')});
       ue.forEach(function(t){t.classList.add('ueb')}); var h1=tr.offsetHeight; ue.forEach(function(t){t.classList.remove('ueb')}); tr.style.minHeight=Math.max(h0,h1)+'px'; }
     window.addEventListener('resize',reiheHoehe); window.addEventListener('load',reiheHoehe); setTimeout(reiheHoehe,350);
@@ -1396,9 +1403,9 @@ Es schmeckt sehr lecker und man fühlt sich einfach wohl hier. […]</blockquote
         if(an){c.setAttribute('aria-pressed','true');tf.hidden=false;
           tf.querySelector('.tfx').innerHTML=n?dual(n+' von '+bags.length+' Stimmen mit «'+w+'»',n+' of '+bags.length+(n===1?' reviews mentions «':' reviews mention «')+''+T.en[key]+'»'):dual('Hier noch kein Zitat mit «'+w+'», auf Google sind es viele.','No quote with «'+T.en[key]+'» here yet, there are many on Google.');}
         else tf.hidden=true;
-        tt.scrollLeft=0; tt.dispatchEvent(new Event('scroll')); }
+        tt.scrollLeft=0; tt.dispatchEvent(new Event('gefiltert')); }
       c.addEventListener('click',go); c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});});
-    if(tf) tf.querySelector('button').addEventListener('click',function(){chips.forEach(function(x){x.setAttribute('aria-pressed','false')});bags.forEach(function(b){b.hidden=false});tf.hidden=true;tt.dispatchEvent(new Event('scroll'))});
+    if(tf) tf.querySelector('button').addEventListener('click',function(){chips.forEach(function(x){x.setAttribute('aria-pressed','false')});bags.forEach(function(b){b.hidden=false});tf.hidden=true;tt.dispatchEvent(new Event('gefiltert'))});
     // 7 Schärfe an «Scharfe Sauce»
     [].forEach.call(document.querySelectorAll('.mrow .nm'),function(n){if(/Scharfe Sauce/.test(n.textContent)){var s=document.createElement('span');s.className='chili';s.setAttribute('aria-hidden','true');s.innerHTML=CHILI+CHILI+CHILI;n.appendChild(s)}});
     // 8 Leiste unten (Telefon): erscheint nach dem ersten Bildschirm, gleitet weich
@@ -1420,7 +1427,7 @@ Es schmeckt sehr lecker und man fühlt sich einfach wohl hier. […]</blockquote
 .recht-d{width:min(520px,calc(100% - 32px));max-height:85vh;overflow:auto;box-sizing:border-box;margin:auto;border:0;border-radius:18px;padding:28px;background:#fffdf9;color:#2a2320;font-size:16px;line-height:1.55;text-align:left}.recht-d::backdrop{background:rgba(15,10,8,.6)}.recht-d h2{margin:0 0 12px;font-size:26px;line-height:1.2;color:inherit}.recht-d p{margin:0 0 12px;color:inherit;font-size:16px}.recht-d button{margin-top:6px;padding:12px 22px;border:0;border-radius:999px;background:#2a2320;color:#fffdf9;font:inherit;cursor:pointer}.recht-d button:hover{background:#4a3f39}</style>
 <dialog class="recht-d" id="recht-imp" lang="de" aria-labelledby="r1"><h2 id="r1">Impressum</h2><p>Bebek Oriental Food GmbH<br>Flawilerstrasse 4, 9242 Oberuzwil<br>Telefon 071 950 11 69</p><p>UID CHE-336.249.811. Die vollständigen Angaben ergänzt der Betrieb vor der Veröffentlichung.</p><button type="button">Schliessen</button></dialog>
 <dialog class="recht-d" id="recht-dat" lang="de" aria-labelledby="r2"><h2 id="r2">Datenschutz</h2><p>Diese Website setzt keine Cookies. Beim Aufruf verarbeitet der Hoster technisch nötige Daten wie die IP-Adresse.</p><p>Die gewählte Sprache bleibt nur in Ihrem Browser gespeichert.</p><button type="button">Schliessen</button></dialog>
-<script>document.querySelectorAll("[data-recht]").forEach(function(b){b.onclick=function(){document.getElementById("recht-"+b.dataset.recht).showModal()}});document.querySelectorAll(".recht-d").forEach(function(d){d.onclick=function(e){if(e.target===d||e.target.tagName==="BUTTON")d.close()}})</script>
+<script>document.querySelectorAll("[data-recht]").forEach(function(b){b.onclick=function(){document.getElementById("recht-"+b.dataset.recht).showModal()}});document.querySelectorAll(".recht-d").forEach(function(d){d.onclick=function(e){var q=d.getBoundingClientRect();if(e.target.tagName==="BUTTON"||(e.target===d&&(e.clientX<q.left||e.clientX>q.right||e.clientY<q.top||e.clientY>q.bottom)))d.close()}})</script>
 <script id="ideen-bebek-js">
 (function(){
   var z=document.querySelectorAll('.zw');
