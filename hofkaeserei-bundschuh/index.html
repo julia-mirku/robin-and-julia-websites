@@ -89,7 +89,6 @@ html.bar-off .entwurf{transform:translateY(-102%)}
 .hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,21,14,.86) 0%,rgba(28,21,14,.62) 30%,rgba(28,21,14,0) 47%),linear-gradient(180deg,rgba(28,21,14,.55) 0%,rgba(28,21,14,0) 22%)}
 .hero-in{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--hdr) + var(--bar0,0px) + 28px) 0 40px}
 .hero-in .wrap>*{max-width:480px}
-@media (min-width:1500px){.hero-in .wrap{width:calc(100% - 2*clamp(48px,6vw,120px))}}
 @media (max-width:380px){.hero h1{font-size:34px!important}.hero p.lead{font-size:14.5px!important;margin:8px 0 12px!important}.hero .btn{height:42px!important;font-size:14px!important;padding:0 14px!important}.hero-in{padding-top:calc(var(--hdr) + var(--bar0,0px) + 8px)!important}}
 .hero h1{font-size:clamp(42px,5.4vw,82px);font-weight:400}
 .hero h1 em{font-style:normal;color:var(--gold2)}
@@ -718,8 +717,6 @@ dialog{border:0;border-radius:22px;padding:28px;max-width:min(520px,90vw);backgr
 <script defer src="/shared/umami-events.js"></script>
 </head>
 <body>
-<div class="entwurf" id="entwurf" data-jr onclick="if(!event.target.closest('a'))window.open('https://webstudio-mirku.ch/','_blank','noopener')"><b>Website-Entwurf von <a class="jr-link" href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b> · nur zur Ansicht. <span class="ew-l">Gefällt Ihnen der Entwurf? Haben Sie schon eine Website, setzen wir ihn auf Wunsch auf Ihre bestehende Adresse. Der Link bleibt gleich, nur das Aussehen ändert sich.</span><span class="ew-s">Gefällt er Ihnen? Auf Wunsch setzen wir ihn auf Ihre bestehende Adresse. Der Link bleibt, nur das Aussehen ändert sich.</span></div>
-<script>(function(){var b=document.getElementById("entwurf");if(b)document.documentElement.style.setProperty("--bar",b.offsetHeight+"px")})();</script>
 
 <header class="hdr" id="hdr">
   <div class="wrap">
@@ -897,7 +894,7 @@ dialog{border:0;border-radius:22px;padding:28px;max-width:min(520px,90vw);backgr
   </div>
 </section>
 </main>
-<footer><div class="wrap"><span>Hofkäserei Bundschuh · Katja Bundschuh · Dürrnast 17 · 74535 Mainhardt</span><a href="tel:+4979031448">07903 1448</a><span class="jr-fuss">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></span><span class="recht"><button type="button" data-dlg="impressum">Impressum</button><button type="button" data-dlg="datenschutz">Datenschutz</button></span></div></footer>
+<footer><div class="wrap"><span>Hofkäserei Bundschuh · Katja Bundschuh · Dürrnast 17 · 74535 Mainhardt</span><a href="tel:+4979031448">07903 1448</a><span class="jr-fuss">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · nur zur Ansicht · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></span><span class="recht"><button type="button" data-dlg="impressum">Impressum</button><button type="button" data-dlg="datenschutz">Datenschutz</button></span></div></footer>
 <dialog id="impressum" aria-labelledby="d1"><h2 id="d1">Impressum</h2><p>Hofkäserei Bundschuh<br>Katja Bundschuh<br>Dürrnast 17<br>74535 Mainhardt</p><p>Telefon: 07903 1448<br>E-Mail: kk.bundschuh@t-online.de</p><button class="btn btn-dark" type="button" data-zu>Schließen</button></dialog><dialog id="datenschutz" aria-labelledby="d2"><h2 id="d2">Datenschutz</h2><p>Verantwortlich: Hofkäserei Bundschuh, Katja Bundschuh, Dürrnast 17, 74535 Mainhardt, 07903&nbsp;1448.</p><p>Diese Website setzt keine Cookies. Beim Aufruf verarbeitet der Hoster technisch nötige Daten wie die IP-Adresse.</p><button class="btn btn-dark" type="button" data-zu>Schließen</button></dialog>
 <script>document.querySelectorAll("[data-dlg]").forEach(function(b){b.onclick=function(){document.getElementById(b.dataset.dlg).showModal()}});document.querySelectorAll("dialog").forEach(function(d){d.onclick=function(e){if(e.target===d||e.target.hasAttribute("data-zu"))d.close()}})</script>
 
@@ -910,12 +907,8 @@ const params=new URLSearchParams(location.search);
 const heroEl=Q('#hero');
 QA('img').forEach(i=>{ const h=()=>{i.style.visibility='hidden'; const w=i.closest('.weg'); if(w) w.classList.add('noimg'); const bx=i.closest('.famimg,.pot'); if(bx&&!bx.querySelector('img:not([style*=hidden])')) bx.style.display='none'}; if(i.complete&&!i.naturalWidth&&i.getAttribute('src')) h(); i.addEventListener('error',h); });
 
-/* --- Entwurf-Leiste (Regel 22) --- */
-const bar=Q('#entwurf'), hdr=Q('#hdr');
-const size=()=>{const h=bar.offsetHeight; html.style.setProperty('--bar0',h+'px'); if(!html.classList.contains('bar-off')) html.style.setProperty('--bar',h+'px');};
-size(); addEventListener('resize',size); addEventListener('load',size); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(size); if(window.ResizeObserver) new ResizeObserver(size).observe(bar);
-const barOff=()=>{ if(html.classList.contains('bar-off')) return; html.classList.add('bar-off'); html.style.setProperty('--bar','0px'); };
-const onScroll=()=>{ const y=scrollY; if(y>8) barOff(); hdr.classList.toggle('solid', y>innerHeight*.6); };
+const hdr=Q('#hdr');
+const onScroll=()=>{ const y=scrollY; hdr.classList.toggle('solid', y>innerHeight*.6); };
 addEventListener('scroll',onScroll,{passive:true}); onScroll();
 
 /* Öffnungszeiten: Google, 13.12.2026 */
@@ -1133,21 +1126,27 @@ f();addEventListener('resize',f);addEventListener('load',f);if(window.ResizeObse
 (function(){var r=document.getElementById('rail');if(!r)return;r.addEventListener('wheel',function(e){if(e.ctrlKey)return;var dx=e.deltaX,dy=e.deltaY;if(Math.abs(dy)<=Math.abs(dx))return;e.preventDefault();var k=e.deltaMode===1?16:(e.deltaMode===2?innerHeight:1);window.scrollBy({top:dy*k,left:0,behavior:'instant'})},{passive:false})})();</script>
 <style id="kheronorinde">html:not(.kh) body .hero .krinde:not(#zz){display:none!important}</style>
 <style id="kswtop">html body #entwurf .kswitch:not(#zz){position:static;display:flex;margin:0 auto 7px;width:max-content;max-width:100%;left:auto;right:auto;top:auto;bottom:auto;transform:none;box-shadow:none;text-align:left}@media (max-width:700px){html body #entwurf .kswitch:not(#zz){width:auto}html.kh body .hero .shade:not(#zz){background:linear-gradient(180deg,rgba(251,245,232,.95) 0,rgba(251,245,232,.9) calc(var(--kwb,460px) + 12px),rgba(251,245,232,0) calc(var(--kwb,460px) + 120px))!important}}</style>
-<script>(function(){var k=document.querySelector(".kswitch"),e=document.getElementById("entwurf");if(!k||!e)return;e.insertBefore(k,e.firstChild);k.addEventListener("click",function(v){v.stopPropagation()});var hs=document.querySelector(".hero");function g(){var w=hs&&hs.querySelector(".hero-in .wrap");if(w)document.documentElement.style.setProperty("--kwb",Math.round(w.getBoundingClientRect().bottom-hs.getBoundingClientRect().top)+"px")}dispatchEvent(new Event("resize"));g();addEventListener("resize",function(){setTimeout(g,0)});addEventListener("load",function(){dispatchEvent(new Event("resize"))})})();</script>
+<script>(function(){var hs=document.querySelector(".hero");function g(){var w=hs&&hs.querySelector(".hero-in .wrap");if(w)document.documentElement.style.setProperty("--kwb",Math.round(w.getBoundingClientRect().bottom-hs.getBoundingClientRect().top)+"px")}dispatchEvent(new Event("resize"));g();addEventListener("resize",function(){setTimeout(g,0)});addEventListener("load",function(){dispatchEvent(new Event("resize"))})})();</script>
 <style>
 html .kswitch.kfloat:not(#zz){position:fixed;top:calc(var(--hdr) + 8px);left:50%;right:auto;bottom:auto;transform:translateX(-50%);z-index:65;margin:0;width:max-content;max-width:calc(100% - 24px);box-shadow:0 8px 22px rgba(74,46,22,.22);animation:kfin .3s ease-out}
 @keyframes kfin{from{opacity:0}to{opacity:1}}
 @media (max-width:653.98px){html .kswitch.kfloat:not(#zz) .kslab{display:none}}
 </style>
-<script>(function(){var k=document.querySelector(".kswitch"),e=document.getElementById("entwurf"),H=document.documentElement;if(!k||!e)return;function s(){var off=H.classList.contains("bar-off");if(off&&k.parentNode===e){document.body.appendChild(k);k.classList.add("kfloat");}else if(!off&&k.parentNode!==e){k.classList.remove("kfloat");e.insertBefore(k,e.firstChild);}}new MutationObserver(s).observe(H,{attributes:true,attributeFilter:["class"]});s();})();</script>
+<script>(function(){var k=document.querySelector(".kswitch");if(k){document.body.appendChild(k);k.classList.add("kfloat")}})();</script>
 <style>.symb{position:absolute;right:14px;bottom:10px;z-index:3;font:500 13px/1.3 var(--f-body,system-ui);color:#fbf5e8;background:rgba(27,23,18,.62);border-radius:6px;padding:3px 8px;pointer-events:none}
 html .kswitch.kfloat:not(#zz){top:auto;bottom:14px;transition:opacity .25s}html .kswitch.kfloat.ruht:not(#zz){animation:none;opacity:0;pointer-events:none}</style>
-<script>(function(){var k=document.querySelector(".kswitch"),y=scrollY;if(!k)return;k.classList.add("ruht");addEventListener("scroll",function(){var d=scrollY-y;if(Math.abs(d)<8)return;k.classList.toggle("ruht",d>0);y=scrollY},{passive:true})})()</script>
+<script>(function(){var k=document.querySelector(".kswitch"),y=scrollY;if(!k)return;addEventListener("scroll",function(){var d=scrollY-y;if(Math.abs(d)<8)return;k.classList.toggle("ruht",d>0);y=scrollY},{passive:true})})()</script>
 <style id="pruef-16-12">.rail .card{min-width:0}.rail .card q{hyphens:manual;-webkit-hyphens:manual}
 @media (min-width:641px) and (max-width:1290px){.rail .card{flex-basis:calc((100% - 20px)/2)}}
 @media (min-width:641px) and (max-width:920px){.rail .card q{font-size:18px}}
 @media (min-width:641px){html body .days .day small,html body .days .day.zu small,html body .days .day small span{font-size:12px!important;line-height:1.15!important}}
 html body .days .day .today:not(#zz){font-size:10.5px!important;letter-spacing:.02em}</style>
+<style id="nachtrag-16-12">@media (min-width:1500px){html body .hero .shade:not(#zz){--k:calc(50vw - 620px + 480px);background:linear-gradient(90deg,rgba(28,21,14,.88) 0,rgba(28,21,14,.74) calc(var(--k) - 120px),rgba(28,21,14,.6) var(--k),rgba(28,21,14,0) calc(var(--k) + 190px)),linear-gradient(180deg,rgba(28,21,14,.55) 0,rgba(28,21,14,0) 22%)!important}html.kh body .hero .shade:not(#zz){background:linear-gradient(90deg,rgba(251,245,232,.92) 0,rgba(251,245,232,.84) calc(var(--k) - 120px),rgba(251,245,232,.72) var(--k),rgba(251,245,232,0) calc(var(--k) + 190px)),linear-gradient(180deg,rgba(251,245,232,.6) 0,rgba(251,245,232,0) 22%)!important}}
+html.kh .ptxt{position:relative;top:40px}@media (max-width:1020px){html.kh .ptxt{top:0}html.kh #preise{padding-top:max(110px,20vw)!important}}
+#kaese{scroll-margin-top:76px}#laden,#stimmen{scroll-margin-top:54px}#fondue{scroll-margin-top:12px}#familie{scroll-margin-top:42px}
+@media (max-width:1020px){#laden,#stimmen,#fondue,#familie{scroll-margin-top:70px}}
+@media (min-width:1021px){footer .wrap{column-gap:18px;font-size:13px}}
+@media (max-width:380px){.symb:not(#zz){bottom:68px}}</style>
 <style id="jr-weg-css">/* 16.12 Julia: nichts schwebt ueber dem Text */
 html:not(.jr-oben) body .kswitch.kfloat.kfloat:not(#zz){display:none!important}
 </style><script>(function(){function f(){document.documentElement.classList.toggle("jr-oben",scrollY<120)}addEventListener("scroll",f,{passive:true});f()})();</script>
