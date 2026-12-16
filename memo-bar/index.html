@@ -989,11 +989,11 @@ setzen();
 html[data-stil="1"] main > .abschnitt > .wrap{background:none;box-shadow:none;border-radius:0;isolation:isolate;--leise:#bdb7ab}
 html[data-stil="1"] main > .abschnitt > .wrap::after{content:none}
 html[data-stil="1"] main > .abschnitt > .wrap::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;border:0 solid transparent;
-  border-image:url(img/platte-quer-a.webp) 90 fill / 80px / 35px stretch}
-html[data-stil="1"] main > .abschnitt:nth-of-type(odd) > .wrap::before{border-image-source:url(img/platte-quer-b.webp)}
+  border-image:url(img/platte-quer-a-hell_v2.webp) 90 fill / 80px / 35px stretch}
+html[data-stil="1"] main > .abschnitt:nth-of-type(odd) > .wrap::before{border-image-source:url(img/platte-quer-b-hell_v2.webp)}
 @media (max-width:760px){
-  html[data-stil="1"] main > .abschnitt > .wrap::before{border-image:url(img/platte-hoch-a.webp) 90 fill / 45px / 20px stretch}
-  html[data-stil="1"] main > .abschnitt:nth-of-type(odd) > .wrap::before{border-image-source:url(img/platte-hoch-b.webp)}
+  html[data-stil="1"] main > .abschnitt > .wrap::before{border-image:url(img/platte-hoch-a-hell_v2.webp) 90 fill / 45px / 20px stretch}
+  html[data-stil="1"] main > .abschnitt:nth-of-type(odd) > .wrap::before{border-image-source:url(img/platte-hoch-b-hell_v2.webp)}
 }
 html[data-stil="1"] main > .abschnitt .kick::before{border-radius:0;box-shadow:none;transform:scale(3);transform-origin:20% 50%;margin-right:7px;background:url(img/chili.webp) 0 0/64px 32px no-repeat}
 html[data-stil="1"] .tafel,html[data-stil="1"] .fragen,html[data-stil="1"] .rv,html[data-stil="1"] .tagkarte{background:#161516;border:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 2px 3px rgba(0,0,0,.5),0 18px 30px -14px rgba(0,0,0,.8)}
@@ -1001,6 +1001,28 @@ html[data-stil="1"] .tafel,html[data-stil="1"] .fragen,html[data-stil="1"] .rv,h
 .flocken{position:absolute;z-index:-1;pointer-events:none;display:block;max-width:none}
 .flocken.oben-auf{z-index:5}
 html[data-stil="1"] main > .abschnitt .kick{color:#dcb083}
+</style>
+<style id="julia-16-12-abend">
+/* Platten heller als der Grund, Schrift darauf bleibt hell */
+html[data-stil="1"] main > .abschnitt > .wrap{--leise:#f3ede2}
+html[data-stil="1"] main > .abschnitt .kick{color:#ffe6c8}
+html[data-stil="1"] main > .abschnitt h2 em{color:#ffc78a}
+html[data-stil="1"] #mosaiktitel{color:#ffd3a1}
+html[data-stil="1"] .wahl-text p{color:#f3ede2}
+html[data-stil="1"] .zahl-gross i{color:#ffc95c}
+/* Schrift sitzt im Stein: weicher dunkler Saum */
+html[data-stil="1"] main > .abschnitt :is(.kick,h2,.kopfzeile p,.wahl-text p,#mosaiktitel,.note-gross .zahl){text-shadow:0 1px 1px rgba(18,14,12,.5),0 0 9px rgba(18,14,12,.42)}
+/* Auf den dunklen Karten bleibt alles wie vorher */
+html[data-stil="1"] :is(.tafel,.fragen,.rv,.tagkarte){--leise:#e6dfd3}
+/* Tablet: hohe Bloecke bekommen die hohe Platte, sonst zieht sich die Maserung in die Laenge */
+@media (min-width:761px) and (max-width:960px){
+  html[data-stil="1"] main > #karte.abschnitt > .wrap::before{border-image:url(img/platte-hoch-a-hell_v2.webp) 90 fill / 70px / 30px stretch}
+  html[data-stil="1"] main > #raum.abschnitt > .wrap::before{border-image:url(img/platte-hoch-b-hell_v2.webp) 90 fill / 70px / 30px stretch}
+}
+/* kleines Mosaik und Punkte auf dem helleren Stein sichtbar */
+html[data-stil="1"] #wahl .mini .m{stroke:#e2d9ca;filter:drop-shadow(0 1px 1px rgba(18,14,12,.6))}
+html[data-stil="1"] .punkte button:not(.an){background:#cfc7b9}
+html[data-stil="1"] .punkte button.an{background:#ffc78a}
 </style>
 <script id="ideen-js">
 /* Chiliflocken auf dem Schiefer: Maus oder Finger wischt sie weg, «Ja, scharf» streut nach, «Lieber mild» wischt den Stein leer.
@@ -1013,7 +1035,7 @@ var saat=20261215; function z(){saat=(saat*1664525+1013904223)>>>0;return saat/4
 function g(){return (z()+z()+z()+z()-2)/1.15}
 /* Haufen: x (Anteil der Plattenbreite), y (px von oben, negativ = von unten), Laenge, Breite, Winkel, Anzahl */
 var HAUFEN={
- karte:{g:[[.86,92,250,46,-.30,170],[.66,150,150,30,-.2,36],[.02,-40,120,34,-.5,34]],k:[[.86,120,70,70,-.8,78],[.1,-14,90,10,0,20]]},
+ karte:{g:[[.86,92,250,46,-.30,170],[.66,150,150,30,-.2,36],['rand',-128,230,0,1.5708,38]],k:[[.86,120,70,70,-.8,78],[.1,-14,90,10,0,20]]},
  stimmen:{g:[[.20,-44,210,30,.12,84],[.36,90,90,60,.9,66],[.97,36,90,24,.4,24]],k:[[.80,150,64,90,-.9,88],[.15,-18,80,12,0,18]]}
 };
 var MAX=560;
@@ -1054,9 +1076,9 @@ Feld.prototype.neu=function(x,y,klein){
 Feld.prototype.haufen=function(hoch){
   var l=HAUFEN[this.sec.id], self=this, tel=innerWidth<=760; if(!l) return; l=tel?l.k:l.g;
   l.forEach(function(h){
-    var cx=self.ox+h[0]*self.pw, cy=self.oy+(h[1]<0?self.ph+h[1]:h[1]), co=Math.cos(h[4]), si=Math.sin(h[4]);
+    var rand=h[0]==='rand', cx=rand?Math.max(14,self.ox*.46):self.ox+h[0]*self.pw, cy=self.oy+(h[1]<0?self.ph+h[1]:h[1]), co=Math.cos(h[4]), si=Math.sin(h[4]);
     for(var i=0,v=0;i<h[5]&&v<h[5]*5;v++){
-      var e=z()<.22?1.9:1, u=g()*h[2]*.62*e, w=g()*h[3]*.62*e, x=cx+u*co-w*si, y=cy+u*si+w*co, f=self.neu(x,y,tel);
+      var e=z()<.22?1.9:1, u=g()*h[2]*.62*e, w=rand?(z()-.5)*Math.max(12,self.ox*.78):g()*h[3]*.62*e, x=cx+u*co-w*si, y=cy+u*si+w*co, f=self.neu(x,y,tel);
       if(!self.frei(x,y,f.s*.8)) continue; i++; if(hoch) self.fallen(f,z()*.55,150); self.f.push(f);
     }
   });
