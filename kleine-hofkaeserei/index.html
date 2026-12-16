@@ -921,6 +921,7 @@ html .kswitch.kfloat.ruht:not(#zz){visibility:hidden;transition:opacity .25s,vis
 <section class="weg" id="weg">
   <div class="ftex" aria-hidden="true"><i></i></div>
   <picture><source media="(max-aspect-ratio:3/4)" srcset="img/huegel_m.webp"><img src="img/huegel_l.webp" alt="Grüne Wiesen am Morgen"></picture>
+  <span class="symb">Symbolbild</span>
   <div class="wrap">
     <span class="kick" style="color:var(--gold2)">Hofladen</span>
     <h2>Kommen Sie vorbei</h2>
@@ -945,7 +946,7 @@ QA('img').forEach(i=>{ const h=()=>{i.style.visibility='hidden'; const w=i.close
 
 /* --- Entwurf-Leiste (Regel 22) --- */
 const hdr=Q('#hdr');
-const onScroll=()=>{ const y=scrollY; hdr.classList.toggle('solid', y>innerHeight*.6); };
+const onScroll=()=>{ const y=scrollY; hdr.classList.toggle('solid', y>8); };
 addEventListener('scroll',onScroll,{passive:true}); onScroll();
 
 /* Öffnungszeiten: Google und Aushang, 14.12.2026 */
