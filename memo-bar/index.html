@@ -37,7 +37,7 @@
 :root{
   --wand:#2b2d30; --wand2:#25272a; --leder:#141414; --eiche:#B8895A; --eiche2:#9c7146; --licht:#F4F1EA;
   --text:#E9E5DC; --leise:#A9A59C; --bordo:#7A1F2B; --bordo2:#93283A; --metall:#4a4d52;
-  --kopf:64px; --hinweis:34px;
+  --kopf:64px; --hinweis:0px;
   --uhr:"Unbounded", system-ui, sans-serif; --ff:"Funnel Sans", system-ui, sans-serif;
 }
 *{box-sizing:border-box}
@@ -610,7 +610,6 @@ html.st-js[data-stil="3"] .tafel.st-auf:not(.st-da),html.st-js[data-stil="3"] .f
 </head>
 <body>
 <div class="oben" id="oben">
-  <div class="mk-hinweis" id="hinweis">Website-Entwurf von Julia &amp; Robin Mirku · nur zur Ansicht. <span class="hw-lang">Gefällt Ihnen der Entwurf? Haben Sie schon eine Website, setzen wir ihn auf Wunsch auf Ihre bestehende Adresse. Der Link bleibt gleich, nur das Aussehen ändert sich.</span><span class="hw-kurz">Gefällt er Ihnen? Auf Wunsch setzen wir ihn auf Ihre bestehende Adresse. Der Link bleibt, nur das Aussehen ändert sich.</span></div>
   <header class="kopf">
     <div class="wrap">
       <a class="marke" href="#top" aria-label="Memo, nach oben"><b>MEMO</b><span>Café Bar</span></a>
@@ -760,7 +759,7 @@ html.st-js[data-stil="3"] .tafel.st-auf:not(.st-da),html.st-js[data-stil="3"] .f
   <div class="wrap">
     <span class="fuss-name">© Memo Bar, Zürich</span>
     <nav class="fuss-links" aria-label="Rechtliches"><a href="#impressum" data-dlg="dlg-impressum">Impressum</a><a href="#datenschutz" data-dlg="dlg-datenschutz">Datenschutz</a></nav>
-    <span class="jr-fuss">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></span>
+    <span class="jr-fuss">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <span style="white-space:nowrap">nur zur Ansicht</span> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></span>
   </div>
 </footer>
 
@@ -793,12 +792,10 @@ html.st-js[data-stil="3"] .tafel.st-auf:not(.st-da),html.st-js[data-stil="3"] .f
 var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 
 /* Kopf: Hinweis gleitet beim ersten Scrollen weg, Kopf gleitet beim Runterscrollen weg */
-var oben=$('#oben'), hinweis=$('#hinweis'), letzte=0, hinweisWeg=false, versteckt=false;
-function hoehe(){return hinweis.offsetHeight}
-function hinweisVar(){document.documentElement.style.setProperty('--hinweis',hinweis.offsetHeight+'px')}
-hinweisVar(); window.addEventListener('resize',hinweisVar);
+var oben=$('#oben'), letzte=0, hinweisWeg=false, versteckt=false;
+function hoehe(){return 0}
 var MASS={h:0,k:0,tr:''};
-function messen(){MASS.h=hinweis.offsetHeight;MASS.k=oben.offsetHeight-MASS.h}
+function messen(){MASS.h=0;MASS.k=oben.offsetHeight-MASS.h}
 messen(); window.addEventListener('resize',function(){messen();MASS.tr=''});
 function setzen(){
   var y=window.scrollY||0;
