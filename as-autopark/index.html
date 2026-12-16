@@ -277,6 +277,9 @@ main{position:relative}
 /* Pfeile am ersten Foto stehen unten auf dem Asphalt, nicht am Scheinwerfer */
 .hero .buehne .pf{top:auto;bottom:14px;margin-top:0}
 @media(max-width:1023px){.kopf::after{height:14px;background-size:6px 8.25px,auto;background-position:50% 5px,0 0}}
+/* Nachtrag: die senkrechte Naht links läuft bis in die Quernaht der Kopfzeile hinein */
+.kopf::before{content:none}
+@media(min-width:1024px){.kopf::before{content:"";position:absolute;left:calc(var(--nahtx,-99px) - 12.5px);bottom:0;width:24px;height:4px;z-index:-1;pointer-events:none;background:linear-gradient(#f3d9b6,#f3d9b6) 4.05px 0/1.9px 100% no-repeat,linear-gradient(#f3d9b6,#f3d9b6) 18.05px 0/1.9px 100% no-repeat,linear-gradient(rgba(0,8,8,.75),rgba(0,8,8,.75)) 11px 0/2px 100% no-repeat}}
 </style>
 </head>
 <body>
@@ -545,6 +548,7 @@ function faden(p,hell){var x=d(p),f=hell?["#E4C49D","#fff0d8","#000f0f"]:["#0d4a
  return '<g stroke-linecap="butt"><path d="'+x+'" stroke="'+f[2]+'" stroke-opacity="'+(hell?.3:.13)+'" stroke-width="7" '+g+'/><g transform="translate(.4 1.300)"><path d="'+x+'" stroke="'+f[2]+'" stroke-opacity=".5" stroke-width="2.200" '+g+'/></g><path d="'+x+'" stroke="'+f[0]+'" stroke-width="1.900" '+g+'/><g transform="translate(0 -.6)"><path d="'+x+'" stroke="'+f[1]+'" stroke-opacity=".6" stroke-width=".6" '+g+'/></g></g>'}
 function naht(p,a,b,br){/* a,b: Faden hell auf der einen und der anderen Seite */var x=d(p),dk=a&&b;
  return polster(p,dk?"#000d0d":"#553a1a",dk?.085:.036,br)+'<g transform="translate(0 2.200)">'+st(1.6,dk?"#4c8783":"#fff6e6",dk?.45:.75,x)+'</g>'+st(3.6,dk?"#000a0a":"#4a3216",.38,x)+st(1.5,"#1a1208",.6,x)+faden(par(p,-7),a)+faden(par(p,7),b)}
+function kopfnaht(m){var k=document.querySelector(".kopf");if(k)k.style.setProperty("--nahtx",(m+main.getBoundingClientRect().left-k.getBoundingClientRect().left)+"px")}
 function bau(){
  var W=main.clientWidth,H=main.offsetHeight,o=main.getBoundingClientRect().top,q=function(s){var e=main.querySelector(s),b=e.getBoundingClientRect();return{t:b.top-o,b:b.bottom-o}};
  var he=q(".hero"),oc=q("#occasionen"),ab=q("#ablauf"),ei=q("#eintausch"),pl=q("#platz"),br=q("#bewertungen"),ko=q("#kontakt"),inn=main.querySelector("#occasionen .w").getBoundingClientRect().left;
@@ -575,7 +579,7 @@ function bau(){
  if(breit)[m,W-m].forEach(function(x){h+='<g clip-path="url(#lcC)">'+naht(bez([x,yl-20],[x,yl+200],[x,lb-200],[x,lb+20]),1,1,90)+"</g>"});
  h+=naht(t2,1,1,pb*.6);
  /* Wo Creme und Petrol aufeinandertreffen */
- h+=breit?'<g clip-path="url(#lcH)">'+naht(bez([m,he.t-20],[m,he.t+(hk-he.t)*.33],[m,hk-(hk-he.t)*.33],[m,hk+20]),1,1,90)+"</g>":"";
+ h+=breit?'<g clip-path="url(#lcH)">'+naht(bez([m,he.t-22.8],[m,he.t+(hk-he.t)*.33],[m,hk-(hk-he.t)*.33],[m,hk+20]),1,1,90)+"</g>":"";kopfnaht(m);
  h+=naht(h0,1,0,breit?70:50);
  h+=naht(e1,0,1,pb)+naht(e2,1,0,pb)+naht(k1,0,1,pb);
  svg.setAttribute("viewBox","0 0 "+W+" "+H);svg.innerHTML='<g fill="none" stroke-linejoin="round">'+h+"</g>";
