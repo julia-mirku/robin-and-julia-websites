@@ -601,6 +601,12 @@ html.st-js[data-stil="3"] .tafel.st-auf:not(.st-da),html.st-js[data-stil="3"] .f
 @media(max-width:860px){.pk{grid-template-columns:minmax(0,1fr);gap:20px}.pk img{min-height:0;aspect-ratio:4/3;height:auto}}
 @media(max-width:480px){.karte-grid .leisten{gap:6px}.karte-grid .slat{flex:1 1 0;padding:0 4px}.karte-grid .slat span{font-size:11.5px;letter-spacing:.02em;justify-content:center}}</style><script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
+<style id="julia-16-12">
+/* 16.12: der Tisch unter dem Teller geht weich in den Schiefer ueber, keine Kante mehr */
+.hero{background:none}
+.hero-bild{-webkit-mask-image:linear-gradient(#000 46%,#0000 93%),radial-gradient(ellipse 40% 37% at 86% 58%,#000 84%,#0000 100%);mask-image:linear-gradient(#000 46%,#0000 93%),radial-gradient(ellipse 40% 37% at 86% 58%,#000 84%,#0000 100%);-webkit-mask-composite:source-over;mask-composite:add}
+@media(max-width:860px){.hero-bild{-webkit-mask-image:linear-gradient(#000 70%,#0000 100%);mask-image:linear-gradient(#000 70%,#0000 100%)}.hero-bild::after{background:linear-gradient(0deg,rgba(18,19,20,.85) 0%,rgba(18,19,20,0) 34%)}}
+</style>
 </head>
 <body>
 <div class="oben" id="oben">
@@ -1008,10 +1014,7 @@ function g(){return (z()+z()+z()+z()-2)/1.15}
 /* Haufen: x (Anteil der Plattenbreite), y (px von oben, negativ = von unten), Laenge, Breite, Winkel, Anzahl */
 var HAUFEN={
  karte:{g:[[.86,92,250,46,-.30,170],[.66,150,150,30,-.2,36],[.02,-40,120,34,-.5,34]],k:[[.86,120,70,70,-.8,78],[.1,-14,90,10,0,20]]},
- wahl:{g:[[.36,58,170,34,.22,96],[.40,-40,150,24,-.1,52],[.99,-30,80,40,-.6,26]],k:[[.72,84,100,46,-.35,86],[.9,-12,90,10,0,18]]},
- raum:{g:[[.90,120,170,60,-.42,150],[.5,-42,240,16,0,44]],k:[[.9,60,80,34,-.5,58],[.7,-40,90,18,-.1,36]]},
- stimmen:{g:[[.20,-44,210,30,.12,84],[.36,90,90,60,.9,66],[.97,36,90,24,.4,24]],k:[[.80,150,64,90,-.9,88],[.15,-18,80,12,0,18]]},
- zeiten:{g:[[.44,66,130,60,-.7,104],[.04,-26,160,18,0,38],[.98,-20,70,40,-.7,22]],k:[[.82,52,90,24,-.2,54],[.2,-14,110,9,0,22]]}
+ stimmen:{g:[[.20,-44,210,30,.12,84],[.36,90,90,60,.9,66],[.97,36,90,24,.4,24]],k:[[.80,150,64,90,-.9,88],[.15,-18,80,12,0,18]]}
 };
 var MAX=560;
 
@@ -1023,11 +1026,11 @@ Feld.prototype.masse=function(){
   var w=this.wrap, s=this.sec; this.ox=w.offsetLeft; this.oy=w.offsetTop-s.offsetTop;
   if(w.offsetParent===s) this.oy=w.offsetTop;
   this.W=document.documentElement.clientWidth; this.H=s.offsetHeight; this.pw=w.offsetWidth; this.ph=w.offsetHeight;
-  this.c.style.left=-this.ox+'px'; this.c.style.top=-this.oy+'px'; this.c.style.width=this.W+'px'; this.c.style.height=this.H+'px';
+  this.U=this.U||0; var flug=this.U>0, zu=flug?s:w; if(this.c.parentNode!==zu) zu.appendChild(this.c); if(flug) s.style.position='relative'; this.c.style.left=(flug?0:-this.ox)+'px'; this.c.style.top=(flug?0:-this.oy)-this.U+'px'; this.c.style.width=this.W+'px'; this.c.style.height=this.H+this.U+'px';
   this.hindernisse(); this.leinwand();
 };
 Feld.prototype.leinwand=function(){
-  var d=Math.min(2,window.devicePixelRatio||1,Math.sqrt(5.5e6/(this.W*this.H))), w=Math.round(this.W*d), h=Math.round(this.H*d);
+  var d=Math.min(2,window.devicePixelRatio||1,Math.sqrt(5.5e6/(this.W*(this.H+this.U)))), w=Math.round(this.W*d), h=Math.round((this.H+this.U)*d);
   if(this.c.width!==w||this.c.height!==h){this.c.width=w;this.c.height=h} this.d=d;
 };
 /* Alles, worauf keine Flocke liegen darf: jede Textzeile, jede Karte, jedes Bild, jeder Knopf */
@@ -1061,6 +1064,22 @@ Feld.prototype.haufen=function(hoch){
 /* Flocke faellt so, dass sie genau auf ihrem freien Platz landet */
 Feld.prototype.fallen=function(f,warte,h){
   if(ruhig.matches) return; var G=1500, zh=h+z()*h, T=Math.sqrt(2*zh/G); f.z=zh; f.vz=0; f.vx=g()*46; f.vy=0; f.x-=f.vx*T; f.va=g()*9; f.t=warte; f.wach=true; f.ziel=true;
+};
+/* 16.12: das Gewuerz faellt sichtbar aus dem Kebab im ersten Bild auf den Schiefer */
+var NAHT={g:[.452,.655,.665,.598],k:[.40,.735,.66,.705]};
+Feld.prototype.ausKebab=function(){
+  var im=document.getElementById('heroimg'), tel=innerWidth<=860, n=tel?NAHT.k:NAHT.g, b=im.getBoundingClientRect(), s=this.sec.getBoundingClientRect(), self=this;
+  var iw=im.offsetWidth, ih=im.offsetHeight, m=b.width/iw, k=Math.max(iw/im.naturalWidth,ih/im.naturalHeight), bw=im.naturalWidth*k, bh=im.naturalHeight*k, op=getComputedStyle(im).objectPosition.split(' ').map(parseFloat);
+  function ort(u,v){return [b.left+m*((iw-bw)*op[0]/100+u*bw)-s.left, b.top+m*((ih-bh)*op[1]/100+v*bh)-s.top]}
+  this.U=Math.ceil(-ort(0,.45)[1])+20; this.haufen(false); this.masse();
+  var dauer=tel?3.1:2.7, N=this.f.length;
+  this.f.forEach(function(f,i){
+    var q=Math.pow(z(),.85), p, v; p=ort(n[0]+(n[2]-n[0])*q, n[1]+(n[3]-n[1])*q-(z()<.35?z()*.075:z()*.018)+.006);
+    /* nahe am Haufen: waagrecht nur wenig Weg */
+    if(Math.abs(f.x-p[0])>self.W*(tel?.6:.34)) return;
+    f.zx=f.x; f.vomKebab=true; f.g=980+z()*160; f.z=f.z0=f.y-p[1]; var T=Math.sqrt(2*f.z/f.g); f.vx=(f.zx-p[0])/T; f.x=p[0]; f.vy=0; f.vz=0; f.va=g()*7; f.ziel=true; f.wach=true;
+    f.t=Math.pow(i/N,.9)*dauer*(.8+z()*.2)});
+  this.f.sort(function(a,b){return a.t-b.t}); this.los();
 };
 Feld.prototype.scharf=function(){
   var self=this, k=this.sec.querySelector('.fragen'), b=this.wrap.getBoundingClientRect(), q=k.getBoundingClientRect(), x0=q.left-b.left+this.ox, y0=q.top-b.top+this.oy, w=q.width, h=q.height;
@@ -1100,10 +1119,10 @@ Feld.prototype.schritt=function(dt){
   var G=1500, an=false, W=this.W, H=this.H, r=this.r;
   for(var i=this.f.length-1;i>=0;i--){var f=this.f[i]; if(!f.wach) continue; an=true;
     if(f.t>0){f.t-=dt; continue}
-    f.vz-=G*dt; f.z+=f.vz*dt; f.x+=f.vx*dt; f.y+=f.vy*dt; f.a+=f.va*dt;
+    f.vz-=(f.g||G)*dt; f.z+=f.vz*dt; f.x+=f.vx*dt; f.y+=f.vy*dt; f.a+=f.va*dt;
     if(f.weg){if(f.z<0){f.z=0;f.vz=90+z()*110} if(f.x>W+30){this.f.splice(i,1)} continue}
     var boden=f.z<=0;
-    if(boden){f.z=0; if(f.ziel){f.ziel=false;f.vx*=.35;f.vy=g()*16;f.vz=34+z()*44} else f.vz=f.vz<-70?-f.vz*.24:0;
+    if(boden){f.z=0; if(f.ziel){f.ziel=false;f.vomKebab=false;f.g=0;f.vx*=.35;f.vy=g()*16;f.vz=34+z()*44} else f.vz=f.vz<-70?-f.vz*.24:0;
       var br=Math.exp(-7.5*dt); f.vx*=br;f.vy*=br;f.va*=br}
     if(!f.ziel){
       var s=f.s*.8;
@@ -1113,8 +1132,9 @@ Feld.prototype.schritt=function(dt){
       if(boden&&f.vz===0&&Math.abs(f.vx)+Math.abs(f.vy)<5){f.wach=false;f.vx=f.vy=f.va=0; if(!this.frei(f.x,f.y,s-.5)) this.retten(f)}
     }
   }
+  if(this.U&&!this.f.some(function(f){return f.vomKebab})){this.U=0;this.masse()}
   if(this.streut>0) this.streut-=dt;
-  this.c.classList.toggle('oben-auf',this.streut>0||this.f.some(function(f){return f.weg}));
+  this.c.classList.toggle('oben-auf',this.streut>0||this.U>0||this.f.some(function(f){return f.weg}));
   this.an=an; this.malen();
 };
 /* zwischen zwei Hindernissen eingeklemmt: naechsten freien Platz suchen */
@@ -1126,7 +1146,7 @@ Feld.prototype.malen=function(){
   if(!this.d||!schatten) return; var x=this.x,d=this.d,f,i,g2,c,s; x.setTransform(1,0,0,1,0,0); x.clearRect(0,0,this.c.width,this.c.height); x.imageSmoothingQuality='high';
   for(var p=0;p<2;p++) for(i=0;i<this.f.length;i++){f=this.f[i]; if(!f.s||(f.t>0&&f.ziel)) continue;
     g2=f.s*3*(1+Math.min(f.z,300)*.0011); c=Math.cos(f.a)*d; s=Math.sin(f.a)*d;
-    if(p===0){x.globalAlpha=.8/(1+f.z*.02); x.setTransform(c,s,-s,c,(f.x+1+f.s*.1+f.z*.16)*d,(f.y+1.6+f.s*.2+f.z*.1)*d)} else {x.globalAlpha=1; x.setTransform(c,s,-s,c,f.x*d,(f.y-f.z)*d)}
+    if(p===0){if(f.vomKebab&&f.z>90) continue; x.globalAlpha=.8/(1+f.z*.02); x.setTransform(c,s,-s,c,(f.x+1+f.s*.1+f.z*.16)*d,(f.y+this.U+1.6+f.s*.2+f.z*.1)*d)} else {x.globalAlpha=f.vomKebab?Math.min(1,(f.z0-f.z)/10+.15):1; x.setTransform(c,s,-s,c,f.x*d,(f.y+this.U-f.z)*d)}
     x.drawImage(p?bild:schatten,(f.n%8)*KACHEL,(f.n>>3)*KACHEL,KACHEL,KACHEL,-g2/2,-g2/2,g2,g2)}
   x.globalAlpha=1;
 };
@@ -1140,13 +1160,17 @@ function start(){
   felder.forEach(function(f){
     f.breite=innerWidth; f.masse();
     var zeit; function nach(){clearTimeout(zeit); zeit=setTimeout(function(){
-      var bw=innerWidth!==f.breite; f.breite=innerWidth; f.masse(); if(!f.da) return;
+      var bw=innerWidth!==f.breite; f.breite=innerWidth; f.masse(); if(!f.da||(f.U&&!bw)) return; if(bw) f.U=0,f.masse();
       if(bw){f.f=[]; f.haufen(false)} else f.f.forEach(function(k){if(!k.wach&&!f.frei(k.x,k.y,k.s*.8-.5)) f.retten(k)});
       f.malen()},120)}
     if('ResizeObserver' in window) new ResizeObserver(nach).observe(f.sec); addEventListener('resize',nach);
     f.wrap.addEventListener('transitionend',function(e){if(e.target===f.wrap||e.target.matches('.auftritt,.st-auf')) nach()});
     if(document.fonts&&document.fonts.ready) document.fonts.ready.then(nach);
-    new IntersectionObserver(function(es,o){es.forEach(function(e){if(!e.isIntersecting||f.da) return; o.disconnect(); setTimeout(function(){f.masse(); f.da=true; f.haufen(true); f.los()},ruhig.matches?0:750)})},{rootMargin:'0px 0px -22% 0px'}).observe(f.sec);
+    if(f.sec.id==='karte'&&!ruhig.matches){
+      var los=function(){ if(f.da) return; var r=f.sec.getBoundingClientRect(), tel=innerWidth<=860; if(tel?scrollY<110:r.top>innerHeight-150) return;
+        removeEventListener('scroll',los); f.masse(); f.da=true; if(document.getElementById('hero').getBoundingClientRect().bottom<80){f.haufen(true);f.los()} else f.ausKebab() };
+      addEventListener('scroll',los,{passive:true}); setTimeout(los,900);
+    } else new IntersectionObserver(function(es,o){es.forEach(function(e){if(!e.isIntersecting||f.da) return; o.disconnect(); setTimeout(function(){f.masse(); f.da=true; f.haufen(true); f.los()},ruhig.matches?0:750)})},{rootMargin:'0px 0px -22% 0px'}).observe(f.sec);
     /* Zeiger: nur zuhoeren, nichts festhalten */
     var px,py,pt=0;
     function ort(e){var b=f.sec.getBoundingClientRect(); return [e.clientX,e.clientY-b.top]}
