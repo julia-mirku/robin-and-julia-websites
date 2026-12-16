@@ -37,9 +37,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
 h1,h2,h3,.serif{font-family:Bitter,Georgia,serif;letter-spacing:-.005em}
 .wrap{width:min(1240px,100% - 48px);margin-inline:auto}
-.draft{background:var(--kruste);color:var(--kraft2);font-size:13px;text-align:center;padding:7px 16px;line-height:1.35}
-.draft b{color:var(--goldhell);font-weight:600}
-.draft .uz{display:block}
 header.top{position:sticky;top:0;z-index:50;background:rgba(255,252,245,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(38,27,18,.07)}
 .top .wrap{display:flex;align-items:center;gap:18px;height:66px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
@@ -70,7 +67,7 @@ nav.main a:hover{background:var(--creme);color:var(--rot)}
 .btn.glas:hover{background:rgba(255,252,245,.26);box-shadow:inset 0 0 0 1.5px #fff,0 0 22px rgba(255,231,163,.35)}
 }
 .btn:active{transform:scale(.97)}
-.heroA{position:relative;min-height:min(calc(100svh - 100px),860px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#876541}
+.heroA{position:relative;min-height:min(calc(100svh - 51px),909px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#876541}
 .heroA .bg{position:absolute;inset:0;overflow:hidden}
 .heroA .bg img{width:100%;height:100%;object-fit:cover;object-position:55% 50%;transform:scale(1.04);animation:hz 1.6s var(--ease) forwards}
 @keyframes hz{to{transform:scale(1)}}
@@ -452,7 +449,7 @@ nav.main{display:none}
 }
 @media (max-width:767px){
 .wrap{width:calc(100% - 32px)}
-.draft{font-size:12px;padding:6px 12px}
+
 .top .wrap{height:58px}
 .brand .n{font-size:21px}
 .brand .s{font-size:10px}
@@ -926,8 +923,6 @@ dialog .btn{margin-top:18px}
 <script defer src="/shared/umami-events.js"></script>
 </head>
 <body>
-<div class="draft" id="draft" data-jr onclick="if(!event.target.closest('a'))window.open('https://webstudio-mirku.ch/','_blank','noopener')">Website-Entwurf von <b><a class="jr-link" href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b> · nur zur Ansicht. <span class="uz">Das Vorbestellen ist noch nicht&nbsp;aktiv.</span></div>
-
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Bäckerei Orex, nach oben"><img decoding="async" src="img/logo.png" width="480" height="247" alt="Bäckerei Orex"><span class="s">Bäckerei · Konditorei<br>Café &amp; Grill</span></a>
@@ -1115,7 +1110,7 @@ dialog .btn{margin-top:18px}
   </div>
 </section>
 </main>
-<footer><div class="wrap"><img decoding="async" src="img/logo.png" width="480" height="247" alt=""><span>Bäckerei Konditorei Orex GmbH</span><button type="button" data-dlg="impressum">Impressum</button><button type="button" data-dlg="datenschutz">Datenschutz</button><span class="jr-fuss">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></span></div></footer>
+<footer><div class="wrap"><img decoding="async" src="img/logo.png" width="480" height="247" alt=""><span>Bäckerei Konditorei Orex GmbH</span><button type="button" data-dlg="impressum">Impressum</button><button type="button" data-dlg="datenschutz">Datenschutz</button><span style="display:inline-flex;column-gap:inherit;white-space:nowrap"><span class="jr-fuss">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></span><span>nur zur Ansicht</span></span></div></footer>
 
 <dialog id="impressum"><h2>Impressum</h2><p>Bäckerei Konditorei Orex GmbH<br>Baumkirchner Str. 12<br>81673 München</p><p>Vertreten durch die Geschäftsführer:<br>Lufti Krasniqi und Sultan Ljikaj</p><p>Telefon: +49 162 3962484<br>E-Mail: orexbalkanbrot@gmail.com</p><p>Registergericht: Amtsgericht München<br>Registernummer: HRB 263533</p><button class="btn hell" type="button" data-dzu>Schließen</button></dialog>
 <dialog id="datenschutz"><h2>Datenschutz</h2><p>Verantwortlich ist die Bäckerei Konditorei Orex GmbH, Baumkirchner Str. 12, 81673 München, orexbalkanbrot@gmail.com.</p><p>Diese Website setzt keine Cookies. Beim Aufruf verarbeitet der Hoster technisch nötige Daten wie die IP-Adresse. Ihre Auswahl in der Tüte bleibt nur in Ihrem Browser gespeichert.</p><p>Wenn Sie uns anrufen oder eine E-Mail schicken, nutzen wir Ihre Angaben nur für Ihr Anliegen. Sie haben das Recht auf Auskunft, Berichtigung, Löschung und Beschwerde bei der Aufsichtsbehörde.</p><button class="btn hell" type="button" data-dzu>Schließen</button></dialog>
@@ -1329,7 +1324,7 @@ Promise.all([lade('img/tisch.webp'),lade('img/mehl.webp')]).then(([W,M])=>{
     const w=document.querySelector('#theke .wrap').getBoundingClientRect();rand=w.left;
     /* Schrift, die direkt auf dem Tisch steht: hier bleibt das Mehl immer liegen */
     schutz=[];const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const seen=new Set;
-    const zu='.karte,.starter,.cafe,.planer,.jahr,.zitat,.kk,.paket,.mmenu,.lb,dialog,header,.heroA,.draft,script,style,.fakt,.pfeil,.paketfab,#tisch,.catbild,.gfbild';
+    const zu='.karte,.starter,.cafe,.planer,.jahr,.zitat,.kk,.paket,.mmenu,.lb,dialog,header,.heroA,script,style,.fakt,.pfeil,.paketfab,#tisch,.catbild,.gfbild';
     let n;while(n=tw.nextNode()){const p=n.parentElement;if(!n.data.trim()||seen.has(p)||p.closest(zu))continue;seen.add(p);const q=document.createRange();q.selectNodeContents(p);for(const r of q.getClientRects())if(r.width>2&&r.bottom+sy>T0-40)schutz.push([r.left,r.top+sy-T0,r.right,r.bottom+sy-T0])}
     for(const e of document.querySelectorAll('.punkte,.nurgf,.such,footer img')){const r=e.getBoundingClientRect();if(r.height)schutz.push([r.left,r.top+sy-T0,r.right,r.bottom+sy-T0])}
     /* Zwischenräume der Blöcke */
