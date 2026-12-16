@@ -1172,6 +1172,19 @@ html #salons .infocard,html #programm .akt-stage,html #kritiken .kq{background-c
 @media (min-width:481px) and (max-width:900px){.drips svg{width:960px}}
 /* Mini-Leiste buendig unter der Kopfzeile (die Einblendung zieht sie 8 px hoch) */
 @media (max-width:900px){.mini,#mini{top:calc(var(--hdr) + 7px)!important}}
+/* Preis auf einer Hoehe mit dem Namen, wenn keine Dauer darunter steht */
+@media (max-width:700px){.prow:has(small:empty) b{grid-row:1;align-self:baseline}}
+/* «Vorschau» und Set-Name auf einer Grundlinie */
+@media (max-width:900px){#atelier .stage-cap{align-items:baseline}}
+/* Ergebniskarte am Telefon: Preis unter dem Text, sonst steht ein Wort pro Zeile */
+@media (max-width:480px){#atelier .result{grid-template-columns:52px minmax(0,1fr)!important}#atelier .result .res-th{align-self:start;grid-row:1/3}#atelier .result .price{grid-column:2;justify-self:start}#atelier .result .price[style*="hidden"]{display:none}}
+/* Set-Name unter der Hand bleibt bis 1180 px in der Breite der Hand */
+@media (min-width:901px) and (max-width:1180px){#atelier .stage-cap{max-width:100%}}
+/* Galerie-Pfeile auch von 701 bis 900 px neben den Fotos */
+@media (min-width:701px) and (max-width:900px) and (hover:hover){.strip-wrap{padding:0 64px}.strip-wrap .arr.l{left:0!important}.strip-wrap .arr.r{right:0!important}}
+#atelier .st-note{text-wrap:balance}
+/* Niedriges Laptop-Fenster (1470 x 670): erster Block ganz sichtbar */
+@media (min-width:1101px) and (max-height:740px){.hero{padding-top:calc(var(--hdr) + 4px)!important}.hero .kicker{margin-bottom:12px}.hero p.sub{margin-top:14px}.hero-cta{margin-top:20px}.hero .nv-pills{margin-top:12px}.hero .facts{margin-top:20px}.hero.b{padding-bottom:144px}}
 </style>
 </head>
 <body>
@@ -1248,7 +1261,7 @@ html #salons .infocard,html #programm .akt-stage,html #kritiken .kq{background-c
         <span class="sel" data-en="In view">Im Blick</span>
         <span class="no" data-en="I · Manicure">I · Maniküre</span>
         <h3 data-en="The moon">Der Mond</h3>
-        <p data-en="This is where gel, acrylic and Shellac sets are&nbsp;made.">Hier entstehen Gel, Acryl und&nbsp;Shellac.</p>
+        <p data-en="This is where gel, acrylic and Shellac sets are&nbsp;made.">Hier entstehen Nägel mit Gel, Acryl und&nbsp;Shellac.</p>
       </button>
       <button class="stagecard" data-s="icon2" role="tab" aria-selected="false">
         <img loading="lazy" src="img/karte_empfang.webp" alt="Empfang aus grauem Stein mit rundem Logo">
@@ -1285,9 +1298,9 @@ html #salons .infocard,html #programm .akt-stage,html #kritiken .kq{background-c
 <section class="sec grain studio-set" id="atelier">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div><span class="kicker" data-en="Set Studio · try before you book">Set-Studio · erst ansehen, dann buchen</span>
+      <div><span class="kicker" data-en="Set Studio · try before you book">Set-Studio · erst ansehen, dann&nbsp;buchen</span>
       <h2 class="t" data-en="Design <em>your set</em>">Gestalten Sie <em>Ihr Set</em></h2></div>
-      <p class="lead" data-en="Length, shape, design and finish: the hand shows it, the price follows the Moon Nails price list.">Länge, Form, Design und Effekt: die Hand zeigt es, der Preis folgt der Preisliste von Moon Nails.</p>
+      <p class="lead" data-en="Length, shape, design and effect: the hand shows it, the price follows the Moon Nails price list.">Länge, Form, Design und Effekt: Die Hand zeigt es, der Preis folgt der Preisliste von Moon Nails.</p>
       <button class="wandchip" id="wandChip" hidden><i></i><span data-en="Use your colour from the polish wall">Ihre Farbe von der Lackwand übernehmen</span></button>
     </div>
 <div class="set-grid" id="setgrid">
@@ -1355,8 +1368,8 @@ html #salons .infocard,html #programm .akt-stage,html #kritiken .kq{background-c
       </div>
       <div class="akt-stage" id="aktStage"><span class="vh l"></span><span class="vh r"></span><span class="akt-no" id="aktNo">I</span>
         <div class="akt on" data-a="1"><h3 data-en="Nail extensions">Nagelmodellage</h3><p class="sub" data-en="Acrylic or gel, the price is the same.">Acryl oder Gel, der Preis ist gleich.</p><div class="akt-cols"><div class="grp"><h5 data-en="New set">Neues Set</h5><div class="prow"><span data-en="Natural, make-up">Natur, Make-up</span><small></small><b>75</b></div><div class="prow"><span data-en="Colour, French or milky">Farbe, French oder Milky</span><small></small><b>85</b></div><div class="prow"><span data-en="Milky French">Milky French</span><small></small><b>90</b></div><div class="prow"><span data-en="Ombré, babyboomer">Ombré, Babyboomer</span><small></small><b>90</b></div></div><div class="grp"><h5 data-en="Infill">Auffüllen</h5><div class="prow"><span data-en="Natural, make-up">Natur, Make-up</span><small></small><b>70</b></div><div class="prow"><span data-en="Colour, French or milky">Farbe, French oder Milky</span><small></small><b>80</b></div><div class="prow"><span data-en="Milky French">Milky French</span><small></small><b>85</b></div><div class="prow"><span data-en="Ombré, babyboomer">Ombré, Babyboomer</span><small></small><b>90</b></div></div></div></div>
-        <div class="akt" data-a="2"><h3 data-en="Manicure">Maniküre</h3><p class="sub" data-en="Classic, with polish or with Shellac.">Klassisch, mit Nagellack oder mit Shellac.</p><div class="akt-cols"><div class="grp"><h5 data-en="Manicure">Maniküre</h5><div class="prow"><span data-en="Without colour">Ohne Farbe</span><small>25 Min.</small><b>35</b></div><div class="prow"><span data-en="With polish">Mit Nagellack</span><small></small><b>45</b></div><div class="prow"><span data-en="With Shellac colour">Mit Shellac-Farbe</span><small>45 Min.</small><b>55</b></div><div class="prow"><span data-en="With Shellac French">Mit Shellac French</span><small>45 Min.</small><b>60</b></div></div><div class="grp"><h5 data-en="Extras">Dazu</h5><div class="prow"><span data-en="Removal">Ablösen</span><small></small><b><em data-en="from">ab</em>20</b></div><div class="prow"><span data-en="Nail repair per finger">Nagelreparatur pro Finger</span><small></small><b>8</b></div></div></div></div>
-        <div class="akt" data-a="3"><h3 data-en="Pedicure">Pediküre</h3><p class="sub" data-en="In the massage chair.">Im Massagesessel.</p><div class="akt-cols"><div class="grp"><h5 data-en="Pedicure">Pediküre</h5><div class="prow"><span data-en="Without colour">Ohne Farbe</span><small></small><b>55</b></div><div class="prow"><span data-en="With polish">Mit Nagellack</span><small></small><b>70</b></div><div class="prow"><span data-en="With Shellac">Mit Shellac</span><small></small><b>80</b></div></div><div class="grp"><h5 data-en="Without pedicure">Ohne Pediküre</h5><div class="prow"><span data-en="Shellac for feet">Shellac für die Füsse</span><small></small><b>45</b></div></div></div></div>
+        <div class="akt" data-a="2"><h3 data-en="Manicure">Maniküre</h3><p class="sub" data-en="Classic, with polish or with Shellac.">Klassisch, mit Nagellack oder mit Shellac.</p><div class="akt-cols"><div class="grp"><h5 data-en="Manicure">Maniküre</h5><div class="prow"><span data-en="Without colour">Ohne Farbe</span><small data-en="25 min">25 Min.</small><b>35</b></div><div class="prow"><span data-en="With polish">Mit Nagellack</span><small></small><b>45</b></div><div class="prow"><span data-en="With Shellac colour">Mit Shellac-Farbe</span><small data-en="45 min">45 Min.</small><b>55</b></div><div class="prow"><span data-en="With Shellac French">Mit Shellac French</span><small data-en="45 min">45 Min.</small><b>60</b></div></div><div class="grp"><h5 data-en="Extras">Dazu</h5><div class="prow"><span data-en="Removal">Ablösen</span><small></small><b><em data-en="from">ab</em>20</b></div><div class="prow"><span data-en="Nail repair per finger">Nagelreparatur pro Finger</span><small></small><b>8</b></div></div></div></div>
+        <div class="akt" data-a="3"><h3 data-en="Pedicure">Pediküre</h3><p class="sub" data-en="In the massage chair.">Im Massagesessel.</p><div class="akt-cols"><div class="grp"><h5 data-en="Pedicure">Pediküre</h5><div class="prow"><span data-en="Without colour">Ohne Farbe</span><small></small><b>55</b></div><div class="prow"><span data-en="With polish">Mit Nagellack</span><small></small><b>70</b></div><div class="prow"><span data-en="With Shellac">Mit Shellac</span><small></small><b>80</b></div></div><div class="grp"><h5 data-en="Without pedicure">Ohne Pediküre</h5><div class="prow"><span data-en="Shellac for feet">Shellac für die Füsse</span><small></small><b>50</b></div></div></div></div>
         <div class="akt" data-a="4"><h3 data-en="Lashes">Wimpern</h3><p class="sub" data-en="From natural to wispy.">Von natürlich bis Wispy.</p><div class="akt-cols"><div class="grp"><h5 data-en="Natural look">Natural Look</h5><div class="prow"><span data-en="New set">Neues Set</span><small></small><b>90</b></div><div class="prow"><span data-en="Infill after 2 weeks">Auffüllen nach 2 Wochen</span><small></small><b>70</b></div><div class="prow"><span data-en="Infill after 3 weeks">Auffüllen nach 3 Wochen</span><small></small><b>80</b></div></div><div class="grp"><h5 data-en="Mascara look">Mascara Look</h5><div class="prow"><span data-en="New set">Neues Set</span><small></small><b>130</b></div><div class="prow"><span data-en="Infill after 2 weeks">Auffüllen nach 2 Wochen</span><small></small><b>90</b></div><div class="prow"><span data-en="Infill after 3 weeks">Auffüllen nach 3 Wochen</span><small></small><b>110</b></div></div><div class="grp"><h5 data-en="Mega volume and wispy">Mega Volume und Wispy</h5><div class="prow"><span data-en="New set">Neues Set</span><small></small><b>160</b></div><div class="prow"><span data-en="Infill after 2 weeks">Auffüllen nach 2 Wochen</span><small></small><b>110</b></div><div class="prow"><span data-en="Infill after 3 weeks">Auffüllen nach 3 Wochen</span><small></small><b>130</b></div></div><div class="grp"><h5 data-en="Lifting &amp; removal">Lifting &amp; Entfernen</h5><div class="prow"><span data-en="Lash lift">Wimpernlifting</span><small></small><b>80</b></div><div class="prow"><span data-en="Lash removal">Wimpern entfernen</span><small></small><b>30</b></div></div></div></div>
         <div class="akt" data-a="5"><h3 data-en="Design">Design</h3><p class="sub" data-en="Added to the price of your set.">Wird zum Set dazugerechnet.</p><div class="akt-cols"><div class="grp"><h5 data-en="Effects">Effekte</h5><div class="prow"><span data-en="Chrome">Chrome</span><small></small><b>20</b></div><div class="prow"><span data-en="Cat eye">Cat Eye</span><small></small><b>10</b></div><div class="prow"><span data-en="Double French">Double French</span><small></small><b>15</b></div><div class="prow"><span data-en="Glitter">Glitzer</span><small></small><b><em data-en="from">ab</em>2</b></div><div class="prow"><span data-en="Extra long">Extra lang</span><small></small><b><em data-en="from">ab</em>5</b></div></div><div class="grp"><h5 data-en="Nail art">Nail Art</h5><div class="prow"><span data-en="Minimalist design">Minimalist Design</span><small></small><b><em data-en="from">ab</em>3</b></div><div class="prow"><span data-en="Marble art">Marble Art</span><small></small><b><em data-en="from">ab</em>4</b></div><div class="prow"><span data-en="Airbrush">Airbrush</span><small></small><b><em data-en="from">ab</em>3</b></div><div class="prow"><span data-en="3D design">3D-Design</span><small></small><b><em data-en="from">ab</em>5</b></div><div class="prow"><span data-en="3D flowers">3D-Blumen</span><small></small><b><em data-en="from">ab</em>8</b></div><div class="prow"><span data-en="Rhinestones">Strasssteine</span><small></small><b><em data-en="from">ab</em>1</b></div></div></div></div>
         </div>
@@ -1391,9 +1404,9 @@ html #salons .infocard,html #programm .akt-stage,html #kritiken .kq{background-c
       <a class="loge" href="https://www.instagram.com/moonnails.zh/" target="_blank" rel="noopener" aria-label="Moon Nails auf Instagram">
         <span class="lg-top">
           <span class="lg-txt"><span class="lg-k">Instagram</span>
-          <span class="lg-h" data-en="@moonnails.zh <em>nails in your feed</em>">@moonnails.zh <em>Nägel im Feed</em></span></span>
+          <span class="lg-h" data-en="@moonnails.zh <em>nails in&nbsp;your&nbsp;feed</em>">@moonnails.zh <em>Nägel im Feed</em></span></span>
           <span class="lg-count"><b id="lgZahl" data-n="4472">4’472</b><span data-en="followers on Instagram">Follower auf Instagram</span></span>
-          <span class="lg-go" data-en="To the profile →">Zum Profil →</span>
+          <span class="lg-go" data-en="View profile →">Zum Profil →</span>
         </span>
         <span class="lg-row"><img loading="lazy" src="img/ig_022.webp" alt=""><img loading="lazy" src="img/ig_118.webp" alt=""><img loading="lazy" src="img/ig_148.webp" alt=""><img loading="lazy" src="img/ig_143.webp" alt=""><img loading="lazy" src="img/ig_045.webp" alt=""><img loading="lazy" src="img/ig_131.webp" alt=""><img loading="lazy" src="img/ig_077.webp" alt=""></span>
       </a>
@@ -1406,7 +1419,7 @@ html #salons .infocard,html #programm .akt-stage,html #kritiken .kq{background-c
   <div class="wrap">
     <div class="sec-head reveal">
       <div><span class="kicker" data-en="What clients say">Kundenstimmen</span>
-      <h2 class="t" data-en="Five stars, <em>again and again</em>">Fünf Sterne, <em>immer&nbsp;wieder</em></h2></div>
+      <h2 class="t" data-en="Five stars, <em>again and&nbsp;again</em>">Fünf Sterne, <em>immer&nbsp;wieder</em></h2></div>
       <div class="score"><div><b data-en="4.8">4,8</b>Treatwell</div><div><b>3460</b><span data-en="reviews">Bewertungen</span></div></div>
     </div>
     <div class="krit reveal">
@@ -1431,9 +1444,9 @@ html #salons .infocard,html #programm .akt-stage,html #kritiken .kq{background-c
     <div class="gs-ticket reveal">
       <div class="gs-l">
         <span class="kicker" data-en="Online booking">Online buchen</span>
-        <h2 class="t" data-en="Your appointment <em>under the&nbsp;moon</em>">Ihr Termin <em>unter dem&nbsp;Mond</em></h2>
-        <p data-en="Free times and prices are online, day and&nbsp;night.">Freie Zeiten und Preise sind online, Tag und&nbsp;Nacht.</p>
-        <div class="gs-cta"><a class="btn btn-gold" href="https://www.treatwell.ch/ort/moon-nails-beauty/" target="_blank" rel="noopener" data-en="See free times">Freie Zeiten ansehen</a></div>
+        <h2 class="t" data-en="Your appointment <em>under&nbsp;the&nbsp;moon</em>">Ihr Termin <em>unter dem&nbsp;Mond</em></h2>
+        <p data-en="Available times and prices are online, day and&nbsp;night.">Freie Zeiten und Preise sind online, Tag und&nbsp;Nacht.</p>
+        <div class="gs-cta"><a class="btn btn-gold" href="https://www.treatwell.ch/ort/moon-nails-beauty/" target="_blank" rel="noopener" data-en="See available times">Freie Zeiten ansehen</a></div>
       </div>
       <div class="gs-r" aria-hidden="true">
         <div class="gcard"><span class="gc-shine"></span>
@@ -1453,7 +1466,7 @@ html #salons .infocard,html #programm .akt-stage,html #kritiken .kq{background-c
         <div class="fin-mond"><span class="mw mw-termin" data-mond="halb" aria-hidden="true"><canvas width="840" height="840"></canvas></span><p class="fin-big" style="margin-top:12px" data-en="See you at your next <em>appointment</em>">Bis zum nächsten <em>Termin</em></p></div>
         <div class="fin-adr">
           <a href="https://www.google.com/maps/search/?api=1&amp;query=Moon+Nails+%26+Beauty+Badenerstrasse+370+8004+Z%C3%BCrich" target="_blank" rel="noopener"><small data-en="Address">Adresse</small><b>Badenerstrasse 370</b><span>8004 Zürich</span></a>
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=Moon+Nails+%26+Beauty+Badenerstrasse+370+8004+Z%C3%BCrich" target="_blank" rel="noopener"><small data-en="Getting here">Anfahrt</small><b data-en="District 4">Kreis 4</b><span >Route&nbsp;in&nbsp;Google&nbsp;Maps&nbsp;→</span></a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Moon+Nails+%26+Beauty+Badenerstrasse+370+8004+Z%C3%BCrich" target="_blank" rel="noopener"><small data-en="Getting here">Anfahrt</small><b data-en="District 4">Kreis 4</b><span data-en="Directions in&nbsp;Google&nbsp;Maps&nbsp;→">Route&nbsp;in&nbsp;Google&nbsp;Maps&nbsp;→</span></a>
         </div>
         <div class="hero-cta" style="margin-top:18px"><a class="btn btn-ink" href="tel:+41442015656">044 201 56 56</a><a class="btn btn-ghost" href="https://www.instagram.com/moonnails.zh/" target="_blank" rel="noopener">Instagram</a><a class="btn btn-ghost" href="https://www.treatwell.ch/ort/moon-nails-beauty/" target="_blank" rel="noopener">Treatwell</a></div>
       </div>
@@ -1517,7 +1530,7 @@ function renderSalon(){const s=SAL[cur];
   $('#siName').textContent=lang==='en'&&s.name_en?s.name_en:s.name;$('#siAddr').textContent=lang==='en'&&s.addr_en?s.addr_en:s.addr;
   $('#siChips').innerHTML=s.chips[lang].map(c=>'<span class="chip">'+c+'</span>').join('');
   $('#siActs').innerHTML='<a class="btn btn-ink" href="'+s.book+'" target="_blank" rel="noopener">'+tt('Termin buchen','Book now')+'</a>'+
-    (s.map?'<a class="btn btn-ghost" href="'+s.map+'" target="_blank" rel="noopener">'+tt('Route in Google Maps','Route in Google Maps')+'</a>':'');
+    (s.map?'<a class="btn btn-ghost" href="'+s.map+'" target="_blank" rel="noopener">'+tt('Route in Google Maps','Directions in Google Maps')+'</a>':'');
   renderDays();renderTicket()}
 $$('.stagecard').forEach(c=>c.addEventListener('click',()=>{if(cur===c.dataset.s)return;cur=c.dataset.s;const si=$('#salonInfo');si.classList.remove('wiping');void si.offsetWidth;si.classList.add('wiping');$$('.stagecard').forEach(x=>x.classList.toggle('on',x===c));setTimeout(renderSalon,380);setTimeout(()=>si.classList.remove('wiping'),850)}));
 /* Ticket im Hero */
@@ -4241,15 +4254,15 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&colCtrl.classList.contains('
 $$('#segFin button,#segLen button').forEach(b=>b.addEventListener('click',()=>{if(colCtrl.classList.contains('pal'))pal(false)}));
 $$('#segEx button').forEach(b=>b.addEventListener('click',()=>{if(b.disabled)return;const v=b.dataset.v,i=st.ex.indexOf(v);i<0?st.ex.push(v):st.ex.splice(i,1);update(true)}));
 function hint(ax){
-  if(nat()&&ax!=='len'&&(!NATD||ax==='fin'||ax==='form'))return ax==='fin'?'– Maniküre mit Shellac':'';
-  if(ax==='col'&&colOff())return st.fin?'– nur bei Einfarbig oder Gold-Linien':'';
+  if(nat()&&ax!=='len'&&(!NATD||ax==='fin'||ax==='form'))return ax==='fin'?'Maniküre mit Shellac':'';
+  if(ax==='col'&&colOff())return st.fin?'nur bei Einfarbig oder Gold-Linien':'';
   if(ax==='ex')return '';
   if(ax==='fr')return hint('fb')||hint('ft');
   const btns=$$('#'+AX[ax]+' button').filter(b=>!b.hidden),off=btns.filter(b=>b.disabled);if(!off.length)return '';
   const on=btns.filter(b=>!b.disabled).map(b=>lab(ax,b.dataset.v)),offL=off.map(b=>lab(ax,b.dataset.v));if(!on.length)return '';
-  if(ax==='fx'&&on.length===1&&btns.find(b=>!b.disabled).dataset.v==='none')return '– '+(st.fin&&st.fin!=='farbe'?'bei '+lab('fin',st.fin)+': ':'')+'Effekte nur im Salon (kein Foto)';
+  if(ax==='fx'&&on.length===1&&btns.find(b=>!b.disabled).dataset.v==='none')return (st.fin&&st.fin!=='farbe'?'bei '+lab('fin',st.fin)+': ':'')+'Effekte nur im Salon (kein Foto)';
   const by=AXES.filter(o=>o!==ax&&st[o]!=null&&!isOff(o)&&o!=='fb'&&o!=='ft'&&!(o==='tn'&&st.tn==='T1')).map(o=>o==='tn'?'Hautton '+st.tn.slice(1):o==='fin'&&st.fin==='french'&&ax!=='fb'&&ax!=='ft'?'French'+(st.fb&&!isOff('fb')?' '+lab('fb',st.fb):'')+(st.ft&&!isOff('ft')?'/'+lab('ft',st.ft):''):lab(o,st[o]));
-  return '– '+(on.length<offL.length?'Foto: nur '+on.join(', '):'ohne Foto: '+offL.join(', '))+' · im Salon möglich';
+  return (on.length<offL.length?'Foto: nur '+on.join(', '):'ohne Foto: '+offL.join(', '))+' · im Salon möglich';
 }
 /* Hautton: nur echte Fotos; Stufen ohne Foto werden übersprungen, die Wahl bleibt sonst stehen */
 const TN=['T1','T2','T3','T4','T5'];
@@ -4274,7 +4287,7 @@ function update(user){
     const av=TN.map(t=>t===st.tn||okTone(t));$$('.tone-ticks i').forEach((i,k)=>i.classList.toggle('off',!av[k]));
     const n=av.filter(Boolean).length;toneR.disabled=n<2;toneR.setAttribute('aria-valuetext','Hautton '+(TN.indexOf(st.tn)+1)+' von 5');
     toneLast=TN.indexOf(st.tn)+1;toneR.value=toneLast;
-    $('#toneHint').textContent=n<2?'– nur bei Nude ohne Effekt':''; }
+    $('#toneHint').textContent=n<2?'nur bei Nude ohne Effekt':''; }
   /* French: dieselbe Zeile zeigt Basis und Spitze statt der Farben – keine zusätzliche Höhe */
   const frMode=st.fin==='french'&&!nat()&&HAS.fb.size>0;
   $('#segCol').hidden=frMode;$('#frBox').hidden=!frMode;$('#colTitle').textContent=frMode?'French':'Farbe';
@@ -4295,16 +4308,16 @@ function update(user){
   /* Design ohne Preis in der Preisliste (z. B. French auf Lang/XL): Einfarbig-Preis als «ab», Rest im Studio */
   let studio=false;
   const baseOf=k=>{if(!st.len)return null;if(nat()){return P[k].natur}const r=P[k][st.len];if(!r)return null;if(!r[finKey]){if(!r.farbe)return null;studio=true;return r.farbe}const m=milkyT(k);return m?[r[finKey][0],m[1]]:r[finKey]};
-  const add=p=>[p+(st.fx==='chrome'?20:0)+(nat()?(st.fin==='french'?5:0):(st.fx==='glitzer'?2:0)+(geoB?3:0)+(st.ex.includes('steine')?1:0)+(st.ex.includes('charms')?5:0))];
+  const add=p=>[p+(!nat()&&st.fin==='french'&&st.fb==='milky'?5:0)+(st.fx==='chrome'?20:0)+(nat()?(st.fin==='french'?5:0):(st.fx==='glitzer'?2:0)+(geoB?3:0)+(st.ex.includes('steine')?1:0)+(st.ex.includes('charms')?5:0))];
   const bN=baseOf('neu'),bA=baseOf('auf');
   const pe=$('#resPrice'),el=$('#resPrice span'),abD=(!nat()&&!st.fin)||studio||exs.length>0,ab=!nat()&&(abD||st.len==='xl'||st.fx==='glitzer'||!!geoB);
   if(bN){const [pr]=add(bN[0],'neu');
     $('#resName').textContent=(nat()?'':'Neues Set · ')+parts.join(' · ');
     pe.style.visibility='visible';$('#resPrice small').textContent=(ab?(lang==='en'?'from':'ab')+'\u00a0':'')+'CHF';const txt=fmtP(pr);if(el.textContent!==txt){el.textContent=txt;el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}
-    $('#resEx').textContent=[bA&&'Auffüllen ab\u00a0CHF\u00a0'+fmtP(add(bA[0])[0]),studio?'Preis im Salon':(abD&&'genauer Preis mit Design')].filter(Boolean).join(' · ');
+    $('#resEx').textContent=[bA&&'Auffüllen '+(ab?'ab\u00a0':'')+'CHF\u00a0'+fmtP(add(bA[0])[0]),studio?'Preis im Salon':(abD&&'genauer Preis mit Design')].filter(Boolean).join(' · ');
   }else{
     pe.style.visibility='hidden';
-    $('#resName').textContent=parts.length?parts.join(' · '):'Wählen Sie die Länge, der Preis erscheint sofort.';
+    $('#resName').textContent=parts.length?parts.join(' · '):'Wählen Sie die Länge, der Preis erscheint\u00a0sofort.';
     $('#resEx').textContent=parts.length?'Für den Preis noch: Länge':'';
   }
   const desC=st.fin==='french'?['French'+(st.fw==='fein'?' fein':''),st.fb&&lab('fb',st.fb),st.ft&&'/ '+lab('ft',st.ft)].filter(Boolean).join(' '):st.fin==='geo'?['Gold-Linien',st.col&&lab('col',st.col)].filter(Boolean).join(' · '):st.fin&&st.fin!=='farbe'?lab('fin',st.fin):(st.col&&lab('col',st.col)),fxC=st.fx&&st.fx!=='none'&&lab('fx',st.fx);
@@ -4349,12 +4362,12 @@ setIO.observe($('#setgrid'));
 
 
 /* ---------- Konfigurator auf Englisch ---------- */
-const KEN=[['Kurz natur (Maniküre mit Shellac)','Short natural (manicure with Shellac)'],['Extra lang (Schablone)','Extra long (sculpted on forms)'],['Maniküre mit Shellac','manicure with Shellac'],['Maniküre + Shellac','manicure + Shellac'],['mit Ombré','with ombré'],['Hier stellen Sie Ihr Set zusammen und sehen sofort den Preis. Im Studio warten viel mehr Farben, Nuancen und Designs, ganz nach Ihrem Wunsch.','Put your set together here and see the price straight away. In the studio there are many more colours, shades and designs, just as you wish.'],['Strass und Charms setzen wir im Studio nach Ihrem Wunsch','Rhinestones and charms are set in the studio as you wish'],['Charms setzen wir im Studio nach Ihrem Wunsch','Charms are set in the studio as you wish'],['Strass setzen wir im Studio nach Ihrem Wunsch','Rhinestones are set in the studio as you wish'],['Effekte nur im Salon (kein Foto)','finishes in the salon only (no photo)'],['Foto: nur ','photo: only '],['ohne Foto: ','no photo: '],['Auffüllen ab\u00a0','Infill from\u00a0'],['ab 3','from 3'],['ab 1','from 1'],['ab 5','from 5'],['ab 2','from 2'],['Feine Linien','Fine lines'],['mit feinen Linien','with fine lines'],['\u00a0Min.','\u00a0min'],['Zur Inspiration. Den genauen Farbton wählen Sie mit Ihrer Nail-Artistin.','For inspiration. Choose the exact shade with your nail artist.'],['Wählen Sie die Länge, der Preis erscheint sofort.','Choose a length, the price appears instantly.'],['Für den Preis noch: Länge','For the price: choose a length'],
+const KEN=[['nur bei Einfarbig oder Gold-Linien','only with one colour or gold lines'],['nur bei Nude ohne Effekt','only with nude, no effect'],['Kurz natur (Maniküre mit Shellac)','Short natural (manicure with Shellac)'],['Extra lang (Schablone)','Extra long (sculpted on forms)'],['Maniküre mit Shellac','manicure with Shellac'],['Maniküre + Shellac','manicure + Shellac'],['mit Ombré','with ombré'],['Hier stellen Sie Ihr Set zusammen und sehen sofort den Preis. Im Studio warten viel mehr Farben, Nuancen und Designs, ganz nach Ihrem Wunsch.','Put your set together here and see the price straight away. In the studio there are many more colours, shades and designs to suit your taste.'],['Strass und Charms setzen wir im Studio nach Ihrem Wunsch','Rhinestones and charms are added in the studio, just the way you like them'],['Charms setzen wir im Studio nach Ihrem Wunsch','Charms are added in the studio, just the way you like them'],['Strass setzen wir im Studio nach Ihrem Wunsch','Rhinestones are added in the studio, just the way you like them'],['Effekte nur im Salon (kein Foto)','effects in the salon only (no photo)'],['Foto: nur ','photo: only '],['ohne Foto: ','no photo: '],['Auffüllen ab\u00a0','Infill from\u00a0'],['ab 3','from 3'],['ab 1','from 1'],['ab 5','from 5'],['ab 2','from 2'],['Feine Linien','Fine lines'],['mit feinen Linien','with fine lines'],['\u00a0Min.','\u00a0min'],['Zur Inspiration. Den genauen Farbton wählen Sie mit Ihrer Nail-Artistin.','For inspiration. Choose the exact shade with your nail artist.'],['Wählen Sie die Länge, der Preis erscheint\u00a0sofort.','Choose a length, the price appears instantly.'],['Für den Preis noch: Länge','For the price: choose a length'],
  ['Ihr Set erscheint hier','Your set appears here'],['genauer Preis mit Design','exact price with design'],
- ['Auffüllen ab CHF','Infill from CHF'],['Preis im Salon','price in the salon'],
+ ['Auffüllen ab CHF','Infill from CHF'],['Auffüllen\u00a0CHF','Infill\u00a0CHF'],['Preis im Salon','price in the salon'],
  ['Neues Set','New set'],['Kurz natur','Short natural'],['Extra lang','Extra long'],['einfarbig','one colour'],['Einfarbig','One colour'],
  ['mit French','with French'],['mit Gold-Linien','with gold lines'],['Gold-Linien','Gold lines'],['Glitzer','Glitter'],['Mandel','Almond'],['Eckig','Square'],['Strass','Rhinestones'],
- ['Hautton','Skin tone'],['Länge','Length'],['Form','Shape'],['Farbe','Colour'],['Effekt','Finish'],['Ohne','None'],['Spitze','tip'],['Basis','base'],['Ihr Set','Your set'],['Vorschau','Preview'],
+ ['Hautton','Skin tone'],['Länge','Length'],['Form','Shape'],['Farbe','Colour'],['Effekt','Effect'],['Ohne','None'],['Spitze','tip'],['Basis','base'],['Ihr Set','Your set'],['Vorschau','Preview'],
  ['Schliessen','Close'],['Palette','Palette'],['ab\u00a0','from\u00a0'],['Kurz','Short'],['Lang','Long'],['Min.','min'],[' nur bei ',' only with '],[' – nur ',' – only '],[': nur ',': only '],['kein ','no '],['bei ','with '],
  ['Foto: nur ','photo: only '],['ohne Foto: ','no photo: '],[' · im Salon möglich',' · possible in the salon'],['Weiss & Schwarz','White & black'],['Bordeaux','Burgundy'],['Blau','Blue'],['Braun','Brown'],['Bunt','Colourful'],['Grün','Green'],['Weiss','White'],['Rot','Red'],['Rosa','Pink'],['Schwarz','Black'],['Flieder','Lilac'],['klassisch','classic'],['Linie','Line'],[' fein',' fine'],['fein','fine']];
 let kLang='de';
@@ -4381,7 +4394,7 @@ if(document.documentElement.lang==='en')window.__konfLang('en');
     seg.addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b||!b.classList.contains('on'))return;
       const f=seg.querySelector(`[data-v="${back[id]}"]`);if(!f||f.disabled)return;e.stopPropagation();e.preventDefault();f.click()},true)});
   const lab=()=>document.querySelectorAll('#atelier .seg button[data-p],#atelier #segEx button').forEach(b=>{const n=b.childNodes[0].textContent.trim();
-    b.setAttribute('aria-pressed',b.classList.contains('on'));b.title=b.classList.contains('on')?n+' – nochmals tippen zum Entfernen':''});
+    b.setAttribute('aria-pressed',b.classList.contains('on'));b.title=b.classList.contains('on')?n+(document.documentElement.lang==='en'?', tap again to remove':', nochmals tippen zum Entfernen'):''});
   new MutationObserver(lab).observe(document.getElementById('atelier'),{subtree:true,attributes:true,attributeFilter:['class']});lab()})();
 
 
@@ -4437,15 +4450,16 @@ if(document.documentElement.lang==='en')window.__konfLang('en');
   const note=t=>{const n=$('#saNote');n.textContent=t;clearTimeout(note.t);note.t=setTimeout(()=>{n.textContent=''},90000)};
   /* Buchen: Set kopieren, echte Buchungsseite des gewählten Salons öffnen – dort wird nichts automatisch abgeschickt */
   $('#saBook')&&$('#saBook').addEventListener('click',()=>{const t=setText(),url=($('#tBook')||{}).href||'https://www.treatwell.ch/ort/moon-nails-beauty/';
-    const done=()=>note(en()?'Your set is copied. At Treatwell it fits into the note field.':'Ihr Set ist kopiert. Bei Treatwell passt es in das Feld Bemerkung.');
+    const done=()=>note(en()?'Your set has been copied. You can paste it into the notes field on Treatwell.':'Ihr Set ist kopiert. Bei Treatwell passt es in das Feld Bemerkung.');
+    const fail=()=>note(en()?'Copying was not possible here.':'Kopieren war hier nicht möglich.');
     if($('#stageKind').textContent.trim()===(en()?'Preview':'Vorschau')){window.open(url,'_blank','noopener');return}
-    try{navigator.clipboard.writeText(t).then(done,done)}catch(e){done()}
+    try{navigator.clipboard.writeText(t).then(done,fail)}catch(e){fail()}
     window.open(url,'_blank','noopener')});
   /* Als Bild speichern */
   $('#saPic')&&$('#saPic').addEventListener('click',async()=>{const ph=$('#miniImg')||document.querySelector('#stage .ph.on');const W=1080,H=1350;const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
     try{await document.fonts.ready}catch(e){}
     const img=new Image();img.crossOrigin='anonymous';img.src=ph.src+(ph.src.includes('?')?'&':'?')+'cors=1';
-    try{await img.decode()}catch(e){note(en()?'Image could not be loaded – please try again.':'Bild konnte nicht geladen werden, bitte nochmals versuchen.');return}
+    try{await img.decode()}catch(e){note(en()?'The image could not be loaded. Please try again.':'Bild konnte nicht geladen werden, bitte nochmals versuchen.');return}
     g.fillStyle='#F6F7F9';g.fillRect(0,0,W,H);
     g.fillStyle='#20222B';g.fillRect(0,0,W,120);g.fillStyle='#B4BCD1';g.font='300 34px "Josefin Sans"';g.textAlign='center';g.fillText('M O O N   N A I L S   ·   Z Ü R I C H',W/2,74);
     const aw=640,ah=800,ax=(W-aw)/2,ay=170;g.save();g.beginPath();g.moveTo(ax,ay+aw/2);g.arc(ax+aw/2,ay+aw/2,aw/2,Math.PI,0);g.lineTo(ax+aw,ay+ah);g.lineTo(ax,ay+ah);g.closePath();g.clip();
@@ -4585,7 +4599,7 @@ html .akt-stage .vh{display:none!important}
 <style>.recht-l{display:inline-flex;gap:18px}.recht-l button{background:none;border:0;padding:6px 0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.recht-l button:hover{opacity:.75}
 .recht-d{width:min(520px,calc(100% - 32px));max-height:85vh;overflow:auto;box-sizing:border-box;margin:auto;border:0;border-radius:18px;padding:28px;background:#fffdf9;color:#2a2320;font-size:16px;line-height:1.55;text-align:left}.recht-d::backdrop{background:rgba(15,10,8,.6)}.recht-d h2{margin:0 0 12px;font-size:26px;line-height:1.2;color:inherit}.recht-d p{margin:0 0 12px;color:inherit;font-size:16px}.recht-d button{margin-top:6px;padding:12px 22px;border:0;border-radius:999px;background:#2a2320;color:#fffdf9;font:inherit;cursor:pointer}.recht-d button:hover{background:#4a3f39}</style>
 <dialog class="recht-d" id="recht-imp" lang="de" aria-labelledby="r1"><h2 id="r1">Impressum</h2><p>MOON Nails &amp; Beauty<br>Badenerstrasse 370, 8004 Zürich<br>Telefon 044 201 56 56</p><p> Die vollständigen Angaben ergänzt der Betrieb vor der Veröffentlichung.</p><button type="button">Schliessen</button></dialog>
-<dialog class="recht-d" id="recht-dat" lang="de" aria-labelledby="r2"><h2 id="r2">Datenschutz</h2><p>Diese Website setzt keine Cookies. Beim Aufruf verarbeitet der Hoster technisch nötige Daten wie die IP-Adresse.</p><p>Die Terminbuchung öffnet sich erst nach Ihrem Klick bei Treatwell. Dort gelten deren Datenschutzhinweise.</p><button type="button">Schliessen</button></dialog>
+<dialog class="recht-d" id="recht-dat" lang="de" aria-labelledby="r2"><h2 id="r2">Datenschutz</h2><p>Diese Website setzt keine Cookies. Beim Aufruf verarbeitet der Hoster technisch nötige Daten wie die IP-Adresse.</p><p>Die Terminbuchung öffnet sich erst nach Ihrem Klick bei Treatwell. Dort gelten die Datenschutzhinweise von Treatwell.</p><button type="button">Schliessen</button></dialog>
 <script>document.querySelectorAll("[data-recht]").forEach(function(b){b.onclick=function(){document.getElementById("recht-"+b.dataset.recht).showModal()}});document.querySelectorAll(".recht-d").forEach(function(d){d.onclick=function(e){if(e.target===d||e.target.tagName==="BUTTON")d.close()}})</script>
 <script id="ideen-auto-js">
 /* 15.12 Mondlicht: die helle Gipsmondkarte wird im Browser beleuchtet. Ohne Beruehrung nimmt der Mond von Block zu Block zu. */
