@@ -1118,5 +1118,8 @@ html .kswitch.kfloat:not(#zz){position:fixed;top:calc(var(--hdr) + 8px);left:50%
 @media (max-width:653.98px){html .kswitch.kfloat:not(#zz) .kslab{display:none}}
 </style>
 <script>(function(){var k=document.querySelector(".kswitch"),e=document.getElementById("entwurf"),H=document.documentElement;if(!k||!e)return;function s(){var off=H.classList.contains("bar-off");if(off&&k.parentNode===e){document.body.appendChild(k);k.classList.add("kfloat");}else if(!off&&k.parentNode!==e){k.classList.remove("kfloat");e.insertBefore(k,e.firstChild);}}new MutationObserver(s).observe(H,{attributes:true,attributeFilter:["class"]});s();})();</script>
+<style id="jr-weg-css">/* 16.12 Julia: nichts schwebt ueber dem Text */
+html:not(.jr-oben) body .kswitch.kfloat.kfloat:not(#zz){display:none!important}
+</style><script>(function(){function f(){document.documentElement.classList.toggle("jr-oben",scrollY<120)}addEventListener("scroll",f,{passive:true});f()})();</script>
 </body>
 </html>
