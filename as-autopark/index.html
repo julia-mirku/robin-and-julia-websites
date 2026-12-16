@@ -280,6 +280,13 @@ main{position:relative}
 /* Nachtrag: die senkrechte Naht links läuft bis in die Quernaht der Kopfzeile hinein */
 .kopf::before{content:none}
 @media(min-width:1024px){.kopf::before{content:"";position:absolute;left:calc(var(--nahtx,-99px) - 12.5px);bottom:0;width:24px;height:4px;z-index:-1;pointer-events:none;background:linear-gradient(#f3d9b6,#f3d9b6) 4.05px 0/1.9px 100% no-repeat,linear-gradient(#f3d9b6,#f3d9b6) 18.05px 0/1.9px 100% no-repeat,linear-gradient(rgba(0,8,8,.75),rgba(0,8,8,.75)) 11px 0/2px 100% no-repeat}}
+/* Kontakt: gleiches Polster wie «Ihr jetziges Auto zählt mit» */
+#kontakt{padding:clamp(60px,6.4vw,96px) 0}
+#kontakt h2{font-size:clamp(29px,3.5vw,46px)}
+#kontakt .kk:not(.navi){padding:22px 24px 24px}#kontakt .kk .k{min-height:50px}
+.leder .l-fuss{background:rgba(0,22,22,.5)}
+.leder-an .fuss{background:none}
+@media(max-width:600px){#kontakt .kk:not(.navi){padding:20px}}
 </style>
 </head>
 <body>
@@ -534,8 +541,8 @@ neu();if(document.fonts)document.fonts.ready.then(hoch);if(gross.addEventListene
 (function(){
 var main=document.getElementById("top");if(!main||!window.ResizeObserver||!CSS.supports("clip-path",'path("M0 0L1 1Z")'))return;
 var L=document.createElement("div");L.className="leder";L.setAttribute("aria-hidden","true");
-L.innerHTML='<div class="l-wange"></div><div class="l-petrol"></div><div class="l-loch"></div><svg></svg>';main.appendChild(L);
-var wange=L.children[0],petrol=L.children[1],loch=L.children[2],svg=L.children[3],alt="";
+L.innerHTML='<div class="l-wange"></div><div class="l-petrol"></div><div class="l-loch"></div><div class="l-fuss"></div><svg></svg>';main.appendChild(L);
+var wange=L.children[0],petrol=L.children[1],loch=L.children[2],fuss=L.children[3],svg=L.children[4],fu=document.querySelector(".fuss"),alt="";
 function r3(n){return Math.round(n*1e4)/1e4}
 function r(n){return Math.round(n*10)/10}
 function d(p){return "M"+p.map(function(a){return r(a[0])+" "+r(a[1])}).join("L")}
@@ -546,13 +553,13 @@ function st(w,c,o,x){return '<path d="'+x+'" stroke="'+c+'" stroke-width="'+w+'"
 function polster(p,c,o,max){var x=d(p),h="";for(var i=1;i<=16;i++)h+=st(r(max*Math.pow(i/16,1.5)),c,r3(o*.36),x);return h}
 function faden(p,hell){var x=d(p),f=hell?["#E4C49D","#fff0d8","#000f0f"]:["#0d4a49","#4f8a86","#5a3712"],g='stroke-dasharray="7 4"';
  return '<g stroke-linecap="butt"><path d="'+x+'" stroke="'+f[2]+'" stroke-opacity="'+(hell?.3:.13)+'" stroke-width="7" '+g+'/><g transform="translate(.4 1.300)"><path d="'+x+'" stroke="'+f[2]+'" stroke-opacity=".5" stroke-width="2.200" '+g+'/></g><path d="'+x+'" stroke="'+f[0]+'" stroke-width="1.900" '+g+'/><g transform="translate(0 -.6)"><path d="'+x+'" stroke="'+f[1]+'" stroke-opacity=".6" stroke-width=".6" '+g+'/></g></g>'}
-function naht(p,a,b,br){/* a,b: Faden hell auf der einen und der anderen Seite */var x=d(p),dk=a&&b;
- return polster(p,dk?"#000d0d":"#553a1a",dk?.085:.036,br)+'<g transform="translate(0 2.200)">'+st(1.6,dk?"#4c8783":"#fff6e6",dk?.45:.75,x)+'</g>'+st(3.6,dk?"#000a0a":"#4a3216",.38,x)+st(1.5,"#1a1208",.6,x)+faden(par(p,-7),a)+faden(par(p,7),b)}
+function naht(p,a,b,br,hk){/* a,b: Faden hell auf der einen und der anderen Seite */var x=d(p),dk=a&&b;
+ return polster(p,dk?"#000d0d":"#553a1a",dk?hk?.05:.085:.036,br)+'<g transform="translate(0 2.200)">'+st(1.6,dk&&!hk?"#4c8783":"#fff6e6",dk&&!hk?.45:.75,x)+'</g>'+st(3.6,dk?"#000a0a":"#4a3216",.38,x)+st(1.5,"#1a1208",.6,x)+faden(par(p,-7),a)+faden(par(p,7),b)}
 function kopfnaht(m){var k=document.querySelector(".kopf");if(k)k.style.setProperty("--nahtx",(m+main.getBoundingClientRect().left-k.getBoundingClientRect().left)+"px")}
 function bau(){
- var W=main.clientWidth,H=main.offsetHeight,o=main.getBoundingClientRect().top,q=function(s){var e=main.querySelector(s),b=e.getBoundingClientRect();return{t:b.top-o,b:b.bottom-o}};
+ var W=main.clientWidth,F=fu.getBoundingClientRect().bottom-main.getBoundingClientRect().bottom,H=main.offsetHeight+F,o=main.getBoundingClientRect().top,q=function(s){var e=main.querySelector(s),b=e.getBoundingClientRect();return{t:b.top-o,b:b.bottom-o}};
  var he=q(".hero"),oc=q("#occasionen"),ab=q("#ablauf"),ei=q("#eintausch"),pl=q("#platz"),br=q("#bewertungen"),ko=q("#kontakt"),inn=main.querySelector("#occasionen .w").getBoundingClientRect().left;
- var key=[W,H,oc.t,ab.t,ei.t,pl.t,br.t,ko.t].map(Math.round).join();if(key===alt)return;alt=key;
+ var key=[W,H,oc.t,ab.t,ei.t,pl.t,br.t,ko.t,ko.b].map(Math.round).join();if(key===alt)return;alt=key;L.style.bottom=-F+"px";
  var breit=W>1023,b=breit?Math.min(40,W*.026):15,m=breit?Math.max(17,inn*.3):0,pb=breit?170:80,h="";
  function quer(y,k,x0,x1){x0=x0||0;x1=x1==null?W:x1;var w=x1-x0;return bez([x0,y-k],[x0+w*.28,y+k*.75],[x0+w*.72,y+k*.75],[x1,y-k])}
  /* Sitzfläche und Lehne: Quernaht zwischen Autos und Ablauf */
@@ -564,27 +571,28 @@ function bau(){
  if(breit)[[hk-2,ab.t-b*.9],[ab.t-b*.9,ei.t+b*.9],[ei.b-b*.9,br.t-18+b*.9]].forEach(function(z){[-1,1].forEach(function(s){var p=wg(z[0],z[1],s),x=s<0?0:W;flW+=d([[x,z[0]]].concat(p,[[x,z[1]]]))+"Z";N.push(p)})});
  wange.style.display=breit?"":"none";wange.style.clipPath='path("'+(flW||"M0 0Z")+'")';
  function cl(id,a,c){return '<clipPath id="'+id+'"><path d="'+d(a.concat(c.slice().reverse()))+'Z"/></clipPath>'}
- var lb=ko.t-(breit?2:0),t2=quer(lb,b*.45);
+ var lb=ko.t+(breit?14:12),t2=quer(lb,-b),u2=quer(ko.b-(breit?16:12),b);
  h+=cl("lcH",[[0,he.t],[W,he.t]],h0)+cl("lcA",h0,e1)+cl("lcB",e2,k1)+cl("lcC",k1,t2);
  N.forEach(function(p,i){h+='<g clip-path="url(#'+(i<4?"lcA":"lcB")+')">'+naht(p,0,0,90)+"</g>"});h+=naht(q1,0,0,pb);
  /* Petrolfarbene Teile */
  petrol.style.clipPath='path("'+d([[0,-2],[W,-2]].concat(h0.slice().reverse()))+'Z'+d(e1.concat(e2.slice().reverse()))+"Z"+d(k1.concat([[W,H+4],[0,H+4]]))+'Z")';
  /* Pfeifen im Sitzteil */
- var n=breit?12:5,i,x,g="";for(i=1;i<n;i++){x=W*i/n;var bg=(i/n-.5)*(breit?46:16),y0=e1[Math.round((e1.length-1)*i/n)][1],y1=e2[Math.round((e2.length-1)*i/n)][1],p=bez([x,y0],[x+bg,y0+(y1-y0)*.33],[x+bg,y1-(y1-y0)*.33],[x,y1]);
-  g+=polster(p,"#000d0d",.05,breit?64:44)+'<g transform="translate(3 0)">'+st(1.6,"#5d9893",.15,d(p))+'</g>'+st(2.2,"#000a0a",.36,d(p))}
- h+=g;
+ function pfeifen(e1,e2){var n=breit?12:5,i,x,g="";for(i=1;i<n;i++){x=W*i/n;var bg=(i/n-.5)*(breit?46:16),y0=e1[Math.round((e1.length-1)*i/n)][1],y1=e2[Math.round((e2.length-1)*i/n)][1],p=bez([x,y0],[x+bg,y0+(y1-y0)*.33],[x+bg,y1-(y1-y0)*.33],[x,y1]);
+  g+=polster(p,"#000d0d",.05,breit?64:44)+'<g transform="translate(3 0)">'+st(1.6,"#5d9893",.15,d(p))+'</g>'+st(2.2,"#000a0a",.36,d(p))}return g}
+ h+=pfeifen(e1,e2)+pfeifen(t2,u2);
+ fuss.style.clipPath='path("'+d(u2.concat([[W,H+4],[0,H+4]]))+'Z")';
  /* Gelochter Einsatz hinter dem Schlüsselbrett, die Wangen laufen weiter */
  var innen=function(p){return p[0]>=m&&p[0]<=W-m},in2=t2.filter(innen),in1=k1.filter(innen),yl=in1[0][1];
  loch.style.clipPath='path("'+d([[m,yl]].concat(in1,[[W-m,yl],[W-m,in2[0][1]]],in2.slice().reverse(),[[m,in2[0][1]]]))+'Z")';
- if(breit)[m,W-m].forEach(function(x){h+='<g clip-path="url(#lcC)">'+naht(bez([x,yl-20],[x,yl+200],[x,lb-200],[x,lb+20]),1,1,90)+"</g>"});
- h+=naht(t2,1,1,pb*.6);
+ if(breit)[m,W-m].forEach(function(x){h+='<g clip-path="url(#lcC)">'+naht(bez([x,yl-20],[x,yl+200],[x,lb-160],[x,lb+60]),1,1,90)+"</g>"});
+ h+=naht(t2,1,1,pb,1)+naht(u2,1,1,pb,1);
  /* Wo Creme und Petrol aufeinandertreffen */
  h+=breit?'<g clip-path="url(#lcH)">'+naht(bez([m,he.t-22.8],[m,he.t+(hk-he.t)*.33],[m,hk-(hk-he.t)*.33],[m,hk+20]),1,1,90)+"</g>":"";kopfnaht(m);
  h+=naht(h0,1,0,breit?70:50);
  h+=naht(e1,0,1,pb)+naht(e2,1,0,pb)+naht(k1,0,1,pb);
- svg.setAttribute("viewBox","0 0 "+W+" "+H);svg.innerHTML='<g fill="none" stroke-linejoin="round">'+h+"</g>";
+ svg.setAttribute("viewBox","0 -1 "+W+" "+H);svg.innerHTML='<g fill="none" stroke-linejoin="round">'+h+"</g>";
  document.documentElement.classList.add("leder-an")}
-bau();new ResizeObserver(bau).observe(main);addEventListener("load",bau);if(document.fonts)document.fonts.ready.then(bau);
+bau();var ro=new ResizeObserver(bau);ro.observe(main);ro.observe(fu);addEventListener("load",bau);if(document.fonts)document.fonts.ready.then(bau);
 })();
 </script>
 </body>
