@@ -51,10 +51,6 @@ section{position:relative}
 .voll{background:var(--pf);color:#fffaf5}.hohl{border-color:var(--pf);color:var(--pf);background:transparent}.weiss{background:var(--hell);color:var(--pf)}
 .btn:active{transform:scale(.97)}
 @media (hover:hover){.btn:hover{border-radius:16px}.voll:hover{background:var(--pf2);box-shadow:0 14px 26px -14px rgba(71,34,58,.8)}.hohl:hover{background:var(--pf);color:#fffaf5}.weiss:hover{background:var(--rose);box-shadow:0 12px 26px -12px rgba(0,0,0,.55)}}
-/* Entwurf */
-.mk{position:relative;z-index:61;background:var(--pf);color:#f6e7e1;font-size:13.500px;line-height:1.350;text-align:center;padding:6px 14px}
-.mk a{text-decoration:underline;text-underline-offset:2px}
-.mk a:hover{color:#fff}
 /* Kopfzeile */
 .top{position:sticky;top:0;z-index:60;background:var(--wand);transition:transform .4s var(--ease),box-shadow .3s}
 .top.fest{box-shadow:0 14px 26px -24px rgba(44,26,37,.7)}
@@ -71,7 +67,7 @@ section{position:relative}
 @media (max-width:900px){.nav{display:none}.top .wrap{height:66px;gap:8px}.logo img{height:34px}}
 @media (max-width:350px){.logo img{height:29px}.top .btn{padding:0 13px}}
 /* Erster Bildschirm */
-.hero{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;height:min(calc(100svh - 108px),820px);min-height:490px;margin-bottom:calc(var(--sy)*.6);isolation:isolate}
+.hero{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;height:min(calc(100svh - 78px),820px);min-height:490px;margin-bottom:calc(var(--sy)*.6);isolation:isolate}
 .h-text{grid-area:1/1;align-self:center;padding:20px 24px 24px max(20px,calc((100vw - 1200px)/2))}
 .hero h1{font-size:clamp(50px,min(6vw,11.5svh),86px);line-height:.96}
 .hero h1 em{display:block;white-space:nowrap}
@@ -232,7 +228,6 @@ dialog{width:min(560px,calc(100% - 32px));max-height:86vh;border:0;border-radius
 <script defer src="/shared/umami-events.js"></script>
 </head>
 <body>
-<div class="mk" role="note">Website-Entwurf von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · nur&nbsp;zur&nbsp;Ansicht</div>
 <header class="top" id="top"><div class="wrap">
   <a class="logo" href="#start" aria-label="BUPBE Nails &amp; Beauty, zum Seitenanfang"><img src="img/logo.png" width="657" height="200" alt="BUPBE Nails &amp; Beauty"></a>
   <nav class="nav" aria-label="Hauptnavigation"><a href="#arbeiten">Arbeiten</a><a href="#preise" class="pauf">Preise</a><a href="#team">Team</a><a href="#salon">Salon</a><a href="#besuch">Besuch</a></nav>
@@ -312,7 +307,7 @@ dialog{width:min(560px,calc(100% - 32px));max-height:86vh;border:0;border-radius
   </div></div></div></div></section>
 </div>
 </main>
-<footer class="fuss"><button type="button" data-dlg="impressum">Impressum</button><button type="button" data-dlg="datenschutz">Datenschutz</button><span class="jr-fuss">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></span></footer>
+<footer class="fuss"><button type="button" data-dlg="impressum">Impressum</button><button type="button" data-dlg="datenschutz">Datenschutz</button><span class="jr-fuss">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></span><span>nur&nbsp;zur&nbsp;Ansicht</span></footer>
 
 <div class="flor" id="flor"></div>
 <aside class="lade" id="preise" role="dialog" aria-modal="true" aria-label="Alle Preise" aria-hidden="true">
