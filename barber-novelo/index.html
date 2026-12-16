@@ -340,6 +340,20 @@ main a,main button,main [tabindex]{scroll-margin:88px 0 20px}
 #h-preise>span{display:block}
 @media(max-width:700px){#h-preise{font-size:clamp(30px,9.4vw,48px)}#h-preise i{display:block}}
 #h-preise i{font-style:normal}
+.nw{white-space:nowrap}.sti p{text-wrap:wrap}.zit{text-wrap:balance}.ko{box-shadow:0 2px 0 var(--grau)}
+/* Handy quer: Aufbau wie am Computer, Knoepfe im ersten Bild */
+@media(min-width:560px) and (max-width:980px) and (max-height:500px){
+.start{display:block;height:100svh;min-height:330px;background:linear-gradient(180deg,#b1bac1,#c9d0d5)}
+.buehne{position:absolute;inset:0;height:auto;background:none}
+.wort{top:66px;height:min(21vw,45svh,max(100svh,330px) - 222px)}.wort .breit{display:block}.wort .schmal{display:none}
+.kopf{height:min(100%,52vw);bottom:-20%}
+.start-in{position:absolute;left:var(--pad);right:var(--pad);bottom:16px;display:flex;background:none;padding:0}
+.start h1{font-size:clamp(27px,3.6vw,34px);max-width:8.6em}.start-l{width:36vw}.start .cta{margin-top:12px}.start .cta .btn{min-height:44px;padding:0 16px;flex:0 1 auto}.start .btn.w{background:#fff}
+.start-r{width:25vw;grid-template-columns:1fr;margin:0;gap:8px}.info{font-size:14px}.info b{font-size:23px}
+#schnitte{background:none}
+#menue{padding:10px var(--pad) 14px}#menue nav{gap:0}#menue nav a{font-size:min(39px,9.4svh)}
+dialog:not(#menue){width:min(620px,calc(100vw - 32px));padding:20px 28px 18px}dialog:not(#menue) h2{font-size:30px;margin-bottom:8px}dialog:not(#menue) p{font-size:15px;line-height:1.45;margin-bottom:8px}dialog:not(#menue) .btn{min-height:44px;margin-top:2px}
+}
 </style>
 </head>
 <body>
@@ -418,7 +432,7 @@ main a,main button,main [tabindex]{scroll-margin:88px 0 20px}
       <div><dt>2024</dt><dd>Abschluss EFZ<span>Kanton St.&nbsp;Gallen, coiffureSUISSE</span></dd></div>
       <div><dt>2025</dt><dd>Fade-Training<span>Look &amp; Learn mit WizdomBlendz</span></dd></div>
     </dl>
-    <blockquote class="zit">«Hier ist einer am Werk der ausgebildet wurde und genau weiss was er&nbsp;tut<span class="gu">»</span><cite>Daniele Imondi auf Google</cite></blockquote>
+    <blockquote class="zit">«Hier ist einer am Werk der ausgebildet wurde und genau <span class="nw">weiss was er tut<span class="gu">»</span></span><cite>Daniele Imondi auf Google</cite></blockquote>
   </div>
   <figure class="f auf"><img src="img/diplome.webp" width="1300" height="1039" loading="lazy" alt="Zwei gerahmte Zertifikate an der Wand: Abschluss EFZ und Fade-Training mit WizdomBlendz"></figure>
 </div></section>
@@ -443,7 +457,7 @@ main a,main button,main [tabindex]{scroll-margin:88px 0 20px}
   <div class="kopfz auf"><picture class="licht" aria-hidden="true"><img src="img/fenster_5.webp" width="1100" height="489" loading="lazy" decoding="async" alt=""></picture><h2 id="h-stimmen">«Cut so guet, grad Beförderung&nbsp;becho»<span>Marc Klauser auf Google</span></h2>
     <a class="note" href="https://www.google.com/maps/search/?api=1&amp;query=Barber+Novelo+Gossauerstrasse+16+9100+Herisau" target="_blank" rel="noopener"><b>5,0</b><span><i aria-hidden="true">★★★★★</i><u>46 Bewertungen auf&nbsp;Google</u></span></a></div>
   <div class="kar auf" id="k-stimmen" data-kar>
-    <div class="bahn" tabindex="0" role="group" aria-label="Bewertungen"><article class="sti"><p>«Der Fade sitzt komplett sauber, die Übergänge sind brutal und jedes Detail wird perfekt&nbsp;ausgearbeitet.»</p><footer>Bojan Trifkovic<span>Google</span></footer></article><article class="sti"><p>«Besonders hervorheben möchte ich, dass hier nicht einfach nur mit der Maschine ein 08/15-Haarschnitt gemacht wird. Stattdessen steckt echtes Handwerk dahinter.»</p><footer>Nivek_Explores<span>Google</span></footer></article><article class="sti"><p>«Meine beide Jungs waren sehr zufrieden mit ihren neuen Frisuren. Sehr freundlich. Jeder Handgriff sitzt und er hat mit viel Liebe zum Detail&nbsp;gearbeitet.»</p><footer>Lorena Lüchinger<span>Google</span></footer></article><article class="sti"><p>«Er weiss was er macht. Nach langem suchen mal wieder richtig zufrieden.»</p><footer>Pirmin Harb<span>Google</span></footer></article><article class="sti"><p>«Endlich habe ich den Barbier gefunden, den ich schon lange gesucht habe und gebraucht habe! Ich komme auf jeden Fall&nbsp;wieder.»</p><footer>Emanuele Giambruno<span>Google</span></footer></article><article class="sti"><p>«Endlich einer der sein Fach versteht und weiss wie mit Schere, Messer und Maschine umzugehen ist. Saubere Schnitttechniken vom&nbsp;feinsten.»</p><footer>Daniele Imondi<span>Google</span></footer></article></div>
+    <div class="bahn" tabindex="0" role="group" aria-label="Bewertungen"><article class="sti"><p>«Der Fade sitzt komplett sauber, die Übergänge sind brutal und jedes Detail wird perfekt ausgearbeitet.»</p><footer>Bojan Trifkovic<span>Google</span></footer></article><article class="sti"><p>«Besonders hervorheben möchte ich, dass hier nicht einfach nur mit der Maschine ein 08/15-Haarschnitt gemacht wird. Stattdessen steckt echtes Handwerk dahinter.»</p><footer>Nivek_Explores<span>Google</span></footer></article><article class="sti"><p>«Meine beide Jungs waren sehr zufrieden mit ihren neuen Frisuren. Sehr freundlich. Jeder Handgriff sitzt und er hat mit viel Liebe zum Detail gearbeitet.»</p><footer>Lorena Lüchinger<span>Google</span></footer></article><article class="sti"><p>«Er weiss was er macht. Nach langem suchen mal wieder richtig zufrieden.»</p><footer>Pirmin Harb<span>Google</span></footer></article><article class="sti"><p>«Endlich habe ich den Barbier gefunden, den ich schon lange gesucht habe und gebraucht habe! Ich komme auf&nbsp;jeden&nbsp;Fall wieder.»</p><footer>Emanuele Giambruno<span>Google</span></footer></article><article class="sti"><p>«Endlich einer der sein Fach versteht und weiss wie mit Schere, Messer und Maschine umzugehen ist. Saubere Schnitttechniken vom&nbsp;feinsten.»</p><footer>Daniele Imondi<span>Google</span></footer></article></div>
   </div>
 </div></section>
 
@@ -467,7 +481,7 @@ main a,main button,main [tabindex]{scroll-margin:88px 0 20px}
 <nav aria-label="Menü"><a href="#schnitte" data-zu>Schnitte</a><a href="#preise" data-zu>Preise</a><a href="#handwerk" data-zu>Handwerk</a><a href="#shop" data-zu>Shop</a><a href="#kontakt" data-zu>Kontakt</a></nav>
 <a class="btn n" href="https://salonkee.ch/salon/barber-novelo?lang=de" target="_blank" rel="noopener">Termin buchen</a></dialog>
 <dialog id="impressum" aria-labelledby="d1"><h2 id="d1">Impressum</h2><p>Barber Novelo<br>Gossauerstrasse 16<br>9100 Herisau</p><p>Telefon <a href="tel:+41794230754">079 423 07 54</a></p><button class="btn" type="button" data-zu>Schliessen</button></dialog>
-<dialog id="datenschutz" aria-labelledby="d2"><h2 id="d2">Datenschutz</h2><p>Diese Website setzt keine Cookies und hat keine Formulare. Beim Aufruf verarbeitet der Hoster technische Daten wie die IP-Adresse.</p><p>Salonkee, WhatsApp, Instagram und Google Maps öffnen sich erst nach einem Klick. Dort gelten die Regeln der jeweiligen Anbieter.</p><p>Fragen zum Datenschutz: <a href="tel:+41794230754">079 423 07 54</a></p><button class="btn" type="button" data-zu>Schliessen</button></dialog>
+<dialog id="datenschutz" aria-labelledby="d2"><h2 id="d2">Datenschutz</h2><p>Diese Website setzt keine Cookies und hat keine Formulare. Beim Aufruf verarbeitet der Hoster technische Daten wie die <span class="nw">IP-Adresse</span>.</p><p>Salonkee, WhatsApp, Instagram und Google Maps öffnen sich erst nach einem Klick. Dort gelten die Regeln der jeweiligen&nbsp;Anbieter.</p><p>Fragen zum Datenschutz: <a href="tel:+41794230754">079 423 07 54</a></p><button class="btn" type="button" data-zu>Schliessen</button></dialog>
 
 <script>
 (function(){
@@ -487,16 +501,16 @@ if("IntersectionObserver" in window&&!ruhe){var io=new IntersectionObserver(func
 $$("[data-kar]").forEach(function(k){
   /* alle Bilder der Reihe laden, sobald sie in die Nähe kommt */
   if("IntersectionObserver" in window){var v=new IntersectionObserver(function(l){if(l[0].isIntersecting){$$("img",k).forEach(function(i){i.loading="eager"});v.disconnect()}},{rootMargin:"700px 0px"});v.observe(k)}
-  var b=$(".bahn",k),n=b.children.length,p=document.createElement("div"),L,R,ziel=0,t;
+  var b=$(".bahn",k),n=b.children.length,p=document.createElement("div"),L,R,ziel=0,t,klick=0;["pointerdown","touchstart","wheel"].forEach(function(e){b.addEventListener(e,function(){klick=0},{passive:true})});
   function pfeil(c,s,i,f){var e=document.createElement("button");e.type="button";e.className="pf "+c;e.setAttribute("aria-label",s);e.innerHTML='<svg><use href="#'+i+'"/></svg>';e.addEventListener("click",f);k.appendChild(e);return e}
   function schritt(){return b.children[1].offsetLeft-b.children[0].offsetLeft}
   function letzte(){return Math.max(0,Math.ceil((b.scrollWidth-b.clientWidth-4)/schritt()))}
-  function geh(i){ziel=Math.max(0,Math.min(letzte(),i));b.scrollTo({left:ziel*schritt(),behavior:ruhe?"auto":"smooth"});zeig()}
+  function geh(i){ziel=Math.max(0,Math.min(letzte(),i));klick=1;b.scrollTo({left:ziel*schritt(),behavior:ruhe?"auto":"smooth"});zeig()}
   function zeig(){L.disabled=ziel<=0;R.disabled=ziel>=letzte();[].forEach.call(p.children,function(e,i){e.setAttribute("aria-current",i===ziel)})}
   function punkte(){p.innerHTML="";for(var i=0;i<=letzte();i++)(function(i){var e=document.createElement("button");e.type="button";e.setAttribute("aria-label","Seite "+(i+1));e.innerHTML="<i></i>";e.addEventListener("click",function(){geh(i)});p.appendChild(e)})(i);ziel=Math.min(ziel,letzte());zeig()}
   L=pfeil("l","Zurück","i-l",function(){geh(ziel-1)});R=pfeil("r","Weiter","i-r",function(){geh(ziel+1)});
   p.className="pkt";k.appendChild(p);punkte();
-  b.addEventListener("scroll",function(){clearTimeout(t);t=setTimeout(function(){ziel=b.scrollLeft+b.clientWidth>=b.scrollWidth-4?letzte():Math.round(b.scrollLeft/schritt());zeig()},90)},{passive:true});
+  b.addEventListener("scroll",function(){clearTimeout(t);t=setTimeout(function(){ziel=b.scrollLeft+b.clientWidth>=b.scrollWidth-4?letzte():Math.round(b.scrollLeft/schritt());zeig();/* nach schnellem Hin und Her genau an die Kante */if(klick){klick=0;var s=Math.min(ziel*schritt(),b.scrollWidth-b.clientWidth);if(Math.abs(b.scrollLeft-s)>1)b.scrollTo({left:s,behavior:"auto"})}},90)},{passive:true});
   var br=innerWidth;addEventListener("resize",function(){if(innerWidth!==br){br=innerWidth;punkte()}});
 });
 
@@ -515,10 +529,14 @@ $$(".wahl button").forEach(function(b){b.addEventListener("click",function(){b.s
 /* Öffnungszeiten, Ortszeit Schweiz */
 var D=[["So","Sonntag"],["Mo","Montag",12,20],["Di","Dienstag",8,19],["Mi","Mittwoch",8,19],["Do","Donnerstag",8,19],["Fr","Freitag",8,19],["Sa","Samstag",8,17]];
 var z=new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Zurich"})),heute=z.getDay(),std=z.getHours()+z.getMinutes()/60,h=D[heute],offen=!!h[2]&&std>=h[2]&&std<h[3];
-function naechster(){if(h[2]&&std<h[2])return "heute ab "+h[2]+" Uhr";for(var i=1;i<8;i++){var d=D[(heute+i)%7];if(d[2])return (i===1?"morgen":d[1])+" ab\u00a0"+d[2]+"\u00a0Uhr"}}
-var j=$("#jetzt");j.classList.toggle("offen",offen);j.innerHTML='<b><i class="punkt"></i>'+(offen?"Jetzt offen":"Geschlossen")+"</b><span>"+(offen?"bis "+h[3]+" Uhr":"Wieder offen "+naechster())+"</span>";
+/* Feiertage in Appenzell Ausserrhoden: Zeiten der Firma nicht bekannt, darum weder «offen» noch «geschlossen» behaupten */
+function feier(q){var x=new Date(Date.UTC(z.getFullYear(),z.getMonth(),z.getDate()+q)),j=x.getUTCFullYear(),k=(x.getUTCMonth()+1)*100+x.getUTCDate(),f={101:"Neujahr",801:"Bundesfeier",1225:"Weihnachten",1226:"Stephanstag"}[k];if(f)return f;
+var a=j%19,b=Math.floor(j/100),c=j%100,e=(19*a+b-Math.floor(b/4)-Math.floor((b-Math.floor((b+8)/25)+1)/3)+15)%30,l=(32+2*(b%4)+2*Math.floor(c/4)-e-c%4)%7,m=Math.floor((a+11*e+22*l)/451),n=e+l-7*m+114,o=Date.UTC(j,Math.floor(n/31)-1,n%31+1);return {"-2":"Karfreitag",1:"Ostermontag",39:"Auffahrt",50:"Pfingstmontag"}[Math.round((x-o)/864e5)]||""}
+var fh=h[2]?feier(0):"";if(fh)offen=false;
+function naechster(){if(h[2]&&std<h[2])return "Wieder offen heute ab\u00a0"+h[2]+"\u00a0Uhr";for(var i=1,r=0;i<12;i++){var d=D[(heute+i)%7];if(d[2]&&feier(i))r=1;else if(d[2])return (r?"Regulär wieder ":"Wieder offen ")+(i===1?"morgen":d[1])+" ab\u00a0"+d[2]+"\u00a0Uhr"}}
+var j=$("#jetzt");j.classList.toggle("offen",offen);j.innerHTML='<b><i class="punkt"></i>'+(offen?"Jetzt offen":fh||"Geschlossen")+"</b><span>"+(offen?"bis\u00a0"+h[3]+"\u00a0Uhr":fh?"Zeiten auf\u00a0Anfrage":naechster())+"</span>";
 var tg=$(".tage");
-function tag(i){$$("button",tg).forEach(function(b){b.setAttribute("aria-pressed",+b.dataset.d===i)});var d=D[i];$("#zeit").innerHTML="<b>"+(d[2]?d[2]+" bis "+d[3]+" Uhr":"Geschlossen")+"</b>"+d[1]+(i===heute?", heute"+(offen?", jetzt offen":""):"")}
+function tag(i){$$("button",tg).forEach(function(b){b.setAttribute("aria-pressed",+b.dataset.d===i)});var d=D[i],f=d[2]?feier((i-heute+7)%7):"";$("#zeit").innerHTML="<b>"+(f?"Auf Anfrage":d[2]?d[2]+" bis "+d[3]+" Uhr":"Geschlossen")+"</b>"+d[1]+(f?", "+f:"")+(i===heute?", heute"+(offen?", jetzt offen":""):"")}
 [1,2,3,4,5,6,0].forEach(function(i){var b=document.createElement("button");b.type="button";b.dataset.d=i;b.textContent=D[i][0];b.setAttribute("aria-label",D[i][1]);b.addEventListener("click",function(){tag(i)});tg.appendChild(b)});tag(heute);
 
 /* Menü, Impressum, Datenschutz */
@@ -526,6 +544,12 @@ $$("[data-dlg]").forEach(function(b){b.addEventListener("click",function(){var g
 $$("dialog").forEach(function(g){g.addEventListener("click",function(e){var r=g.getBoundingClientRect(),innen=g.id!=="menue"&&e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom;if(e.target===g&&!innen||e.target.closest("[data-zu]"))g.close()})});
 /* Handy quer: Handwerk und Kontakt beginnen mit einem Foto, darum direkt zur Überschrift */
 $$('a[href="#handwerk"],a[href="#kontakt"]').forEach(function(a){a.addEventListener("click",function(e){if(!matchMedia("(max-width:980px) and (max-height:560px)").matches)return;e.preventDefault();var z=a.getAttribute("href");if($("#menue").open)$("#menue").close();history.pushState(null,"",z);for(var y=-88,h=$("#h-"+z.slice(1));h;h=h.offsetParent)y+=h.offsetTop;scrollTo({top:y,behavior:ruhe?"auto":"smooth"})})});
+/* Bewertungen: Zeilen gleichmässig, kein einzelnes Wort am Schluss */
+function zeilen(){$$(".sti p").forEach(function(p){p.style.maxWidth="";var v=p.clientWidth,h=p.offsetHeight;if(!v)return;
+function eng(h){var a=v*.5,b=v,m;while(b-a>1){m=(a+b)/2;p.style.maxWidth=m+"px";if(p.offsetHeight>h||p.scrollWidth>m+1)a=m;else b=m}p.style.maxWidth=Math.ceil(b)+"px"}
+function allein(){var t=p.lastChild,s=t.data,i=s.lastIndexOf(" "),j=s.lastIndexOf(" ",i-1),r=document.createRange();r.setStart(t,i+1);r.setEnd(t,i+2);var y=r.getBoundingClientRect().top;r.setStart(t,j+1);r.setEnd(t,j+2);return y-r.getBoundingClientRect().top>4}
+eng(h);if(allein()){eng(h+parseFloat(getComputedStyle(p).lineHeight));if(allein())eng(h)}})}
+var br=innerWidth,zt;zeilen();if(document.fonts)document.fonts.ready.then(zeilen);addEventListener("resize",function(){if(innerWidth!==br){br=innerWidth;clearTimeout(zt);zt=setTimeout(zeilen,120)}});
 matchMedia("(min-width:981px)").addEventListener("change",function(e){if(e.matches&&$("#menue").open)$("#menue").close()});
 })();
 </script>
