@@ -636,7 +636,7 @@ dialog h2:focus{outline:none}
   function frei(x){var k=(x.getMonth()+1)+"-"+x.getDate();if(["1-1","1-6","5-1","10-3","11-1","12-25","12-26"].indexOf(k)>-1)return true;var o=ostern(x.getFullYear());return [-2,1,39,50,60].some(function(n){return +plus(o,n)===+x;});}
   var hh=Z.hour%24+Z.minute/60,t="",zu=false,ht=$("#heute-t");
   function naechst(){for(var n=1;n<9;n++){var x=plus(H,n);if(x.getDay()!==0&&!frei(x))return (n===1?"morgen":DN[x.getDay()])+" ab 10 Uhr";}return "";}
-  if(d===0||frei(H)||hh>=20){zu=true;t=(frei(H)?"Feiertag, ":"Geschlossen, ")+naechst();}else if(hh<10){zu=true;t="Heute ab 10 Uhr geöffnet";}else t="Jetzt geöffnet bis 20 Uhr";
+  if(d===0||frei(H)||hh>=20){zu=true;t=frei(H)?"Heute Feiertag, wieder\u00a0offen\u00a0ab\u00a0"+naechst().replace(" ab 10 Uhr",",\u00a010\u00a0Uhr"):"Geschlossen, "+naechst();}else if(hh<10){zu=true;t="Heute ab 10 Uhr geöffnet";}else t="Jetzt geöffnet bis 20 Uhr";
   ht.textContent=t;if(d&&frei(H))$(".cz").insertAdjacentHTML("afterbegin","<b>Heute Feiertag, geschlossen</b><br>");$("#heute").classList.toggle("zu",zu);
   /* Impressum, Datenschutz */
   $$("[data-dlg]").forEach(function(b){b.addEventListener("click",function(){var g=document.getElementById(b.dataset.dlg),R=document.documentElement,l=innerWidth-R.clientWidth;g.auf=Date.now();g.showModal();g.scrollTop=0;requestAnimationFrame(function(){g.scrollTop=0;});R.style.overflow="hidden";if(l>0)R.style.paddingRight=l+"px";});});
