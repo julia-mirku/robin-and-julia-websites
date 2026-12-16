@@ -336,6 +336,15 @@ body>footer .fuss-r{order:1;gap:2px 18px}
 .lb:not(.on) button{visibility:hidden}
 /* 320: Uhrzeit einzeilig, Telefonknopf frei vom Link */
 @media(max-width:340px){.hrow{gap:8px}.hrow .t{white-space:nowrap}.hrow.today .d::after{margin-left:6px;letter-spacing:.06em}body>footer .jr-fuss-z{font-size:12px;padding-right:6px}}
+/* Offenes Impressum oder Datenschutz: die Seite dahinter steht still, ohne seitlichen Sprung */
+html:has(dialog.recht[open]){overflow:hidden}
+html:has(dialog.recht[open]) body{padding-right:var(--sb,0px)}
+html:has(dialog.recht[open]) .top{right:var(--sb,0px)}
+dialog.recht{overscroll-behavior:contain}
+/* Slogan: zwei Zeilen reserviert, bis die Schrift da ist */
+@media(max-width:420px){.hero .claim{min-height:2.6em}}
+@media(max-width:480px){html[lang|="en"] .hero .claim{min-height:2.6em}}
+.shot:focus-visible{outline-offset:-3px}
 </style>
 </head>
 <body>
@@ -662,8 +671,10 @@ $$('.rail-wrap .arrow').forEach(a=>a.addEventListener('click',()=>rail.scrollTo(
 
 /* ---------- Lightbox (schliesst beim Scrollen, hält die Seite nie fest) ---------- */
 const lb=$('#lb'), lbImg=$('img',lb);
-function closeLb(){lb.classList.remove('on');lb.setAttribute('aria-hidden','true');}
+let lbVon=null;
+function closeLb(){if(lbVon){const z=lbVon;lbVon=null;z.focus({preventScroll:true});}lb.classList.remove('on');lb.setAttribute('aria-hidden','true');}
 $$('.shot',rail).forEach(s=>s.addEventListener('click',()=>{const im=$('img',s); lbImg.src=im.dataset.full; lbImg.alt=im.alt; lb.classList.add('on'); lb.setAttribute('aria-hidden','false');}));
+$$('.shot',rail).forEach(s=>{s.tabIndex=0;s.setAttribute('role','button');s.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();s.click();lbVon=s;$('button',lb).focus({preventScroll:true});});});
 lb.addEventListener('click',closeLb); addEventListener('keydown',e=>{if(e.key==='Escape')closeLb();});
 lb.addEventListener('wheel',closeLb,{passive:true}); lb.addEventListener('touchmove',closeLb,{passive:true});
 
@@ -711,7 +722,7 @@ const today=st.open?st.day:st.z.d;
   hours.appendChild(li);});
 
 /* ---------- Impressum / Datenschutz ---------- */
-$$('[data-dlg]').forEach(a=>a.addEventListener('click',e=>{const d=document.getElementById(a.dataset.dlg); if(d&&d.showModal){e.preventDefault(); d.showModal();}}));
+$$('[data-dlg]').forEach(a=>a.addEventListener('click',e=>{const d=document.getElementById(a.dataset.dlg); if(d&&d.showModal){e.preventDefault(); document.documentElement.style.setProperty('--sb',innerWidth-document.documentElement.clientWidth+'px'); d.showModal();}}));
 $$('dialog.recht').forEach(d=>{$('.zu',d).addEventListener('click',()=>d.close()); d.addEventListener('click',e=>{if(e.target===d)d.close();});});
 
 /* ---------- Sprache DE/EN (Auswahl wird gespeichert) ---------- */
