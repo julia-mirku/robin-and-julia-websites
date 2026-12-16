@@ -1190,7 +1190,7 @@ html .kswitch.kfloat.weicht:not(#zz){animation:none;opacity:0;pointer-events:non
 </style>
 <script id="ideen-auto-js">
 (function(){
-/* Einlagen-Bogen img/bu_einlagen.webp: 12 Spalten zu 128 px, je Art [erstes Bild, Anzahl] */
+/* Einlagen-Bogen img/bu_einlagen_v2.webp: 12 Spalten zu 128 px, je Art [erstes Bild, Anzahl] */
 var IDX={seed:[0,14],chili:[14,16],cseed:[30,6],po:[36,12],pb:[48,12],leaf:[60,10],nee:[70,8],eye:[78,21],flake:[99,12]},C=12,Z=128;
 /* Sorte: Ton, Einlagen [Art, Anteil, Grösse], Dichte, Rinde; gilt für Start und Auswahl gleich */
 var SO=[
@@ -1229,15 +1229,16 @@ function mass(){var W=document.body.clientWidth,y=document.body.getBoundingClien
  return{W:W,kl:W<700,R:frei(W<700),o:o,pr:o('preise'),ka:o('kaese'),w:o('weg').y}}
 /* Einlagen streuen: an der Rinde viele, zur Mitte kaum welche */
 function streuen(G,rind){
- var W=M.W,kl=M.kl,R=M.R,u=kl?34:Math.min(58,40+W*.008),li=[],cell=90,grid={};
+ if(H.classList.contains('kh'))return[];/* 16.12 Julia: Hell bleibt reiner Käse */
+ var W=M.W,kl=M.kl,R=M.R,u=kl?25:Math.min(41,29+W*.006),li=[],cell=64,grid={};
  function nah(x,y,r){var a=x/cell|0,b=y/cell|0;for(var i=a-1;i<=a+1;i++)for(var j=b-1;j<=b+1;j++){var g=grid[i+','+j];if(g)for(var k=0;k<g.length;k++){var o=g[k],dx=o[0]-x,dy=o[1]-y,m=o[2]+r;if(dx*dx+dy*dy<m*m)return true}}return false}
  G.forEach(function(g,gi){var rnd=rng(77+gi*31+g.k*7+(kl?5:0)),last=gi===G.length-1,F=last?0:70,T=gi?70:0,ya=g.y-T,yb=g.y+g.h+F,
-   reach=kl?26:Math.max(40,W*.042),N=Math.round(W*(yb-ya)/(kl?170:230)),s0=SO[g.k];
+   reach=kl?30:Math.max(58,W*.066),N=Math.round(W*(yb-ya)/(kl?95:105)),s0=SO[g.k];
   for(var n=0;n<N;n++){var x=rnd()*W,y=ya+rnd()*(yb-ya),p=rnd(),q=rnd(),zz=rnd(),v=rnd(),d=Math.min(x,W-x)-rind;if(d<3)continue;
    var e=Math.exp(-Math.pow(d/reach,2)),nest=.5+.5*Math.sin(x*.0061+y*.0089+gi*2)*Math.cos(y*.0043-x*.0031+gi),
     w=(e*1.5*(.35+nest)+nest*nest*nest*(kl?.26:.20))*s0.d,
     ed=Math.min(1,Math.max(0,(y-ya)/(T*2||140)),Math.max(0,(yb-y)/(F?F*2:260)));if(p>w*ed*ed*(3-2*ed))continue;
-   var m=0,s=0;while(m<s0.mix.length-1&&(s+=s0.mix[m][1])<q)m++;var A=s0.mix[m],sz=u*A[2]*(.5+.72*Math.pow(zz,1.3)),r=sz*.30,r2=sz*.5;
+   var m=0,s=0;while(m<s0.mix.length-1&&(s+=s0.mix[m][1])<q)m++;var A=s0.mix[m],sz=u*A[2]*(A[0]==='eye'||A[0]==='flake'?.7+.9*zz:.34+1.05*Math.pow(zz,2.1)),r=sz*.30,r2=sz*.5;
    if(x-r<rind||x+r>W-rind||nah(x,y,r*(e>.35?.70:1.15)))continue;
    var bad=false;for(var i=0;i<R.length;i++){var o=R[i];if(x+r2>o[0]&&x-r2<o[2]&&y+r2>o[1]&&y-r2<o[3]){bad=true;break}}if(bad)continue;
    var ky=(x/cell|0)+','+(y/cell|0);(grid[ky]=grid[ky]||[]).push([x,y,r]);
@@ -1284,9 +1285,10 @@ track.addEventListener('click',function(){if(cur===ANF)setTimeout(function(){if(
 
 /* neu streuen, wenn sich Breite oder Lage der Blöcke ändert */
 var t=0,sig='';
-function pruef(){var m=mass(),s=m.W+'|'+[].map.call(document.querySelectorAll('main>section'),function(e){return e.offsetHeight}).join();if(s===sig||!img.naturalWidth)return;sig=s;M=m;box.style.height=M.w+1+'px';bauen(cur)}
+function pruef(){var m=mass(),s=m.W+'|'+H.classList.contains('kh')+'|'+[].map.call(document.querySelectorAll('main>section'),function(e){return e.offsetHeight}).join();if(s===sig||!img.naturalWidth)return;sig=s;M=m;box.style.height=M.w+1+'px';bauen(cur)}
 function bald(){clearTimeout(t);t=setTimeout(pruef,160)}
-img.onload=pruef;img.src='img/bu_einlagen.webp';
+new MutationObserver(bald).observe(H,{attributes:true,attributeFilter:['class']});
+img.onload=pruef;img.src='img/bu_einlagen_v2.webp';
 new ResizeObserver(bald).observe($('main'));addEventListener('resize',bald);addEventListener('load',bald);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(bald);
 new IntersectionObserver(function(e,o){if(!e[0].isIntersecting)return;o.disconnect();SO.forEach(function(s){if(s.r)new Image().src='img/rand_'+s.r+'.webp'})},{rootMargin:'900px'}).observe(harp);
 new IntersectionObserver(function(e,o){if(!e[0].isIntersecting)return;o.disconnect();setTimeout(function(){harp.classList.add('wink')},900)},{threshold:1}).observe(harp);
