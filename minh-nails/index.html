@@ -482,6 +482,7 @@ footer{background:transparent}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
+<style id="julia-16-12">.farbe16{position:absolute;left:0;top:0;width:100%;height:auto;display:block}</style>
 </head>
 <body>
 
@@ -985,6 +986,40 @@ const L=['#E6D6C9','#E3C6B6','#E6B4B2','#E08AA9','#E25C98','#F0652C','#B4162F','
 const f=document.getElementById('faecher'),b=document.querySelector('.mg3 b');
 if(f&&b){const s=()=>{const i=[...f.children].findIndex(x=>x.classList.contains('auf'));if(L[i])b.style.setProperty('--lack',L[i])};
   s();new MutationObserver(s).observe(f,{subtree:true,attributes:true,attributeFilter:['class']})}
+})();
+</script>
+<script>
+/* 16.12: Bluetenblaetter lackieren: Maus oder Finger darueber, der Lack laeuft von der Mitte zur Spitze, jedes Mal der naechste Ton */
+(()=>{
+const F=['#D0A78F','#E6BDBB','#E79AB5','#DD6F9A','#E25C98','#F0652C','#C41730','#741026','#552A86'],RGB=F.map(h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)));
+let ton=2;const alle=[];
+const lade=s=>new Promise((g,f)=>{const i=new Image();i.onload=()=>g(i);i.onerror=f;i.src=s});
+document.querySelectorAll('.mg').forEach(e=>{const im=e.querySelector('img'),m=im.getAttribute('src').match(/(m[1245689])\.webp/);if(m)alle.push({e,n:m[1]})});
+async function bereit(o){if(o.start)return;o.start=1;
+ const [nr,gl]=await Promise.all([lade('img/relief/'+o.n+'_nr.png'),lade('img/relief/'+o.n+'_glanz_v2.webp')]);
+ const W=nr.naturalWidth,H=nr.naturalHeight,h=document.createElement('canvas');h.width=W;h.height=H;const hx=h.getContext('2d',{willReadFrequently:true});hx.drawImage(nr,0,0);
+ const d=hx.getImageData(0,0,W,H).data,id=new Uint8Array(W*H),B={};
+ for(let k=0,y=0;y<H;y++)for(let x=0;x<W;x++,k++){const v=d[k*4];id[k]=v;if(!v)continue;const b=B[v]||(B[v]={x0:x,x1:x,y0:y,y1:y,c:null,px:[]});if(x<b.x0)b.x0=x;if(x>b.x1)b.x1=x;b.y1=y;b.px.push(k)}
+ const c=document.createElement('canvas');c.width=W;c.height=H;c.className='farbe16';c.setAttribute('aria-hidden','true');o.e.appendChild(c);
+ Object.assign(o,{W,H,id,B,gl,c,x:c.getContext('2d'),f:document.createElement('canvas'),lauf:new Map(),ok:1});o.f.width=W;o.f.height=H;o.fx=o.f.getContext('2d');o.im=o.fx.createImageData(W,H);
+ /* Blattanfang: naechster Punkt zur eigenen Bluetenmitte */
+ for(const v in B){const b=B[v],gr=o.n==='m8'?(+v<=16?[860,472]:[390,412]):null;const mi=gr||o.e.style.getPropertyValue('--c').split(' ').map((s,i)=>parseFloat(s)/100*(i?H:W));let mn=1e9,mx=0;b.r=new Float32Array(b.px.length);b.px.forEach((k,i)=>{const r=Math.hypot(k%W-mi[0],(k/W|0)-mi[1]);b.r[i]=r;if(r<mn)mn=r;if(r>mx)mx=r});b.mn=mn;b.mx=mx}}
+function mal(o){const a=o.im.data;for(const [v,l] of o.lauf){const b=o.B[v],q=b.mn+(b.mx-b.mn)*l.q*1.12,k1=RGB[l.ton];
+  for(let i=0;i<b.px.length;i++){const t=Math.max(0,Math.min(1,(q-b.r[i])/14+.0));if(!t)continue;const p=b.px[i]*4;if(t>=1||!a[p+3]){a[p]=k1[0];a[p+1]=k1[1];a[p+2]=k1[2];a[p+3]=Math.max(a[p+3],t*255)}}}
+ o.fx.putImageData(o.im,0,0);
+ /* Glanz nur dort, wo Farbe liegt: Farbe zuerst, Glanz darueber, dann auf die Farbe zuschneiden */
+ o.x.globalCompositeOperation='copy';o.x.filter='blur(.7px)';o.x.drawImage(o.f,0,0);o.x.filter='none';o.x.globalCompositeOperation='source-atop';o.x.drawImage(o.gl,0,0,o.W,o.H);o.x.globalCompositeOperation='source-over'}
+let raf=0;const ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function lauf(t){raf=0;let w=false;alle.forEach(o=>{if(!o.ok||!o.lauf.size)return;for(const l of o.lauf.values()){if(!l.t)l.t=t;const p=ruhig?1:Math.min(1,(t-l.t)/620);l.q=1-Math.pow(1-p,2.2)}mal(o);for(const [v,l] of o.lauf)if(l.q>=1)o.lauf.delete(v);if(o.lauf.size)w=true});if(w)raf=requestAnimationFrame(lauf)}
+const frei=z=>{for(let e=z;e&&e!==document.body;e=e.parentElement){if(e.matches('img,button,a,video,.col,.faecher,.streif'))return false;const b=getComputedStyle(e).backgroundColor;if(!e.matches('section,main,footer')&&b!=='transparent'&&!/, 0\)$/.test(b))return false}return true};
+function hin(x,y,ziel,tipp){for(const o of alle){const r=o.e.getBoundingClientRect();if(x<r.left||x>r.right||y<r.top||y>r.bottom)continue;bereit(o);if(!o.ok)continue;
+  const b=o.c.getBoundingClientRect(),px=Math.floor((x-b.left)/b.width*o.W),py=Math.floor((y-b.top)/b.height*o.H),v=px>=0&&py>=0&&px<o.W&&py<o.H?o.id[py*o.W+px]:0;
+  if(!tipp&&v===o.zuletzt)return;o.zuletzt=v;if(!v||!frei(ziel))return;if(o.lauf.has(v))return;
+  if(o.B[v].c===ton)ton=(ton+1)%F.length;o.B[v].c=ton;o.lauf.set(v,{ton,q:0,t:0});ton=(ton+1)%F.length;if(!raf)raf=requestAnimationFrame(lauf);return}}
+addEventListener('pointermove',e=>{if(e.pointerType!=='touch')hin(e.clientX,e.clientY,e.target)},{passive:true});
+addEventListener('pointerdown',e=>hin(e.clientX,e.clientY,e.target,true),{passive:true});
+addEventListener('touchmove',e=>{const t=e.touches[0],z=document.elementFromPoint(t.clientX,t.clientY);if(z)hin(t.clientX,t.clientY,z)},{passive:true});
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);bereit(alle.find(o=>o.e===e.target))}}),{rootMargin:'300px'});alle.forEach(o=>io.observe(o.e))}
 })();
 </script>
 </body>
