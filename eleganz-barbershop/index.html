@@ -1161,7 +1161,7 @@ html body .cuts::after{-webkit-mask-image:linear-gradient(transparent,#000 220px
   /* Impressum / Datenschutz */
   [].forEach.call(document.querySelectorAll('[data-dlg]'),function(b){b.addEventListener('click',function(){var d=document.getElementById(b.getAttribute('data-dlg'));if(d&&d.showModal)d.showModal();});});
   [].forEach.call(document.querySelectorAll('.dlg'),function(d){d.querySelector('.dlg-x').addEventListener('click',function(){d.close();});
-    d.addEventListener('click',function(e){if(e.target===d)d.close();});});
+    d.addEventListener('click',function(e){if(e.target!==d)return;var r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();});});
 
   /* Fotos: schwarzweiss -> Farbe beim Hineinscrollen */
   var ph=[].slice.call(document.querySelectorAll('.ph'));
@@ -1182,7 +1182,7 @@ html body .cuts::after{-webkit-mask-image:linear-gradient(transparent,#000 220px
     if(!w.length){n=['Haarschnitt'];sum=30}
     N.textContent=n.join(' + ');P.textContent=sum+'.–';bon.classList.toggle('voll',w.length>0);neu.hidden=!w.length;tip.hidden=w.length>0;var tx=N.textContent;bon.style.marginBottom='';N.textContent='Haarschnitt';var h0=bon.offsetHeight,mb=parseFloat(getComputedStyle(bon).marginBottom)||0;N.textContent=tx;var dh=bon.offsetHeight-h0;if(dh>0)bon.style.marginBottom=(mb-dh)+'px'}
   function mitte(e){var a=e.getBoundingClientRect(),t=T.getBoundingClientRect();return [a.left+a.width/2-t.left,a.top+a.height/2-t.top]}
-  function zurueck(b){b.classList.remove('weg');b.setAttribute('aria-pressed','false');var k=b.querySelector('.kugel');k.getAnimations().forEach(function(a){a.cancel()});if(!rm)k.animate([{transform:'scale(.3)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:320,easing:'cubic-bezier(.2,.9,.3,1.2)'})}
+  function zurueck(b){b.classList.remove('weg');b.setAttribute('aria-pressed','false');var k=b.querySelector('.kugel');if(b._a){b._a.cancel();b._a=null}k.getAnimations().forEach(function(a){a.cancel()});if(!rm)k.animate([{transform:'scale(.3)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:320,easing:'cubic-bezier(.2,.9,.3,1.2)'})}
   /* Echter Stoss: die Weisse laeuft im Bogen genau an die Rueckseite der Kugel, beruehrt sie, erst dann rollt die Kugel ins naechste Loch */
   function rein(b){b.classList.add('weg');b.setAttribute('aria-pressed','true');var k=b.querySelector('.kugel');if(rm)return;
     W.getAnimations().forEach(function(a){a.cancel()});
@@ -1200,7 +1200,7 @@ html body .cuts::after{-webkit-mask-image:linear-gradient(transparent,#000 220px
     kf.push({transform:tr(e[0],e[1]),offset:(T1+H)/all,easing:'ease-out'},{transform:tr(fx,fy),offset:(T1+H+260)/all});for(i2=n;i2>=0;i2--)kf.push({transform:tr(p[i2][0],p[i2][1]),offset:i2?Math.min(.9999,(T1+H+260+T3*Math.acos(1-2*(9+ges-lg[i2])/(9+ges))/Math.PI)/all):1});
     W.animate(kf,{duration:all});
     var T2=Math.round(Math.max(430,Math.min(760,360+zl*2.2))),dreh=Math.round(zl/rk*57.3*(zx<0?-1:1));dreh=(dreh<0?-1:1)*Math.max(200,Math.abs(dreh));
-    k.animate([{transform:'translate(0,0) scale(1)',opacity:1,easing:'cubic-bezier(.15,.55,.55,1)'},{transform:'translate('+zx+'px,'+zy+'px) rotate('+dreh+'deg) scale(.84)',opacity:1,offset:.82,easing:'ease-in'},{transform:'translate('+zx+'px,'+zy+'px) rotate('+dreh*1.08+'deg) scale(.3)',opacity:0}],{duration:T2,delay:T1+H,fill:'both'})}
+    b._a=k.animate([{transform:'translate(0,0) scale(1)',opacity:1,easing:'cubic-bezier(.15,.55,.55,1)'},{transform:'translate('+zx+'px,'+zy+'px) rotate('+dreh+'deg) scale(.84)',opacity:1,offset:.82,easing:'ease-in'},{transform:'translate('+zx+'px,'+zy+'px) rotate('+dreh*1.08+'deg) scale(.3)',opacity:0}],{duration:T2,delay:T1+H,fill:'both'})}
   /* ein Paket ersetzt die einzelnen Leistungen, Kinder kann immer dazu */
   function wahl(b){var k=+b.dataset.b;if(an(b)){zurueck(b);zettel();return}
     B.forEach(function(x){var y=+x.dataset.b;if(an(x)&&k!==3&&y!==3&&((k>3)||(y>3)))zurueck(x)});rein(b);zettel()}
@@ -1391,6 +1391,10 @@ html body .hero .walk{margin-bottom:16px}html body .hero .btn{min-height:50px}ht
 .tisch{padding:30px}.tisch::before,.tisch::after{inset:19px}
 .kugeln{padding:12px 8px 8px;gap:8px 6px}.platz{width:70px;height:70px;margin-bottom:4px}
 html body .bon{padding-top:14px;padding-bottom:15px}}
+</style>
+<style id="technik-16-12">
+@media(max-width:959px) and (max-height:500px) and (orientation:landscape){html body .hero .wrap{padding-top:82px}}
+@media(max-width:389px){#wk-now-b{flex-basis:100%;padding-left:17px}#wk-now-b:not(:empty)::before{content:none}}
 </style>
 </body>
 </html>
