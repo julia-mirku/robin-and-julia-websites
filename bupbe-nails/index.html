@@ -376,10 +376,12 @@ var t1,t2;sp.addEventListener("scroll",function(){clearTimeout(t1);t1=setTimeout
 /* Öffnungszeiten, Zürcher Zeit */
 var D=[["So","Sonntag"],["Mo","Montag",9,20],["Di","Dienstag",9,20],["Mi","Mittwoch",9,20],["Do","Donnerstag",9,20],["Fr","Freitag",9,20],["Sa","Samstag",9,19]],ch=new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Zurich"})),heute=ch.getDay(),h=ch.getHours()+ch.getMinutes()/60,tg=$("#tage");
 var so20=ch.getFullYear()===2026&&ch.getMonth()===11&&ch.getDate()>13&&ch.getDate()<21;if(so20)D[0]=["So","Sonntag",10,17];
+/* 25. und 26.12.2026 geschlossen, laut Google */
+var wh26=ch.getFullYear()===2026&&ch.getMonth()===11&&ch.getDate()>20&&ch.getDate()<28;if(wh26){D[5]=["Fr","Freitag"];D[6]=["Sa","Samstag"]}
 var d0=D[heute],offen=d0[2]&&h>=d0[2]&&h<d0[3],tx;
 if(offen)tx="Jetzt offen bis "+d0[3]+" Uhr";else if(d0[2]&&h<d0[2])tx="Heute ab "+d0[2]+" Uhr offen";else{var m=(heute+1)%7;tx=D[m][2]?"Morgen ab "+D[m][2]+" Uhr offen":"Montag ab 9 Uhr offen"}
 $("#jetzt").textContent=tx;$("#pkt").classList.toggle("aus",!offen);
-function tag(i){$$("button",tg).forEach(function(b){var o=+b.dataset.d===i;b.classList.toggle("an",o);b.setAttribute("aria-pressed",o)});var d=D[i],n=[];if(i===heute)n.push("Heute"+(d[2]?(offen?", jetzt offen":", jetzt geschlossen"):""));if(i===0&&so20)n.push("Nur am 20.&nbsp;Dezember");if(i===6)n.push("Online buchbar bis 18 Uhr");$("#zeit").innerHTML="<b>"+d[1]+(d[2]?" "+d[2]+" bis&nbsp;"+d[3]+"&nbsp;Uhr":" geschlossen")+"</b><small>"+(n.join(" · ")||"&nbsp;")+"</small>"}
+function tag(i){$$("button",tg).forEach(function(b){var o=+b.dataset.d===i;b.classList.toggle("an",o);b.setAttribute("aria-pressed",o)});var d=D[i],n=[];if(i===heute)n.push("Heute"+(d[2]?(offen?", jetzt offen":", jetzt geschlossen"):""));if(i===0&&so20)n.push("Nur am 20.&nbsp;Dezember");if(wh26&&(i===5||i===6))n.push("Nur am "+(i+20)+".&nbsp;Dezember");if(i===6&&!wh26)n.push("Online buchbar bis 18 Uhr");$("#zeit").innerHTML="<b>"+d[1]+(d[2]?" "+d[2]+" bis&nbsp;"+d[3]+"&nbsp;Uhr":" geschlossen")+"</b><small>"+(n.join(" · ")||"&nbsp;")+"</small>"}
 [1,2,3,4,5,6,0].forEach(function(i){var b=document.createElement("button");b.type="button";b.dataset.d=i;b.textContent=D[i][0];b.setAttribute("aria-label",D[i][1]);if(!D[i][2])b.classList.add("frei");b.addEventListener("click",function(){tag(i)});tg.appendChild(b)});tag(heute);
 /* Impressum, Datenschutz */
 $$("[data-dlg]").forEach(function(b){b.addEventListener("click",function(){document.getElementById(b.dataset.dlg).showModal();B.classList.add("zu")})});
