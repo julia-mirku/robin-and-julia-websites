@@ -1183,6 +1183,11 @@ html #salons .infocard,html #programm .akt-stage,html #kritiken .kq{background-c
 /* Galerie-Pfeile auch von 701 bis 900 px neben den Fotos */
 @media (min-width:701px) and (max-width:900px) and (hover:hover){.strip-wrap{padding:0 64px}.strip-wrap .arr.l{left:0!important}.strip-wrap .arr.r{right:0!important}}
 #atelier .st-note{text-wrap:balance}
+/* Karte «Der Empfang»: Logo ganz sichtbar, frei von «Ansehen» */
+.stagecard[data-s="icon2"] img{object-position:50% 0}
+@media (max-width:350px){html[lang="en"] .stagecard[data-s="icon2"] img{object-position:50% -38px}html[lang="en"] .stagecard .sel{right:8px}}
+@media (min-width:501px) and (max-width:900px){.stagecard[data-s="icon2"] img{object-position:50% calc(75px - 21.7vw)}}
+@media (max-width:400px),(min-width:901px) and (max-width:1180px){.stagecard .sel{top:8px}}
 /* Niedriges Laptop-Fenster (1470 x 670): erster Block ganz sichtbar */
 @media (min-width:1101px) and (max-height:740px){.hero{padding-top:calc(var(--hdr) + 4px)!important}.hero .kicker{margin-bottom:12px}.hero p.sub{margin-top:14px}.hero-cta{margin-top:20px}.hero .nv-pills{margin-top:12px}.hero .facts{margin-top:20px}.hero.b{padding-bottom:144px}}
 </style>
@@ -4372,7 +4377,7 @@ const KEN=[['nur bei Einfarbig oder Gold-Linien','only with one colour or gold l
  ['Hautton','Skin tone'],['Länge','Length'],['Form','Shape'],['Farbe','Colour'],['Effekt','Effect'],['Ohne','None'],['Spitze','tip'],['Basis','base'],['Ihr Set','Your set'],['Vorschau','Preview'],
  ['Schliessen','Close'],['Palette','Palette'],['ab\u00a0','from\u00a0'],['Kurz','Short'],['Lang','Long'],['Min.','min'],[' nur bei ',' only with '],[' – nur ',' – only '],[': nur ',': only '],['kein ','no '],['bei ','with '],
  ['Foto: nur ','photo: only '],['ohne Foto: ','no photo: '],[' · im Salon möglich',' · possible in the salon'],['Weiss & Schwarz','White & black'],['Bordeaux','Burgundy'],['Blau','Blue'],['Braun','Brown'],['Bunt','Colourful'],['Grün','Green'],['Weiss','White'],['Rot','Red'],['Rosa','Pink'],['Schwarz','Black'],['Flieder','Lilac'],['klassisch','classic'],['Linie','Line'],[' fein',' fine'],['fein','fine']];
-let kLang='de';
+let kLang='de';window.__ken=t=>{KEN.forEach(([d,e])=>{t=t.split(d).join(e)});return t};
 function trK(){const root=$('#atelier');const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
   while(n=w.nextNode()){if(!n.nodeValue.trim())continue;if(n.__de===undefined||(n.__en!==undefined&&n.nodeValue!==n.__en))n.__de=n.nodeValue;
     if(kLang==='en'){let t=n.__de;KEN.forEach(([d,e])=>{t=t.split(d).join(e)});n.__en=t;if(n.nodeValue!==t)n.nodeValue=t}else if(n.nodeValue!==n.__de){n.nodeValue=n.__de}}}
@@ -4659,6 +4664,18 @@ const im=new Image();im.onload=()=>{laden(im);
  M.forEach((m,i)=>setTimeout(()=>{if(m.neu){malen(m,m.S);m.neu=false}},i*60));M.forEach(m=>io.observe(m.el))};
 im.src='img/mondrelief.webp';
 })();
+</script>
+<script id="en-beschriftungen">/* Englisch: Tab-Titel und Beschriftungen fuer Vorleseprogramme */
+(()=>{const H=document.documentElement,T=document.title,A=['alt','aria-label','title','aria-valuetext'],alt=new WeakMap();
+const W={'Hauptmenü':'Main menu','Sprache':'Language','Menü':'Menu','Schliessen':'Close','Mitternachtsblaue Nägel von Moon Nails':'Midnight blue nails by Moon Nails','Regal mit Nagellacken':'Shelf of nail polishes','Salon wählen':'Choose a part of the salon','Maniküre-Tische unter dem leuchtenden Mond':'Manicure tables under the glowing moon','Empfang aus grauem Stein mit rundem Logo':'Grey stone reception with a round logo','Drei Pediküre-Sessel':'Three pedicure chairs','Wochentag wählen':'Choose a day','Beispielbild Nagelset':'Example picture of a nail set','Hautton des Beispielbilds':'Skin tone of the example picture','Kategorie':'Category','Zurück':'Previous','Weiter':'Next','Rot am Moon-Fenster':'Red at the Moon window','Blüten und Linien':'Blossoms and lines','Bronze-Chrome':'Bronze chrome','Rote Blüten':'Red blossoms','Schimmer und 3D':'Shimmer and 3D','Salbeigrün':'Sage green','Rot mit Gold':'Red with gold','Schmetterling':'Butterfly','Moon Nails auf Instagram':'Moon Nails on Instagram','Spiegel mit Leuchtschrift Selfie und Blumen in Blau und Weiss':'Mirror with a Selfie neon sign and blue and white flowers','Grossansicht':'Enlarged view',
+'Champagner':'Champagne','Pfirsich-Nude':'Peach nude','Karamell':'Caramel','Rosa':'Pink','Babyrosa':'Baby pink','Puderrosa':'Powder pink','Altrosa':'Dusty pink','Pink':'Hot pink','Rot':'Red','Kirschrot':'Cherry red','Tomatenrot':'Tomato red','Koralle':'Coral','Ziegelrot':'Brick red','Bordeaux':'Burgundy','Weinrot':'Wine red','Beere':'Berry','Pflaume':'Plum','Mokka':'Mocha','Schokolade':'Chocolate','Flieder':'Lilac','Lavendel':'Lavender','Babyblau':'Baby blue','Himmelblau':'Sky blue','Jeansblau':'Denim blue','Salbei':'Sage','Pistazie':'Pistachio','Smaragd':'Emerald','Weiss':'White','Schwarz':'Black','Grau':'Grey','Anthrazit':'Anthracite','Gelb':'Yellow','Neon-Pink':'Neon pink','Neon-Grün':'Neon green','Basis Nude':'Nude base','Basis Milky':'Milky base','Basis Rosa':'Pink base','Spitze Weiss':'White tip','Spitze Rot':'Red tip','Spitze Schwarz':'Black tip'};
+const eng=v=>W[v]||(/^Hautton \d von 5$/.test(v)?v.replace('Hautton','Skin tone').replace('von','of'):/^Ihr Set: /.test(v)?'Your set: '+(window.__ken?window.__ken(v.slice(9)):v.slice(9)):null);
+const eins=(e,a)=>{const v=e.getAttribute(a);if(!v)return;const m=alt.get(e)||{};
+ if(H.lang==='en'){if(m[a]&&m[a][1]===v)return;const n=eng(v);if(n&&n!==v){m[a]=[v,n];alt.set(e,m);e.setAttribute(a,n)}}
+ else if(m[a]){const o=m[a];delete m[a];if(o[1]===v)e.setAttribute(a,/^Ihr Set: /.test(o[0])?'Ihr Set: '+document.getElementById('stageCap').textContent:o[0])}};
+const alle=()=>{document.title=H.lang==='en'?'MOON Nails & Beauty · Nail salon in Zurich':T;document.querySelectorAll('[alt],[aria-label],[title],[aria-valuetext]').forEach(e=>A.forEach(a=>eins(e,a)))};
+new MutationObserver(alle).observe(H,{attributes:true,attributeFilter:['lang']});
+new MutationObserver(l=>{if(H.lang==='en')l.forEach(m=>eins(m.target,m.attributeName))}).observe(document.body,{subtree:true,attributes:true,attributeFilter:A});alle()})();
 </script>
 </body>
 </html>
