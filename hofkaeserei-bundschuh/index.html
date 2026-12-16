@@ -796,7 +796,7 @@ dialog{border:0;border-radius:22px;padding:28px;max-width:min(520px,90vw);backgr
 
 <section class="fondue sec" id="fondue">
   <div class="wrap fgrid">
-    <div class="pot rv" id="pot"><div class="potimg"><img id="pimgF" class="on" src="img/brett_rund.webp" alt="Käsebrett mit sechs Sorten"><img id="pimgR" src="img/laib_rund.webp" alt="Kleiner Käselaib"></div></div>
+    <div class="pot rv" id="pot"><div class="potimg"><img id="pimgF" class="on" src="img/brett_rund.webp" alt="Käsebrett mit verschiedenen Sorten"><img id="pimgR" src="img/laib_rund.webp" alt="Kleiner Käselaib"></div></div>
     <div class="calc rv">
       <span class="kick" id="calckick">Für das Vesper mit Gästen</span>
       <h2>Wie viel Käse für Ihre Runde?</h2>
@@ -823,7 +823,7 @@ dialog{border:0;border-radius:22px;padding:28px;max-width:min(520px,90vw);backgr
     <div class="rv">
       <span class="kick">Zu Gast bei uns</span>
       <h2>Ein Hof, auf dem alle mit&nbsp;anpacken</h2>
-      <p class="intro">Katja Bundschuh führt die Hofkäserei mit ihrer Familie. Wer zu uns kommt, soll gerne wiederkommen.</p>
+      <p class="intro">Katja Bundschuh führt die Hofkäserei mit&nbsp;ihrer&nbsp;Familie.<br>Wer zu uns kommt, soll gerne wiederkommen.</p>
       <div class="shelf hofs">
         <div class="plank"><span class="yr">Vesper</span><p>Für <b>Wandergruppen, Vereine und Familienfeiern</b> richten wir ein üppiges Vesper nach Absprache.</p></div>
         <div class="plank"><span class="yr">Frühstück</span><p>Im <b>Juni und Juli</b> decken wir an einzelnen Wochenenden auf, mit Anmeldung.</p></div>
@@ -896,7 +896,7 @@ dialog{border:0;border-radius:22px;padding:28px;max-width:min(520px,90vw);backgr
 </main>
 <footer><div class="wrap"><span>Hofkäserei Bundschuh · Katja Bundschuh · Dürrnast 17 · 74535 Mainhardt</span><a href="tel:+4979031448">07903 1448</a><span class="jr-fuss">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · nur zur Ansicht · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></span><span class="recht"><button type="button" data-dlg="impressum">Impressum</button><button type="button" data-dlg="datenschutz">Datenschutz</button></span></div></footer>
 <dialog id="impressum" aria-labelledby="d1"><h2 id="d1">Impressum</h2><p>Hofkäserei Bundschuh<br>Katja Bundschuh<br>Dürrnast 17<br>74535 Mainhardt</p><p>Telefon: 07903 1448<br>E-Mail: kk.bundschuh@t-online.de</p><button class="btn btn-dark" type="button" data-zu>Schließen</button></dialog><dialog id="datenschutz" aria-labelledby="d2"><h2 id="d2">Datenschutz</h2><p>Verantwortlich: Hofkäserei Bundschuh, Katja Bundschuh, Dürrnast 17, 74535 Mainhardt, 07903&nbsp;1448.</p><p>Diese Website setzt keine Cookies. Beim Aufruf verarbeitet der Hoster technisch nötige Daten wie die IP-Adresse.</p><button class="btn btn-dark" type="button" data-zu>Schließen</button></dialog>
-<script>document.querySelectorAll("[data-dlg]").forEach(function(b){b.onclick=function(){document.getElementById(b.dataset.dlg).showModal()}});document.querySelectorAll("dialog").forEach(function(d){d.onclick=function(e){if(e.target===d||e.target.hasAttribute("data-zu"))d.close()}})</script>
+<script>document.querySelectorAll("[data-dlg]").forEach(function(b){b.onclick=function(){document.getElementById(b.dataset.dlg).showModal()}});document.querySelectorAll("dialog").forEach(function(d){d.onclick=function(e){var r=d.getBoundingClientRect(),aus=e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom;if((e.target===d&&aus&&e.detail<2)||e.target.hasAttribute("data-zu"))d.close()}})</script>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true"><img alt=""><button aria-label="Schließen">×</button></div>
 
@@ -922,7 +922,7 @@ function state(){
   const {d,m}=zh(); const sl=HOURS[d];
   for(const [a,b] of sl){ if(m>=a&&m<b){ const left=b-m; return {open:true,txt:'Jetzt offen',sub:'noch '+(left>=60?Math.floor(left/60)+' Std. ':'')+(left%60?left%60+' Min.':'')}; } }
   for(const [a] of sl){ if(m<a) return {open:false,txt:'Jetzt geschlossen',sub:'heute ab '+fmt(a)+' Uhr'}; }
-  for(let i=1;i<=7;i++){ const dd=(d+i)%7; if(HOURS[dd].length) return {open:false,txt:'Jetzt geschlossen',sub:'Wieder offen: '+(i===1?'morgen':NAMES[dd])+' ab '+fmt(HOURS[dd][0][0])+' Uhr'}; }
+  for(let i=1;i<=7;i++){ const dd=(d+i)%7; if(HOURS[dd].length) return {open:false,txt:'Jetzt geschlossen',sub:'Wieder offen: '+(i===1?'morgen':i===7?'nächsten '+NAMES[dd]:NAMES[dd])+' ab '+fmt(HOURS[dd][0][0])+' Uhr'}; }
 }
 function paintChalk(){ const ck=Q('#chalk'); if(!ck) return; const {d,m}=zh(), sl=HOURS[d], sp=ck.querySelectorAll('span'); let a,b;
   if(!sl.length){ a='Heute'; b='geschlossen'; }
@@ -939,8 +939,9 @@ const today=zh().d, daysEl=Q('#days'), info=Q('#dayinfo');
   b.classList.toggle('istoday',d===today); b.innerHTML=(d===today?'<span class="today">Heute</span>':'')+'<b class="dn">'+SH[d]+'</b><small>'+(zu?'zu':HOURS[d].map(([x,y])=>'<span><time class="tL">'+fmt2(x)+'–<wbr>'+fmt2(y)+'</time><time class="tS">'+fmt(x)+'–<wbr>'+fmt(y)+'</time></span>').join(''))+'</small>';
   b.addEventListener('click',()=>sel(d)); daysEl.appendChild(b); });
 function sel(d){ QA('.day').forEach(x=>x.classList.toggle('sel',+x.dataset.d===d)); const sl=HOURS[d];
-  info.innerHTML='<h3>'+NAMES[d]+(d===today?' · heute':'')+(sl.length?'':' geschlossen')+'</h3>'+(sl.length?'<div class="slots">'+sl.map(([a,b])=>'<span class="slot"><time class="tL">'+fmt2(a)+'–'+fmt2(b)+'</time><time class="tS">'+fmt(a)+'–'+fmt(b)+'</time></span>').join('')+'</div><p>'+'Wir freuen uns auf Ihren Besuch.'+'</p>':'<p style="margin:0;font-size:17px">Nach telefonischer Vereinbarung öffnen wir gern auch außerhalb der Zeiten. '+(()=>{for(let i=1;i<=7;i++){const dd=(d+i)%7;if(HOURS[dd].length)return 'Wieder offen: '+NAMES[dd]+' ab '+fmt(HOURS[dd][0][0])+' Uhr.';}})()+'</p>'); }
-sel(today); paintStatus(); setInterval(paintStatus,30000);
+  info.innerHTML='<h3>'+NAMES[d]+(d===today?' · heute':'')+(sl.length?'':' geschlossen')+'</h3>'+(sl.length?'<div class="slots">'+sl.map(([a,b])=>'<span class="slot"><time class="tL">'+fmt2(a)+'–'+fmt2(b)+'</time><time class="tS">'+fmt(a)+'–'+fmt(b)+'</time></span>').join('')+'</div><p>'+'Wir freuen uns auf Ihren Besuch.'+'</p>':'<p style="margin:0;font-size:17px">Nach telefonischer Vereinbarung öffnen wir gern auch außerhalb der Öffnungszeiten. '+(()=>{for(let i=1;i<=7;i++){const dd=(d+i)%7;if(HOURS[dd].length)return 'Wieder offen: '+NAMES[dd]+' ab '+fmt(HOURS[dd][0][0])+' Uhr.';}})()+'</p>'); }
+sel(today); paintStatus(); setInterval(paintStatus,30000); document.addEventListener('visibilitychange',()=>{if(!document.hidden&&zh().d!==today)location.reload()});
+{const gl=()=>{const on=Q('.day.sel');info.style.minHeight='';let h=0;[0,6].forEach(d=>{sel(d);h=Math.max(h,info.offsetHeight)});sel(on?+on.dataset.d:today);info.style.minHeight=h+'px'};gl();addEventListener('load',gl);addEventListener('resize',gl);if(document.fonts)document.fonts.ready.then(gl)}
 
 /* --- Hero: Bänkli – Sprechblasen einmal nacheinander, danach Hover/Tap --- */
 {
@@ -995,7 +996,7 @@ const K=[
  {n:'Bergblütenkäse',s:'In Kräutern und Blüten',t:'Außen eine Hülle aus Kräutern und Blüten, innen heller, fester Teig.',tag:'Kräuter und Blüten',img:'blueten'},
  {n:'Bockshornkleekäse',s:'Mit ganzen Samen',t:'Die braunen Samen geben dem Käse eine nussige Würze.',tag:'nussig',img:'bocks'},
  {n:'Chili-Käse',s:'Mit roten Flocken',t:'Rote Flocken im Teig und eine Schärfe, die langsam kommt.',tag:'scharf',img:'chilli'},
- {n:'Bergkäse',s:'9 oder 18 Monate gereift',t:'Ein Hartkäse mit viel Zeit. Je länger er liegt, desto kräftiger wird er.',tag:'würzig',img:'berg'}
+ {n:'Bergkäse',s:'9 oder 18 Monate gereift',t:'Ein Hartkäse, der viel Zeit zum Reifen hatte.',tag:'würzig',img:'berg'}
 ];
 const kpic=Q('#kpic'), stops=Q('#stops'), harp=Q('#harp'), track=Q('#track'); let cur=-1, herbI=0;
 K.forEach((k,i)=>{ const im=document.createElement('img'); im.src='img/'+k.img+'_k.webp'; im.alt=k.n; im.loading='lazy'; im.addEventListener('error',()=>{im.style.visibility='hidden'}); kpic.appendChild(im);
@@ -1044,7 +1045,8 @@ let n=4, mode='f'; const G={f:200,r:200};
 function calc(){ Q('#gnum').textContent=n; Q('.gl').innerHTML=(n===1?'Person':'Personen')+'<br>am Tisch'; QA('.fork').forEach((f,i)=>f.classList.toggle('on',i<n));
   const w=g=>g>=1000?String(g/1000).replace('.',','):g, u=g=>g>=1000?'kg':'g';
   { const g=n*(mode==='f'?200:100); Q('#gres').innerHTML=w(g)+' <small>'+u(g)+'</small>'; }
-  Q('#gtxt').textContent=mode==='f'?'Zum Vesper rechnet man rund 200 g Käse pro Person, dazu Brot und etwas Obst.':'Als Abschluss nach dem Essen reichen rund 100 g Käse pro Person.'; }
+  Q('#gtxt').textContent=mode==='f'?'Zum Vesper rechnet man rund 200 g Käse pro Person, dazu Brot und etwas Obst.':'Als Abschluss nach dem Essen reichen rund 100 g Käse pro Person.'; Q('#minus').disabled=n<=1; Q('#plus').disabled=n>=12; }
+{const gl=()=>{const p=Q('#gtxt'),m=mode;p.style.minHeight='';let h=0;['f','r'].forEach(x=>{mode=x;calc();h=Math.max(h,p.offsetHeight)});mode=m;calc();p.style.minHeight=h+'px'};addEventListener('load',gl);addEventListener('resize',gl);if(document.fonts)document.fonts.ready.then(gl)}
 Q('#plus').addEventListener('click',()=>{n=Math.min(12,n+1);calc();}); Q('#minus').addEventListener('click',()=>{n=Math.max(1,n-1);calc();});
 QA('.mode button').forEach(b=>b.addEventListener('click',()=>{ mode=b.dataset.m; QA('.mode button').forEach(x=>x.classList.toggle('on',x===b)); Q('#pimgF').classList.toggle('on',mode==='f'); Q('#pimgR').classList.toggle('on',mode==='r'); Q('#calckick').style.visibility=mode==='r'?'hidden':''; calc(); }));
 
@@ -1054,12 +1056,13 @@ calc();
 const rail=Q('#rail'), cards=QA('.card'), dots=Q('#dots');
 cards.forEach((c,i)=>{const d=document.createElement('i'); dots.appendChild(d);});
 const stepW=()=>cards[1].offsetLeft-cards[0].offsetLeft;
-const smooth=(to)=>{ const from=rail.scrollLeft, t0=performance.now(), D=500; rail.style.scrollSnapType='none';
-  const st=t=>{const p=Math.min(1,(t-t0)/D), e=1-Math.pow(1-p,3); rail.scrollLeft=from+(to-from)*e; if(p<1) requestAnimationFrame(st); else rail.style.scrollSnapType='';}; requestAnimationFrame(st); };
+let ziel=null,lauf=0; const ort=()=>ziel===null?rail.scrollLeft:ziel;
+const smooth=(to)=>{ ziel=to; const nr=++lauf; const from=rail.scrollLeft, t0=performance.now(), D=500; rail.style.scrollSnapType='none';
+  const st=t=>{if(nr!==lauf)return; const p=Math.min(1,Math.max(0,(t-t0)/D)), e=1-Math.pow(1-p,3); rail.scrollLeft=from+(to-from)*e; if(p<1) requestAnimationFrame(st); else {rail.style.scrollSnapType='';ziel=null;}}; requestAnimationFrame(st); };
 const upd=()=>{ const i=Math.round(rail.scrollLeft/stepW()); QA('#dots i').forEach((d,j)=>d.classList.toggle('on',j===i));
-  Q('#al').disabled=rail.scrollLeft<4; Q('#ar').disabled=rail.scrollLeft>rail.scrollWidth-rail.clientWidth-4; };
-Q('#al').addEventListener('click',()=>smooth(Math.max(0,Math.round(rail.scrollLeft/stepW()-1)*stepW())));
-Q('#ar').addEventListener('click',()=>smooth(Math.min(rail.scrollWidth-rail.clientWidth,Math.round(rail.scrollLeft/stepW()+1)*stepW())));
+  Q('#al').disabled=rail.scrollLeft<12; Q('#ar').disabled=rail.scrollLeft>rail.scrollWidth-rail.clientWidth-4; };
+Q('#al').addEventListener('click',()=>smooth(Math.max(0,Math.round(ort()/stepW()-1)*stepW())));
+Q('#ar').addEventListener('click',()=>smooth(Math.min(rail.scrollWidth-rail.clientWidth,Math.round(ort()/stepW()+1)*stepW())));
 rail.addEventListener('scroll',upd,{passive:true}); upd();
 
 /* --- Lightbox --- */
@@ -1112,7 +1115,7 @@ s();addEventListener('load',s);addEventListener('resize',s);if(document.fonts&&d
 <style>
 .weg.weg:before{height:calc(170px - var(--wb,0) * 116px)!important}</style>
 <script>(function(){var w=document.querySelector('#weg');if(!w)return;var t=0;function f(){t=0;var d=document.documentElement,rest=d.scrollHeight-(scrollY+innerHeight),r=220;w.style.setProperty('--wb',Math.min(1,Math.max(0,1-rest/r)).toFixed(3))}addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);addEventListener('load',f);f();})();
-(()=>{const SEL='main p, main h1, main h2, main h3, main q, main li, footer p, .bub, .mbub';const NB=el=>{if(el.hasAttribute&&el.hasAttribute('data-nonb'))return;const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n,last=null;while(n=w.nextNode()){if(n.data.trim())last=n}if(!last)return;const t=last.data,e=t.replace(/\s+$/,'').length,i=Math.max(t.lastIndexOf(' ',e-1),t.lastIndexOf('\u00a0',e-1));if(i<0||t[i]==='\u00a0')return;if(!/\S/.test(t.slice(0,i))&&!last.previousSibling)return;last.data=t.slice(0,i)+'\u00a0'+t.slice(i+1)};const all=()=>document.querySelectorAll(SEL).forEach(NB);all();new MutationObserver(ms=>{for(const m of ms){const el=(m.target.nodeType===1?m.target:m.target.parentElement);const c=el&&el.closest&&el.closest(SEL);if(c)NB(c);else if(el)el.querySelectorAll&&el.querySelectorAll(SEL).forEach(NB)}}).observe(document.body,{childList:true,characterData:true,subtree:true})})();
+(()=>{const SEL='main p, main h1, main h2, main h3, main q, main li, footer p, .bub, .mbub';const NB=el=>{if(el.hasAttribute&&el.hasAttribute('data-nonb'))return;const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n,last=null;while(n=w.nextNode()){if(n.data.trim())last=n}if(!last)return;const t=last.data,e=t.replace(/\s+$/,'').length,i=Math.max(t.lastIndexOf(' ',e-1),t.lastIndexOf('\u00a0',e-1));if(i<0||t[i]==='\u00a0'||innerWidth<=400&&e-1-t.lastIndexOf(' ',i-1)>20)return;if(!/\S/.test(t.slice(0,i))&&!last.previousSibling)return;last.data=t.slice(0,i)+'\u00a0'+t.slice(i+1)};const all=()=>document.querySelectorAll(SEL).forEach(NB);all();new MutationObserver(ms=>{for(const m of ms){const el=(m.target.nodeType===1?m.target:m.target.parentElement);const c=el&&el.closest&&el.closest(SEL);if(c)NB(c);else if(el)el.querySelectorAll&&el.querySelectorAll(SEL).forEach(NB)}}).observe(document.body,{childList:true,characterData:true,subtree:true})})();
 
 (()=>{const secs=()=>[...document.querySelectorAll('main > section[id], footer')];let A=null,busy=false,lw=innerWidth;const off=()=>{const t=document.getElementById('hdr');return t?t.getBoundingClientRect().bottom:0};const merk=()=>{if(busy)return;if(scrollY<=2){A={top:1};return}const y=scrollY+off()+1;for(const s of secs()){const t=s.getBoundingClientRect().top+scrollY,h=s.offsetHeight;if(h&&y>=t&&y<t+h){A={s,r:(y-t)/Math.max(1,h)};return}}A=null};let q=0;addEventListener('scroll',()=>{if(!q){q=requestAnimationFrame(()=>{q=0;merk()})}},{passive:true});const hin=()=>{if(!A)return;if(A.top){const de=document.documentElement,sb=de.style.scrollBehavior;de.style.scrollBehavior='auto';scrollTo(0,0);de.style.scrollBehavior=sb;return}const t=A.s.getBoundingClientRect().top+scrollY,h=A.s.offsetHeight,de=document.documentElement,sb=de.style.scrollBehavior;de.style.scrollBehavior='auto';scrollTo(0,Math.max(0,t+A.r*h-off()-1));de.style.scrollBehavior=sb};const neu=()=>{if(innerWidth===lw)return;lw=innerWidth;busy=true;hin();requestAnimationFrame(()=>{hin();setTimeout(hin,150);setTimeout(()=>{hin();busy=false;merk()},450)})};addEventListener('resize',neu);addEventListener('orientationchange',()=>setTimeout(neu,60));merk()})();
 </script>
@@ -1147,6 +1150,18 @@ html.kh .ptxt{position:relative;top:40px}@media (max-width:1020px){html.kh .ptxt
 @media (max-width:1020px){#laden,#stimmen,#fondue,#familie{scroll-margin-top:70px}}
 @media (min-width:1021px){footer .wrap{column-gap:18px;font-size:13px}}
 @media (max-width:380px){.symb:not(#zz){bottom:68px}}</style>
+<style id="team-16-12">
+@media (min-width:1021px){#kaese .head{margin-bottom:26px}}
+@media (max-width:640px){html:not(.kh){--fon:linear-gradient(90deg,rgba(251,245,232,.12) 0%,rgba(251,245,232,.3) 8%,rgba(251,245,232,1) 22%,rgba(251,245,232,1) 78%,rgba(251,245,232,.3) 92%,rgba(251,245,232,.12) 100%),url(img/fon_rinde_dunkel_l.webp) center top/104% auto repeat-y}html:not(.kh) .weg.weg:before{background-size:auto,auto,104% auto!important}}
+.rail{padding-bottom:50px;margin-bottom:-26px}
+footer .wrap{align-items:center}
+@media (min-width:1021px) and (max-width:1290px){.days .day small span{white-space:normal!important;display:block;text-align:center}.days .day small{align-self:stretch;padding:0 4px}.days .day .tL{display:none!important}.days .day .tS{display:inline!important}}
+.rail .card{scroll-snap-stop:always}
+@media (hover:hover){.laden .btn-line:hover,html.kh .hero .btn-line:hover{background:rgba(227,167,47,.32)}}
+.guests button:disabled{opacity:.4;cursor:default}
+html:has(dialog[open]){overflow:hidden}
+@media (max-width:344px){.calc .mode button{padding:0 11px;font-size:14px;white-space:nowrap}}
+</style>
 <style id="jr-weg-css">/* 16.12 Julia: nichts schwebt ueber dem Text */
 html:not(.jr-oben) body .kswitch.kfloat.kfloat:not(#zz){display:none!important}
 </style><script>(function(){function f(){document.documentElement.classList.toggle("jr-oben",scrollY<120)}addEventListener("scroll",f,{passive:true});f()})();</script>
