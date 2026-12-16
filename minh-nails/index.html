@@ -505,6 +505,8 @@ html body .lb{z-index:600}
 .v-grid>*{min-width:0}
 /* groessere Trefferflaeche, gleiches Bild */
 .car-dot,.pk{position:relative}.car-dot::after{content:"";position:absolute;inset:-14px -3.5px}.pk::after{content:"";position:absolute;inset:-5px}</style>
+<style id="julia-16-12-f">.lb:not(.open){visibility:hidden}html body .lb{transition:opacity .35s,visibility .35s}html body .lb.open{transition:opacity .35s,visibility 0s}
+.slide{scroll-snap-stop:always}</style>
 </head>
 <body>
 
@@ -643,7 +645,7 @@ html body .lb{z-index:600}
   <div class="wrap v-grid">
     <div class="rv">
       <p class="kicker sc-kick">Google-Bewertungen</p>
-      <a class="score" href="https://www.google.com/maps/place/Minh+nailsalon+%2F+Gossau/@47.4164892,9.2543195,17z/data=!4m6!3m5!1s0x479ae1b55eec8a79:0x6523f2b16365e45!8m2!3d47.4164892!4d9.2543195" target="_blank" rel="noopener" aria-label="5,0 von 5 Sternen, Durchschnitt aus 215 Bewertungen. Auf Google ansehen"><span class="sc-row"><b class="sc-num">5,0</b><span class="sc-of">von 5</span></span><span class="sc-stars" aria-hidden="true"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></span><span class="sc-src">Durchschnitt aus <b>215 Bewertungen</b><span class="sc-go">Auf Google ansehen →</span></span></a>
+      <a class="score" href="https://www.google.com/maps/place/Minh+nailsalon+%2F+Gossau/@47.4164892,9.2543195,17z/data=!4m6!3m5!1s0x479ae1b55eec8a79:0x6523f2b16365e45!8m2!3d47.4164892!4d9.2543195" target="_blank" rel="noopener" aria-label="5,0 von 5 Sternen, Durchschnitt aus 215 Bewertungen. Auf Google ansehen"><span class="sc-row"><b class="sc-num">5,0</b><span class="sc-of">von 5</span></span><span class="sc-stars" aria-hidden="true"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></span><span class="sc-src">Durchschnitt aus <b>215&nbsp;Bewertungen</b><span class="sc-go">Auf Google ansehen →</span></span></a>
       <p class="car-count" id="carCount">1 / 14</p>
       <div class="car-nav"><button type="button" class="car-btn" id="carPrev" aria-label="Vorherige Bewertung"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="car-btn" id="carNext" aria-label="Nächste Bewertung"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button></div>
     </div>
@@ -764,14 +766,14 @@ function renderMsg(){
 renderMsg();
 
 /* lightbox */
-const lb=$('#lb');
-function openLB(src){const im=$('#lbImg');im.src='data:image/gif;base64,R0lGODlhAQABAAAAACw=';im.src=src;lb.classList.add('open');document.documentElement.style.overflow='hidden';$('#lbX').focus({preventScroll:true})}
-function closeLB(){if(!lb.classList.contains('open'))return;lb.classList.remove('open');document.documentElement.style.overflow=''}
-lb.addEventListener('click',e=>{if(e.target!==$('#lbImg'))closeLB()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLB()});
+const lb=$('#lb');let lbAuf=0,lbVon=null;
+function openLB(src){const im=$('#lbImg');im.src='data:image/gif;base64,R0lGODlhAQABAAAAACw=';im.src=src;lbAuf=performance.now();lbVon=document.activeElement;lb.classList.add('open');document.documentElement.style.overflow='hidden';$('#lbX').focus({preventScroll:true})}
+function closeLB(){if(!lb.classList.contains('open'))return;lb.classList.remove('open');document.documentElement.style.overflow='';if(lbVon&&lbVon!==document.body)lbVon.focus({preventScroll:true})}
+lb.addEventListener('click',e=>{if(e.target!==$('#lbImg')&&performance.now()-lbAuf>450)closeLB()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLB();if(e.key==='Tab'&&lb.classList.contains('open')){e.preventDefault();$('#lbX').focus()}});
 const keyOpen=(el,fn)=>{el.addEventListener('click',fn);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn()}})};
 keyOpen($('#stage'),()=>{if(swiped){swiped=false;return}openLB('img/h/'+cur.img+'.jpg')});
-keyOpen($('#vphoto'),()=>openLB('img/w/h2.jpg'));
+keyOpen($('#vphoto'),()=>openLB('img/w/h2_hell.jpg'));
 
 /* Farbfächer 14.12: alle Farben auf einen Blick, der gewählte Streifen geht auf, nichts zum Blättern */
 const SHOTS=[['h4','Milchweiss','#EADBCF'],['h296','Nude','#EEDDD2'],['h89','Rosé','#F0D2CE'],['h291','Rosa','#E79AB5'],['h279','Pink','#F28AB8'],['h36','Orange','#FF7A3D'],['h0','Rot','#B4223D'],['h116','Bordeaux','#6E0F1C'],['h75','Violett','#3C1F4D']];
