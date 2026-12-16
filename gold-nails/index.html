@@ -1126,7 +1126,30 @@ html.tex-on[data-ft="05"] .grain:before{opacity:.5}
 <script defer src="/shared/umami-events.js"></script>
 <style id="knoepfe-schmal-15-12">/* schmale Telefone: Text in den Knoepfen mit Rand */
 @media(max-width:420px){.hero-cta:has(.btn[href^="tel:"]){gap:8px}.hero-cta:has(.btn[href^="tel:"]) .btn{flex:1 1 auto;letter-spacing:.5px;padding-left:6px;padding-right:6px}}
-@media(max-width:350px){.acts .btn{letter-spacing:1.4px}.bookbar .btn{letter-spacing:1.4px}}</style></head>
+@media(max-width:350px){.acts .btn{letter-spacing:1.4px}.bookbar .btn{letter-spacing:1.4px}}</style><style id="julia-16-12">
+/* Wochentage immer in einer Reihe */
+#days{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(3px,1vw,8px);max-width:400px}
+#days button{width:auto!important;min-width:0!important;padding-left:0!important;padding-right:0!important}
+@media(min-width:881px) and (max-width:1180px){#atelier{padding-bottom:76px!important}}
+/* «Gold Nails» in Gold, mit warmem Licht dahinter */
+#willk-gold{position:relative;display:inline-block;color:#a5792b;padding:0 .12em .12em 0;background:linear-gradient(100deg,#8f6420 0,#b98a35 22%,#e3bd66 40%,#a87a2a 56%,#d2a64c 76%,#8f6420 100%) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:goldlauf 7s ease-in-out infinite alternate;filter:drop-shadow(0 0 16px rgba(233,188,92,.55)) drop-shadow(0 1px 0 rgba(255,248,226,.9))}
+@keyframes goldlauf{to{background-position:100% 0}}
+@media(prefers-reduced-motion:reduce){#willk-gold{animation:none}}
+/* Kontakt: Blau, das weich aus dem hellen Papier kommt */
+#kontakt.finale.finale{padding-top:170px!important;margin-top:0;color:var(--papier);background:radial-gradient(60% 46% at 78% 46%,rgba(74,94,196,.55),rgba(74,94,196,0) 100%),linear-gradient(180deg,var(--papier-2) 0,#e3e1e4 34px,#b9bedb 76px,#7683c0 112px,#3c4b9f 148px,#26348a 190px,#1b2563 58%,#0d1233 100%)!important}
+#kontakt .kicker,#kontakt .fin-big em{color:var(--gold-2)}
+#kontakt .fin-big{color:var(--papier)}
+#kontakt .fin-adr a{background:linear-gradient(180deg,#fff,#f6f0e4);border-color:rgba(236,221,185,.75);color:#1b1a22;box-shadow:0 14px 34px rgba(6,9,32,.35)}
+#kontakt .fin-photo{box-shadow:0 0 0 1px rgba(236,221,185,.55),0 20px 50px rgba(6,9,32,.45)}
+#kontakt .btn-ink{background:linear-gradient(180deg,#ecd9ab,#c9a35c);color:#1a1633;border-color:transparent}
+#kontakt .btn-ghost{color:var(--papier);border-color:rgba(236,221,185,.6);background:transparent}
+#kontakt .btn-ghost:hover{background:rgba(236,221,185,.16)}
+#kontakt .foot,#kontakt .foot button{color:rgba(248,245,239,.8)}
+#kontakt .foot{border-top-color:rgba(236,221,185,.28)}
+#kontakt .foot a:hover,#kontakt .foot button:hover{color:var(--gold-2)}
+@media(max-width:880px){#kontakt.finale.finale{padding-top:140px!important}}
+</style>
+</head>
 <body>
 <div class="mk-hinweis" id="mkHinweis" data-en="Website draft by Julia &amp; Robin Mirku · preview only. <span class=&quot;mk-adr&quot;>Like this draft? If you already have a website, we can put it on your existing address. The link stays the same, only the look changes.</span>" data-jr onclick="if(!event.target.closest('a'))window.open('https://webstudio-mirku.ch/','_blank','noopener')">Website-Entwurf von <a class="jr-link" href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · nur zur Ansicht. <span class="mk-adr mk-lang">Gefällt Ihnen der Entwurf? Haben Sie schon eine Website, setzen wir ihn auf Wunsch auf Ihre bestehende Adresse. Der Link bleibt gleich, nur das Aussehen ändert sich.</span><span class="mk-adr mk-kurz">Gefällt er Ihnen? Auf Wunsch setzen wir ihn auf Ihre bestehende Adresse. Der Link bleibt, nur das Aussehen ändert sich.</span></div>
 
@@ -1194,7 +1217,7 @@ html.tex-on[data-ft="05"] .grain:before{opacity:.5}
 
     <div class="sec-head reveal">
       <div><span class="kicker" data-en="Our salon">Unser Salon</span>
-      <h2 class="t" data-en="Welcome to <em>Gold&nbsp;Nails</em>">Willkommen bei <em>Gold&nbsp;Nails</em></h2></div>
+      <h2 class="t" data-en="Welcome to <em id=&quot;willk-gold&quot;>Gold&nbsp;Nails</em>">Willkommen bei <em id="willk-gold">Gold&nbsp;Nails</em></h2></div>
       <p class="lead" data-en="Bright tables, glowing walls and comfortable pedicure&nbsp;chairs.">Helle Tische, leuchtende Wände und bequeme Pediküre&#8209;Sessel.</p>
     </div>
     <div class="stages reveal" role="tablist" aria-label="Salon wählen">
@@ -4317,7 +4340,7 @@ setIO.observe($('#setgrid'));
 
 
 /* ---------- Konfigurator auf Englisch ---------- */
-const KEN=[['Kurz natur (Maniküre mit Shellac)','Short natural (manicure with Shellac)'],['Extra lang (Schablone)','Extra long (sculpted on forms)'],['Maniküre mit Shellac','manicure with Shellac'],['Maniküre + Shellac','manicure + Shellac'],['mit Ombré','with ombré'],['Hier stellen Sie Ihr Set zusammen und sehen sofort den Preis. Im Studio warten viel mehr Farben, Nuancen und Designs – ganz nach Ihrem Wunsch.','Put your set together here and see the price straight away. In the studio there are many more colours, shades and designs – just as you wish.'],['Strass und Charms setzen wir im Studio nach Ihrem Wunsch, als Wunschdesign ab\u00a060\u00a0€','Rhinestones and charms are set in the studio as you wish, as a custom design from\u00a060\u00a0€'],['Charms setzen wir im Studio nach Ihrem Wunsch, als Wunschdesign ab\u00a060\u00a0€','Charms are set in the studio as you wish, as a custom design from\u00a060\u00a0€'],['Strass setzen wir im Studio nach Ihrem Wunsch, als Wunschdesign ab\u00a060\u00a0€','Rhinestones are set in the studio as you wish, as a custom design from\u00a060\u00a0€'],['Effekte nur im Salon (kein Foto)','finishes in the salon only (no photo)'],['Foto: nur ','photo: only '],['ohne Foto: ','no photo: '],['Auffüllen ab\u00a0','Infill from\u00a0'],['ab 60','from 60'],['\u00a0Min.','\u00a0min'],['Zur Inspiration. Den genauen Farbton wählen Sie mit Ihrer Nail-Artistin.','For inspiration. Choose the exact shade with your nail artist.'],['Wählen Sie die Länge, der Preis erscheint sofort.','Choose a length, the price appears instantly.'],['Für den Preis noch: Länge','For the price: choose a length'],
+const KEN=[['Kurz natur (Maniküre mit Shellac)','Short natural (manicure with Shellac)'],['Extra lang (Schablone)','Extra long (sculpted on forms)'],['Maniküre mit Shellac','manicure with Shellac'],['Maniküre + Shellac','manicure + Shellac'],['mit Ombré','with ombré'],['Hier stellen Sie Ihr Set zusammen und sehen sofort den Preis. Im Studio warten viel mehr Farben, Nuancen und Designs, ganz nach Ihrem Wunsch.','Put your set together here and see the price straight away. In the studio there are many more colours, shades and designs – just as you wish.'],['Strass und Charms setzen wir im Studio nach Ihrem Wunsch, als Wunschdesign ab\u00a060\u00a0€','Rhinestones and charms are set in the studio as you wish, as a custom design from\u00a060\u00a0€'],['Charms setzen wir im Studio nach Ihrem Wunsch, als Wunschdesign ab\u00a060\u00a0€','Charms are set in the studio as you wish, as a custom design from\u00a060\u00a0€'],['Strass setzen wir im Studio nach Ihrem Wunsch, als Wunschdesign ab\u00a060\u00a0€','Rhinestones are set in the studio as you wish, as a custom design from\u00a060\u00a0€'],['Effekte nur im Salon (kein Foto)','finishes in the salon only (no photo)'],['Foto: nur ','photo: only '],['ohne Foto: ','no photo: '],['Auffüllen ab\u00a0','Infill from\u00a0'],['ab 60','from 60'],['\u00a0Min.','\u00a0min'],['Zur Inspiration. Den genauen Farbton wählen Sie mit Ihrer Nail-Artistin.','For inspiration. Choose the exact shade with your nail artist.'],['Wählen Sie die Länge, der Preis erscheint sofort.','Choose a length, the price appears instantly.'],['Für den Preis noch: Länge','For the price: choose a length'],
  ['Ihr Set erscheint hier','Your set appears here'],['genauer Preis mit Design','exact price with design'],
  ['Auffüllen ab CHF','Infill from CHF'],['Preis im Salon','price in the salon'],
  ['Neues Set','New set'],['Kurz natur','Short natural'],['Extra lang','Extra long'],['einfarbig','one colour'],['Einfarbig','One colour'],
@@ -4456,7 +4479,7 @@ if(document.documentElement.lang==='en')window.__konfLang('en');
 
 <script>/* 28.11 patch34 wahl: Preis links (heller Rechner) */
 (()=>{const at=document.getElementById('atelier'),grid=document.getElementById('setgrid'),src=at&&at.querySelector('.set-grid>div:last-child .result');if(!at||!grid||!src)return;
- const lp=document.createElement('div');lp.id='layPreis';lp.innerHTML='<div class="lp-intro"><p class="lp-h" data-en="For <em>inspiration</em>">Zur <em>Inspiration</em></p><p class="lp-t">Hier stellen Sie Ihr Set zusammen und sehen sofort den Preis. Im Studio warten viel mehr Farben, Nuancen und Designs – ganz nach Ihrem Wunsch.</p></div><div class="lp-k">Ihr Set</div><div class="result" aria-hidden="true"></div>';grid.insertBefore(lp,grid.children[1]);
+ const lp=document.createElement('div');lp.id='layPreis';lp.innerHTML='<div class="lp-intro"><p class="lp-h" data-en="For <em>inspiration</em>">Zur <em>Inspiration</em></p><p class="lp-t">Hier stellen Sie Ihr Set zusammen und sehen sofort den Preis. Im Studio warten viel mehr Farben, Nuancen und Designs, ganz nach Ihrem Wunsch.</p></div><div class="lp-k">Ihr Set</div><div class="result" aria-hidden="true"></div>';grid.insertBefore(lp,grid.children[1]);
  const card=lp.querySelector('.result');const sync=()=>{card.innerHTML=src.innerHTML.replace(/ id="[^"]*"/g,'')};sync();
  new MutationObserver(sync).observe(src,{subtree:true,childList:true,characterData:true,attributes:true})})();
 </script>
