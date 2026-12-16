@@ -1135,8 +1135,10 @@ html.tex-on[data-ft="05"] .grain:before{opacity:.5}
 #willk-gold{position:relative;display:inline-block;color:#a5792b;padding:0 .12em .12em 0;background:linear-gradient(100deg,#8f6420 0,#b98a35 22%,#e3bd66 40%,#a87a2a 56%,#d2a64c 76%,#8f6420 100%) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:goldlauf 7s ease-in-out infinite alternate;filter:drop-shadow(0 0 16px rgba(233,188,92,.55)) drop-shadow(0 1px 0 rgba(255,248,226,.9))}
 @keyframes goldlauf{to{background-position:100% 0}}
 @media(prefers-reduced-motion:reduce){#willk-gold{animation:none}}
-/* Kontakt: Blau, das weich aus dem hellen Papier kommt */
-#kontakt.finale.finale{padding-top:170px!important;margin-top:0;color:var(--papier);background:radial-gradient(60% 46% at 78% 46%,rgba(74,94,196,.55),rgba(74,94,196,0) 100%),linear-gradient(180deg,var(--papier-2) 0,#e3e1e4 34px,#b9bedb 76px,#7683c0 112px,#3c4b9f 148px,#26348a 190px,#1b2563 58%,#0d1233 100%)!important}
+/* Kontakt: klare blaue Fläche, auf der Kante liegt Blattgold und rieselt als Goldstaub nach unten */
+#kontakt.finale.finale{padding-top:138px!important;margin-top:0;color:var(--papier);background:radial-gradient(60% 46% at 78% 46%,rgba(74,94,196,.5),rgba(74,94,196,0) 100%),linear-gradient(180deg,#26348a 0,#1b2563 58%,#0d1233 100%)!important}
+html body #kontakt.finale.finale{position:relative;z-index:2;overflow:visible}
+#goldkante{position:absolute;left:0;right:0;top:-85px;height:220px;z-index:2;pointer-events:none;background:url(img/goldkante_v1.webp) 50% 0/1200px 220px repeat-x}
 #kontakt .kicker,#kontakt .fin-big em{color:var(--gold-2)}
 #kontakt .fin-big{color:var(--papier)}
 #kontakt .fin-adr a{background:linear-gradient(180deg,#fff,#f6f0e4);border-color:rgba(236,221,185,.75);color:#1b1a22;box-shadow:0 14px 34px rgba(6,9,32,.35)}
@@ -1147,7 +1149,7 @@ html.tex-on[data-ft="05"] .grain:before{opacity:.5}
 #kontakt .foot,#kontakt .foot button{color:rgba(248,245,239,.8)}
 #kontakt .foot{border-top-color:rgba(236,221,185,.28)}
 #kontakt .foot a:hover,#kontakt .foot button:hover{color:var(--gold-2)}
-@media(max-width:880px){#kontakt.finale.finale{padding-top:140px!important}}
+@media(max-width:880px){#kontakt.finale.finale{padding-top:104px!important}#goldkante{top:-62px;height:160px;background-size:873px 160px}}
 #gutschein{position:relative;z-index:1}#v123p{background:#0f1334!important}</style>
 </head>
 <body>
@@ -1421,7 +1423,7 @@ html.tex-on[data-ft="05"] .grain:before{opacity:.5}
     </div>
   </div>
 </section>
-<section class="finale grain" id="kontakt">
+<section class="finale grain" id="kontakt"><div id="goldkante" aria-hidden="true"></div>
   <div class="wrap">
     <div class="fin-grid reveal">
       <div>
