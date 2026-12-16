@@ -382,6 +382,43 @@ dialog::backdrop{background:rgba(33,24,19,.72)}dialog h2{font-size:34px}dialog p
 .contact .boden::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 50% 380px at 50% 190px,rgba(255,190,104,.5),rgba(255,180,90,.2) 48%,rgba(255,180,90,0) 100%);mix-blend-mode:soft-light}
 @media(min-width:761px){section.contact{padding-top:104px}}
 @media(max-width:760px){.contact .boden{background-size:620px auto;-webkit-mask-image:linear-gradient(#0000,#000 44px);mask-image:linear-gradient(#0000,#000 44px)}section.contact{margin-top:-50px;padding-top:56px;z-index:1}}
+/* 16.12 Nachtrag */
+/* N1 Bogen: unten dieselbe Holzleiste, auf Gehrung gestossen, bleibt im ersten Block */
+.tor{--k:11px;--luft:20px;padding-bottom:var(--k);box-shadow:0 -8px 40px rgba(20,10,3,.5),0 8px 14px -6px rgba(20,10,3,.6)}
+.tor::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--k);background:url(img/holz_quer_v2.webp) 50% 50%/auto 100%;clip-path:polygon(var(--k) 0,calc(100% - var(--k)) 0,100% 100%,0 100%);pointer-events:none}
+.tor::before{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--k);pointer-events:none;z-index:1;
+background:linear-gradient(to bottom left,#0000 calc(50% - .7px),rgba(22,9,2,.8) calc(50% - .3px) calc(50% + .3px),#0000 calc(50% + .7px)) 100% 0/var(--k) 100% no-repeat,linear-gradient(to bottom right,#0000 calc(50% - .7px),rgba(22,9,2,.8) calc(50% - .3px) calc(50% + .3px),#0000 calc(50% + .7px)) 0 0/var(--k) 100% no-repeat}
+.tor-in{box-shadow:inset 0 10px 26px -8px rgba(74,42,20,.45),inset 0 -7px 12px -8px rgba(74,42,20,.35)}
+@media(max-width:899px){.stage{padding-bottom:20px}}
+@media(min-width:900px){.stage .wrap{padding-bottom:0}.tor{--k:14px;margin-bottom:24px;--luft:24px;height:calc(100% - 34px - var(--luft));box-shadow:14px 0 50px rgba(20,10,3,.55),0 10px 16px -6px rgba(20,10,3,.6)}}
+/* N2 Schaum: nur hinzeigen, Zeiger bleibt sichtbar */
+.schaum.fertig{cursor:auto}.schaum{touch-action:auto}
+/* Schrift bleibt vor dem Messer lesbar */
+.paket>div:first-child{position:relative;z-index:3}
+/* N3 Der Laden: Lampen am Seil */
+.laden .kopf,.laden .sg{position:relative;z-index:1}
+.lad-g,.lad-l{position:absolute;inset:0;pointer-events:none}
+.lad-g{z-index:0;overflow:hidden}.lad-g::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(150,82,22,.40),rgba(156,90,30,.22) 210px,rgba(160,96,36,0) 560px);opacity:var(--dunkel,0);transition:opacity .7s ease}
+.w-ok .lad-g{clip-path:var(--cp)}
+.lad-g i{position:absolute;width:0;height:0;opacity:0;transition:opacity .45s ease}
+.lad-g i::before{content:"";position:absolute;left:calc(-190px*var(--s,1));top:calc(-190px*var(--s,1));width:calc(380px*var(--s,1));height:calc(380px*var(--s,1));background:radial-gradient(closest-side,rgba(255,253,238,1) 11%,rgba(255,246,208,.95) 16%,rgba(255,229,158,.7) 27%,rgba(255,216,132,.42) 42%,rgba(255,212,128,.2) 60%,rgba(255,210,130,.07) 80%,rgba(255,210,130,0))}
+.lad-g i.an{opacity:1}
+.lad-l{z-index:2;height:0;inset:0 0 auto}
+.hlampe{position:absolute;width:44px;margin:0 0 0 -22px;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.hlampe .ro{position:absolute;z-index:1;left:50%;top:0;width:calc(21px*var(--s,1));height:calc(8px*var(--s,1));margin-left:calc(-10.5px*var(--s,1));transform:rotate(var(--w,0deg));transform-origin:50% 0;border-radius:1px 1px 5px 5px/1px 1px 6px 6px;background:linear-gradient(90deg,#1c0e05,#6b4020 30%,#8a5a30 40%,#43260f 64%,#180b04);box-shadow:0 2px 3px rgba(60,30,8,.35)}
+.hlampe .pd,.hlampe .sw,.hlampe .sl{position:absolute;inset:0;transform-origin:50% 0}
+.hlampe .sl{left:50%;right:auto;width:calc(76px*var(--s,1));margin-left:calc(-38px*var(--s,1));overflow:hidden}
+.hlampe .im{position:absolute;left:0;bottom:0;width:100%;height:calc(320px*var(--s,1));background:url(img/lampe_aus_v3.webp) 50% 100%/100% auto no-repeat;transform:translateY(-100%);visibility:hidden}
+.hlampe .im::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:calc(92px*var(--s,1));background:url(img/lampe_an_v4.webp) 50% 100%/100% auto no-repeat;opacity:0;transition:opacity .3s ease}
+.hlampe.da .im{transform:none;visibility:visible;transition:transform 1.15s cubic-bezier(.22,1.12,.36,1)}
+.hlampe.an .im::after{opacity:1}
+.hlampe.neu .im::after,.lad-g i.neu{animation:hglimm .8s linear}
+@keyframes hglimm{0%{opacity:0}9%{opacity:.55}16%{opacity:.14}30%{opacity:.3}40%{opacity:.72}50%{opacity:.5}100%{opacity:1}}
+.hlampe .sw{animation:hpendel 5.4s ease-in-out infinite alternate}.hlampe:nth-child(2) .sw{animation-duration:4.3s;animation-delay:-2s}.hlampe:nth-child(3) .sw{animation-duration:4.9s;animation-delay:-3.4s}.hlampe:nth-child(4) .sw{animation-duration:5.9s;animation-delay:-1.2s}.hlampe:nth-child(5) .sw{animation-duration:4.7s;animation-delay:-4.1s}
+@keyframes hpendel{from{transform:rotate(-.75deg)}to{transform:rotate(.75deg)}}
+.lad-l.ruht .sw{animation-play-state:paused}
+.hlampe:focus-visible{outline:3px solid var(--oliv);outline-offset:2px;border-radius:8px}
+@media(prefers-reduced-motion:reduce){.hlampe .sw,.hlampe .im,.hlampe .im::after,.lad-g i,.lad-g::before{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body id="top">
@@ -457,6 +494,7 @@ dialog::backdrop{background:rgba(33,24,19,.72)}dialog h2{font-size:34px}dialog p
   <section class="laden" id="laden" aria-labelledby="h-lad">
     
     <div class="wrap"><svg class="w-schatten" aria-hidden="true"></svg><svg class="w-seil" aria-hidden="true"></svg>
+      <div class="lad-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="lad-l" role="group" aria-label="Lampen"><button type="button" class="hlampe" aria-pressed="false" aria-label="Lampe 1"><i class="ro"></i><span class="pd"><span class="sw"><span class="sl"><span class="im"></span></span></span></span></button><button type="button" class="hlampe" aria-pressed="false" aria-label="Lampe 2"><i class="ro"></i><span class="pd"><span class="sw"><span class="sl"><span class="im"></span></span></span></span></button><button type="button" class="hlampe" aria-pressed="false" aria-label="Lampe 3"><i class="ro"></i><span class="pd"><span class="sw"><span class="sl"><span class="im"></span></span></span></span></button><button type="button" class="hlampe" aria-pressed="false" aria-label="Lampe 4"><i class="ro"></i><span class="pd"><span class="sw"><span class="sl"><span class="im"></span></span></span></span></button><button type="button" class="hlampe" aria-pressed="false" aria-label="Lampe 5"><i class="ro"></i><span class="pd"><span class="sw"><span class="sl"><span class="im"></span></span></span></span></button></div>
       <div class="kopf r"><h2 class="h2" id="h-lad">Der Laden</h2></div>
       <div class="sg r" role="group" aria-label="Fotos">
         <div class="sg-m"><button type="button" class="sg-gr" aria-label="Nächstes Foto"><img src="img/g1.webp" alt="Spiegelbögen aus Holz mit Barberstühlen" data-alt="Spiegelbögen aus Holz mit Barberstühlen" width="760" height="1013" class=da><img src="img/g3.webp" alt="" data-alt="Theke aus Holz mit beleuchteten Nischen" width="760" height="1013"><img src="img/g2.webp" alt="" data-alt="Lampen am Seil über dem Schachbrettboden" width="760" height="1013"><img src="img/g4.webp" alt="" data-alt="Arbeitsplätze entlang der Holzwand" width="760" height="1013"><img src="img/g5.webp" alt="" data-alt="Spiegelwand mit Regalen und Stühlen" width="760" height="1013"><img src="img/g6.webp" alt="" data-alt="Blick über den Schachbrettboden zur Theke" width="760" height="1013"><img src="img/g7.webp" alt="" data-alt="Barberstühle vor den Spiegelbögen" width="760" height="1013"><img src="img/g10.webp" alt="" data-alt="Eingang mit Wartebank" width="760" height="1013"></button></div>
@@ -679,50 +717,81 @@ if("IntersectionObserver" in window){var o=new IntersectionObserver(function(e){
     for(var i=1;i<=m;i++){dk=Math.min(1,dk+l/m/34);X=ox+dx*i/m;Y=oy+dy*i/m;ab(X,Y);}
     var R=L/2+42;mal(Math.min(ox,X)-R,Math.min(oy,Y)-R,Math.max(ox,X)+R,Math.max(oy,Y)+R);
   }
-  function zug(y,bis,ms2,dann){cancelAnimationFrame(anim);lauf=1;X=-8;Y=y;D=1;A=0;voll=0;dk=0;ho=0;auf=false;stell();var t0=0;
-    function s(t){if(!t0)t0=t;var q=Math.min(1,(t-t0)/ms2),e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;zieh(-8+(bis+8)*e,y+Math.sin(e*3)*5);stell();if(q<1)anim=requestAnimationFrame(s);else{lauf=0;dann&&dann();}}
-    anim=requestAnimationFrame(s);}
-  function rest(){var a=0,b=0;for(var k=0;k<F.length;k+=37){if(F0[k]>4){b++;if(F[k]>4)a++;}}return b?a/b:0;}
-  function neu(weich){cancelAnimationFrame(anim);lauf=0;clearTimeout(timer);ziel=null;flug=0;ho=0;auf=false;dk=0;ms.style.opacity='';F.set(F0);M.fill(18);mal(0,0,w,h);X=w*.1;Y=h/2;A=0;D=1;voll=0;stell();
-    if(weich&&!ruhig&&cv.animate)cv.animate([{opacity:0},{opacity:1}],{duration:900,easing:"ease-out"});}
-  function anfang(){X=-8;Y=h/2;dk=0;zieh(w*.56,h/2);stell();}
-  /* ist fast alles ab und die Hand weg, kommt einmal frischer Schaum */
-  function spaeter(){clearTimeout(timer);timer=setTimeout(function(){if(!dran&&!lauf&&rest()<.2){neu(true);}},4500);}
-  /* Maus: das Messer liegt sofort in der Hand. Finger: quer ziehen rasiert, senkrecht scrollt die Seite. */
-  var ziel=null,raf=0,flug=0,st=null;
-  function tick(t){raf=0;if(!ziel)return;
-    var dt=Math.min(.04,Math.max(.004,(t-vt)/1000||.016));vt=t;
-    var gx=ziel[0]-X,gy=ziel[1]-Y,q=ruhig?1:1-Math.exp(-dt*(flug?20:17)),r=ruhig?1:1-Math.exp(-dt*(flug?20:11)),dx=gx*q,dy=gy*r,k=1-Math.exp(-dt*22);
-    vx+=(dx/dt*D-vx)*k;vy+=(dy/dt-vy)*k;
-    if(flug>0){flug-=dt;if(flug<=0||Math.sqrt(gx*gx+gy*gy)<9){flug=0;auf=false;dk=0;vx=0;ms.style.opacity="";}}
-    else if(!auf&&vx<-70)auf=true;
-    else if(auf&&vx>35){auf=false;dk=0;}
-    zieh(X+dx,Y+dy,flug>0||auf||dx*D<-.35*Math.abs(dy)-.05);
-    var schw=(auf||flug>0)&&Math.abs(vx)+Math.abs(vy)>25?1:0;
-    ho+=(schw-ho)*(1-Math.exp(-dt*13));if(auf)voll*=Math.exp(-dt*5);
-    A+=(kl(vy/1400,-1,1)*.05*D-A)*(1-Math.exp(-dt*5));
-    stell();
-    if(Math.abs(gx)+Math.abs(gy)>.4||ho>.01||Math.abs(A)>.001)raf=requestAnimationFrame(tick);else{ho=0;A=0;vx=vy=0;stell();}}
-  function ort(e){var r=box.getBoundingClientRect();return [(e.clientX-r.left)*w/r.width,e.pointerType==="mouse"?(e.clientY-r.top)*h/r.height:kl((e.clientY-r.top)*h/r.height,L/2,h-L/2)];}
-  function los(e){cancelAnimationFrame(anim);lauf=0;dran=true;clearTimeout(timer);flug=.2;auf=true;vx=vy=0;ziel=ort(e);if(!raf){vt=performance.now();raf=requestAnimationFrame(tick);}}
-  box.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse")los(e);});
-  box.addEventListener("pointerdown",function(e){if(e.pointerType!=="mouse")st=[e.clientX,e.clientY,0];});
-  box.addEventListener("pointermove",function(e){
-    if(e.pointerType!=="mouse"){if(!st)return;if(!st[2]){if(Math.abs(e.clientX-st[0])<6)return;st[2]=1;var r2=e.clientX<st[0]?-1:1;if(r2!==D){D=r2;X=ort(e)[0]-D*30;Y=ort(e)[1];ms.style.opacity=0;voll=0;}los(e);try{box.setPointerCapture(e.pointerId);}catch(x){}}}
-    else if(!dran){los(e);}
-    ziel=ort(e);if(!raf){vt=performance.now();raf=requestAnimationFrame(tick);}});
-  function weg(e){if(e.type==="pointerup"){if(e.pointerType==="mouse")return;if(st&&!st[2]&&Math.abs(e.clientY-st[1])<8){var y=kl(ort(e)[1],L/2,h-L/2);if(ruhig){X=-8;Y=y;A=0;D=1;dk=0;zieh(w*.94,y);stell();}else zug(y,w*.94,900,spaeter);}}
-    st=null;if(dran){dran=false;spaeter();}}
-  ["pointerleave","pointerup","pointercancel"].forEach(function(n){box.addEventListener(n,weg);});
-  function start(){bau();neu(false);if(ruhig||gezeigt)anfang();box.classList.add("fertig");}
+  /* Ein Durchgang: drei ruhige Zuege von oben nach unten. Nur Hinzeigen genuegt, nichts druecken, nichts ziehen. */
+  var spielt=false,drin=false,sauber=false;
+  function weich(q){return q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2}
+  function sanft(q){return q*q*(3-2*q)}
+  function durchgang(){
+    if(spielt||sauber)return;spielt=true;clearTimeout(timer);cancelAnimationFrame(anim);lauf=1;
+    var n=h<230?3:Math.max(3,Math.ceil((h-10)/(L*.86))),by=[],i;for(i=0;i<n;i++)by.push(L*.5+2+(h-L-4)*i/(n-1));
+    var von=4,bis=w+8,zugT=Math.max(620,Math.min(980,w*1.75)),heb=430,b=0,t0=0,ph=0,sx,sy,ex,ey;
+    X=von;Y=by[0];A=0;D=1;voll=0;dk=0;ho=1;ms.style.opacity="";stell();
+    if(ruhig){by.forEach(function(y){X=von;Y=y;dk=1;zieh(bis,y)});ende();return;}
+    function s(t){if(!t0)t0=t;var q,e;
+      if(ph===0){q=Math.min(1,(t-t0)/zugT);e=weich(q);var nx=von+(bis-von)*e,ny=by[b]+Math.sin(e*Math.PI)*(b%2?-3.5:3.5);
+        ho=q<.12?1-sanft(q/.12):q>.93?sanft((q-.93)/.07):0;A=Math.sin(e*Math.PI*2)*.035;zieh(nx,ny);stell();
+        if(q>=1){b++;if(b>=n){ph=2;t0=t}else{ph=1;t0=t;sx=X;sy=Y;ex=von;ey=by[b]}}}
+      else if(ph===1){q=Math.min(1,(t-t0)/heb);e=sanft(q);X=sx+(ex-sx)*e;Y=sy+(ey-sy)*e-Math.sin(q*Math.PI)*14;ho=1;voll*=.86;A=-Math.sin(q*Math.PI)*.07;stell();if(q>=1){ph=0;t0=t;dk=0}}
+      else{q=Math.min(1,(t-t0)/380);ms.style.opacity=1-q;ho=1;stell();if(q>=1){ende();return}}
+      anim=requestAnimationFrame(s)}
+    anim=requestAnimationFrame(s)}
+  function ende(){ms.style.opacity=0;lauf=0;spielt=false;sauber=true;if(!drin)spaeter()}
+  /* Hand weg: nach kurzer Pause liegt wieder frischer Schaum da */
+  function neu(weich){cancelAnimationFrame(anim);clearTimeout(timer);F.set(F0);M.fill(18);mal(0,0,w,h);A=0;D=1;voll=0;dk=0;ho=0;
+    if(weich&&!ruhig&&cv.animate)cv.animate([{opacity:0,transform:"scale(.985)"},{opacity:1,transform:"none"}],{duration:1000,easing:"cubic-bezier(.3,0,.2,1)"})}
+  function spaeter(){clearTimeout(timer);timer=setTimeout(function(){if(drin||spielt)return;neu(true);ms.style.opacity=0;sauber=false},fingerweg?5200:1600)}
+  var fingerweg=false,karte=box.closest(".paket")||box;
+  karte.addEventListener("pointerenter",function(e){if(e.pointerType==="touch")return;fingerweg=false;drin=true;clearTimeout(timer);durchgang()});
+  karte.addEventListener("pointerleave",function(e){if(e.pointerType==="touch")return;drin=false;if(sauber)spaeter()});
+  /* Telefon: kein Zeiger, also von selbst beim Hinschauen und auf Antippen */
+  var tipp=false;box.addEventListener("pointerdown",function(e){tipp=e.pointerType!=="mouse"});
+  box.addEventListener("click",function(){if(!tipp)return;fingerweg=true;drin=false;durchgang()});
+  function start(){cancelAnimationFrame(anim);clearTimeout(timer);spielt=false;sauber=false;lauf=0;bau();neu(false);ms.style.opacity=0;box.classList.add("fertig");if(drin)durchgang()}
   start();
-  /* Breite aendert sich (Schrift geladen, Fenster, Drehen): neu aufbauen */
-  var rt=0;function gr(){if(box.clientWidth!==w||box.clientHeight!==h){clearTimeout(rt);rt=setTimeout(function(){cancelAnimationFrame(anim);lauf=0;start();},80);}}
+  var rt=0;function gr(){if(box.clientWidth!==w||box.clientHeight!==h){clearTimeout(rt);rt=setTimeout(start,80);}}
   addEventListener("resize",gr);if(window.ResizeObserver)new ResizeObserver(gr).observe(box);
-  if("IntersectionObserver" in window){new IntersectionObserver(function(es){var e=es[es.length-1];
-    if(e.intersectionRatio>=.7&&!gezeigt){gezeigt=true;if(!ruhig&&!dran)setTimeout(function(){if(!dran)zug(h/2,w*.56,1300);},350);}
-    else if(!e.isIntersecting&&gezeigt&&!dran&&rest()<.75){neu(false);anfang();}
-  },{threshold:[0,.7]}).observe(box);}else anfang();
+  if(!matchMedia("(hover:hover) and (pointer:fine)").matches&&"IntersectionObserver" in window){var frei=true;new IntersectionObserver(function(es){var e=es[es.length-1];
+    if(e.intersectionRatio>=.75&&frei){frei=false;fingerweg=true;setTimeout(durchgang,300)}else if(!e.isIntersecting){frei=true}
+  },{threshold:[0,.75]}).observe(box);}
+})();
+</script>
+<script id="lampen-js">
+/* Der Laden: Lampen am Seil kommen aus dem Bogen herunter, gehen nacheinander an und pendeln leicht. Klick schaltet. */
+(function(){
+var sec=document.querySelector("#laden"),w=sec&&sec.querySelector(".wrap"),box=sec&&sec.querySelector(".lad-l"),gl=sec&&sec.querySelector(".lad-g");if(!box||!gl)return;
+var la=[].slice.call(box.children),li=[].slice.call(gl.children),m=w.querySelector(".sg-m"),ks=w.querySelectorAll(".sg-k"),hd=w.querySelector(".h2"),ruhig=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function ort(e){var x=0,y=0,b=e.offsetWidth,h=e.offsetHeight;while(e&&e!==w){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}return{x:x,y:y,b:b,h:h,r:x+b}}
+/* Platz suchen: ueber den Luecken zwischen den Bildern, immer frei von Bild und Ueberschrift */
+function haeng(){var W=w.offsetWidth,R=parseFloat(getComputedStyle(w).getPropertyValue("--rise"))||40,r=(W*W/4+R*R)/(2*R),M=ort(m),K=[].map.call(ks,ort),weit=M.x>W*.15,
+ rg=document.createRange();rg.selectNodeContents(hd);var tb=rg.getBoundingClientRect(),H=ort(hd).x+tb.width;
+ var s=weit?(W>1000?1:W>820?.9:.74):.84,bi=K.slice(0,4);bi.push({x:M.x-7,y:M.y-7,b:M.b+14,r:M.r+7,h:M.h});
+ var g1=(K[1].r+M.x)/2,g2=(M.r+K[2].x)/2,g3=(K[2].r+K[3].x)/2,
+ p=weit?[[g1,1],[M.x+M.b*.27,.5],[M.x+M.b*.585,.9],[g2,1],[g3,.8]]:[[W*.585,.55],[W*.755,1],[W*.905,.92],0,0];
+ la.forEach(function(l,i){var q=p[i],x,y0,y,max,RB=21.5*s;
+  if(!q||q[0]-RB<H+12){l.style.display=li[i].style.display="none";return}
+  l.style.display=li[i].style.display="";x=q[0];y0=r-Math.sqrt(Math.max(0,r*r-Math.pow(x-W/2,2)));
+  for(max=y0+75*s;max<y0+318*s-RB-3;max++){if(bi.some(function(c){var rr=c.b/2,cx=c.x+rr,cy=c.y+rr,dy=Math.max(0,cy-max),dx=max>cy?Math.max(0,Math.abs(x-cx)-rr)+rr:Math.abs(x-cx);return Math.sqrt(dx*dx+dy*dy)<rr+RB+9}))break}
+  y=y0+75*s+(max-y0-75*s)*q[1];var len=y+RB+3*s-y0;
+  l.style.left=x.toFixed(1)+"px";l.style.top=(y0-1).toFixed(1)+"px";l.style.height=len.toFixed(1)+"px";l.style.setProperty("--s",s);l.style.setProperty("--w",(Math.asin((x-W/2)/r)*57.3).toFixed(2)+"deg");
+  li[i].style.left=x.toFixed(1)+"px";li[i].style.top=y.toFixed(1)+"px";li[i].style.setProperty("--s",s)})}
+haeng();addEventListener("resize",haeng);if(window.ResizeObserver)new ResizeObserver(function(){requestAnimationFrame(haeng)}).observe(w);if(document.fonts)document.fonts.ready.then(haeng);
+/* echtes Pendel: Auslenkung und Schwung, klingt ab */
+var st=la.map(function(l,i){return{a:0,v:0,k:13+i*1.7,e:l.querySelector(".pd")}}),raf=0,lt=0;
+function lauf(t){var dt=Math.min(.033,(t-(lt||t))/1000||.016),b=false;lt=t;st.forEach(function(s){s.v+=(-s.k*s.a-1.05*s.v)*dt;s.a+=s.v*dt;if(Math.abs(s.a)+Math.abs(s.v)>.02)b=true;else s.a=s.v=0;s.e.style.transform="rotate("+s.a.toFixed(3)+"deg)"});if(b)raf=requestAnimationFrame(lauf);else{raf=0;lt=0}}
+function stups(i,v){if(ruhig)return;st[i].v=Math.max(-26,Math.min(26,st[i].v+v));if(!raf){lt=0;raf=requestAnimationFrame(lauf)}}
+/* Wand: je mehr Lampen brennen, desto heller */
+function wand(){var n=0,a=0;la.forEach(function(l){if(l.style.display!=="none"){n++;if(l.classList.contains("an"))a++}});gl.style.setProperty("--dunkel",n?(1-a/n).toFixed(2):0)}
+function schalt(i,an){la[i].classList.toggle("an",an);li[i].classList.toggle("an",an);la[i].setAttribute("aria-pressed",an);wand()}
+la.forEach(function(l,i){
+ l.addEventListener("pointerenter",function(e){if(e.pointerType==="touch")return;var d=e.movementX||(e.clientX<l.getBoundingClientRect().left+l.offsetWidth/2?1:-1);stups(i,(d>0?1:-1)*Math.min(18,8+Math.abs(d)))});
+ l.addEventListener("click",function(){schalt(i,!l.classList.contains("an"));stups(i,i%2?12:-12)})});
+function an(){la.forEach(function(l,i){if(ruhig){l.classList.add("da");schalt(i,true);return}
+ setTimeout(function(){l.classList.add("da");stups(i,(i%2?1:-1)*9)},120+i*170);
+ setTimeout(function(){l.classList.add("neu");li[i].classList.add("neu");schalt(i,true);setTimeout(function(){l.classList.remove("neu");li[i].classList.remove("neu")},900)},1350+i*420)})}
+wand();
+if("IntersectionObserver" in window&&!ruhig){
+ new IntersectionObserver(function(e,o){if(e.some(function(x){return x.isIntersecting})){o.disconnect();an()}},{rootMargin:"0px 0px -32% 0px"}).observe(w);
+ new IntersectionObserver(function(e){box.classList.toggle("ruht",!e[e.length-1].isIntersecting)}).observe(w)}else an();
 })();
 </script>
 </body>
