@@ -1173,7 +1173,7 @@ html #salons .infocard,html #programm .akt-stage,html #kritiken .kq{background-c
 /* Mini-Leiste buendig unter der Kopfzeile (die Einblendung zieht sie 8 px hoch) */
 @media (max-width:900px){.mini,#mini{top:calc(var(--hdr) + 7px)!important}}
 /* Preis auf einer Hoehe mit dem Namen, wenn keine Dauer darunter steht */
-@media (max-width:700px){.prow:has(small:empty) b{grid-row:1;align-self:baseline}}
+@media (max-width:700px){.prow small:empty+b{grid-row:1;align-self:baseline}}
 /* «Vorschau» und Set-Name auf einer Grundlinie */
 @media (max-width:900px){#atelier .stage-cap{align-items:baseline}}
 /* Ergebniskarte am Telefon: Preis unter dem Text, sonst steht ein Wort pro Zeile */
@@ -1493,6 +1493,7 @@ const H=document.documentElement;
 const top=$('#top');const onS=()=>top.classList.toggle('scrolled',scrollY>30);addEventListener('scroll',onS,{passive:true});onS();
 /* Menü Telefon */
 const sh=$('#sheet');$('#burger').onclick=()=>{sh.classList.add('open');sh.setAttribute('aria-hidden','false')};
+new MutationObserver(()=>H.classList.toggle('lb-lock',sh.classList.contains('open'))).observe(sh,{attributes:true,attributeFilter:['class']});
 const shc=()=>{sh.classList.remove('open');sh.setAttribute('aria-hidden','true')};$('#sheetX').onclick=shc;$$('#sheet a').forEach(a=>a.addEventListener('click',shc));
 
 /* Vorhang auf – Interaktion erst danach */
@@ -1603,7 +1604,7 @@ function choose(hex,x,y){if(picked===hex)return;picked=hex;
 /* 2 Tropfen: einmal beim Erscheinen */
 new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){$('#drips').classList.add('flow');o.disconnect()}}),{threshold:.2}).observe($('#drips'));
 /* Chip: Wandfarbe ins Set-Studio */
-{const ch=$('#wandChip');if(ch)ch.addEventListener('click',()=>{if(!picked)return;const c=hx(picked);let best=null,bd=1e9;
+{const ch=$('#wandChip');if(ch)ch.addEventListener('click',()=>{if(!picked)return;const ef=$('#segFin [data-v="farbe"]');if(ef&&!ef.disabled&&st.fin&&!COLFIN(st.fin))ef.click();const c=hx(picked);let best=null,bd=1e9;
   $$('#segCol button').forEach(b=>{if(b.hidden||b.disabled)return;const m=(b.getAttribute('style')||'').match(/--c:#([0-9a-fA-F]{6})/);if(!m)return;const q=hx(m[1]);const dd=(q[0]-c[0])**2+(q[1]-c[1])**2+(q[2]-c[2])**2;if(dd<bd){bd=dd;best=b}});
   if(best&&!best.classList.contains('on')){const pal=$('#palBtn');if(best.offsetParent===null&&pal&&!$('#colCtrl').classList.contains('pal'))pal.click();best.click()}})}
 /* 6 Tipp-Glanz */
@@ -4271,6 +4272,7 @@ const toneR=$('#toneR');let toneLast=1;
 toneR.addEventListener('input',()=>{let v=+toneR.value;const dir=Math.sign(v-toneLast)||1;
   while(v>=1&&v<=5&&!okTone(TN[v-1]))v+=dir;
   if(v<1||v>5)v=toneLast;toneR.value=v;if(v!==toneLast){toneLast=v;st.tn=TN[v-1];stick=true;update(true);stick=false}});
+{let v0=null;toneR.addEventListener('pointerdown',()=>{v0=toneLast});toneR.addEventListener('pointercancel',()=>{if(v0!==null&&v0!==toneLast){toneR.value=v0;toneR.dispatchEvent(new Event('input'))}v0=null})}
 const fmtP=n=>Number.isInteger(n)?String(n):n.toFixed(2);
 let colH=0;addEventListener('resize',()=>{colH=0});
 function update(user){
@@ -4424,7 +4426,7 @@ if(document.documentElement.lang==='en')window.__konfLang('en');
 <script id="runde-25-11-c-js">
 (()=>{/* Mini-Leiste: Set und Preis mitführen */
   const cap=document.getElementById('stageCap'),kind=document.getElementById('stageKind'),pr=document.getElementById('resPrice'),mc=document.getElementById('miniCap'),mk=document.getElementById('miniK'),mp=document.getElementById('miniP');
-  if(!cap||!mc)return;const sync=()=>{mc.textContent=cap.textContent;mk.textContent=kind?kind.textContent:'';mp.innerHTML=pr?pr.innerHTML:''};
+  if(!cap||!mc)return;const sync=()=>{mc.textContent=cap.textContent;mk.textContent=kind?kind.textContent:'';mp.innerHTML=pr&&pr.style.visibility!=='hidden'?pr.innerHTML:''};
   new MutationObserver(sync).observe(document.getElementById('atelier'),{subtree:true,childList:true,characterData:true});sync();
   const m=document.getElementById('mini'),hd=document.getElementById('top');const pos=()=>{if(matchMedia('(max-width:900px)').matches&&hd)m.style.top=Math.max(0,hd.getBoundingClientRect().bottom)+'px'};addEventListener('scroll',pos,{passive:true});addEventListener('resize',pos);pos();})();
 (()=>{/* Lackwand: Tipp mittig im Regal; Klick → Farbe ins Set-Studio */
@@ -4466,11 +4468,11 @@ if(document.documentElement.lang==='en')window.__konfLang('en');
     const r=Math.max(aw/img.naturalWidth,ah/img.naturalHeight),iw=img.naturalWidth*r,ih=img.naturalHeight*r;g.drawImage(img,ax+(aw-iw)/2,ay+(ah-ih)/2,iw,ih);g.restore();
     g.strokeStyle='#68728E';g.lineWidth=3;g.beginPath();g.moveTo(ax-12,ay+aw/2);g.arc(ax+aw/2,ay+aw/2,aw/2+12,Math.PI,0);g.lineTo(ax+aw+12,ay+ah+12);g.lineTo(ax-12,ay+ah+12);g.closePath();g.stroke();
     g.fillStyle='#232826';g.font='400 44px "Playfair Display"';const cap=$('#stageCap').textContent.trim();g.fillText(cap,W/2,ay+ah+90,W-120);
-    g.fillStyle='#434A5F';g.font='400 64px "Playfair Display"';const rp=$('#resPrice');g.fillText([...rp.childNodes].map(n=>n.textContent.trim()).filter(Boolean).join(' '),W/2,ay+ah+170);
+    g.fillStyle='#434A5F';g.font='400 64px "Playfair Display"';const rp=$('#resPrice');if(rp.style.visibility!=='hidden')g.fillText([...rp.childNodes].map(n=>n.textContent.trim()).filter(Boolean).join(' '),W/2,ay+ah+170);
     {const sn=$('#stNote');if(sn&&!sn.hidden){g.fillStyle='#434A5F';g.font='italic 400 27px "Libre Franklin"';g.fillText(sn.textContent.trim(),W/2,ay+ah+225,W-100)}}
     g.fillStyle='#5B615D';g.font='400 26px "Libre Franklin"';g.fillText(en()?'Badenerstrasse 370, 8004 Zürich · 044 201 56 56':'Badenerstrasse 370, 8004 Zürich · 044 201 56 56',W/2,H-60);
     c.toBlob(async b=>{const f=new File([b],'MoonNails_Set.png',{type:'image/png'});
-      if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Moon Nails Set'});return}catch(e){}}
+      if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Moon Nails Set'});return}catch(e){if(e&&e.name==='AbortError')return}}
       const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='MoonNails_Set.png';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);
       note(en()?'Image saved.':'Bild gespeichert.')},'image/png')});
   /* Gutschein: Betrag wählen */
@@ -4505,7 +4507,7 @@ if(document.documentElement.lang==='en')window.__konfLang('en');
 
 <script>/* 28.11 patch34 wahl: Preis links (heller Rechner) */
 (()=>{const at=document.getElementById('atelier'),grid=document.getElementById('setgrid'),src=at&&at.querySelector('.set-grid>div:last-child .result');if(!at||!grid||!src)return;
- const lp=document.createElement('div');lp.id='layPreis';lp.innerHTML='<div class="lp-intro"><p class="lp-h" data-en="For <em>inspiration</em>">Zur <em>Inspiration</em></p><p class="lp-t">Hier stellen Sie Ihr Set zusammen und sehen sofort den Preis. Im Studio warten viel mehr Farben, Nuancen und Designs, ganz nach Ihrem Wunsch.</p></div><div class="lp-k">Ihr Set</div><div class="result" aria-hidden="true"></div>';grid.insertBefore(lp,grid.children[1]);
+ const lp=document.createElement('div');lp.id='layPreis';lp.innerHTML='<div class="lp-intro"><p class="lp-h" data-en="For <em>inspiration</em>">Zur <em>Inspiration</em></p><p class="lp-t">Hier stellen Sie Ihr Set zusammen und sehen sofort den Preis. Im Studio warten viel mehr Farben, Nuancen und Designs, ganz nach Ihrem Wunsch.</p></div><div class="lp-k">Ihr Set</div><div class="result" aria-hidden="true"></div>';grid.insertBefore(lp,grid.children[1]);if(document.documentElement.lang==='en'&&window.__konfLang)window.__konfLang('en');
  const card=lp.querySelector('.result');const sync=()=>{card.innerHTML=src.innerHTML.replace(/ id="[^"]*"/g,'')};sync();
  new MutationObserver(sync).observe(src,{subtree:true,childList:true,characterData:true,attributes:true})})();
 </script>
