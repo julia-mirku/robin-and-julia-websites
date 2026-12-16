@@ -986,7 +986,6 @@ html body .cuts::after{-webkit-mask-image:linear-gradient(transparent,#000 220px
 </style>
 </head>
 <body>
-<div class="mk-hinweis" id="mk-hinweis" role="note" lang="de" data-jr onclick="if(!event.target.closest('a'))window.open('https://webstudio-mirku.ch/','_blank','noopener')"><i aria-hidden="true"></i>Website-Entwurf von <a class="jr-link" href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · nur zur Ansicht. Einige Links und Funktionen sind noch nicht aktiv. <span class="mk-lang">Gefällt Ihnen der Entwurf? Haben Sie schon eine Website, setzen wir ihn auf Wunsch auf Ihre bestehende Adresse. Der Link bleibt gleich, nur das Aussehen ändert&nbsp;sich.</span><span class="mk-kurz">Gefällt er Ihnen? Auf Wunsch setzen wir ihn auf Ihre bestehende Adresse. Der Link bleibt, nur das Aussehen ändert&nbsp;sich.</span></div>
 
 <header class="top">
   <div class="wrap">
@@ -1096,7 +1095,7 @@ html body .cuts::after{-webkit-mask-image:linear-gradient(transparent,#000 220px
 <footer class="foot">
   <div class="wrap"><span>Eleganz Barbershop GmbH</span><span class="sep" aria-hidden="true">·</span><span>Rorschach</span></div>
   <nav class="legal" aria-label="Rechtliches"><button type="button" data-dlg="dlg-imp">Impressum</button><button type="button" data-dlg="dlg-ds">Datenschutz</button></nav>
-  <div class="jr-fuss jr-fuss-z">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></div>
+  <div class="jr-fuss jr-fuss-z">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a><span class="gp"> · </span><span class="ga">nur zur Ansicht</span> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></div>
 </footer>
 <dialog class="dlg" id="dlg-imp" aria-labelledby="dlg-imp-h"><button class="dlg-x" type="button" aria-label="Schliessen">×</button><h2 id="dlg-imp-h">Impressum</h2><p>Eleganz Barbershop GmbH · St.&nbsp;Gallerstrasse&nbsp;37, 9400&nbsp;Rorschach · <a href="tel:+41763962447" style="color:inherit">076&nbsp;396&nbsp;24&nbsp;47</a></p></dialog>
 <dialog class="dlg" id="dlg-ds" aria-labelledby="dlg-ds-h"><button class="dlg-x" type="button" aria-label="Schliessen">×</button><h2 id="dlg-ds-h">Datenschutz</h2><p>Ihre Angaben verwenden wir nur, um Ihre Anfrage zu beantworten, und geben sie nicht weiter. Beim Aufruf verarbeitet der Hoster technisch nötige Daten wie die IP-Adresse. Google&nbsp;Maps und die Terminbuchung öffnen sich erst nach Ihrem&nbsp;Klick.</p></dialog>
@@ -1181,7 +1180,7 @@ html body .cuts::after{-webkit-mask-image:linear-gradient(transparent,#000 220px
     if(has(0)&&has(1)&&has(2)){sum+=60-65;n=n.filter(function(x){return ['Haarschnitt','Bart','Augenbrauen zupfen'].indexOf(x)<0});n.unshift('Haarschnitt, Bart, Augenbrauen und Waschen')}
     else if(has(0)&&has(1)){sum+=45-50;n=n.filter(function(x){return ['Haarschnitt','Bart'].indexOf(x)<0});n.unshift('Haarschnitt und Bart')}
     if(!w.length){n=['Haarschnitt'];sum=30}
-    N.textContent=n.join(' + ');P.textContent=sum+'.–';bon.classList.toggle('voll',w.length>0);neu.hidden=!w.length;tip.hidden=w.length>0}
+    N.textContent=n.join(' + ');P.textContent=sum+'.–';bon.classList.toggle('voll',w.length>0);neu.hidden=!w.length;tip.hidden=w.length>0;var tx=N.textContent;bon.style.marginBottom='';N.textContent='Haarschnitt';var h0=bon.offsetHeight,mb=parseFloat(getComputedStyle(bon).marginBottom)||0;N.textContent=tx;var dh=bon.offsetHeight-h0;if(dh>0)bon.style.marginBottom=(mb-dh)+'px'}
   function mitte(e){var a=e.getBoundingClientRect(),t=T.getBoundingClientRect();return [a.left+a.width/2-t.left,a.top+a.height/2-t.top]}
   function zurueck(b){b.classList.remove('weg');b.setAttribute('aria-pressed','false');var k=b.querySelector('.kugel');k.getAnimations().forEach(function(a){a.cancel()});if(!rm)k.animate([{transform:'scale(.3)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:320,easing:'cubic-bezier(.2,.9,.3,1.2)'})}
   /* Echter Stoss: die Weisse laeuft im Bogen genau an die Rueckseite der Kugel, beruehrt sie, erst dann rollt die Kugel ins naechste Loch */
@@ -1372,5 +1371,14 @@ function m(){var c=q('.cuts'),w=q('.warten'),t=q('.gx-team'),v=q('.visit');if(!c
  d.style.setProperty('--m','linear-gradient('+[['transparent',cy-vor],['rgba(0,0,0,.3)',cy-vor*.6],['rgba(0,0,0,.8)',cy],['#000',cy+c.offsetHeight*.3],['#000',wy],['rgba(0,0,0,.62)',wy+wh*.26],['rgba(0,0,0,.2)',wy+wh*.6],['transparent',wy+wh*.92],['transparent',ty+th*.5],['rgba(0,0,0,.26)',vy],['rgba(0,0,0,.85)',vy+vh*.46],['#000',vy+vh*.8],['#000',vy+vh+900]].map(function(s){return s[0]+' '+Math.round(s[1])+'px'}).join(',')+')')}
 m();addEventListener('load',m);if(window.ResizeObserver)new ResizeObserver(m).observe(document.body)})();
 </script>
+<style id="bande-16-12">
+/* Kopf und Fuss: dunkle Bande wie der Rahmen am Billardtisch, feine helle Linie wie auf den Schildern */
+html body .top{top:0;background:linear-gradient(#1F2623,#141917);box-shadow:inset 0 -1px 0 rgba(221,227,224,.34),inset 0 -5px 0 #101413,inset 0 -6px 0 rgba(221,227,224,.13),0 10px 22px -10px rgba(0,0,0,.6)}
+html body footer.foot{background:linear-gradient(#141917,#1F2623)!important;border-top:0;box-shadow:inset 0 1px 0 rgba(221,227,224,.34),inset 0 5px 0 #101413,inset 0 6px 0 rgba(221,227,224,.13),0 -10px 22px -10px rgba(0,0,0,.5);padding-top:30px;padding-bottom:24px}
+html body .visit{padding-bottom:56px}
+html body footer.foot .jr-fuss{text-wrap:balance}
+html body footer.foot .jr-fuss .ga{white-space:nowrap}
+@media(max-width:599px){html body footer.foot .jr-fuss .gp{display:block;height:0;overflow:hidden}}
+</style>
 </body>
 </html>
