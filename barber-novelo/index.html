@@ -303,6 +303,33 @@ main{overflow-x:clip;position:relative;z-index:0;background:var(--wand) url(img/
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
+<style id="julia-16-12">
+/* Das Licht bleibt, die Buchstaben sind weg, die Abstaende ruecken zusammen */
+.sec,#schnitte,#handwerk{padding-top:calc(88*var(--u))}
+#handwerk{padding-top:calc(96*var(--u))}
+.licht,#preise .licht{left:calc(100% - 660*var(--u));top:calc(100% - 250*var(--u));width:calc(900*var(--u))}
+.hw{min-height:0}.hw>figure{margin-top:0}
+.hw>.licht{top:calc(-96*var(--u));left:calc(100% - 660*var(--u) - var(--pad))}
+#stimmen{padding-bottom:calc(120*var(--u));background-size:100% calc(190*var(--u))}
+.ko{padding-top:calc(34*var(--u))}
+.karte{margin-top:0}
+.ko-in>.licht{top:calc(-60*var(--u))}
+.ko .cta{margin-top:10px}.ko .wa{margin-top:10px}.fuss{padding:8px 0 9px}
+/* Fotos kraeftiger, im Shop am meisten */
+.sch img,.hw>figure img,.karte img{filter:contrast(1.1) saturate(1.05)}
+.sh img{filter:contrast(1.22) saturate(1.1) brightness(.97)}
+/* Bewertungen: duenne schwarze Linie genau entlang der Form */
+.sti,.sti:hover{position:relative;z-index:0;background:var(--ink)}
+.sti::before{content:"";position:absolute;inset:1.5px;z-index:-1;--c:17.4px;clip-path:inherit;background:#fff;transition:background .25s;clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c))}
+.sti:hover::before{background:#f1f4f6}
+@media(max-width:980px){#handwerk{padding-top:calc(110*var(--u))}.hw>.licht{top:calc(-110*var(--u))}}
+@media(max-width:700px){
+ .sec,#schnitte,#handwerk{padding-top:64px}
+ .kopfz>.licht,#preise .licht,#shop .licht,.hw>.licht,.ko-in>.licht{width:400px;top:-64px;left:auto}
+ #stimmen{padding-bottom:56px;background-size:100% 84px}
+ .ko{padding-top:20px}
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -344,14 +371,14 @@ main{overflow-x:clip;position:relative;z-index:0;background:var(--wand) url(img/
 </section>
 
 <section class="sec" id="schnitte" aria-labelledby="h-schnitte"><div class="wrap">
-  <div class="kopfz auf"><picture class="licht" aria-hidden="true"><source media="(max-width:700px)" srcset="img/licht_1m.webp" width="860" height="430"><img src="img/licht_1.webp" width="1792" height="1024" loading="lazy" decoding="async" alt=""></picture><h2 id="h-schnitte">Saubere Schnitte, perfekte&nbsp;Fades</h2><p>Arbeiten aus dem Shop, vom Taper bis&nbsp;zur&nbsp;Dauerwelle</p></div>
+  <div class="kopfz auf"><picture class="licht" aria-hidden="true"><img src="img/fenster_1.webp" width="1100" height="543" loading="lazy" decoding="async" alt=""></picture><h2 id="h-schnitte">Saubere Schnitte, perfekte&nbsp;Fades</h2><p>Arbeiten aus dem Shop, vom Taper bis&nbsp;zur&nbsp;Dauerwelle</p></div>
   <div class="kar auf" id="k-schnitte" data-kar>
     <div class="bahn" tabindex="0" role="group" aria-label="Schnitte"><figure class="sch f"><img src="img/schnitt_1.webp" width="800" height="1000" loading="lazy" draggable="false" alt="Kurzer Herrenschnitt mit hohem Übergang"></figure><figure class="sch f"><img src="img/schnitt_2.webp" width="800" height="1000" loading="lazy" draggable="false" alt="Locken mit ausrasierter Seite"></figure><figure class="sch f"><img src="img/schnitt_3.webp" width="800" height="1000" loading="lazy" draggable="false" alt="Welliger Schnitt mit sauberem Nacken"></figure><figure class="sch f"><img src="img/schnitt_4.webp" width="800" height="1000" loading="lazy" draggable="false" alt="Voller Schnitt mit Fade über dem Ohr"></figure><figure class="sch f"><img src="img/schnitt_5.webp" width="800" height="1000" loading="lazy" draggable="false" alt="Dunkle Locken mit Übergang an der Schläfe"></figure><figure class="sch f"><img src="img/schnitt_6.webp" width="800" height="1000" loading="lazy" draggable="false" alt="Seitlich gekämmter Schnitt"></figure><figure class="sch f"><img src="img/schnitt_7.webp" width="800" height="1000" loading="lazy" draggable="false" alt="Nach hinten gekämmter Schnitt mit Fade"></figure><figure class="sch f"><img src="img/schnitt_8.webp" width="800" height="1000" loading="lazy" draggable="false" alt="Strukturierter Schnitt mit weichem Nacken"></figure></div>
   </div>
 </div></section>
 
 <section class="sec" id="preise" aria-labelledby="h-preise"><div class="wrap">
-  <div class="kopfz auf"><picture class="licht" aria-hidden="true"><source media="(max-width:700px)" srcset="img/licht_2m.webp" width="860" height="430"><img src="img/licht_2.webp" width="1792" height="588" loading="lazy" decoding="async" alt=""></picture><h2 id="h-preise">Zusammen günstiger</h2><p>Haare, Bart und Augenbrauen frei&nbsp;kombinierbar</p></div>
+  <div class="kopfz auf"><picture class="licht" aria-hidden="true"><img src="img/fenster_2.webp" width="1100" height="360" loading="lazy" decoding="async" alt=""></picture><h2 id="h-preise">Zusammen günstiger</h2><p>Haare, Bart und Augenbrauen frei&nbsp;kombinierbar</p></div>
   <div class="pr auf">
     <div class="misch">
       <p class="frage" id="f-wahl">Was darf es sein?</p>
@@ -374,7 +401,7 @@ main{overflow-x:clip;position:relative;z-index:0;background:var(--wand) url(img/
   </div>
 </div></section>
 
-<section class="sec" id="handwerk" aria-labelledby="h-handwerk"><div class="wrap hw"><picture class="licht" aria-hidden="true"><source media="(max-width:700px)" srcset="img/licht_3m.webp" width="860" height="430"><img src="img/licht_3.webp" width="1792" height="1024" loading="lazy" decoding="async" alt=""></picture>
+<section class="sec" id="handwerk" aria-labelledby="h-handwerk"><div class="wrap hw"><picture class="licht" aria-hidden="true"><img src="img/fenster_3.webp" width="1100" height="589" loading="lazy" decoding="async" alt=""></picture>
   <div class="hw-t auf">
     <h2 id="h-handwerk">Swiss Barber, italienischer&nbsp;Style</h2>
     <p>Ob Fade, Taper, klassischer Schnitt oder Bartpflege: Bei Barber Novelo bekommst du einen Look, der wirklich zu&nbsp;dir&nbsp;passt.</p>
@@ -388,7 +415,7 @@ main{overflow-x:clip;position:relative;z-index:0;background:var(--wand) url(img/
 </div></section>
 
 <section class="sec" id="shop" aria-labelledby="h-shop"><div class="wrap">
-  <div class="kopfz auf"><picture class="licht" aria-hidden="true"><source media="(max-width:700px)" srcset="img/licht_4m.webp" width="860" height="430"><img src="img/licht_4.webp" width="1792" height="1024" loading="lazy" decoding="async" alt=""></picture><h2 id="h-shop">Entspannter Vibe im Shop</h2><p>Gute Gespräche und ein&nbsp;Getränk&nbsp;dazu</p></div>
+  <div class="kopfz auf"><picture class="licht" aria-hidden="true"><img src="img/fenster_4.webp" width="1100" height="576" loading="lazy" decoding="async" alt=""></picture><h2 id="h-shop">Entspannter Vibe im Shop</h2><p>Gute Gespräche und ein&nbsp;Getränk&nbsp;dazu</p></div>
   <div class="sh auf">
     <figure class="f sh-a"><img src="img/raum.webp" width="1400" height="1431" loading="lazy" alt="Der Barbershop mit schwarzen Stühlen, grossen Spiegeln und Schaufenster"></figure>
     <div class="sh-b">
@@ -404,7 +431,7 @@ main{overflow-x:clip;position:relative;z-index:0;background:var(--wand) url(img/
 </div></section>
 
 <section class="sec st" id="stimmen" aria-labelledby="h-stimmen"><div class="wrap">
-  <div class="kopfz auf"><picture class="licht" aria-hidden="true"><source media="(max-width:700px)" srcset="img/licht_5m.webp" width="860" height="430"><img src="img/licht_5.webp" width="1792" height="1024" loading="lazy" decoding="async" alt=""></picture><h2 id="h-stimmen">«Cut so guet, grad Beförderung&nbsp;becho»<span>Marc Klauser auf Google</span></h2>
+  <div class="kopfz auf"><picture class="licht" aria-hidden="true"><img src="img/fenster_5.webp" width="1100" height="489" loading="lazy" decoding="async" alt=""></picture><h2 id="h-stimmen">«Cut so guet, grad Beförderung&nbsp;becho»<span>Marc Klauser auf Google</span></h2>
     <a class="note" href="https://www.google.com/maps/search/?api=1&amp;query=Barber+Novelo+Gossauerstrasse+16+9100+Herisau" target="_blank" rel="noopener"><b>5,0</b><span><i aria-hidden="true">★★★★★</i><u>46 Bewertungen auf&nbsp;Google</u></span></a></div>
   <div class="kar auf" id="k-stimmen" data-kar>
     <div class="bahn" tabindex="0" role="group" aria-label="Bewertungen"><article class="sti"><p>«Der Fade sitzt komplett sauber, die Übergänge sind brutal und jedes Detail wird perfekt ausgearbeitet.»</p><footer>Bojan Trifkovic<span>Google</span></footer></article><article class="sti"><p>«Besonders hervorheben möchte ich, dass hier nicht einfach nur mit der Maschine ein 08/15-Haarschnitt gemacht wird. Stattdessen steckt echtes Handwerk dahinter.»</p><footer>Nivek_Explores<span>Google</span></footer></article><article class="sti"><p>«Meine beide Jungs waren sehr zufrieden mit ihren neuen Frisuren. Sehr freundlich. Jeder Handgriff sitzt und er hat mit viel Liebe zum Detail gearbeitet.»</p><footer>Lorena Lüchinger<span>Google</span></footer></article><article class="sti"><p>«Er weiss was er macht. Nach langem suchen mal wieder richtig zufrieden.»</p><footer>Pirmin Harb<span>Google</span></footer></article><article class="sti"><p>«Endlich habe ich den Barbier gefunden, den ich schon lange gesucht habe und gebraucht habe! Ich komme auf jeden Fall wieder.»</p><footer>Emanuele Giambruno<span>Google</span></footer></article><article class="sti"><p>«Endlich einer der sein Fach versteht und weiss wie mit Schere, Messer und Maschine umzugehen ist. Saubere Schnitttechniken vom feinsten.»</p><footer>Daniele Imondi<span>Google</span></footer></article></div>
@@ -412,7 +439,7 @@ main{overflow-x:clip;position:relative;z-index:0;background:var(--wand) url(img/
 </div></section>
 
 <section class="ko" id="kontakt" aria-labelledby="h-kontakt"><div class="wrap">
-  <div class="ko-in"><picture class="licht" aria-hidden="true"><source media="(max-width:700px)" srcset="img/licht_6m.webp" width="860" height="430"><img src="img/licht_6.webp" width="1792" height="1024" loading="lazy" decoding="async" alt=""></picture>
+  <div class="ko-in"><picture class="licht" aria-hidden="true"><img src="img/fenster_6.webp" width="1100" height="356" loading="lazy" decoding="async" alt=""></picture>
     <a class="karte f" href="https://www.google.com/maps/search/?api=1&amp;query=Barber+Novelo+Gossauerstrasse+16+9100+Herisau" target="_blank" rel="noopener" aria-label="Barber Novelo auf Google Maps öffnen"><img src="img/fenster.webp" width="1400" height="1017" loading="lazy" alt="Schaufenster mit dem Schild von Barber Novelo"><span><svg><use href="#i-ort"/></svg>Google Maps</span></a>
     <div class="ko-t">
       <h2 id="h-kontakt">Bis bald im Shop</h2>
