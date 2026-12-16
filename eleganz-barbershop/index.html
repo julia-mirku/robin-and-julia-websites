@@ -1195,13 +1195,13 @@ html body .cuts::after{-webkit-mask-image:linear-gradient(transparent,#000 220px
         q=rk+rw-Math.hypot(x-m[0],y-m[1]);if(q>1)eng+=q*3;and.forEach(function(o){q=rk+rw-Math.hypot(x-o[0],y-o[1]);if(q>0)eng+=q});if(x<rw+14||y<rw+14||x>T.offsetWidth-rw-14||y>T.offsetHeight-rw-14)eng+=6}
       eng+=d*.05+Math.abs(i)*2;if(!best||eng<best.e)best={e:eng,p:pk}}
     var p=best.p,lg=[0],i2;for(i2=1;i2<p.length;i2++)lg.push(lg[i2-1]+Math.hypot(p[i2][0]-p[i2-1][0],p[i2][1]-p[i2-1][1]));
-    var ges=lg[n]||1,T1=Math.round(Math.max(360,Math.min(680,ges*2.1))),e=p[n],fx=e[0]+ux*9,fy=e[1]+uy*9,T3=620,all=T1+260+T3;
+    var ges=lg[n]||1,T1=Math.round(Math.max(360,Math.min(680,ges*2.1))),e=p[n],fx=e[0]+ux*9,fy=e[1]+uy*9,T3=620,H=64,all=T1+H+260+T3;
     function tr(a,c){return 'translate('+a.toFixed(1)+'px,'+c.toFixed(1)+'px)'}
     var kf=p.map(function(a,j){return{transform:tr(a[0],a[1]),offset:Math.pow(lg[j]/ges,.72)*T1/all}});
-    kf[n].easing='ease-out';kf.push({transform:tr(fx,fy),offset:(T1+260)/all,easing:'cubic-bezier(.45,0,.3,1)'},{transform:tr(0,0),offset:1});
+    kf.push({transform:tr(e[0],e[1]),offset:(T1+H)/all,easing:'ease-out'},{transform:tr(fx,fy),offset:(T1+H+260)/all,easing:'cubic-bezier(.45,0,.3,1)'},{transform:tr(0,0),offset:1});
     W.animate(kf,{duration:all});
     var T2=Math.round(Math.max(430,Math.min(760,360+zl*2.2))),dreh=Math.round(zl/rk*57.3*(zx<0?-1:1));dreh=(dreh<0?-1:1)*Math.max(200,Math.abs(dreh));
-    k.animate([{transform:'translate(0,0) scale(1)',opacity:1,easing:'cubic-bezier(.15,.55,.55,1)'},{transform:'translate('+zx+'px,'+zy+'px) rotate('+dreh+'deg) scale(.84)',opacity:1,offset:.82,easing:'ease-in'},{transform:'translate('+zx+'px,'+zy+'px) rotate('+dreh*1.08+'deg) scale(.3)',opacity:0}],{duration:T2,delay:T1,fill:'both'})}
+    k.animate([{transform:'translate(0,0) scale(1)',opacity:1,easing:'cubic-bezier(.15,.55,.55,1)'},{transform:'translate('+zx+'px,'+zy+'px) rotate('+dreh+'deg) scale(.84)',opacity:1,offset:.82,easing:'ease-in'},{transform:'translate('+zx+'px,'+zy+'px) rotate('+dreh*1.08+'deg) scale(.3)',opacity:0}],{duration:T2,delay:T1+H,fill:'both'})}
   /* ein Paket ersetzt die einzelnen Leistungen, Kinder kann immer dazu */
   function wahl(b){var k=+b.dataset.b;if(an(b)){zurueck(b);zettel();return}
     B.forEach(function(x){var y=+x.dataset.b;if(an(x)&&k!==3&&y!==3&&((k>3)||(y>3)))zurueck(x)});rein(b);zettel()}
