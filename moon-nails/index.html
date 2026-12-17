@@ -1173,16 +1173,37 @@ html #salons .infocard,html #programm .akt-stage,html #kritiken .kq{background-c
 /* Mini-Leiste buendig unter der Kopfzeile (die Einblendung zieht sie 8 px hoch) */
 @media (max-width:900px){.mini,#mini{top:calc(var(--hdr) + 7px)!important}}
 /* Preis auf einer Hoehe mit dem Namen, wenn keine Dauer darunter steht */
-@media (max-width:700px){.prow small:empty+b{grid-row:1;align-self:baseline}}
+@media (max-width:900px){.prow small:empty+b{grid-row:1;align-self:baseline}}
 /* «Vorschau» und Set-Name auf einer Grundlinie */
 @media (max-width:900px){#atelier .stage-cap{align-items:baseline}}
 /* Ergebniskarte am Telefon: Preis unter dem Text, sonst steht ein Wort pro Zeile */
 @media (max-width:480px){#atelier .result{grid-template-columns:52px minmax(0,1fr)!important}#atelier .result .res-th{align-self:start;grid-row:1/3}#atelier .result .price{grid-column:2;justify-self:start}#atelier .result .price[style*="hidden"]{display:none}}
-/* Set-Name unter der Hand bleibt bis 1180 px in der Breite der Hand */
-@media (min-width:901px) and (max-width:1180px){#atelier .stage-cap{max-width:100%}}
 /* Galerie-Pfeile auch von 701 bis 900 px neben den Fotos */
 @media (min-width:701px) and (max-width:900px) and (hover:hover){.strip-wrap{padding:0 64px}.strip-wrap .arr.l{left:0!important}.strip-wrap .arr.r{right:0!important}}
 #atelier .st-note{text-wrap:balance}
+/* Platz der entfernten Monde: normaler Abstand */
+@media (max-width:900px){#salons .sec-head,#galerie .sec-head,#programm .sec-head{padding-bottom:0}}
+#gutschein.sec{padding-top:30px!important}
+@media (max-width:900px){#gutschein.sec{padding-top:36px!important}}
+/* Zweites Pruefteam: keine 1 bis 2 Woerter allein in der letzten Zeile */
+.hero p.sub,.sec-head .lead,.gs-l p,#layPreis .lp-t,#resName{text-wrap:balance}
+/* Adresskarte: Kerben genau auf der Trennlinie */
+.ticket{-webkit-mask:radial-gradient(circle 9px at 0 calc(100% - 46px),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% calc(100% - 46px),#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 9px at 0 calc(100% - 46px),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% calc(100% - 46px),#0000 98%,#000) right/51% 100% no-repeat}
+/* Telefon quer: Fotos nicht auf einen Punkt geschrumpft, Preise und Set-Name nicht zerrissen */
+@media (min-width:901px) and (max-width:1199px) and (max-height:480px){.hero .buehne .portal{width:220px}#atelier .set-grid>.stage{width:220px!important}#atelier .stage-cap{margin-top:16px!important}}
+@media (min-width:901px) and (max-width:1180px){.prow{column-gap:10px}.prow b{min-width:48px}#atelier .stage-cap{max-width:max(100%,250px)}}
+/* Galerie: Schatten nicht seitlich abgeschnitten, am Telefon bis zum Rand, Schild nicht auf dem Logo */
+.strip figure{box-shadow:0 24px 26px -26px rgba(32,34,43,.7)}
+@media (max-width:700px){.strip{margin-left:-4vw;margin-right:-4vw;padding-left:4vw;padding-right:4vw;scroll-padding:0 4vw}}
+.strip figure.cap-r figcaption{left:auto;right:12px}
+/* Schmales Telefon: Kartenknopf und Hinweise ganz lesbar; 1024: sieben Tage in einer Reihe */
+@media (max-width:380px){#salonInfo .btn-ghost{letter-spacing:.06em;padding-left:14px;padding-right:14px}}
+@media (max-width:340px){#salonInfo .btn-ghost{letter-spacing:.02em;font-size:12px}}
+@media (min-width:901px) and (max-width:1199px){.stagecard p{min-height:3.1em}}
+@media (max-width:430px){#atelier .ctrl h3{text-wrap:balance;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}}
+.prow span{text-wrap:balance}
+@media (min-width:901px) and (max-width:1023px){.fin-adr b{white-space:nowrap;font-size:17px}}
+@media (min-width:901px) and (max-width:1099px){.days{flex-wrap:nowrap;gap:4px}.days button{flex:1 1 0;min-width:0;width:auto}}
 /* Karte «Der Empfang»: Logo ganz sichtbar, frei von «Ansehen» */
 .stagecard[data-s="icon2"] img{object-position:50% 0}
 @media (max-width:350px){html[lang="en"] .stagecard[data-s="icon2"] img{object-position:50% -38px}html[lang="en"] .stagecard .sel{right:8px}}
@@ -1243,9 +1264,9 @@ html #salons .infocard,html #programm .akt-stage,html #kritiken .kq{background-c
     </div>
   </div>
 <div class="regal" id="regal">
-    <span class="regal-k"><span class="rk-d" data-en="The wall of polish, glide over it and pick your colour">Die Lackwand, fahren Sie darüber und wählen Sie Ihre Farbe</span><span class="rk-m" data-en="The wall of polish · swipe to pick your colour">Die Lackwand · wischen und Farbe wählen</span></span>
+    <span class="regal-k"><span class="rk-d" data-en="The wall of polish · glide over it and pick your colour">Die Lackwand · fahren Sie darüber und wählen Sie Ihre Farbe</span><span class="rk-m" data-en="The wall of polish · swipe to pick your colour">Die Lackwand · wischen und Farbe wählen</span></span>
     <div class="regal-in" id="regalIn"><img src="img/lackwand_regal_v4.webp" alt="Regal mit Nagellacken" draggable="false" width="2200" height="188"></div><span class="needle" aria-hidden="true"></span>
-    <div class="regal-tip" id="regalTip" aria-hidden="true"><i></i><b data-en="Click = into the Set Studio">Klick = ins Set-Studio</b></div>
+    <div class="regal-tip" id="regalTip" aria-hidden="true"><i></i><b data-en="Click to open the Set Studio">Klick führt ins Set-Studio</b></div>
   </div>
 </section>
 
@@ -1328,17 +1349,17 @@ html #salons .infocard,html #programm .akt-stage,html #kritiken .kq{background-c
           <button data-v="natur">Kurz natur</button><button data-v="kurz">Kurz</button><button data-v="medium">Medium</button><button data-v="lang">Lang</button><button data-v="xl">Extra lang</button>
         </div></div>
         <div class="ctrl"><h3>Design <span class="fin-hint" data-hint="fin" id="finHint"></span></h3><div class="seg extras" id="segFin">
-          <button data-v="farbe">Einfarbig</button><button data-v="french">French</button><button data-v="ombre">Ombré</button><button data-v="geo" data-p="20" data-t="30">Gold-Linien <span>ab 3</span></button>
+          <button data-v="farbe">Einfarbig</button><button data-v="french">French</button><button data-v="ombre">Ombré</button><button data-v="geo" data-p="20" data-t="30">Gold-Linien <span>ab 3 pro Finger</span></button>
         </div></div>
         <div class="ctrl"><h3>Form <span class="fin-hint" data-hint="form"></span></h3><div class="seg" id="segForm">
           <button data-v="mandel">Mandel</button><button data-v="eckig">Eckig</button>
         </div></div>
         <div class="ctrl" id="colCtrl"><h3><span id="colTitle">Farbe</span> <span class="fin-cur" id="colName"></span> <span class="fin-hint" data-hint="col"></span></h3><div class="colrow"><div class="seg cols" id="segCol"><div class="pgrp"><span class="pg">Nude</span><div class="pgb"><button data-v="nude" class="pin" style="--c:#D08E84" aria-label="Nude" title="Nude"></button><button data-v="milky" class="pin" style="--c:#D4BCBB" aria-label="Milky" title="Milky"></button><button data-v="sand" data-w="2" style="--c:#D8B99A" aria-label="Sand" title="Sand"></button><button data-v="champagner" data-w="2" style="--c:#E6CDB4" aria-label="Champagner" title="Champagner"></button><button data-v="pfirsich" data-w="2" style="--c:#E3A98F" aria-label="Pfirsich-Nude" title="Pfirsich-Nude"></button><button data-v="karamell" data-w="3" style="--c:#B47A55" aria-label="Karamell" title="Karamell"></button></div></div><div class="pgrp"><span class="pg">Rosa</span><div class="pgb"><button data-v="rosa" class="pin" style="--c:#EDAFB4" aria-label="Rosa" title="Rosa"></button><button data-v="babyrosa" data-w="1" style="--c:#F2C4CC" aria-label="Babyrosa" title="Babyrosa"></button><button data-v="puderrosa" data-w="1" style="--c:#E0AEB0" aria-label="Puderrosa" title="Puderrosa"></button><button data-v="altrosa" data-w="1" style="--c:#C08585" aria-label="Altrosa" title="Altrosa"></button><button data-v="pink" data-w="2" style="--c:#E0457B" aria-label="Pink" title="Pink"></button><button data-v="fuchsia" data-w="3" style="--c:#C2185B" aria-label="Fuchsia" title="Fuchsia"></button></div></div><div class="pgrp"><span class="pg">Rot</span><div class="pgb"><button data-v="rot" class="pin" style="--c:#84101D" aria-label="Rot" title="Rot"></button><button data-v="kirschrot" data-w="1" style="--c:#B0102A" aria-label="Kirschrot" title="Kirschrot"></button><button data-v="tomatenrot" data-w="3" style="--c:#D7322B" aria-label="Tomatenrot" title="Tomatenrot"></button><button data-v="koralle" data-w="2" style="--c:#F06A5A" aria-label="Koralle" title="Koralle"></button><button data-v="ziegelrot" data-w="3" style="--c:#A8442F" aria-label="Ziegelrot" title="Ziegelrot"></button></div></div><div class="pgrp"><span class="pg">Bordeaux</span><div class="pgb"><button data-v="bordeaux" class="pin" style="--c:#582427" aria-label="Bordeaux" title="Bordeaux"></button><button data-v="weinrot" data-w="1" style="--c:#6E1423" aria-label="Weinrot" title="Weinrot"></button><button data-v="beere" data-w="2" style="--c:#8C2A4B" aria-label="Beere" title="Beere"></button><button data-v="pflaume" data-w="3" style="--c:#5B2A3E" aria-label="Pflaume" title="Pflaume"></button></div></div><div class="pgrp"><span class="pg">Braun</span><div class="pgb"><button data-v="mokka" data-w="1" style="--c:#6B4A3A" aria-label="Mokka" title="Mokka"></button><button data-v="schokolade" data-w="3" style="--c:#4A2C22" aria-label="Schokolade" title="Schokolade"></button><button data-v="cappuccino" data-w="2" style="--c:#A88672" aria-label="Cappuccino" title="Cappuccino"></button><button data-v="taupe" data-w="2" style="--c:#8E7C74" aria-label="Taupe" title="Taupe"></button></div></div><div class="pgrp"><span class="pg">Flieder</span><div class="pgb"><button data-v="flieder" class="pin" style="--c:#BF98B6" aria-label="Flieder" title="Flieder"></button><button data-v="mauve" class="pin" style="--c:#A2656C" aria-label="Mauve" title="Mauve"></button><button data-v="lavendel" data-w="1" style="--c:#C3B1DA" aria-label="Lavendel" title="Lavendel"></button><button data-v="violett" data-w="3" style="--c:#6A3FA0" aria-label="Violett" title="Violett"></button><button data-v="aubergine" data-w="4" style="--c:#3F1F3A" aria-label="Aubergine" title="Aubergine"></button></div></div><div class="pgrp"><span class="pg">Blau</span><div class="pgb"><button data-v="aqua" class="pin" style="--c:#8FB1B1" aria-label="Aqua" title="Aqua"></button><button data-v="babyblau" data-w="1" style="--c:#B9D3EE" aria-label="Babyblau" title="Babyblau"></button><button data-v="himmelblau" data-w="2" style="--c:#6FA8DC" aria-label="Himmelblau" title="Himmelblau"></button><button data-v="jeansblau" data-w="4" style="--c:#3F5F8A" aria-label="Jeansblau" title="Jeansblau"></button><button data-v="navy" data-w="3" style="--c:#1E2A4A" aria-label="Navy" title="Navy"></button><button data-v="petrol" data-w="4" style="--c:#1F5F6B" aria-label="Petrol" title="Petrol"></button></div></div><div class="pgrp"><span class="pg">Grün</span><div class="pgb"><button data-v="mint" data-w="1" style="--c:#A8DCC5" aria-label="Mint" title="Mint"></button><button data-v="salbei" data-w="2" style="--c:#9CAF94" aria-label="Salbei" title="Salbei"></button><button data-v="pistazie" data-w="3" style="--c:#B9C98A" aria-label="Pistazie" title="Pistazie"></button><button data-v="olive" data-w="4" style="--c:#6B6B3A" aria-label="Olive" title="Olive"></button><button data-v="smaragd" data-w="4" style="--c:#1F6E52" aria-label="Smaragd" title="Smaragd"></button></div></div><div class="pgrp"><span class="pg">Weiss & Schwarz</span><div class="pgb"><button data-v="weiss" data-w="1" style="--c:#F4F1EC" aria-label="Weiss" title="Weiss"></button><button data-v="schwarz" class="pin p8" style="--c:#2A1E1E" aria-label="Schwarz" title="Schwarz"></button><button data-v="grau" data-w="3" style="--c:#9A9A9E" aria-label="Grau" title="Grau"></button><button data-v="anthrazit" data-w="4" style="--c:#3A3B3F" aria-label="Anthrazit" title="Anthrazit"></button></div></div><div class="pgrp"><span class="pg">Bunt</span><div class="pgb"><button data-v="gelb" data-w="4" style="--c:#F3D25B" aria-label="Gelb" title="Gelb"></button><button data-v="orange" data-w="4" style="--c:#F08A2E" aria-label="Orange" title="Orange"></button><button data-v="neonpink" data-w="4" style="--c:#FF3FA4" aria-label="Neon-Pink" title="Neon-Pink"></button><button data-v="neongruen" data-w="4" style="--c:#7CF25A" aria-label="Neon-Grün" title="Neon-Grün"></button></div></div></div><button type="button" class="palbtn" id="palBtn" aria-expanded="false" aria-controls="segCol">+ Palette</button></div><div class="frbox" id="frBox" hidden><span class="frl">Basis</span><div class="seg cols" id="segFb"><button data-v="nude" style="--c:#D08E84" aria-label="Nude" title="Basis Nude"></button><button data-v="milky" style="--c:#D5B2B0" aria-label="Milky" title="Basis Milky"></button><button data-v="rosa" style="--c:#DA9093" aria-label="Rosa" title="Basis Rosa"></button></div><span class="frl">Spitze</span><div class="seg cols" id="segFt"><button data-v="weiss" style="--c:#F6F1EF" aria-label="Weiss" title="Spitze Weiss"></button><button data-v="rot" style="--c:#84101D" aria-label="Rot" title="Spitze Rot"></button><button data-v="schwarz" style="--c:#2A1E1E" aria-label="Schwarz" title="Spitze Schwarz"></button></div><span class="fwgrp" id="fwGrp"><span class="frl">Linie</span><div class="seg fwseg" id="segFw"><button data-v="klassisch">klassisch</button><button data-v="fein">fein</button></div></span></div><p class="farbe-note" id="farbeNote">Zur Inspiration. Den genauen Farbton wählen Sie mit Ihrer Nail-Artistin.</p></div>
         <div class="ctrl fxctrl"><h3>Effekt <span class="fin-hint" data-hint="fx"></span></h3><div class="seg extras" id="segFx">
-          <button data-v="none">Ohne</button><button data-v="chrome" data-p="15" data-t="15">Chrome <span>+20</span></button><button data-v="glitzer" data-p="0">Glitzer <span>ab 2</span></button>
+          <button data-v="none">Ohne</button><button data-v="chrome" data-p="15" data-t="15">Chrome <span>+20</span></button><button data-v="glitzer" data-p="0">Glitzer <span>ab 2 pro Finger</span></button>
         </div></div>
         <div class="ctrl exctrl"><h3>Extras <span class="fin-hint" data-hint="ex"></span></h3><div class="exrow"><div class="seg extras" id="segEx">
-          <button data-v="steine" data-p="20">Strass <span>ab 1</span></button>
+          <button data-v="steine" data-p="20">Strass <span>ab 1 pro Stück</span></button>
           <button data-v="charms" data-p="20">Charms <span>ab 5</span></button>
         </div></div></div>
                 <div class="result"><img class="res-th" id="resTh" alt="" aria-hidden="true">
@@ -1372,11 +1393,11 @@ html #salons .infocard,html #programm .akt-stage,html #kritiken .kq{background-c
         <button data-a="5"><span>Extra</span><b data-en="Design">Design</b></button>
       </div>
       <div class="akt-stage" id="aktStage"><span class="vh l"></span><span class="vh r"></span><span class="akt-no" id="aktNo">I</span>
-        <div class="akt on" data-a="1"><h3 data-en="Nail extensions">Nagelmodellage</h3><p class="sub" data-en="Acrylic or gel, the price is the same.">Acryl oder Gel, der Preis ist gleich.</p><div class="akt-cols"><div class="grp"><h5 data-en="New set">Neues Set</h5><div class="prow"><span data-en="Natural, make-up">Natur, Make-up</span><small></small><b>75</b></div><div class="prow"><span data-en="Colour, French or milky">Farbe, French oder Milky</span><small></small><b>85</b></div><div class="prow"><span data-en="Milky French">Milky French</span><small></small><b>90</b></div><div class="prow"><span data-en="Ombré, babyboomer">Ombré, Babyboomer</span><small></small><b>90</b></div></div><div class="grp"><h5 data-en="Infill">Auffüllen</h5><div class="prow"><span data-en="Natural, make-up">Natur, Make-up</span><small></small><b>70</b></div><div class="prow"><span data-en="Colour, French or milky">Farbe, French oder Milky</span><small></small><b>80</b></div><div class="prow"><span data-en="Milky French">Milky French</span><small></small><b>85</b></div><div class="prow"><span data-en="Ombré, babyboomer">Ombré, Babyboomer</span><small></small><b>90</b></div></div></div></div>
+        <div class="akt on" data-a="1"><h3 data-en="Nail extensions">Nagelmodellage</h3><p class="sub" data-en="Acrylic or gel, the price is the same.">Acryl oder Gel, der Preis ist gleich.</p><div class="akt-cols"><div class="grp"><h5 data-en="New set">Neues Set</h5><div class="prow"><span data-en="Natural, make-up">Natur, Make&#8288;-&#8288;up</span><small></small><b>75</b></div><div class="prow"><span data-en="Colour, French or milky">Farbe, French oder Milky</span><small></small><b>85</b></div><div class="prow"><span data-en="Milky French">Milky French</span><small></small><b>90</b></div><div class="prow"><span data-en="Ombré, babyboomer">Ombré, Babyboomer</span><small></small><b>90</b></div></div><div class="grp"><h5 data-en="Infill">Auffüllen</h5><div class="prow"><span data-en="Natural, make-up">Natur, Make&#8288;-&#8288;up</span><small></small><b>70</b></div><div class="prow"><span data-en="Colour, French or milky">Farbe, French oder Milky</span><small></small><b>80</b></div><div class="prow"><span data-en="Milky French">Milky French</span><small></small><b>85</b></div><div class="prow"><span data-en="Ombré, babyboomer">Ombré, Babyboomer</span><small></small><b>90</b></div></div></div></div>
         <div class="akt" data-a="2"><h3 data-en="Manicure">Maniküre</h3><p class="sub" data-en="Classic, with polish or with Shellac.">Klassisch, mit Nagellack oder mit Shellac.</p><div class="akt-cols"><div class="grp"><h5 data-en="Manicure">Maniküre</h5><div class="prow"><span data-en="Without colour">Ohne Farbe</span><small data-en="25 min">25 Min.</small><b>35</b></div><div class="prow"><span data-en="With polish">Mit Nagellack</span><small></small><b>45</b></div><div class="prow"><span data-en="With Shellac colour">Mit Shellac-Farbe</span><small data-en="45 min">45 Min.</small><b>55</b></div><div class="prow"><span data-en="With Shellac French">Mit Shellac French</span><small data-en="45 min">45 Min.</small><b>60</b></div></div><div class="grp"><h5 data-en="Extras">Dazu</h5><div class="prow"><span data-en="Removal">Ablösen</span><small></small><b><em data-en="from">ab</em>20</b></div><div class="prow"><span data-en="Nail repair per finger">Nagelreparatur pro Finger</span><small></small><b>8</b></div></div></div></div>
         <div class="akt" data-a="3"><h3 data-en="Pedicure">Pediküre</h3><p class="sub" data-en="In the massage chair.">Im Massagesessel.</p><div class="akt-cols"><div class="grp"><h5 data-en="Pedicure">Pediküre</h5><div class="prow"><span data-en="Without colour">Ohne Farbe</span><small></small><b>55</b></div><div class="prow"><span data-en="With polish">Mit Nagellack</span><small></small><b>70</b></div><div class="prow"><span data-en="With Shellac">Mit Shellac</span><small></small><b>80</b></div></div><div class="grp"><h5 data-en="Without pedicure">Ohne Pediküre</h5><div class="prow"><span data-en="Shellac for feet">Shellac für die Füsse</span><small></small><b>50</b></div></div></div></div>
         <div class="akt" data-a="4"><h3 data-en="Lashes">Wimpern</h3><p class="sub" data-en="From natural to wispy.">Von natürlich bis Wispy.</p><div class="akt-cols"><div class="grp"><h5 data-en="Natural look">Natural Look</h5><div class="prow"><span data-en="New set">Neues Set</span><small></small><b>90</b></div><div class="prow"><span data-en="Infill after 2 weeks">Auffüllen nach 2 Wochen</span><small></small><b>70</b></div><div class="prow"><span data-en="Infill after 3 weeks">Auffüllen nach 3 Wochen</span><small></small><b>80</b></div></div><div class="grp"><h5 data-en="Mascara look">Mascara Look</h5><div class="prow"><span data-en="New set">Neues Set</span><small></small><b>130</b></div><div class="prow"><span data-en="Infill after 2 weeks">Auffüllen nach 2 Wochen</span><small></small><b>90</b></div><div class="prow"><span data-en="Infill after 3 weeks">Auffüllen nach 3 Wochen</span><small></small><b>110</b></div></div><div class="grp"><h5 data-en="Mega volume and wispy">Mega Volume und Wispy</h5><div class="prow"><span data-en="New set">Neues Set</span><small></small><b>160</b></div><div class="prow"><span data-en="Infill after 2 weeks">Auffüllen nach 2 Wochen</span><small></small><b>110</b></div><div class="prow"><span data-en="Infill after 3 weeks">Auffüllen nach 3 Wochen</span><small></small><b>130</b></div></div><div class="grp"><h5 data-en="Lifting &amp; removal">Lifting &amp; Entfernen</h5><div class="prow"><span data-en="Lash lift">Wimpernlifting</span><small></small><b>80</b></div><div class="prow"><span data-en="Lash removal">Wimpern entfernen</span><small></small><b>30</b></div></div></div></div>
-        <div class="akt" data-a="5"><h3 data-en="Design">Design</h3><p class="sub" data-en="Added to the price of your set.">Wird zum Set dazugerechnet.</p><div class="akt-cols"><div class="grp"><h5 data-en="Effects">Effekte</h5><div class="prow"><span data-en="Chrome">Chrome</span><small></small><b>20</b></div><div class="prow"><span data-en="Cat eye">Cat Eye</span><small></small><b>10</b></div><div class="prow"><span data-en="Double French">Double French</span><small></small><b>15</b></div><div class="prow"><span data-en="Glitter">Glitzer</span><small></small><b><em data-en="from">ab</em>2</b></div><div class="prow"><span data-en="Extra long">Extra lang</span><small></small><b><em data-en="from">ab</em>5</b></div></div><div class="grp"><h5 data-en="Nail art">Nail Art</h5><div class="prow"><span data-en="Minimalist design">Minimalist Design</span><small></small><b><em data-en="from">ab</em>3</b></div><div class="prow"><span data-en="Marble art">Marble Art</span><small></small><b><em data-en="from">ab</em>4</b></div><div class="prow"><span data-en="Airbrush">Airbrush</span><small></small><b><em data-en="from">ab</em>3</b></div><div class="prow"><span data-en="3D design">3D-Design</span><small></small><b><em data-en="from">ab</em>5</b></div><div class="prow"><span data-en="3D flowers">3D-Blumen</span><small></small><b><em data-en="from">ab</em>8</b></div><div class="prow"><span data-en="Rhinestones">Strasssteine</span><small></small><b><em data-en="from">ab</em>1</b></div></div></div></div>
+        <div class="akt" data-a="5"><h3 data-en="Design">Design</h3><p class="sub" data-en="Added to the price of your set.">Wird zum Set dazugerechnet.</p><div class="akt-cols"><div class="grp"><h5 data-en="Effects">Effekte</h5><div class="prow"><span data-en="Chrome">Chrome</span><small></small><b>20</b></div><div class="prow"><span data-en="Cat eye">Cat Eye</span><small></small><b>10</b></div><div class="prow"><span data-en="Double French">Double French</span><small></small><b>15</b></div><div class="prow"><span data-en="Glitter">Glitzer</span><small data-en="per finger">pro Finger</small><b><em data-en="from">ab</em>2</b></div><div class="prow"><span data-en="Extra long">Extra lang</span><small></small><b><em data-en="from">ab</em>5</b></div></div><div class="grp"><h5 data-en="Nail art">Nail Art</h5><div class="prow"><span data-en="Minimalist design">Minimalist Design</span><small data-en="per finger">pro Finger</small><b><em data-en="from">ab</em>3</b></div><div class="prow"><span data-en="Marble art">Marble Art</span><small data-en="per finger">pro Finger</small><b><em data-en="from">ab</em>4</b></div><div class="prow"><span data-en="Airbrush">Airbrush</span><small data-en="per finger">pro Finger</small><b><em data-en="from">ab</em>3</b></div><div class="prow"><span data-en="3D design">3D-Design</span><small data-en="per finger">pro Finger</small><b><em data-en="from">ab</em>5</b></div><div class="prow"><span data-en="3D flowers">3D-Blumen</span><small data-en="per finger">pro Finger</small><b><em data-en="from">ab</em>8</b></div><div class="prow"><span data-en="Rhinestones">Strasssteine</span><small data-en="each">pro Stück</small><b><em data-en="from">ab</em>1</b></div></div></div></div>
         </div>
       </div>
     </div>
@@ -1394,7 +1415,7 @@ html #salons .infocard,html #programm .akt-stage,html #kritiken .kq{background-c
       <button class="arr l" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="strip" id="strip">
         <figure><img loading="lazy" src="img/m074.webp" alt="Rot am Moon-Fenster"><figcaption data-en="Red at the Moon window">Rot am Moon-Fenster</figcaption></figure>
-        <figure><img loading="lazy" src="img/m147.webp" alt="Blüten und Linien"><figcaption data-en="Blossoms and lines">Blüten und Linien</figcaption></figure>
+        <figure class="cap-r"><img loading="lazy" src="img/m147.webp" alt="Blüten und Linien"><figcaption data-en="Blossoms and lines">Blüten und Linien</figcaption></figure>
         <figure><img loading="lazy" src="img/m070.webp" alt="Bronze-Chrome"><figcaption data-en="Bronze chrome">Bronze-Chrome</figcaption></figure>
         <figure><img loading="lazy" src="img/m003.webp" alt="Rote Blüten"><figcaption data-en="Red blossoms">Rote Blüten</figcaption></figure>
         <figure><img loading="lazy" src="img/m073.webp" alt="Schimmer und 3D"><figcaption data-en="Shimmer and 3D">Schimmer und 3D</figcaption></figure>
@@ -1429,7 +1450,7 @@ html #salons .infocard,html #programm .akt-stage,html #kritiken .kq{background-c
     </div>
     <div class="krit reveal">
       <figure class="kq big"><span class="st">★★★★★</span>
-        <blockquote>«Ich bin absolut begeistert! Linda arbeitet sehr sauber, präzise und professionell. <b class="kern">Die Nägel sind jedes Mal wunderschön und genau nach meinen Vorstellungen.</b> Absolute Empfehlung! 🤍»</blockquote>
+        <blockquote>«Ich bin absolut begeistert! Linda arbeitet sehr sauber, präzise und professionell. <b class="kern">Die Nägel sind jedes Mal wunderschön und genau nach meinen Vorstellungen.</b> Absolute Empfehlung! 🤍&#8239;»</blockquote>
         <cite><b>Chi Phamová</b> · Google</cite></figure>
       <figure class="kq kq-long"><span class="st">★★★★★</span>
         <blockquote>«Sehr angenehmes und professionelles Nagelstudio. <b class="kern">Ich fühle mich immer sehr aufgehoben und gut beraten.</b> Hajheen macht als Nail Artist einen super Job, geht jedesmal mit viel Sorgfalt und Kreativität auf meine Spezialwünsche ein und liefert grossartige Ergebnisse. Ich kann Moon nur weiterempfehlen!»</blockquote>
@@ -1481,8 +1502,8 @@ html #salons .infocard,html #programm .akt-stage,html #kritiken .kq{background-c
   <footer class="foot">
     <div class="wrap">
       <span>© MOON Nails &amp; Beauty · Badenerstrasse 370 · 8004 Zürich</span>
-      <span class="recht-l"><button type="button" data-recht="imp" lang="de">Impressum</button><button type="button" data-recht="dat" lang="de">Datenschutz</button></span>
-      <span class="jr-fuss" data-en="Website by &lt;a href=&quot;https://webstudio-mirku.ch/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Julia &amp;amp; Robin Mirku&lt;/a&gt; · for&amp;nbsp;preview&amp;nbsp;only · &lt;a href=&quot;https://webstudio-mirku.ch/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Visit our website&lt;/a&gt; · photos: Moon Nails · set examples: illustrative images">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · nur&nbsp;zur&nbsp;Ansicht · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a> · Fotos: Moon Nails · Set-Beispiele: Symbolbilder</span>
+      <span class="recht-l"><button type="button" data-recht="imp" data-en="Legal notice">Impressum</button><button type="button" data-recht="dat" data-en="Privacy">Datenschutz</button></span>
+      <span class="jr-fuss" data-en="Website by &lt;a href=&quot;https://webstudio-mirku.ch/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Julia &amp;amp; Robin Mirku&lt;/a&gt; · for&amp;nbsp;preview&amp;nbsp;only · &lt;a href=&quot;https://webstudio-mirku.ch/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Visit our website&lt;/a&gt; · Photos: Moon Nails · Set examples: illustrative images">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · nur&nbsp;zur&nbsp;Ansicht · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a> · Fotos: Moon Nails · Set-Beispiele: Symbolbilder</span>
     </div>
   </footer>
 </section>
@@ -1523,9 +1544,12 @@ const ICON={name:'MOON Nails & Beauty',addr:'Badenerstrasse 370, 8004 Zürich'
 const SAL={icon:ICON,icon2:ICON,icon3:ICON};
 let lang='de',cur='icon',selDay=new Date().getDay();
 const tt=(de,en)=>lang==='en'?en:de;
-function stat(s){const n=new Date(),h=SAL[s].hours[n.getDay()],t=n.getHours()+n.getMinutes()/60;
+const DL=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],DL_EN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const feier=n=>{const y=n.getFullYear(),a=y%19,b=Math.floor(y/100),c=y%100,d=(19*a+b-Math.floor(b/4)-Math.floor((b-Math.floor((b+8)/25)+1)/3)+15)%30,e=(32+2*(b%4)+2*Math.floor(c/4)-d-c%4)%7,f=Math.floor((a+11*d+22*e)/451),g=d+e-7*f+114,k=x=>x.getMonth()*100+x.getDate(),o=i=>k(new Date(y,Math.floor(g/31)-1,g%31+1+i));
+  return [1,401,701,1125,1126,o(-2),o(1),o(39),o(50)].includes(k(n))};
+function stat(s){const n=new Date();if(feier(n))return {open:false,txt:tt('Heute Feiertag, Zeiten können abweichen','Public holiday today, hours may differ')};const h=SAL[s].hours[n.getDay()],t=n.getHours()+n.getMinutes()/60;
   if(h&&t>=h[0]&&t<h[1])return {open:true,txt:tt('Heute bis '+hz(h[1])+' Uhr geöffnet','Open today until '+hp(h[1])+' pm')};
-  for(let i=0;i<8;i++){const d=(n.getDay()+i)%7,hh=SAL[s].hours[d];if(hh&&(i>0||t<hh[0]))return {open:false,txt:tt('Öffnet '+(i===0?'heute':i===1?'morgen':DAYS[d])+' um '+hh[0]+' Uhr','Opens '+(i===0?'today':i===1?'tomorrow':DAYS_EN[d])+' at '+hh[0]+' am')}}}
+  for(let i=0;i<8;i++){const d=(n.getDay()+i)%7,hh=SAL[s].hours[d];if(i>0&&feier(new Date(n.getFullYear(),n.getMonth(),n.getDate()+i)))return {open:false,txt:tt((i===1?'Morgen':'Am '+DL[d])+' Feiertag, Zeiten können abweichen','Public holiday '+(i===1?'tomorrow':'on '+DL_EN[d])+', hours may differ')};if(hh&&(i>0||t<hh[0]))return {open:false,txt:tt('Öffnet '+(i===0?'heute':i===1?'morgen':'am '+DL[d])+' um '+hh[0]+' Uhr','Opens '+(i===0?'today':i===1?'tomorrow':'on '+DL_EN[d])+' at '+hh[0]+' am')}}}
 function renderDays(){const box=$('#days');box.innerHTML='';[1,2,3,4,5,6,0].forEach(d=>{const b=document.createElement('button');const h=SAL[cur].hours[d];
   b.innerHTML=(lang==='en'?DAYS_EN:DAYS)[d]+'<small>'+(h?h[0]+'–'+hz(h[1]):'–')+'</small>';b.className=(d===selDay?'on ':'')+(h?'':'zu');b.setAttribute('role','tab');b.setAttribute('aria-selected',d===selDay);
   b.onclick=()=>{selDay=d;renderDays()};box.appendChild(b)});
@@ -1550,11 +1574,11 @@ const bb=$('#bookbar');new IntersectionObserver(es=>es.forEach(e=>bb.classList.t
 /* Galerie: Foto aus dem Hero nicht doppelt zeigen */
 {const hs=hero.querySelector('.portal img').getAttribute('src');$$('#strip figure').forEach(f=>{if(f.querySelector('img').getAttribute('src')===hs)f.parentNode.removeChild(f)})}
 /* ---------- Programm ---------- */
-{const RN=['','I','II','III','IV','+'],stg=$('#aktStage');let busy=0;
-$$('.akte button').forEach(b=>b.addEventListener('click',()=>{if(b.classList.contains('on')||busy)return;busy=1;$$('.akte button').forEach(x=>x.classList.toggle('on',x===b));
-  if(window.__svAkt){window.__svAkt(()=>{$$('.akt').forEach(a=>a.classList.toggle('on',a.dataset.a===b.dataset.a));$('#aktNo').textContent=RN[+b.dataset.a]});setTimeout(()=>{busy=0},900);return}
+{const RN=['','I','II','III','IV','+'],stg=$('#aktStage');let busy=0,wunsch=null;const frei=()=>{busy=0;const w=wunsch;wunsch=null;if(w)w.click()};
+$$('.akte button').forEach(b=>b.addEventListener('click',()=>{if(busy){wunsch=b;return}if(b.classList.contains('on'))return;busy=1;$$('.akte button').forEach(x=>x.classList.toggle('on',x===b));
+  if(window.__svAkt){window.__svAkt(()=>{$$('.akt').forEach(a=>a.classList.toggle('on',a.dataset.a===b.dataset.a));$('#aktNo').textContent=RN[+b.dataset.a]});setTimeout(frei,900);return}
   stg.style.minHeight=stg.offsetHeight+'px';stg.classList.remove('auf');stg.classList.add('zu');
-  setTimeout(()=>{$$('.akt').forEach(a=>a.classList.toggle('on',a.dataset.a===b.dataset.a));$('#aktNo').textContent=RN[+b.dataset.a];stg.style.minHeight='';stg.classList.add('auf');stg.classList.remove('zu');setTimeout(()=>{busy=0;stg.classList.remove('auf')},620)},420)}))}
+  setTimeout(()=>{$$('.akt').forEach(a=>a.classList.toggle('on',a.dataset.a===b.dataset.a));$('#aktNo').textContent=RN[+b.dataset.a];stg.style.minHeight='';stg.classList.add('auf');stg.classList.remove('zu');setTimeout(()=>{stg.classList.remove('auf');frei()},620)},420)}))}
 
 /* ---------- Galerie: eine Karte pro Pfeil, Pfeile seitlich ---------- */
 const strip=$('#strip'),fig=$$('#strip figure'),dots=$('#dots');
@@ -1570,7 +1594,7 @@ $('#lbClose').onclick=()=>lb.classList.remove('open');lb.addEventListener('click
 /* ---------- Sprache ---------- */
 const DE=new Map();$$('[data-en]').forEach(el=>DE.set(el,el.innerHTML));
 function setLang(l){lang=l;H.lang=l;$$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
-  const y=scrollY;$$('[data-en]').forEach(el=>{el.innerHTML=l==='en'?el.dataset.en:DE.get(el)});renderSalon();window.__konfLang&&window.__konfLang(l);scrollTo(0,y)}
+  const y=scrollY;$$('[data-en]').forEach(el=>{el.innerHTML=l==='en'?el.dataset.en:DE.get(el)});{const n=$('#saNote');if(n)n.textContent=''}renderSalon();window.__konfLang&&window.__konfLang(l);scrollTo(0,y)}
 $$('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
 if(/[?&]lang=en/.test(location.search))setLang('en');
 renderSalon();
@@ -1608,10 +1632,18 @@ function choose(hex,x,y){if(picked===hex)return;picked=hex;
 }
 /* 2 Tropfen: einmal beim Erscheinen */
 new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){$('#drips').classList.add('flow');o.disconnect()}}),{threshold:.2}).observe($('#drips'));
+/* Farbabstand nach Auge (Lab) */
+const labF=c=>{const [r,g,b]=c.map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}),f=v=>v>.008856?Math.cbrt(v):7.787*v+16/116,x=f((.4124*r+.3576*g+.1805*b)/.9505),y=f(.2126*r+.7152*g+.0722*b),z=f((.0193*r+.1192*g+.9505*b)/1.089);return [116*y-16,500*(x-y),200*(y-z)]};
+const fern=(a,b)=>{const p=labF(a),q=labF(b);return Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])};
+const passt=(a,b,v)=>fern(a,b)<=({rot:28,schwarz:17}[v]||22);
 /* Chip: Wandfarbe ins Set-Studio */
 {const ch=$('#wandChip');if(ch)ch.addEventListener('click',()=>{if(!picked)return;const ef=$('#segFin [data-v="farbe"]');if(ef&&!ef.disabled&&st.fin&&!COLFIN(st.fin))ef.click();const c=hx(picked);let best=null,bd=1e9;
-  $$('#segCol button').forEach(b=>{if(b.hidden||b.disabled)return;const m=(b.getAttribute('style')||'').match(/--c:#([0-9a-fA-F]{6})/);if(!m)return;const q=hx(m[1]);const dd=(q[0]-c[0])**2+(q[1]-c[1])**2+(q[2]-c[2])**2;if(dd<bd){bd=dd;best=b}});
+  $$('#segCol button').forEach(b=>{if(b.hidden||b.disabled)return;const m=(b.getAttribute('style')||'').match(/--c:#([0-9a-fA-F]{6})/);if(!m)return;const q=hx(m[1]);const dd=fern(c,q);if(dd<bd){bd=dd;best=b}});
+  if(best&&!passt(c,hx(best.getAttribute('style').match(/--c:#([0-9a-fA-F]{6})/)[1]),best.dataset.v))best=null;
   if(best&&!best.classList.contains('on')){const pal=$('#palBtn');if(best.offsetParent===null&&pal&&!$('#colCtrl').classList.contains('pal'))pal.click();best.click()}})}
+/* Set-Studio am Telefon: Knopf bleibt unter dem Finger, auch wenn die Karte darueber waechst */
+{const at=$('#atelier');let b=null,y0=0;const halt=()=>{if(!b||!b.isConnected)return;const d=b.getBoundingClientRect().top-y0;if(Math.abs(d)>1&&Math.abs(d)<240)scrollBy({top:d,behavior:'instant'})};
+ at&&at.addEventListener('click',e=>{b=null;if(innerWidth>900)return;const k=e.target.closest('.ctrl button');if(!k||k.offsetParent===null)return;b=k;y0=k.getBoundingClientRect().top;setTimeout(halt,0);requestAnimationFrame(()=>{halt();b=null})},true)}
 /* 6 Tipp-Glanz */
 addEventListener('pointerdown',e=>{if(!hero.classList.contains('live')||e.button>0)return;if(e.target.closest('input,.regal-in'))return;const s=document.createElement('span');s.className='splash';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);setTimeout(()=>s.parentNode&&s.parentNode.removeChild(s),600)},{passive:true});
 /* 5 Lackband läuft mit der Galerie */
@@ -4223,7 +4255,7 @@ const setLive=()=>$('#setgrid').classList.contains('set-live');
 const FRAMES=Object.entries(FR).map(([k,n])=>{if(k==='natur')return {len:'natur',form:'*',fin:'*',col:'*',fx:'*',fb:'*',ft:'*',dz:'*',fw:'*',tn:'T1',n,plain:1};if(/^natur\|T\d$/.test(k))return {len:'natur',form:'*',fin:'*',col:'*',fx:'*',fb:'*',ft:'*',dz:'*',fw:'*',tn:k.split('|')[1],n,plain:1};
   let [len,form,fin,col,fx,fb,ft,dz,tn]=k.split('|');const fw=fin==='french'?(dz==='fein'?'fein':'klassisch'):'*';if(dz==='fein')dz='';if(fin==='milky'){fin='farbe';col='milky'}if(dz==='geo'){fin='geo'}if(len==='natur')form='*';return {len,form,fin,col:col==='-'?'*':col,fx,fb:fb||'*',ft:ft||'*',dz:'none',fw,tn:tn||'T1',n}});
 const AX={len:'segLen',fin:'segFin',form:'segForm',col:'segCol',fx:'segFx',fb:'segFb',ft:'segFt',dz:'segDz',fw:'segFw'};
-const lab=(ax,v)=>{const b=$(`#${AX[ax]} [data-v="${v}"]`);return b?(b.getAttribute('aria-label')||b.childNodes[0].textContent.trim()):v};
+const lab=(ax,v)=>{const b=$(`#${AX[ax]} [data-v="${v}"]`);return b?(b.__deL||b.getAttribute('aria-label')||b.childNodes[0].textContent.trim()):v};
 /* eine gewählte Farbe gilt nur für Fotos mit Farbe (nicht für Milky/French/Ombré), solange Finish offen oder Farbe ist */
 const COLFIN=v=>v==='farbe'||v==='geo';
 const fits=(f,s)=>!(s.col!=null&&(s.fin==null||COLFIN(s.fin))&&!COLFIN(f.fin)&&f.fin!=='*')&&(s.fx!=null||f.fx==='none'||f.fx==='*')&&AXES.every(a=>s[a]==null||f[a]==='*'||f[a]===s[a]);
@@ -4369,12 +4401,12 @@ setIO.observe($('#setgrid'));
 
 
 /* ---------- Konfigurator auf Englisch ---------- */
-const KEN=[['nur bei Einfarbig oder Gold-Linien','only with one colour or gold lines'],['nur bei Nude ohne Effekt','only with nude, no effect'],['Kurz natur (Maniküre mit Shellac)','Short natural (manicure with Shellac)'],['Extra lang (Schablone)','Extra long (sculpted on forms)'],['Maniküre mit Shellac','manicure with Shellac'],['Maniküre + Shellac','manicure + Shellac'],['mit Ombré','with ombré'],['Hier stellen Sie Ihr Set zusammen und sehen sofort den Preis. Im Studio warten viel mehr Farben, Nuancen und Designs, ganz nach Ihrem Wunsch.','Put your set together here and see the price straight away. In the studio there are many more colours, shades and designs to suit your taste.'],['Strass und Charms setzen wir im Studio nach Ihrem Wunsch','Rhinestones and charms are added in the studio, just the way you like them'],['Charms setzen wir im Studio nach Ihrem Wunsch','Charms are added in the studio, just the way you like them'],['Strass setzen wir im Studio nach Ihrem Wunsch','Rhinestones are added in the studio, just the way you like them'],['Effekte nur im Salon (kein Foto)','effects in the salon only (no photo)'],['Foto: nur ','photo: only '],['ohne Foto: ','no photo: '],['Auffüllen ab\u00a0','Infill from\u00a0'],['ab 3','from 3'],['ab 1','from 1'],['ab 5','from 5'],['ab 2','from 2'],['Feine Linien','Fine lines'],['mit feinen Linien','with fine lines'],['\u00a0Min.','\u00a0min'],['Zur Inspiration. Den genauen Farbton wählen Sie mit Ihrer Nail-Artistin.','For inspiration. Choose the exact shade with your nail artist.'],['Wählen Sie die Länge, der Preis erscheint\u00a0sofort.','Choose a length, the price appears instantly.'],['Für den Preis noch: Länge','For the price: choose a length'],
+const KEN=[['mit French fein','with fine French'],['French fein','Fine French'],['Spitze Weiss','white tip'],['Spitze Rot','red tip'],['Spitze Schwarz','black tip'],['pro Finger','per finger'],['pro Stück','each'],['nur bei Einfarbig oder Gold-Linien','only with one colour or gold lines'],['nur bei Nude ohne Effekt','only with nude, no effect'],['Kurz natur (Maniküre mit Shellac)','Short natural (manicure with Shellac)'],['Extra lang (Schablone)','Extra long (sculpted on forms)'],['Maniküre mit Shellac','manicure with Shellac'],['Maniküre + Shellac','manicure + Shellac'],['mit Ombré','with ombré'],['Hier stellen Sie Ihr Set zusammen und sehen sofort den Preis. Im Studio warten viel mehr Farben, Nuancen und Designs, ganz nach Ihrem Wunsch.','Put your set together here and see the price straight away. In the studio there are many more colours, shades and designs to suit your taste.'],['Strass und Charms setzen wir im Studio nach Ihrem Wunsch','Rhinestones and charms are added in the studio, just the way you like them'],['Charms setzen wir im Studio nach Ihrem Wunsch','Charms are added in the studio, just the way you like them'],['Strass setzen wir im Studio nach Ihrem Wunsch','Rhinestones are added in the studio, just the way you like them'],['Effekte nur im Salon (kein Foto)','effects in the salon only (no photo)'],['Foto: nur ','photo: only '],['ohne Foto: ','no photo: '],['Auffüllen ab\u00a0','Infill from\u00a0'],['ab 3','from 3'],['ab 1','from 1'],['ab 5','from 5'],['ab 2','from 2'],['Feine Linien','Fine lines'],['mit feinen Linien','with fine lines'],['\u00a0Min.','\u00a0min'],['Zur Inspiration. Den genauen Farbton wählen Sie mit Ihrer Nail-Artistin.','For inspiration. Choose the exact shade with your nail artist.'],['Wählen Sie die Länge, der Preis erscheint\u00a0sofort.','Choose a length and the price appears instantly.'],['Für den Preis noch: Länge','For the price: choose a length'],
  ['Ihr Set erscheint hier','Your set appears here'],['genauer Preis mit Design','exact price with design'],
  ['Auffüllen ab CHF','Infill from CHF'],['Auffüllen\u00a0CHF','Infill\u00a0CHF'],['Preis im Salon','price in the salon'],
  ['Neues Set','New set'],['Kurz natur','Short natural'],['Extra lang','Extra long'],['einfarbig','one colour'],['Einfarbig','One colour'],
  ['mit French','with French'],['mit Gold-Linien','with gold lines'],['Gold-Linien','Gold lines'],['Glitzer','Glitter'],['Mandel','Almond'],['Eckig','Square'],['Strass','Rhinestones'],
- ['Hautton','Skin tone'],['Länge','Length'],['Form','Shape'],['Farbe','Colour'],['Effekt','Effect'],['Ohne','None'],['Spitze','tip'],['Basis','base'],['Ihr Set','Your set'],['Vorschau','Preview'],
+ ['Hautton','Skin tone'],['Länge','Length'],['Form','Shape'],['Farbe','Colour'],['Effekt','Effect'],['Ohne','None'],['Spitze','Tip'],['Basis','Base'],['Ihr Set','Your set'],['Vorschau','Preview'],
  ['Schliessen','Close'],['Palette','Palette'],['ab\u00a0','from\u00a0'],['Kurz','Short'],['Lang','Long'],['Min.','min'],[' nur bei ',' only with '],[' – nur ',' – only '],[': nur ',': only '],['kein ','no '],['bei ','with '],
  ['Foto: nur ','photo: only '],['ohne Foto: ','no photo: '],[' · im Salon möglich',' · possible in the salon'],['Weiss & Schwarz','White & black'],['Bordeaux','Burgundy'],['Blau','Blue'],['Braun','Brown'],['Bunt','Colourful'],['Grün','Green'],['Weiss','White'],['Rot','Red'],['Rosa','Pink'],['Schwarz','Black'],['Flieder','Lilac'],['klassisch','classic'],['Linie','Line'],[' fein',' fine'],['fein','fine']];
 let kLang='de';window.__ken=t=>{KEN.forEach(([d,e])=>{t=t.split(d).join(e)});return t};
@@ -4402,7 +4434,7 @@ if(document.documentElement.lang==='en')window.__konfLang('en');
       const f=seg.querySelector(`[data-v="${back[id]}"]`);if(!f||f.disabled)return;e.stopPropagation();e.preventDefault();f.click()},true)});
   const lab=()=>document.querySelectorAll('#atelier .seg button[data-p],#atelier #segEx button').forEach(b=>{const n=b.childNodes[0].textContent.trim();
     b.setAttribute('aria-pressed',b.classList.contains('on'));b.title=b.classList.contains('on')?n+(document.documentElement.lang==='en'?', tap again to remove':', nochmals tippen zum Entfernen'):''});
-  new MutationObserver(lab).observe(document.getElementById('atelier'),{subtree:true,attributes:true,attributeFilter:['class']});lab()})();
+  new MutationObserver(lab).observe(document.getElementById('atelier'),{subtree:true,attributes:true,attributeFilter:['class']});new MutationObserver(lab).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});lab()})();
 
 
 /* ===== 24.11 Bookbar nicht über dem Preis ===== */
@@ -4605,26 +4637,46 @@ html .akt-stage .vh{display:none!important}
   for(let n=0;n<(y>30?2:1);n++){const s=document.createElement('span');s.className='funkel';s.style.left=((x+(rnd()-.5)*9)/14.4)+'%';s.style.top=Math.min(96,(y*(.25+.75*rnd()))/1.2)+'%';s.style.setProperty('--t',(2.6+rnd()*2.6).toFixed(2)+'s');s.style.setProperty('--v',(-rnd()*5).toFixed(2)+'s');d.appendChild(s)}})})();</script>
 <style>.recht-l{display:inline-flex;gap:18px}.recht-l button{background:none;border:0;padding:6px 0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.recht-l button:hover{opacity:.75}
 .recht-d{width:min(520px,calc(100% - 32px));max-height:85vh;overflow:auto;box-sizing:border-box;margin:auto;border:0;border-radius:18px;padding:28px;background:#fffdf9;color:#2a2320;font-size:16px;line-height:1.55;text-align:left}.recht-d::backdrop{background:rgba(15,10,8,.6)}.recht-d h2{margin:0 0 12px;font-size:26px;line-height:1.2;color:inherit}.recht-d p{margin:0 0 12px;color:inherit;font-size:16px}.recht-d button{margin-top:6px;padding:12px 22px;border:0;border-radius:999px;background:#2a2320;color:#fffdf9;font:inherit;cursor:pointer}.recht-d button:hover{background:#4a3f39}</style>
-<dialog class="recht-d" id="recht-imp" lang="de" aria-labelledby="r1"><h2 id="r1">Impressum</h2><p>MOON Nails &amp; Beauty<br>Badenerstrasse 370, 8004 Zürich<br>Telefon 044 201 56 56</p><p> Die vollständigen Angaben ergänzt der Betrieb vor der Veröffentlichung.</p><button type="button">Schliessen</button></dialog>
-<dialog class="recht-d" id="recht-dat" lang="de" aria-labelledby="r2"><h2 id="r2">Datenschutz</h2><p>Diese Website setzt keine Cookies. Beim Aufruf verarbeitet der Hoster technisch nötige Daten wie die IP-Adresse.</p><p>Die Terminbuchung öffnet sich erst nach Ihrem Klick bei Treatwell. Dort gelten die Datenschutzhinweise von Treatwell.</p><button type="button">Schliessen</button></dialog>
+<dialog class="recht-d" id="recht-imp" lang="de" aria-labelledby="r1"><h2 id="r1" data-e="Legal notice">Impressum</h2><p data-e="MOON Nails &amp;amp; Beauty&lt;br&gt;Badenerstrasse 370, 8004 Zürich&lt;br&gt;Phone 044 201 56 56">MOON Nails &amp; Beauty<br>Badenerstrasse 370, 8004 Zürich<br>Telefon 044 201 56 56</p><p data-e="The salon will add the full details before publication."> Die vollständigen Angaben ergänzt der Betrieb vor der Veröffentlichung.</p><button type="button" data-e="Close">Schliessen</button></dialog>
+<dialog class="recht-d" id="recht-dat" lang="de" aria-labelledby="r2"><h2 id="r2" data-e="Privacy">Datenschutz</h2><p data-e="This website does not set cookies. When you open it, the host processes technically necessary data such as your IP address.">Diese Website setzt keine Cookies. Beim Aufruf verarbeitet der Hoster technisch nötige Daten wie die IP-Adresse.</p><p data-e="Online booking opens on Treatwell only after you click. Treatwell’s privacy policy applies there.">Die Terminbuchung öffnet sich erst nach Ihrem Klick bei Treatwell. Dort gelten die Datenschutzhinweise von Treatwell.</p><button type="button" data-e="Close">Schliessen</button></dialog>
 <script>document.querySelectorAll("[data-recht]").forEach(function(b){b.onclick=function(){document.getElementById("recht-"+b.dataset.recht).showModal()}});document.querySelectorAll(".recht-d").forEach(function(d){d.onclick=function(e){if(e.target===d||e.target.tagName==="BUTTON")d.close()}})</script>
 <script id="ideen-auto-js">
 /* 15.12 Mondlicht: die helle Gipsmondkarte wird im Browser beleuchtet. Ohne Beruehrung nimmt der Mond von Block zu Block zu. */
 (()=>{
-const main=document.querySelector('main'),ruhig=matchMedia('(prefers-reduced-motion:reduce)'),K=840,G=Math.PI/180;
+const main=document.querySelector('main'),ruhig=matchMedia('(prefers-reduced-motion:reduce)'),K=Math.min(840,Math.max(360,Math.ceil(Math.max(...[...document.querySelectorAll('.mw')].map(e=>e.offsetWidth))*Math.max(2,devicePixelRatio||1)))),G=Math.PI/180;
 let gx,gy,mm,X,Y,Z,A,D,da=false;
 /* Farbleiter des Gipsmondes und Tageskurve */
 const LT=new Float32Array(1061*3),PW=new Float32Array(1101);
 {const s=[[0,176,184,211],[.25,193,199,218],[.5,217,217,222],[.74,241,235,214],[.93,255,250,230],[1.05,255,254,247]];
  for(let i=0;i<=1060;i++){const t=Math.min(1.05,i/1000);let k=0;while(k<4&&t>s[k+1][0])k++;const a=s[k],b=s[k+1],q=(t-a[0])/(b[0]-a[0]);for(let j=0;j<3;j++)LT[i*3+j]=a[j+1]+(b[j+1]-a[j+1])*q}
  for(let i=0;i<=1100;i++)PW[i]=Math.pow(Math.min(1,i/1000),.62)}
-function laden(im){const c=document.createElement('canvas');c.width=K*3;c.height=K;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);const d=x.getImageData(0,0,K*3,K).data,n=K*K,R=(K/2)*(1-3/900);
+function laden(im){const c=document.createElement('canvas');c.width=K*3;c.height=K;const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';for(let i=0;i<3;i++)x.drawImage(im,i*im.naturalWidth/3,0,im.naturalWidth/3,im.naturalHeight,i*K,0,K,K);const bild=x.getImageData(0,0,K*3,K),d=bild.data,n=K*K,R=(K/2)*(1-3/900);if(M.map(m=>glAn(m,bild)).every(Boolean)){da=true;return}
  gx=new Float32Array(n);gy=new Float32Array(n);mm=new Float32Array(n);X=new Float32Array(n);Y=new Float32Array(n);Z=new Float32Array(n);A=new Float32Array(n);D=new Float32Array(n);
  const e=v=>{v=(v-128)/127;return Math.abs(v)<.012?0:2.5*v*Math.abs(v)};
  for(let y=0;y<K;y++)for(let i=0;i<K;i++){const p=y*K+i,q=(y*K*3+i)*4,u=(i+.5-K/2)/R,v=-(y+.5-K/2)/R,r=u*u+v*v;
   X[p]=u;Y[p]=v;Z[p]=Math.sqrt(Math.max(1e-5,1-r));A[p]=Math.max(0,Math.min(1,(1-Math.sqrt(r))*R+.5));gx[p]=e(d[q]);gy[p]=e(d[q+K*4]);mm[p]=d[q+K*8]/255*1.3-.3;D[p]=gx[p]*u+gy[p]*v}
  da=true}
-function malen(m,S){const cv=m.c,a=m.a*G,t=m.t*G;if(cv.width!==S){cv.width=cv.height=S;m.im=null}const x=cv.getContext('2d');if(!m.im)m.im=x.createImageData(S,S);
+const FS=`precision highp float;uniform sampler2D T;uniform vec3 L;uniform vec2 Q;uniform float S;const float K=${K}.;
+float e(float v){v=(v*255.-128.)/127.;return abs(v)<.012?0.:2.5*v*abs(v);}
+vec3 farbe(float t){vec3 c=mix(vec3(176,184,211),vec3(193,199,218),clamp(t/.25,0.,1.));c=mix(c,vec3(217,217,222),clamp((t-.25)/.25,0.,1.));c=mix(c,vec3(241,235,214),clamp((t-.5)/.24,0.,1.));c=mix(c,vec3(255,250,230),clamp((t-.74)/.19,0.,1.));return mix(c,vec3(255,254,247),clamp((t-.93)/.12,0.,1.));}
+float tx(vec2 p,float n){return texture2D(T,vec2((p.x+n*K)/(3.*K),p.y/K)).r;}
+void main(){vec2 p=vec2(gl_FragCoord.x,K-gl_FragCoord.y);float R=K*.5*(1.-3./900.);vec2 u=vec2(p.x-K*.5,K*.5-p.y)/R;float rr=dot(u,u),al=clamp((1.-sqrt(rr))*R+.5,0.,1.);if(al<=0.){gl_FragColor=vec4(0.);return;}
+vec3 N=vec3(u,sqrt(max(1e-5,1.-rr)));vec2 g=vec2(e(tx(p,0.)),e(tx(p,1.)));float M=tx(p,2.)*1.3-.3,d=dot(g,u);
+float l=dot(normalize(N-1.5*vec3(g,0.)+1.5*d*N),L),b=clamp((dot(N,L)+.16)*5.,0.,1.),w=l+.02;w=w<=0.?0.:pow(min(w,1.),.62)*b;
+float r=clamp(-dot(g,Q)*1.05,-.5,.5),f=clamp(w*(1.-S*M)+r*.42*min(1.,w*1.5),0.,1.05),n=max(0.,1.-w*3.)*(r*52.-max(M,0.)*12.);
+gl_FragColor=vec4(clamp((farbe(f)+n)/255.,0.,1.)*al,al);}`;
+function glAn(m,bild){let g=null;m.c.width=m.c.height=K;try{g=m.c.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:true,failIfMajorPerformanceCaveat:true})}catch(e){}
+ if(!g)return false;
+ const auf=()=>{const pr=g.createProgram();for(const [a,q] of [[g.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'],[g.FRAGMENT_SHADER,FS]]){const h=g.createShader(a);g.shaderSource(h,q);g.compileShader(h);g.attachShader(pr,h)}
+  g.linkProgram(pr);if(!g.getProgramParameter(pr,g.LINK_STATUS)||g.getParameter(g.MAX_TEXTURE_SIZE)<K*3)return false;g.useProgram(pr);
+  g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);const o=g.getAttribLocation(pr,'p');g.enableVertexAttribArray(o);g.vertexAttribPointer(o,2,g.FLOAT,false,0,0);
+  g.bindTexture(g.TEXTURE_2D,g.createTexture());for(const [a,q] of [[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE],[g.TEXTURE_MIN_FILTER,g.NEAREST],[g.TEXTURE_MAG_FILTER,g.NEAREST]])g.texParameteri(g.TEXTURE_2D,a,q);
+  g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,bild);g.viewport(0,0,K,K);const U=n=>g.getUniformLocation(pr,n),l=U('L'),q=U('Q'),z=U('S');
+  m.gl=(a,t)=>{g.uniform3f(l,Math.sin(a)*Math.cos(t),Math.sin(a)*Math.sin(t),Math.cos(a));g.uniform2f(q,Math.cos(t+.35),Math.sin(t+.35));g.uniform1f(z,m.ms);g.drawArrays(g.TRIANGLES,0,3)};return true};
+ m.c.addEventListener('webglcontextlost',e=>{e.preventDefault();m.gl=()=>{}});m.c.addEventListener('webglcontextrestored',()=>{if(auf())malen(m)});
+ if(auf())return true;const c=m.c.cloneNode();m.c.replaceWith(c);m.c=c;return false}
+const hof=(m,a)=>m.el.style.setProperty('--hof',(.34+.66*Math.pow((1+Math.cos(a))/2,.75)).toFixed(3));
+function malen(m,S){if(m.gl){m.gl(m.a*G,m.t*G);hof(m,m.a*G);return}S=K;/* ohne Grafikkarte: immer dieselbe Groesse */const cv=m.c,a=m.a*G,t=m.t*G;if(cv.width!==S){cv.width=cv.height=S;m.im=null}const x=cv.getContext('2d');if(!m.im)m.im=x.createImageData(S,S);
  const o=m.im.data,q=K/S,lx=Math.sin(a)*Math.cos(t),ly=Math.sin(a)*Math.sin(t),lz=Math.cos(a),rx=Math.cos(t+.35),ry=Math.sin(t+.35),ms=m.ms;
  for(let y=0,j=0;y<S;y++){const row=((y+.5)*q|0)*K;for(let i=0;i<S;i++,j+=4){const p=row+((i+.5)*q|0),al=A[p];if(!al){o[j+3]=0;continue}
   const u=X[p],v=Y[p],z=Z[p],g=gx[p],h=gy[p],d=D[p],nx=u-1.5*(g-d*u),ny=v-1.5*(h-d*v),nz=z+1.5*d*z,l=(nx*lx+ny*ly+nz*lz)/Math.sqrt(nx*nx+ny*ny+nz*nz);
@@ -4632,19 +4684,24 @@ function malen(m,S){const cv=m.c,a=m.a*G,t=m.t*G;if(cv.width!==S){cv.width=cv.he
   let r=-(g*rx+h*ry)*1.05;r=r<-.5?-.5:r>.5?.5:r;const M=mm[p];
   let f=w*(1-ms*M)+r*.42*(w>.6667?1:w*1.5);f=f<0?0:f>1.05?1.05:f;const k=(f*1000|0)*3;let n=1-w*3;n=n<0?0:n*(r*52-(M>0?M:0)*12);
   o[j]=LT[k]+n;o[j+1]=LT[k+1]+n;o[j+2]=LT[k+2]+n;o[j+3]=al*255}}
- x.putImageData(m.im,0,0);m.grob=S<m.S;m.el.style.setProperty('--hof',(.34+.66*Math.pow((1+Math.cos(a))/2,.75)).toFixed(3))}
+ x.putImageData(m.im,0,0);hof(m,a)}
 /* Ruhelage: Sichel, Halb, Dreiviertel, Voll */
 const RUHE={sichel:[106,18,.36],halb:[84,14,.36],drei:[52,20,.36],voll:[20,40,.52]};
 const M=[...document.querySelectorAll('.mw')].map(el=>{const r=RUHE[el.dataset.mond];return{el,c:el.firstElementChild,a:r[0],t:r[1],za:r[0],zt:r[1],r,ms:r[2],S:K,hand:false,sicht:false,neu:true}});
 let raf=0;const los=()=>{if(!raf&&da)raf=requestAnimationFrame(schritt)};
-function schritt(){raf=0;const q=ruhig.matches?1:.14;let w=false;
+/* Feder mit voller Daempfung, nach Zeit statt nach Bildern: kein Ruck beim Start, kein Ueberschwingen */
+const FED=6;let letzt=0;
+function schritt(jetzt){raf=0;const dt=letzt?Math.min(.05,Math.max(.001,(jetzt-letzt)/1000)):1/60;let w=false;
  for(const m of M){if(!m.sicht)continue;/* als Vektor, damit das Licht den kurzen Weg nimmt */
-  const ax=m.a*Math.cos(m.t*G),ay=m.a*Math.sin(m.t*G),ex=m.za*Math.cos(m.zt*G)-ax,ey=m.za*Math.sin(m.zt*G)-ay;
-  if(Math.hypot(ex,ey)>.4){const x=ax+ex*q,y=ay+ey*q;m.a=Math.hypot(x,y);m.t=Math.atan2(y,x)/G;if(q===1)malen(m,m.S);else{malen(m,Math.min(420,m.S));w=true}m.neu=false}
-  else if(m.neu||m.grob){malen(m,m.S);m.neu=false}}
- if(w)los()}
+  const zx=m.za*Math.cos(m.zt*G),zy=m.za*Math.sin(m.zt*G);
+  if(m.px===undefined){m.px=m.a*Math.cos(m.t*G);m.py=m.a*Math.sin(m.t*G);m.vx=m.vy=0}
+  const dx=m.px-zx,dy=m.py-zy;if(!m.neu&&Math.hypot(dx,dy)<.02&&Math.hypot(m.vx,m.vy)<.2)continue;
+  if(ruhig.matches||Math.hypot(dx,dy)<.02&&Math.hypot(m.vx,m.vy)<.2){m.px=zx;m.py=zy;m.vx=m.vy=0}
+  else{const k=Math.exp(-FED*dt),cx=m.vx+FED*dx,cy=m.vy+FED*dy;m.px=zx+(dx+cx*dt)*k;m.py=zy+(dy+cy*dt)*k;m.vx=(m.vx-FED*cx*dt)*k;m.vy=(m.vy-FED*cy*dt)*k;w=true}
+  m.a=Math.hypot(m.px,m.py);m.t=Math.atan2(m.py,m.px)/G;malen(m,m.S);m.neu=false}
+ letzt=w?jetzt:0;if(w)los()}
 function zeigen(x,y,finger){for(const m of M){if(!m.sicht)continue;const r=m.el.getBoundingClientRect(),R=r.width/2,dx=x-r.left-R,dy=-(y-r.top-R),e=Math.hypot(dx,dy)/R;
-  if(finger&&e>1.5)continue;m.hand=true;
+  if(finger&&e>1.5)continue;const f=m.el.closest('section').getBoundingClientRect();if(!finger&&(y<f.top||y>f.bottom)){m.hand=false;m.za=m.r[0];m.zt=m.r[1];continue}m.hand=true;
   /* auf dem Mond voll, weiter weg wandert der Schatten; nie dunkler als noetig */
   m.za=Math.min(Math.max(m.r[0],62),Math.max(0,e-(finger?.35:.85))*(finger?95:46));m.zt=Math.atan2(dy,dx)/G}los()}
 let mx=null,my=0;
@@ -4653,6 +4710,7 @@ const heim=()=>{mx=null;for(const m of M){m.hand=false;m.za=m.r[0];m.zt=m.r[1]}l
 document.documentElement.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')heim()});
 const tf=e=>{const t=e.touches[0];t&&zeigen(t.clientX,t.clientY,true)};
 addEventListener('touchstart',tf,{passive:true});addEventListener('touchmove',tf,{passive:true});
+const los2=()=>{for(const m of M)if(m.hand){m.hand=false;m.za=m.r[0];m.zt=m.r[1]}blatt();los()};addEventListener('touchend',los2,{passive:true});addEventListener('touchcancel',los2,{passive:true});
 /* Telefon: beim Blaettern dreht das Licht leicht mit */
 const ohneMaus=matchMedia('(hover:none)');
 function blatt(){if(mx!==null){zeigen(mx,my,false);return}if(!ohneMaus.matches)return;
@@ -4671,9 +4729,10 @@ const W={'Hauptmenü':'Main menu','Sprache':'Language','Menü':'Menu','Schliesse
 'Champagner':'Champagne','Pfirsich-Nude':'Peach nude','Karamell':'Caramel','Rosa':'Pink','Babyrosa':'Baby pink','Puderrosa':'Powder pink','Altrosa':'Dusty pink','Pink':'Hot pink','Rot':'Red','Kirschrot':'Cherry red','Tomatenrot':'Tomato red','Koralle':'Coral','Ziegelrot':'Brick red','Bordeaux':'Burgundy','Weinrot':'Wine red','Beere':'Berry','Pflaume':'Plum','Mokka':'Mocha','Schokolade':'Chocolate','Flieder':'Lilac','Lavendel':'Lavender','Babyblau':'Baby blue','Himmelblau':'Sky blue','Jeansblau':'Denim blue','Salbei':'Sage','Pistazie':'Pistachio','Smaragd':'Emerald','Weiss':'White','Schwarz':'Black','Grau':'Grey','Anthrazit':'Anthracite','Gelb':'Yellow','Neon-Pink':'Neon pink','Neon-Grün':'Neon green','Basis Nude':'Nude base','Basis Milky':'Milky base','Basis Rosa':'Pink base','Spitze Weiss':'White tip','Spitze Rot':'Red tip','Spitze Schwarz':'Black tip'};
 const eng=v=>W[v]||(/^Hautton \d von 5$/.test(v)?v.replace('Hautton','Skin tone').replace('von','of'):/^Ihr Set: /.test(v)?'Your set: '+(window.__ken?window.__ken(v.slice(9)):v.slice(9)):null);
 const eins=(e,a)=>{const v=e.getAttribute(a);if(!v)return;const m=alt.get(e)||{};
- if(H.lang==='en'){if(m[a]&&m[a][1]===v)return;const n=eng(v);if(n&&n!==v){m[a]=[v,n];alt.set(e,m);e.setAttribute(a,n)}}
+ if(H.lang==='en'){if(m[a]&&m[a][1]===v)return;const n=eng(v);if(n&&n!==v){m[a]=[v,n];alt.set(e,m);if(a==='aria-label')e.__deL=v;e.setAttribute(a,n)}}
  else if(m[a]){const o=m[a];delete m[a];if(o[1]===v)e.setAttribute(a,/^Ihr Set: /.test(o[0])?'Ihr Set: '+document.getElementById('stageCap').textContent:o[0])}};
-const alle=()=>{document.title=H.lang==='en'?'MOON Nails & Beauty · Nail salon in Zurich':T;document.querySelectorAll('[alt],[aria-label],[title],[aria-valuetext]').forEach(e=>A.forEach(a=>eins(e,a)))};
+const R=[...document.querySelectorAll('.recht-d [data-e]')].map(e=>[e,e.innerHTML]);
+const alle=()=>{R.forEach(([e,d])=>{e.innerHTML=H.lang==='en'?e.dataset.e:d});document.querySelectorAll('.recht-d').forEach(d=>{d.lang=H.lang});document.title=H.lang==='en'?'MOON Nails & Beauty · Nail salon in Zurich':T;document.querySelectorAll('[alt],[aria-label],[title],[aria-valuetext]').forEach(e=>A.forEach(a=>eins(e,a)))};
 new MutationObserver(alle).observe(H,{attributes:true,attributeFilter:['lang']});
 new MutationObserver(l=>{if(H.lang==='en')l.forEach(m=>eins(m.target,m.attributeName))}).observe(document.body,{subtree:true,attributes:true,attributeFilter:A});alle()})();
 </script>
