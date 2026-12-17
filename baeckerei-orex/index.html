@@ -957,6 +957,7 @@ footer{padding-bottom:60px!important}
 }
 @media (max-width:374px){.adr{font-size:12.5px!important}}
 </style>
+<style id="pruef-17-12">@media (max-height:500px){.lb img{max-height:calc(100vh - 92px)}.lb .cap{bottom:12px}}</style>
 </head>
 <body>
 <header class="top">
@@ -1012,7 +1013,7 @@ footer{padding-bottom:60px!important}
   <div class="wrap">
     <div class="sh fade">
       <h2>Unsere Theke.<br><em>Von salzig bis&nbsp;süß.</em></h2>
-      <div class="shr"><p>Ein <span class="tp">Tipp</span><span class="pc">Klick</span> aufs Bild macht es groß, mit dem&nbsp;<b>+</b>&nbsp;kommt das Produkt in die&nbsp;Tüte.</p><label class="such"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="such" type="search" placeholder="Suche: Burek, Semmel …" aria-label="In der Theke suchen"></label></div>
+      <div class="shr"><p><span class="tp">Antippen macht das Bild</span><span class="pc">Ein Klick aufs Bild macht es</span> groß, mit dem&nbsp;<b>+</b>&nbsp;kommt das Produkt in die&nbsp;Tüte.</p><label class="such"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="such" type="search" placeholder="Suche: Burek, Semmel …" aria-label="In der Theke suchen"></label></div>
     </div>
     <div class="shopbar fade">
       <div class="kats" id="kats"></div>
@@ -1083,7 +1084,7 @@ footer{padding-bottom:60px!important}
 <section class="sec cat" id="torten">
   <div class="wrap">
     <div class="catgrid">
-      <div class="catbild fade" data-zoom="img/torten.webp" data-cap="Torten aus unserer Konditorei"><img decoding="async" src="img/torten.webp" alt="Verzierte Torten aus der Konditorei Orex" loading="lazy"><span class="lab">Aus der Konditorei</span></div>
+      <div class="catbild fade" data-zoom="img/torten_v2.webp" data-cap="Torten aus unserer Konditorei"><img decoding="async" src="img/torten_v2.webp" alt="Verzierte Torten aus der Konditorei Orex" loading="lazy"><span class="lab">Aus der Konditorei</span></div>
       <div class="planer fade">
         <h2 class="cath">Torten für Ihr Fest. <em>Und alles, was dazugehört.</em></h2>
         <p class="catp">Torten, Baklava, Trileçe und Burek für Geburtstag, Familie und Firma. Hier stellen Sie Ihre Anfrage zusammen, den Rest besprechen wir&nbsp;gemeinsam.</p>
@@ -1209,13 +1210,14 @@ const minusSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 let korb={};try{korb=JSON.parse(localStorage.getItem('orexTuete')||'{}')}catch(e){}
 const byId=id=>P.find(p=>p[0]===id);
 Object.keys(korb).forEach(k=>{if(!byId(k))delete korb[k]});
-const knopf=(id,lab)=>`<span class="stp" data-stp="${id}"><button class="minus" data-m="${id}" aria-label="${lab} weniger">${minusSvg}</button><b class="q"></b><button class="plus" data-add="${id}" aria-label="${lab} in die Tüte">${plusSvg}</button></span>`;
+const voll=p=>/^burek-schnecke/.test(p[0])?p[1]+' '+p[2]:p[1];
+const knopf=(id,lab)=>`<span class="stp" data-stp="${id}"><button class="minus" data-m="${id}" aria-label="${lab}: ein Stück weniger">${minusSvg}</button><b class="q"></b><button class="plus" data-add="${id}" aria-label="${lab} in die Tüte">${plusSvg}</button></span>`;
 function stp(){$$('[data-stp]').forEach(s=>{const q=korb[s.dataset.stp]||0;s.classList.toggle('hat',q>0);s.querySelector('.q').textContent=q||''})}
 
 /* Öffnungszeiten: täglich 6 bis 22 Uhr */
 const AUF=360,ZU=1320,TN=['So','Mo','Di','Mi','Do','Fr','Sa'],TL=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
 const jetzt=()=>{const n=new Date();return{d:n.getDay(),m:n.getHours()*60+n.getMinutes()}};
-const fest=()=>{const n=new Date();return ['12-24','12-25','12-26','12-31','1-1'].includes((n.getMonth()+1)+'-'+n.getDate())};
+const fest=(i=0)=>{const n=new Date();n.setDate(n.getDate()+i);return ['12-24','12-25','12-26','12-31','1-1'].includes((n.getMonth()+1)+'-'+n.getDate())};
 const tagNr=()=>{const n=new Date();return Math.round(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5)};
 let today=jetzt().d,wahl=today,tag0=tagNr();
 function rest(m){const h=Math.floor(m/60),r=m%60;return(h?h+' Std. ':'')+(r||!h?r+' Min.':'')}
@@ -1225,20 +1227,21 @@ $('#woche').onclick=e=>{const b=e.target.closest('.tag');if(b){wahl=+b.dataset.d
 function zeit(){const s=status();const tn=tagNr();if(tn!==tag0){if(wahl===today)wahl=jetzt().d;today=jetzt().d;abhol=Math.max(0,abhol-(tn-tag0));tag0=tn;woche();render()}
   $('[data-heute]').innerHTML=`<span class="dot ${s.open?'':'zu'}"></span><b>${s.k}</b> ${s.t}`;
   $$('.tag').forEach(t=>t.classList.toggle('sel',+t.dataset.d===wahl));
-  $('#zeiten2').innerHTML=`<div class="ort"><div class="o">${TL[wahl]}</div><div class="h">6.00–22.00 Uhr</div></div><div class="ort"><div class="o">Gerade jetzt</div><div class="h">${s.fest?'Festtage':s.open?'Geöffnet':'Geschlossen'}</div></div>`;
+  $('#zeiten2').innerHTML=`<div class="ort"><div class="o">${TL[wahl]}</div><div class="h">${fest((wahl-today+7)%7)?'eventuell anders':'6.00–22.00 Uhr'}</div></div><div class="ort"><div class="o">Gerade jetzt</div><div class="h">${s.fest?'Festtage':s.open?'Geöffnet':'Geschlossen'}</div></div>`;
   $('#bthint').innerHTML=`<span><i></i>${s.r}</span><span>An Feiertagen können die Zeiten&nbsp;abweichen.</span>`;
   $('#rest').textContent=s.r;
   $('#kstat').textContent=s.fest?'Zeiten können abweichen':s.open?'Jetzt geöffnet':'Täglich ab 6 Uhr';
-  $('#kstd').innerHTML=[1,2,3,4,5,6,0].map(d=>`<li class="${d===today?'jetzt':''}"><span>${TL[d]}</span><span>6.00–22.00 Uhr</span></li>`).join('')}
-zeit();setInterval(()=>{zeit();if(abhol<1&&jetzt().m>=ZU-30)render()},30000);
+  $('#kstd').innerHTML=[1,2,3,4,5,6,0].map(d=>`<li class="${d===today?'jetzt':''}"><span>${TL[d]}</span><span>${s.fest&&d===today?'eventuell anders':'6.00–22.00 Uhr'}</span></li>`).join('')}
+zeit();setInterval(()=>{zeit();if(abhol<1&&jetzt().m>=schluss())render()},30000);
 
 /* Tüte */
 let abhol=jetzt().m<ZU-30?0:1;
 const tagName=i=>{const d=new Date();d.setDate(d.getDate()+i);return(i===0?'heute':i===1?'morgen':TN[d.getDay()])+', '+d.getDate()+'.'+(d.getMonth()+1)+'.'};
 function save(){try{localStorage.setItem('orexTuete',JSON.stringify(korb))}catch(e){}}
+const datum=i=>{const d=new Date();d.setDate(d.getDate()+i);return(d.getMonth()+1)+'-'+d.getDate()},offen=i=>!['12-25','1-1'].includes(datum(i)),schluss=()=>(['12-24','12-31'].includes(datum(0))?1140:ZU)-30;
 function render(){const ids=Object.keys(korb).filter(k=>korb[k]>0);let n=0;
-  const t0=jetzt().m<ZU-30?0:1;if(abhol<t0)abhol=t0;
-  $('#liste').innerHTML=ids.length?ids.map(k=>{const p=byId(k),q=korb[k];n+=q;return `<div class="pos"><img decoding="sync" src="img/p/${k}.webp" alt=""><div><div class="nm">${p[1]}</div><div class="ep">${p[2]}</div></div><div class="menge"><button data-m="${k}" aria-label="weniger">−</button><b>${q}</b><button data-pl="${k}" aria-label="mehr">+</button></div></div>`}).join('')+`<div class="tagwahl"><div class="q">Wann holen Sie ab?</div><div class="chips">${[0,1,2,3].map(i=>i+t0).map(i=>`<button class="chip${i===abhol?' sel':''}" data-ab="${i}">${tagName(i)}</button>`).join('')}</div></div>`:'<div class="leerpaket"><img decoding="async" src="img/regal.webp" alt="Brotregal bei Orex"><b>Noch nichts in der Tüte</b>Mit dem + kommt ein Produkt in die&nbsp;Tüte.</div>';
+  const tage=[0,1,2,3,4,5,6].filter(i=>(i||jetzt().m<schluss())&&offen(i)).slice(0,4);if(!tage.includes(abhol))abhol=tage.find(i=>i>=abhol)??tage[0];
+  $('#liste').innerHTML=ids.length?ids.map(k=>{const p=byId(k),q=korb[k];n+=q;return `<div class="pos"><img decoding="sync" src="img/p/${k}.webp" alt=""><div><div class="nm">${p[1]}</div><div class="ep">${p[2]}</div></div><div class="menge"><button data-m="${k}" aria-label="weniger">−</button><b>${q}</b><button data-pl="${k}" aria-label="mehr">+</button></div></div>`}).join('')+`<div class="tagwahl"><div class="q">Wann holen Sie ab?</div><div class="chips">${tage.map(i=>`<button class="chip${i===abhol?' sel':''}" data-ab="${i}">${tagName(i)}</button>`).join('')}</div></div>`:'<div class="leerpaket"><img decoding="async" src="img/regal.webp" alt="Brotregal bei Orex"><b>Noch nichts in der Tüte</b>Mit dem + kommt ein Produkt in die&nbsp;Tüte.</div>';
   $$('[data-cnt]').forEach(c=>c.textContent=n);
   $('[data-anz]').textContent=n?n+' Stück':'ist noch leer';$('[data-tagtxt]').textContent=n?tagName(abhol):'noch offen';
   $('#kasse').disabled=!n;$('#kasse').style.opacity=n?'':'.5';$('#demo').textContent='';
@@ -1276,8 +1279,8 @@ $('#kats').onclick=e=>{const b=e.target.closest('.kat');if(!b)return;kat=b.datas
 $('#such').oninput=e=>{q=e.target.value.trim().toLowerCase();kats();shop()};of.onchange=()=>{kats();shop()};
 const norm=s=>s.toLowerCase().replace(/ß/g,'ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/([aou])e/g,'$1').replace(/[-\s]+/g,' ').trim();
 const AUCH=p=>(/burek/.test(p[0])?' börek':'')+(/Sesamring/.test(p[1])?' simit':'')+({baklava:' baklawa',semmel:' semmeln brötchen','kaese-hotdog':' hot dog'}[p[0]]||'');
-function shop(){const nq=norm(q),list=q?pool().filter(p=>{const s=norm(p[1]+' '+p[2]+AUCH(p));return s.includes(nq)||nq.length>5&&s.includes(nq.replace(/(en|n|s)$/,''))}):pool().filter(p=>kat==='alle'||p[3]===kat);const r=$('#regal');
-  r.innerHTML=list.length?list.map(p=>`<article class="karte"><div class="bild" data-zoom="img/pl/${p[0]}.webp" data-cap="${p[1]}"><img decoding="async" src="img/p/${p[0]}.webp" alt="${p[1]}" loading="lazy">${p[4]?'<span class="badge">mit Fleisch</span>':''}${knopf(p[0],p[1])}</div><div class="unt"><div class="nm">${p[1]}</div><div class="nt">${p[2]}</div></div></article>`).join(''):'<div class="leer">Dazu haben wir nichts gefunden. Vielleicht „Burek“, „Semmel“ oder „Torte“?</div>';
+function shop(){const nq=norm(q),list=q?pool().filter(p=>{const s=norm(p[1]+' '+p[2]+AUCH(p));return s.includes(nq)||nq.length>4&&s.includes(nq.replace(/(en|n|s|e)$/,''))}):pool().filter(p=>kat==='alle'||p[3]===kat);const r=$('#regal');if(q&&nq.length<4){const w=list.filter(p=>(' '+norm(p[1]+' '+p[2]+AUCH(p))).includes(' '+nq)||norm(p[1]).endsWith(nq));if(w.length)list.splice(0,list.length,...w)}
+  r.innerHTML=list.length?list.map(p=>`<article class="karte"><div class="bild" data-zoom="img/pl/${p[0]}.webp" data-cap="${voll(p)}"><img decoding="async" src="img/p/${p[0]}.webp" alt="${voll(p)}" loading="lazy">${p[4]?'<span class="badge">mit Fleisch</span>':''}${knopf(p[0],voll(p))}</div><div class="unt"><div class="nm">${p[1]}</div><div class="nt">${p[2]}</div></div></article>`).join(''):'<div class="leer">Dazu haben wir nichts gefunden. Vielleicht „Burek“, „Semmel“ oder „Torte“?</div>';
   tippbar();r.classList.toggle('eine',list.length<9);r.scrollLeft=0;upd('regal');stp()}
 
 /* Bänder: Pfeile blättern um 1 Karte, Punkte zeigen die Stelle */
@@ -1301,10 +1304,18 @@ $('#anlasschips').innerHTML=ANL.map((a,i)=>`<button class="chip${i===anl?' sel':
 $('#artchips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const a=b.dataset.a;art.has(a)&&art.size>1?art.delete(a):art.add(a);b.classList.toggle('sel',art.has(a));cv()};
 $('#anlasschips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;anl=+b.dataset.n;$$('#anlasschips .chip').forEach(c=>c.classList.toggle('sel',c===b));cv()};
 $('#gaeste').oninput=e=>{gst=+e.target.value;$('#gzahl').textContent=gst;cv()};
+(()=>{const g=$('#gaeste');let f=null;const alt=()=>{if(f&&+g.value!==f.v){g.value=f.v;g.oninput({target:g})}};
+  g.style.touchAction='pan-y';
+  g.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')f={v:gst,s:scrollY}},true);
+  g.addEventListener('touchstart',e=>{const t=e.touches[0];f={v:f?f.v:gst,s:scrollY,x:t.clientX,y:t.clientY}},{passive:true,capture:true});
+  g.addEventListener('touchmove',e=>{if(!f||f.quer)return;const t=e.touches[0],dx=Math.abs(t.clientX-f.x),dy=Math.abs(t.clientY-f.y);if(dx>6&&dx>=dy)f.quer=1;else if(dy>6)f.auf=1;if(f.auf)alt()},{passive:true});
+  g.addEventListener('pointercancel',()=>{if(f&&!f.quer){f.auf=1;alt()}});
+  const aus=()=>{if(!f)return;if(f.auf||Math.abs(scrollY-f.s)>4&&!f.quer)alt();const h=f;setTimeout(()=>{if(f===h){if(h.auf)alt();f=null}},60)};
+  g.addEventListener('touchend',aus);g.addEventListener('touchcancel',aus)})();
 const sw=$('#frueh');const tog=()=>{fr=!fr;sw.classList.toggle('on',fr);sw.setAttribute('aria-checked',fr);cv()};sw.onclick=tog;sw.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();tog()}};
 function cv(){const L=ARTEN.filter(a=>art.has(a)),s=L.length>1?L.slice(0,-1).join(', ')+' und '+L[L.length-1]:L[0],[a,zu]=ANL[anl];
   $('#vorschau').innerHTML=`<b>${s}</b> ${zu} <b>${a}</b> für <b>${gst}&nbsp;Gäste</b>${fr?', Abholung am <b>Vormittag</b>':''}`;
-  const body=`Guten Tag, liebes Orex-Team,\n\nWir planen: ${s}\nAnlass: ${a}\nGäste: ca. ${gst}\nAbholung: ${fr?'am Vormittag':'nach Absprache'}\nDatum: \nTelefon: \n\nFreundliche Grüße`;
+  const body=`Guten Tag, liebes Orex-Team,\n\nwir planen: ${s}\nAnlass: ${a}\nGäste: ca. ${gst}\nAbholung: ${fr?'am Vormittag':'nach Absprache'}\nDatum: \nTelefon: \n\nFreundliche Grüße`;
   $('#mailcat').href='mailto:orexbalkanbrot@gmail.com?subject='+encodeURIComponent('Anfrage: '+a)+'&body='+encodeURIComponent(body)}
 cv();
 
@@ -1336,7 +1347,7 @@ kopf.addEventListener('focusin',()=>kopf.classList.remove('fort'));
 (()=>{const h=$('#heroA');const f=()=>{const a=parseFloat(getComputedStyle(h,'::after').height)||0;h.style.setProperty('--ky',(-(h.getBoundingClientRect().top+scrollY+h.offsetHeight+1-a))+'px')};f();addEventListener('resize',f);addEventListener('load',f);if(document.fonts)document.fonts.ready.then(f)})();
 
 /* Rad und Touchpad: Bänder blättern nur waagrecht, senkrecht scrollt immer die Seite */
-BAND.forEach(id=>{const el=document.getElementById(id);el.addEventListener('wheel',e=>{if(e.ctrlKey)return;const dx=e.deltaX,dy=e.deltaY,k=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1,voll=el.scrollWidth-el.clientWidth>2;if(voll&&Math.abs(dx)>=Math.abs(dy))return;if(!dy){if(!voll)e.preventDefault();return}e.preventDefault();window.scrollBy({top:dy*k,left:0,behavior:'instant'})},{passive:false})});
+BAND.forEach(id=>{const el=document.getElementById(id);el.addEventListener('wheel',e=>{if(e.ctrlKey||!e.cancelable)return;const dx=e.deltaX,dy=e.deltaY,k=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1,voll=el.scrollWidth-el.clientWidth>2;if(voll&&Math.abs(dx)>=Math.abs(dy))return;if(!dy){if(!voll)e.preventDefault();return}e.preventDefault();window.scrollBy({top:dy*k,left:0,behavior:'instant'})},{passive:false})});
 
 </script>
 <style id="jr-quer-css">/* 14.12: Telefon quer und kleines Tablet, nichts überlappt */
@@ -1379,7 +1390,7 @@ Promise.all([lade('img/tisch.webp'),lade('img/mehl.webp')]).then(([W,M])=>{
     const se=[...document.querySelectorAll('main>section')].slice(2);
     luecken=[];for(let i=1;i<se.length;i++){luecken.push(se[i].getBoundingClientRect().top+sy-T0)}
   }
-  const frei=(x,y)=>{let d=1e9;for(const r of schutz){const dy=y<r[1]?r[1]-y:y>r[3]?y-r[3]:0;if(dy>=d)continue;const dx=x<r[0]?r[0]-x:x>r[2]?x-r[2]:0,e=Math.hypot(dx,dy);if(e<d)d=e}return mob?st(2,26,d):st(6,50,d)};
+  const frei=(x,y)=>{let d=mob?26:50;for(const r of schutz){const dy=y<r[1]?r[1]-y:y>r[3]?y-r[3]:0;if(dy>=d)continue;const dx=x<r[0]?r[0]-x:x>r[2]?x-r[2]:0;if(dx>=d)continue;const e=Math.sqrt(dx*dx+dy*dy);if(e<d)d=e}return mob?st(2,26,d):st(6,50,d)};
 
   /* ruhige Grundlage: in der Mitte dick Mehl, am Rand und zwischen den Blöcken schaut das Holz durch */
   function grundlage(x,y){
@@ -1389,6 +1400,11 @@ Promise.all([lade('img/tisch.webp'),lade('img/mehl.webp')]).then(([W,M])=>{
     else e=st(17,1,a+n*4)*1.25;
     return e;
   }
+  function raster(t,E,F,b){const G=t.G,gw=t.gw,Y=t.y0/s+b*G;for(let a=0;a<gw;a++){const X=a*G,f=frei(X,Y);F[b*gw+a]=f;E[b*gw+a]=grundlage(X,Y)*f}}
+  function zeilen(t,von,bis){const{w,G,gw,E,B}=t;for(let y=von;y<bis;y++){const v=y/s/G,b=v|0,fy=v-b,Y=(y+t.y0)/s;
+      for(let x=0;x<w;x++){const u=x/s/G,a=u|0,fx=u-a,k=b*gw+a;
+        const e=(E[k]*(1-fx)+E[k+1]*fx)*(1-fy)+(E[k+gw]*(1-fx)+E[k+gw+1]*fx)*fy;
+        const X=x/s;B[y*w+x]=1-e+(mehl(X*1.6,Y*1.6,1)-128)*.0011}}}
   function* kachel(i){
     const w=Math.round(BW*s),y0=i*TH,h=Math.round(Math.min(TH,BH-y0)*s);if(h<2)return null;
     const c=document.createElement('canvas');c.width=w;c.height=h;c.style.top=y0+'px';c.style.width=BW+'px';c.style.height=h/s+'px';
@@ -1396,16 +1412,16 @@ Promise.all([lade('img/tisch.webp'),lade('img/mehl.webp')]).then(([W,M])=>{
     t.C=new Uint8Array(w*t.H);t.R=new Uint8Array(w*t.H);t.B=new Float32Array(w*t.H);
     /* Grobraster, dazwischen gemittelt */
     const G=mob?4:6,gw=Math.ceil(BW/G)+2,gh=Math.ceil(t.H/s/G)+2,E=new Float32Array(gw*gh),F=t.F=new Float32Array(gw*gh);t.G=G;t.gw=gw;
-    for(let b=0;b<gh;b++)for(let a=0;a<gw;a++){const X=a*G,Y=t.y0/s+b*G,f=frei(X,Y);F[b*gw+a]=f;E[b*gw+a]=grundlage(X,Y)*f}
+    for(let b=0;b<gh;b++){if(b%6===5)yield;raster(t,E,F,b)}
     t.E=E;
-    for(let y=0;y<t.H;y++){if(y&&y%24===0)yield;const v=y/s/G,b=v|0,fy=v-b,Y=(y+t.y0)/s;
-      for(let x=0;x<w;x++){const u=x/s/G,a=u|0,fx=u-a,k=b*gw+a;
-        const e=(E[k]*(1-fx)+E[k+1]*fx)*(1-fy)+(E[k+gw]*(1-fx)+E[k+gw+1]*fx)*fy;
-        const X=x/s;t.B[y*w+x]=1-e+(mehl(X*1.6,Y*1.6,1)-128)*.0011}}
+    for(let y=0;y<t.H;y+=12){if(y)yield;zeilen(t,y,Math.min(t.H,y+12))}
     for(let y=0;y<h;y+=16){yield;malen(t,0,y,w,y+16)}box.appendChild(c);return t}
-  let bau=null,takt=0;
-  const fertig=i=>{const g=bau&&bau.i===i?bau.g:kachel(i);if(bau&&bau.i===i)bau=null;let r;do r=g.next();while(!r.done);tiles[i]=r.value;if(r.value)spur(i)};
-  const schritt=()=>{takt=0;if(!bau){sorge();return}const i=bau.i,e=performance.now()+5;let r;do r=bau.g.next();while(!r.done&&performance.now()<e);if(r.done){bau=null;tiles[i]=r.value;if(r.value)spur(i);sorge()}else takt=requestAnimationFrame(schritt)};
+  let bau=null,takt=0,roll=-1e4;
+  let halb={};
+  const fertig=(i,bis)=>{const g=halb[i]||(halb[i]=kachel(i));let r;do r=g.next();while(!r.done&&performance.now()<bis);if(!r.done)return false;delete halb[i];if(bau&&bau.i===i)bau=null;tiles[i]=r.value;if(r.value)spur(i);return true};
+  const schritt=()=>{takt=0;if(!bau){sorge();return}const i=bau.i,y=scrollY-T0,da=i*TH<y+innerHeight&&(i+1)*TH>y;if(fertig(i,performance.now()+(da?24:performance.now()-roll<250?4:9)))sorge();else weiter()};
+  const bote=new MessageChannel;bote.port1.onmessage=()=>schritt();
+  const weiter=()=>{if(performance.now()-roll<250)takt=requestAnimationFrame(schritt);else{takt=1;bote.port2.postMessage(0)}};
 
   function malen(t,x0,y0,x1,y1){
     x0=Math.max(0,x0|0);y0=Math.max(0,y0|0);x1=Math.min(t.w,Math.ceil(x1));y1=Math.min(t.h,Math.ceil(y1));const bw=x1-x0,bh=y1-y0;if(bw<1||bh<1)return;
@@ -1436,11 +1452,11 @@ Promise.all([lade('img/tisch.webp'),lade('img/mehl.webp')]).then(([W,M])=>{
       const x0=Math.max(0,X0*s|0),x1=Math.min(t.w-1,X1*s|0),y0=Math.max(0,(Y0*s|0)-t.y0),y1=Math.min(t.H-1,(Y1*s|0)-t.y0);
       for(let y=y0;y<=y1;y++){const py=(y+t.y0)/s;for(let x=x0;x<=x1;x++){const px=x/s;
         let q=((px-ax)*(bx-ax)+(py-ay)*(by-ay))/L2;q=q<0?0:q>1?1:q;
-        const d=Math.hypot(px-ax-q*(bx-ax),py-ay-q*(by-ay))/br;if(d>2.3)continue;
+        const ux=px-ax-q*(bx-ax),uy=py-ay-q*(by-ay),d=Math.sqrt(ux*ux+uy*uy)/br;if(d>2.3)continue;
         const gu=px/t.G,gv=y/s/t.G,ga=gu|0,gb=gv|0,gx=gu-ga,gy=gv-gb,g=gb*t.gw+ga,F=t.F,f=((F[g]*(1-gx)+F[g+1]*gx)*(1-gy)+(F[g+t.gw]*(1-gx)+F[g+t.gw+1]*gx)*gy)*kraft;if(f<=.01)continue;const k=y*t.w+x;
         if(d<1.15){const c=255*f*(1-st(.72,1.15,d+(mehl(px*2,py*2,1)-128)*.0022));if(c>t.C[k])t.C[k]=c}
         if(d>.8){const r=235*f*st(.8,1.2,d)*(1-st(1.3,2.3,d));if(r>t.R[k])t.R[k]=r}}}
-      t.zeit=performance.now();t.an=true;const D=hit.get(t);if(D){D[0]=Math.min(D[0],x0);D[1]=Math.min(D[1],y0-1);D[2]=Math.max(D[2],x1+4);D[3]=Math.max(D[3],y1+4)}else hit.set(t,[x0-1,y0-2,x1+5,y1+5])}}
+      t.zeit=performance.now();t.an=true;t.o=Math.min(t.o??1e9,Math.max(0,y0-2));t.u=Math.max(t.u||0,Math.min(t.H,y1+6));const D=hit.get(t);if(D){D[0]=Math.min(D[0],x0);D[1]=Math.min(D[1],y0-1);D[2]=Math.max(D[2],x1+4);D[3]=Math.max(D[3],y1+4)}else hit.set(t,[x0-1,y0-2,x1+5,y1+5])}}
   const zeigen=h=>h.forEach((d,t)=>malen(t,...d));
   /* Hand: vier Finger nebeneinander */
   const FI=()=>mob?[[-19,5.5],[-6.5,6.5],[6.5,6.5],[19,5]]:[[-31,8],[-10.5,9.5],[10.5,9.5],[31,7.5]];
@@ -1463,18 +1479,16 @@ function tupfen(x,y){const h=new Map;rille(x-1,y-4,x+1,y+4,12,1,h);zeigen(h)}
 
   function sorge(){
     const y=scrollY-T0,a=Math.max(0,Math.floor((y-900)/TH)),b=Math.min(Math.floor((BH-3)/TH),Math.floor((y+innerHeight+1300)/TH));
-    for(let i=0;i<tiles.length;i++)if(tiles[i]&&(i<a-2||i>b+2)){tiles[i].c.remove();tiles[i].c.width=0;tiles[i]=null}
     /* Sichtbares sofort, der Rest einzeln */
     const sicht=i=>i*TH<y+innerHeight+80&&(i+1)*TH>y-80;
-    for(let i=a;i<=b;i++)if(!tiles[i]&&sicht(i))fertig(i);
-    if(bau&&(bau.i<a||bau.i>b))bau=null;
-    if(!bau){const m=(y+innerHeight/2)/TH-.5;let n=-1;for(let i=a;i<=b;i++)if(!tiles[i]&&(n<0||Math.abs(i-m)<Math.abs(n-m)))n=i;if(n>=0)bau={i:n,g:kachel(n)}}
-    if(bau&&!takt)takt=requestAnimationFrame(schritt)}
+    const bis=performance.now()+40;for(let i=a;i<=b;i++)if(!tiles[i]&&sicht(i)&&!fertig(i,bis))break;
+    {const m=(y+innerHeight/2)/TH-.5;let n=-1;for(let i=0;i*TH<BH-2;i++)if(!tiles[i]&&(n<0||Math.abs(i-m)<Math.abs(n-m)))n=i;bau=n>=0?{i:n}:null}
+    if(bau&&!takt)weiter()}
   /* feste Abdrücke gehören zur Kachel, damit sie nach dem Zurückblättern wieder da sind */
   function spur(i){spuren.forEach(p=>{const u=Math.abs(p[4])+70,o=Math.min(p[1],p[3])-u,v=Math.max(p[1],p[3])+u;if(v>i*TH&&o<(i+1)*TH){const al=tiles;tiles=al.map((t,k)=>k===i?t:null);const h=zug(p);tiles=al;zeigen(h);al[i].an=false}})}
 
   function bauen(){messen();const n=[BW,Math.round(T0),BH,luecken.map(Math.round),schutz.length].join();if(n===sig)return;sig=n;
-    box.style.top=T0+'px';box.style.height=BH+'px';tiles.forEach(t=>t&&t.c.remove());tiles=[];bau=null;hand=null;
+    box.style.top=T0+'px';box.style.height=BH+'px';tiles.forEach(t=>t&&t.c.remove());tiles=[];bau=null;halb={};hand=null;
     const L=luecken,W=BW,r=rand;
     /* von x, y nach x, y, Bogen */
     spuren=mob?[[W+30,L[0]-40,W*.34,L[0]+4,-10],[-30,L[2]-22,W*.74,L[2]+2,10],[W+30,L[4]+8,W*.3,L[4],-8]]:
@@ -1488,7 +1502,7 @@ function tupfen(x,y){const h=new Map;rille(x-1,y-4,x+1,y+4,12,1,h);zeigen(h)}
   const ueber=e=>e.target.closest&&e.target.closest('dialog,.paket,.schleier,.lb,.mmenu');
   let letzte=0;
   addEventListener('pointermove',e=>{if(e.pointerType==='touch'||ueber(e))return;const n=performance.now();merke(e.pageX,e.pageY,n-letzte>400);letzte=n},{passive:true});
-  addEventListener('scroll',()=>{letzte=0;sorge()},{passive:true});
+  addEventListener('scroll',()=>{letzte=0;roll=performance.now();sorge()},{passive:true});
   /* Finger: tippen = Abdruck, seitlich ziehen = Spur; senkrecht blättert die Seite wie immer */
   let f0=null;
   addEventListener('touchstart',e=>{if(e.touches.length>1||ueber(e)){f0=null;return}const t=e.touches[0];f0={x:t.clientX,y:t.clientY,s:scrollY,z:0,t:e.target}},{passive:true});
@@ -1500,9 +1514,9 @@ function tupfen(x,y){const h=new Map;rille(x-1,y-4,x+1,y+4,12,1,h);zeigen(h)}
 
   /* 14 Sekunden nach der letzten Berührung staubt frisches Mehl darüber, einmal, dann ist Ruhe */
   setInterval(()=>{const n=performance.now();tiles.forEach((t,i)=>{if(!t||!t.an||n-t.zeit<HEIL)return;t.an=false;
-    const ende=()=>{t.C.fill(0);t.R.fill(0);malen(t,0,0,t.w,t.h);if(tiles[i]===t)spur(i)};
+    const o=t.o,u=t.u,A=o*t.w,Z=u*t.w;const ende=()=>{t.C.fill(0);t.R.fill(0);t.o=t.u=undefined;malen(t,0,o,t.w,u);if(tiles[i]===t)spur(i)};
     if(ruhig){ende();return}
-    let k=0;const st0=t.zeit,C=t.C.slice(),R=t.R.slice();const geh=()=>{if(tiles[i]!==t||t.zeit!==st0)return;k++;if(k>9){ende();return}const q=1-k/10;for(let j=0;j<C.length;j++){t.C[j]=C[j]*q;t.R[j]=R[j]*q}malen(t,0,0,t.w,t.h);setTimeout(geh,70)};geh()})},1500);
+    let k=0;const st0=t.zeit,C=t.C.slice(),R=t.R.slice();const geh=()=>{if(tiles[i]!==t||t.zeit!==st0)return;k++;if(k>9){ende();return}const q=1-k/10;for(let j=A;j<Z;j++){t.C[j]=C[j]*q;t.R[j]=R[j]*q}malen(t,0,o,t.w,u);setTimeout(geh,70)};geh()})},1500);
 
   let tm;const neu=()=>{clearTimeout(tm);tm=setTimeout(bauen,60)};
   new ResizeObserver(neu).observe(document.querySelector('main'));addEventListener('resize',neu);addEventListener('load',neu);if(document.fonts)document.fonts.ready.then(neu);
