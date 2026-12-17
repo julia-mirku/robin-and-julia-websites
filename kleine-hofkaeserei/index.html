@@ -239,7 +239,7 @@ section{position:relative}
 .ptxt p{color:var(--mute);margin:16px 0 0}
 
 /* ===== Brotzeit-Rechner ===== */
-.fondue{background:var(--milk2);overflow:hidden}
+.brotzeit{background:var(--milk2);overflow:hidden}
 .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,4vw,60px);align-items:center}
 .pot{position:relative;aspect-ratio:1;border-radius:50%;max-width:min(520px,66vh);width:100%;margin:0 auto}
 .pot .potimg{position:absolute;inset:9%;border-radius:50%;overflow:hidden;box-shadow:0 30px 60px rgba(74,46,22,.35)}
@@ -383,7 +383,7 @@ footer a{text-decoration:none}
 
 body{background:var(--milk)}
 body:before{content:"";position:fixed;inset:0;z-index:-1;background:url(img/putz.webp) 0 0/320px 300px repeat;opacity:.38;pointer-events:none}
-.laden,.preise,.fondue,.familie,.stimmen{background:transparent}
+.laden,.preise,.brotzeit,.familie,.stimmen{background:transparent}
 .familie{color:var(--ink)}
 .familie .kick{color:var(--red)}
 .familie p.intro{color:var(--mute)}
@@ -613,7 +613,7 @@ body:before{position:absolute!important;inset:0!important;z-index:-1;background:
 
 
 
-@media (min-width:701px){.preise{padding-top:max(46px,2.6vw)!important;padding-bottom:52px!important}#fondue.sec{padding-top:66px!important}}
+@media (min-width:701px){.preise{padding-top:max(46px,2.6vw)!important;padding-bottom:52px!important}#brotzeit.sec{padding-top:66px!important}}
 
 
 
@@ -753,6 +753,10 @@ html .kswitch.kfloat.ruht:not(#zz){visibility:hidden;transition:opacity .25s,vis
 .rail{padding-bottom:50px;margin-bottom:-26px}
 /* Zweite Prüfung 16.12.2026 */
 @media (max-width:700px){.days .day.zu{padding-top:9px}}
+.rail .card{box-shadow:0 16px 22px -14px rgba(74,46,22,.28)}
+@media (min-width:1021px){.ptxt h2{font-size:clamp(34px,3.6vw,53px);margin-right:-30px}}
+@media (max-width:344px){.ptxt h2{font-size:27px!important}.mapbox{min-height:530px}}
+@media (min-width:1291px){.karte img{width:104%;max-width:none;object-position:0 100%}}
 /* Hinweis steht von Anfang an fest, erstes Bild springt beim Laden nicht */
 .symb{position:absolute;right:14px;bottom:10px}
 @media (max-width:344px){.weg{min-height:660px!important}}
@@ -763,8 +767,8 @@ html .kswitch.kfloat.ruht:not(#zz){visibility:hidden;transition:opacity .25s,vis
 
 <header class="hdr" id="hdr">
   <div class="wrap">
-    <a class="brand mitlogo" href="#top"><img src="img/logo.webp" alt="" width="220" height="208"><span class="bt"><b>Kleine Hofkäserei</b><span>Familie Gaßner · Pastetten</span></span></a>
-    <nav class="nav"><a href="#kaese">Unser Käse</a><a href="#laden">Hofladen</a><a href="#fondue">Brotzeit</a><a href="#familie">Vom Hof</a><a href="#stimmen">Stimmen</a></nav>
+    <a class="brand mitlogo" href="#top"><img src="img/logo.webp" alt="" width="220" height="208"><span class="bt"><b>Kleine Hofkäserei</b><span>Familie Gaßner</span></span></a>
+    <nav class="nav"><a href="#kaese">Unser Käse</a><a href="#laden">Hofladen</a><a href="#brotzeit">Brotzeit</a><a href="#familie">Vom Hof</a><a href="#stimmen">Stimmen</a></nav>
     <a class="btn btn-gold" href="tel:+4981249685" aria-label="Anrufen 08124 9685"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span class="t">08124 9685</span></a>
   </div>
 </header>
@@ -802,7 +806,7 @@ html .kswitch.kfloat.ruht:not(#zz){visibility:hidden;transition:opacity .25s,vis
   <div class="wrap pgrid">
     <div class="ptxt rv"><span class="kick">Handarbeit</span><h2 data-nonb>Jede Sorte geht durch unsere Hände</h2><p>Wir machen den Käse selbst und richten ihn in der Theke liebevoll an. Schauen und Probieren gehört dazu.</p></div>
     <div class="medals">
-      <div class="medal rv" data-swing><div class="disc foto" role="img" aria-label="Käselaib mit einer Decke aus bunten Kräutern" style="background-image:url(img/rund_kraeuter.webp)"></div><h3>Vom Laib</h3><p>Schnittkäse mit Kräutern, frisch aufgeschnitten</p></div>
+      <div class="medal rv" data-swing><div class="disc foto" role="img" aria-label="Käselaib mit einer Decke aus bunten Kräutern" style="background-image:url(img/rund_kraeuter.webp)"></div><h3>Vom Laib</h3><p>Schnittkäse mit Kräutern</p></div>
       <div class="medal rv" data-swing><div class="disc foto" role="img" aria-label="Eingelegter Käse mit Oliven und getrockneten Tomaten" style="background-image:url(img/rund_nackerter.webp)"></div><h3>Unser „Nackerter“</h3><p>Eingelegt, mediterran oder mit Kürbis</p></div>
     </div>
   </div>
@@ -836,7 +840,7 @@ html .kswitch.kfloat.ruht:not(#zz){visibility:hidden;transition:opacity .25s,vis
 </section>
 
 
-<section class="fondue sec" id="fondue">
+<section class="brotzeit sec" id="brotzeit">
   <div class="wrap fgrid">
     <div class="pot rv" id="pot"><div class="potimg"><img id="pimgF" class="on" src="img/teller_rund.webp" alt="Teller mit Käsestücken, Walnüssen und Cranberrys"><img id="pimgR" src="img/rosmarin_rund.webp" alt="Runder Käse mit Gewürzen und Rosmarin"></div></div>
     <div class="calc rv">
