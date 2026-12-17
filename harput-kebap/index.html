@@ -349,6 +349,20 @@ dialog.recht{overscroll-behavior:contain}
 @media(max-width:480px){.item h3:has(.praise){flex-direction:column;align-items:flex-start}}
 .h2{text-wrap:balance}
 html[lang|="en"] section .lead{text-wrap:pretty}
+/* 17.12. Telefon quer, niedriger Schirm: erster Block enger, beide Knöpfe ganz im Bild */
+@media(orientation:landscape) and (max-height:400px) and (max-width:900px){
+html .hero-txt{padding-top:calc(var(--top-h,84px) + 5.5vh)}
+html .hero h1{font-size:min(11.5vw,21vh)}
+html .hero h1 span{margin-top:1.8vh}
+html .hero .claim{margin-top:2vh}
+html .hero .status{margin-top:2vh}
+html .hero .cta{margin-top:3vh}
+}
+@media(orientation:landscape) and (max-height:345px) and (max-width:900px){
+html .hero-txt{padding-top:calc(var(--top-h,69px) + 15px)}
+html .hero h1{font-size:17vh}
+html .hero .status{padding-top:6px;padding-bottom:6px}
+}
 </style>
 </head>
 <body>
