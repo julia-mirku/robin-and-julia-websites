@@ -508,13 +508,16 @@ html body .lb{z-index:600}
 <style id="julia-16-12-f">.lb:not(.open){visibility:hidden}html body .lb{transition:opacity .35s,visibility .35s}html body .lb.open{transition:opacity .35s,visibility 0s}
 .slide{scroll-snap-stop:always}
 @media (max-width:900px){.ks-form{position:relative;min-height:124px}html body .ks-mini{position:absolute;right:4px;top:4px;bottom:auto;width:92px;z-index:2}}</style>
+<style id="julia-17-12">#lb,#lb *,#stage,#vphoto,.streif{-webkit-user-select:none;user-select:none}
+@media (max-width:760px){html body .streif:nth-child(9) img{object-position:50% 35%}}
+@media (min-width:901px) and (max-width:959px){html body .ks-side{gap:8px}}</style>
 </head>
 <body>
 
 <header class="top gate" id="top">
   <div class="wrap">
     <a class="logo" href="#farbe" aria-label="Minh Nail Salon"><b>Minh</b><span>Nail Salon</span></a>
-    <nav class="nav" aria-label="Seiten">
+    <nav class="nav" aria-label="Navigation">
       <a href="#farbe">Farbkarte</a>
       <a href="#leistungen">Hände &amp; Füsse</a>
       <a href="#arbeiten">Arbeiten</a>
@@ -645,7 +648,7 @@ html body .lb{z-index:600}
   <div class="wrap v-grid">
     <div class="rv">
       <p class="kicker sc-kick">Google-Bewertungen</p>
-      <a class="score" href="https://www.google.com/maps/place/Minh+nailsalon+%2F+Gossau/@47.4164892,9.2543195,17z/data=!4m6!3m5!1s0x479ae1b55eec8a79:0x6523f2b16365e45!8m2!3d47.4164892!4d9.2543195" target="_blank" rel="noopener" aria-label="5,0 von 5 Sternen, Durchschnitt aus 215 Bewertungen. Auf Google ansehen"><span class="sc-row"><b class="sc-num">5,0</b><span class="sc-of">von 5</span></span><span class="sc-stars" aria-hidden="true"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></span><span class="sc-src">Durchschnitt aus <b>215&nbsp;Bewertungen</b><span class="sc-go">Auf Google ansehen →</span></span></a>
+      <a class="score" href="https://www.google.com/maps/place/Minh+nailsalon+%2F+Gossau/@47.4164892,9.2543195,17z/data=!4m6!3m5!1s0x479ae1b55eec8a79:0x6523f2b16365e45!8m2!3d47.4164892!4d9.2543195" target="_blank" rel="noopener" aria-label="5,0 von 5 Sternen, Durchschnitt aus 215 Bewertungen. Auf Google ansehen"><span class="sc-row"><b class="sc-num">5,0</b><span class="sc-of">von 5</span></span><span class="sc-stars" aria-hidden="true"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></span><span class="sc-src">Durchschnitt aus <b>215&nbsp;Bewertungen</b><span class="sc-go">Auf Google ansehen&nbsp;→</span></span></a>
       <p class="car-count" id="carCount">1 / 14</p>
       <div class="car-nav"><button type="button" class="car-btn" id="carPrev" aria-label="Vorherige Bewertung"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="car-btn" id="carNext" aria-label="Nächste Bewertung"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button></div>
     </div>
@@ -682,12 +685,12 @@ html body .lb{z-index:600}
 <footer>
 
   <div class="wrap">
-    <span>© 2026 Minh Nail Salon · Gossau SG</span>
+    <span>© 2026 Minh Nail Salon</span>
     <span class="flegal"><a href="#impressum">Impressum</a> · <a href="#datenschutz">Datenschutz</a></span>
   </div>
   <div class="wrap legal">
     <div id="impressum"><h3>Impressum</h3><p>Minh Nail Salon · Mimi · St.&nbsp;Gallerstrasse&nbsp;100, 9200&nbsp;Gossau · <a href="tel:+41764154339">076&nbsp;415&nbsp;43&nbsp;39</a></p></div>
-    <div id="datenschutz"><h3>Datenschutz</h3><p>Dieser Entwurf setzt keine Cookies. Beim Aufruf erhält GitHub Pages (USA) als Hoster Ihre IP-Adresse. Besuche werden mit Umami ohne Cookies gezählt. Für WhatsApp gelten die Bestimmungen von&nbsp;Meta. <span class="satz">Die endgültige Erklärung folgt vor&nbsp;der&nbsp;Veröffentlichung.</span></p></div>
+    <div id="datenschutz"><h3>Datenschutz</h3><p>Dieser Entwurf setzt keine Cookies. Beim Aufruf erhält GitHub Pages (USA) als Hoster Ihre IP&#8209;Adresse. Besuche werden mit Umami ohne Cookies gezählt. Für WhatsApp gelten die Bestimmungen von&nbsp;Meta. <span class="satz">Die endgültige Erklärung folgt, wenn der Salon die&nbsp;Website&nbsp;übernimmt.</span></p></div>
   </div>
 <div class="jr-fuss jr-fuss-z">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · nur&nbsp;zur&nbsp;Ansicht<span class="pkt"> · </span><a class="bes" href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></div>
 </footer>
@@ -735,7 +738,7 @@ function setStage(c){
     void nxt.offsetWidth;nxt.classList.remove('off');
     setTimeout(()=>{old.classList.add('off');sTop=nxt;fading=false;if(want&&want!==c){const w=want;want=null;setStage(w)}else want=null},650);
   };
-  nxt.alt='Nageldesign in '+c.n+', Arbeit aus dem Minh Nail Salon';
+  nxt.alt=(c.k==='french'?'French-Nägel':'Nageldesign in '+c.n)+', Arbeit aus dem Minh Nail Salon';
   if(nxt.dataset.src===c.img&&nxt.complete&&nxt.naturalWidth){show();return}
   nxt.dataset.src=c.img;nxt.onload=show;nxt.src='img/h/'+c.img+'.jpg';
 }
@@ -788,7 +791,7 @@ SHOTS.forEach(([f,n],i)=>{const d=document.createElement('button');d.type='butto
   d.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&fae.classList.contains('ready')){faeSet(i)}});fae.appendChild(d)});
 faeSet(3);
 
-/* voices: real Google reviews, word for word (only ß→ss) */
+/* voices: real Google reviews, word for word (ß→ss, emojis omitted, cuts marked with …) */
 const REV=[
  ['Sehr zufrieden! Grosse Farbauswahl, flexible Termine und tolle Arbeit – einfach top!','Anastasia Bane'],
  ['Ich bin mehr als zufrieden! Der freundliche Umgang und vor allem die hervorragende, präzise Arbeit haben mich begeistert. Die Nägel sind perfekt geworden – einfach makellos und ohne einen einzigen Fehler! Ich kann sie von Herzen weiterempfehlen und komme sehr gerne wieder!','Kristina Vaniher'],
@@ -831,7 +834,11 @@ const HRS=['9.00–19.00','9.00–19.00','9.00–19.00','9.00–19.00','9.00–1
 const daysEl=$('#days'),hoursEl=$('#hours');
 const today=(new Date().getDay()+6)%7;
 DAYS.forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.className='day'+(HRS[i]?'':' off');b.textContent=SHORT[i];b.setAttribute('role','tab');b.setAttribute('aria-label',d);b.addEventListener('click',()=>selDay(i));daysEl.appendChild(b)});
-function selDay(i){$$('.day').forEach((b,j)=>{b.classList.toggle('on',i===j);b.setAttribute('aria-selected',i===j)});hoursEl.innerHTML='<span>'+DAYS[i]+(i===today?' · heute':'')+'</span>'+(HRS[i]?HRS[i]+' Uhr':'geschlossen')}
+function feiertag(i){const n=new Date(),d=new Date(n.getFullYear(),n.getMonth(),n.getDate()+(i-today+7)%7),j=d.getFullYear();
+  if(['0-1','7-1','10-1','11-25','11-26'].includes(d.getMonth()+'-'+d.getDate()))return true;
+  const a=j%19,b=j/100|0,c=j%100,e=(19*a+b-(b>>2)-((b-((b+8)/25|0)+1)/3|0)+15)%30,f=(32+2*(b%4)+2*(c>>2)-e-c%4)%7,g=(a+11*e+22*f)/451|0,o=e+f-7*g+114;
+  return [-2,1,39,50].some(k=>+new Date(j,(o/31|0)-1,o%31+1+k)===+d)}
+function selDay(i){const fei=HRS[i]&&feiertag(i);$$('.day').forEach((b,j)=>{b.classList.toggle('on',i===j);b.setAttribute('aria-selected',i===j)});hoursEl.innerHTML='<span>'+DAYS[i]+(i===today?' · heute':'')+(fei?' · Feiertag':'')+'</span>'+(fei?'Zeiten auf Anfrage':HRS[i]?HRS[i]+' Uhr':'geschlossen')}
 selDay(today);
 
 /* nav: thin aquamarine line glides to the section in view */
@@ -848,7 +855,7 @@ const topEl=$('#top');addEventListener('scroll',()=>topEl.classList.toggle('scro
 
 /* reveal once, independent of scroll speed; each block reacts only after its entrance */
 let pend=$$('.rv');
-function reveal(){pend=pend.filter(el=>{if(el.getBoundingClientRect().top<innerHeight*.92){el.classList.add('in');setTimeout(()=>el.classList.add('ready'),1600);return false}return true})}
+function reveal(){pend=pend.filter(el=>{if(el.getBoundingClientRect().top<innerHeight*1.15){el.classList.add('in');setTimeout(()=>el.classList.add('ready'),1600);return false}return true})}
 let rtick=false;addEventListener('scroll',()=>{if(rtick)return;rtick=true;setTimeout(()=>{rtick=false;reveal()},60)},{passive:true});
 addEventListener('resize',reveal);
 const rvTimer=setInterval(()=>{reveal();if(!pend.length)clearInterval(rvTimer)},400);
@@ -921,13 +928,14 @@ const upMini=()=>$('#ksMini').classList.toggle('show',sideVis&&(!stageVis||nails
 addEventListener('scroll',upMini,{passive:true});['transitionend','animationend'].forEach(a=>grid.addEventListener(a,e=>{if(e.target.closest('.rv')===e.target)upMini()}));
 new IntersectionObserver(es=>es.forEach(e=>{stageVis=e.isIntersecting;upMini()}),{threshold:.15}).observe($('#ksStage .ks-frame'));
 new IntersectionObserver(es=>es.forEach(e=>{sideVis=e.isIntersecting;upMini()}),{threshold:0}).observe($('#ksGrid .ks-side'));
+const nah=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){nah.unobserve(e.target);e.target.loading='eager';if(e.target.src)e.target.decode().catch(()=>{})}}),{rootMargin:'1500px 0px'});document.querySelectorAll('img[loading=lazy]').forEach(i=>nah.observe(i));
 /* Bilder vorladen, sobald der Block naht */
 const pre=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){Object.values(PH).forEach(([n])=>{const i=new Image();i.src='img/set_'+n+'.webp'});pre.disconnect()}},{rootMargin:'600px 0px'});
 pre.observe(grid);
 /* 11.12: rechte Spalte endet unten bündig mit dem Foto (Karte «Ihre Wahl» nach unten) */
 const side=$('#ksGrid .ks-side'),frame=$('#ksStage .ks-frame'),mqD=matchMedia('(min-width:901px)');
 function fitSide(){side.style.minHeight=mqD.matches?frame.getBoundingClientRect().height+'px':''}
-fitSide();addEventListener('resize',fitSide);addEventListener('load',fitSide);mqD.addEventListener('change',fitSide);
+fitSide();if('ResizeObserver' in window)new ResizeObserver(()=>requestAnimationFrame(fitSide)).observe(frame);addEventListener('resize',fitSide);addEventListener('load',fitSide);mqD.addEventListener('change',fitSide);
 update();
 })();
 </script>
@@ -995,8 +1003,11 @@ footer{position:relative;overflow-x:clip}
 (()=>{
 const m=[...document.querySelectorAll('.mg')].filter(e=>e.querySelector('.lack'));
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);const z=e.target;Promise.all([...z.querySelectorAll('img')].map(i=>{i.loading='eager';return i.decode().catch(()=>{})})).then(()=>setTimeout(()=>{z.classList.remove('trocken');setTimeout(()=>{z.dataset.fertig=1},2000)},150))}}),{threshold:.6});
-  m.forEach(e=>{e.classList.add('trocken');io.observe(e)});
+  const holBild=z=>z.bilder||(z.bilder=Promise.all([...z.querySelectorAll('img')].map(i=>{i.loading='eager';return i.decode().catch(()=>{})})));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);const z=e.target;holBild(z).then(()=>{z.classList.remove('trocken');setTimeout(()=>{z.dataset.fertig=1},2000)})}}),{rootMargin:'0px 0px 30% 0px'});
+  const vor=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){vor.unobserve(e.target);holBild(e.target)}}),{rootMargin:'2000px 0px'});
+  const frueh=()=>setTimeout(()=>m.forEach(holBild),1200);document.readyState==='complete'?frueh():addEventListener('load',frueh);
+  m.forEach(e=>{e.classList.add('trocken');vor.observe(e);io.observe(e)});
 }
 /* Blüte über dem Farbfächer trägt die Farbe des offenen Streifens */
 const L=['#E6D6C9','#E3C6B6','#E6B4B2','#E08AA9','#E25C98','#F0652C','#B4162F','#6E0F1C','#48246A'];
@@ -1012,15 +1023,16 @@ const F=['#D0A78F','#E6BDBB','#E79AB5','#DD6F9A','#E25C98','#F0652C','#C41730','
 let ton=2;const alle=[];
 const lade=s=>new Promise((g,f)=>{const i=new Image();i.onload=()=>g(i);i.onerror=f;i.src=s});
 document.querySelectorAll('.mg').forEach(e=>{const im=e.querySelector('img'),m=im.getAttribute('src').match(/(m[1245689])\.webp/);if(m)alle.push({e,n:m[1]})});
+let uhr=0;const atem=async()=>{if(performance.now()-uhr>5){await new Promise(g=>setTimeout(g,12));uhr=performance.now()}};
 async function bereit(o){if(o.start)return;o.start=1;
  const [nr,gl]=await Promise.all([lade('img/relief/'+o.n+'_nr.png'),lade('img/relief/'+o.n+'_glanz_v2.webp')]);
  const W=nr.naturalWidth,H=nr.naturalHeight,h=document.createElement('canvas');h.width=W;h.height=H;const hx=h.getContext('2d',{willReadFrequently:true});hx.drawImage(nr,0,0);
  const d=hx.getImageData(0,0,W,H).data,id=new Uint8Array(W*H),B={};
- for(let k=0,y=0;y<H;y++)for(let x=0;x<W;x++,k++){const v=d[k*4];id[k]=v;if(!v)continue;const b=B[v]||(B[v]={x0:x,x1:x,y0:y,y1:y,c:null,px:[]});if(x<b.x0)b.x0=x;if(x>b.x1)b.x1=x;b.y1=y;b.px.push(k)}
+ uhr=performance.now();for(let k=0,y=0;y<H;y++,(y&7)||await atem())for(let x=0;x<W;x++,k++){const v=d[k*4];id[k]=v;if(!v)continue;const b=B[v]||(B[v]={x0:x,x1:x,y0:y,y1:y,c:null,px:[]});if(x<b.x0)b.x0=x;if(x>b.x1)b.x1=x;b.y1=y;b.px.push(k)}
  const c=document.createElement('canvas');c.width=W;c.height=H;c.className='farbe16';c.setAttribute('aria-hidden','true');o.e.appendChild(c);
- Object.assign(o,{W,H,id,B,gl,c,x:c.getContext('2d'),f:document.createElement('canvas'),lauf:new Map(),ok:1});o.f.width=W;o.f.height=H;o.fx=o.f.getContext('2d');o.im=o.fx.createImageData(W,H);
+ Object.assign(o,{W,H,id,B,gl,c,x:c.getContext('2d'),f:document.createElement('canvas'),lauf:new Map()});o.f.width=W;o.f.height=H;o.fx=o.f.getContext('2d');o.im=o.fx.createImageData(W,H);
  /* Blattanfang: naechster Punkt zur eigenen Bluetenmitte */
- for(const v in B){const b=B[v],gr=o.n==='m8'?(+v<=16?[860,472]:[390,412]):null;const mi=gr||o.e.style.getPropertyValue('--c').split(' ').map((s,i)=>parseFloat(s)/100*(i?H:W));let mn=1e9,mx=0;b.r=new Float32Array(b.px.length);b.px.forEach((k,i)=>{const r=Math.hypot(k%W-mi[0],(k/W|0)-mi[1]);b.r[i]=r;if(r<mn)mn=r;if(r>mx)mx=r});b.mn=mn;b.mx=mx}}
+ for(const v in B){const b=B[v],gr=o.n==='m8'?(+v<=16?[860,472]:[390,412]):null;const mi=gr||o.e.style.getPropertyValue('--c').split(' ').map((s,i)=>parseFloat(s)/100*(i?H:W));let mn=1e9,mx=0;b.r=new Float32Array(b.px.length);for(let i=0;i<b.px.length;i++){const k=b.px[i],r=Math.hypot(k%W-mi[0],(k/W|0)-mi[1]);b.r[i]=r;if(r<mn)mn=r;if(r>mx)mx=r;if(!(i&4095))await atem()}b.mn=mn;b.mx=mx}o.ok=1}
 function mal(o){const a=o.im.data;for(const [v,l] of o.lauf){const b=o.B[v],q=b.mn+(b.mx-b.mn)*l.q*1.12,k1=RGB[l.ton];
   for(let i=0;i<b.px.length;i++){const t=Math.max(0,Math.min(1,(q-b.r[i])/14+.0));if(!t)continue;const p=b.px[i]*4;if(t>=1||!a[p+3]){a[p]=k1[0];a[p+1]=k1[1];a[p+2]=k1[2];a[p+3]=Math.max(a[p+3],t*255)}}}
  o.fx.putImageData(o.im,0,0);
@@ -1036,7 +1048,8 @@ function hin(x,y,ziel,tipp){for(const o of alle){const r=o.e.getBoundingClientRe
 addEventListener('pointermove',e=>{if(e.pointerType!=='touch')hin(e.clientX,e.clientY,e.target)},{passive:true});
 addEventListener('pointerdown',e=>hin(e.clientX,e.clientY,e.target,true),{passive:true});
 addEventListener('touchmove',e=>{const t=e.touches[0],z=document.elementFromPoint(t.clientX,t.clientY);if(z)hin(t.clientX,t.clientY,z)},{passive:true});
-alle.forEach(o=>new MutationObserver((_,m)=>{m.disconnect();bereit(o)}).observe(o.e,{attributes:true,attributeFilter:['data-fertig']}));
+let rollt=0;addEventListener('scroll',()=>rollt=performance.now(),{passive:true});const ruhe=o=>{if(performance.now()-rollt>700)(window.requestIdleCallback||setTimeout)(()=>bereit(o));else setTimeout(ruhe,400,o)};
+alle.forEach(o=>new MutationObserver((_,m)=>{m.disconnect();ruhe(o)}).observe(o.e,{attributes:true,attributeFilter:['data-fertig']}));
 })();
 </script>
 </body>
