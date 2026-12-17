@@ -841,6 +841,11 @@ html[lang="de"] :is(a,button,.badge,.enjoy,.recht-d,.tag,.ph,.tfx) .l[data-l="en
 /* Handy: groessere Tippflaechen, Aussehen gleich */
 @media (max-width:960px){:is(.lang button,.gchip,.glink,.men,.mehr2,.recht-l button,.mtab,.fcol a,.enjoy a,.call,.tel){position:relative}:is(.lang button,.gchip,.glink,.men,.mehr2,.recht-l button,.mtab,.fcol a,.enjoy a,.call,.tel)::before{content:"";position:absolute;inset:-7px -3px;border-radius:0}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Schatten der Tueten ohne filter: gleicher Anblick, kein Ruckeln beim Scrollen (Julia 17.12.) */
+.tueten .tuete{filter:none}
+.tuete::before,.tuete::after{content:"";position:absolute;z-index:-1;left:0;right:0;pointer-events:none}
+.tuete::before{top:4px;bottom:0;box-shadow:0 12px 22px rgba(42,29,23,.15)}
+.tuete::after{top:2px;bottom:-2px;background:rgba(42,29,23,.3);-webkit-mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) 50% 0/14px 100%;mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) 50% 0/14px 100%}
 @media (max-width:960px){.lang button::before{inset:-7px 0!important}.recht-l button::before{inset:0 -3px -8px!important}}
 .mbild{pointer-events:none}
 @media (min-width:901px){.addr .sbtn.pri{justify-content:center}}
