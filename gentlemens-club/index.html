@@ -452,6 +452,8 @@ background:linear-gradient(to bottom left,#0000 calc(50% - .7px),rgba(22,9,2,.8)
 @media(min-width:600px) and (max-height:500px){.tor{border-radius:50% 50% 0 0/96px 96px 0 0!important}.tor-in{border-radius:50% 50% 0 0/86px 86px 0 0!important;padding-top:24px!important}h1 .n2{font-size:40px}}
 dialog h2:focus{outline:none}
 @media(min-width:600px) and (max-height:500px){dialog{width:min(760px,calc(100% - 32px));max-height:94svh;padding:18px 26px}dialog[open]{display:grid;grid-template-columns:1fr 1fr;gap:0 30px;align-items:start}dialog h2{grid-column:1/-1;font-size:28px}dialog p{margin:7px 0;font-size:16.5px;line-height:1.4}dialog .btn{grid-column:1/-1;justify-self:start;margin-top:4px}}
+/* Deckkraft des Messers steuert das Skript Bild fuer Bild */
+.schaum .messer{transition:none;opacity:0}
 </style>
 </head>
 <body id="top">
@@ -734,7 +736,7 @@ if("IntersectionObserver" in window){var o=new IntersectionObserver(function(e){
     for(var y=y0;y<y1;y++)for(var x=x0;x<x1;x++){
       var dx=x/S-px,dy=y/S-py,u=(dx*c+dy*si)*D,v=-dx*si+dy*c;if(u>24||u<-42)continue;
       var k=y*W+x,ev=Math.abs(v)-LB+FE[k],eu=u>3?u-3+FE[k]*.5:u<-25?-25-u+FE[k]*.5:0;if(ev<0)ev=0;if(eu<0)eu=0;
-      if(!ev&&!eu){if(F[k]>1)n++;var f=FI[k]>.72?(FI[k]-.72)*2.4:0;if(F[k]>f)F[k]=f;}
+      if(!ev&&!eu){if(F[k]>1)n++;F[k]=0;}
       else if(F[k]>1){var e=Math.sqrt(ev*ev+eu*eu);if(e<M[k]){M[k]=e;var t=Math.min(1,e/9),z=(F0[k]+Math.sin(e/18*Math.PI)*4)*Math.sqrt(1-(1-t)*(1-t));F[k]=z;}}
     }
     voll=Math.min(1,voll+n/(S*S*5200));
@@ -749,68 +751,76 @@ if("IntersectionObserver" in window){var o=new IntersectionObserver(function(e){
     for(var i=1;i<=m;i++){dk=Math.min(1,dk+l/m/34);X=ox+dx*i/m;Y=oy+dy*i/m;ab(X,Y);}
     var R=L/2+42;mal(Math.min(ox,X)-R,Math.min(oy,Y)-R,Math.max(ox,X)+R,Math.max(oy,Y)+R);
   }
-  /* Telefon: ein Durchgang, ruhige Zuege von oben nach unten */
-  var spielt=false,drin=false,sauber=false;
-  function weich(q){return q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2}
+  /* 17.12: das Messer schwebt weich heran, setzt auf, nimmt Zug um Zug allen Schaum ab und schwebt weich weg */
+  var spielt=false,drin=false,sauber=false,O=0,ziel=null,raf=0,weg=false,zt=0,sicht=false,frei=true,vor=document.createElement("canvas"),benutzt=false;
+  function weich(q){return q*q*q*(q*(q*6-15)+10)}
   function sanft(q){return q*q*(3-2*q)}
-  function durchgang(){
-    if(spielt||sauber)return;spielt=true;clearTimeout(timer);cancelAnimationFrame(anim);lauf=1;
-    var n=h<230?3:Math.max(3,Math.ceil((h-10)/(L*.86))),by=[],i;for(i=0;i<n;i++)by.push(L*.5+2+(h-L-4)*i/(n-1));
-    var von=4,bis=w+8,zugT=Math.max(620,Math.min(980,w*1.75)),heb=430,b=0,t0=0,ph=0,sx,sy,ex,ey;
-    X=von;Y=by[0];A=0;D=1;voll=0;dk=0;ho=1;ms.style.opacity="";stell();
-    if(ruhig){by.forEach(function(y){X=von;Y=y;dk=1;zieh(bis,y)});ende();return;}
+  function zeig(){ms.style.opacity=O.toFixed(3);stell()}
+  function reihen(){var n=Math.max(3,Math.ceil((h-L-4)/(L-13))+1),by=[],i;for(i=0;i<n;i++)by.push(L*.5+2+(h-L-4)*i/(n-1));return by}
+  function schaumIn(y){var a=Math.max(0,Math.floor((y-L/2)*S)),b=Math.min(H,Math.ceil((y+L/2)*S)),n=0;for(var j=a;j<b;j+=4)for(var i=0,k=j*W;i<W;i+=5)if(F[k+i]>1)n++;return n>6}
+  /* weiter=true: von da, wo das Messer gerade ist, den Rest abnehmen */
+  function durchgang(weiter){
+    if(spielt||sauber)return;spielt=true;benutzt=true;ziel=null;clearTimeout(timer);cancelAnimationFrame(anim);cancelAnimationFrame(raf);raf=0;lauf=1;
+    var by=reihen(),von=-16,bis=w+10,zugT=kl(w*2.6,1150,1500),b=0,t0=0,ph=3,sx,sy,sa,sh,so,dauer=1000,rueck=kl(w*1.6,700,950);
+    if(weiter)by=by.filter(schaumIn);
+    if(ruhig){by.forEach(function(y){X=von;Y=y;dk=1;zieh(bis,y)});F.fill(0);mal(0,0,w,h);ende();return}
+    if(!by.length){ph=2;sx=X;sy=Y;sa=A;sh=ho;so=O}
+    else if(weiter&&O>.05){sx=X;sy=Y;sa=A;sh=ho;so=O;dauer=kl(Math.abs(X-von)*1.5+Math.abs(Y-by[0])*1.5,650,1600)}
+    else{sx=von-64;sy=by[0]+40;sa=-.2;sh=2.4;so=0;voll=0}
+    D=1;dk=1;
     function s(t){if(!t0)t0=t;var q,e;
-      if(ph===0){q=Math.min(1,(t-t0)/zugT);e=weich(q);var nx=von+(bis-von)*e,ny=by[b]+Math.sin(e*Math.PI)*(b%2?-3.5:3.5);
-        ho=q<.12?1-sanft(q/.12):q>.93?sanft((q-.93)/.07):0;A=Math.sin(e*Math.PI*2)*.035;zieh(nx,ny);stell();
-        if(q>=1){b++;if(b>=n){ph=2;t0=t}else{ph=1;t0=t;sx=X;sy=Y;ex=von;ey=by[b]}}}
-      else if(ph===1){q=Math.min(1,(t-t0)/heb);e=sanft(q);X=sx+(ex-sx)*e;Y=sy+(ey-sy)*e-Math.sin(q*Math.PI)*14;ho=1;voll*=.86;A=-Math.sin(q*Math.PI)*.07;stell();if(q>=1){ph=0;t0=t;dk=0}}
-      else{q=Math.min(1,(t-t0)/380);ms.style.opacity=1-q;ho=1;stell();if(q>=1){ende();return}}
+      if(ph===3){q=Math.min(1,(t-t0)/dauer);e=weich(q);X=sx+(von-sx)*e;Y=sy+(by[0]-sy)*e;A=sa*(1-e);ho=sh+(1-sh)*e+(so>.05?Math.sin(q*Math.PI)*.9:0);O=so+(1-so)*sanft(Math.min(1,q*1.25));if(so>.05)voll*=.93;zeig();if(q>=1){ph=0;t0=t}}
+      else if(ph===0){q=Math.min(1,(t-t0)/zugT);e=weich(q);
+        ho=q<.16?1-sanft(q/.16):q>.88?sanft((q-.88)/.12):0;A=Math.sin(e*Math.PI*2)*.03;O=1;zieh(von+(bis-von)*e,by[b]+Math.sin(e*Math.PI)*2.5);zeig();
+        if(q>=1){b++;t0=t;sx=X;sy=Y;sa=A;sh=ho;so=1;ph=b>=by.length?2:1}}
+      else if(ph===1){q=Math.min(1,(t-t0)/rueck);e=weich(q);X=sx+(von-sx)*e;Y=sy+(by[b]-sy)*e-Math.sin(e*Math.PI)*12;ho=1+Math.sin(e*Math.PI)*.8;voll*=.93;A=-Math.sin(e*Math.PI)*.06;zeig();if(q>=1){ph=0;t0=t}}
+      else{q=Math.min(1,(t-t0)/1000);e=sanft(q);X=sx+46*e;Y=sy-26*e;A=sa+.12*e;ho=sh+(2.4-sh)*e;O=so*(1-sanft(Math.max(0,(q-.12)/.88)));zeig();if(q>=1){ende();return}}
       anim=requestAnimationFrame(s)}
     anim=requestAnimationFrame(s)}
-  function ende(){ms.style.opacity=0;lauf=0;spielt=false;sauber=true;if(!drin)spaeter()}
-  /* frischer Schaum, weich eingeblendet */
-  function neu(weich){cancelAnimationFrame(anim);cancelAnimationFrame(raf);raf=0;clearTimeout(timer);ziel=null;flug=0;F.set(F0);M.fill(18);mal(0,0,w,h);A=0;D=1;voll=0;dk=0;ho=0;weg=false;
-    if(weich&&!ruhig&&cv.animate)cv.animate([{opacity:0,transform:"scale(.985)"},{opacity:1,transform:"none"}],{duration:1000,easing:"cubic-bezier(.3,0,.2,1)"})}
-  function spaeter(){clearTimeout(timer);timer=setTimeout(function(){if(drin||spielt)return;neu(true);ms.style.opacity=0;sauber=false;if(maus&&sicht)timer=setTimeout(probe,900)},fingerweg?5200:2000)}
-  var fingerweg=false,karte=box.closest(".paket")||box,maus=matchMedia("(hover:hover) and (pointer:fine)").matches,sicht=false,ziel=null,raf=0,flug=0,weg=false,zt=0;
-  /* Maus, Vorgeschmack: ein ruhiger Zug bis zur Mitte, dort wartet das Messer auf die Hand */
-  function probe(){if(drin||spielt||sauber)return;cancelAnimationFrame(anim);var t0=0,y=h/2,bis=w*.5;X=4;Y=y;A=0;D=1;voll=0;dk=0;ho=1;ms.style.opacity="";stell();
-    if(ruhig){zieh(bis,y);ho=0;stell();return}
-    anim=requestAnimationFrame(function s(t){if(!t0)t0=t;var q=Math.min(1,(t-t0)/1250),e=weich(q);ho=q<.1?1-sanft(q/.1):0;zieh(4+(bis-4)*e,y+Math.sin(e*Math.PI)*4);stell();if(q<1)anim=requestAnimationFrame(s)})}
-  /* Maus: das Messer liegt in der Hand und geht frei ueber die ganze Karte, auch ueber Text und Preis. Wo Schaum ist, nimmt es ihn ab, in jede Richtung. Nie gedreht, nie gespiegelt. */
+  function ende(){O=0;zeig();F.fill(0);mal(0,0,w,h);lauf=0;spielt=false;sauber=true;if(!drin)spaeter()}
+  /* frischer Schaum, weich eingeblendet. Das Bild liegt fertig bereit, es wird nichts neu gerechnet */
+  function neu(sacht){cancelAnimationFrame(anim);cancelAnimationFrame(raf);raf=0;clearTimeout(timer);ziel=null;F.set(F0);M.fill(18);cx.clearRect(0,0,W,H);cx.drawImage(vor,0,0);
+    A=0;D=1;voll=0;dk=0;ho=0;O=0;weg=false;sauber=false;spielt=false;lauf=0;benutzt=false;zeig();
+    if(sacht&&!ruhig&&cv.animate)cv.animate([{opacity:0},{opacity:1}],{duration:1600,easing:"cubic-bezier(.4,0,.3,1)"})}
+  function spaeter(){clearTimeout(timer);timer=setTimeout(function(){if(!drin&&!spielt)neu(true)},5200)}
+  var karte=box.closest(".paket")||box;
+  /* Maus und Finger: das Messer schwebt in die Hand und folgt ihr weich, mit Anlauf und Auslauf. Geht die Hand weg, nimmt es den Rest selbst ab. */
   function rest(){var a=0,b=0;for(var k=0;k<F.length;k+=37){if(F0[k]>4){b++;if(F[k]>4)a++}}return b?a/b:0}
-  function putz(){if(weg)return;weg=true;function aus(){F.fill(0);mal(0,0,w,h)}
-    if(ruhig||!cv.animate){aus();return}var an=cv.animate([{opacity:1},{opacity:0}],{duration:420,easing:"ease-out"});an.onfinish=function(){if(weg)aus()}}
-  function folg(t){raf=0;if(!ziel)return;var dt=Math.min(.04,Math.max(.004,(t-vt)/1000||.016));vt=t;
-    var gx=ziel[0]-X,gy=ziel[1]-Y,q=ruhig?1:1-Math.exp(-dt*(flug>0?15:24)),dx=gx*q,dy=gy*q,luft=flug>0;
-    if(luft){flug-=dt;if(Math.abs(gx)+Math.abs(gy)<14)flug=0;dk=1}
-    zieh(X+dx,Y+dy,luft);
-    ho+=((luft?1:0)-ho)*(1-Math.exp(-dt*14));if(luft||dx<-.3||X<-10||X>w+24)voll*=Math.exp(-dt*6);
-    if(Math.abs(A)>.0005)A*=Math.exp(-dt*9);else A=0;stell();
-    if(!weg&&t-zt>160){zt=t;if(rest()<.035)putz()}
-    if(Math.abs(gx)+Math.abs(gy)>.3||ho>.01||voll>.01&&dx<-.3)raf=requestAnimationFrame(folg)}
+  function putz(){if(weg)return;weg=true;function aus(){if(!weg)return;F.fill(0);mal(0,0,w,h);sauber=true}
+    if(ruhig||!cv.animate){aus();return}cv.animate([{opacity:1},{opacity:0}],{duration:900,easing:"ease-in-out"}).onfinish=aus}
+  function folg(t){raf=0;if(!ziel)return;var dt=kl((t-vt)/1000||.016,.004,.034);vt=t;
+    var gx=ziel[0]-X,gy=ziel[1]-Y,om=19,dx,dy;
+    if(ruhig){dx=gx;dy=gy}else{vx+=(gx*om*om-vx*2*om)*dt;vy+=(gy*om*om-vy*2*om)*dt;var v=Math.sqrt(vx*vx+vy*vy),m=v>1700?1700/v:1;vx*=m;vy*=m;dx=vx*dt;dy=vy*dt}
+    var luft=ho>.55;zieh(X+dx,Y+dy,luft);
+    ho*=Math.exp(-dt*5.5);if(ho<.01)ho=0;O+=(1-O)*(1-Math.exp(-dt*6.5));if(O>.995)O=1;
+    if(luft||dx<-.3)voll*=Math.exp(-dt*6);A*=Math.exp(-dt*7);if(Math.abs(A)<.0005)A=0;zeig();
+    if(!weg&&!sauber&&t-zt>160){zt=t;if(rest()<.035)putz()}
+    if(Math.abs(gx)+Math.abs(gy)>.3||Math.abs(vx)+Math.abs(vy)>2||ho||O<1||A)raf=requestAnimationFrame(folg)}
   function ort(e){var r=box.getBoundingClientRect();return[(e.clientX-r.left)*w/r.width+14,(e.clientY-r.top)*h/r.height-(e.pointerType==="touch"?18:0)]}
   function hand(e){if(e.pointerType==="touch"&&!fing)return;
-    if(!drin){drin=true;fingerweg=false;clearTimeout(timer);cancelAnimationFrame(anim);spielt=false;lauf=0;/* sofort in die Hand, damit schon der erste schnelle Zug schneidet */var o=ort(e);ms.style.opacity="0";void ms.getBoundingClientRect();X=o[0];Y=o[1];A=0;voll=0;ho=.4;dk=1;flug=0;stell();ms.style.opacity="";vt=performance.now()}
+    if(!drin){drin=true;benutzt=true;clearTimeout(timer);cancelAnimationFrame(anim);spielt=false;lauf=0;vx=vy=0;dk=.4;
+      if(O<.05){var o=ort(e);X=o[0]-46;Y=o[1]+30;A=-.16;voll=0;O=0}ho=Math.max(ho,2);zeig()}
     ziel=ort(e);if(!raf){vt=performance.now();raf=requestAnimationFrame(folg)}}
+  function ablegen(){drin=false;ziel=null;cancelAnimationFrame(raf);raf=0;if(weg||sauber){sauber=false;F.fill(0)}durchgang(true)}
   var fing=false;karte.addEventListener("pointerenter",hand);karte.addEventListener("pointermove",hand);
-  karte.addEventListener("pointerleave",function(e){if(e.pointerType==="touch")return;drin=false;ms.style.opacity=0;spaeter()});
+  karte.addEventListener("pointerleave",function(e){if(e.pointerType==="touch"||!drin)return;ablegen()});
   /* Finger: quer ziehen rasiert, senkrecht scrollt die Seite, Antippen startet den ganzen Durchgang */
   var st=null;
   box.addEventListener("pointerdown",function(e){st=e.pointerType==="touch"?[e.clientX,e.clientY]:null});
   box.addEventListener("pointermove",function(e){if(!st||fing||e.pointerType!=="touch")return;if(Math.abs(e.clientX-st[0])<7)return;
-    fing=true;if(!spielt)ms.style.opacity="0";try{box.setPointerCapture(e.pointerId)}catch(x){}hand(e)});
-  function los(e){if(e.pointerType!=="touch")return;if(fing){fing=false;drin=false;fingerweg=true;ms.style.opacity=0;sauber=weg;spaeter()}
-    else if(e.type==="pointerup"&&st&&Math.abs(e.clientY-st[1])<8){fingerweg=true;drin=false;durchgang()}st=null}
+    fing=true;try{box.setPointerCapture(e.pointerId)}catch(x){}hand(e)});
+  function los(e){if(e.pointerType!=="touch")return;if(fing){fing=false;ablegen()}
+    else if(e.type==="pointerup"&&st&&Math.abs(e.clientY-st[1])<8)durchgang(benutzt);st=null}
   box.addEventListener("pointerup",los);box.addEventListener("pointercancel",los);
-  function start(){cancelAnimationFrame(anim);clearTimeout(timer);spielt=false;sauber=false;lauf=0;bau();neu(false);ms.style.opacity=0;box.classList.add("fertig");if(maus&&sicht&&!drin)timer=setTimeout(probe,500)}
+  function start(){cancelAnimationFrame(anim);clearTimeout(timer);bau();mal(0,0,w,h);vor.width=W;vor.height=H;vor.getContext("2d").drawImage(cv,0,0);neu(false);box.classList.add("fertig");if(sicht&&!drin)timer=setTimeout(durchgang,700)}
   start();
   var rt=0;function gr(){if(box.clientWidth!==w||box.clientHeight!==h){clearTimeout(rt);rt=setTimeout(start,80);}}
   addEventListener("resize",gr);if(window.ResizeObserver)new ResizeObserver(gr).observe(box);
-  if(maus&&"IntersectionObserver" in window){var einmal=true;new IntersectionObserver(function(es){sicht=es[es.length-1].intersectionRatio>=.7;if(sicht&&einmal&&!drin){einmal=false;timer=setTimeout(probe,350)}},{threshold:[0,.7]}).observe(box);}
-  if(!maus&&"IntersectionObserver" in window){var frei=true;new IntersectionObserver(function(es){var e=es[es.length-1];
-    if(e.intersectionRatio>=.75&&frei){frei=false;fingerweg=true;setTimeout(durchgang,300)}else if(!e.isIntersecting){frei=true}
-  },{threshold:[0,.75]}).observe(box);}
+  /* im Bild: ein Durchgang. Aus dem Bild: alles anhalten, damit beim Scrollen nichts mitrechnet */
+  if("IntersectionObserver" in window)new IntersectionObserver(function(es){var e=es[es.length-1];sicht=e.isIntersecting;
+    if(e.intersectionRatio>=.7&&frei&&!drin){frei=false;clearTimeout(timer);timer=setTimeout(durchgang,400)}
+    else if(!sicht){frei=true;drin=false;fing=false;clearTimeout(timer);if(benutzt||sauber)neu(false)}
+  },{threshold:[0,.7]}).observe(box);
 })();
 </script>
 <script id="lampen-js">
