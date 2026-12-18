@@ -511,6 +511,22 @@ html body .lb{z-index:600}
 <style id="julia-17-12">#lb,#lb *,#stage,#vphoto,.streif{-webkit-user-select:none;user-select:none}
 @media (max-width:760px){html body .streif:nth-child(9) img{object-position:50% 35%}}
 @media (min-width:901px) and (max-width:959px){html body .ks-side{gap:8px}}</style>
+<style id="julia-17-12b">.slide blockquote,.lead{text-wrap:pretty}
+@media (max-width:760px){html body #stimmen{padding-top:56px}html body .mg6{--w:118px;right:12px;--y:-26px}}
+@media (orientation:landscape) and (max-height:520px){
+ html{scroll-padding-top:57px}
+ html body .top .wrap{height:56px}html body .mob-addr{display:none}html body .hd-addr{display:inline-flex}
+ html body .top .btn{height:38px;margin-left:0}
+ html body .hero{padding-top:10px}
+ html body .hero .wrap{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+ html body .stars{margin:0;padding:4px 12px;font-size:12.5px}
+ html body .hero h1{font-size:clamp(24px,3.7vw,33px);margin:8px 0 6px;white-space:nowrap}
+ html body .lead{font-size:14px;line-height:1.4;margin:0}
+ html body .chart{margin-top:8px}html body .chart-h{margin-bottom:6px}html body .chart-h strong{font-size:20px}html body .pk{width:32px;height:32px}
+ html body .sws{grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}html body .sw{aspect-ratio:auto;height:42px;border-radius:9px}
+ html body .hero .cta{margin-top:10px;gap:6px;flex-wrap:nowrap}html body .hero .cta .btn{height:42px;padding:0 14px;font-size:14px;flex:0 0 auto;white-space:nowrap}
+ html body .stage{height:calc(100vh - 78px);height:calc(100dvh - 78px);min-height:0;max-height:380px}
+ html body .eng{font-size:12.5px;white-space:nowrap}html body .ks-res b,html body .ks-cap b{white-space:nowrap;font-size:20px}}</style>
 </head>
 <body>
 
@@ -537,7 +553,7 @@ html body .lb{z-index:600}
     <div class="hero-text">
       <a class="stars" href="https://www.google.com/maps/place/Minh+nailsalon+%2F+Gossau/@47.4164892,9.2543195,17z/data=!4m6!3m5!1s0x479ae1b55eec8a79:0x6523f2b16365e45!8m2!3d47.4164892!4d9.2543195" target="_blank" rel="noopener"><i>★★★★★</i>5,0 · 215 Google-Bewertungen</a>
       <h1><span class="w">Welche</span> <span class="w">Farbe</span> <span class="nb"><span class="w"><em>darf’s</em></span> <span class="w">sein?</span></span></h1>
-      <p class="lead">Tippen Sie auf einen Farbton. Das grosse Foto zeigt <b>eine passende Arbeit aus dem&nbsp;Studio.</b></p>
+      <p class="lead">Tippen Sie auf einen Farbton. Das grosse Foto zeigt <b>eine passende Arbeit&nbsp;aus&nbsp;dem&nbsp;Studio.</b></p>
       <div class="chart">
         <div class="chart-h"><span class="kicker">Farbkarte</span><div class="pick-nav"><button type="button" class="pk" id="pkPrev" aria-label="Vorherige Farbe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button><strong id="pickName">Nude</strong><button type="button" class="pk" id="pkNext" aria-label="Nächste Farbe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
         <div class="sws" id="sws" role="radiogroup" aria-label="Farbkarte"></div>
@@ -567,13 +583,13 @@ html body .lb{z-index:600}
         <div class="col-ph"><img src="img/w/h263.jpg" alt="Nude-Ombré mit Glitzer, Arbeit aus dem Minh Nail Salon" loading="lazy"></div>
         <div class="col-in">
           <h3>Hände</h3>
-          <p>Maniküre, Modellage und Design</p>
+          <p>Maniküre, Modellage&nbsp;und&nbsp;Design</p>
           <ul class="svc-list">
             <li><b>Maniküre</b><span>mit Nagellack</span></li>
             <li><b>Russische Maniküre</b></li>
             <li><b>Gelnägel</b></li>
             <li><b>Nagelverlängerung</b><span>mit Gel oder Acryl</span></li>
-            <li><b>Nail Art</b><span>Steinchen, Muster, Glitzer</span></li>
+            <li><b>Nail Art</b><span class="eng">Steinchen, Muster, Glitzer</span></li>
             <li><b>Maniküre für Männer</b></li>
           </ul>
         </div>
@@ -809,23 +825,29 @@ const REV=[
  ['Ich bin super zufrieden, ich war das erste mal bei ihr da meine alten nägel eine Katastrophe waren, sie hat meine nägel Gerettet. …','Denise Lemke']
 ];
 const carTrack=$('#carTrack'),carDots=$('#carDots');
+function rest(q){const w=q.split(' ');let z=w.pop(),n=1;while(w.length>2&&n<4&&(w[w.length-1]+' '+z).length<24){z=w.pop()+'\u00a0'+z;n++}return w.join(' ')+' '+z.replace(/–/g,'–⁠')}
 REV.forEach(([q,c],i)=>{
   const d=document.createElement('figure');d.className='slide';d.setAttribute('aria-label','Bewertung '+(i+1)+' von '+REV.length);
-  d.innerHTML='<div class="st">★★★★★</div><blockquote>«'+q.replace(/ (\S+)$/,'\u00a0$1')+'»</blockquote><cite><b>'+c+'</b> · Google-Bewertung</cite>';carTrack.appendChild(d);
+  d.innerHTML='<div class="st">★★★★★</div><blockquote>«'+rest(q)+'»</blockquote><cite><b>'+c+'</b> · Google-Bewertung</cite>';carTrack.appendChild(d);
   const b=document.createElement('button');b.type='button';b.className='car-dot'+(i?'':' on');b.setAttribute('aria-label','Bewertung '+(i+1));b.addEventListener('click',()=>goSlide(i));carDots.appendChild(b);
 });
 function fitCar(i){const s=carTrack.children[i];if(s){$('#car').style.setProperty('--pf',(6+[...carTrack.children].map(x=>x.offsetHeight).sort((a,b)=>a-b)[carTrack.children.length>>1]/2)+'px')}}
-function goSlide(i){const n=REV.length;const wrap=i<0||i>=n;i=(i+n)%n;fitCar(i);const left=carTrack.children[i].offsetLeft-carTrack.children[0].offsetLeft;if(wrap){carTrack.animate([{opacity:1},{opacity:.0}],{duration:180}).onfinish=()=>{carTrack.style.scrollBehavior='auto';carTrack.scrollLeft=left;carTrack.style.scrollBehavior='';carTrack.animate([{opacity:0},{opacity:1}],{duration:260})};return}carTrack.scrollTo({left,behavior:'smooth'})}
+let carZ=0,carBlende=0;const carLeft=()=>carTrack.children[carZ].offsetLeft-carTrack.children[0].offsetLeft;
+function goSlide(i){const n=REV.length;const wrap=i<0||i>=n;i=(i+n)%n;carZ=i;if(carBlende){fitCar(i);return}fitCar(i);const left=carTrack.children[i].offsetLeft-carTrack.children[0].offsetLeft;if(wrap){carBlende=1;carTrack.animate([{opacity:1},{opacity:.0}],{duration:180}).onfinish=()=>{carBlende=0;carTrack.style.scrollBehavior='auto';carTrack.scrollLeft=carLeft();carTrack.style.scrollBehavior='';carTrack.animate([{opacity:0},{opacity:1}],{duration:260})};return}carTrack.scrollTo({left,behavior:'smooth'})}
 function curSlide(){return Math.round(carTrack.scrollLeft/Math.max(1,carTrack.children[0].getBoundingClientRect().width+20))}
 let carRaf=0;carTrack.addEventListener('scroll',()=>{if(carRaf)return;carRaf=requestAnimationFrame(()=>{carRaf=0;const k=curSlide();$$('.car-dot').forEach((d,j)=>d.classList.toggle('on',j===k));$('#carCount').textContent=(k+1)+' / '+REV.length})},{passive:true});
-let carFit=0;carTrack.addEventListener('scroll',()=>{clearTimeout(carFit);carFit=setTimeout(()=>fitCar(curSlide()),140)},{passive:true});
-addEventListener('resize',()=>fitCar(curSlide()));fitCar(0);if(document.fonts)document.fonts.ready.then(()=>fitCar(curSlide()));
+let carFit=0;carTrack.addEventListener('scroll',()=>{clearTimeout(carFit);carFit=setTimeout(()=>{if(!carBlende)carZ=curSlide();fitCar(carZ)},180)},{passive:true});
+let carB=innerWidth;addEventListener('resize',()=>{if(innerWidth!==carB){carB=innerWidth;carTrack.style.scrollBehavior='auto';carTrack.scrollLeft=carLeft();carTrack.style.scrollBehavior=''}fitCar(carZ)});fitCar(0);
+let radT=0,radSpitze=0,radTal=0,radFrei=true;carTrack.addEventListener('wheel',e=>{if(e.ctrlKey||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();
+  const d=Math.abs(e.deltaX)*(e.deltaMode?20:1),jetzt=e.timeStamp;if(jetzt-radT>200){radFrei=true;radSpitze=0}radT=jetzt;
+  if(!radFrei){if(d>=radSpitze)radSpitze=radTal=d;else radTal=Math.min(radTal,d);if(radTal<radSpitze*.35&&d>radTal*2.5+20){radFrei=true;radSpitze=0}}
+  if(radFrei&&d>=4){radFrei=false;radSpitze=radTal=d;const z=carZ+Math.sign(e.deltaX);if(z>=0&&z<REV.length)goSlide(z)}},{passive:false});if(document.fonts)document.fonts.ready.then(()=>fitCar(curSlide()));
 const carCnt=$('#carCount'),carHome=carCnt.parentNode,carHomeNext=carCnt.nextElementSibling,mqCar=matchMedia('(max-width:900px)');
 const carNav=$('.car-nav');function placeCount(){const c=$('#car');c.appendChild(carCnt);if(mqCar.matches)carHome.appendChild(carNav);else c.insertBefore(carNav,c.firstChild)}
 placeCount();mqCar.addEventListener('change',()=>{placeCount();fitCar(curSlide())});
-$('#carPrev').addEventListener('click',()=>goSlide(curSlide()-1));
-$('#carNext').addEventListener('click',()=>goSlide(curSlide()+1));
-carTrack.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();goSlide(curSlide()+1)}if(e.key==='ArrowLeft'){e.preventDefault();goSlide(curSlide()-1)}});
+$('#carPrev').addEventListener('click',()=>goSlide(carZ-1));
+$('#carNext').addEventListener('click',()=>goSlide(carZ+1));
+carTrack.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();goSlide(carZ+1)}if(e.key==='ArrowLeft'){e.preventDefault();goSlide(carZ-1)}});
 carTrack.tabIndex=0;
 /* opening hours on the label */
 const DAYS=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
@@ -1052,5 +1074,13 @@ let rollt=0;addEventListener('scroll',()=>rollt=performance.now(),{passive:true}
 alle.forEach(o=>new MutationObserver((_,m)=>{m.disconnect();ruhe(o)}).observe(o.e,{attributes:true,attributeFilter:['data-fertig']}));
 })();
 </script>
+<script>(()=>{if(!matchMedia('(pointer:coarse)').matches)return;
+let a=null,f=0,uhr=0,halt=0,lauf=0;const hoehe=()=>innerHeight*.45;
+function merken(){if(Date.now()<halt)return;a=null;if(scrollY<40)return;const e=document.elementFromPoint(innerWidth/2,hoehe());if(!e||e.closest('.top,#lb'))return;const r=e.getBoundingClientRect();if(r.height){a=e;f=(hoehe()-r.top)/r.height}}
+addEventListener('scroll',()=>{clearTimeout(uhr);uhr=setTimeout(merken,160)},{passive:true});
+addEventListener('touchstart',()=>{lauf++;halt=0},{passive:true});
+function zurueck(n){if(n!==lauf||!a||!a.isConnected)return;const r=a.getBoundingClientRect();if(r.height)scrollTo({top:scrollY+r.top+r.height*f-hoehe(),behavior:'instant'})}
+matchMedia('(orientation:portrait)').addEventListener('change',()=>{clearTimeout(uhr);if(!a)return;halt=Date.now()+900;const n=++lauf;requestAnimationFrame(()=>requestAnimationFrame(()=>zurueck(n)));setTimeout(()=>zurueck(n),320);setTimeout(()=>{zurueck(n);halt=0},700)});
+})()</script>
 </body>
 </html>
