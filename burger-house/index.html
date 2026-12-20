@@ -217,7 +217,7 @@ html.fry-zieht,html.fry-zieht *{cursor:grabbing!important}
 .dips-box{position:relative}
 .dip-tipp{display:flex;align-items:center;gap:6px;margin:0 0 -6px 18px;font-weight:800;font-size:14px;color:var(--ketchup);opacity:0;transition:opacity .4s ease}
 .dip-tipp svg{width:30px;height:24px;order:2}
-.dip-tipp{white-space:nowrap}
+.dip-tipp{white-space:nowrap} /* 20.12 «Ziehen Sie…» ist laenger: Spalte bleibt so breit wie vorher, Hinweis bricht um */ @media (min-width:861px){.dips-box .dip-tipp{width:0;min-width:100%;white-space:normal}.dips-box{min-width:301px}}
 @media (max-width:640px){.dip-tipp{font-size:12.5px;margin:0 0 -2px 0}}
 .pommes.fertig .dip-tipp{opacity:1}
 .pommes.fertig .dip-tipp.weg{opacity:0}
@@ -815,7 +815,7 @@ html body .abschnitt{padding:44px 0}
   <div class="wrap">
     <div class="kopfzeile rv">
       <div><div class="kicker" style="color:var(--ketchup)">Aus der Küche</div><h2 id="karteTitel">Die Burger</h2></div>
-      <p>Eine Auswahl aus der Karte. Mit <b>+</b> auf deine Abholliste – dann anrufen und bestellen.</p>
+      <p>Eine Auswahl aus der Karte. Mit <b>+</b> auf Ihre Abholliste – dann anrufen und bestellen.</p>
     </div>
     <div class="karte">
       <article class="gericht star rv"><div class="mini" data-schichten="deckel,salat,kaese,roesti,fleisch,boden" aria-hidden="true"></div><div class="g-text"><span class="nr">01</span><h3>Rösti-Burger</h3><span class="marke-tag tag-liebling">Liebling</span><button class="minus" type="button" hidden aria-label="Ein Rösti-Burger weniger">−</button><button class="plus" type="button" data-name="Rösti-Burger" data-schichten="deckel,salat,kaese,roesti,fleisch,boden" aria-label="Rösti-Burger auf die Abholliste">+</button></div></article>
@@ -837,11 +837,11 @@ html body .abschnitt{padding:44px 0}
     </div>
     <div class="rv">
       <div class="kicker" style="color:var(--ketchup)">Zum Ausprobieren</div>
-      <h2 id="bauTitel">Bau deinen Burger</h2>
-      <p style="margin:14px 0 0;font-weight:500;color:var(--grau);max-width:30em">Tippe auf eine Zutat&nbsp;– sie kommt auf den Burger. Nochmals tippen&nbsp;– sie kommt weg. Gefällt er dir? Leg ihn auf die&nbsp;Abholliste.</p>
+      <h2 id="bauTitel">Bauen&nbsp;Sie Ihren&nbsp;Burger</h2>
+      <p style="margin:14px 0 0;font-weight:500;color:var(--grau);max-width:30em">Tippen Sie auf eine Zutat&nbsp;– sie kommt auf den Burger. Nochmals tippen&nbsp;– sie kommt weg. Gefällt er Ihnen? Legen Sie ihn auf&nbsp;die&nbsp;Abholliste.</p>
       <div class="zutaten" id="zutaten"></div>
       <div class="bau-zeile">
-        <span class="bau-liste" id="bauListe">Dein Burger: Brot · Käse · Rösti · Fleisch · Brot</span>
+        <span class="bau-liste" id="bauListe">Ihr Burger: Brot · Käse · Rösti · Fleisch · Brot</span>
         <button class="leer" id="bauLeer" type="button">Neu anfangen</button>
       </div>
       <div class="bau-knoepfe">
@@ -876,7 +876,7 @@ html body .abschnitt{padding:44px 0}
         <span class="dazu-gruppe"><button class="dazu-btn" type="button" data-art="mayo">+ Mayo</button><button class="dazu-minus" type="button" hidden data-art="mayo" aria-label="Mayo: eins weniger">−</button></span>
       </div>
     </div>
-    <div class="dips-box"><p class="dip-tipp" aria-hidden="true"><svg viewBox="0 0 40 30"><path d="M4 4q18 2 26 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M24 22l6 3 1-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Zieh die Pommes in&nbsp;eine&nbsp;Sauce</p>
+    <div class="dips-box"><p class="dip-tipp" aria-hidden="true"><svg viewBox="0 0 40 30"><path d="M4 4q18 2 26 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M24 22l6 3 1-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Ziehen&nbsp;Sie die&nbsp;Pommes in&nbsp;eine&nbsp;Sauce</p>
     <div class="dip-feld" id="dipFeld">
     <svg class="dips" viewBox="0 0 250 210" aria-hidden="true">
       <g class="topf topf-3" transform="translate(9 0)">
@@ -1001,7 +1001,7 @@ html body .abschnitt{padding:44px 0}
   <div class="tal-finale">
     <div class="wrap">
       <div class="tal-karte rv">
-        <div class="kicker">So findest du uns</div>
+        <div class="kicker">So finden Sie uns</div>
         <h2 class="tal-titel" id="talTitel">Mitten in Wattwil</h2>
         <p class="tal-weg">480 m vom Bahnhof · 6 Min. zu Fuss</p>
         <div class="tal-knoepfe">
@@ -1046,10 +1046,10 @@ html body .abschnitt{padding:44px 0}
     <button class="korb-zu" id="korbZu" type="button" aria-label="Schliessen">×</button>
   </div>
   <div class="korb-inhalt" id="korbInhalt">
-    <p class="korb-intro">Deine Liste fürs Telefon. Ruf an, lies sie vor – und hol alles frisch ab.</p>
+    <p class="korb-intro">Ihre Liste fürs Telefon. Rufen Sie an, lesen Sie sie vor – und holen Sie alles frisch ab.</p>
     <ul class="korb-liste" id="korbListe"></ul>
-    <p class="korb-leer" id="korbLeer">Noch nichts drin. Tipp in der Karte auf <b>+</b>.</p>
-    <p class="korb-preis">Preise und Abholzeit sagt dir das Team am&nbsp;Telefon.</p>
+    <p class="korb-leer" id="korbLeer">Noch nichts drin. Tippen Sie in der Karte auf <b>+</b>.</p>
+    <p class="korb-preis">Preise und Abholzeit sagt Ihnen das&nbsp;Team&nbsp;am&nbsp;Telefon.</p>
   </div>
   <div class="korb-fuss">
     <a class="btn btn-call korb-anruf" href="tel:+41719900428"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>Anrufen und bestellen<small>071 990 04 28</small></span></a>
@@ -1198,7 +1198,7 @@ function zeigen(){
   var namen=["Brot"];
   [].slice.call(bb.children).slice(1,-1).forEach(function(c){if(c.dataset.weg)return;namen.push(c.dataset.extra==="fleisch"?"Extra Fleisch":ART[c.dataset.art].n);});
   namen.push("Brot");
-  liste.textContent="Dein Burger: "+namen.join(" · ");
+  liste.textContent="Ihr Burger: "+namen.join(" · ");
   [].forEach.call(zt.children,function(b){var drin=extra.indexOf(b.dataset.k)>-1;b.setAttribute("aria-pressed",drin?"true":"false");b.classList.toggle("drin",drin);});
   passen();
 }
@@ -1576,7 +1576,7 @@ function abgleichen(){
     b.setAttribute("data-n",n);
     if(mi)mi.hidden=n<1;
   });
-  var br=document.getElementById("bauRaus");if(br&&typeof bb!=="undefined"){var n2=menge(schluessel("Dein Burger",bauSchichten()));br.hidden=n2<1;}
+  var br=document.getElementById("bauRaus");if(br&&typeof bb!=="undefined"){var n2=menge(schluessel("Ihr Burger",bauSchichten()));br.hidden=n2<1;}
 }
 function rein(it){
   var key=schluessel(it.name,it.schichten);frischKey=key;
@@ -1603,7 +1603,7 @@ document.getElementById("bauRein").addEventListener("click",function(){
   var mitte=[].slice.call(bb.children).slice(1,-1).filter(function(c){return !c.dataset.weg;});
   var sch=["deckel"].concat(mitte.map(function(c){return c.dataset.art;})).concat(["boden"]);
   var namen=mitte.map(function(c){return c.dataset.extra==="fleisch"?"Extra Fleisch":ART[c.dataset.art].n;});
-  fliegen(bb,stapel(sch,"k-stapel"),function(){rein({name:"Dein Burger",sub:namen.join(" · "),schichten:sch});});
+  fliegen(bb,stapel(sch,"k-stapel"),function(){rein({name:"Ihr Burger",sub:namen.join(" · "),schichten:sch});});
 });
 [].forEach.call(document.querySelectorAll(".plus"),function(b){
   b.addEventListener("click",function(e){
@@ -1624,7 +1624,7 @@ document.getElementById("bauRein").addEventListener("click",function(){
 [].forEach.call(document.querySelectorAll(".dazu-minus"),function(mi){
   mi.addEventListener("click",function(){eins_weniger(schluessel(DAZU[mi.dataset.art]));if(mi.hidden)mi.parentNode.querySelector(".dazu-btn").focus();});
 });
-(function(){var br=document.getElementById("bauRaus");if(!br)return;br.addEventListener("click",function(){eins_weniger(schluessel("Dein Burger",bauSchichten()));if(br.hidden)document.getElementById("bauRein").focus();});
+(function(){var br=document.getElementById("bauRaus");if(!br)return;br.addEventListener("click",function(){eins_weniger(schluessel("Ihr Burger",bauSchichten()));if(br.hidden)document.getElementById("bauRein").focus();});
   new MutationObserver(abgleichen).observe(bb,{childList:true,subtree:false,attributes:true,attributeFilter:["data-weg"],subtree:true});})();
 /* Liste kopieren (zum Vorlesen am Telefon) */
 function listeText(){
@@ -1869,6 +1869,6 @@ html body .zutat.drin:not(#zz)::after{visibility:visible}
 html body .bau-zeile .bau-liste:not(#zz){flex:1 1 100%;min-height:var(--blh,auto)}
 </style>
 <script>/* Höhe der Liste = Höhe mit allen Zutaten, damit nichts wächst */
-(function(){var l=document.getElementById("bauListe");if(!l)return;function f(){var t=l.innerHTML;l.style.minHeight="0";l.textContent="Dein Burger: Brot · Rösti · Käse · Speck · Salat · Tomate · Zwiebeln · Gurken · Fleisch · Extra Fleisch · Käse · Speck · Brot";var h=l.offsetHeight;l.innerHTML=t;l.style.minHeight=h+"px"}f();addEventListener("resize",f);addEventListener("load",f);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f)})();</script>
+(function(){var l=document.getElementById("bauListe");if(!l)return;function f(){var t=l.innerHTML;l.style.minHeight="0";l.textContent="Ihr Burger: Brot · Rösti · Käse · Speck · Salat · Tomate · Zwiebeln · Gurken · Fleisch · Extra Fleisch · Käse · Speck · Brot";var h=l.offsetHeight;l.innerHTML=t;l.style.minHeight=h+"px"}f();addEventListener("resize",f);addEventListener("load",f);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f)})();</script>
 </body>
 </html>
