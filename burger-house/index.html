@@ -381,6 +381,8 @@ h2.mit-umlaut{padding-top:.36em}
 .tuete-knopf{transition:transform .25s ease,box-shadow .2s ease,background-color .2s ease,opacity .25s ease}
 @media (max-width:640px){
   .tuete-knopf{top:auto;bottom:calc(84px + env(safe-area-inset-bottom));right:auto;left:12px;width:54px;height:54px}
+  .tuete-knopf.ohne-leiste{bottom:calc(16px + env(safe-area-inset-bottom))}
+  .tuete-knopf{transition:transform .25s ease,box-shadow .2s ease,background-color .2s ease,opacity .25s ease,bottom .35s ease}
   .korb{border-left:none}
   .bau-knoepfe .btn{flex:1 1 100%}
 }
@@ -795,7 +797,7 @@ html body .abschnitt{padding:44px 0}
   <div class="wrap">
     <div class="note rv">
       <div class="zahl">4,8</div>
-      <div><div class="st" aria-label="4,8 von 5 Sternen">★★★★★</div><small>502 Bewertungen auf Google</small></div>
+      <div><div class="st" aria-label="4,8 von 5 Sternen">★★★★★</div><small>502 Bewertungen auf&nbsp;Google</small></div>
     </div>
     <div class="lob">
 <!-- IDEE 4: Gästestimmen als Servietten (echte Zitate, wörtlich: Google Maps / Restaurant Guru, 21.11.2026) — zum Entfernen diesen Block löschen -->
@@ -874,7 +876,7 @@ html body .abschnitt{padding:44px 0}
         <span class="dazu-gruppe"><button class="dazu-btn" type="button" data-art="mayo">+ Mayo</button><button class="dazu-minus" type="button" hidden data-art="mayo" aria-label="Mayo: eins weniger">−</button></span>
       </div>
     </div>
-    <div class="dips-box"><p class="dip-tipp" aria-hidden="true"><svg viewBox="0 0 40 30"><path d="M4 4q18 2 26 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M24 22l6 3 1-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Zieh die Pommes in eine Sauce</p>
+    <div class="dips-box"><p class="dip-tipp" aria-hidden="true"><svg viewBox="0 0 40 30"><path d="M4 4q18 2 26 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M24 22l6 3 1-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Zieh die Pommes in&nbsp;eine&nbsp;Sauce</p>
     <div class="dip-feld" id="dipFeld">
     <svg class="dips" viewBox="0 0 250 210" aria-hidden="true">
       <g class="topf topf-3" transform="translate(9 0)">
@@ -1514,7 +1516,7 @@ var leiste=document.getElementById("leiste"),sicht={held:true,besuch:false};
 if("IntersectionObserver" in window){
   var lo=new IntersectionObserver(function(es){
     es.forEach(function(e){sicht[e.target.id==="heldAnruf"?"held":"besuch"]=e.isIntersecting;});
-    leiste.classList.toggle("an",!sicht.held&&!sicht.besuch);
+    leiste.classList.toggle("an",!sicht.held&&!sicht.besuch);var kk=document.getElementById("korbKnopf");if(kk)kk.classList.toggle("ohne-leiste",!leiste.classList.contains("an"));/* 20.12 Tuete rutscht runter, wenn die Leiste weg ist: deckte sonst die Fusszeile ab */
   });
   lo.observe(document.getElementById("heldAnruf"));lo.observe(document.getElementById("besuch"));
 }
@@ -1756,7 +1758,7 @@ korbZeigen();
     });
     b.addEventListener("mouseenter",function(){if(!(mausTal&&mausTal.matches))return;clearTimeout(vorTimer);vorTimer=setTimeout(function(){vorschau=true;zeigeModus(b.dataset.z);},120);});
     b.addEventListener("mouseleave",function(){if(!(mausTal&&mausTal.matches))return;clearTimeout(vorTimer);vorTimer=setTimeout(function(){vorschau=false;zeigeModus(modus);},120);});
-    b.addEventListener("focus",function(){zeigeModus(b.dataset.z);});
+    b.addEventListener("focus",function(){/* 20.12 Vorschau nur bei Tastatur-Fokus: Tipp am Telefon verschob sonst die Knoepfe, der Klick ging daneben */if(b.matches&&!b.matches(":focus-visible"))return;zeigeModus(b.dataset.z);});
     b.addEventListener("blur",function(){zeigeModus(modus);});
   });
   jetzt();bewege(tal.dataset.zeit);setInterval(function(){if(modus==="jetzt"&&!vorschau)jetzt();},60000);
