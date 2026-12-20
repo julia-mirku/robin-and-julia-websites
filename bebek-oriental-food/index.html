@@ -841,6 +841,9 @@ html[lang="de"] :is(a,button,.badge,.enjoy,.recht-d,.tag,.ph,.tfx) .l[data-l="en
 /* Handy: groessere Tippflaechen, Aussehen gleich */
 @media (max-width:960px){:is(.lang button,.gchip,.glink,.men,.mehr2,.recht-l button,.mtab,.fcol a,.enjoy a,.call,.tel){position:relative}:is(.lang button,.gchip,.glink,.men,.mehr2,.recht-l button,.mtab,.fcol a,.enjoy a,.call,.tel)::before{content:"";position:absolute;inset:-7px -3px;border-radius:0}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* 20.12.: Handy quer: Efeu nicht ueber Adresse und Logo; Doppeltipp markiert keinen Text in den Wort-Kaertchen */
+@media (max-width:960px) and (orientation:landscape) and (max-height:520px){.hero .dach_l.dach_l{--k:.2;left:-40px}.hero .dach_m{--k:.3;top:-24px;left:30%}}
+.chip{-webkit-user-select:none;user-select:none}
 /* Schatten der Tueten ohne filter: gleicher Anblick, kein Ruckeln beim Scrollen (Julia 17.12.) */
 .tueten .tuete{filter:none}
 .tuete::before,.tuete::after{content:"";position:absolute;z-index:-1;left:0;right:0;pointer-events:none}
