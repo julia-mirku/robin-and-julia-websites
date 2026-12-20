@@ -1045,7 +1045,7 @@ if(f&&b){const s=()=>{const i=[...f.children].findIndex(x=>x.classList.contains(
 (()=>{
 const F=['#D0A78F','#E6BDBB','#E79AB5','#DD6F9A','#E25C98','#F0652C','#C41730','#741026','#552A86'],RGB=F.map(h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)));
 let ton=2;const alle=[];
-const lade=s=>new Promise((g,f)=>{const i=new Image();i.onload=()=>g(i);i.onerror=f;i.src=s});
+const WARTE=[1500,4000,10000],lade=s=>new Promise((g,f)=>{let n=0;const hol=()=>{const i=new Image();i.onload=()=>g(i);i.onerror=e=>{if(n>=WARTE.length)return f(e);setTimeout(()=>{n++;hol()},WARTE[n])};i.src=n?s+(s.includes('?')?'&':'?')+'r='+n:s};hol()});
 document.querySelectorAll('.mg').forEach(e=>{const im=e.querySelector('img'),m=im.getAttribute('src').match(/(m[1245689])\.webp/);if(m)alle.push({e,n:m[1]})});
 let uhr=0;const atem=async()=>{if(performance.now()-uhr>5){await new Promise(g=>setTimeout(g,12));uhr=performance.now()}};
 async function bereit(o){if(o.start)return;o.start=1;
