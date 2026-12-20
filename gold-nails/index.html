@@ -1215,7 +1215,7 @@ html[lang=en] .lang:before{transform:translateX(calc(100% + 3px))}
 /* niedrige Fenster: erster Bildschirm samt Lackwand passt ganz hinein */
 @media (min-width:901px) and (max-height:810px){html body #hero.hero.b{padding-bottom:140px}#hero.hero.b .hero-grid{min-height:0}#hero h1{font-size:clamp(44px,min(5.6vw,9.6vh),92px)}#hero .sub{margin-top:14px}#hero .hero-cta{margin-top:18px!important}#hero .nv-pills{margin-top:12px}#hero .facts{margin-top:20px}#hero .regal{bottom:16px}}
 /* Zweite Prüfung 17.12.2026: keine Ein-Wort-Zeilen, Kerbe auf der Abrisslinie, Schatten der Galerie nicht abgeschnitten */
-#atelier .result .name,#kritiken h2.t,.prow>span:first-child{text-wrap:balance}
+#atelier .result .name,#kritiken h2.t,.prow>span:first-child,#atelier .sec-head .lead{text-wrap:balance}
 #atelier .stage-cap{align-items:baseline!important}
 #hero .ticket{-webkit-mask-image:radial-gradient(circle 9px at 0 calc(100% - var(--kb,64px)),#0000 98%,#000),radial-gradient(circle 9px at 100% calc(100% - var(--kb,64px)),#0000 98%,#000);mask-image:radial-gradient(circle 9px at 0 calc(100% - var(--kb,64px)),#0000 98%,#000),radial-gradient(circle 9px at 100% calc(100% - var(--kb,64px)),#0000 98%,#000)}
 /* Safari: filter:drop-shadow bremst das Scrollen und laesst oben ein schwarzes Feld stehen */
@@ -1356,7 +1356,7 @@ html:has(#sheet.open){overflow:hidden}
     <div class="sec-head reveal">
       <div><span class="kicker" data-en="Set Studio · try before you book">Set-Studio · erst ansehen, dann buchen</span>
       <h2 class="t" data-en="Design <em>your set</em>">Gestalten Sie <em>Ihr Set</em></h2></div>
-      <p class="lead" data-en="Length, shape, design and finish: the hand shows it, the price follows the Gold Nails price list.">Länge, Form, Design und Effekt: Die Hand zeigt es, der Preis folgt der Preisliste von Gold Nails.</p>
+      <p class="lead" data-en="Length, shape, design and finish: the hand shows it, the price follows the Gold&nbsp;Nails price&nbsp;list.">Länge, Form, Design und Effekt: Die Hand zeigt es, der Preis folgt der Preisliste von Gold&nbsp;Nails.</p>
       <button class="wandchip" id="wandChip" hidden><i></i><span data-en="Use your colour from the polish wall">Ihre Farbe von der Lackwand übernehmen</span></button>
     </div>
 <div class="set-grid" id="setgrid">
@@ -4645,6 +4645,7 @@ html body #atelier #stage .result.res-kopie .price{font-size:30px}}
 <dialog class="recht-d" id="recht-dat" lang="de" aria-labelledby="r2"><h2 id="r2">Datenschutz</h2><p>Diese Website setzt keine Cookies. Beim Aufruf verarbeitet der Hoster technisch nötige Daten wie die IP-Adresse.</p><p>Anfragen über WhatsApp laufen über den Dienst von WhatsApp. Dort gelten dessen Datenschutzhinweise.</p><button type="button">Schließen</button></dialog>
 <script>document.querySelectorAll("[data-recht]").forEach(function(b){b.onclick=function(){document.getElementById("recht-"+b.dataset.recht).showModal()}});document.querySelectorAll(".recht-d").forEach(function(d){d.onclick=function(e){if(e.target===d||e.target.tagName==="BUTTON")d.close()}})</script>
 <script>(()=>{const k=document.querySelector('#hero .ticket'),h=k&&k.querySelector('hr');if(!h)return;const f=()=>k.style.setProperty('--kb',(k.clientHeight-h.offsetTop)+'px');f();if('ResizeObserver' in window)new ResizeObserver(f).observe(k)})()</script>
+<script>(()=>{const g=el=>{let t=0;new MutationObserver(()=>{t=Date.now()}).observe(el,{attributes:true,attributeFilter:['class','open']});el.addEventListener('click',e=>{if(e.target===el&&Date.now()-t<450)e.stopImmediatePropagation()},true)};['lb','recht-imp','recht-dat'].forEach(i=>{const e=document.getElementById(i);if(e)g(e)})})()</script>
 <script id="julia-16-12-3-js">
 (()=>{const H=document.documentElement,gr=[...document.querySelectorAll('main>.grain')];
   /* Putz läuft über die Blockgrenzen weiter */
