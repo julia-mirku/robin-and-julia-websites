@@ -603,6 +603,12 @@ footer.ft{background:linear-gradient(to bottom,#120a0d 0%,#0e080a 100%)}
 </style>
 <style id="jr-fuss-css">/* 06.12 Julia: Fusszeile mit Link zu uns statt Entwurf-Leiste */.jr-fuss a{color:inherit!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:2px!important;border:0!important;background:none!important;box-shadow:none!important}.jr-fuss a{white-space:nowrap}.jr-fuss a:hover{opacity:.75}.jr-fuss-z{display:block;width:100%;flex-basis:100%;text-align:center;font-size:13px;line-height:1.5;padding:10px 16px 12px}</style><script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
+<style id="faktur1-20-12">/* 20.12 Julia: Faktur 1 (Putz) auf allen Bloecken bis zum Fuss, im dunklen Ton der Seite (Rezept wie Sushi Momo) */
+#hero,#beides.pad,#theke.pad,#karte.pad,#boxen.pad,#stimmen.pad,#besuch.pad,footer.ft{isolation:isolate}
+footer.ft{position:relative}
+#hero::before,#beides.pad::before,#theke.pad::before,#karte.pad::before,#boxen.pad::before,#stimmen.pad::before,#besuch.pad::before,footer.ft::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:url(img/bg_putz.webp) 0 0/640px 640px repeat;mix-blend-mode:soft-light;opacity:.9;filter:grayscale(1) brightness(.533) contrast(6)}
+</style>
 </head>
 <body>
 
