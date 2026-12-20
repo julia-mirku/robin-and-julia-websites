@@ -355,6 +355,10 @@ main a,main button,main [tabindex]{scroll-margin:88px 0 20px}
 dialog:not(#menue){width:min(620px,calc(100vw - 32px));padding:20px 28px 18px}dialog:not(#menue) h2{font-size:30px;margin-bottom:8px}dialog:not(#menue) p{font-size:15px;line-height:1.45;margin-bottom:8px}dialog:not(#menue) .btn{min-height:44px;margin-top:2px}
 }
 .klein.stand{margin-top:6px;padding-top:0;font-size:13px;text-align:center}
+.summe{position:relative}.hinw{display:none;position:absolute;left:0;bottom:0;font-family:"Big Shoulders",Impact,sans-serif;font-weight:800;font-size:clamp(34px,3.2vw,44px);line-height:1.02;max-width:7.5em}
+.misch.leer .summe .gross,.misch.leer .summe small{visibility:hidden}.misch.leer .hinw{display:block}
+.misch.leer #misch-buchen{opacity:.35;pointer-events:none;cursor:default}
+.entw{margin-top:10px;font-size:13px;line-height:1.4;color:#a9b1b7}
 </style>
 </head>
 <body>
@@ -411,9 +415,10 @@ dialog:not(#menue){width:min(620px,calc(100vw - 32px));padding:20px 28px 18px}di
         <button type="button" data-w="b" aria-pressed="true"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"><path d="M5 5v9c0 9 5 15.500 12 15.500S29 23 29 14V5M5 14c3 0 5-3.500 12-3.500S26 14 29 14M12.500 17.500h9"/></svg>Bart</button>
         <button type="button" data-w="a" aria-pressed="false"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"><path d="M4 12.500C9 6.500 20 5.500 30 10.500M6 22c5.500-6.500 16.500-6.500 22 0-5.500 6-16.500 6-22 0z"/><circle cx="17" cy="22" r="2.800"/></svg>Augen&shy;brauen</button>
       </div>
-      <div class="summe" aria-live="polite"><span class="gross" id="betrag">50</span><small>CHF</small></div>
+      <div class="summe" aria-live="polite"><span class="gross" id="betrag">50</span><small>CHF</small><span class="hinw">Bitte eine Leistung&nbsp;wählen</span></div>
       <p class="was" id="was"></p>
-      <a class="btn n" href="https://salonkee.ch/salon/barber-novelo?lang=de" target="_blank" rel="noopener">Termin buchen</a>
+      <a class="btn n" id="misch-buchen" href="https://salonkee.ch/salon/barber-novelo?lang=de" target="_blank" rel="noopener">Termin buchen</a>
+      <p class="entw">Hinweis zum Entwurf: Bei der Buchung wählst du die Leistungen noch einmal.</p>
     </div>
     <div class="liste">
       <h3>Weitere Schnitte</h3>
@@ -520,12 +525,14 @@ $$("[data-kar]").forEach(function(k){
 var P={h:35,b:20,a:10,hb:50,ha:40,hba:60},N={h:"Haarschnitt",b:"Bart",a:"Augenbrauen"},be=$("#betrag"),was=$("#was"),raf;
 function rechne(sofort){
   var w=$$(".wahl [aria-pressed=true]").map(function(e){return e.dataset.w}),k=w.join(""),einzeln=w.reduce(function(s,x){return s+P[x]},0),preis=P[k]||einzeln,
-  na=w.map(function(x){return N[x]}),titel=na.length>1?na.slice(0,-1).join(", ")+" und "+na[na.length-1]:na[0]||"Noch nichts gewählt",spar=einzeln-preis;
+  na=w.map(function(x){return N[x]}),titel=na.length>1?na.slice(0,-1).join(", ")+" und "+na[na.length-1]:na[0]||"",spar=einzeln-preis;
   was.textContent=titel;var s=document.createElement("span");s.textContent=!w.length?"Haare, Bart oder Augenbrauen":spar?spar+" CHF günstiger als einzeln":w.length>1?"Zwei einzelne Leistungen":"Einzeln gebucht";was.appendChild(s);
+  /* ohne Auswahl: Hinweis statt 0 CHF, Buchen blass */var mi=$(".misch"),bu=$("#misch-buchen"),leer=!w.length;mi.classList.toggle("leer",leer);bu.setAttribute("aria-disabled",leer?"true":"false");bu.tabIndex=leer?-1:0;
   cancelAnimationFrame(raf);var von=+be.textContent,t0=performance.now();
   if(sofort||ruhe||document.hidden){be.textContent=preis;return}
   (function lauf(t){var f=Math.min(1,Math.max(0,(t-t0)/380));be.textContent=Math.round(von+(preis-von)*(1-Math.pow(1-f,3)));if(f<1)raf=requestAnimationFrame(lauf)})(t0);
 }
+$("#misch-buchen").addEventListener("click",function(e){if(this.getAttribute("aria-disabled")==="true")e.preventDefault()});
 $$(".wahl button").forEach(function(b){b.addEventListener("click",function(){b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true");rechne()})});rechne(true);
 
 /* Öffnungszeiten, Ortszeit Schweiz */
