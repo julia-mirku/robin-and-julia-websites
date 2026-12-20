@@ -715,6 +715,22 @@ html:not(.kh) .krinde{display:block}
 .recht{display:inline-flex;gap:16px}.recht button{background:none;border:0;padding:6px 0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.recht button:hover{color:var(--gold2)}
 dialog{border:0;border-radius:22px;padding:28px;max-width:min(520px,90vw);background:var(--milk);color:var(--ink);margin:auto}dialog::backdrop{background:rgba(20,16,11,.6)}dialog h2{font-size:30px;margin:0 0 12px}</style><script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
+<style id="juli-20-12">
+/* Reife: Käselaib von oben statt Medaille */
+.disc:before{display:none!important}
+.disc,.disc.b{background:radial-gradient(circle at 50% 42%,#fcebb0 0,#f4d683 55%,#e9c262 100%)!important;border:7px solid #9a6a36;box-shadow:inset 0 0 0 2px rgba(255,248,225,.55),0 16px 30px -12px rgba(74,46,22,.42)!important;color:#3a2208;transform:none!important;animation:none!important}
+.disc:after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;background:radial-gradient(ellipse 4.5% 3.6% at 24% 30%,rgba(196,150,60,.45) 98%,transparent),radial-gradient(ellipse 3.4% 2.8% at 78% 26%,rgba(196,150,60,.4) 98%,transparent),radial-gradient(ellipse 4% 3.2% at 80% 72%,rgba(196,150,60,.42) 98%,transparent),radial-gradient(ellipse 3% 2.5% at 20% 74%,rgba(196,150,60,.38) 98%,transparent)}
+.disc .in{position:relative;z-index:1}
+.medal{padding-top:18px!important}
+@media (max-width:700px){.disc,.disc.b{border-width:5px}}
+/* Rechner: ein Teller pro Person rund um das Brett */
+.pot{container-type:inline-size}
+.plate{position:absolute;left:50%;top:50%;width:var(--d,12cqw);aspect-ratio:1;margin:calc(var(--d,12cqw)/-2) 0 0 calc(var(--d,12cqw)/-2);border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fffbf2 0 50%,#eadcc2 55%,#fdf8ee 62%,#e4d2b2 100%);box-shadow:0 3px 7px rgba(60,35,15,.32);opacity:0;transform:rotate(var(--a)) translateY(-46cqw) rotate(calc(-1*var(--a))) scale(.3);transition:transform .45s cubic-bezier(.3,1.3,.5,1),opacity .3s,width .45s,margin .45s}
+.plate.on{opacity:1;transform:rotate(var(--a)) translateY(-46cqw) rotate(calc(-1*var(--a)))}
+.plate:after{content:"";position:absolute;left:24%;top:35%;width:52%;height:28%;border-radius:2px;background:linear-gradient(180deg,#fae6a4,#f0cb6a);box-shadow:inset 0 -2px 0 #b9823c,0 1px 2px rgba(90,55,20,.35);transform:rotate(var(--r,0deg))}
+.plate:before{content:"";position:absolute;left:34%;top:42%;width:9%;height:8%;border-radius:50%;background:rgba(190,140,50,.45);z-index:1;transform:rotate(var(--r,0deg))}
+@media (prefers-reduced-motion:reduce){.plate{transition:opacity .2s}}
+</style>
 </head>
 <body>
 
@@ -760,8 +776,8 @@ dialog{border:0;border-radius:22px;padding:28px;max-width:min(520px,90vw);backgr
   <div class="wrap pgrid">
     <div class="ptxt rv"><span class="kick">Reifezeit</span><h2 data-nonb>Guter Bergkäse braucht Zeit</h2><p>Bei uns reift er neun oder achtzehn Monate.<br>Je länger er liegt, desto kräftiger wird er.</p></div>
     <div class="medals">
-      <div class="medal rv" data-swing><div class="disc b"><div class="in"><small>Bergkäse</small><b>9</b><small>Monate</small></div></div><h3>Der junge</h3><p>Noch geschmeidig und mild-würzig</p></div>
-      <div class="medal rv" data-swing><div class="disc b"><div class="in"><small>Bergkäse</small><b>18</b><small>Monate</small></div></div><h3>Der lange gereifte</h3><p>Fester, kräftiger und lange am Gaumen</p></div>
+      <div class="medal rv"><div class="disc b"><div class="in"><small>Bergkäse</small><b>9</b><small>Monate</small></div></div><h3>Der junge</h3><p>Noch geschmeidig und mild-würzig</p></div>
+      <div class="medal rv"><div class="disc b"><div class="in"><small>Bergkäse</small><b>18</b><small>Monate</small></div></div><h3>Der lange gereifte</h3><p>Fester, kräftiger und lange am Gaumen</p></div>
     </div>
   </div>
 </section>
@@ -1047,14 +1063,14 @@ go(0); addEventListener('resize',()=>go(cur));
 
 /* --- Fondue-Rechner --- */
 const pot=Q('#pot'); const FC=['#3c6e9e','#b5272d','#5b7a35','#e3a72f','#7a4e25','#8a5aa8','#2f8f86','#d06a2c','#455a64','#c2185b','#6d8b2f','#1f6fb2'];
-for(let i=0;i<12;i++){ const f=document.createElement('div'); f.className='fork'; f.style.transform='rotate('+(i*30+15)+'deg)'; f.style.setProperty('--fc',FC[i]); f.innerHTML='<i></i>'; pot.appendChild(f); }
+const NMAX=30; for(let i=0;i<NMAX;i++){ const f=document.createElement('div'); f.className='plate'; f.style.setProperty('--a','20deg'); f.style.setProperty('--r',(((i*37)%60)-30)+'deg'); pot.appendChild(f); }
 let n=4, mode='f'; const G={f:200,r:200};
-function calc(){ Q('#gnum').textContent=n; Q('.gl').innerHTML=(n===1?'Person':'Personen')+'<br>am Tisch'; QA('.fork').forEach((f,i)=>f.classList.toggle('on',i<n));
+function calc(){ Q('#gnum').textContent=n; Q('.gl').innerHTML=(n===1?'Person':'Personen')+'<br>am Tisch'; pot.style.setProperty('--d',Math.min(12,228/n).toFixed(2)+'cqw'); QA('.plate').forEach((f,i)=>{ if(i<n) f.style.setProperty('--a',(20+i*360/n).toFixed(2)+'deg'); f.classList.toggle('on',i<n); });
   const w=g=>g>=1000?String(g/1000).replace('.',','):g, u=g=>g>=1000?'kg':'g';
   { const g=n*(mode==='f'?200:100); Q('#gres').innerHTML=w(g)+' <small>'+u(g)+'</small>'; }
-  Q('#gtxt').textContent=mode==='f'?'Zum Vesper rechnet man rund 200 g Käse pro Person, dazu Brot und etwas Obst.':'Als Abschluss nach dem Essen reichen rund 100 g Käse pro Person.'; Q('#minus').disabled=n<=1; Q('#plus').disabled=n>=12; }
+  Q('#gtxt').textContent=mode==='f'?'Zum Vesper rechnet man rund 200 g Käse pro Person, dazu Brot und etwas Obst.':'Als Abschluss nach dem Essen reichen rund 100 g Käse pro Person.'; Q('#minus').disabled=n<=1; Q('#plus').disabled=n>=NMAX; }
 {const gl=()=>{const p=Q('#gtxt'),m=mode;p.style.minHeight='';let h=0;['f','r'].forEach(x=>{mode=x;calc();h=Math.max(h,p.offsetHeight)});mode=m;calc();p.style.minHeight=h+'px'};addEventListener('load',gl);addEventListener('resize',gl);if(document.fonts)document.fonts.ready.then(gl)}
-Q('#plus').addEventListener('click',()=>{n=Math.min(12,n+1);calc();}); Q('#minus').addEventListener('click',()=>{n=Math.max(1,n-1);calc();});
+Q('#plus').addEventListener('click',()=>{n=Math.min(NMAX,n+1);calc();}); Q('#minus').addEventListener('click',()=>{n=Math.max(1,n-1);calc();});
 QA('.mode button').forEach(b=>b.addEventListener('click',()=>{ mode=b.dataset.m; QA('.mode button').forEach(x=>x.classList.toggle('on',x===b)); Q('#pimgF').classList.toggle('on',mode==='f'); Q('#pimgR').classList.toggle('on',mode==='r'); Q('#calckick').style.visibility=mode==='r'?'hidden':''; calc(); }));
 
 calc();
