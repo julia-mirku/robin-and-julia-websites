@@ -852,6 +852,7 @@ function zeigPunkt(i){
   blase.style.left=left+'px';blase.style.top=Math.max(8,top)+'px';blase.classList.add('an');
 }
 rb.addEventListener('click',function(e){var b=e.target.closest('.punkt');if(b){e.stopPropagation();zeigPunkt(+b.dataset.i)}else{blase.classList.remove('an');[].forEach.call(rb.querySelectorAll('.punkt'),function(x){x.setAttribute('aria-pressed','false')})}});
+D.addEventListener('pointerup',function(e){if(blase.classList.contains('an')&&!rb.contains(e.target)){blase.classList.remove('an');[].forEach.call(rb.querySelectorAll('.punkt'),function(x){x.setAttribute('aria-pressed','false')})}});
 if(W.matchMedia('(hover:hover)').matches){rb.addEventListener('mouseover',function(e){var b=e.target.closest('.punkt');if(b)zeigPunkt(+b.dataset.i)})}
 if('IntersectionObserver' in W&&!reduce){var io3=new IntersectionObserver(function(es){if(es[0].isIntersecting){[].forEach.call(rb.querySelectorAll('.punkt'),function(b,i){setTimeout(function(){b.classList.add('puls')},300*i)});io3.disconnect()}},{threshold:.5});io3.observe(rb)}
 
@@ -923,6 +924,8 @@ addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(lauf)},{passive:tru
 <style id="jr-quer-css">/* 14.12: Telefon quer und kleines Tablet, nichts überlappt */
 .kopf nav a,.kopf .tel span{white-space:nowrap}
 @media (min-width:900px) and (max-width:1100px){.kopf nav a{padding-left:9px;padding-right:9px}.kopf .tel{width:42px;padding:0}.kopf .tel span{display:none}}
+/* 21.12: Telefon quer, Menue auf hellem Lampenfoto lesbar */
+@media (max-height:520px) and (orientation:landscape){.kopf:not(.hell):not(.dunkel) nav a{text-shadow:0 1px 3px rgba(0,0,0,.6),0 0 12px rgba(0,0,0,.4)}}
 </style>
 <script id="bild-nachladen-js">
 /* Bild-Nachladen 20.12.2026, v3 (v2 + Kurzschreibweise mit var(), genau ein Versuch je Fehler): Foto oder Hintergrund, das beim ersten Mal nicht kam (z. B. GitHub 503),
