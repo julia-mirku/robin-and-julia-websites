@@ -226,6 +226,7 @@ html.v-new .status.night i{background:var(--red);box-shadow:0 0 0 6px var(--red-
 .hrow small{display:block;font-size:13px;color:var(--red);font-weight:600}
 .hrow.today{background:var(--card)}
 @media (hover:hover){.hrow:not(.today):hover{background:color-mix(in srgb,var(--red) 10%,transparent)}}
+.hrow.tipp:not(.today){background:color-mix(in srgb,var(--red) 10%,transparent)}
 .hrow.today .d::after{content:"Heute";margin-left:10px;font:700 11px/1 "Spline Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff8ec;background:var(--red);padding:4px 7px 3px;border-radius:999px;vertical-align:2px}
 
 
@@ -752,6 +753,13 @@ const today=st.open?st.day:st.z.d;
 [1,2,3,4,5,6,0].forEach(d=>{const li=document.createElement('li'); li.className='hrow'+(d===today?' today':''); li.dataset.d=d;
   li.innerHTML='<span class="d">'+NAMES[d]+(CLOSE[d]>24?'<span class="nacht v-new-only">bis 5 Uhr früh</span>':'')+'</span><span class="t">'+T(d)+'</span>';
   hours.appendChild(li);});
+// Tippen auf dem Telefon: Tageszeile leuchtet kurz auf, wie beim Ueberfahren mit der Maus
+(function(){let an=null,uhr=0,y0=0; const aus=()=>{clearTimeout(uhr); if(an){an.classList.remove('tipp'); an=null;}};
+  hours.addEventListener('touchstart',e=>{aus(); const li=e.target.closest('.hrow'); if(!li||li.classList.contains('today')) return;
+    an=li; y0=e.touches[0].clientY; li.classList.add('tipp'); uhr=setTimeout(aus,700);},{passive:true});
+  hours.addEventListener('touchmove',e=>{if(an&&Math.abs(e.touches[0].clientY-y0)>8) aus();},{passive:true});
+  ['touchend','touchcancel'].forEach(t=>hours.addEventListener(t,()=>{if(!an) return; clearTimeout(uhr); uhr=setTimeout(aus,250);},{passive:true}));
+})();
 
 /* ---------- Impressum / Datenschutz ---------- */
 $$('[data-dlg]').forEach(a=>a.addEventListener('click',e=>{const d=document.getElementById(a.dataset.dlg); if(d&&d.showModal){e.preventDefault(); document.documentElement.style.setProperty('--sb',innerWidth-document.documentElement.clientWidth+'px'); d.showModal();}}));
