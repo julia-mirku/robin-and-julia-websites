@@ -771,6 +771,8 @@ html .kswitch.kfloat.ruht:not(#zz){visibility:hidden;transition:opacity .25s,vis
 /* 20.12.2026 Prüfung vor Archiv: Sprungziele wie die anderen, keine Ein-Wort-Zeilen am Telefon quer */
 #brotzeit,#familie{scroll-margin-top:72px}
 @media (orientation:landscape) and (max-height:500px){.gtxt p,.plank p{text-wrap:balance}}
+/* 20.12.2026 Holly/Julia: Knopf im Dunkel am Telefon mit dichter Unterlage */
+@media (max-width:700px){html:not(.kh) .hero .btn-line{background:rgba(26,17,9,.86)}}
 </style></head>
 <body>
 
@@ -995,7 +997,7 @@ function paintChalk(){ const ck=Q('#chalk'); if(!ck) return; const {d,m}=zh(), s
   else if(m<sl[sl.length-1][1]){ const nx=sl.find(([x,y])=>m<y); if(m>=nx[0]){ a='Heute offen'; b='bis '+fmt(nx[1])+' Uhr'; } else { a='Heute wieder'; b='ab '+fmt(nx[0])+' Uhr'; } }
   else { a='Für heute zu'; const w=naechste(); b=(w.i===1?'morgen':w.n)+' ab '+w.a+' Uhr'; }
   sp[0].textContent=a; sp[1].textContent=b; }
-function paintGift(){ const g=Q('#geschenk'); if(!g) return; const n=tag(0), mo=n.getUTCMonth()+1, dd=n.getUTCDate(); g.hidden=!((mo===11&&dd>=15)||mo===12); const gk=g.querySelector('.kick'); if(gk) gk.style.visibility=(mo===12&&dd>24)?'hidden':''; }
+function paintGift(){ const g=Q('#geschenk'); if(!g) return; const n=tag(0), mo=n.getUTCMonth()+1, dd=n.getUTCDate(); g.hidden=!((mo===11&&dd>=15)||(mo===12&&dd<=24)); const gk=g.querySelector('.kick'); if(gk) gk.style.visibility=(mo===12&&dd>24)?'hidden':''; }
 function paintStatus(){ paintChalk(); paintGift(); const s=state();
   QA('.js-status').forEach(e=>e.innerHTML='<span class="dot'+(s.open?' on':'')+'"></span>'+s.txt+' · '+s.sub);
   Q('.js-status2').innerHTML='<span class="dot'+(s.open?' on':'')+'"></span>'+s.txt.replace(/ /g,'\u00a0')+' <small>'+s.sub.replace(/(ab|bis) (\d[\d.]*) Uhr/g,'$1\u00a0$2\u00a0Uhr')+'</small>'; }
