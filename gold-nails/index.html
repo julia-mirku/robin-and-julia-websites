@@ -1686,7 +1686,7 @@ if(H.classList.contains('sv')){(()=>{const stg=$('#aktStage');if(!stg)return;con
       const c=document.createElement('span');c.className='cord';c.innerHTML='<i></i>';pn.appendChild(c)})}
   const lift=(u,e)=>e*(.10+.86*Math.pow(u,1.35));          /* Anteil der Höhe, um den der Saum angehoben ist */
   function draw(){if(!N)build();const G=.045;              /* gerafft bleiben 17 % der Bahnbreite am Rand */
-    const ex=Math.max(0,Math.min(1,AXW?(cur-.5)/.22:(cur-.86)/.14)),EX=-(W*G+26)*(ex*ex*(3-2*ex));   /* am Schluss gleitet die Raffung hinter den Kartenrand */
+    const ex=Math.max(0,Math.min(1,(cur-.86)/.14)),EX=-(W*G+26)*(ex*ex*(3-2*ex));   /* am Schluss gleitet die Raffung hinter den Kartenrand */
     P.forEach(pn=>{const st=pn.children;let x=EX;
       const EE=[];for(let i=0;i<N;i++){const u=i/(N-1),dl=.26*(1-u);const q=Math.max(0,Math.min(1,(cur-dl)/(1-dl)));EE.push(q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2)}
       for(let i=0;i<N;i++){const e=EE[i];
@@ -1700,11 +1700,11 @@ if(H.classList.contains('sv')){(()=>{const stg=$('#aktStage');if(!stg)return;con
       const c=st[N];const eo=Math.max(0,Math.min(1,(cur-.45)/.4));const cy=Hh*.56;
       c.style.opacity=eo.toFixed(3);c.style.top=cy+'px';c.style.width=(W*G*1.05)+'px';c.style.transform=`translateX(${EX.toFixed(2)}px) scaleX(${(.3+.7*eo).toFixed(3)})`})}
   addEventListener('resize',()=>{N=0;drawn=-1;draw()});
-  let opened=false,drawn=-1;function tick(){raf=0;const tg=rm?1:(opened&&force===null?1:target());if(!opened&&tg>.12)opened=true;tgt=force!==null?force:(opened?1:tg);const k=force!==null?.2:.075;const d=tgt-cur;const lim=opened?(AXW?.015:.012):.022;const st=Math.max(-lim,Math.min(lim,d*k));cur=Math.abs(d)<.0008?tgt:cur+(force!==null?d*k:st);if(cur!==drawn){drawn=cur;draw()}stg.classList.toggle('vh-off',cur>=1&&tgt>=1);if(cur!==tgt)raf=requestAnimationFrame(tick)}
-  let AXW=0;const kick=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+  let opened=false,drawn=-1;function tick(){raf=0;const tg=rm?1:(opened&&force===null?1:target());if(!opened&&tg>.12)opened=true;tgt=force!==null?force:(opened?1:tg);const k=force!==null?.2:.075;const d=tgt-cur;const lim=opened?.012:.022;const st=Math.max(-lim,Math.min(lim,d*k));cur=Math.abs(d)<.0008?tgt:cur+(force!==null?d*k:st);if(cur!==drawn){drawn=cur;draw()}stg.classList.toggle('vh-off',cur>=1&&tgt>=1);if(cur!==tgt)raf=requestAnimationFrame(tick)}
+  const kick=()=>{if(!raf)raf=requestAnimationFrame(tick)};
   addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);draw();kick();
   /* Aktwechsel: kurz zu, dann wieder offen – weich, ohne Klassen-Sprung */
-  window.__svAkt=fn=>{AXW=1;force=0;kick();setTimeout(()=>{fn();force=null;kick()},380)};
+  window.__svAkt=fn=>{force=0;kick();setTimeout(()=>{fn();force=null;kick()},430)};
 })()}
 
 
