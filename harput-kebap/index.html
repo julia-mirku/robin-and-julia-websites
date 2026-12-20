@@ -220,14 +220,14 @@ html.v-new .status.night i{background:var(--red);box-shadow:0 0 0 6px var(--red-
 /* ---------- Öffnungszeiten & Anfahrt ---------- */
 .visit{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4vw,64px);align-items:start;margin-top:36px}
 .hours{list-style:none;margin:0;padding:0}
-.hrow{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:13px 14px;margin:0 -14px;border-radius:10px;cursor:pointer;border:1px solid transparent;border-bottom-color:var(--line);transition:background-color .2s,border-color .2s}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:13px 14px;margin:0 -14px;border-radius:10px;border:1px solid transparent;border-bottom-color:var(--line);transition:background-color .2s,border-color .2s}
 .hrow .d{font-weight:600}
 .hrow .t{font-variant-numeric:tabular-nums;font-weight:500;text-align:right}
 .hrow small{display:block;font-size:13px;color:var(--red);font-weight:600}
 .hrow.today{background:var(--card)}
 .hrow.today .d::after{content:"Heute";margin-left:10px;font:700 11px/1 "Spline Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff8ec;background:var(--red);padding:4px 7px 3px;border-radius:999px;vertical-align:2px}
-.hrow.sel{border-color:var(--red);background:var(--card-h)}
-@media (hover:hover){.hrow:hover{border-color:color-mix(in srgb,var(--red) 60%,transparent);background:var(--card-h)}}
+
+
 .map{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card);aspect-ratio:16/10}
 .map{position:relative}
 .map iframe{width:100%;height:100%;border:0;display:block}
@@ -745,13 +745,11 @@ function paintStatus(){ const en=document.documentElement.lang.indexOf('en')===0
 
 setInterval(()=>{st=state();paintStatus();tagNeu();},60000);
 
-// Öffnungszeiten als Liste: heute markiert, Klick wählt einen Tag
+// Öffnungszeiten als Liste: heute markiert
 const hours=$('#hours'), T=d=>OPEN[d]+':00 bis 23:00';
 const today=st.open?st.day:st.z.d;
-[1,2,3,4,5,6,0].forEach(d=>{const li=document.createElement('li'); li.className='hrow'+(d===today?' today':''); li.tabIndex=0; li.dataset.d=d;
+[1,2,3,4,5,6,0].forEach(d=>{const li=document.createElement('li'); li.className='hrow'+(d===today?' today':''); li.dataset.d=d;
   li.innerHTML='<span class="d">'+NAMES[d]+(CLOSE[d]>24?'<span class="nacht v-new-only">bis 5 Uhr früh</span>':'')+'</span><span class="t">'+T(d)+'</span>';
-  const pick=()=>{$$('.hrow',hours).forEach(x=>x.classList.toggle('sel',x===li));};
-  li.addEventListener('click',pick); li.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});
   hours.appendChild(li);});
 
 /* ---------- Impressum / Datenschutz ---------- */
