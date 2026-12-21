@@ -215,6 +215,8 @@ html.fry-zieht,html.fry-zieht *{cursor:grabbing!important}
 .dip-tipp{display:flex;align-items:center;gap:6px;margin:0 0 -6px 18px;font-weight:800;font-size:14px;color:var(--ketchup);opacity:0;transition:opacity .4s ease}
 .dip-tipp svg{width:30px;height:24px;order:2}
 .dip-tipp{white-space:nowrap}
+/* 21.12 «Sie»: laengerer Hinweis macht die Spalte nicht breiter */
+@media (min-width:861px){.dips-box .dip-tipp{width:0;min-width:100%;white-space:normal}.dips-box{min-width:311px}}
 @media (max-width:640px){.dip-tipp{font-size:12.5px;margin:0 0 -2px 0}}
 .pommes.fertig .dip-tipp{opacity:1}
 .pommes.fertig .dip-tipp.weg{opacity:0}
@@ -731,11 +733,11 @@ h2.mit-umlaut{padding-top:.36em}
     </div>
     <div class="rv">
       <div class="kicker" style="color:var(--ketchup)">Zum Ausprobieren</div>
-      <h2 id="bauTitel">Bau deinen Burger</h2>
-      <p style="margin:14px 0 0;font-weight:500;color:var(--grau);max-width:28em">Tippe auf eine Zutat: Sie kommt auf den Burger. Nochmals tippen: Sie kommt weg. Gefällt er dir? Leg ihn in die Bestellung.</p>
+      <h2 id="bauTitel">Bauen&nbsp;Sie Ihren&nbsp;Burger</h2>
+      <p style="margin:14px 0 0;font-weight:500;color:var(--grau);max-width:28em">Tippen Sie auf eine Zutat – sie kommt auf den Burger. Nochmals tippen – sie kommt weg. Gefällt er Ihnen? Legen&nbsp;Sie&nbsp;ihn in&nbsp;die&nbsp;Bestellung.</p>
       <div class="zutaten" id="zutaten"></div>
       <div class="bau-zeile">
-        <span class="bau-liste" id="bauListe">Dein Burger: Brot · Käse · Speck · Fleisch · Brot</span>
+        <span class="bau-liste" id="bauListe">Ihr Burger: Brot · Käse · Speck · Fleisch · Brot</span>
         <button class="leer" id="bauLeer" type="button">Neu anfangen</button>
       </div>
       <div class="bau-knoepfe">
@@ -775,7 +777,7 @@ h2.mit-umlaut{padding-top:.36em}
         <span class="dazu-gruppe"><button class="dazu-btn" type="button" data-art="mayo">+ Mayo</button><button class="dazu-minus" type="button" hidden data-art="mayo" aria-label="Mayo: eins weniger">−</button></span>
       </div>
     </div>
-    <div class="dips-box"><p class="dip-tipp" aria-hidden="true"><svg viewBox="0 0 40 30"><path d="M4 4q18 2 26 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M24 22l6 3 1-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Zieh die Pommes in eine Sauce</p>
+    <div class="dips-box"><p class="dip-tipp" aria-hidden="true"><svg viewBox="0 0 40 30"><path d="M4 4q18 2 26 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M24 22l6 3 1-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Ziehen&nbsp;Sie die Pommes&nbsp;in&nbsp;eine&nbsp;Sauce</p>
     <div class="dip-feld" id="dipFeld">
     <svg class="dips" viewBox="0 0 250 210" aria-hidden="true">
       <g class="topf topf-1">
@@ -895,7 +897,7 @@ h2.mit-umlaut{padding-top:.36em}
   <div class="tal-finale">
     <div class="wrap">
       <div class="tal-karte rv">
-        <div class="kicker">So findest du uns</div>
+        <div class="kicker">So finden Sie uns</div>
         <h2 class="tal-titel" id="talTitel">Mitten im Städtli</h2>
         <p class="tal-weg">350 m vom Bahnhof · 4 Min. zu Fuss</p>
         <div class="tal-knoepfe">
@@ -924,12 +926,12 @@ h2.mit-umlaut{padding-top:.36em}
 <div class="korb-hintergrund" id="korbHg" hidden></div>
 <aside class="korb" id="korb" role="dialog" aria-modal="true" aria-labelledby="korbTitel" hidden>
   <div class="korb-kopf">
-    <h2 id="korbTitel">Deine Bestellung</h2>
+    <h2 id="korbTitel">Ihre Bestellung</h2>
     <button class="korb-zu" id="korbZu" type="button" aria-label="Schliessen">×</button>
   </div>
   <div class="korb-inhalt" id="korbInhalt">
     <ul class="korb-liste" id="korbListe"></ul>
-    <p class="korb-leer" id="korbLeer">Noch nichts drin. Bau dir einen Burger oder wähle einen aus der Karte.</p>
+    <p class="korb-leer" id="korbLeer">Noch nichts drin. Bauen Sie Ihren Burger oder wählen Sie einen aus der&nbsp;Karte.</p>
     <p class="korb-preis">Preis bei Abholung oder am Telefon: <a href="tel:+41710000000">071 000 00 00</a></p>
     <form class="korb-form" id="korbForm" novalidate>
       <label>Abholen um<select id="fAbhol" required></select></label>
@@ -1082,7 +1084,7 @@ function zeigen(){
   var namen=["Brot"];
   [].slice.call(bb.children).slice(1,-1).forEach(function(c){if(c.dataset.weg)return;namen.push(c.dataset.extra==="fleisch"?"Extra Fleisch":ART[c.dataset.art].n);});
   namen.push("Brot");
-  liste.textContent="Dein Burger: "+namen.join(" · ");
+  liste.textContent="Ihr Burger: "+namen.join(" · ");
   [].forEach.call(zt.children,function(b){var drin=extra.indexOf(b.dataset.k)>-1;b.setAttribute("aria-pressed",drin?"true":"false");b.classList.toggle("drin",drin);});
   passen();
 }
@@ -1376,7 +1378,7 @@ function abgleichen(){
     if(n>0)b.setAttribute("data-n",n);else b.removeAttribute("data-n");
     if(mi)mi.hidden=n<1;
   });
-  var br=document.getElementById("bauRaus");if(br&&typeof bb!=="undefined"){br.hidden=menge(schluessel("Dein Burger",bauSchichten()))<1;}
+  var br=document.getElementById("bauRaus");if(br&&typeof bb!=="undefined"){br.hidden=menge(schluessel("Ihr Burger",bauSchichten()))<1;}
 }
 function rein(it){
   var key=it.name+"|"+(it.schichten||[]).join(",");
@@ -1403,7 +1405,7 @@ document.getElementById("bauRein").addEventListener("click",function(){
   var mitte=[].slice.call(bb.children).slice(1,-1).filter(function(c){return !c.dataset.weg;});
   var sch=["deckel"].concat(mitte.map(function(c){return c.dataset.art;})).concat(["boden"]);
   var namen=mitte.map(function(c){return c.dataset.extra==="fleisch"?"Extra Fleisch":ART[c.dataset.art].n;});
-  fliegen(bb,stapel(sch,"k-stapel"),function(){rein({name:"Dein Burger",sub:namen.join(" · "),schichten:sch});});
+  fliegen(bb,stapel(sch,"k-stapel"),function(){rein({name:"Ihr Burger",sub:namen.join(" · "),schichten:sch});});
 });
 [].forEach.call(document.querySelectorAll(".plus"),function(b){
   b.addEventListener("click",function(e){
@@ -1424,7 +1426,7 @@ document.getElementById("bauRein").addEventListener("click",function(){
 [].forEach.call(document.querySelectorAll(".dazu-minus"),function(mi){
   mi.addEventListener("click",function(){eins_weniger(schluessel(DAZU[mi.dataset.art]));if(mi.hidden)mi.parentNode.querySelector(".dazu-btn").focus();});
 });
-(function(){var br=document.getElementById("bauRaus");if(!br)return;br.addEventListener("click",function(){eins_weniger(schluessel("Dein Burger",bauSchichten()));if(br.hidden)document.getElementById("bauRein").focus();});
+(function(){var br=document.getElementById("bauRaus");if(!br)return;br.addEventListener("click",function(){eins_weniger(schluessel("Ihr Burger",bauSchichten()));if(br.hidden)document.getElementById("bauRein").focus();});
   new MutationObserver(abgleichen).observe(bb,{childList:true,attributes:true,attributeFilter:["data-weg"],subtree:true});})();
 /* Abholzeiten */
 function zeiten(){
@@ -1479,7 +1481,7 @@ document.getElementById("korbForm").addEventListener("submit",function(e){
   var b=korb.filter(function(x){return x.schichten;})[0],sch=b?b.schichten:["deckel","salat","kaese","speck","fleisch","boden"];
   var pk=document.getElementById("pkBurger");pk.innerHTML="";var st=stapel(sch,"k-stapel");while(st.firstChild)pk.appendChild(st.firstChild);dicht(pk);
   document.getElementById("dankeTitel").textContent="Danke, "+name+"!";
-  document.getElementById("dankeText").textContent="Deine Bestellung ("+anzahl()+" Artikel) liegt "+zeit.replace(/^Heute /,"heute um ").replace(/^Morgen /,"morgen um ").replace(/^([A-Z]\w+) /,"am $1 um ")+" Uhr bereit. Bezahlt wird bei der Abholung.";
+  document.getElementById("dankeText").textContent="Ihre Bestellung ("+anzahl()+" Artikel) liegt "+zeit.replace(/^Heute /,"heute um ").replace(/^Morgen /,"morgen um ").replace(/^([A-Z]\w+) /,"am $1 um ")+" Uhr bereit. Bezahlt wird bei der Abholung.";
   document.getElementById("korbInhalt").hidden=true;
   var dk=document.getElementById("korbDanke");dk.hidden=false;
   var pa=dk.querySelector(".packen");pa.classList.remove("los");void pa.offsetWidth;pa.classList.add("los");
