@@ -485,6 +485,18 @@ body:before{position:absolute!important;inset:0!important;z-index:-1;background:
 /* 21.12: erster Bildschirm nur Kellerfoto (Leiste folgt darunter); Menü oben auf hellem Schleier lesbar */
 @media (min-width:1021px){.hdr:not(.solid):before{content:"";position:absolute;left:0;right:0;top:0;bottom:-6px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(251,245,232,.86) 0,rgba(251,245,232,.78) 60%,rgba(251,245,232,0) 100%)}}
 .hero-bar .ftex{overflow:hidden}
+/* 21.12 Julia: warmes Kellerfoto im ersten Bildschirm, honigfarbene Unterlage statt Grau/Weiss */
+#hero .shade{display:none}
+#hero{background:#D9AE69}
+#hero .ph img{object-position:88% 100%!important}
+#hero .ph:after{background:linear-gradient(90deg,rgba(224,184,117,.8) 0%,rgba(224,184,117,.8) 30%,rgba(224,184,117,.76) 37%,rgba(224,184,117,.6) 44%,rgba(224,184,117,.34) 51%,rgba(224,184,117,.12) 58%,rgba(224,184,117,0) 65%)}
+#hero h1 em,#hero .kick,.hdr:not(.solid) .brand span{color:#123B26}
+@media (max-aspect-ratio:7/4){#hero .ph:after{background:linear-gradient(90deg,rgba(224,184,117,.84) 0%,rgba(224,184,117,.84) 44%,rgba(224,184,117,.76) 50%,rgba(224,184,117,.5) 56%,rgba(224,184,117,.2) 63%,rgba(224,184,117,0) 70%)}}
+@media (max-aspect-ratio:3/2){#hero .ph:after{background:linear-gradient(180deg,rgba(224,184,117,.84) 0%,rgba(224,184,117,.84) 44%,rgba(224,184,117,.6) 50%,rgba(224,184,117,.24) 57%,rgba(224,184,117,0) 64%)}}
+@media (max-aspect-ratio:3/4){#hero .ph img{object-position:62% 100%!important}#hero .ph:after{background:linear-gradient(180deg,rgba(224,184,117,.5) 0%,rgba(224,184,117,.46) 32%,rgba(224,184,117,.2) 44%,rgba(224,184,117,0) 54%)}}
+@media (max-aspect-ratio:3/4) and (min-aspect-ratio:11/20){#hero .ph:after{background:linear-gradient(180deg,rgba(224,184,117,.56) 0%,rgba(224,184,117,.6) 36%,rgba(224,184,117,.84) 46%,rgba(224,184,117,.84) 59%,rgba(224,184,117,.5) 65%,rgba(224,184,117,.16) 71%,rgba(224,184,117,0) 76%)}}
+@media (min-width:1021px){.hdr:not(.solid):before{bottom:-6px;background:linear-gradient(180deg,rgba(228,189,122,.86) 0%,rgba(228,189,122,.8) 70%,rgba(228,189,122,.4) 88%,rgba(228,189,122,0) 100%)}}
+@media (min-width:1021px) and (min-aspect-ratio:3/2){.hdr:not(.solid):before{bottom:-34px;background:linear-gradient(180deg,rgba(228,189,122,.84) 0%,rgba(228,189,122,.8) 48%,rgba(228,189,122,.46) 72%,rgba(228,189,122,.14) 90%,rgba(228,189,122,0) 100%)}}
 /*MEDWEICH*/ /* Юля 24.11: блок медалей — корки и подвал мягче, медали главное */
 .preise{isolation:isolate}
 .preise:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
@@ -549,7 +561,7 @@ body:before{position:absolute!important;inset:0!important;z-index:-1;background:
 <main id="top">
 <!-- HERO: Bänkli vor der Käserei -->
 <section class="hero" id="hero">
-  <div class="ph"><picture><source media="(max-aspect-ratio:3/4)" srcset="img/fake_keller_anschnitt_m.webp"><img src="img/fake_keller_anschnitt_l.webp" alt="Angeschnittener Käselaib im Keller"></picture><div class="whole" aria-hidden="true"><picture><source media="(max-aspect-ratio:3/4)" srcset="img/fake_keller_laib_m.webp"><img src="img/fake_keller_laib_l.webp" alt=""></picture></div><i class="kwire" aria-hidden="true"></i></div>
+  <div class="ph"><picture><source media="(max-aspect-ratio:3/4)" srcset="img/fake_keller_warm_m.webp"><img src="img/fake_keller_warm_l.webp" alt="Angeschnittener Käselaib im Keller"></picture></div>
   <div class="shade"></div>
   <div class="hero-in"><div class="wrap">
     <span class="kick h-line">Familienbetrieb im Toggenburg</span>
@@ -699,11 +711,6 @@ body:before{position:absolute!important;inset:0!important;z-index:-1;background:
 const html=document.documentElement, Q=s=>document.querySelector(s), QA=s=>[...document.querySelectorAll(s)];
 const params=new URLSearchParams(location.search);
 const heroEl=Q('#hero');
-{ const ph=Q('#hero .ph'), whole=ph.querySelector('.whole'), w=ph.querySelector('.kwire');
-  const fin=()=>{whole.style.visibility='hidden'; w.style.opacity=0};
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches) fin(); else setTimeout(()=>{ const t0=performance.now(), D=1500, H=ph.offsetHeight;
-    const st=t=>{ const p=Math.min(1,(t-t0)/D), e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2, c='inset('+(e*100)+'% 0 0 0)'; whole.style.clipPath=c; whole.style.webkitClipPath=c; w.style.opacity=p<.97?.9:0; w.style.transform='translateY('+(e*H)+'px)'; if(p<1) requestAnimationFrame(st); else fin(); };
-    requestAnimationFrame(st); },1100); }
 QA('img').forEach(i=>{ const h=()=>{i.style.visibility='hidden'; const w=i.closest('.weg'); if(w) w.classList.add('noimg'); const bx=i.closest('.famimg,.pot'); if(bx&&!bx.querySelector('img:not([style*=hidden])')) bx.style.display='none'}; if(i.complete&&!i.naturalWidth&&i.getAttribute('src')) h(); i.addEventListener('error',h); });
 
 /* --- Entwurf-Leiste (Regel 22) --- */
