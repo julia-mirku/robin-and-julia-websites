@@ -1045,10 +1045,10 @@ function tisch(W,M,K0,wk){
     mob=BW<768;s=mob?Math.min(2,devicePixelRatio||1):BW>1700?1:Math.min(1.5,devicePixelRatio||1);
     const w=document.querySelector('#shop .wrap').getBoundingClientRect();rand=w.left;
     /* Schrift, die direkt auf dem Tisch steht: hier bleibt das Mehl immer liegen */
-    schutz=[];const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const seen=new Set;
+    schutz=[];const vs=new Map,hub=e=>{const f=e.closest('.fade');if(!f)return 0;if(!vs.has(f)){const m=getComputedStyle(f).transform;vs.set(f,m&&m!=='none'?new DOMMatrix(m).m42:0)}return vs.get(f)};const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const seen=new Set;
     const zu='.karte,.cafe,.planer,.zitat,.kk,.paket,.mmenu,.lb,dialog,header,.heroA,script,style,.fakt,.pfeil,.paketfab,#tisch,.catbild,.gfbild';
-    let n;while(n=tw.nextNode()){const p=n.parentElement;if(!n.data.trim()||seen.has(p)||p.closest(zu))continue;seen.add(p);const q=document.createRange();q.selectNodeContents(p);for(const r of q.getClientRects())if(r.width>2&&r.bottom+sy>T0-40)schutz.push([r.left,r.top+sy-T0,r.right,r.bottom+sy-T0])}
-    for(const e of document.querySelectorAll('.punkte,.such,.versand svg,footer svg,#jr-back')){const r=e.getBoundingClientRect();if(r.height)schutz.push([r.left,r.top+sy-T0,r.right,r.bottom+sy-T0])}
+    let n;while(n=tw.nextNode()){const p=n.parentElement;if(!n.data.trim()||seen.has(p)||p.closest(zu))continue;seen.add(p);const q=document.createRange();q.selectNodeContents(p);const hy=sy-T0-hub(p);for(const r of q.getClientRects())if(r.width>2&&r.bottom+hy>-40)schutz.push([r.left,r.top+hy,r.right,r.bottom+hy])}
+    for(const e of document.querySelectorAll('.punkte,.such,#jahre,.versand svg,footer svg,#jr-back')){const r=e.getBoundingClientRect();const hy=sy-T0-hub(e);if(r.height)schutz.push([r.left,r.top+hy,r.right,r.bottom+hy])}
     /* Zwischenräume der Blöcke */
     const se=[...document.querySelectorAll('main>section[id]')].filter(e=>e.offsetHeight&&!/^(heroA|heroB|zeiten)$/.test(e.id));
     luecken=[];for(let i=1;i<se.length;i++){luecken.push(se[i].getBoundingClientRect().top+sy-T0)}
@@ -1089,7 +1089,7 @@ function tisch(W,M,K0,wk){
     {const m=(y+innerHeight/2)/TH-.5;let n=-1;for(let i=0;i*TH<BH-2;i++)if(!tiles[i]&&(n<0||Math.abs(i-m)<Math.abs(n-m)))n=i;bau=n>=0?{i:n}:null}
     if(bau&&!takt)weiter()}
 
-  function bauen(){messen();const n=[BW,Math.round(T0),BH,luecken.map(Math.round),schutz.length].join();if(n===sig)return;sig=n;
+  function bauen(){messen();const n=[BW,Math.round(T0),BH,luecken.map(Math.round),schutz.map(r=>r.map(Math.round))].join();if(n===sig)return;sig=n;
     box.style.top=T0+'px';box.style.height=BH+'px';gen++;tiles.forEach((t,i)=>{if(t){if(alte[i])alte[i].remove();alte[i]=t.c}});tiles.length=0;bau=null;halb={};offen.clear();da=[];k.los();
     const L=luecken,W=BW,r=rand;
     spuren=mob?[{k:'korb',x:W-26,y:L[0]-14,r:46},{k:'besen',x:-30,y:L[1]+36,r:104,a:-1.15,b:.35,w:40},{k:'korb',x:22,y:L[3]-12,r:42},{k:'besen',x:W+30,y:L[4]-105,r:104,a:4.3,b:2.8,w:40}]:
