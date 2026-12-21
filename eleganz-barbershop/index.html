@@ -1209,30 +1209,100 @@ html body .cuts::after{-webkit-mask-image:linear-gradient(transparent,#000 220px
   function platzda(g){HE.style.paddingBottom='';HB.style.height='';HB.style.bottom='';var u=bon.getBoundingClientRect().bottom+44-HE.getBoundingClientRect().bottom;if(!g||u<=0)return;HB.style.height=HB.offsetHeight+'px';HB.style.bottom='auto';HE.style.paddingBottom=Math.ceil(u)+'px'}
   var BR=innerWidth;addEventListener('resize',function(){if(innerWidth!==BR){BR=innerWidth;zettel()}});
   function mitte(e){var a=e.getBoundingClientRect(),t=T.getBoundingClientRect();return [a.left+a.width/2-t.left,a.top+a.height/2-t.top]}
-  function zurueck(b){b.classList.remove('weg');b.setAttribute('aria-pressed','false');var k=b.querySelector('.kugel');if(b._a){b._a.cancel();b._a=null}k.getAnimations().forEach(function(a){a.cancel()});if(!rm)k.animate([{transform:'scale(.3)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:320,easing:'cubic-bezier(.2,.9,.3,1.2)'})}
-  /* Echter Stoss: die Weisse laeuft im Bogen genau an die Rueckseite der Kugel, beruehrt sie, erst dann rollt die Kugel ins naechste Loch */
-  function rein(b){b.classList.add('weg');b.setAttribute('aria-pressed','true');var k=b.querySelector('.kugel');if(rm)return;
-    W.getAnimations().forEach(function(a){a.cancel()});
-    var m=mitte(b.querySelector('.platz')),w=mitte(W),rk=b.querySelector('.platz').offsetWidth/2,rw=W.offsetWidth/2,z=L.map(mitte).sort(function(p,q){return Math.hypot(p[0]-m[0],p[1]-m[1])-Math.hypot(q[0]-m[0],q[1]-m[1])})[0];
-    var zx=z[0]-m[0],zy=z[1]-m[1],zl=Math.hypot(zx,zy)||1,ux=zx/zl,uy=zy/zl,hx=m[0]-ux*(rk+rw),hy=m[1]-uy*(rk+rw);
-    var and=B.filter(function(x){return x!==b&&!an(x)}).map(function(x){return mitte(x.querySelector('.platz'))}),best=null,i,d,n=26;
-    for(d=0;d<=260;d+=20)for(i=-2;i<=2;i++){var c=[hx-ux*d-uy*i*24*(d?1:0),hy-uy*d+ux*i*24*(d?1:0)],eng=0,pk=[],j,t,x,y,q;
-      for(j=0;j<=n;j++){t=j/n;x=(1-t)*(1-t)*w[0]+2*t*(1-t)*c[0]+t*t*hx;y=(1-t)*(1-t)*w[1]+2*t*(1-t)*c[1]+t*t*hy;pk.push([x-w[0],y-w[1]]);
-        q=rk+rw-Math.hypot(x-m[0],y-m[1]);if(q>1)eng+=q*3;and.forEach(function(o){q=rk+rw-Math.hypot(x-o[0],y-o[1]);if(q>0)eng+=q});if(x<rw+14||y<rw+14||x>T.offsetWidth-rw-14||y>T.offsetHeight-rw-14)eng+=6}
-      eng+=d*.05+Math.abs(i)*2;if(!best||eng<best.e)best={e:eng,p:pk}}
-    var p=best.p,lg=[0],i2;for(i2=1;i2<p.length;i2++)lg.push(lg[i2-1]+Math.hypot(p[i2][0]-p[i2-1][0],p[i2][1]-p[i2-1][1]));
-    var ges=lg[n]||1,T1=Math.round(Math.max(360,Math.min(680,ges*2.1))),e=p[n],fx=e[0]+ux*9,fy=e[1]+uy*9,T3=620,H=64,all=T1+H+260+T3;
-    function tr(a,c){return 'translate('+a.toFixed(1)+'px,'+c.toFixed(1)+'px)'}
-    var kf=p.map(function(a,j){return{transform:tr(a[0],a[1]),offset:Math.pow(lg[j]/ges,.72)*T1/all}});
-    kf.push({transform:tr(e[0],e[1]),offset:(T1+H)/all,easing:'ease-out'},{transform:tr(fx,fy),offset:(T1+H+260)/all});for(i2=n;i2>=0;i2--)kf.push({transform:tr(p[i2][0],p[i2][1]),offset:i2?Math.min(.9999,(T1+H+260+T3*Math.acos(1-2*(9+ges-lg[i2])/(9+ges))/Math.PI)/all):1});
-    W.animate(kf,{duration:all});
-    var T2=Math.round(Math.max(430,Math.min(760,360+zl*2.2))),dreh=Math.round(zl/rk*57.3*(zx<0?-1:1));dreh=(dreh<0?-1:1)*Math.max(200,Math.abs(dreh));
-    b._a=k.animate([{transform:'translate(0,0) scale(1)',opacity:1,easing:'cubic-bezier(.15,.55,.55,1)'},{transform:'translate('+zx+'px,'+zy+'px) rotate('+dreh+'deg) scale(.84)',opacity:1,offset:.82,easing:'ease-in'},{transform:'translate('+zx+'px,'+zy+'px) rotate('+dreh*1.08+'deg) scale(.3)',opacity:0}],{duration:T2,delay:T1+H,fill:'both'})}
+  /* Billard 21.12.: gerechneter Stoss. Zwischen den Stoessen nur Geraden, Bande: Einfall = Ausfall mit dem Rand der Kugel,
+     Treffer: Leistungskugel geht auf der Linie der Mittelpunkte, die Weisse auf der Tangente weiter, Reibung bremst gleichmaessig,
+     Muster und Zahl rollen auf der Kugel (Weg = Winkel x Radius), Licht und Schatten bleiben stehen. */
+  var REIB=520,BANDE=.93,lauf=null,reihe=[],spaeter=[];
+  function hy(x,y){return Math.sqrt(x*x+y*y)}
+  function abst(p,a,b){var x=b[0]-a[0],y=b[1]-a[1],l=x*x+y*y,t=l?((p[0]-a[0])*x+(p[1]-a[1])*y)/l:0;t=t<0?0:t>1?1:t;return hy(p[0]-a[0]-t*x,p[1]-a[1]-t*y)}
+  /* geht es vom Punkt aus nicht, wird die Weisse wie beim Pool von Hand auf eine freie Stelle gelegt (hand) */
+  /* gerader Weg von a nach b ueber die Banden f (0 links, 1 oben, 2 rechts, 3 unten), Spiegelpunkte; null, wenn es so nicht geht */
+  function ueberBande(a,b,f,r,G){var z=b.slice(),i,k,p=[a],q=a,w=[G[0]+r,G[1]+r,G[2]-r,G[3]-r],B2=[];
+    for(i=f.length-1;i>=0;i--){k=f[i]%2;B2[i]=z.slice();z=z.slice();z[k]=2*w[f[i]]-z[k]}
+    for(i=0;i<f.length;i++){k=f[i]%2;var d=[z[0]-q[0],z[1]-q[1]];if(Math.abs(d[k])<1e-6)return null;var t=(w[f[i]]-q[k])/d[k];if(t<=1e-6||t>=1)return null;
+      var s=[q[0]+t*d[0],q[1]+t*d[1]],o=1-k;if(s[o]<w[o]-.01||s[o]>w[o+2]+.01)return null;s[k]=w[f[i]];p.push(s);q=s;z=B2[i]}
+    p.push(b);return p}
+  function frei(p,hind,r){for(var i=1;i<p.length;i++)for(var j=0;j<hind.length;j++)if(abst(hind[j],p[i-1],p[i])<r)return false;return true}
+  function weit(p){for(var l=0,i=1;i<p.length;i++)l+=hy(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);return l}
+  function anfang(p,v){for(var i=p.length-1;i>0;i--){v=Math.sqrt(v*v+2*REIB*hy(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]));if(i>1)v/=BANDE}return v}
+  /* freier Lauf: Start, Richtung, Laenge; prallt ab, bis die Laenge verbraucht ist */
+  function auslauf(a,d,v,r,G){var p=[a],w=[G[0]+r,G[1]+r,G[2]-r,G[3]-r],q=a;d=d.slice();
+    for(var n=0;n<6&&v>4;n++){var L=v*v/2/REIB,t=L,k=-1,i;for(i=0;i<2;i++){if(d[i]>1e-6&&(w[i+2]-q[i])/d[i]<t){t=(w[i+2]-q[i])/d[i];k=i}if(d[i]<-1e-6&&(w[i]-q[i])/d[i]<t){t=(w[i]-q[i])/d[i];k=i}}
+      t=Math.max(0,t);q=[q[0]+t*d[0],q[1]+t*d[1]];p.push(q);if(k<0)break;v=Math.sqrt(Math.max(0,v*v-2*REIB*t))*BANDE;d[k]=-d[k]}
+    return p}
+  var FOLGEN=[[]];(function(){var i,k;for(i=0;i<FOLGEN.length;i++)if(FOLGEN[i].length<4)for(k=0;k<4;k++)if(k!==FOLGEN[i][FOLGEN[i].length-1])FOLGEN.push(FOLGEN[i].concat(k))})();
+  function plane(w,rw,m,rk,hind,loch,rl,G,hand){var best=null,luft=.4;
+    loch.forEach(function(z){FOLGEN.forEach(function(fo){if(fo.length>1)return;var o=ueberBande(m,z,fo,rk,G);if(!o||!frei(o,hind,2*rk+luft))return;
+      var lo=weit(o),ux=o[1][0]-m[0],uy=o[1][1]-m[1],ul=hy(ux,uy)||1;ux/=ul;uy/=ul;var g=[m[0]-ux*(rk+rw),m[1]-uy*(rk+rw)];
+      if(g[0]<G[0]+rw||g[1]<G[1]+rw||g[0]>G[2]-rw||g[1]>G[3]-rw)return;
+      function pruef(c,hand){var n=c.length,a=c[n-2],l=hy(g[0]-a[0],g[1]-a[1]);if(l<2)return;
+        var vx=(g[0]-a[0])/l,vy=(g[1]-a[1])/l,cs=vx*ux+vy*uy;if(cs<.2)return;
+        if(!frei(c,hind,rk+rw+luft)||!frei(c.slice(0,n-1),[m],rk+rw+luft)||abst(m,a,g)<rk+rw-.01||!frei(c,loch,rl+1))return;
+        [150,60].forEach(function(vr){var vo=anfang(o,vr),vc=vo/cs,tx=vx-cs*ux,ty=vy-cs*uy,tl=hy(tx,ty),vt=vc*tl,nach=[g];
+        if(tl>.02){nach=auslauf(g,[tx/tl,ty/tl],vt,rw,G);if(!frei(nach,hind,rk+rw+luft)||!frei(nach,loch,rl+1))return}else vt=0;
+        var e=(1-cs)*520+weit(c)*.35+(n-2)*70+fo.length*220+lo*.5+weit(nach)*.25+(vr<100?40:0);
+        if(!best||e<best.e)best={e:e,c:c,o:o,nach:nach,vo:vo,vc:vc,vt:vt,cs:cs,hand:hand}})}
+      if(!hand)FOLGEN.forEach(function(fw){var c=ueberBande(w,g,fw,rw,G);if(c)pruef(c,null)});
+      else for(var wi=-60;wi<=60;wi+=6)for(var le=60;le<=220;le+=20){var ca=Math.cos(wi/57.3),sa=Math.sin(wi/57.3),s=[g[0]-(ux*ca-uy*sa)*le,g[1]-(uy*ca+ux*sa)*le];
+        if(s[0]>G[0]+rw+4&&s[1]>G[1]+rw+4&&s[0]<G[2]-rw-4&&s[1]<G[3]-rw-4&&hy(s[0]-m[0],s[1]-m[1])>rk+rw+4)pruef([s,g],s)}})});
+    return best||(hand?null:plane(w,rw,m,rk,hind,loch,rl,G,1))}
+  /* Ort und Zeit auf einem geknickten Weg: v = Tempo am Anfang, jede Bande nimmt etwas Tempo */
+  function fahrt(p,v){var s=[],t=0,i;for(i=1;i<p.length;i++){var l=hy(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]),v1=Math.sqrt(Math.max(0,v*v-2*REIB*l)),dt=(v-v1)/REIB;s.push({t:t,dt:dt,v:v,l:l,a:p[i-1],d:l?[(p[i][0]-p[i-1][0])/l,(p[i][1]-p[i-1][1])/l]:[0,0]});t+=dt;v=v1*BANDE}
+    return {s:s,t:t,ende:p[p.length-1]}}
+  function ort(f,t){var i=0,r=[],s;for(;i<f.s.length;i++){s=f.s[i];var x=Math.min(Math.max(0,t-s.t),s.dt),w=Math.min(s.l,s.v*x-REIB*x*x/2);if(x>=s.dt)w=s.l;r.push([s.d,w]);if(t<s.t+s.dt)return {p:[s.a[0]+s.d[0]*w,s.a[1]+s.d[1]*w],w:r}}return {p:f.ende,w:r}}
+  /* Kugel als echte Kugel: Vorderseite = genau das ruhende Bild, Rueckseite traegt dieselbe Zahl */
+  function rollbild(b,k){var D=k.offsetWidth,q=Math.min(2,Math.max(1,window.devicePixelRatio||1)),n=Math.round(D*q),c=document.createElement('canvas'),halb=!!k.closest('.halb'),far=getComputedStyle(b).getPropertyValue('--c').trim(),z=k.querySelector('.zahl'),zr=z.offsetWidth/2;
+    c.width=c.height=n;c.style.cssText='position:absolute;inset:0;width:100%;height:100%;border-radius:50%';
+    function neu2(f){var e=document.createElement('canvas');e.width=e.height=n*(f||1);var x=e.getContext('2d',{willReadFrequently:true});x.scale(q*(f||1),q*(f||1));return x}
+    var F=2,m=neu2(F);m.fillStyle=halb?'#F5F2EA':far;m.fillRect(0,0,D,D);if(halb){m.fillStyle=far;m.fillRect(0,D*.23,D,D*.54)}
+    m.fillStyle='#FBF9F3';m.beginPath();m.arc(D/2,D/2,zr,0,7);m.fill();
+    var cs=getComputedStyle(z),kr=k.getBoundingClientRect(),sk=kr.width/D||1,tn=document.createTreeWalker(z,4).nextNode(),i,rg=document.createRange();m.fillStyle=cs.color;m.font=cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;m.textBaseline='alphabetic';
+    for(i=0;tn&&i<tn.length;i++){rg.setStart(tn,i);rg.setEnd(tn,i+1);var a=rg.getBoundingClientRect(),mt=m.measureText(tn.data[i]),au=mt.fontBoundingBoxAscent||parseFloat(cs.fontSize)*1.04,ab=mt.fontBoundingBoxDescent||parseFloat(cs.fontSize)*.22;m.fillText(tn.data[i],(a.left-kr.left)/sk,((a.top+a.bottom)/2-kr.top)/sk+(au-ab)/2)}
+    var tex=m.getImageData(0,0,n*F,n*F).data,h=neu2(),g=h.createRadialGradient(D*.6,D*.74,0,D*.6,D*.74,D*hy(.6,.74));g.addColorStop(0,'rgba(0,0,0,'+(halb?.36:.42)+')');g.addColorStop(.6,'rgba(0,0,0,0)');h.fillStyle=g;h.fillRect(0,0,D,D);
+    g=h.createRadialGradient(D*.33,D*.27,0,D*.33,D*.27,D*hy(.67,.73));g.addColorStop(0,'rgba(255,255,255,'+(halb?.95:.9)+')');g.addColorStop(.05,'rgba(255,255,255,'+(halb?.95:.9)+')');g.addColorStop(.14,'rgba(255,255,255,.28)');g.addColorStop(.34,'rgba(255,255,255,0)');h.fillStyle=g;h.fillRect(0,0,D,D);
+    h.save();h.beginPath();h.arc(D/2,D/2,D/2,0,7);h.clip();h.shadowColor='rgba(0,0,0,.35)';h.shadowBlur=12*q;h.shadowOffsetY=-6*q;h.beginPath();h.rect(-D,-D,3*D,3*D);h.moveTo(D,D/2);h.arc(D/2,D/2,D/2,0,Math.PI*2,true);h.fillStyle='#000';h.fill('evenodd');h.restore();
+    var li=h.getImageData(0,0,n,n).data,x=c.getContext('2d'),bild=x.createImageData(n,n),o=bild.data,R=n/2,kap=zr/(D/2),N=n*F;
+    k.appendChild(c);z.style.visibility='hidden';
+    return {weg:function(){c.remove();z.style.visibility=''},mal:function(w){var W2=w.filter(function(e){return e[1]>0}).map(function(e){var f=e[1]/(D/2);return [e[0][0],e[0][1],Math.cos(f),Math.sin(f)]}).reverse(),X,Y,j=0,u;
+      for(Y=0;Y<n;Y++)for(X=0;X<n;X++,j+=4){var px=(X+.5-R)/R,py=(Y+.5-R)/R,rr=px*px+py*py;if(rr>1.03){o[j+3]=0;continue}
+        var pz=rr<1?Math.sqrt(1-rr):0;for(u=0;u<W2.length;u++){var e=W2[u],l=px*e[0]+py*e[1],l2=l*e[2]-pz*e[3];pz=l*e[3]+pz*e[2];px+=(l2-l)*e[0];py+=(l2-l)*e[1]}
+        if(pz<0)px=-px;var sch=px*px+py*py<kap*kap,A=(px+1)/2*N-.5,B3=(py+1)/2*N-.5,ax=A<0?0:A>N-1.01?N-1.01:A,ay=B3<0?0:B3>N-1.01?N-1.01:B3,ix=ax|0,iy=ay|0,fx=ax-ix,fy=ay-iy,s=(iy*N+ix)*4,s2=s+N*4,al=sch?0:li[j+3]/255;
+        for(u=0;u<3;u++){var f0=(tex[s+u]*(1-fx)+tex[s+4+u]*fx)*(1-fy)+(tex[s2+u]*(1-fx)+tex[s2+4+u]*fx)*fy;o[j+u]=f0*(1-al)+li[j+u]*al}o[j+3]=255}
+      x.putImageData(bild,0,0)}}}
+  function tisch(){var s=getComputedStyle(T,'::before'),i=(parseFloat(s.left)||22)+5;return [i,i,T.offsetWidth-i,T.offsetHeight-i]}
+  function steht(b){return !b._fort}
+  function einblenden(b){var k=b.querySelector('.kugel');b._fort=0;k.style.opacity='';if(!rm)k.animate([{transform:'scale(.3)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:320,easing:'cubic-bezier(.2,.9,.3,1.2)'})}
+  function ruhe(b){var k=b.querySelector('.kugel');if(b._bild){b._bild.weg();b._bild=null}k.style.transform=k.style.transition=k.style.zIndex=k.style.opacity=''}
+  /* Schluss: Weisse zurueck auf ihren Punkt (wird hingelegt, rollt nicht), dann der naechste Stoss */
+  function schluss(hart){var l=lauf;if(!l)return;lauf=null;cancelAnimationFrame(l.id);ruhe(l.b);l.b._fort=1;W.style.transform='';W.style.opacity='';
+    if(!hart&&l.nah&&!rm)W.animate([{opacity:0},{opacity:1}],{duration:260,easing:'ease-out'});
+    spaeter.splice(0).forEach(function(b){if(!an(b))einblenden(b)});if(!hart)weiter()}
+  function weiter(){if(lauf||!reihe.length)return;var b=reihe.shift();stoss(b)}
+  function zurueck(b){b.classList.remove('weg');b.setAttribute('aria-pressed','false');var i=reihe.indexOf(b);
+    if(i>=0){reihe.splice(i,1);b.querySelector('.kugel').style.opacity='';return}
+    if(lauf&&lauf.b===b){schluss(true);einblenden(b);setTimeout(weiter,340);return}
+    if(lauf){spaeter.push(b);return}einblenden(b)}
+  function rein(b){b.classList.add('weg');b.setAttribute('aria-pressed','true');if(rm){b._fort=1;return}var i=spaeter.indexOf(b);if(i>=0){spaeter.splice(i,1);return}
+    b.querySelector('.kugel').style.opacity='1';reihe.push(b);weiter()}
+  function stoss(b){var k=b.querySelector('.kugel'),pl=b.querySelector('.platz'),m=mitte(pl),w=mitte(W),rk=pl.offsetWidth/2,rw=W.offsetWidth/2,G=tisch(),br=T.offsetWidth,ho=T.offsetHeight,
+      hind=B.filter(function(x){return x!==b&&steht(x)}).map(function(x){return mitte(x.querySelector('.platz'))}),P0=plane(w,rw,m,rk,hind,L.map(mitte),L[0].offsetWidth/2,G);
+    T._plan=P0;if(!P0){b._fort=1;ruhe(b);k.animate([{opacity:1},{opacity:0}],{duration:260});weiter();return}
+    k.style.transform='none';
+    var F1=fahrt(P0.c,anfang(P0.c,P0.vc)),F2=fahrt(P0.o,P0.vo),F3=fahrt(P0.nach,P0.vt),lo=weit(P0.o),VOR=P0.hand?.62:.25,t0=0,bild=null,me=lauf={b:b,id:0,nah:1};
+    function f(n){if(lauf!==me)return;if(T.offsetWidth!==br||Math.abs(T.offsetHeight-ho)>1){schluss();return}if(!t0)t0=n;var t=(n-t0)/1000-VOR,p,q;me.id=requestAnimationFrame(f);if(t<0){if(P0.hand){var a=t+VOR;if(a<.18)W.style.opacity=1-a/.18;else{W.style.transform='translate('+(P0.hand[0]-w[0]).toFixed(2)+'px,'+(P0.hand[1]-w[1]).toFixed(2)+'px)';W.style.opacity=Math.min(1,(a-.18)/.2)}}return}W.style.opacity='';
+      if(t<F1.t)p=ort(F1,t).p;else{p=ort(F3,t-F1.t).p;
+        if(!bild){bild=b._bild=rollbild(b,k);k.style.transition='none'}
+        q=ort(F2,t-F1.t);var weg=q.w.reduce(function(a,e){return a+e[1]},0),rest=lo-weg,na=t-F1.t-F2.t,s=rest<rk*1.1?.44+.56*Math.pow(rest/(rk*1.1),.8):1,op=1;
+        if(na>0){s=.44-.16*Math.min(1,na/.14);op=1-Math.min(1,na/.14)}
+        if(op>0)bild.mal(q.w);k.style.transform='translate('+(q.p[0]-m[0]).toFixed(2)+'px,'+(q.p[1]-m[1]).toFixed(2)+'px) scale('+s.toFixed(3)+')';k.style.opacity=op}
+      W.style.transform='translate('+(p[0]-w[0]).toFixed(2)+'px,'+(p[1]-w[1]).toFixed(2)+'px)';
+      var aus=t-F1.t-Math.max(F2.t+.14,F3.t)-.22;if(aus>0){W.style.opacity=Math.max(0,1-aus/.2);if(aus>=.2)schluss()}}
+    me.id=requestAnimationFrame(f)}
   /* ein Paket ersetzt die einzelnen Leistungen, Kinder kann immer dazu */
   function wahl(b){var k=+b.dataset.b;if(an(b)){zurueck(b);zettel();return}
     B.forEach(function(x){var y=+x.dataset.b;if(an(x)&&k!==3&&y!==3&&((k>3)||(y>3)))zurueck(x)});rein(b);zettel()}
   B.forEach(function(b){b.addEventListener('click',function(){wahl(b)})});
-  neu.addEventListener('click',function(){B.filter(an).forEach(zurueck);zettel()});zettel()})();
+  neu.addEventListener('click',function(){var l=B.filter(an);reihe.slice().forEach(zurueck);if(lauf)schluss(true);l.forEach(function(b){if(an(b))zurueck(b)});zettel()});zettel()})();
 </script>
 <script id="fix4-09-12">
 /* fix4-09-12: Zeilenumbrüche – Wörter mit Bindestrich, Zahl+Einheit, E-Mail nicht trennen (nur wenn es passt); neuer Satz in Überschriften nicht im Zeilenende */
@@ -1327,7 +1397,9 @@ html body{background-color:#202925}html body .hero-bg{background:transparent!imp
 .gx-people.drei li:nth-child(1){--c:#E7B52C}.gx-people.drei li:nth-child(2){--c:#1F4E9E}.gx-people.drei li:nth-child(3){--c:#1E7A4C}
 .gx-people.drei li::before{content:"";position:absolute;left:0;right:0;top:0;height:112px;background:radial-gradient(90% 150% at 50% 10%,#A5304A,#8A2239 55%,#6A172A);border-bottom:9px solid #141716;box-shadow:inset 0 6px 18px rgba(0,0,0,.35);box-sizing:border-box}
 @media(prefers-reduced-motion:no-preference){
-.js .gx-people.drei li.rv .mono{transform:translateX(min(300px,60vw)) rotate(460deg)}
+.js .gx-people.drei li.rv .mono{transform:translateX(300px) rotate(465deg)}
+@media(max-width:500px){.js .gx-people.drei li.rv .mono{transform:translateX(240px) rotate(372deg)}}
+@media(max-width:399px){.js .gx-people.drei li.rv .mono{transform:translateX(190px) rotate(294deg)}}
 .js .gx-people.drei li.rv.in .mono{transform:none;transition:transform 1.5s cubic-bezier(.12,.7,.25,1)}
 .js .gx-people.drei li.rv.in:nth-child(2) .mono{transition-delay:.18s}.js .gx-people.drei li.rv.in:nth-child(3) .mono{transition-delay:.36s}
 }
