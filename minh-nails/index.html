@@ -802,11 +802,11 @@ keyOpen($('#stage'),()=>{if(swiped){swiped=false;return}openLB('img/h/'+cur.img+
 keyOpen($('#vphoto'),()=>openLB('img/w/h2_hell.jpg'));
 
 /* Farbfächer 14.12: alle Farben auf einen Blick, der gewählte Streifen geht auf, nichts zum Blättern */
-const SHOTS=[['h296','Nude','#EEDDD2'],['h206','French','#F3D9DA'],['h279','Pink','#F28AB8'],['h0','Kirschrot','#B4223D'],['h116','Bordeaux','#6E0F1C'],['h75','Violett','#3C1F4D']];
+const SHOTS=[['h296','Nude','#EEDDD2'],['h279','Pink','#F28AB8'],['h206','French','#F3D9DA'],['h0','Kirschrot','#B4223D'],['h116','Bordeaux','#6E0F1C'],['h75','Violett','#3C1F4D']];
 const fae=$('#faecher'),arb=$('#arbeiten');
 const faeSet=i=>{[...fae.children].forEach((d,j)=>{d.classList.toggle('auf',i===j);d.setAttribute('aria-expanded',i===j)});arb.style.setProperty('--tint',SHOTS[i][2])};
-SHOTS.forEach(([f,n],i)=>{const d=document.createElement('button');d.type='button';d.className='streif';d.setAttribute('aria-label',n);d.innerHTML='<img src="img/w/'+f+'.jpg" alt="'+n+', Arbeit aus dem Minh Nail Salon" loading="lazy" draggable="false"><span>'+n+'</span>';
-  d.addEventListener('click',()=>{if(d.classList.contains('auf')&&!d.dataset.frisch)openLB('img/w/'+f+'.jpg');else faeSet(i)});
+SHOTS.forEach(([f,n],i)=>{const d=document.createElement('button');d.type='button';d.className='streif';d.setAttribute('aria-label',n);d.innerHTML='<img src="img/w/'+f+'_gal.webp" alt="'+n+', Arbeit aus dem Minh Nail Salon" loading="lazy" draggable="false"><span>'+n+'</span>';
+  d.addEventListener('click',()=>{if(d.classList.contains('auf')&&!d.dataset.frisch)openLB('img/w/'+f+'_gal.webp');else faeSet(i)});
   d.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&fae.classList.contains('ready')){faeSet(i)}});fae.appendChild(d)});
 faeSet(2);
 
