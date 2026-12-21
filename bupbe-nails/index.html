@@ -228,6 +228,18 @@ dialog{width:min(560px,calc(100% - 32px));max-height:86vh;border:0;border-radius
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
+<link rel="preload" as="image" href="kopf_klein.webp" media="(max-width:560px)">
+<link rel="preload" as="image" href="kopf_kurz.webp" media="(min-width:561px)">
+<style id="kopf-lack">
+/* 21.12: Kopfzeile aus Lack (Julia: Variante A) */
+.top{background:linear-gradient(#e2aea5,#e2aea5) 0 0/100% 58px no-repeat}.top.fest{box-shadow:none}.top.weg{transform:translateY(calc(-100% - 90px))}
+/* unten der Lack mit kurzen Nasen, darueber derselbe mit langen Tropfen: nur am Seitenanfang, danach weich weg */
+.top::before,.top::after{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:200px;pointer-events:none;background:url(kopf_kurz.webp) 0 0/max(2600px,100vw) auto no-repeat}
+.top::after{background:url(kopf_gross.webp) 0 0/max(2600px,100vw) auto no-repeat;transition:opacity .45s}.top.fest::after{opacity:0}
+.nav a:hover{background:rgba(255,252,249,.55)}
+@media (max-width:900px){.top::after{display:none}.top .wrap{height:76px}}
+@media (max-width:560px){.top{height:72px}.top::before{height:110px;background:url(kopf_klein.webp) 0 0/900px auto no-repeat}.top .wrap{height:64px}}
+</style>
 </head>
 <body>
 <header class="top" id="top"><div class="wrap">
