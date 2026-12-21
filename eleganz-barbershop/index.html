@@ -1529,6 +1529,7 @@ html body .warten{padding-top:34px}
 /* Schalter 1 / 2 */
 .v12{position:fixed;right:14px;bottom:14px;z-index:60;display:flex;gap:2px;padding:3px;border-radius:999px;background:#161B19;border:1px solid rgba(221,227,224,.55);box-shadow:0 6px 16px rgba(0,0,0,.4)}
 .v12 button{all:unset;box-sizing:border-box;position:relative;width:40px;height:34px;border-radius:999px;display:grid;place-items:center;font:700 15px/1 "Plus Jakarta Sans",system-ui,sans-serif;color:#DDE3E0;cursor:pointer;transition:background-color .2s ease}
+.v12-w{align-self:center;padding:0 8px 0 13px;font:600 14px/1 "Plus Jakarta Sans",system-ui,sans-serif;color:#F2F4F6}
 .v12 button::after{content:"";position:absolute;inset:-6px 0}
 .v12 button[aria-pressed="true"]{background:#9C2740;color:#fff}
 .v12 button:focus-visible{outline:2px solid #DDE3E0;outline-offset:3px}
@@ -1576,6 +1577,7 @@ html body .w-liste li:hover svg.ps-play,html body .w-liste li svg.ps-play{transf
 html[data-v="2"] .spielt .w-liste li.ps{background:rgba(201,210,205,.18);border-color:rgba(221,227,224,.65)}
 .w-liste li .ps-text2{display:none}html[data-v="2"] .spielt .ps-text1{display:none}html[data-v="2"] .spielt .ps-text2{display:inline}
 @media(prefers-reduced-motion:reduce){.szene,.tv,.tv .bildschirm,.pad,.bru img{transition:none!important}}
+@media(max-width:599px){html body footer.foot{padding-bottom:58px}}
 @media(max-width:599px),(max-height:500px){.v12{bottom:4px;right:8px}.v12 button{height:28px}.preisblock .b-kopf{min-height:48px}}
 @media(max-width:359px){.preisblock .b-kopf h2{font-size:24px}}
 .gx-people.drei li[id]{scroll-margin-top:92px}
@@ -1586,7 +1588,7 @@ html[data-v="2"] .spielt .w-liste li.ps{background:rgba(201,210,205,.18);border-
 @media(prefers-reduced-motion:reduce){.h1logo .blick.an{display:none}}
 @media(min-width:900px){.preisblock .b-kopf{grid-column:1;grid-row:1}.preisblock .tisch{grid-column:1;grid-row:2;min-width:0}}
 </style>
-<div class="v12" role="group" aria-label="Variante"><button type="button" data-v="1" aria-pressed="true" aria-label="Variante 1">1</button><button type="button" data-v="2" aria-pressed="false" aria-label="Variante 2">2</button></div>
+<div class="v12" role="group" aria-label="Variante"><span class="v12-w" aria-hidden="true">Variante</span><button type="button" data-v="1" aria-pressed="true" aria-label="Variante 1">1</button><button type="button" data-v="2" aria-pressed="false" aria-label="Variante 2">2</button></div>
 <script id="variante-2-js">
 (function(){
 var d=document.documentElement,S=document.querySelector('.v12'),B=S.querySelectorAll('button'),P=document.getElementById('preise'),W=document.querySelector('.hero .wrap'),X=document.querySelector('.preisblock .wrap'),N=document.querySelector('.top .nav')||document.querySelector('.nav');
@@ -1598,7 +1600,8 @@ function zeig(v){d.setAttribute('data-v',v);[].forEach.call(B,function(b){b.setA
   aus();if(window.zettelNeu)window.zettelNeu();if(window.tuchNeu)window.tuchNeu()}
 S.addEventListener('click',function(e){var k=e.target.closest('button');if(!k||k.dataset.v===d.getAttribute('data-v'))return;
   /* der Block, den man gerade ansieht, bleibt stehen */
-  var a=null,y=0;if(scrollY>40)[].some.call(document.querySelectorAll('.hero,.cuts,.warten,.voices,.gx-team,.visit'),function(s){var r=s.getBoundingClientRect();if(r.bottom>innerHeight*.4){a=s;y=r.top;return true}});
+  var a=null,y=0;if(scrollY>40)[].some.call(document.querySelectorAll('.hero,.cuts,.warten,.voices,.gx-team,.visit'),function(s){var r=s.getBoundingClientRect();if(r.bottom>innerHeight*.5){a=s;y=r.top;return true}});
+  var t=P.getBoundingClientRect(),h=innerHeight/2;if(scrollY>40&&t.top<h&&t.bottom>h&&(d.getAttribute('data-v')==='2'||t.width>innerWidth*.6)){a=P;y=t.top}
   zeig(k.dataset.v);if(a&&a!==q('.hero'))scrollBy({top:a.getBoundingClientRect().top-y,behavior:'instant'});
   try{var u=new URL(location.href);u.searchParams.set('v',k.dataset.v);history.replaceState(null,'',u)}catch(x){}});
 /* PlayStation */
