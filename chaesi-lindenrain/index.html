@@ -561,7 +561,7 @@ body:before{position:absolute!important;inset:0!important;z-index:-1;background:
 <main id="top">
 <!-- HERO: Bänkli vor der Käserei -->
 <section class="hero" id="hero">
-  <div class="ph"><picture><source media="(max-aspect-ratio:3/4)" srcset="img/fake_keller_hell_m.webp"><img src="img/fake_keller_hell_l.webp" alt="Angeschnittener Käselaib im Keller"></picture></div>
+  <div class="ph"><picture><source media="(max-aspect-ratio:3/4)" srcset="img/fake_keller_hell_m.webp"><img src="img/fake_keller_hell_l.webp" alt="Angeschnittener Käselaib im Keller"></picture><div class="whole" aria-hidden="true"><picture><source media="(max-aspect-ratio:3/4)" srcset="img/fake_keller_hell_laib_m.webp"><img src="img/fake_keller_hell_laib_l.webp" alt=""></picture></div><i class="kwire" aria-hidden="true"></i></div>
   <div class="shade"></div>
   <div class="hero-in"><div class="wrap">
     <span class="kick h-line">Familienbetrieb im Toggenburg</span>
@@ -711,6 +711,11 @@ body:before{position:absolute!important;inset:0!important;z-index:-1;background:
 const html=document.documentElement, Q=s=>document.querySelector(s), QA=s=>[...document.querySelectorAll(s)];
 const params=new URLSearchParams(location.search);
 const heroEl=Q('#hero');
+{ const ph=Q('#hero .ph'), whole=ph.querySelector('.whole'), w=ph.querySelector('.kwire');
+  const fin=()=>{whole.style.visibility='hidden'; w.style.opacity=0};
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) fin(); else setTimeout(()=>{ const t0=performance.now(), D=1500, H=ph.offsetHeight;
+    const st=t=>{ const p=Math.min(1,(t-t0)/D), e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2, c='inset('+(e*100)+'% 0 0 0)'; whole.style.clipPath=c; whole.style.webkitClipPath=c; w.style.opacity=p<.97?.9:0; w.style.transform='translateY('+(e*H)+'px)'; if(p<1) requestAnimationFrame(st); else fin(); };
+    requestAnimationFrame(st); },1100); }
 QA('img').forEach(i=>{ const h=()=>{i.style.visibility='hidden'; const w=i.closest('.weg'); if(w) w.classList.add('noimg'); const bx=i.closest('.famimg,.pot'); if(bx&&!bx.querySelector('img:not([style*=hidden])')) bx.style.display='none'}; if(i.complete&&!i.naturalWidth&&i.getAttribute('src')) h(); i.addEventListener('error',h); });
 
 /* --- Entwurf-Leiste (Regel 22) --- */
