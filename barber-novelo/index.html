@@ -418,7 +418,7 @@ dialog:not(#menue){width:min(620px,calc(100vw - 32px));padding:20px 28px 18px}di
       <div class="summe" aria-live="polite"><span class="gross" id="betrag">50</span><small>CHF</small><span class="hinw">Bitte eine Leistung&nbsp;wählen</span></div>
       <p class="was" id="was"></p>
       <a class="btn n" id="misch-buchen" href="https://salonkee.ch/salon/barber-novelo?lang=de" target="_blank" rel="noopener">Termin buchen</a>
-      <p class="entw">Hinweis zum Entwurf: Bei der Buchung wählen Sie die Leistungen noch einmal.</p>
+      <p class="entw">Hinweis zum Entwurf: Bei der Buchung wählen Sie die Leistungen&nbsp;noch&nbsp;einmal.</p>
     </div>
     <div class="liste">
       <h3>Weitere Schnitte</h3>
@@ -509,6 +509,8 @@ $$("[data-kar]").forEach(function(k){
   /* alle Bilder der Reihe laden, sobald sie in die Nähe kommt */
   if("IntersectionObserver" in window){var v=new IntersectionObserver(function(l){if(l[0].isIntersecting){$$("img",k).forEach(function(i){i.loading="eager"});v.disconnect()}},{rootMargin:"700px 0px"});v.observe(k)}
   var b=$(".bahn",k),n=b.children.length,p=document.createElement("div"),L,R,ziel=0,t,klick=0;["pointerdown","touchstart","wheel"].forEach(function(e){b.addEventListener(e,function(){klick=0},{passive:true})});
+  /* Trackpad leicht schräg: überwiegend senkrecht gehört der Seite, sonst hält die Reihe sie fest */
+  b.addEventListener("wheel",function(e){if(!e.cancelable||e.ctrlKey||e.shiftKey||!e.deltaX||Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;e.preventDefault();scrollBy({top:e.deltaY*(e.deltaMode===1?20:1),behavior:"instant"})},{passive:false});
   function pfeil(c,s,i,f){var e=document.createElement("button");e.type="button";e.className="pf "+c;e.setAttribute("aria-label",s);e.innerHTML='<svg><use href="#'+i+'"/></svg>';e.addEventListener("click",f);k.appendChild(e);return e}
   function schritt(){return b.children[1].offsetLeft-b.children[0].offsetLeft}
   function letzte(){return Math.max(0,Math.ceil((b.scrollWidth-b.clientWidth-4)/schritt()))}
