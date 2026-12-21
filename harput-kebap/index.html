@@ -688,7 +688,7 @@ $$('.rail-wrap .arrow').forEach(a=>a.addEventListener('click',()=>railGeh(+a.dat
   const stepW=()=>el===rail?step():qt.clientWidth, cur=()=>Math.round(el.scrollLeft/stepW());
   el.addEventListener('wheel',e=>{
     const k=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;
-    if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){ if(e.deltaX!==0){ e.preventDefault(); window.scrollBy(0,e.deltaY*k); } return; }
+    if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){ if(!e.cancelable) return; if(e.deltaX!==0){ e.preventDefault(); window.scrollBy(0,e.deltaY*k); } return; }
     if(e.deltaX===0) return;
     e.preventDefault(); clearTimeout(quiet); quiet=setTimeout(()=>{acc=0; locked=false;},220);
     if(locked) return; acc+=e.deltaX*k;
@@ -706,7 +706,7 @@ lb.addEventListener('click',closeLb); addEventListener('keydown',e=>{if(e.key===
 lb.addEventListener('wheel',closeLb,{passive:true}); lb.addEventListener('touchmove',closeLb,{passive:true});
 
 
-document.querySelectorAll('.tabs').forEach(el=>el.addEventListener('wheel',e=>{const k=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;if(e.ctrlKey||e.deltaX===0||Math.abs(e.deltaY)<Math.abs(e.deltaX))return;e.preventDefault();window.scrollBy(0,e.deltaY*k);},{passive:false}));
+document.querySelectorAll('.tabs').forEach(el=>el.addEventListener('wheel',e=>{const k=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;if(!e.cancelable||e.ctrlKey||e.deltaX===0||Math.abs(e.deltaY)<Math.abs(e.deltaX))return;e.preventDefault();window.scrollBy(0,e.deltaY*k);},{passive:false}));
 
 /* ---------- Bewertungen: je eine ---------- */
 const qt=$('#qtrack'), qs=$$('.q',qt), qd=$('#qdots');
