@@ -1201,17 +1201,21 @@ Es schmeckt sehr lecker und man fühlt sich einfach wohl hier. […]</blockquote
     if([101,801,1101,1225,1226].indexOf(k)>=0) return true;
     var a=j%19,b=Math.floor(j/100),c=j%100,h=(19*a+b-Math.floor(b/4)-Math.floor((b-Math.floor((b+8)/25)+1)/3)+15)%30,l=(32+2*(b%4)+2*Math.floor(c/4)-h-c%4)%7,m=Math.floor((a+11*h+22*l)/451),p=h+l-7*m+114,o=Date.UTC(j,Math.floor(p/31)-1,p%31+1),t=Math.round((x-o)/864e5);
     return t===-2||t===1||t===39||t===50; }
+  // 24.12., 31.12. und 2.1.: vom Betrieb keine Angaben, also «Zeiten auf Anfrage» statt der gewohnten Zeiten
+  var SOND={1224:['Heiligabend','Christmas Eve'],1231:['Silvester','New Year’s Eve'],102:['2. Januar','2 January']};
+  function sonder(q){ var x=tagPlus(q); return x.getUTCDay()===0?null:SOND[(x.getUTCMonth()+1)*100+x.getUTCDate()]||null; }
+  function frei(q){ return feiertag(q)||!!sonder(q); }
   // Zustand jetzt: offen? und der Zusatz in beiden Sprachen
   function now(){
     var z=zurichNow(),day=H[z.d];
-    if(feiertag(0)) return {open:false,fei:0,t:''};
+    if(frei(0)) return {open:false,fei:0,so:sonder(0),t:''};
     for(var i=0;i<day.length;i++){
       if(z.m>=day[i][0]&&z.m<day[i][1]) return {open:true,k:'until',k2:'openUntil',t:fmt(day[i][1])};
       if(z.m<day[i][0]) return {open:false,k:i===0?'opens':'again',k2:i===0?'opensAt':'closedAgain',t:fmt(day[i][0])};
     }
-    for(var q=1;q<8;q++){ var nd=(z.d+q)%7; if(feiertag(q)) return {open:false,fei:q,nd:nd,t:''}; if(H[nd].length) return q===1?{open:false,k:'tom',k2:'closedTom',t:fmt(H[nd][0][0])}:{open:false,k:'tom',k2:'closedTom',tag:nd,t:fmt(H[nd][0][0])}; }
+    for(var q=1;q<8;q++){ var nd=(z.d+q)%7; if(frei(q)) return {open:false,fei:q,so:sonder(q),nd:nd,t:''}; if(H[nd].length) return q===1?{open:false,k:'tom',k2:'closedTom',t:fmt(H[nd][0][0])}:{open:false,k:'tom',k2:'closedTom',tag:nd,t:fmt(H[nd][0][0])}; }
   }
-  function stat(n,l){ var d=l==='de'; if(n.fei===0) return d?'Heute Feiertag · Zeiten am Telefon':'Public holiday · hours by phone'; if(n.fei===1) return d?'Geschlossen · morgen ist Feiertag':'Closed · public holiday tomorrow'; if(n.fei) return d?'Geschlossen · am '+T.de.days[n.nd]+' ist Feiertag':'Closed · public holiday on '+T.en.days[n.nd]; return n.tag==null?T[l][n.k2]+n.t:(l==='de'?'Geschlossen · '+T.de.days[n.tag]+' ab ':'Closed · opens '+T.en.days[n.tag]+' at ')+n.t; }
+  function stat(n,l){ var d=l==='de'; if(n.so) return n.fei===0?(d?'Heute Zeiten auf Anfrage':'Hours on request today'):n.fei===1?(d?'Geschlossen · morgen Zeiten auf Anfrage':'Closed · hours on request tomorrow'):(d?'Geschlossen · am '+T.de.days[n.nd]+' Zeiten auf Anfrage':'Closed · hours on request on '+T.en.days[n.nd]); if(n.fei===0) return d?'Heute Feiertag · Zeiten auf Anfrage':'Public holiday · hours on request'; if(n.fei===1) return d?'Geschlossen · morgen ist Feiertag':'Closed · public holiday tomorrow'; if(n.fei) return d?'Geschlossen · am '+T.de.days[n.nd]+' ist Feiertag':'Closed · public holiday on '+T.en.days[n.nd]; return n.tag==null?T[l][n.k2]+n.t:(l==='de'?'Geschlossen · '+T.de.days[n.tag]+' ab ':'Closed · opens '+T.en.days[n.tag]+' at ')+n.t; }
   // anderer Tag gewählt: die Zeile unten sagt deutlich, dass sie zu heute gehört
   function statH(n,l){ var d=l==='de'; if(n.open) return (d?'Heute offen bis ':'Open today until ')+n.t; if(n.k2==='opensAt') return stat(n,l); if(n.k2==='closedAgain') return (d?'Heute wieder offen ab ':'Open again today at ')+n.t; return stat(n,l).replace(d?'Geschlossen':'Closed',d?'Jetzt geschlossen':'Closed now'); }
   var sel=zurichNow().d;
@@ -1221,16 +1225,16 @@ Es schmeckt sehr lecker und man fühlt sich einfach wohl hier. […]</blockquote
     if(sel!==zurichNow().d) $('pstat').querySelector('.txt').innerHTML=dual(statH(n,'de'),statH(n,'en'));
     var hrs=H[zurichNow().d].map(function(r){return '<span style="white-space:nowrap">'+fmt(r[0])+'–'+fmt(r[1])+'</span>'}).join(' · ');
     $('addrToday').innerHTML=hrs?dual(T.de.todayIs+hrs,T.en.todayIs+hrs):dual('Heute Ruhetag','Closed today');
-    if(n.fei===0) $('addrToday').innerHTML=dual('Heute ist Feiertag','Public holiday today');
-    var as=$('addrStat');as.classList.toggle('open',n.open);as.innerHTML=n.fei===0?dual('Zeiten am Telefon','Hours by phone'):dual(stat(n,'de'),stat(n,'en'));
+    if(n.fei===0) $('addrToday').innerHTML=n.so?dual('Heute, '+n.so[0],'Today, '+n.so[1]):dual('Heute ist Feiertag','Public holiday today');
+    var as=$('addrStat');as.classList.toggle('open',n.open);as.innerHTML=n.fei===0?dual('Zeiten auf Anfrage','Hours on request'):dual(stat(n,'de'),stat(n,'en'));
   }
   function setPlate(anim){
-    var z=zurichNow(),d=sel,day=H[d],p=$('plate'),vor=(d-z.d+7)%7,fei=feiertag(vor),dt=tagPlus(vor),dts=' · '+dt.getUTCDate()+'.'+(dt.getUTCMonth()+1)+'.';
+    var z=zurichNow(),d=sel,day=H[d],p=$('plate'),vor=(d-z.d+7)%7,so=sonder(vor),fei=frei(vor),dt=tagPlus(vor),dts=' · '+dt.getUTCDate()+'.'+(dt.getUTCMonth()+1)+'.';
     p.querySelector('.pd').innerHTML=dual(T.de.days[d]+(d===z.d?' · '+T.de.today:fei?dts:''),T.en.days[d]+(d===z.d?' · '+T.en.today:fei?' · '+dt.getUTCDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][dt.getUTCMonth()]:''));
     p.querySelector('.ph').textContent=day.map(function(r){return fmt(r[0])+'–'+fmt(r[1])}).join(' · ')||'\u2013';
     if(!day.length) p.querySelector('.ph').innerHTML=dual('Ruhetag','Closed');
     var nt=!day.length?['Ab Montag sind wir wieder da','Back on Monday']:day.length>1?[T.de.brk+' '+fmt(day[0][1])+'–'+fmt(day[1][0]),T.en.brk+' '+fmt(day[0][1])+'–'+fmt(day[1][0])]:[T.de.allday,T.en.allday];
-    if(fei){p.querySelector('.ph').innerHTML=dual('Feiertag','Public holiday');nt=['Die Zeiten sagen wir Ihnen gerne am Telefon','We are happy to tell you the hours by phone'];}
+    if(fei){p.querySelector('.ph').innerHTML=so?dual(so[0],so[1]):dual('Feiertag','Public holiday');nt=['Zeiten auf Anfrage','Hours on request'];}
     p.querySelector('.pn').innerHTML=dual(nt[0],nt[1]);
     [].forEach.call(document.querySelectorAll('.daybtn'),function(b,i){b.setAttribute('aria-pressed',i===d?'true':'false')});
     if(anim&&!reduce){ p.classList.remove('swap'); void p.offsetWidth; p.classList.add('swap'); }
@@ -1371,11 +1375,11 @@ Es schmeckt sehr lecker und man fühlt sich einfach wohl hier. […]</blockquote
   window.addEventListener('scroll',check,{passive:true});window.addEventListener('resize',check);
   function count(sec){
     sec.querySelectorAll('[data-count]').forEach(function(el){
-      var to=+el.dataset.count,t0=null,dur=reduce?1:1100;
+      el.style.minWidth=Math.ceil(el.getBoundingClientRect().width)+'px'; var to=+el.dataset.count,t0=null,dur=reduce?1:1100;
       function f(v){return v>=1000?Math.floor(v/1000)+' '+('00'+(v%1000)).slice(-3):''+v}
       function step(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/dur),v=Math.round(to*(1-Math.pow(1-p,3)));el.textContent=f(v);if(p<1)requestAnimationFrame(step);else el.innerHTML=dual('735','735')}
       requestAnimationFrame(step);
-      setTimeout(function(){el.innerHTML=dual('735','735')},dur+700);   // falls das Fenster im Hintergrund lag und der Zähler stehen blieb: Endwert sicher setzen
+      setTimeout(function(){el.innerHTML=dual('735','735');el.style.minWidth=''},dur+700);   // falls das Fenster im Hintergrund lag und der Zähler stehen blieb: Endwert sicher setzen
     });
   }
 
@@ -1483,7 +1487,7 @@ Es schmeckt sehr lecker und man fühlt sich einfach wohl hier. […]</blockquote
   initDual(); buildDays(); setStatus(); setPlate(false); apply(); check();
 })();
 </script>
-<script>/* schraeg-02-12: Rad/Touchpad schräg über der Menü-Reiter (Telefonbreite) = die Seite scrollt */document.querySelectorAll('#mtabs').forEach(function(el){el.addEventListener('wheel',function(e){var k=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;if(e.ctrlKey||e.deltaX===0||Math.abs(e.deltaY)<Math.abs(e.deltaX))return;e.preventDefault();window.scrollBy(0,e.deltaY*k);},{passive:false});});</script>
+<script>/* schraeg-02-12: Rad/Touchpad schräg über der Menü-Reiter (Telefonbreite) = die Seite scrollt */document.querySelectorAll('#mtabs').forEach(function(el){el.addEventListener('wheel',function(e){var k=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;if(!e.cancelable)return;if(e.ctrlKey||e.deltaX===0||Math.abs(e.deltaY)<Math.abs(e.deltaX))return;e.preventDefault();window.scrollBy(0,e.deltaY*k);},{passive:false});});</script>
 <style id="juli-14-12">/* 14.12: Döner zum Zusammenstellen mit Fotos statt Zeichnung */
 .bau .bbild{position:relative;aspect-ratio:1440/1075;overflow:hidden;border-radius:14px}
 .bau .bbild .bz{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(.94) translateY(10px);transition:opacity .4s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
