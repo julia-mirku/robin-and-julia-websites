@@ -844,6 +844,7 @@ html[lang="de"] :is(a,button,.badge,.enjoy,.recht-d,.tag,.ph,.tfx) .l[data-l="en
 /* 20.12.: Handy quer: Efeu nicht ueber Adresse und Logo; Doppeltipp markiert keinen Text in den Wort-Kaertchen */
 @media (max-width:960px) and (orientation:landscape) and (max-height:520px){.hero .dach_l.dach_l{--k:.2;left:-40px}.hero .dach_m{--k:.3;top:-24px;left:30%}}
 .chip{-webkit-user-select:none;user-select:none}
+@media (max-width:960px){.card p,.mrow .mi,.sub,.gloss{text-wrap:balance}}
 /* Schatten der Tueten ohne filter: gleicher Anblick, kein Ruckeln beim Scrollen (Julia 17.12.) */
 .tueten .tuete{filter:none}
 .tuete::before,.tuete::after{content:"";position:absolute;z-index:-1;left:0;right:0;pointer-events:none}
@@ -1011,7 +1012,7 @@ html[lang="de"] :is(a,button,.badge,.enjoy,.recht-d,.tag,.ph,.tfx) .l[data-l="en
         <p class="bsatz dual" id="bsatz"></p>
         <a class="bcall" href="tel:+41719501169"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span><span class="dual-i"><span class="l" data-l="de" lang="de">Anrufen · 071 950 11 69</span><span class="l" data-l="en" lang="en">Call · 071 950 11 69</span></span></span></a>
       </div>
-      <div class="bbild" id="bbild"><img class="bz an" data-b="brot-doener" src="img/bau_brot_doener_gez_v1.webp" width="1440" height="1075" alt="" loading="lazy"><img class="bz" data-b="brot-falafel" src="img/bau_brot_falafel_gez_v1.webp" width="1440" height="1075" alt="" loading="lazy"><img class="bz" data-b="duerum-doener" src="img/bau_duerum_doener_gez_v2.webp" width="1440" height="1075" alt="" loading="lazy"><img class="bz" data-b="duerum-falafel" src="img/bau_duerum_falafel_gez_v2.webp" width="1440" height="1075" alt="" loading="lazy"><img class="bz" data-b="teller-doener" src="img/bau_teller_doener_gez_v2.webp" width="1440" height="1075" alt="" loading="lazy"><img class="bz" data-b="teller-falafel" src="img/bau_teller_falafel_gez_v2.webp" width="1440" height="1075" alt="" loading="lazy"></div>
+      <div class="bbild" id="bbild"><img class="bz an" data-b="brot-doener" src="img/bau_brot_doener_gez_v1.webp" width="1440" height="1075" alt="" loading="lazy"><img class="bz" data-b="brot-falafel" src="img/bau_brot_falafel_gez_v1.webp" width="1440" height="1075" alt="" loading="lazy"><img class="bz" data-b="duerum-doener" src="img/bau_duerum_doener_gez_v5.webp" width="1440" height="1075" alt="" loading="lazy"><img class="bz" data-b="duerum-falafel" src="img/bau_duerum_falafel_gez_v6.webp" width="1440" height="1075" alt="" loading="lazy"><img class="bz" data-b="teller-doener" src="img/bau_teller_doener_gez_v5.webp" width="1440" height="1075" alt="" loading="lazy"><img class="bz" data-b="teller-falafel" src="img/bau_teller_falafel_gez_v6.webp" width="1440" height="1075" alt="" loading="lazy"></div>
     </div>
   </div>
 </section>
@@ -1218,7 +1219,7 @@ Es schmeckt sehr lecker und man fühlt sich einfach wohl hier. […]</blockquote
     var n=now();
     ['heroStatus','pstat'].forEach(function(id){var el=$(id);el.classList.toggle('open',n.open);el.querySelector('.txt').innerHTML=dual(stat(n,'de'),stat(n,'en'))});
     if(sel!==zurichNow().d) $('pstat').querySelector('.txt').innerHTML=dual(statH(n,'de'),statH(n,'en'));
-    var hrs=H[zurichNow().d].map(function(r){return fmt(r[0])+'–'+fmt(r[1])}).join(' · ');
+    var hrs=H[zurichNow().d].map(function(r){return '<span style="white-space:nowrap">'+fmt(r[0])+'–'+fmt(r[1])+'</span>'}).join(' · ');
     $('addrToday').innerHTML=hrs?dual(T.de.todayIs+hrs,T.en.todayIs+hrs):dual('Heute Ruhetag','Closed today');
     if(n.fei===0) $('addrToday').innerHTML=dual('Heute ist Feiertag','Public holiday today');
     var as=$('addrStat');as.classList.toggle('open',n.open);as.innerHTML=n.fei===0?dual('Zeiten am Telefon','Hours by phone'):dual(stat(n,'de'),stat(n,'en'));
