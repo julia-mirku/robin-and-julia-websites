@@ -1210,7 +1210,7 @@ dialog .nw{white-space:nowrap}
 html:not(.jr-oben) body .kswitch.kfloat.kfloat:not(#zz){display:none!important}
 </style><script>(function(){function f(){document.documentElement.classList.toggle("jr-oben",scrollY<120)}addEventListener("scroll",f,{passive:true});f()})();</script>
 <script id="bild-nachladen-js">
-/* Bild-Nachladen 20.12.2026, v4 (v3 + Safari: Netzabruf des Probebilds auch spaet erkennen): Foto oder Hintergrund, das beim ersten Mal nicht kam (z. B. GitHub 503),
+/* Bild-Nachladen 20.12.2026, v5 (v4 + Safari: Hintergrund, den der Browser selbst ein zweites Mal holt): Foto oder Hintergrund, das beim ersten Mal nicht kam (z. B. GitHub 503),
    wird bis zu 3 Mal neu geholt (nach 1,5 / 4 / 10 s, Adresse mit ?r=N) und noch einmal, wenn das Netz zurueckkommt.
    Sucht alles selbst: alle <img> (auch lazy und spaeter eingefuegte) und alle url(...) in den Stilen der Seite.
    Aendert nichts am Aussehen. Fasst keine data:-Bilder, keine #-Verweise und keine <img> ohne src an. */
@@ -1276,10 +1276,19 @@ function bgVersuch(a){var s=stand[a];if(s.ok||s.n>=MAX)return;var n=++s.n;
     im.onerror=function(){bgVersuch(a)};
     im.src=mitR(a,n)})},WARTE[n-1])}
 function bgFehler(a){if(!karte[a])return;var s=stand[a]=stand[a]||{n:0,ok:0};if(s.ok||s.lauf)return;s.lauf=1;bgVersuch(a)}
-function bgPruefen(a,status){
+/* v5: Safari holt einen kaputten Hintergrund fuer ein weiteres Element selbst noch einmal (Bundschuh: var(--fon)
+   an drei Elementen). Das erste Element bleibt leer, das Probebild findet die Datei aber schon im Speicher.
+   Ein gut geladener Hintergrund wird nicht ein zweites Mal geholt: zweiter Abruf derselben Adresse = der erste kam nicht.
+   Nicht bei Adressen, die Maske UND Hintergrund sind (zwei Abrufe sind dort normal), nicht bei gleicher Groesse. */
+var cssAbruf={};
+function zweiterAbruf(a,e){var l=cssAbruf[a]=cssAbruf[a]||[];l.push(e.encodedBodySize||0);if(l.length!==2||(maske[a]&&bild[a]))return false;
+  return !(l[0]>0&&l[0]===l[1])}
+function bgPruefen(a,status,e){
   if(!karte[a]&&!fremd[a]){scanne();if(!karte[a])fremd[a]=1}if(!karte[a]||stand[a])return;
+  if(!status&&e&&zweiterAbruf(a,e)){bgFehler(a);return}
   if(status>=400){bgFehler(a);return}
   if(status>=200)return;/* Browser meldet Erfolg */
+
   /* Kein Status (Safari, Netzfehler): mit einem Probebild im Speicher nachsehen.
      v2: Masken laedt der Browser im CORS-Modus, deshalb das Probebild fuer Masken auch so (crossOrigin),
      sonst findet Safari sie nicht im Speicher und holt sie neu (Fehler v1: Logo doppelt, Eleganz).
@@ -1301,7 +1310,7 @@ function eintrag(e){
   if(/^(img|image)$/.test(e.initiatorType))return;/* <img> laeuft ueber error */
   var a=ohneR(e.name);if(!/^https?:/.test(a))return;
   if(!karte[a]&&!/\.(webp|png|jpe?g|gif|avif|svg)(\?|#|$)/i.test(a))return;
-  bgPruefen(a,typeof e.responseStatus==="number"?e.responseStatus:0)}
+  bgPruefen(a,typeof e.responseStatus==="number"?e.responseStatus:0,e)}
 
 function start(){scanne();imgPruefen();
   if(window.PerformanceObserver){try{new PerformanceObserver(function(l){l.getEntries().forEach(eintrag)}).observe({type:"resource",buffered:true})}catch(e){performance.getEntriesByType("resource").forEach(eintrag)}}}
