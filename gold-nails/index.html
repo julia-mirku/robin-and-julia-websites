@@ -1574,16 +1574,18 @@ const SAL={icon:ICON,icon2:ICON,icon3:ICON};
 let lang='de',cur='icon',selDay=new Date().getDay();
 const jetzt=()=>{try{return new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Berlin'}))}catch(e){return new Date()}};
 const frei=d=>{const y=d.getFullYear(),a=y%19,b=y/100|0,c=y%100,h=(19*a+b-(b>>2)-((b-((b+8)/25|0)+1)/3|0)+15)%30,l=(32+2*(b%4)+2*(c>>2)-h-c%4)%7,m=(a+11*h+22*l)/451|0,n=h+l-7*m+114,o=new Date(y,(n/31|0)-1,n%31+1),k=Math.round((new Date(y,d.getMonth(),d.getDate())-o)/864e5);return [-2,1,39,50,60].includes(k)||['1-1','1-6','5-1','8-15','10-3','11-1','12-25','12-26'].includes((d.getMonth()+1)+'-'+d.getDate())};
+const anf=d=>d.getMonth()===11&&(d.getDate()===24||d.getDate()===31),anfTag=d=>{const n=jetzt();return anf(new Date(n.getFullYear(),n.getMonth(),n.getDate()+(d-n.getDay()+7)%7))&&!!SAL[cur].hours[d]},ANF=()=>tt('Zeiten auf Anfrage','Hours on request');
 selDay=jetzt().getDay();const std=d=>{const n=jetzt();return frei(new Date(n.getFullYear(),n.getMonth(),n.getDate()+(d-n.getDay()+7)%7))?null:SAL[cur].hours[d]};
 const tt=(de,en)=>lang==='en'?en:de;
 function stat(s){const n=jetzt(),h=frei(n)?null:SAL[s].hours[n.getDay()],t=n.getHours()+n.getMinutes()/60;
+  if(h&&anf(n))return {open:false,anf:true,txt:ANF()};
   if(h&&t>=h[0]&&t<h[1])return {open:true,txt:tt('Heute bis '+h[1]+' Uhr geöffnet','Open today until '+(h[1]-12)+' pm')};
-  for(let i=0;i<8;i++){const d=(n.getDay()+i)%7,hh=frei(new Date(n.getFullYear(),n.getMonth(),n.getDate()+i))?null:SAL[s].hours[d];if(hh&&(i>0||t<hh[0]))return {open:false,txt:tt('Öffnet '+(i===0?'heute':i===1?'morgen':DAYS[d])+' um '+hh[0]+' Uhr','Opens '+(i===0?'today':i===1?'tomorrow':DAYS_EN[d])+' at '+hh[0]+' am')}}}
+  for(let i=0;i<8;i++){const d=(n.getDay()+i)%7,hh=frei(new Date(n.getFullYear(),n.getMonth(),n.getDate()+i))?null:SAL[s].hours[d];if(hh&&i>0&&anf(new Date(n.getFullYear(),n.getMonth(),n.getDate()+i)))return {open:false,anf:true,txt:(i===1?tt('Morgen','Tomorrow'):(lang==='en'?DAYS_EN:DAYS)[d])+': '+(lang==='en'?'hours on request':ANF())};if(hh&&(i>0||t<hh[0]))return {open:false,txt:tt('Öffnet '+(i===0?'heute':i===1?'morgen':DAYS[d])+' um '+hh[0]+' Uhr','Opens '+(i===0?'today':i===1?'tomorrow':DAYS_EN[d])+' at '+hh[0]+' am')}}}
 function renderDays(){const box=$('#days');box.innerHTML='';[1,2,3,4,5,6,0].forEach(d=>{const b=document.createElement('button');const h=std(d);
-  b.innerHTML=(lang==='en'?DAYS_EN:DAYS)[d]+'<small>'+(h?h[0]+'–'+h[1]:'–')+'</small>';b.className=(d===selDay?'on ':'')+(h?'':'zu');b.setAttribute('role','tab');b.setAttribute('aria-selected',d===selDay);
+  b.innerHTML=(lang==='en'?DAYS_EN:DAYS)[d]+(anfTag(d)?'<small class="anf">'+tt('Anfrage','request'):'<small>'+(h?h[0]+'–'+h[1]:'–'))+'</small>';b.className=(d===selDay?'on ':'')+(h?'':'zu');b.setAttribute('role','tab');b.setAttribute('aria-selected',d===selDay);
   b.onclick=()=>{selDay=d;renderDays()};box.appendChild(b)});
   const h=std(selDay),today=selDay===jetzt().getDay();
-  $('#dayInfo').innerHTML=(h?tt(h[0]+' bis '+h[1]+' Uhr',h[0]+' am to '+(h[1]-12)+' pm'):tt('Geschlossen','Closed'))+'<small>'+(today?stat(cur).txt:(lang==='en'?DAYS_EN:['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'])[selDay])+''+'</small>'}
+  $('#dayInfo').innerHTML=(anfTag(selDay)?ANF():h?tt(h[0]+' bis '+h[1]+' Uhr',h[0]+' am to '+(h[1]-12)+' pm'):tt('Geschlossen','Closed'))+'<small>'+(today&&!anfTag(selDay)?stat(cur).txt:(lang==='en'?DAYS_EN:['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'])[selDay])+''+'</small>'}
 function renderSalon(){const s=SAL[cur];
   $$('.stagecard').forEach(c=>{const on=c.dataset.s===cur;c.classList.toggle('on',on);c.setAttribute('aria-selected',on);c.querySelector('.sel').textContent=on?tt('Im Blick','In view'):tt('Ansehen','View')});
   $('#siName').textContent=lang==='en'&&s.name_en?s.name_en:s.name;$('#siAddr').textContent=lang==='en'&&s.addr_en?s.addr_en:s.addr;
@@ -1595,7 +1597,7 @@ $$('.stagecard').forEach(c=>c.addEventListener('click',()=>{if(cur===c.dataset.s
 /* Ticket im Hero */
 function renderTicket(){const t=$('#ticket');if(!t)return;const s=SAL[cur];const k=cur;
   $$('#ticket .tsal button').forEach(b=>b.classList.toggle('on',true));
-  $('#tAddr').textContent=s.addr;const st=stat(k);$('#tStat').innerHTML='<i class="'+(st.open?'':'zu')+'"></i>'+st.txt;$('#tBook').href=s.book}
+  $('#tAddr').textContent=s.addr;const st=stat(k);$('#tStat').innerHTML='<i class="'+(st.open?'':st.anf?'anf':'zu')+'"></i>'+st.txt;$('#tBook').href=s.book}
 $$('#ticket .tsal button').forEach(b=>b.addEventListener('click',()=>{cur=b.dataset.s;renderSalon()}));
 
 /* Telefon: Buchen-Leiste nach dem ersten Bildschirm */
@@ -4711,6 +4713,7 @@ new MutationObserver(m=>m.forEach(x=>{if(x.type==='childList')x.addedNodes.forEa
 new MutationObserver(alle).observe(H,{attributes:true,attributeFilter:['lang']});alle()})();
 </script>
 <style id="nacht-21-12">@media (min-width:901px) and (max-width:1180px){#blau .fin-photo{min-height:0;height:auto;aspect-ratio:1600/1168;align-self:center}}</style>
+<style id="festtage-21-12">.ticket .tst i.anf{background:#C09A52;box-shadow:0 0 0 3px rgba(192,154,82,.18)}#days button small.anf{font-size:10px;letter-spacing:-.01em}@media (max-width:400px){#days button small.anf{font-size:8.6px;letter-spacing:-.02em}}</style>
 <script id="bild-nachladen-js">
 /* Bild-Nachladen 20.12.2026, v3 (v2 + Kurzschreibweise mit var(), genau ein Versuch je Fehler): Foto oder Hintergrund, das beim ersten Mal nicht kam (z. B. GitHub 503),
    wird bis zu 3 Mal neu geholt (nach 1,5 / 4 / 10 s, Adresse mit ?r=N) und noch einmal, wenn das Netz zurueckkommt.
