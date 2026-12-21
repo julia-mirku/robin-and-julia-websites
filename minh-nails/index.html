@@ -646,10 +646,10 @@ html body .sws{grid-template-columns:repeat(6,minmax(0,1fr));max-width:470px}@me
           <button type="button" data-v="natur">Kurz natur</button><button type="button" data-v="kurz">Kurz</button><button type="button" data-v="medium" class="on">Medium</button><button type="button" data-v="lang">Lang</button><button type="button" data-v="xl">Extra lang</button>
         </div></div>
         <div class="ks-ctrl"><h3>Farbe<span class="ks-hint" id="ksHint"></span></h3><div class="ks-seg" id="ksFin">
-          <button type="button" data-v="nude" class="on">Nude</button><button type="button" data-v="french">French</button><button type="button" data-v="pink">Pink</button><button type="button" data-v="kirsch">Kirschrot</button><button type="button" data-v="bordeaux">Bordeaux</button><button type="button" data-v="violett">Violett</button>
+          <button type="button" data-v="nude" class="on">Nude</button><button type="button" data-v="french">French</button><button type="button" data-v="pink" disabled>Pink</button><button type="button" data-v="kirsch" disabled>Kirschrot</button><button type="button" data-v="bordeaux" disabled>Bordeaux</button><button type="button" data-v="violett" disabled>Violett</button>
         </div></div>
         <div class="ks-ctrl ks-form"><h3>Form</h3><div class="ks-seg" id="ksForm">
-          <button type="button" data-v="mandel" class="on">Mandel</button><button type="button" data-v="eckig">Eckig</button>
+          <button type="button" data-v="mandel" class="on">Mandel</button><button type="button" data-v="eckig" disabled>Eckig</button>
         </div><div class="ks-mini" id="ksMini" aria-hidden="true"><img id="ksMiniImg" src="img/set_02.webp" alt="" loading="lazy"></div></div>
         <div class="ks-res">
           <div><span class="kicker">Ihre Wahl</span><b id="ksRes">Medium · Nude · Mandel</b></div>
@@ -907,9 +907,8 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const LEN={natur:'Kurz natur',kurz:'Kurz',medium:'Medium',lang:'Lang',xl:'Extra lang'};
 const FIN={nude:'Nude',french:'French',pink:'Pink',kirsch:'Kirschrot',bordeaux:'Bordeaux',violett:'Violett'};
 const FORM={mandel:'Mandel',eckig:'Eckig'};
-const KS=[['natur','','','img/set_11.webp',0],['kurz','nude','mandel','img/set_01.webp',0],['medium','nude','mandel','img/set_02.webp',0],['lang','nude','mandel','img/set_03.webp',0],['xl','nude','mandel','img/set_04.webp',0],['medium','nude','eckig','img/w/h7.jpg',1],
- ['medium','french','mandel','img/set_07.webp',0],['lang','french','eckig','img/h/h117.jpg',1],['lang','pink','mandel','img/w/h291.jpg',1],['lang','pink','eckig','img/w/h279.jpg',1],
- ['kurz','kirsch','mandel','img/w/w3.jpg',1],['xl','kirsch','eckig','img/w/h205.jpg',1],['medium','bordeaux','eckig','img/w/w49.jpg',1],['lang','violett','eckig','img/w/h75.jpg',1]];
+const KS=[['natur','','','img/set_11.webp'],['kurz','nude','mandel','img/set_01.webp'],['medium','nude','mandel','img/set_02.webp'],['lang','nude','mandel','img/set_03.webp'],['xl','nude','mandel','img/set_04.webp'],['medium','french','mandel','img/set_07.webp']];
+const gibt=(key,v)=>KS.some(k=>k[{len:0,fin:1,form:2}[key]]===v);
 const st={len:'medium',fin:'nude',form:'mandel'};
 const passt=(l,f,o)=>KS.find(k=>l==='natur'?k[0]==='natur':k[0]===l&&k[1]===f&&k[2]===o);
 const GEW={fin:4,len:2,form:1};
@@ -931,17 +930,16 @@ let curKey='img/set_02.webp',front=$('#ksA'),back=$('#ksB');
 function update(){
   const nat=st.len==='natur';
   Object.entries(GR).forEach(([id,key])=>$$('#'+id+' button').forEach(b=>{const on=b.dataset.v===st[key];b.classList.toggle('on',on);
-    b.disabled=nat&&key!=='len';b.setAttribute('aria-pressed',!b.disabled&&on);
-    const s={...st,[key]:b.dataset.v};b.classList.toggle('weit',!nat&&!on&&s.len!=='natur'&&!passt(s.len,s.fin,s.form))}));
+    b.disabled=(nat&&key!=='len')||!gibt(key,b.dataset.v);b.setAttribute('aria-pressed',!b.disabled&&on);
+    const s={...st,[key]:b.dataset.v};b.classList.toggle('weit',!nat&&!on&&!b.disabled&&s.len!=='natur'&&!passt(s.len,s.fin,s.form))}));
   $('#ksHint').textContent=nat?'bei «Kurz natur» ohne Farbe':'';
   $('#ksRes').textContent=label();
   $('#ksWa').href='https://wa.me/41764154339?text='+encodeURIComponent(waText());
   const K=passt(st.len,st.fin,st.form),k=K[3];
-  $('#ksKind').textContent=K[4]?'Arbeit aus dem Studio':'Beispielbild';
   $('#ksCapT').textContent=label();
   if(k===curKey)return;curKey=k;
   const src=k;
-  back.onload=()=>{if(curKey!==k)return;back.classList.add('on');front.classList.remove('on');back.alt=(K[4]?'Arbeit aus dem Minh Nail Salon: ':'Beispielbild Nagelset: ')+label();back.removeAttribute('aria-hidden');front.setAttribute('aria-hidden','true');[front,back]=[back,front]};
+  back.onload=()=>{if(curKey!==k)return;back.classList.add('on');front.classList.remove('on');back.alt='Beispielbild Nagelset: '+label();back.removeAttribute('aria-hidden');front.setAttribute('aria-hidden','true');[front,back]=[back,front]};
   back.src=src;
   const mi=$('#ksMiniImg');mi.style.opacity=0;setTimeout(()=>{mi.onload=()=>mi.style.opacity=1;mi.src=src},150);
 }
