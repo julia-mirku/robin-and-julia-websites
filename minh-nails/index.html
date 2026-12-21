@@ -636,7 +636,7 @@ html body .sws{grid-template-columns:repeat(6,minmax(0,1fr));max-width:470px}@me
     <div class="ks-grid" id="ksGrid">
       <div class="ks-stage rv" id="ksStage">
         <div class="ks-frame">
-          <img class="ks-ph on" id="ksA" src="img/set_02.webp" alt="Beispielbild Nagelset: Medium · Nude · Mandel" width="1039" height="1298" loading="lazy">
+          <img class="ks-ph on" id="ksA" src="img/hand/medium-nude-mandel.webp" alt="Beispielbild Nagelset: Medium · Nude · Mandel" width="1039" height="1298" loading="lazy">
           <img class="ks-ph" id="ksB" alt="" aria-hidden="true" width="1039" height="1298">
         </div>
         <p class="ks-cap"><span id="ksKind">Beispielbild</span> <b id="ksCapT">Medium · Nude · Mandel</b></p>
@@ -646,11 +646,11 @@ html body .sws{grid-template-columns:repeat(6,minmax(0,1fr));max-width:470px}@me
           <button type="button" data-v="natur">Kurz natur</button><button type="button" data-v="kurz">Kurz</button><button type="button" data-v="medium" class="on">Medium</button><button type="button" data-v="lang">Lang</button><button type="button" data-v="xl">Extra lang</button>
         </div></div>
         <div class="ks-ctrl"><h3>Farbe<span class="ks-hint" id="ksHint"></span></h3><div class="ks-seg" id="ksFin">
-          <button type="button" data-v="nude" class="on">Nude</button><button type="button" data-v="french">French</button><button type="button" data-v="pink" disabled>Pink</button><button type="button" data-v="kirsch" disabled>Kirschrot</button><button type="button" data-v="bordeaux" disabled>Bordeaux</button><button type="button" data-v="violett" disabled>Violett</button>
+          <button type="button" data-v="nude" class="on">Nude</button><button type="button" data-v="french">French</button><button type="button" data-v="pink">Pink</button><button type="button" data-v="kirsch">Kirschrot</button><button type="button" data-v="bordeaux">Bordeaux</button><button type="button" data-v="violett">Violett</button>
         </div></div>
         <div class="ks-ctrl ks-form"><h3>Form</h3><div class="ks-seg" id="ksForm">
-          <button type="button" data-v="mandel" class="on">Mandel</button><button type="button" data-v="eckig" disabled>Eckig</button>
-        </div><div class="ks-mini" id="ksMini" aria-hidden="true"><img id="ksMiniImg" src="img/set_02.webp" alt="" loading="lazy"></div></div>
+          <button type="button" data-v="mandel" class="on">Mandel</button><button type="button" data-v="eckig">Eckig</button>
+        </div><div class="ks-mini" id="ksMini" aria-hidden="true"><img id="ksMiniImg" src="img/hand/medium-nude-mandel.webp" alt="" loading="lazy"></div></div>
         <div class="ks-res">
           <div><span class="kicker">Ihre Wahl</span><b id="ksRes">Medium · Nude · Mandel</b></div>
           <a class="btn btn-wa" id="ksWa" href="https://wa.me/41764154339" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2m0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2"/></svg>Per WhatsApp senden</a>
@@ -907,7 +907,8 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const LEN={natur:'Kurz natur',kurz:'Kurz',medium:'Medium',lang:'Lang',xl:'Extra lang'};
 const FIN={nude:'Nude',french:'French',pink:'Pink',kirsch:'Kirschrot',bordeaux:'Bordeaux',violett:'Violett'};
 const FORM={mandel:'Mandel',eckig:'Eckig'};
-const KS=[['natur','','','img/set_11.webp'],['kurz','nude','mandel','img/set_01.webp'],['medium','nude','mandel','img/set_02.webp'],['lang','nude','mandel','img/set_03.webp'],['xl','nude','mandel','img/set_04.webp'],['medium','french','mandel','img/set_07.webp']];
+const KS=[['natur','','','img/hand/natur.webp']];
+['kurz','medium','lang','xl'].forEach(l=>Object.keys(FIN).forEach(f=>Object.keys(FORM).forEach(o=>KS.push([l,f,o,'img/hand/'+l+'-'+f+'-'+o+'.webp']))));
 const gibt=(key,v)=>KS.some(k=>k[{len:0,fin:1,form:2}[key]]===v);
 const st={len:'medium',fin:'nude',form:'mandel'};
 const passt=(l,f,o)=>KS.find(k=>l==='natur'?k[0]==='natur':k[0]===l&&k[1]===f&&k[2]===o);
@@ -920,13 +921,13 @@ const grid=$('#ksGrid');
 const live=()=>!!grid.querySelector('.ks-side.ready');
 const GR={ksLen:'len',ksFin:'fin',ksForm:'form'};
 function bind(id,key){$$('#'+id+' button').forEach(b=>b.addEventListener('click',()=>{
-  if(b.disabled)return;waehle(key,b.dataset.v);update()}))}
+  if(b.disabled)return;waehle(key,b.dataset.v);update();vor()}))}
 bind('ksLen','len');bind('ksFin','fin');bind('ksForm','form');
 function label(){return st.len==='natur'?'Kurz natur · ohne Verlängerung':LEN[st.len]+' · '+FIN[st.fin]+' · '+FORM[st.form]}
 function waText(){return st.len==='natur'
   ?'Hallo Mimi, ich hätte gern einen Termin. Länge: Kurz natur, ohne Verlängerung. Vielen Dank!'
   :'Hallo Mimi, ich hätte gern einen Termin. Wunschfarbe: '+FIN[st.fin]+'. Form: '+FORM[st.form]+'. Länge: '+LEN[st.len]+'. Vielen Dank!'}
-let curKey='img/set_02.webp',front=$('#ksA'),back=$('#ksB');
+let curKey='img/hand/medium-nude-mandel.webp',front=$('#ksA'),back=$('#ksB');
 function update(){
   const nat=st.len==='natur';
   Object.entries(GR).forEach(([id,key])=>$$('#'+id+' button').forEach(b=>{const on=b.dataset.v===st[key];b.classList.toggle('on',on);
@@ -939,9 +940,9 @@ function update(){
   $('#ksCapT').textContent=label();
   if(k===curKey)return;curKey=k;
   const src=k;
-  back.onload=()=>{if(curKey!==k)return;back.classList.add('on');front.classList.remove('on');back.alt='Beispielbild Nagelset: '+label();back.removeAttribute('aria-hidden');front.setAttribute('aria-hidden','true');[front,back]=[back,front]};
+  back.onload=()=>{if(curKey!==k)return;$('#ksMiniImg').src=src;back.classList.add('on');front.classList.remove('on');back.alt='Beispielbild Nagelset: '+label();back.removeAttribute('aria-hidden');front.setAttribute('aria-hidden','true');[front,back]=[back,front]};
   back.src=src;
-  const mi=$('#ksMiniImg');mi.style.opacity=0;setTimeout(()=>{mi.onload=()=>mi.style.opacity=1;mi.src=src},150);
+  
 }
 /* kleine Vorschau am Telefon, wenn das grosse Bild aus dem Blick ist (wie Aura) */
 let stageVis=true,sideVis=false;
@@ -952,12 +953,11 @@ new IntersectionObserver(es=>es.forEach(e=>{stageVis=e.isIntersecting;upMini()})
 new IntersectionObserver(es=>es.forEach(e=>{sideVis=e.isIntersecting;upMini()}),{threshold:0}).observe($('#ksGrid .ks-side'));
 const nah=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){nah.unobserve(e.target);e.target.loading='eager';if(e.target.src)e.target.decode().catch(()=>{})}}),{rootMargin:'1500px 0px'});document.querySelectorAll('img[loading=lazy]').forEach(i=>nah.observe(i));
 /* Bilder vorladen, sobald der Block naht */
-const pre=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){KS.forEach(k=>{const i=new Image();i.src=k[3]});pre.disconnect()}},{rootMargin:'600px 0px'});
+let nahe=false;const da=new Set();
+function vor(){if(!nahe)return;KS.forEach(k=>{const w=st.len==='natur'?k[1]===st.fin&&k[2]===st.form:k[0]==='natur'||(k[0]!==st.len)+(k[1]!==st.fin)+(k[2]!==st.form)<2;
+  if(w&&!da.has(k[3])){da.add(k[3]);new Image().src=k[3]}})}
+const pre=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){nahe=true;vor();pre.disconnect()}},{rootMargin:'600px 0px'});
 pre.observe(grid);
-/* 11.12: rechte Spalte endet unten bündig mit dem Foto (Karte «Ihre Wahl» nach unten) */
-const side=$('#ksGrid .ks-side'),frame=$('#ksStage .ks-frame'),mqD=matchMedia('(min-width:901px)');
-function fitSide(){side.style.minHeight=mqD.matches?frame.getBoundingClientRect().height+'px':''}
-fitSide();if('ResizeObserver' in window)new ResizeObserver(()=>requestAnimationFrame(fitSide)).observe(frame);addEventListener('resize',fitSide);addEventListener('load',fitSide);mqD.addEventListener('change',fitSide);
 update();
 })();
 </script>
@@ -1175,5 +1175,33 @@ addEventListener("online",function(){/* Netz wieder da: alles Kaputte noch einma
 if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);else start();
 })();
 </script>
+<style id="set-21-12">
+html body #set .ks-cap{display:none}
+html body .ks-ph{transform:none;z-index:1;transition:opacity 0s linear .4s}html body .ks-ph.on{z-index:2;transition:opacity .35s ease}
+html body .ks-mini img{transition:none}
+html body .ks-grid{border-radius:34px;background:linear-gradient(160deg,#fff 0%,#F6FBFA 55%,#EDF6F3 100%);border:1px solid var(--line);box-shadow:0 44px 80px -56px rgba(31,43,42,.5)}
+html body .ks-side .ks-res{background:none;border:0;border-top:1px solid var(--line2);border-radius:0}
+@media (min-width:901px){
+html body .ks-grid{grid-template-columns:376px minmax(0,1fr);gap:0;align-items:stretch;max-width:1080px;overflow:hidden}
+html body .ks-stage{width:auto;margin:0;height:100%}
+html body .ks-frame{aspect-ratio:auto;height:100%;min-height:470px;border-radius:0;box-shadow:none}
+html body .ks-side{display:flex;flex-direction:column;justify-content:center;gap:22px;padding:34px 44px}
+html body .ks-side .ks-ctrl{margin:0}
+html body .ks-side .ks-res{margin:4px 0 0;padding:24px 0 0;flex-wrap:nowrap}
+html body .ks-res b{font-size:24px;white-space:nowrap}
+html body #set .head{margin-bottom:28px}html body #set .head h2{margin-bottom:12px}html body #set .head p{max-width:none}}
+@media (min-width:901px) and (max-width:1100px){html body .ks-grid{grid-template-columns:330px minmax(0,1fr)}html body .ks-side{padding:28px 30px}html body .ks-side .ks-res{flex-wrap:wrap}}
+@media (max-width:900px){
+html body .ks-grid{grid-template-columns:minmax(0,1fr);gap:0;max-width:520px;margin:0 auto;border-radius:28px;overflow:hidden}
+html body .ks-stage{width:100%;margin:0}
+html body .ks-frame{aspect-ratio:1.3;border-radius:0;box-shadow:none}
+html body .ks-ph{object-position:50% 18%}
+html body .ks-side{padding:18px 16px 16px}
+html body .ks-side .ks-ctrl{margin-bottom:14px}html body .ks-ctrl h3{margin-bottom:8px}
+html body .ks-seg{gap:7px}html body .ks-seg button{padding:8px 13px;font-size:14.5px}
+html body .ks-form{min-height:0}
+html body .ks-mini{width:52px;right:3px;top:auto;bottom:0;border-radius:12px}
+html body .ks-side .ks-res{margin-top:4px;padding:14px 0 0;gap:12px}}
+</style>
 </body>
 </html>
