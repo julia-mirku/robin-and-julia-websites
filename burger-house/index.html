@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="google" content="notranslate">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#F4B731" id="themeFarbe">
-<script>(function(){var _f="senf";try{_f=(/farbe=(senf|gruen)/.exec(location.search)||[])[1]||localStorage.getItem("bhFarbe2")||"senf";}catch(e){}if(_f==="senf")document.documentElement.setAttribute("data-farbe","senf");})();</script>
+<meta name="theme-color" content="#8CC63F" id="themeFarbe">
+<script>(function(){var _f="gruen";try{_f=(/farbe=(senf|gruen)/.exec(location.search)||[])[1]||localStorage.getItem("bhFarbe3")||"gruen";}catch(e){}if(_f==="senf")document.documentElement.setAttribute("data-farbe","senf");})();</script>
 <title>Burger House – Wattwil</title>
 <meta name="description" content="Burger House, Poststrasse 15, 9630 Wattwil. Burger, Rösti-Burger und knusprige Pommes. Öffnungszeiten, Telefon 071 990 04 28, Route.">
 <meta property="og:title" content="Burger House – Wattwil">
@@ -759,7 +759,7 @@ html body .abschnitt{padding:44px 0}
     </a>
     <div class="farbwahl" role="group" aria-label="Farbe des Entwurfs" title="Für Sie in zwei Farben vorbereitet. Gefällt Ihnen der Entwurf, wählen wir gemeinsam die passende Farbe aus.">
       <span class="fw-text">Zwei Farben für Sie – wir wählen gemeinsam</span><span class="fw-kurz">2 Farben</span>
-      <div class="fw-punkte"><button type="button" class="fw-punkt an" data-farbe="senf" aria-pressed="true" aria-label="Senfgelb"></button><button type="button" class="fw-punkt" data-farbe="gruen" aria-pressed="false" aria-label="Grün"></button></div>
+      <div class="fw-punkte"><button type="button" class="fw-punkt an" data-farbe="gruen" aria-pressed="true" aria-label="Grün"></button><button type="button" class="fw-punkt" data-farbe="senf" aria-pressed="false" aria-label="Senfgelb"></button></div>
     </div>
     <a class="kopf-tel" href="tel:+41719900428" aria-label="Anrufen: 071 990 04 28">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
@@ -1689,9 +1689,9 @@ korbZeigen();
     if(f==="senf")root.setAttribute("data-farbe","senf");else root.removeAttribute("data-farbe");
     pk.forEach(function(b){var an=b.dataset.farbe===f;b.classList.toggle("an",an);b.setAttribute("aria-pressed",an?"true":"false");});
     if(meta)meta.setAttribute("content",f==="senf"?"#F4B731":"#8CC63F");
-    try{localStorage.setItem("bhFarbe2",f);}catch(e){}
+    if(weich)try{localStorage.setItem("bhFarbe3",f);}catch(e){}
   }
-  var f0="senf";try{f0=localStorage.getItem("bhFarbe2")||"senf";}catch(e){}
+  var f0="gruen";try{f0=localStorage.getItem("bhFarbe3")||"gruen";}catch(e){}
   var q=/farbe=(senf|gruen)/.exec(location.search);if(q)f0=q[1];
   setze(f0,false);
   pk.forEach(function(b){b.addEventListener("click",function(){setze(b.dataset.farbe,true);});});
