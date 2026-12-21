@@ -241,32 +241,22 @@ dialog{width:min(560px,calc(100% - 32px));max-height:86vh;border:0;border-radius
 @media (max-width:560px){.top{height:72px}.top::before{height:110px;background:url(kopf_klein.webp) 0 0/900px auto no-repeat}.top .wrap{height:64px}}
 </style>
 <style id="kopf-bewegt">
-/* 21.12: Lack leicht bewegt. Nur transform und opacity; ohne Skript oder bei weniger Bewegung bleibt der Kopf wie er ist */
+/* 21.12: Lack leicht bewegt. Tropfen: jede Laenge ein eigenes Lackbild, Spitze immer rund; ohne Skript oder bei weniger Bewegung bleibt der Kopf wie er ist */
 .top.lebt::before,.top.lebt::after{z-index:-2}
 .top.lebt::after{background-image:url(kopf_kurz.webp)}
+/* sobald die Tropfen gezeichnet sind: darunter der Lack ohne Nasen. Beim Scrollen kommen die kurzen Nasen weich zurueck */
+@media (min-width:901px){.top.lebt.kl-an::after{background-image:url(kopf_glatt.webp)}.top.kl-an::before{opacity:0;transition:opacity .2s}.top.kl-an.fest::before{opacity:1}}
 .kl,.kl span,.kl i{position:absolute;display:block;pointer-events:none}
 .kl{z-index:-1;left:0;right:0;top:0}
 .kl-g{height:80px;overflow:hidden}
 .kl-g i{left:-1900px;right:0;top:0;height:80px;will-change:transform}
 .kl-g i:first-child{background:url(kopf_glanz1.webp) 0 0/1400px 80px;animation:kl-g1 46s linear infinite}
 .kl-g i:last-child{background:url(kopf_glanz2.webp) 0 0/1900px 80px;animation:kl-g2 97s linear infinite}
-.kl-t{transition:opacity .45s}.kl-t span{transform-origin:50% 0;will-change:transform}
-.kl-t i{inset:0;background-size:100% 100%;transform-origin:50% 0;will-change:transform}
+.kl-t{transition:opacity .45s}.kl-t canvas{position:absolute;display:block}
 .kl-k{display:none}
 @keyframes kl-g1{to{transform:translate3d(1400px,0,0)}}
 @keyframes kl-g2{to{transform:translate3d(1900px,0,0)}}
-@keyframes kl-lauf{0%{transform:scaleY(var(--s));opacity:0}30%{opacity:1}}
-@keyframes kl-zug{50%{transform:scaleY(var(--z))}}
-.t-t1{left:40px;top:75px;width:92px;height:101px;animation:kl-lauf 3.4s cubic-bezier(.3,.05,.2,1) 0.5s both;--s:0.4}
-.t-t1 i{background-image:url(kopf_t1.webp);animation:kl-zug 7.4s ease-in-out 3.9s infinite;--z:1.11}
-.t-t2{left:220px;top:76px;width:84px;height:74px;animation:kl-lauf 2.8s cubic-bezier(.3,.05,.2,1) 1.1s both;--s:0.42}
-.t-t2 i{background-image:url(kopf_t2.webp);animation:kl-zug 9.7s ease-in-out 3.9s infinite;--z:1.16}
-.t-k1{left:21px;top:72px;width:48px;height:36px;animation:kl-lauf 3s cubic-bezier(.3,.05,.2,1) 0.5s both;--s:0.25}
-.t-k1 i{background-image:url(kopf_k1.webp);animation:kl-zug 7.4s ease-in-out 3.5s infinite;--z:1.2}
-.t-k2{left:275px;top:71px;width:44px;height:35px;animation:kl-lauf 2.6s cubic-bezier(.3,.05,.2,1) 1.1s both;--s:0.25}
-.t-k2 i{background-image:url(kopf_k2.webp);animation:kl-zug 9.7s ease-in-out 3.7s infinite;--z:1.22}
-.top.fest .kl-d{opacity:0}.top.fest .kl-d *,.top.ruht .kl *{animation-play-state:paused!important}
-.top:not(.los) .kl-t *{animation-play-state:paused}
+.top.fest .kl-d{opacity:0}.top.ruht .kl *{animation-play-state:paused!important}
 @media (max-width:900px){.kl-d{display:none}}
 @media (max-width:560px){.top.lebt::before{background-image:url(kopf_klein_kurz.webp)}.kl-k{display:block}.kl-g i:first-child{animation-duration:70s}.kl-g i:last-child{animation-duration:140s}}
 </style>
@@ -279,16 +269,29 @@ dialog{width:min(560px,calc(100% - 32px));max-height:86vh;border:0;border-radius
 </div></header>
 <script id="kopf-bewegt-js">
 /* 21.12: Schichten nur anlegen, wenn Bewegung erwuenscht ist. Pause, sobald der Kopf weg oder der Tab verdeckt ist */
-(function(){var t=document.getElementById("top"),m=matchMedia("(prefers-reduced-motion: reduce)"),h=[],uhr=0;if(!t||innerWidth>2600)return;
-function z(k,n){var d=document.createElement("div");d.className="kl "+k;d.setAttribute("aria-hidden","true");d.innerHTML=n;t.insertBefore(d,t.firstChild);h.push(d)}
-function an(){if(h.length)return;z("kl-t kl-k",'<span class="t-k1"><i></i></span><span class="t-k2"><i></i></span>');z("kl-t kl-d",'<span class="t-t1"><i></i></span><span class="t-t2"><i></i></span>');z("kl-g","<i></i><i></i>");t.classList.add("lebt")}
-function aus(){h.forEach(function(d){d.remove()});h=[];t.classList.remove("lebt")}
+(function(){var t=document.getElementById("top"),m=matchMedia("(prefers-reduced-motion: reduce)"),gr=matchMedia("(min-width:901px)"),kl=matchMedia("(max-width:560px)"),h=[],uhr=0,bild=0,bereit=false,L={d:null,k:null},
+T={d:[["t1",24,66,126,98,37,32.0,0.5,3.7,7.4],["t2",200,66,124,76,26,21.05,1.1,3.1,9.7]],k:[["k1",17,64,56,46,24,20.0,0.5,3.3,7.4],["k2",272,62,50,42,22,18.33,1.1,2.9,9.7]]};if(!t||innerWidth>2600)return;
+function z(k,n){var d=document.createElement("div");d.className="kl "+k;d.setAttribute("aria-hidden","true");d.innerHTML=n||"";t.insertBefore(d,t.firstChild);h.push(d);return d}
+/* ein Tropfen: Spalten zu 8 Bildern, Lage p zwischen zwei Bildern wird weich gemischt */
+function tropfen(a,wo){var c=document.createElement("canvas"),x,i=new Image(),v=0,o={zeit:0,p:-1};c.width=a[3]*2;c.height=a[4]*2;c.style.cssText="left:"+a[1]+"px;top:"+a[2]+"px;width:"+a[3]+"px;height:"+a[4]+"px";wo.appendChild(c);x=c.getContext("2d");
+i.onload=function(){o.da=true;fertig();lauf()};i.onerror=function(){if(v++<4)setTimeout(function(){i.src="kopf_f_"+a[0]+".webp?n="+v},900*v)};i.src="kopf_f_"+a[0]+".webp";
+function teil(n,g){var w=c.width,b=c.height;x.globalAlpha=g;x.drawImage(i,n%8*w,(n>>3)*b,w,b,0,0,w,b)}
+o.mal=function(dt){o.zeit+=dt;var s=o.zeit-a[7],p,u;if(s<=0)p=0;else if(s<a[8]){u=s/a[8];/* erst schwer werden, dann sinken, sanft auslaufen */u=1-Math.pow(1-u,2.2);p=a[6]*u*u*(3-2*u)}else p=a[6]+(a[5]-a[6])*(1-Math.cos((s-a[8])/a[9]*6.28318))/2;
+if(Math.abs(p-o.p)<.02)return;o.p=p;var n=Math.floor(p),f=p-n;x.globalCompositeOperation="copy";teil(n,1-f);if(f>.004&&n<a[5]){x.globalCompositeOperation="lighter";teil(n+1,f)}};return o}
+var gl=0;function fertig(){if(!L.d||!L.d.every(function(o){return o.da}))return;if(!gl){gl=new Image();gl.onload=function(){gl.da=1;fertig();lauf()};gl.src="kopf_glatt.webp";return}if(gl.da&&!t.classList.contains("kl-an")){L.d.forEach(function(o){o.mal(0)});t.classList.add("kl-an")}}
+function satz(){return gr.matches?"d":kl.matches?"k":""}
+function darf(s){return bereit&&s&&h.length&&(s==="k"||t.classList.contains("kl-an"))&&!t.classList.contains("ruht")&&!(s==="d"&&t.classList.contains("fest"))}
+var vor=0;function takt(n){bild=0;var s=satz();if(!darf(s)){vor=0;return}var dt=vor?Math.min(.05,(n-vor)/1000):0;vor=n;L[s].forEach(function(o){if(o.da)o.mal(dt)});bild=requestAnimationFrame(takt)}
+function lauf(){var s=satz();if(!s||!h.length)return;if(!L[s]){var w=t.querySelector(".kl-"+s);L[s]=T[s].map(function(a){return tropfen(a,w)})}if(!bild&&darf(s))bild=requestAnimationFrame(takt)}
+function an(){if(h.length)return;z("kl-t kl-k");z("kl-t kl-d");z("kl-g","<i></i><i></i>");t.classList.add("lebt");lauf()}
+function aus(){h.forEach(function(d){d.remove()});h=[];L.d=L.k=null;t.classList.remove("lebt","kl-an")}
 function ruhe(){clearTimeout(uhr);if(document.hidden)t.classList.add("ruht");else if(t.classList.contains("weg"))uhr=setTimeout(function(){t.classList.add("ruht")},450);else t.classList.remove("ruht")}
-function wahl(){m.matches?aus():an()}wahl();if(m.addEventListener)m.addEventListener("change",wahl);
-var w=t.classList.contains("weg");new MutationObserver(function(){var n=t.classList.contains("weg");if(n!==w){w=n;ruhe()}}).observe(t,{attributes:true,attributeFilter:["class"]});
+function hoer(q,f){if(q.addEventListener)q.addEventListener("change",f)}
+function wahl(){m.matches?aus():an()}wahl();hoer(m,wahl);hoer(gr,lauf);hoer(kl,lauf);
+var w=t.classList.contains("weg");new MutationObserver(function(){var n=t.classList.contains("weg");if(n!==w){w=n;ruhe()}lauf()}).observe(t,{attributes:true,attributeFilter:["class"]});
 document.addEventListener("visibilitychange",ruhe);
 /* erst fliessen, wenn die Seite steht */
-function los(){t.classList.add("los")}if(document.readyState==="complete")los();else{addEventListener("load",los);setTimeout(los,3000)}
+function los(){if(!bereit){bereit=true;lauf()}}if(document.readyState==="complete")los();else{addEventListener("load",los);setTimeout(los,3000)}
 })();
 </script>
 
