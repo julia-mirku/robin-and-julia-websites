@@ -240,6 +240,36 @@ dialog{width:min(560px,calc(100% - 32px));max-height:86vh;border:0;border-radius
 @media (max-width:900px){.top::after{display:none}.top .wrap{height:76px}}
 @media (max-width:560px){.top{height:72px}.top::before{height:110px;background:url(kopf_klein.webp) 0 0/900px auto no-repeat}.top .wrap{height:64px}}
 </style>
+<style id="kopf-bewegt">
+/* 21.12: Lack leicht bewegt. Nur transform und opacity; ohne Skript oder bei weniger Bewegung bleibt der Kopf wie er ist */
+.top.lebt::before,.top.lebt::after{z-index:-2}
+.top.lebt::after{background-image:url(kopf_kurz.webp)}
+.kl,.kl span,.kl i{position:absolute;display:block;pointer-events:none}
+.kl{z-index:-1;left:0;right:0;top:0}
+.kl-g{height:80px;overflow:hidden}
+.kl-g i{left:-1900px;right:0;top:0;height:80px;will-change:transform}
+.kl-g i:first-child{background:url(kopf_glanz1.webp) 0 0/1400px 80px;animation:kl-g1 46s linear infinite}
+.kl-g i:last-child{background:url(kopf_glanz2.webp) 0 0/1900px 80px;animation:kl-g2 97s linear infinite}
+.kl-t{transition:opacity .45s}.kl-t span{transform-origin:50% 0;will-change:transform}
+.kl-t i{inset:0;background-size:100% 100%;transform-origin:50% 0;will-change:transform}
+.kl-k{display:none}
+@keyframes kl-g1{to{transform:translate3d(1400px,0,0)}}
+@keyframes kl-g2{to{transform:translate3d(1900px,0,0)}}
+@keyframes kl-lauf{0%{transform:scaleY(var(--s));opacity:0}30%{opacity:1}}
+@keyframes kl-zug{50%{transform:scaleY(var(--z))}}
+.t-t1{left:40px;top:75px;width:92px;height:101px;animation:kl-lauf 3.4s cubic-bezier(.3,.05,.2,1) 0.5s both;--s:0.4}
+.t-t1 i{background-image:url(kopf_t1.webp);animation:kl-zug 7.4s ease-in-out 3.9s infinite;--z:1.11}
+.t-t2{left:220px;top:76px;width:84px;height:74px;animation:kl-lauf 2.8s cubic-bezier(.3,.05,.2,1) 1.1s both;--s:0.42}
+.t-t2 i{background-image:url(kopf_t2.webp);animation:kl-zug 9.7s ease-in-out 3.9s infinite;--z:1.16}
+.t-k1{left:21px;top:72px;width:48px;height:36px;animation:kl-lauf 3s cubic-bezier(.3,.05,.2,1) 0.5s both;--s:0.25}
+.t-k1 i{background-image:url(kopf_k1.webp);animation:kl-zug 7.4s ease-in-out 3.5s infinite;--z:1.2}
+.t-k2{left:275px;top:71px;width:44px;height:35px;animation:kl-lauf 2.6s cubic-bezier(.3,.05,.2,1) 1.1s both;--s:0.25}
+.t-k2 i{background-image:url(kopf_k2.webp);animation:kl-zug 9.7s ease-in-out 3.7s infinite;--z:1.22}
+.top.fest .kl-d{opacity:0}.top.fest .kl-d *,.top.ruht .kl *{animation-play-state:paused!important}
+.top:not(.los) .kl-t *{animation-play-state:paused}
+@media (max-width:900px){.kl-d{display:none}}
+@media (max-width:560px){.top.lebt::before{background-image:url(kopf_klein_kurz.webp)}.kl-k{display:block}.kl-g i:first-child{animation-duration:70s}.kl-g i:last-child{animation-duration:140s}}
+</style>
 </head>
 <body>
 <header class="top" id="top"><div class="wrap">
@@ -247,6 +277,21 @@ dialog{width:min(560px,calc(100% - 32px));max-height:86vh;border:0;border-radius
   <nav class="nav" aria-label="Hauptnavigation"><a href="#arbeiten">Arbeiten</a><a href="#preise" class="pauf">Preise</a><a href="#team">Team</a><a href="#salon">Salon</a><a href="#besuch">Besuch</a></nav>
   <div class="akt"><a class="rund" href="https://www.instagram.com/bupbenailsbeauty.ch/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".9" fill="currentColor" stroke="none"/></svg></a><a class="rund" href="tel:+41789886868" aria-label="Anrufen: 078 988 68 68"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a><a class="btn voll" href="https://www.treatwell.ch/ort/bupbe-nails-beauty/" target="_blank" rel="noopener">Termin</a></div>
 </div></header>
+<script id="kopf-bewegt-js">
+/* 21.12: Schichten nur anlegen, wenn Bewegung erwuenscht ist. Pause, sobald der Kopf weg oder der Tab verdeckt ist */
+(function(){var t=document.getElementById("top"),m=matchMedia("(prefers-reduced-motion: reduce)"),h=[],uhr=0;if(!t||innerWidth>2600)return;
+function z(k,n){var d=document.createElement("div");d.className="kl "+k;d.setAttribute("aria-hidden","true");d.innerHTML=n;t.insertBefore(d,t.firstChild);h.push(d)}
+function an(){if(h.length)return;z("kl-t kl-k",'<span class="t-k1"><i></i></span><span class="t-k2"><i></i></span>');z("kl-t kl-d",'<span class="t-t1"><i></i></span><span class="t-t2"><i></i></span>');z("kl-g","<i></i><i></i>");t.classList.add("lebt")}
+function aus(){h.forEach(function(d){d.remove()});h=[];t.classList.remove("lebt")}
+function ruhe(){clearTimeout(uhr);if(document.hidden)t.classList.add("ruht");else if(t.classList.contains("weg"))uhr=setTimeout(function(){t.classList.add("ruht")},450);else t.classList.remove("ruht")}
+function wahl(){m.matches?aus():an()}wahl();if(m.addEventListener)m.addEventListener("change",wahl);
+var w=t.classList.contains("weg");new MutationObserver(function(){var n=t.classList.contains("weg");if(n!==w){w=n;ruhe()}}).observe(t,{attributes:true,attributeFilter:["class"]});
+document.addEventListener("visibilitychange",ruhe);
+/* erst fliessen, wenn die Seite steht */
+function los(){t.classList.add("los")}if(document.readyState==="complete")los();else{addEventListener("load",los);setTimeout(los,3000)}
+})();
+</script>
+
 <main id="start">
 
 <section class="hero">
