@@ -636,10 +636,10 @@ html body .sws{grid-template-columns:repeat(6,minmax(0,1fr));max-width:470px}@me
     <div class="ks-grid" id="ksGrid">
       <div class="ks-stage rv" id="ksStage">
         <div class="ks-frame">
-          <img class="ks-ph on" id="ksA" src="img/w/w47.jpg" alt="Arbeit aus dem Minh Nail Salon: Medium · Nude · Mandel" width="1039" height="1298" loading="lazy">
+          <img class="ks-ph on" id="ksA" src="img/set_02.webp" alt="Beispielbild Nagelset: Medium · Nude · Mandel" width="1039" height="1298" loading="lazy">
           <img class="ks-ph" id="ksB" alt="" aria-hidden="true" width="1039" height="1298">
         </div>
-        <p class="ks-cap"><span id="ksKind">Arbeit aus dem&nbsp;Studio</span> <b id="ksCapT">Medium · Nude · Mandel</b></p>
+        <p class="ks-cap"><span id="ksKind">Beispielbild</span> <b id="ksCapT">Medium · Nude · Mandel</b></p>
       </div>
       <div class="ks-side rv">
         <div class="ks-ctrl"><h3>Länge</h3><div class="ks-seg" id="ksLen">
@@ -650,7 +650,7 @@ html body .sws{grid-template-columns:repeat(6,minmax(0,1fr));max-width:470px}@me
         </div></div>
         <div class="ks-ctrl ks-form"><h3>Form</h3><div class="ks-seg" id="ksForm">
           <button type="button" data-v="mandel" class="on">Mandel</button><button type="button" data-v="eckig">Eckig</button>
-        </div><div class="ks-mini" id="ksMini" aria-hidden="true"><img id="ksMiniImg" src="img/w/w47.jpg" alt="" loading="lazy"></div></div>
+        </div><div class="ks-mini" id="ksMini" aria-hidden="true"><img id="ksMiniImg" src="img/set_02.webp" alt="" loading="lazy"></div></div>
         <div class="ks-res">
           <div><span class="kicker">Ihre Wahl</span><b id="ksRes">Medium · Nude · Mandel</b></div>
           <a class="btn btn-wa" id="ksWa" href="https://wa.me/41764154339" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2m0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2"/></svg>Per WhatsApp senden</a>
@@ -907,7 +907,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const LEN={natur:'Kurz natur',kurz:'Kurz',medium:'Medium',lang:'Lang',xl:'Extra lang'};
 const FIN={nude:'Nude',french:'French',pink:'Pink',kirsch:'Kirschrot',bordeaux:'Bordeaux',violett:'Violett'};
 const FORM={mandel:'Mandel',eckig:'Eckig'};
-const KS=[['natur','','','img/set_11.webp',0],['kurz','nude','mandel','img/set_01.webp',0],['medium','nude','mandel','img/w/w47.jpg',1],['lang','nude','mandel','img/set_03.webp',0],['xl','nude','mandel','img/set_04.webp',0],['medium','nude','eckig','img/w/h7.jpg',1],
+const KS=[['natur','','','img/set_11.webp',0],['kurz','nude','mandel','img/set_01.webp',0],['medium','nude','mandel','img/set_02.webp',0],['lang','nude','mandel','img/set_03.webp',0],['xl','nude','mandel','img/set_04.webp',0],['medium','nude','eckig','img/w/h7.jpg',1],
  ['medium','french','mandel','img/set_07.webp',0],['lang','french','eckig','img/h/h117.jpg',1],['lang','pink','mandel','img/w/h291.jpg',1],['lang','pink','eckig','img/w/h279.jpg',1],
  ['kurz','kirsch','mandel','img/w/w3.jpg',1],['xl','kirsch','eckig','img/w/h205.jpg',1],['medium','bordeaux','eckig','img/w/w49.jpg',1],['lang','violett','eckig','img/w/h75.jpg',1]];
 const st={len:'medium',fin:'nude',form:'mandel'};
@@ -927,7 +927,7 @@ function label(){return st.len==='natur'?'Kurz natur · ohne Verlängerung':LEN[
 function waText(){return st.len==='natur'
   ?'Hallo Mimi, ich hätte gern einen Termin. Länge: Kurz natur, ohne Verlängerung. Vielen Dank!'
   :'Hallo Mimi, ich hätte gern einen Termin. Wunschfarbe: '+FIN[st.fin]+'. Form: '+FORM[st.form]+'. Länge: '+LEN[st.len]+'. Vielen Dank!'}
-let curKey='img/w/w47.jpg',front=$('#ksA'),back=$('#ksB');
+let curKey='img/set_02.webp',front=$('#ksA'),back=$('#ksB');
 function update(){
   const nat=st.len==='natur';
   Object.entries(GR).forEach(([id,key])=>$$('#'+id+' button').forEach(b=>{const on=b.dataset.v===st[key];b.classList.toggle('on',on);
