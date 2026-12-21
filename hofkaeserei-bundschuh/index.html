@@ -843,9 +843,9 @@ dialog{border:0;border-radius:22px;padding:28px;max-width:min(520px,90vw);backgr
       <div class="shelf hofs">
         <div class="plank"><span class="yr">Vesper</span><p>Für <b>Wandergruppen, Vereine und Familienfeiern</b> richten wir ein üppiges Vesper nach Absprache.</p></div>
         <div class="plank"><span class="yr">Frühstück</span><p>Im <b>Juni und Juli</b> decken wir an einzelnen Wochenenden auf, mit Anmeldung.</p></div>
-        <div class="plank"><span class="yr">Kinder</span><p><b>Streichelzoo und Spielplatz</b> mit viel Platz zum Austoben.</p></div>
-        <div class="plank"><span class="yr">Kartoffeln</span><p><b>Annabelle</b> für den Salat, <b>Granola</b> für alles andere.</p></div>
-        <div class="plank"><span class="yr">Käslädle</span><p><b>Samstag</b> von <span style="white-space:nowrap">8 bis 13 Uhr</span> und nach telefonischer Vereinbarung.</p></div>
+        <div class="plank"><span class="yr">Kinder</span><p><b>Streichelzoo und Spielplatz</b> mit viel Platz zum Austoben</p></div>
+        <div class="plank"><span class="yr">Kartoffeln</span><p><b>Annabelle</b> für den Salat, <b>Granola</b> für alles andere</p></div>
+        <div class="plank"><span class="yr">Käslädle</span><p><b>Samstag</b> von <span style="white-space:nowrap">8 bis 13 Uhr</span> und nach telefonischer Vereinbarung</p></div>
       </div>
     </div>
   </div>
@@ -1016,10 +1016,10 @@ QA('.rv').forEach(e=>io.observe(e));
 /* --- Käse-Regler --- */
 const K=[
  {n:'Landkäse',s:'Bei uns auch Kinderkäse genannt',t:'Der milde in unserer Theke. Den mögen auch die Kleinen.',tag:'mild',img:'land'},
- {n:'Bergblütenkäse',s:'In Kräutern und Blüten',t:'Außen eine Hülle aus Kräutern und Blüten, innen heller, fester Teig.',tag:'Kräuter und Blüten',img:'blueten'},
+ {n:'Bergblütenkäse',s:'In Kräutern und Blüten',t:'Außen eine Hülle aus Kräutern und Blüten, innen heller, fester Teig',tag:'Kräuter und Blüten',img:'blueten'},
  {n:'Bockshornkleekäse',s:'Mit ganzen Samen',t:'Die braunen Samen geben dem Käse eine nussige Würze.',tag:'nussig',img:'bocks'},
- {n:'Chili-Käse',s:'Mit roten Flocken',t:'Rote Flocken im Teig und eine Schärfe, die langsam kommt.',tag:'scharf',img:'chilli'},
- {n:'Bergkäse',s:'9 oder 18 Monate gereift',t:'Ein Hartkäse, der viel Zeit zum Reifen hatte.',tag:'würzig',img:'berg'}
+ {n:'Chili-Käse',s:'Mit roten Flocken',t:'Rote Flocken im Teig und eine Schärfe, die langsam kommt',tag:'scharf',img:'chilli'},
+ {n:'Bergkäse',s:'9 oder 18 Monate gereift',t:'Ein Hartkäse, der viel Zeit zum Reifen hatte',tag:'würzig',img:'berg'}
 ];
 const kpic=Q('#kpic'), stops=Q('#stops'), harp=Q('#harp'), track=Q('#track'); let cur=-1, herbI=0;
 K.forEach((k,i)=>{ const im=document.createElement('img'); im.src='img/'+k.img+'_k.webp'; im.alt=k.n; im.loading='lazy'; { let f=0; im.addEventListener('error',()=>{ if(++f>=4) im.style.visibility='hidden'; }); im.addEventListener('load',()=>{ f=0; im.style.visibility=''; }); } kpic.appendChild(im);
