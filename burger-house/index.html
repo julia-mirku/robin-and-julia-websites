@@ -777,7 +777,7 @@ html body .abschnitt{padding:44px 0}
         Poststrasse 15 · Wattwil
       </div>
       <h1>Burger<span>House</span></h1>
-      <p class="lead">Burger, Rösti-Burger und knusprige&nbsp;Pommes.</p>
+      <p class="lead">Burger, Rösti-Burger und knusprige&nbsp;Pommes</p>
       <div class="status" id="status" aria-live="polite"><i></i><span>Öffnungszeiten unten</span></div>
       <div class="held-knoepfe">
         <a class="btn btn-call" id="heldAnruf" href="tel:+41719900428">
@@ -1756,7 +1756,7 @@ korbZeigen();
     var st=document.querySelector("#status span");
     txt.textContent="Wattwil, jetzt "+("0"+Math.floor(h)).slice(-2)+":"+("0"+j.m%60).slice(-2)+" · "+(st?st.textContent.replace(/^Jetzt /,""):"");/* 28.11 «jetzt» nicht zweimal */
   }
-  var VOR={morgen:["morgen",false,"Morgens: noch zu. Mittags ab 11:00 offen, sonntags ab 17:00."],tag:["tag",true,"Mittags: offen von 11:00 bis 13:30 (Montag bis Freitag), samstags ab 11:00."],abend:["abend",true,"Abends: offen ab 17:00, montags abends zu."],nacht:["nacht",false,"Nachts: geschlossen."]};
+  var VOR={morgen:["morgen",false,"Morgens: noch zu. Mittags ab 11:00 offen, sonntags ab 17:00"],tag:["tag",true,"Mittags: offen von 11:00 bis 13:30 (Montag bis Freitag), samstags ab 11:00"],abend:["abend",true,"Abends: offen ab 17:00, montags abends zu"],nacht:["nacht",false,"Nachts: geschlossen"]};
   var modus="jetzt";
   function zeigeModus(m){if(m==="jetzt")jetzt();else{var v=VOR[m];tal.dataset.zeit=v[0];tal.classList.toggle("offen",v[1]);txt.textContent=v[2];}}
   var mausTal=window.matchMedia&&window.matchMedia("(hover: hover)"),vorTimer=null,vorschau=false;
