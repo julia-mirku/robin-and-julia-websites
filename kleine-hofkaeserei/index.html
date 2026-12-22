@@ -995,7 +995,7 @@ html.kh #preise:before{content:"";position:absolute;left:0;right:0;top:0;height:
 </main>
 <div class="kswitch kfloat" role="group" aria-label="Farbwelt: hell oder dunkel"><span class="kslab">Beide Farbwelten zum Ansehen</span><button type="button" data-k="d" aria-pressed="true">Dunkel</button><button type="button" data-k="h" aria-pressed="false">Hell</button></div><script>if(document.documentElement.classList.contains("kh"))document.querySelectorAll(".kswitch button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.k==="h"))})</script>
 <footer><div class="wrap"><span>Kleine Hofkäserei · Familie Gaßner · Raiffeisenstraße 5a · 85669 Pastetten</span><a href="tel:+4981249685">08124 9685</a><span class="jr-fuss">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · nur zur Ansicht · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></span><span class="recht"><button type="button" data-dlg="impressum">Impressum</button><button type="button" data-dlg="datenschutz">Datenschutz</button></span></div></footer>
-<dialog id="impressum" aria-labelledby="d1"><h2 id="d1">Impressum</h2><p>Kleine Hofkäserei<br>Familie Gaßner<br>Raiffeisenstraße 5a<br>85669 Pastetten</p><p>Telefon: 08124 9685<br>E-Mail: kleine-hofkaeserei@t-online.de</p><button class="btn btn-dark" type="button" data-zu>Schließen</button></dialog><dialog id="datenschutz" aria-labelledby="d2"><h2 id="d2">Datenschutz</h2><p>Verantwortlich: Kleine Hofkäserei, Familie Gaßner, Raiffeisenstraße 5a, 85669 Pastetten, 08124&nbsp;9685.</p><p>Diese Website setzt keine Cookies. Beim Aufruf verarbeitet der Hoster technisch nötige Daten wie die IP-Adresse.</p><button class="btn btn-dark" type="button" data-zu>Schließen</button></dialog>
+<dialog id="impressum" aria-labelledby="d1"><h2 id="d1">Impressum</h2><p>Kleine Hofkäserei<br>Familie Gaßner<br>Raiffeisenstraße 5a<br>85669 Pastetten</p><p>Telefon: 08124 9685<br>E-Mail: kleine-hofkaeserei@t-online.de</p><button class="btn btn-dark" type="button" data-zu>Schließen</button></dialog><dialog id="datenschutz" aria-labelledby="d2"><h2 id="d2">Datenschutz</h2><p>Verantwortlich: Kleine Hofkäserei, Familie Gaßner, Raiffeisenstraße 5a, 85669 Pastetten, 08124&nbsp;9685.</p><p>Diese Website setzt keine Cookies. Beim Aufruf verarbeitet der Hoster technisch nötige Daten wie die IP-Adresse. Besuche, Klicks, Scrolltiefe und Verweildauer werden mit Umami gezählt, ohne Cookies.</p><button class="btn btn-dark" type="button" data-zu>Schließen</button></dialog>
 <script>document.querySelectorAll("[data-dlg]").forEach(function(b){b.onclick=function(){document.getElementById(b.dataset.dlg).showModal()}});document.querySelectorAll("dialog").forEach(function(d){d.onclick=function(e){var r=d.getBoundingClientRect(),aus=e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom;if((e.target===d&&aus&&e.detail<2)||e.target.hasAttribute("data-zu"))d.close()}})</script>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true"><img alt=""><button aria-label="Schließen">×</button></div>
@@ -1019,12 +1019,12 @@ const fmt=m=>Math.floor(m/60)+(m%60?':'+String(m%60).padStart(2,'0'):''), fmt2=m
 const zh=()=>{const p=new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
   const wd={'So':0,'Mo':1,'Di':2,'Mi':3,'Do':4,'Fr':5,'Sa':6}; const g=t=>p.find(x=>x.type===t).value;
   return {d:wd[g('weekday').replace('.','').slice(0,2)], m:(+g('hour')%24)*60+(+g('minute'))};};
-/* Feiertage Bayern: geschlossen, 24.12. und 31.12.: übliche Zeiten */
+/* Feiertage Bayern: geschlossen, 1.1. und 6.1. (nicht am Mittwoch oder Sonntag): Zeiten auf Anfrage, 24.12. und 31.12.: übliche Zeiten */
 const tag=i=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('-').map(Number); return new Date(Date.UTC(p[0],p[1]-1,p[2]+i));};
 const feier=t=>{const y=t.getUTCFullYear(),a=y%19,b=Math.floor(y/100),c=y%100,h=(19*a+b-Math.floor(b/4)-Math.floor((b-Math.floor((b+8)/25)+1)/3)+15)%30,l=(32+2*(b%4)+2*Math.floor(c/4)-h-c%4)%7,q=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*q+114)/31),da=(h+l-7*q+114)%31+1;
   const o=Math.round((t-Date.UTC(y,mo-1,da))/864e5), k=(t.getUTCMonth()+1)+'-'+t.getUTCDate();
-  return ['1-1','1-6','5-1','8-15','10-3','11-1','12-25','12-26'].includes(k)||[-2,1,39,50,60].includes(o);};
-const anf=t=>{const k=(t.getUTCMonth()+1)+'-'+t.getUTCDate(); return '';};
+  return ['1-6','5-1','8-15','10-3','11-1','12-25','12-26'].includes(k)||[-2,1,39,50,60].includes(o);};
+const anf=t=>{const k=(t.getUTCMonth()+1)+'-'+t.getUTCDate(); return HOURS[t.getUTCDay()].length&&{'1-1':'Neujahr','1-6':'Dreikönigstag'}[k]||'';};
 /* Sonderzeiten laut Google, nur 22. und 23.12.2026 */
 const SONDER={'2026-12-22':[[540,720],[840,990]],'2026-12-23':[[540,720],[840,990]]};
 const zeiten=i=>{const t=tag(i), so=SONDER[t.toISOString().slice(0,10)]; if(so) return so; if(feier(t)||anf(t)) return []; const s=HOURS[t.getUTCDay()]; return s;};
@@ -1037,9 +1037,9 @@ function state(){
   const w=naechste(), an=anf(tag(0)); if(an) return {open:false,txt:'Heute '+an,sub:'Zeiten auf Anfrage'}; return {open:false,txt:feier(tag(0))?'Heute Feiertag, geschlossen':'Jetzt geschlossen',sub:w.f?(w.i===1?'Morgen':w.n)+': Zeiten auf Anfrage':'Wieder offen: '+(w.i===1?'morgen':w.n)+' ab '+w.a+' Uhr'};
 }
 function paintChalk(){ const ck=Q('#chalk'); if(!ck) return; const {d,m}=zh(), sl=zeiten(0), sp=ck.querySelectorAll('span'); let a,b;
-  if(!sl.length){ a='Heute'; b='geschlossen'; }
+  if(!sl.length){ a='Heute'; b=anf(tag(0))?'auf Anfrage':'geschlossen'; }
   else if(m<sl[sl.length-1][1]){ const nx=sl.find(([x,y])=>m<y); if(m>=nx[0]){ a='Heute offen'; b='bis '+fmt(nx[1])+' Uhr'; } else { a='Heute wieder'; b='ab '+fmt(nx[0])+' Uhr'; } }
-  else { a='Für heute zu'; const w=naechste(); b=(w.i===1?'morgen':w.n)+' ab '+w.a+' Uhr'; }
+  else { a='Für heute zu'; const w=naechste(); b=(w.i===1?'morgen':w.n)+(w.f?' auf Anfrage':' ab '+w.a+' Uhr'); }
   sp[0].textContent=a; sp[1].textContent=b; }
 function paintGift(){ const g=Q('#geschenk'); if(!g) return; const n=tag(0), mo=n.getUTCMonth()+1, dd=n.getUTCDate(); g.hidden=!((mo===11&&dd>=15)||(mo===12&&dd<=24)); const gk=g.querySelector('.kick'); if(gk) gk.style.visibility=(mo===12&&dd>24)?'hidden':''; }
 function paintStatus(){ Q('#mi23').hidden=tag(0).toISOString().slice(0,10)>'2026-12-23'; paintChalk(); paintGift(); const s=state();
