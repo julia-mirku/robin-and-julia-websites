@@ -379,7 +379,7 @@ function los(){if(!bereit){bereit=true;lauf()}}if(document.readyState==="complet
 </aside>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Grossansicht"><div><img id="lbi" alt=""><p id="lbt"></p></div><button type="button" class="rund" id="lbz" aria-label="Schliessen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <dialog id="impressum" aria-labelledby="d1"><h2 id="d1">Impressum</h2><p>Bupbe Nails Beauty, Inhaber Pham<br>Zweierstrasse 119<br>8003 Zürich</p><p>Inhaber: Van Tan Pham</p><p>Telefon: 078 988 68 68</p><p>UID: CHE-165.760.772</p><button class="btn hohl" type="button" data-zu>Schliessen</button></dialog>
-<dialog id="datenschutz" aria-labelledby="d2"><h2 id="d2">Datenschutz</h2><p>Verantwortlich: Bupbe Nails Beauty, Inhaber Pham, Zweierstrasse&nbsp;119, 8003&nbsp;Zürich, 078&nbsp;988&nbsp;68&nbsp;68.</p><p>Diese Website setzt keine Cookies. Beim Aufruf verarbeitet der Hoster technisch nötige Daten wie die IP-Adresse.</p><p>Termine laufen über Treatwell. Dort gelten die Datenschutzhinweise von Treatwell.</p><button class="btn hohl" type="button" data-zu>Schliessen</button></dialog>
+<dialog id="datenschutz" aria-labelledby="d2"><h2 id="d2">Datenschutz</h2><p>Verantwortlich: Bupbe Nails Beauty, Inhaber Pham, Zweierstrasse&nbsp;119, 8003&nbsp;Zürich, 078&nbsp;988&nbsp;68&nbsp;68.</p><p>Diese Website setzt keine Cookies. Beim Aufruf verarbeitet der Hoster technisch nötige Daten wie die IP-Adresse. Besuche, Klicks, Scrolltiefe und Verweildauer werden mit Umami gezählt, ohne Cookies.</p><p>Termine laufen über Treatwell. Dort gelten die Datenschutzhinweise von Treatwell.</p><button class="btn hohl" type="button" data-zu>Schliessen</button></dialog>
 
 <script>
 (function(){"use strict";
@@ -910,6 +910,24 @@ if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);els
 .btn:hover{position:relative;z-index:0}
 .btn:hover::after{content:"";position:absolute;inset:-1.5px;z-index:-1;margin:0;padding:0;border:0;border-radius:0 0 0 4px;background:none;box-shadow:none;opacity:1;transform:none;pointer-events:auto}
 }
+/* Grosse Schrift am Telefon, K76 */
+@media(max-width:900px){.hero h1 .nw,.hero h1 em{white-space:normal!important}}
 </style>
+<script id="wisch-22-12">/* Ruhiges Wischen mit dem Finger blaettert eine Karte weiter, statt zurueckzuspringen */
+(()=>{let b=null,lauf=0,ziel=null;
+const rund=(P,x)=>{let k=0;P.forEach((p,i)=>{if(Math.abs(p-x)<Math.abs(P[k]-x))k=i});return k};
+const spur=e=>{for(;e&&e.nodeType===1&&e!==document.body;e=e.parentElement){if(e.matches('input,select,textarea'))return null;if(e.scrollWidth-e.clientWidth<9)continue;const c=getComputedStyle(e);if(!/auto|scroll/.test(c.overflowX))continue;return /^(x|inline|both) mandatory/.test(c.scrollSnapType)&&c.direction!=='rtl'?e:null}return null};
+const punkte=t=>{const c=getComputedStyle(t),r=t.getBoundingClientRect(),w=t.clientWidth,m=t.scrollWidth-w,px=v=>/%$/.test(v)?parseFloat(v)*w/100:parseFloat(v)||0,l=px(c.scrollPaddingLeft),q=px(c.scrollPaddingRight),P=[];
+const geh=e=>{for(const k of e.children){const s=getComputedStyle(k),a=s.scrollSnapAlign.split(' ').pop();if(a==='none'){geh(k);continue}const z=k.getBoundingClientRect();if(!z.width)continue;const x=z.left-r.left-t.clientLeft+t.scrollLeft-px(s.scrollMarginLeft),y=x+z.width+px(s.scrollMarginLeft)+px(s.scrollMarginRight);
+P.push(Math.max(0,Math.min(m,a==='center'?(x+y)/2-(l+w-q)/2:a==='end'?y-w+q:x-l)))}};geh(t);
+return P.sort((x,y)=>x-y).filter((p,i)=>!i||p-P[i-1]>2)};
+const o={passive:true,capture:true};
+addEventListener('touchstart',e=>{lauf++;b=null;if(e.touches.length!==1||(window.visualViewport&&visualViewport.scale>1.05))return;const t=spur(e.target);if(!t)return;const f=e.touches[0],s=t.scrollLeft,u=ziel&&ziel.t===t&&performance.now()-ziel.z<900;b={t,s,a:u?ziel.p:s,x:f.clientX,y:f.clientY};ziel=null},o);
+addEventListener('touchcancel',()=>{b=null},o);
+addEventListener('touchend',e=>{const g=b;b=null;if(!g||e.touches.length)return;const t=g.t,f=e.changedTouches[0],dx=f.clientX-g.x,dy=f.clientY-g.y,d=dx<0?1:-1;
+if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)*1.2||(t.scrollLeft-g.s)*d<8)return;/* nur wenn der Browser die Spur selbst mitgezogen hat */
+const P=punkte(t),i=rund(P,g.a),z=P[i+d];if(z===undefined)return;const n=++lauf,t0=performance.now();let v=t.scrollLeft,still=0;
+const weiter=()=>(rund(P,t.scrollLeft)-i)*d>0,hin=()=>{ziel={t,p:z,z:performance.now()};t.scrollTo({left:z,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})};
+const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){if(!weiter())hin();return}still=h>1?0:still+1;if(still>7){if(!weiter())hin();return}if(performance.now()-t0<2500)requestAnimationFrame(sieh)};requestAnimationFrame(sieh)},o)})();</script>
 </body>
 </html>
