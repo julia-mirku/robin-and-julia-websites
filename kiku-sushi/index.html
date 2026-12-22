@@ -942,7 +942,7 @@ footer.foot{background:url(img/leinen.png) 0 0/256px 256px,linear-gradient(180de
 
 <footer class="foot">
   <div class="wrap fgrid">
-    <div class="fbrand"><b>Kiku · Sushi Bar</b><span>Lindengasse 9<br>6004 Luzern</span></div>
+    <div class="fbrand"><b>Kiku · Sushi Bar</b><span>Lindengasse 9,<br> 6004 Luzern</span></div>
     <div><h4>Kontakt</h4><a href="tel:+41410000000">041 000 00 00</a><a href="mailto:hallo@kiku.example">hallo@kiku.example</a></div>
     <div><h4>Öffnungszeiten</h4><ul class="fhours" id="fhours"></ul></div>
     <div><h4>Rechtliches</h4><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
@@ -1459,5 +1459,31 @@ html body #jr-back#jr-back{position:static!important;display:flex!important;widt
 footer.foot{padding-top:28px!important}footer.foot .fbot{align-items:center;gap:8px 22px;padding-top:12px!important;margin-top:18px!important}html body footer.foot #jr-back#jr-back{margin:0!important}footer.foot .fbot .jr-fuss a{padding:7px 0!important}
 @media(min-width:1001px){footer.foot{padding-bottom:14px!important}}
 </style>
+<style id="fuss-schmal2-22-12">/* 22.12: Fusszeile in schmalen Zeilen, alle Angaben bleiben */
+footer.foot .wrap.fgrid{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 28px;font-size:13.5px}
+footer.foot .fgrid h4{display:none}
+footer.foot .fgrid>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 22px}
+footer.foot .fbrand b{font-size:19px;margin:0}footer.foot .fbrand br{display:none}footer.foot .fbrand span{line-height:1.4}
+footer.foot .fgrid>div:nth-child(3){order:5;flex:1 1 100%}
+footer.foot .fhours{display:flex;flex-wrap:wrap;gap:3px 24px;font-size:13px}footer.foot .fhours li{gap:7px}footer.foot .fhours li b{min-width:0}
+footer.foot .fbot{margin-top:8px!important;padding-top:8px!important}
+@media(min-width:1001px){footer.foot{padding-top:16px!important;padding-bottom:12px!important}footer.foot .fgrid>div:nth-child(4){margin-left:auto}}
+@media(max-width:760px){footer.foot{padding-top:18px!important}footer.foot .fgrid a{padding:7px 0}footer.foot .fgrid>div:nth-child(3){order:0}footer.foot .fhours li b{min-width:52px}footer.foot .fhours li:last-child b{min-width:0}footer.foot .fhours li{flex:1 1 100%}footer.foot .fhours li:nth-last-child(2),footer.foot .fhours li:nth-last-child(3){flex:0 0 auto}}</style>
+<script id="wisch-22-12">/* Ruhiges Wischen mit dem Finger blaettert eine Karte weiter, statt zurueckzuspringen */
+(()=>{let b=null,lauf=0,ziel=null;
+const rund=(P,x)=>{let k=0;P.forEach((p,i)=>{if(Math.abs(p-x)<Math.abs(P[k]-x))k=i});return k};
+const spur=e=>{for(;e&&e.nodeType===1&&e!==document.body;e=e.parentElement){if(e.matches('input,select,textarea'))return null;if(e.scrollWidth-e.clientWidth<9)continue;const c=getComputedStyle(e);if(!/auto|scroll/.test(c.overflowX))continue;return /^(x|inline|both) mandatory/.test(c.scrollSnapType)&&c.direction!=='rtl'?e:null}return null};
+const punkte=t=>{const c=getComputedStyle(t),r=t.getBoundingClientRect(),w=t.clientWidth,m=t.scrollWidth-w,px=v=>/%$/.test(v)?parseFloat(v)*w/100:parseFloat(v)||0,l=px(c.scrollPaddingLeft),q=px(c.scrollPaddingRight),P=[];
+const geh=e=>{for(const k of e.children){const s=getComputedStyle(k),a=s.scrollSnapAlign.split(' ').pop();if(a==='none'){geh(k);continue}const z=k.getBoundingClientRect();if(!z.width)continue;const x=z.left-r.left-t.clientLeft+t.scrollLeft-px(s.scrollMarginLeft),y=x+z.width+px(s.scrollMarginLeft)+px(s.scrollMarginRight);
+P.push(Math.max(0,Math.min(m,a==='center'?(x+y)/2-(l+w-q)/2:a==='end'?y-w+q:x-l)))}};geh(t);
+return P.sort((x,y)=>x-y).filter((p,i)=>!i||p-P[i-1]>2)};
+const o={passive:true,capture:true};
+addEventListener('touchstart',e=>{lauf++;b=null;if(e.touches.length!==1||(window.visualViewport&&visualViewport.scale>1.05))return;const t=spur(e.target);if(!t)return;const f=e.touches[0],s=t.scrollLeft,u=ziel&&ziel.t===t&&performance.now()-ziel.z<900;b={t,s,a:u?ziel.p:s,x:f.clientX,y:f.clientY};ziel=null},o);
+addEventListener('touchcancel',()=>{b=null},o);
+addEventListener('touchend',e=>{const g=b;b=null;if(!g||e.touches.length)return;const t=g.t,f=e.changedTouches[0],dx=f.clientX-g.x,dy=f.clientY-g.y,d=dx<0?1:-1;
+if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)*1.2||(t.scrollLeft-g.s)*d<8)return;/* nur wenn der Browser die Spur selbst mitgezogen hat */
+const P=punkte(t),i=rund(P,g.a),z=P[i+d];if(z===undefined)return;const n=++lauf,t0=performance.now();let v=t.scrollLeft,still=0;
+const weiter=()=>(rund(P,t.scrollLeft)-i)*d>0,hin=()=>{ziel={t,p:z,z:performance.now()};t.scrollTo({left:z,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})};
+const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){if(!weiter())hin();return}still=h>1?0:still+1;if(still>7){if(!weiter())hin();return}if(performance.now()-t0<2500)requestAnimationFrame(sieh)};requestAnimationFrame(sieh)},o)})();</script>
 </body>
 </html>
