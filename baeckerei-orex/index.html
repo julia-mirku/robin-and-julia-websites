@@ -1041,7 +1041,7 @@ footer{padding-bottom:60px!important}
     <div class="gftext fade">
       <h2>Unser Burek. <em>Dünn gezogen, goldbraun gebacken.</em></h2>
       <p>Der Teig wird hauchdünn über den ganzen Tisch gezogen, gefüllt und in der runden Form gebacken. Außen knusprig und blättrig, innen&nbsp;saftig.</p>
-      <p>Er kommt jeden Tag frisch aus dem Ofen. Dazu passt am besten ein kalter&nbsp;Joghurt.</p>
+      <p>Der Burek kommt jeden Tag frisch aus dem Ofen. Dazu passt am besten ein kalter&nbsp;Joghurt.</p>
       <div class="fakten">
         <div class="fakt"><b>Rindfleisch</b><span>herzhaft gefüllt, der&nbsp;Klassiker</span></div>
         <div class="fakt"><b>Käse</b><span>mild und cremig</span></div>
@@ -1217,29 +1217,30 @@ function stp(){$$('[data-stp]').forEach(s=>{const q=korb[s.dataset.stp]||0;s.cla
 
 /* Öffnungszeiten: täglich 6 bis 22 Uhr */
 const AUF=360,ZU=1320,TN=['So','Mo','Di','Mi','Do','Fr','Sa'],TL=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
-const jetzt=()=>{const n=new Date();return{d:n.getDay(),m:n.getHours()*60+n.getMinutes()}};
-const fest=(i=0)=>{const n=new Date();n.setDate(n.getDate()+i);return ['12-24','12-25','12-26','12-31','1-1'].includes((n.getMonth()+1)+'-'+n.getDate())};
-const tagNr=()=>{const n=new Date();return Math.round(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5)};
+const uhr=()=>new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Berlin',hourCycle:'h23'}));
+const jetzt=()=>{const n=uhr();return{d:n.getDay(),m:n.getHours()*60+n.getMinutes()}};
+const fest=(i=0)=>{const n=uhr();n.setDate(n.getDate()+i);return ['12-25','12-26','1-1','1-2'].includes((n.getMonth()+1)+'-'+n.getDate())};
+const tagNr=()=>{const n=uhr();return Math.round(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5)};
 let today=jetzt().d,wahl=today,tag0=tagNr();
 function rest(m){const h=Math.floor(m/60),r=m%60;return(h?h+' Std. ':'')+(r||!h?r+' Min.':'')}
-function status(){const{m}=jetzt();if(fest())return{fest:true,k:'Festtage',t:'Zeiten können abweichen',r:'Heute gelten eventuell andere Zeiten'};if(m>=AUF&&m<ZU)return{open:true,k:'Heute',t:'offen bis 22 Uhr',r:'Heute noch '+rest(ZU-m).trim()+' geöffnet'};return{open:false,k:m<AUF?'Heute':'Geschlossen',t:m<AUF?'ab 6 Uhr geöffnet':'öffnet morgen um 6 Uhr',r:m<AUF?'Heute ab 6 Uhr geöffnet':'Morgen ab 6 Uhr geöffnet'}}
-const woche=()=>{$('#woche').innerHTML=[1,2,3,4,5,6,0].map(d=>`<button class="tag" data-d="${d}" aria-label="${TL[d]}"><b>${TN[d]}</b><span>${d===today?'heute':'6–22'}</span></button>`).join('');};woche();
+function status(){const{m}=jetzt();if(fest())return{fest:true,k:'Heute',t:'Zeiten auf Anfrage',r:'Heute Zeiten auf Anfrage'};if(m>=AUF&&m<ZU)return{open:true,k:'Heute',t:'offen bis 22 Uhr',r:'Heute noch '+rest(ZU-m).trim()+' geöffnet'};if(m>=ZU&&fest(1))return{open:false,k:'Geschlossen',t:'morgen Zeiten auf Anfrage',r:'Morgen Zeiten auf Anfrage'};return{open:false,k:m<AUF?'Heute':'Geschlossen',t:m<AUF?'ab 6 Uhr geöffnet':'öffnet morgen um 6 Uhr',r:m<AUF?'Heute ab 6 Uhr geöffnet':'Morgen ab 6 Uhr geöffnet'}}
+const woche=()=>{$('#woche').innerHTML=[1,2,3,4,5,6,0].map(d=>`<button class="tag" data-d="${d}" aria-label="${TL[d]}"><b>${TN[d]}</b><span>${d===today?'heute':fest((d-today+7)%7)?'Fest':'6–22'}</span></button>`).join('');};woche();
 $('#woche').onclick=e=>{const b=e.target.closest('.tag');if(b){wahl=+b.dataset.d;zeit()}};
 function zeit(){const s=status();const tn=tagNr();if(tn!==tag0){if(wahl===today)wahl=jetzt().d;today=jetzt().d;abhol=Math.max(0,abhol-(tn-tag0));tag0=tn;woche();render()}
   $('[data-heute]').innerHTML=`<span class="dot ${s.open?'':'zu'}"></span><b>${s.k}</b> ${s.t}`;
   $$('.tag').forEach(t=>t.classList.toggle('sel',+t.dataset.d===wahl));
-  $('#zeiten2').innerHTML=`<div class="ort"><div class="o">${TL[wahl]}</div><div class="h">${fest((wahl-today+7)%7)?'eventuell anders':'6.00–22.00 Uhr'}</div></div><div class="ort"><div class="o">Gerade jetzt</div><div class="h">${s.fest?'Festtage':s.open?'Geöffnet':'Geschlossen'}</div></div>`;
+  $('#zeiten2').innerHTML=`<div class="ort"><div class="o">${TL[wahl]}</div><div class="h">${fest((wahl-today+7)%7)?'Zeiten auf Anfrage':'6.00–22.00 Uhr'}</div></div><div class="ort"><div class="o">Gerade jetzt</div><div class="h">${s.fest?'Auf Anfrage':s.open?'Geöffnet':'Geschlossen'}</div></div>`;
   $('#bthint').innerHTML=`<span><i></i>${s.r}</span><span>An Feiertagen können die Zeiten&nbsp;abweichen.</span>`;
   $('#rest').textContent=s.r;
-  $('#kstat').textContent=s.fest?'Zeiten können abweichen':s.open?'Jetzt geöffnet':'Täglich ab 6 Uhr';
-  $('#kstd').innerHTML=[1,2,3,4,5,6,0].map(d=>`<li class="${d===today?'jetzt':''}"><span>${TL[d]}</span><span>${s.fest&&d===today?'eventuell anders':'6.00–22.00 Uhr'}</span></li>`).join('')}
+  $('#kstat').textContent=s.fest?'Heute Zeiten auf Anfrage':s.open?'Jetzt geöffnet':'Täglich ab 6 Uhr';
+  $('#kstd').innerHTML=[1,2,3,4,5,6,0].map(d=>`<li class="${d===today?'jetzt':''}"><span>${TL[d]}</span><span>${fest((d-today+7)%7)?'auf Anfrage':'6.00–22.00 Uhr'}</span></li>`).join('')}
 zeit();setInterval(()=>{zeit();if(abhol<1&&jetzt().m>=schluss())render()},30000);
 
 /* Tüte */
 let abhol=jetzt().m<ZU-30?0:1;
-const tagName=i=>{const d=new Date();d.setDate(d.getDate()+i);return(i===0?'heute':i===1?'morgen':TN[d.getDay()])+', '+d.getDate()+'.'+(d.getMonth()+1)+'.'};
+const tagName=i=>{const d=uhr();d.setDate(d.getDate()+i);return(i===0?'heute':i===1?'morgen':TN[d.getDay()])+', '+d.getDate()+'.'+(d.getMonth()+1)+'.'};
 function save(){try{localStorage.setItem('orexTuete',JSON.stringify(korb))}catch(e){}}
-const datum=i=>{const d=new Date();d.setDate(d.getDate()+i);return(d.getMonth()+1)+'-'+d.getDate()},offen=i=>!['12-25','1-1'].includes(datum(i)),schluss=()=>(['12-24','12-31'].includes(datum(0))?1140:ZU)-30;
+const datum=i=>{const d=uhr();d.setDate(d.getDate()+i);return(d.getMonth()+1)+'-'+d.getDate()},offen=i=>!['12-25','1-1'].includes(datum(i)),schluss=()=>(['12-24','12-31'].includes(datum(0))?1140:ZU)-30;
 function render(){const ids=Object.keys(korb).filter(k=>korb[k]>0);let n=0;
   const tage=[0,1,2,3,4,5,6].filter(i=>(i||jetzt().m<schluss())&&offen(i)).slice(0,4);if(!tage.includes(abhol))abhol=tage.find(i=>i>=abhol)??tage[0];
   $('#liste').innerHTML=ids.length?ids.map(k=>{const p=byId(k),q=korb[k];n+=q;return `<div class="pos"><img decoding="sync" src="img/p/${k}.webp" alt=""><div><div class="nm">${p[1]}</div><div class="ep">${p[2]}</div></div><div class="menge"><button data-m="${k}" aria-label="weniger">−</button><b>${q}</b><button data-pl="${k}" aria-label="mehr">+</button></div></div>`}).join('')+`<div class="tagwahl"><div class="q">Wann holen Sie ab?</div><div class="chips">${tage.map(i=>`<button class="chip${i===abhol?' sel':''}" data-ab="${i}">${tagName(i)}</button>`).join('')}</div></div>`:'<div class="leerpaket"><img decoding="async" src="img/regal.webp" alt="Brotregal bei Orex"><b>Noch nichts in der Tüte</b>Mit dem + kommt ein Produkt in die&nbsp;Tüte.</div>';
@@ -1259,7 +1260,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(
   if(e.target.closest('[data-paket]')){document.body.classList.add('paketauf');return}
   if(e.target.closest('[data-zu]')){document.body.classList.remove('paketauf');return}
   const dl=e.target.closest('[data-dlg]');if(dl){document.getElementById(dl.dataset.dlg).showModal();return}
-  if(e.target.closest('[data-dzu]')||e.target.tagName==='DIALOG'){e.target.closest('dialog').close();return}
+  const dr=e.target.tagName==='DIALOG'&&e.target.getBoundingClientRect();if(e.target.closest('[data-dzu]')||dr&&e.detail<2&&(e.clientX<dr.left||e.clientX>dr.right||e.clientY<dr.top||e.clientY>dr.bottom)){e.target.closest('dialog').close();return}
   const z=e.target.closest('[data-zoom]');if(z)lb(z.dataset.zoom,z.dataset.cap||'')});
 $('#kasse').onclick=()=>{$('#demo').innerHTML='Im Entwurf noch nicht aktiv. Telefonisch: <a href="tel:+491623962484" style="white-space:nowrap">+49 162 3962484</a>'};
 $('#demo').style.minHeight='20px';
