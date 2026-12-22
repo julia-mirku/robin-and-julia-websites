@@ -1151,7 +1151,7 @@ footer{padding-bottom:60px!important}
 <footer><div class="wrap"><img decoding="async" src="img/logo.png" width="480" height="247" alt=""><span>Bäckerei Konditorei Orex GmbH</span><button type="button" data-dlg="impressum">Impressum</button><button type="button" data-dlg="datenschutz">Datenschutz</button><span style="display:inline-flex;column-gap:inherit;white-space:nowrap"><span class="jr-fuss">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></span><span>nur zur Ansicht</span></span></div></footer>
 
 <dialog id="impressum"><h2>Impressum</h2><p>Bäckerei Konditorei Orex GmbH<br>Baumkirchner Str. 12<br>81673 München</p><p>Vertreten durch die Geschäftsführer:<br>Lufti Krasniqi und Sultan Ljikaj</p><p>Telefon: +49 162 3962484<br>E-Mail: orexbalkanbrot@gmail.com</p><p>Registergericht: Amtsgericht München<br>Registernummer: HRB 263533</p><button class="btn hell" type="button" data-dzu>Schließen</button></dialog>
-<dialog id="datenschutz"><h2>Datenschutz</h2><p>Dieser Entwurf setzt keine Cookies. Beim Aufruf erhält GitHub Pages (USA) als Hoster Ihre IP-Adresse. Ihre Auswahl in der Tüte wird nur in Ihrem Browser gespeichert.</p><p>Die endgültige Erklärung folgt vor der&nbsp;Veröffentlichung.</p><button class="btn hell" type="button" data-dzu>Schließen</button></dialog>
+<dialog id="datenschutz"><h2>Datenschutz</h2><p>Dieser Entwurf setzt keine Cookies. Beim Aufruf erhält GitHub Pages (USA) als Hoster Ihre IP-Adresse. Besuche, Klicks, Scrolltiefe und Verweildauer werden mit Umami gezählt, ohne Cookies. Ihre Auswahl in der Tüte wird nur in Ihrem Browser gespeichert.</p><p>Die endgültige Erklärung folgt vor der&nbsp;Veröffentlichung.</p><button class="btn hell" type="button" data-dzu>Schließen</button></dialog>
 
 <div class="schleier" data-zu></div>
 <aside class="paket" aria-label="Ihre Tüte">
@@ -1219,7 +1219,7 @@ function stp(){$$('[data-stp]').forEach(s=>{const q=korb[s.dataset.stp]||0;s.cla
 const AUF=360,ZU=1320,TN=['So','Mo','Di','Mi','Do','Fr','Sa'],TL=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
 const uhr=()=>new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Berlin',hourCycle:'h23'}));
 const jetzt=()=>{const n=uhr();return{d:n.getDay(),m:n.getHours()*60+n.getMinutes()}};
-const fest=(i=0)=>{const n=uhr();n.setDate(n.getDate()+i);return ['12-25','12-26','1-1','1-2'].includes((n.getMonth()+1)+'-'+n.getDate())};
+const fest=(i=0)=>{const n=uhr();n.setDate(n.getDate()+i);return ['12-25','12-26','1-1','1-6'].includes((n.getMonth()+1)+'-'+n.getDate())};
 const tagNr=()=>{const n=uhr();return Math.round(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5)};
 let today=jetzt().d,wahl=today,tag0=tagNr();
 function rest(m){const h=Math.floor(m/60),r=m%60;return(h?h+' Std. ':'')+(r||!h?r+' Min.':'')}
@@ -1240,7 +1240,8 @@ zeit();setInterval(()=>{zeit();if(abhol<1&&jetzt().m>=schluss())render()},30000)
 let abhol=jetzt().m<ZU-30?0:1;
 const tagName=i=>{const d=uhr();d.setDate(d.getDate()+i);return(i===0?'heute':i===1?'morgen':TN[d.getDay()])+', '+d.getDate()+'.'+(d.getMonth()+1)+'.'};
 function save(){try{localStorage.setItem('orexTuete',JSON.stringify(korb))}catch(e){}}
-const datum=i=>{const d=uhr();d.setDate(d.getDate()+i);return(d.getMonth()+1)+'-'+d.getDate()},offen=i=>!['12-25','1-1'].includes(datum(i)),schluss=()=>(['12-24','12-31'].includes(datum(0))?1140:ZU)-30;
+/* Abholung wie die Öffnungszeiten, auch am 24. und 31.12. */
+const offen=i=>!fest(i),schluss=()=>ZU-30;
 function render(){const ids=Object.keys(korb).filter(k=>korb[k]>0);let n=0;
   const tage=[0,1,2,3,4,5,6].filter(i=>(i||jetzt().m<schluss())&&offen(i)).slice(0,4);if(!tage.includes(abhol))abhol=tage.find(i=>i>=abhol)??tage[0];
   $('#liste').innerHTML=ids.length?ids.map(k=>{const p=byId(k),q=korb[k];n+=q;return `<div class="pos"><img decoding="sync" src="img/p/${k}.webp" alt=""><div><div class="nm">${p[1]}</div><div class="ep">${p[2]}</div></div><div class="menge"><button data-m="${k}" aria-label="weniger">−</button><b>${q}</b><button data-pl="${k}" aria-label="mehr">+</button></div></div>`}).join('')+`<div class="tagwahl"><div class="q">Wann holen Sie ab?</div><div class="chips">${tage.map(i=>`<button class="chip${i===abhol?' sel':''}" data-ab="${i}">${tagName(i)}</button>`).join('')}</div></div>`:'<div class="leerpaket"><img decoding="async" src="img/regal.webp" alt="Brotregal bei Orex"><b>Noch nichts in der Tüte</b>Mit dem + kommt ein Produkt in die&nbsp;Tüte.</div>';
