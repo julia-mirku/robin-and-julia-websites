@@ -589,7 +589,7 @@ dialog h2:focus{outline:none}
 </main>
 
 <dialog id="impressum" aria-labelledby="d1"><h2 id="d1" tabindex="-1" autofocus>Impressum</h2><p>MAGI GmbH<br>Barbershop The Gentleman’s Club<br>Tübinger Str. 1<br>70178 Stuttgart</p><p>Geschäftsführung: Tara Ali Hamad</p><p>Telefon: +49 711 88866447</p><p>Registergericht: Amtsgericht Stuttgart<br>Registernummer: HRB 753095</p><button class="btn hohl" type="button" data-zu>Schließen</button></dialog>
-<dialog id="datenschutz" aria-labelledby="d2"><h2 id="d2" tabindex="-1" autofocus>Datenschutz</h2><p>Verantwortlich ist die MAGI GmbH, Tübinger Str. 1, 70178&nbsp;Stuttgart, +49&nbsp;711&nbsp;88866447.</p><p>Diese Website setzt keine Cookies. Beim Aufruf verarbeitet der Hoster technisch nötige Daten wie die IP-Adresse.</p><p>Die Online-Buchung läuft über Planity. Dort gelten die Datenschutzhinweise von Planity. Sie haben das Recht auf Auskunft, Berichtigung, Löschung und Beschwerde bei der Aufsichtsbehörde.</p><button class="btn hohl" type="button" data-zu>Schließen</button></dialog>
+<dialog id="datenschutz" aria-labelledby="d2"><h2 id="d2" tabindex="-1" autofocus>Datenschutz</h2><p>Verantwortlich ist die MAGI GmbH, Tübinger Str. 1, 70178&nbsp;Stuttgart, +49&nbsp;711&nbsp;88866447.</p><p>Diese Website setzt keine Cookies. Beim Aufruf verarbeitet der Hoster technisch nötige Daten wie die IP-Adresse. Besuche, Klicks, Scrolltiefe und Verweildauer werden mit Umami gezählt, ohne Cookies.</p><p>Die Online-Buchung läuft über Planity. Dort gelten die Datenschutzhinweise von Planity. Sie haben das Recht auf Auskunft, Berichtigung, Löschung und Beschwerde bei der Aufsichtsbehörde.</p><button class="btn hohl" type="button" data-zu>Schließen</button></dialog>
 <script>
 (function(){
   var R=document.documentElement,$=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
@@ -635,8 +635,8 @@ dialog h2:focus{outline:none}
   dbs.forEach(function(b){b.addEventListener("click",function(){choose(+b.dataset.d);});});choose(d);
   function plus(x,n){return new Date(x.getFullYear(),x.getMonth(),x.getDate()+n);}
   function ostern(y){var a=y%19,b=Math.floor(y/100),c=y%100,D=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-D-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451);return new Date(y,Math.floor((h+l-7*m+114)/31)-1,((h+l-7*m+114)%31)+1);}
-  function anf(x){var k=(x.getMonth()+1)+"-"+x.getDate();return "";}
-  function frei(x){var k=(x.getMonth()+1)+"-"+x.getDate();if(["1-1","1-6","5-1","10-3","11-1","12-25","12-26"].indexOf(k)>-1)return true;var o=ostern(x.getFullYear());return [-2,1,39,50,60].some(function(n){return +plus(o,n)===+x;});}
+  function anf(x){var k=(x.getMonth()+1)+"-"+x.getDate();return x.getDay()&&{"12-25":"Weihnachten","12-26":"2. Weihnachtstag","1-1":"Neujahr","1-6":"Dreikönigstag"}[k]||"";}
+  function frei(x){var k=(x.getMonth()+1)+"-"+x.getDate();if(["5-1","10-3","11-1"].indexOf(k)>-1)return true;var o=ostern(x.getFullYear());return [-2,1,39,50,60].some(function(n){return +plus(o,n)===+x;});}
   var hh,t,zu,nx,ht=$("#heute-t");
   function naechst(){for(var n=1;n<9;n++){var x=plus(H,n);if(x.getDay()!==0&&!frei(x)){if(anf(x))return "";return (n===1?"morgen":DN[x.getDay()])+" ab 10 Uhr";}}return "";}
   function stand(){hh=Z.hour%24+Z.minute/60;t="";zu=false;nx=naechst();if(anf(H)){zu=true;t=anf(H)+" · Zeiten auf\u00a0Anfrage";}else if(d===0||frei(H)||hh>=20){zu=true;t=frei(H)?(nx?"Heute Feiertag, wieder\u00a0offen\u00a0ab\u00a0"+nx.replace(" ab 10 Uhr",",\u00a010\u00a0Uhr"):"Heute Feiertag, geschlossen"):(nx?"Geschlossen, "+nx:"Geschlossen");}else if(hh<10){zu=true;t="Heute ab 10 Uhr geöffnet";}else t="Jetzt geöffnet bis 20 Uhr";
