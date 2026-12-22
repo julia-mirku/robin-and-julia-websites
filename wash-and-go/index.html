@@ -163,10 +163,10 @@ h1{font-size:clamp(38px,3.6vw,54px);font-weight:900}
 .zeiten{margin-top:18px;color:var(--matt);font-size:16.5px}
 .zeiten b{color:#fff}.zeiten span[data-t]{display:block;margin-top:4px}
 
-footer{margin-top:clamp(40px,4vw,60px);padding:22px 0 26px;background:var(--tinte);font-size:15.5px;color:var(--matt)}
-footer .b{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center}
+footer{margin-top:clamp(40px,4vw,60px);padding:8px 0;background:var(--tinte);font-size:15.5px;color:var(--matt)}
+footer .b{display:flex;flex-wrap:wrap;gap:0 28px;align-items:center}
 footer a,footer button{color:#fff;text-underline-offset:4px;text-decoration:underline;padding:8px 0}
-footer .wir{margin-left:auto}
+footer .wir{margin-left:auto;padding:4px 0;text-wrap:balance}
 dialog{border:0;border-radius:var(--r);padding:28px;max-width:520px;width:calc(100% - 32px);color:var(--tinte);margin:auto}
 dialog::backdrop{background:#0a1630c0}
 dialog h2{font-size:26px;margin-bottom:12px}dialog p{margin-bottom:12px}
@@ -204,7 +204,7 @@ dialog h2{font-size:26px;margin-bottom:12px}dialog p{margin-bottom:12px}
  .gaeste{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;gap:calc(2*var(--rand));margin-left:calc(-1*var(--rand));margin-right:calc(-1*var(--rand));padding:4px var(--rand) 36px;scroll-padding-left:var(--rand);scrollbar-width:none}
  .gaeste::-webkit-scrollbar{display:none}.pfeile{display:flex;justify-content:space-between;align-items:center;margin-top:-18px;position:relative;font-weight:600;color:var(--matt)}.pfeile button{width:48px;height:48px;border-radius:50%;background:#fff;color:var(--tinte);display:grid;place-items:center;transition:opacity .2s}.pfeile svg{width:24px}.pfeile button:disabled{opacity:.35;cursor:default}.gast{scroll-snap-align:start;scroll-snap-stop:always}
  .service{padding:22px 20px}.sp ul{grid-template-columns:1fr}.sp{gap:0 14px}.sp div span{font-size:38px}.sp div{font-size:16px}
- footer .b{flex-direction:column;align-items:flex-start}footer .wir{margin-left:0}
+ footer{padding:10px 0 12px}footer .b{gap:0 20px}footer .b::before{content:"";flex-basis:100%;order:1}footer a,footer button{padding:10px 0}footer button{order:2}footer .wir{order:3;flex-basis:100%;margin-left:0}
 }
 @media(max-width:385px){h1{font-size:31px}.zeile{grid-template-columns:80px 1fr auto;gap:2px 8px}.zeile .nr{font-size:18px}.zeile .chf{font-size:18px}.sp div span{font-size:32px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
