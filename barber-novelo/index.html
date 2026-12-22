@@ -539,15 +539,18 @@ $$(".wahl button").forEach(function(b){b.addEventListener("click",function(){b.s
 
 /* Öffnungszeiten, Ortszeit Schweiz */
 var D=[["So","Sonntag"],["Mo","Montag",12,20],["Di","Dienstag",8,19],["Mi","Mittwoch",8,19],["Do","Donnerstag",8,19],["Fr","Freitag",8,19],["Sa","Samstag",8,17]];
-var z,heute,std,h,offen;function uhr(){z=new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Zurich"}));heute=z.getDay();std=z.getHours()+z.getMinutes()/60;h=D[heute];offen=!!h[2]&&std>=h[2]&&std<h[3]}uhr();
+/* 24. und 31.12.2026 laut Online-Buchung 8 bis 17 Uhr */
+var SZ={"2026-12-24":"24. Dezember","2026-12-31":"31. Dezember"};function sz(q){var x=new Date(z.getFullYear(),z.getMonth(),z.getDate()+q);return SZ[x.getFullYear()+"-"+(x.getMonth()+1)+"-"+x.getDate()]||""}
+function zt(q){var d=D[(heute+q)%7];return sz(q)?[d[0],d[1],8,17]:d}
+var z,heute,std,h,offen;function uhr(){z=new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Zurich"}));heute=z.getDay();std=z.getHours()+z.getMinutes()/60;h=zt(0);offen=!!h[2]&&std>=h[2]&&std<h[3]}uhr();
 /* Feiertage in Appenzell Ausserrhoden: Zeiten der Firma nicht bekannt, darum weder «offen» noch «geschlossen» behaupten */
-function feier(q){var x=new Date(Date.UTC(z.getFullYear(),z.getMonth(),z.getDate()+q)),j=x.getUTCFullYear(),k=(x.getUTCMonth()+1)*100+x.getUTCDate(),f={101:"Neujahr",102:"2. Januar",801:"Bundesfeier",1225:"Weihnachten",1226:"Stephanstag"}[k];if(f)return f;
+function feier(q){var x=new Date(Date.UTC(z.getFullYear(),z.getMonth(),z.getDate()+q)),j=x.getUTCFullYear(),k=(x.getUTCMonth()+1)*100+x.getUTCDate(),f={101:"Neujahr",102:j===2027?"":"2. Januar",801:"Bundesfeier",1225:"Weihnachten",1226:"Stephanstag"}[k];if(f)return f;
 var a=j%19,b=Math.floor(j/100),c=j%100,e=(19*a+b-Math.floor(b/4)-Math.floor((b-Math.floor((b+8)/25)+1)/3)+15)%30,l=(32+2*(b%4)+2*Math.floor(c/4)-e-c%4)%7,m=Math.floor((a+11*e+22*l)/451),n=e+l-7*m+114,o=Date.UTC(j,Math.floor(n/31)-1,n%31+1);return {"-2":"Karfreitag",1:"Ostermontag",39:"Auffahrt",50:"Pfingstmontag"}[Math.round((x-o)/864e5)]||""}
 var fh;function fest(){fh=h[2]?feier(0):"";if(fh)offen=false}fest();
 function naechster(){if(h[2]&&std<h[2])return "Wieder offen heute ab\u00a0"+h[2]+"\u00a0Uhr";for(var i=1,r=0;i<12;i++){var d=D[(heute+i)%7];if(d[2]&&feier(i))r=1;else if(d[2])return r?"Regulär offen ab "+(i===1?"morgen":d[1])+", "+d[2]+"\u00a0Uhr":"Wieder offen "+(i===1?"morgen":d[1])+" ab\u00a0"+d[2]+"\u00a0Uhr"}}
 var j=$("#jetzt"),jt="";function stand(){var s='<b><i class="punkt"></i>'+(offen?"Jetzt offen":fh||"Geschlossen")+"</b><span>"+(offen?"bis\u00a0"+h[3]+"\u00a0Uhr":fh?"Zeiten auf\u00a0Anfrage":naechster())+"</span>";if(s===jt)return false;jt=s;j.classList.toggle("offen",offen);j.innerHTML=s;return true}stand();
 var tg=$(".tage");
-function tag(i){$$("button",tg).forEach(function(b){b.setAttribute("aria-pressed",+b.dataset.d===i)});var d=D[i],f=d[2]?feier((i-heute+7)%7):"";$("#zeit").innerHTML="<b>"+(f?"Zeiten auf\u00a0Anfrage":d[2]?d[2]+" bis "+d[3]+" Uhr":"Geschlossen")+"</b>"+d[1]+(f?", "+f:"")+(i===heute?", heute"+(offen?", jetzt offen":""):"")}
+function tag(i){$$("button",tg).forEach(function(b){b.setAttribute("aria-pressed",+b.dataset.d===i)});var q=(i-heute+7)%7,d=zt(q),f=d[2]?feier(q)||"":"",s=sz(q);$("#zeit").innerHTML="<b>"+(f?"Zeiten auf\u00a0Anfrage":d[2]?d[2]+" bis "+d[3]+" Uhr":"Geschlossen")+"</b>"+d[1]+(f||s?", "+(f||s):"")+(i===heute?", heute"+(offen?", jetzt offen":""):"")}
 [1,2,3,4,5,6,0].forEach(function(i){var b=document.createElement("button");b.type="button";b.dataset.d=i;b.textContent=D[i][0];b.setAttribute("aria-label",D[i][1]);b.addEventListener("click",function(){tag(i)});tg.appendChild(b)});tag(heute);
 /* Tab blieb offen: Status und Tag neu rechnen */
 function neu(){if(document.hidden)return;var alt=heute,g=$("[aria-pressed=true]",tg);uhr();fest();var anders=stand();if(alt!==heute)tag(heute);else if(anders&&g)tag(+g.dataset.d)}
