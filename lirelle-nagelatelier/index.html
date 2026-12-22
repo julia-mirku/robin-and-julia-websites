@@ -588,7 +588,7 @@ function JRA(k){var x=new Date(JRZ.getFullYear(),JRZ.getMonth(),JRZ.getDate()+k)
 function JRD(d){return JRA((d-JRZ.getDay()+7)%7)}
 const HRS=[null,'9.00–18.30','9.00–18.30','9.00–20.00','9.00–18.30','8.30–16.00',null];
 const daysEl=$('#days'),hoursEl=$('#hours');
-const today=(new Date().getDay()+6)%7;
+const today=(JRZ.getDay()+6)%7;
 DAYS.forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.className='day'+(HRS[i]?'':' off');b.textContent=SHORT[i];b.setAttribute('role','tab');b.setAttribute('aria-label',d);b.addEventListener('click',()=>selDay(i));daysEl.appendChild(b)});
 function selDay(i){$$('.day').forEach((b,j)=>{b.classList.toggle('on',i===j);b.setAttribute('aria-selected',i===j)});hoursEl.innerHTML='<span>'+DAYS[i]+(i===today?' · heute':'')+'</span>'+(HRS[i]?JRD((i+1)%7)?'Zeiten auf Anfrage':HRS[i]+' Uhr':'geschlossen')}
 selDay(today);
