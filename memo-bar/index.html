@@ -602,6 +602,9 @@ html.st-js[data-stil="3"] .tafel.st-auf:not(.st-da),html.st-js[data-stil="3"] .f
 @media(max-width:480px){.karte-grid .leisten{gap:6px}.karte-grid .slat{flex:1 1 0;padding:0 4px}.karte-grid .slat span{font-size:11.5px;letter-spacing:.02em;justify-content:center}}</style><script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
 <style id="julia-16-12">
+/* 22.12: Antwortfeld rutscht beim Hover hoch, Maus am Rand flackert: unsichtbarer Rand haelt den Hover */
+@media (hover:hover){.opt{position:relative}.opt::after{content:"";position:absolute;inset:-4px}}
+
 /* 16.12: der Tisch unter dem Teller geht weich in den Schiefer ueber, keine Kante mehr */
 .hero{background:none}
 .hero-bild{-webkit-mask-image:linear-gradient(#000 46%,#0000 93%),radial-gradient(ellipse 40% 37% at 86% 58%,#000 84%,#0000 100%);mask-image:linear-gradient(#000 46%,#0000 93%),radial-gradient(ellipse 40% 37% at 86% 58%,#000 84%,#0000 100%);-webkit-mask-composite:source-over;mask-composite:add}
@@ -643,7 +646,7 @@ html.st-js[data-stil="3"] .tafel.st-auf:not(.st-da),html.st-js[data-stil="3"] .f
       <a class="btn btn-hell" href="#karte">Speisekarte</a>
     </div>
     <div class="fakten">
-      <a class="note" href="#stimmen"><b>4,4</b><span><i class="sterne45" role="img" aria-label="4,4 von 5 Sternen"><span class="leer">★★★★★</span><span class="voll">★★★★★</span></i>1’473 Google-Bewertungen</span></a>
+      <a class="note" href="#stimmen"><b>4,4</b><span><i class="sterne45" role="img" aria-label="4,4 von 5 Sternen"><span class="leer">★★★★★</span><span class="voll">★★★★★</span></i>1’477 Google-Bewertungen</span></a>
       <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Memo+Bar%2C+Badenerstrasse+676%2C+8048+Z%C3%BCrich" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Badenerstrasse 676, <span class="nb">8048 Zürich</span></span></a>
       <a href="tel:+41444313500"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><strong>044 431 35 00</strong></a>
       <a href="#zeiten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="heute">Täglich ab 08:00</span></a>
@@ -660,7 +663,7 @@ html.st-js[data-stil="3"] .tafel.st-auf:not(.st-da),html.st-js[data-stil="3"] .f
     </div>
     <div class="karte-grid">
       <div class="leisten" role="tablist" aria-label="Kategorien" id="leisten"><button class="slat is-on" type="button" role="tab" aria-selected="true" aria-controls="p-doener" id="s-doener" data-k="doener"><span>Döner</span></button><button class="slat" type="button" role="tab" aria-selected="false" aria-controls="p-falafel" id="s-falafel" data-k="falafel"><span>Falafel</span></button><button class="slat" type="button" role="tab" aria-selected="false" aria-controls="p-saucen" id="s-saucen" data-k="saucen"><span>Saucen</span></button><button class="slat" type="button" role="tab" aria-selected="false" aria-controls="p-fleisch" id="s-fleisch" data-k="fleisch"><span>Fleisch</span></button></div>
-      <div class="tafel" id="tafel"><div class="panel is-on" role="tabpanel" id="p-doener" aria-labelledby="s-doener"><div class="pk"><div class="pt"><h3>Döner Kebap</h3><ul><li class="dish" data-n="Döner Kebap"><div><b>Döner Kebap</b><small>Im getoasteten Taschenbrot</small></div><em>CHF 12.–</em></li><li class="dish ohne" data-n="Fleisch vom Spiess"><div><b>Fleisch vom Spiess</b><small>Kalb, Rind und Poulet</small></div></li><li class="dish ohne" data-n="Dazu"><div><b>Dazu</b><small>Salat, Zwiebeln und Sauce</small></div></li></ul><p class="pn">Preis laut Tafel an der Theke, Dezember&nbsp;2024</p></div><img src="img/k-doener.webp" width="1000" height="1000" alt="Döner Kebap im Taschenbrot" loading="lazy"></div></div><div class="panel" role="tabpanel" id="p-falafel" aria-labelledby="s-falafel" hidden><div class="pk"><div class="pt"><h3>Falafel</h3><ul><li class="dish ohne" data-n="Falafel"><div><b>Falafel</b><small>Im getoasteten Taschenbrot</small></div></li><li class="dish ohne" data-n="Kichererbsenbällchen"><div><b>Kichererbsenbällchen</b><small>Ganz ohne Fleisch</small></div></li><li class="dish ohne" data-n="Dazu"><div><b>Dazu</b><small>Salat, Tomaten und Sauce</small></div></li></ul><p class="pn">Preis an der Theke</p></div><img src="img/k-falafel.webp" width="1000" height="1000" alt="Falafel im getoasteten Taschenbrot" loading="lazy"></div></div><div class="panel" role="tabpanel" id="p-saucen" aria-labelledby="s-saucen" hidden><div class="pk"><div class="pt"><h3>Saucen</h3><ul><li class="dish ohne" data-n="Joghurtsauce"><div><b>Joghurtsauce</b><small>Hell und mild</small></div></li><li class="dish ohne" data-n="Cocktailsauce"><div><b>Cocktailsauce</b><small>Für alle, die es etwas süsser mögen</small></div></li><li class="dish ohne" data-n="Chiliflocken"><div><b>Chiliflocken</b><small>Stehen auf dem Tisch</small></div></li></ul><p class="pn">Saucen und Chili zum Selbernehmen</p></div><img src="img/k-saucen.webp" width="1000" height="1000" alt="Mehrere Döner im Taschenbrot auf Tellern" loading="lazy"></div></div><div class="panel" role="tabpanel" id="p-fleisch" aria-labelledby="s-fleisch" hidden><div class="pk"><div class="pt"><h3>Herkunft</h3><ul><li class="dish ohne" data-n="Kalb"><div><b>Kalb</b></div></li><li class="dish ohne" data-n="Rind"><div><b>Rind</b></div></li><li class="dish ohne" data-n="Poulet"><div><b>Poulet</b></div></li></ul><p class="pn">Die Herkunft ist an der Theke angeschrieben.</p></div><img src="img/k-fleisch.webp" width="1000" height="1000" alt="Angebissener Döner im Taschenbrot" loading="lazy"></div></div></div>
+      <div class="tafel" id="tafel"><div class="panel is-on" role="tabpanel" id="p-doener" aria-labelledby="s-doener"><div class="pk"><div class="pt"><h3>Döner Kebap</h3><ul><li class="dish" data-n="Döner Kebap"><div><b>Döner Kebap</b><small>Im getoasteten Taschenbrot</small></div><em>CHF 12.–</em></li><li class="dish ohne" data-n="Fleisch vom Spiess"><div><b>Fleisch vom Spiess</b><small>Kalb, Rind und Poulet</small></div></li><li class="dish ohne" data-n="Dazu"><div><b>Dazu</b><small>Salat, Zwiebeln und Sauce</small></div></li></ul><p class="pn">Preis laut Tafel an der Theke, Dezember&nbsp;2024</p></div><img src="img/k-doener.webp" width="1000" height="1000" alt="Döner Kebap im Taschenbrot" loading="lazy"></div></div><div class="panel" role="tabpanel" id="p-falafel" aria-labelledby="s-falafel" hidden><div class="pk"><div class="pt"><h3>Falafel</h3><ul><li class="dish ohne" data-n="Falafel"><div><b>Falafel</b><small>Im getoasteten Taschenbrot</small></div></li><li class="dish ohne" data-n="Kichererbsenbällchen"><div><b>Kichererbsenbällchen</b><small>Ganz ohne Fleisch</small></div></li><li class="dish ohne" data-n="Dazu"><div><b>Dazu</b><small>Salat, Tomaten und Sauce</small></div></li></ul><p class="pn">Preis an der Theke</p></div><img src="img/k-falafel.webp" width="1000" height="1000" alt="Falafel im getoasteten Taschenbrot" loading="lazy"></div></div><div class="panel" role="tabpanel" id="p-saucen" aria-labelledby="s-saucen" hidden><div class="pk"><div class="pt"><h3>Saucen</h3><ul><li class="dish ohne" data-n="Joghurtsauce"><div><b>Joghurtsauce</b><small>Hell und mild</small></div></li><li class="dish ohne" data-n="Cocktailsauce"><div><b>Cocktailsauce</b><small>Für alle, die es etwas süsser mögen</small></div></li><li class="dish ohne" data-n="Chiliflocken"><div><b>Chiliflocken</b><small>Stehen auf dem Tisch</small></div></li></ul><p class="pn">Saucen und Chili zum Selbernehmen</p></div><img src="img/k-saucen.webp" width="1000" height="1000" alt="Mehrere Döner im Taschenbrot auf Tellern" loading="lazy"></div></div><div class="panel" role="tabpanel" id="p-fleisch" aria-labelledby="s-fleisch" hidden><div class="pk"><div class="pt"><h3>Fleisch</h3><ul><li class="dish ohne" data-n="Kalb"><div><b>Kalb</b></div></li><li class="dish ohne" data-n="Rind"><div><b>Rind</b></div></li><li class="dish ohne" data-n="Poulet"><div><b>Poulet</b></div></li></ul><p class="pn">Die Herkunft ist an der Theke angeschrieben.</p></div><img src="img/k-fleisch.webp" width="1000" height="1000" alt="Angebissener Döner im Taschenbrot" loading="lazy"></div></div></div>
     </div>
   </div>
 </section>
@@ -720,7 +723,7 @@ html.st-js[data-stil="3"] .tafel.st-auf:not(.st-da),html.st-js[data-stil="3"] .f
     <div class="note-gross auftritt">
       <div class="kick">Gäste auf Google</div>
       <div class="zahl-gross">4,4<i>★</i></div>
-      <p class="zahl">aus <b>1’473 Bewertungen</b></p>
+      <p class="zahl">aus <b>1’477 Bewertungen</b></p>
     </div>
     <div class="stimmen">
 
@@ -927,8 +930,8 @@ document.addEventListener('keydown',function(e){if(!lb.classList.contains('auf')
 /* Öffnungszeiten (Zeit Zürich) */
 var TAGE=[['Mo','Montag',23],['Di','Dienstag',23],['Mi','Mittwoch',23],['Do','Donnerstag',23],['Fr','Freitag',23],['Sa','Samstag',23],['So','Sonntag',23]];
 /* Feiertage (Kanton Zuerich) und Heiligabend, Silvester: Zeiten der Firma unbekannt, darum kein "offen" */
-function feier(tage){var p=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Zurich',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(Date.now()+(tage||0)*864e5)).split('-').map(Number), j=p[0];
-  var fest={'1-1':'Neujahr','5-1':'Tag der Arbeit','8-1':'Bundesfeier','12-24':'Heiligabend','12-25':'Weihnachten','12-26':'Stephanstag','12-31':'Silvester'}[p[1]+'-'+p[2]]; if(fest) return fest;
+function feier(tage){var p=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Zurich',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(Date.parse(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Zurich',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())+'T12:00:00Z')+(tage||0)*864e5)).split('-').map(Number), j=p[0];
+  var fest={'1-1':'Neujahr','1-2':'Berchtoldstag','5-1':'Tag der Arbeit','8-1':'Bundesfeier','12-25':'Weihnachten','12-26':'Stephanstag'}[p[1]+'-'+p[2]]; if(fest) return fest;
   var a=j%19,b=Math.floor(j/100),c=j%100,d=Math.floor(b/4),e=b%4,g=Math.floor((8*b+13)/25),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),ta=(h+l-7*m+114)%31+1;
   var ab=Math.round((Date.UTC(j,p[1]-1,p[2])-Date.UTC(j,mo-1,ta))/864e5);
   return {'-2':'Karfreitag','0':'Ostern','1':'Ostermontag','39':'Auffahrt','49':'Pfingsten','50':'Pfingstmontag'}[ab]||''}
@@ -944,7 +947,7 @@ function status(){var n=zh(), heute=TAGE[n.w], gestern=TAGE[(n.w+6)%7];
 var tage=$('#tage'), karte=$('#tagkarte'), jetzt=zh();
 /* Feiertag in den naechsten 7 Tagen: Kachel und Karte wie der Status */
 function abstand(i){return (i-jetzt.w+7)%7}
-function klein(i){return feier(abstand(i))?'Feier\u00ADtag':'bis '+bis(TAGE[i][2])}
+function klein(i){return feier(abstand(i))?'tele\u00ADfonisch':'bis '+bis(TAGE[i][2])}
 TAGE.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.className='tag'+(t[2]===25?' spaet':'');b.setAttribute('role','tab');
   b.innerHTML='<b>'+t[0]+'</b><small>'+klein(i)+'</small>'; b.addEventListener('click',function(){tagZeig(i)}); tage.appendChild(b)});
 var gewaehlt=0;
@@ -1132,6 +1135,7 @@ Feld.prototype.fallen=function(f,warte,h){
 var NAHT={g:[.452,.655,.665,.598],k:[.40,.735,.66,.705]};
 Feld.prototype.ausKebab=function(){
   var im=document.getElementById('heroimg'), tel=innerWidth<=860, n=tel?NAHT.k:NAHT.g, b=im.getBoundingClientRect(), s=this.sec.getBoundingClientRect(), self=this;
+    if(!im.naturalWidth){this.haufen(true);this.los();return}
   var iw=im.offsetWidth, ih=im.offsetHeight, m=b.width/iw, k=Math.max(iw/im.naturalWidth,ih/im.naturalHeight), bw=im.naturalWidth*k, bh=im.naturalHeight*k, op=getComputedStyle(im).objectPosition.split(' ').map(parseFloat);
   function ort(u,v){return [b.left+m*((iw-bw)*op[0]/100+u*bw)-s.left, b.top+m*((ih-bh)*op[1]/100+v*bh)-s.top]}
   this.U=Math.ceil(-ort(0,.45)[1])+20; this.haufen(false); this.masse();
@@ -1344,5 +1348,12 @@ addEventListener("online",function(){/* Netz wieder da: alles Kaputte noch einma
 if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);else start();
 })();
 </script>
+<style id="maus-zone-22-12">
+/* Beim Zeigen bewegt sich das Element, die Zone fuer die Maus bleibt liegen */
+@media(hover:hover){
+.btn:hover::after,html[data-stil="1"] .opt:hover::after{content:"";position:absolute;inset:0 0 -4px 0;z-index:-1;margin:0;padding:0;border:0;background:none;box-shadow:none;opacity:1;transform:none;pointer-events:auto}
+html[data-stil="3"] .opt:hover::after{content:"";position:absolute;inset:0 -5px -5px 0;z-index:-1;margin:0;padding:0;border:0;background:none;box-shadow:none;opacity:1;transform:none;pointer-events:auto}
+}
+</style>
 </body>
 </html>
