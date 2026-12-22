@@ -13,8 +13,8 @@ const f=h=>String(h).padStart(2,'0')+':00';
 /* nacht-22-12: Feiertage Baden-Württemberg geschlossen; 24.12. und 31.12. übliche Zeiten */
 const tag=o=>new Date(now.getFullYear(),now.getMonth(),now.getDate()+o);
 const ostern=y=>{const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,g=Math.floor((8*b+13)/25),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),x=h+l-7*m+114;return new Date(y,Math.floor(x/31)-1,x%31+1)};
-const besonders=o=>{const x=tag(o),md=(x.getMonth()+1)*100+x.getDate(),fix={101:'Neujahr',102:'Tag nach Neujahr',106:'Heilige Drei Könige',501:'Tag der Arbeit',1003:'Tag der Deutschen Einheit',1101:'Allerheiligen',1225:'1. Weihnachtstag',1226:'2. Weihnachtstag'};
- if(fix[md])return{a:[101,102,1225,1226].includes(md)?1:0,n:fix[md]};
+const besonders=o=>{const x=tag(o),md=(x.getMonth()+1)*100+x.getDate(),fix={101:'Neujahr',106:'Heilige Drei Könige',501:'Tag der Arbeit',1003:'Tag der Deutschen Einheit',1101:'Allerheiligen',1225:'1. Weihnachtstag',1226:'2. Weihnachtstag'};
+ if(fix[md])return{a:[101,106,1225,1226].includes(md)?1:0,n:fix[md]};
  const dd=Math.round((x-ostern(x.getFullYear()))/864e5),bew={'-2':'Karfreitag','1':'Ostermontag','39':'Christi Himmelfahrt','50':'Pfingstmontag','60':'Fronleichnam'};return bew[dd]?{a:0,n:bew[dd]}:null};
 $$('.js-today').forEach(el=>{const st=$('.st',el),hs=$('.hs',el),dot=$('.dot',el),h=H[td],b=besonders(0);
  if(h&&b&&b.a){dot.classList.add('af');st.textContent='Heute Zeiten auf Anfrage';hs.textContent=b.n;return}
@@ -26,7 +26,7 @@ $$('.js-today').forEach(el=>{const st=$('.st',el),hs=$('.hs',el),dot=$('.dot',el
  st.textContent=b?'Heute geschlossen':'Gerade geschlossen';
  hs.textContent=(b?b.n+' · ':'')+(bk?(k===1?'morgen':DL[n])+' '+bk.n+': Zeiten auf Anfrage':(sp?'regulär wieder '+DL[n]+' ab ':'öffnet '+(k===1?'morgen':DL[n])+' ')+f(H[n][0])+' Uhr')});
 $$('.week').forEach(w=>{const di=w.nextElementSibling;
- [1,2,3,4,5,6,0].forEach(d=>{const b=document.createElement('button'),s=H[d]&&besonders((d-td+7)%7);b.type='button';b.innerHTML=DN[d]+'<small>'+(s?(s.a?'Anfrage':'zu'):(H[d]?H[d][0]+'–'+H[d][1]:'zu'))+'</small>';if(!H[d]||(s&&!s.a))b.classList.add('zu');b.dataset.d=d;w.appendChild(b)});
+ [1,2,3,4,5,6,0].forEach(d=>{const b=document.createElement('button'),s=H[d]&&besonders((d-td+7)%7);b.type='button';b.innerHTML=DN[d]+'<small>'+(s?'Feiertag':(H[d]?H[d][0]+'–'+H[d][1]:'zu'))+'</small>';if(!H[d]||(s&&!s.a))b.classList.add('zu');b.dataset.d=d;w.appendChild(b)});
  const pick=d=>{const o=(d-td+7)%7,s=H[d]&&besonders(o),x=tag(o);$$('button',w).forEach(b=>b.classList.toggle('on',+b.dataset.d===d));
   di.innerHTML=(d===td?'<b>Heute</b> · ':'')+DL[d]+(s?', '+x.getDate()+'.'+(x.getMonth()+1)+'. '+s.n+': '+(s.a?'<b>Zeiten auf Anfrage</b>':'geschlossen'):': '+(H[d]?'<b>'+f(H[d][0])+' – '+f(H[d][1])+' Uhr</b>':'geschlossen'))};
  w.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.d)});pick(td)});

@@ -858,7 +858,7 @@ footer.foot{background:url(img/leinen.png) 0 0/256px 256px,linear-gradient(180de
         <div class="board empty" id="pBoard"><p class="wait" id="bWait"><svg viewBox="0 0 64 40" aria-hidden="true"><ellipse cx="32" cy="22" rx="29" ry="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 4"/><path d="M32 2v10M27 7l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Treffen Sie oben Ihre Wahl – die Liste erscheint hier.</p><ol id="boardList"></ol><div class="sum"><span>Ihre Platte</span><span>Fr. <span id="bFr">0</span></span></div></div>
         <div class="act">
           <a class="btn btn-lamp" id="pOrder" href="tel:+41410000000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2z"/></svg>Platte am Telefon bestellen</a>
-          <button class="btn btn-line" type="button" id="copy">Auswahl kopieren</button>
+          <button class="btn btn-line idle" type="button" id="copy" disabled>Auswahl kopieren</button>
         </div>
 
       </div>
@@ -870,7 +870,7 @@ footer.foot{background:url(img/leinen.png) 0 0/256px 256px,linear-gradient(180de
 <section class="salon" id="salon">
   <div class="wrap">
     <h2 class="reveal">Zu Gast im <i>Kiku</i></h2>
-    <p class="moved reveal" id="moved">Unser Lokal liegt an der <a class="addr-u" href="https://www.google.com/maps/search/?api=1&amp;query=Luzern+Altstadt" target="_blank" rel="noopener">Lindengasse 9</a>, ein paar Schritte von der Reuss. Dunkles Holz, weiche Bänke und warmes Licht über jedem Tisch.</p>
+    <p class="moved reveal" id="moved">Unser Lokal liegt an der <a class="addr-u" href="https://www.google.com/maps/search/?api=1&amp;query=Luzern+Altstadt" target="_blank" rel="noopener">Lindengasse 9</a>. Dunkles Holz, weiche Bänke und warmes Licht über jedem Tisch.</p>
     <div class="wall">
       <figure class="frame f1 reveal"><span class="lamp"></span><div class="mat"><img src="img/s/salon_quer.jpg" srcset="img/s/salon_quer_m.jpg 900w, img/s/salon_quer.jpg 1500w" sizes="(max-width:760px) 100vw, 1180px" width="1500" height="837" alt="Der Salon am Abend: weiche Bänke und warmes Licht" loading="lazy" decoding="async" style="aspect-ratio:16/8.4"><span class="lit"></span></div></figure>
       <figure class="frame reveal"><span class="lamp"></span><div class="mat"><img src="img/s/salon_hoch.jpg" srcset="img/s/salon_hoch_m.jpg 720w, img/s/salon_hoch.jpg 900w" sizes="(max-width:760px) 100vw, 580px" width="900" height="1125" alt="Der lange Salon mit Tischlampen" loading="lazy" decoding="async" style="aspect-ratio:4/5"><span class="lit"></span></div></figure>
@@ -1016,6 +1016,11 @@ const REV=[
  {n:"Jana",t:"vor 3 Monaten",q:"Vegi-Optionen, die nicht nach Notlösung schmecken. Die Gyoza sind ein Muss."},
  {n:"Luca",t:"vor 4 Monaten",q:"Gemütlich, freundlich, fair. Für Geburtstage reservieren wir nur noch hier."}
 ];
+/* 25., 26.12., 1. und 2.1.: Zeiten auf Anfrage; 24. und 31.12. gewohnte Zeiten */
+var JRZ=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Zurich'}));
+function JRA(k){var x=new Date(JRZ.getFullYear(),JRZ.getMonth(),JRZ.getDate()+k);return ['12.25','12.26','1.1','1.2'].indexOf((x.getMonth()+1)+'.'+x.getDate())>=0}
+function JRD(d){return JRA((d-JRZ.getDay()+7)%7)}
+var JRF=JRZ.getMonth()===11&&JRZ.getDate()>17||JRZ.getMonth()===0&&JRZ.getDate()<3;
 const DAYS=[["So","Sonntag",null],["Mo","Montag",null],["Di","Dienstag","11:30–14:00 · 17:30–22:00"],["Mi","Mittwoch","11:30–14:00 · 17:30–22:00"],["Do","Donnerstag","11:30–14:00 · 17:30–22:30"],["Fr","Freitag","11:30–14:00 · 17:30–23:00"],["Sa","Samstag","17:00–23:00"]];
 
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -1063,7 +1068,7 @@ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
   let ty=null;
   on("touchstart",e=>{ ty=e.touches[0].clientY; },{passive:true});
   on("touchmove",e=>{ if(swallow(e)||ty==null) return; const y=e.touches[0].clientY; push((ty-y)/420); ty=y; },{passive:false});
-  on("keydown",e=>{ if(done) return; if(["ArrowDown","PageDown"," ","End","Enter"].includes(e.key)){ e.preventDefault(); push(.34); } if(["ArrowUp","PageUp"].includes(e.key)){ e.preventDefault(); push(-.34); } });
+  on("keydown",e=>{ if(done) return; const t=e.target; if(t!==cord && t.closest && ((e.key==="Enter"&&t.closest("a,button"))||(e.key===" "&&t.closest("button")))) return; if(["ArrowDown","PageDown"," ","End","Enter"].includes(e.key)){ e.preventDefault(); push(.34); } if(["ArrowUp","PageUp"].includes(e.key)){ e.preventDefault(); push(-.34); } });
   cord.addEventListener("click",()=>{ cord.classList.add("pull"); setTimeout(()=>cord.classList.remove("pull"),300); push(1); });
   $$('a[href^="#"]').forEach(a=>a.addEventListener("click",()=>{ if(!done){ target=1; finish(); doneAt=0; } }));
 })();
@@ -1090,14 +1095,14 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.ta
   const TG={v:'<i class="v">VEG</i>',s:'<i class="s">PIKANT</i>',fl:'<i class="fl">FLAMME</i>',t:'<i class="t">KNUSPRIG</i>'};
   const row=(it,acc)=>{ const [nr,n,d,p,tg]=it; const tags=tg.split(" ").filter(x=>TG[x]).map(x=>TG[x]).join("");
     return `<div class="row" style="--acc:${acc}"><span class="rn">${nr?("Nr. "+nr):"·"}</span><span class="rt" title="${esc(n)}">${esc(n)}${tags?`<span class="tg">${tags}</span>`:""}</span><span class="rp">Fr. ${fr(p)}</span>${d?`<span class="rd">${esc(d)}</span>`:""}</div>`; };
-  const match=(it,s)=>{ const [nr,n,d,,tg]=it; const T=tg.split(" ");
+  const match=(it,s,cat)=>{ const [nr,n,d,,tg]=it; const T=tg.split(" ");
     for(const f of act){ if(f==="nr"){ if(T.includes("r")) return false; } else if(!T.includes(f)) return false; }
-    if(!s) return true; s=s.toLowerCase(); return String(nr)===s || (n+" "+d+" "+(window.LANG==="en"?window.__trDesc(d):"")).toLowerCase().includes(s); };
+    if(!s) return true; s=s.toLowerCase().replace(/^(nr|no)\.?\s*(?=\d)/,""); return String(nr)===s || (n+" "+d+" "+cat+" "+(window.LANG==="en"?window.__trCat(cat):"")+" "+(window.LANG==="en"?window.__trDesc(d):"")).toLowerCase().includes(s); };
   
   const two=()=>!matchMedia("(max-width:760px)").matches;
   let book=[], at=0, step=1, focus=null;
   function build(){ const s=q.value.trim(); book=[];
-    if(s||act.size){ mode="search"; const list=[]; KARTE.forEach(c=>c.items.forEach(it=>{ if(match(it,s)) list.push([it,c.acc]); }));
+    if(s||act.size){ mode="search"; const list=[]; KARTE.forEach(c=>c.items.forEach(it=>{ if(match(it,s,c.t)) list.push([it,c.acc]); }));
       const n=Math.max(1,Math.ceil(list.length/5)); for(let i=0;i<n;i++) book.push({kind:"res",items:list.slice(i*5,i*5+5),k:i,n,total:list.length}); }
     else { mode="cat"; KARTE.forEach(c=>{ const L=c.items.length, n=Math.ceil(L/5), base=Math.floor(L/n), extra=L%n; let o=0;
         for(let i=0;i<n;i++){ const m=base+(i<extra?1:0); book.push({kind:"cat",c,items:c.items.slice(o,o+m).map(it=>[it,c.acc]),k:i,n}); o+=m; } });
@@ -1108,7 +1113,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.ta
     if(pg.kind==="info") return `<div class="half info"><div class="ph"><span class="stripe"></span><b>Gut zu wissen</b></div>${$$(".knote span").map(x=>`<p>${esc(x.textContent)}</p>`).join("")}</div>`;
     const pn=pg.n>1?`<span class="pn">Seite ${pg.k+1} / ${pg.n}</span>`:"";
     const head=pg.kind==="cat"?`<div class="ph" style="--acc:${pg.c.acc}"><span class="stripe"></span><b>${esc(pg.c.t)}</b>${pg.c.u?`<small>${esc(pg.c.u)}</small>`:""}${pn}</div>`
-      :`<div class="ph"><span class="stripe"></span><b>Suchergebnis</b><small>${pg.total} Gerichte</small>${pn}</div>`;
+      :`<div class="ph"><span class="stripe"></span><b>Suchergebnis</b><small>${pg.total} ${pg.total===1?"Gericht":"Gerichte"}</small>${pn}</div>`;
     const body=pg.items.length?pg.items.map(([it,acc])=>row(it,acc)).join(""):`<p class="empty">Nichts gefunden – versuchen Sie «Lachs», «Avocado» oder eine Nummer.</p>`;
     return `<div class="half">${head}${body}</div>`; }
   const spreadHTML=()=>two()?half(book[at])+half(book[at+1]):half(book[at]);
@@ -1179,7 +1184,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.ta
   let pers=4,hung=13,stil="mix",lines=[],started=false;
   const out=$("#pers"), ol=$("#boardList"), board=$("#pBoard"), touched=new Set();
   const mark=n=>{ touched.add(n); $$("#pSteps li").forEach(li=>li.classList.toggle("done", touched.has(+li.dataset.s) || (li.dataset.s==="4"&&started))); };
-  const start=()=>{ if(started) return; started=true; board.classList.remove("empty"); $("#pTot").classList.remove("off"); $("#pOrder").classList.remove("idle");
+  const start=()=>{ if(started) return; started=true; board.classList.remove("empty"); $("#pTot").classList.remove("off"); $("#pOrder").classList.remove("idle"); $("#copy").disabled=false; $("#copy").classList.remove("idle");
     [["#hunger",hung],["#stil",stil]].forEach(([id,v])=>$$(id+" button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==String(v)))); };
   const roll=(el,to)=>{ const from=+el.dataset.v||0; el.dataset.v=to; if(reduce){el.textContent=to;return;} const t0=performance.now();
     const st=t=>{ const k=Math.min(1,(t-t0)/600); el.textContent=Math.round(from+(to-from)*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(st); }; requestAnimationFrame(st); };
@@ -1194,7 +1199,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.ta
   const seg=(id,fn)=>$(id).addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; $$(id+" button").forEach(x=>x.setAttribute("aria-pressed",x===b)); fn(b.dataset.v); calc(); });
   seg("#hunger",v=>{hung=+v; start(); mark(2);}); seg("#stil",v=>{stil=v; start(); mark(3);});
   $("#copy").onclick=async e=>{ const en=window.LANG==="en"; const txt=(en?"Platter for "+pers+(pers===1?" person":" people"):"Platte für "+pers+(pers===1?" Person":" Personen"))+" – Kiku Sushi Bar\n"+lines.map(l=>`${l.k}× ${en?"No.":"Nr."} ${l.nr} ${l.n}`).join("\n");
-    try{ await navigator.clipboard.writeText(txt); e.target.textContent="Kopiert ✓"; }catch(_){ e.target.textContent="Bitte markieren"; } setTimeout(()=>e.target.textContent="Liste kopieren",1800); };
+    try{ await navigator.clipboard.writeText(txt); e.target.textContent="Kopiert ✓"; }catch(_){ e.target.textContent="Bitte markieren"; } setTimeout(()=>e.target.textContent="Auswahl kopieren",1800); };
   $("#pTot").classList.add("off"); $("#pOrder").classList.add("idle"); calc();
 })();
 
@@ -1222,14 +1227,14 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.ta
   ord.forEach(i=>{ const h=DAYS[i][2]||"Geschlossen", last=g[g.length-1]; if(last&&last.h===h&&(h!=="Geschlossen"||true)) last.d.push(DAYS[i][0]); else g.push({h,d:[DAYS[i][0]]}); });
   const cl=g.filter(x=>x.h==="Geschlossen").flatMap(x=>x.d), op=g.filter(x=>x.h!=="Geschlossen");
   const lab=d=>d.length>1?d[0]+"–"+d[d.length-1]:d[0];
-  ul.innerHTML=op.map(x=>`<li><b>${lab(x.d)}</b><span>${x.h}</span></li>`).join("")+(cl.length?`<li><b>${cl.join(" & ")}</b><span>Geschlossen</span></li>`:"");
+  ul.innerHTML=op.map(x=>`<li><b>${lab(x.d)}</b><span>${x.h}</span></li>`).join("")+(cl.length?`<li><b>${cl.join(" & ")}</b><span>Geschlossen</span></li>`:"")+(JRF?"<li><b>25./26.12., 1./2.1.</b><span>Zeiten auf Anfrage</span></li>":"");
 })();
 
 
 (function(){ const h2=$("#gruss"); if(!h2) return;
   const z=new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Zurich"})), wd=z.getDay(), now=z.getHours()*60+z.getMinutes();
   const mins=t=>{ const [a,b]=t.split(":"); return +a*60+ +b; };
-  const sess=i=>(DAYS[i][2]||"").split(" · ").filter(Boolean).map(x=>x.split("–").map(mins));
+  const sess=i=>(!JRD(i)&&DAYS[i][2]||"").split(" · ").filter(Boolean).map(x=>x.split("–").map(mins));
   const today=sess(wd), tomorrow=sess((wd+1)%7); let w="bald?";
   if(today.length){ const first=today[0][0], end=today[today.length-1][1], eve=today.find(x=>x[0]>=16*60)||today[today.length-1];
     if(now<first && first<15*60) w="heute Mittag?";
@@ -1257,20 +1262,19 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.ta
   const step=()=>box.querySelector(".sleeve").getBoundingClientRect().width+24;
   const next=()=>{ if(box.scrollLeft+box.clientWidth>=box.scrollWidth-8) box.scrollTo({left:0}); else box.scrollBy({left:step()}); };
   $("#rNext").onclick=next; $("#rPrev").onclick=()=>{ if(box.scrollLeft<8) box.scrollTo({left:box.scrollWidth}); else box.scrollBy({left:-step()}); };
-  const rd=$("#rdots"), rs=[...box.querySelectorAll(".sleeve")]; rd.innerHTML=rs.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("");
-  let offs=[]; const meas=()=>{ offs=rs.map(x=>x.offsetLeft-rs[0].offsetLeft); };
-  let rq=0, lastB=-1; const rUpd=()=>{ rq=0; $("#rPrev").disabled=box.scrollLeft<8; if(!offs.length) meas(); const sl=box.scrollLeft; let b=0,bd=1e9; offs.forEach((o,i)=>{ const d=Math.abs(o-sl); if(d<bd){bd=d;b=i;} }); if(b!==lastB){ lastB=b; [...rd.children].forEach((x,i)=>x.classList.toggle("on",i===b)); } };
+  const rd=$("#rdots"), rs=[...box.querySelectorAll(".sleeve")]; 
+  let rn=1; const meas=()=>{ rn=Math.max(1,Math.round((box.scrollWidth-box.clientWidth)/step())+1); lastB=-1; rd.innerHTML="<i></i>".repeat(rn); };
+  let rq=0, lastB=-1; const rUpd=()=>{ rq=0; $("#rPrev").disabled=box.scrollLeft<8; if(!rd.children.length) meas(); const sl=box.scrollLeft, b=sl+box.clientWidth>=box.scrollWidth-8?rn-1:Math.min(rn-1,Math.round(sl/step())); if(b!==lastB){ lastB=b; [...rd.children].forEach((x,i)=>x.classList.toggle("on",i===b)); } };
   box.addEventListener("scroll",()=>{ if(!rq) rq=requestAnimationFrame(rUpd); },{passive:true}); addEventListener("resize",()=>{ meas(); rUpd(); }); rUpd();
   let hold=false, vis=false; box.addEventListener("mouseenter",()=>hold=true); box.addEventListener("mouseleave",()=>hold=false); box.addEventListener("touchstart",()=>{hold=true;setTimeout(()=>hold=false,9000)},{passive:true});
   new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis) box.classList.add("lit"); },{threshold:.3}).observe(box);
-  if(!reduce) setInterval(()=>{ if(vis&&!hold) next(); },6000);
 })();
 
 
 (function(){ const box=$("#days"); const today=new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Zurich"})).getDay();
   const order=[1,2,3,4,5,6,0];
   box.innerHTML=order.map(i=>`<button class="day${DAYS[i][2]?"":" closed"}" data-i="${i}" aria-pressed="${i===today}">${DAYS[i][0]}</button>`).join("");
-  const show=i=>{ $("#dn").textContent=(i===today?"Heute · ":"")+DAYS[i][1]; $("#hh").textContent=DAYS[i][2]||"Geschlossen"; };
+  const show=i=>{ $("#dn").textContent=(i===today?"Heute · ":"")+DAYS[i][1]; $("#hh").textContent=DAYS[i][2]&&JRD(i)?"Zeiten auf Anfrage":DAYS[i][2]||"Geschlossen"; };
   box.addEventListener("click",e=>{ const b=e.target.closest(".day"); if(!b) return; $$(".day").forEach(d=>d.setAttribute("aria-pressed",d===b)); show(+b.dataset.i); });
   show(today);
 })();
@@ -1324,11 +1328,11 @@ $$(".reveal,#moved").forEach(el=>io.observe(el));
 "Vorherige Bewertung":"Previous review","Vorherige Gerichte":"Previous dishes","Weitere Gerichte":"More dishes","Nächste Bewertung":"Next review",
 "Bis":"See you","heute Abend?":"this evening?","heute Mittag?":"at lunchtime?","morgen?":"tomorrow?","bald?":"soon?","Tisch reservieren & Bestellungen":"Table bookings & orders","Route planen":"Get directions",
 "Anfragen für Gruppen & Feste":"Enquiries for groups & parties",
-"Karte der Luzerner Altstadt an der Reuss":"Map of Luzern’s old town: Kiku on Lindengasse 9, near Marktplatz and Bohl",
+"Karte der Luzerner Altstadt an der Reuss":"Map of Luzern’s old town on the Reuss",
 "Route in Google Maps":"Directions in Google Maps","Musterentwurf · fiktive Angaben":"Sample design · fictitious details","Website von":"Website by","Besuchen Sie unsere Website":"Visit our website",
 "Schnellzugriff":"Quick access","Anrufen":"Call","Platte":"Platter","Route":"Directions",
 
-"Geschlossen":"Closed","Kontakt":"Contact","Öffnungszeiten":"Opening hours","Rechtliches":"Legal","Impressum":"Legal notice","Datenschutz":"Privacy policy","Mo":"Mo","Di":"Tu","Mi":"We","Do":"Th","Fr":"Fr","Sa":"Sa","So":"Su",
+"Geschlossen":"Closed","Zeiten auf Anfrage":"Hours on request","Kontakt":"Contact","Öffnungszeiten":"Opening hours","Rechtliches":"Legal","Impressum":"Legal notice","Datenschutz":"Privacy policy","Mo":"Mo","Di":"Tu","Mi":"We","Do":"Th","Fr":"Fr","Sa":"Sa","So":"Su",
 "Geflämmter Lachs, Avocado, Teriyaki · 2 Stück":"Flamed salmon, avocado, teriyaki · 2 pieces",
 "Crevette in Tempura, aussen Thunfisch & Tobiko · 8 Stück":"Tempura prawn, topped with tuna & tobiko · 8 pieces",
 "Crevette in Tempura, aussen Avocado, Teriyaki · 8 Stück":"Tempura prawn, topped with avocado & teriyaki · 8 pieces",
@@ -1336,7 +1340,7 @@ $$(".reveal,#moved").forEach(el=>io.observe(el));
 "Chashu, Ajitama-Ei, Narutomaki, Hühnerbrühe":"Chashu, ajitama egg, narutomaki, chicken broth",
 "Teriyaki, Gurke, Koriander, Gochujang-Mayo":"Teriyaki, cucumber, coriander, gochujang mayo",
 "Lachs, Thunfisch oder Crevetten · je 4 Stück":"Salmon, tuna or prawns · 4 pieces each",
-"8 vegetarische Teigtaschen, Sweet-Soja-Dip":"8 vegetarian dumplings, sweet soy dip","In der Schale mit Meersalz":"In the pod with sea salt","Zu Gast im":"A table at","Sushi · Nudelsuppen · Sake":"Sushi · Noodle soups · Sake","Favoriten":"Favourites","Speisekarte":"Menu","Lokal":"Restaurant","Sushi vom Brett, Ramen aus dem Topf und Sake-Drinks – an der Lindengasse 9 in der Luzerner Altstadt.":"Sushi from the board, ramen from the pot and sake drinks – on Lindengasse 9 in Lucerne’s old town.","Was am Tresen am häufigsten bestellt wird – frisch gerollt.":"What gets ordered most at the counter – freshly rolled.","Jedes Gericht hat eine Nummer – für Bestellungen am Telefon genügt sie.":"Every dish has a number – that’s all you need to order by phone.","Suchen: Gelbschwanz, Tofu, Udon, 246 …":"Search: yellowtail, tofu, udon, 246 …","Vegetarisch":"Vegetarian","Gekocht":"Cooked","Pikant":"Spicy","Abgeflämmt":"Flamed","Knusprig":"Crispy","Nichts Rohes: gekocht, abgeflämmt oder frittiert":"Nothing raw: cooked, flamed or fried","Nichts Rohes":"Nothing raw","VEG":"VEG","PIKANT":"SPICY","FLAMME":"FLAMED","KNUSPRIG":"CRISPY","Grosse Rollen":"Big rolls","Inside-Out":"Inside-out","Tempura-Rollen":"Tempura rolls","Kleine Teller & Bao":"Small plates & bao","Nudelsuppen":"Noodle soups","Die Platte":"The platter","für den Abend":"for the evening","in drei Schritten geplant":"planned in three steps","Sagen Sie uns, wie viele kommen, wie gross der Appetit ist und was Sie mögen – Auswahl und Preis stehen gleich daneben. Bestellt wird per Telefon.":"Tell us how many are coming, how hungry you are and what you like – the selection and price appear right next to it. Orders are taken by phone.","Gäste":"Guests","Appetit":"Appetite","Geschmack":"Taste","Ihre Auswahl":"Your selection","Leicht":"Light","Mittel":"Medium","Hungrig":"Hungry","Bunt":"Mixed","Ohne Fisch":"No fish","Treffen Sie oben Ihre Wahl – die Liste erscheint hier.":"Make your choice above – the list appears here.","Platte am Telefon bestellen":"Order the platter by phone","Auswahl kopieren":"Copy selection","Die Theke":"The counter","Ein Glas vorab oder zum Ausklang des Abends.":"A glass to start or to round off the evening.","Hausgemacht":"House-made","Sake Drinks":"Sake Drinks","Sake aus dem Haus":"House sake","Bier & Schaumwein":"Beer & sparkling","Japan · 4,9 % · 5 dl":"Japan · 4.9% · 50 cl","Stimmen":"Voices","unserer Gäste":"of our guests","Unsere":"Our","Preise in CHF, Mehrwertsteuer inbegriffen.":"Prices in CHF, VAT included.","Unverträglichkeiten? Sagen Sie es uns bei der Bestellung.":"Intolerances? Let us know when you order.","Lachs abgeflämmt, mit Yuzu-Mayo · 2 Stück":"Flamed salmon with yuzu mayo · 2 pieces","Knusper-Crevette, oben Thunfisch und Sriracha · 8 Stück":"Crispy prawn, topped with tuna and sriracha · 8 pieces","Knusper-Crevette unter Avocado · 8 Stück":"Crispy prawn under avocado · 8 pieces","Lachs im Tempurateig, Frischkäse · 6 Stück":"Salmon in tempura batter, cream cheese · 6 pieces","Cremige Schweinebrühe, Chashu, Ei und Mais":"Creamy pork broth, chashu, egg and corn","Schweinebauch mit Hoisin im Dampfbrötchen":"Pork belly with hoisin in a steamed bun","Drei Fische, fünfzehn Scheiben":"Three fish, fifteen slices","Sechs angebratene Teigtaschen, Ponzu-Dip":"Six pan-fried dumplings, ponzu dip","Grüne Sojabohnen mit Yuzu-Salz":"Green soybeans with yuzu salt","Teile":"pieces","je Gast":"per guest","CHF":"CHF","≈ CHF":"≈ CHF","Nigiri und Rollen neben einer schlanken Lampe, grüner Tee":"Nigiri and rolls next to a slim lamp, green tea","Gemischte Platte für vier, Blick von oben":"Mixed platter for four, from above","Kleine Rollen mit Thunfisch und Gurke":"Small rolls with tuna and cucumber","Lange Holztheke mit Sakeflaschen":"Long wooden counter with sake bottles","Unser Lokal liegt an der":"Our restaurant is on",", ein paar Schritte von der Reuss. Dunkles Holz, weiche Bänke und warmes Licht über jedem Tisch.":", a few steps from the Reuss. Dark wood, soft banquettes and warm light over every table.","Sake-Drinks aus dem Haus, passend zu Sushi – und ein helles Lager aus Luzern.":"House sake drinks that suit sushi – plus a pale lager from Lucerne."
+"8 vegetarische Teigtaschen, Sweet-Soja-Dip":"8 vegetarian dumplings, sweet soy dip","In der Schale mit Meersalz":"In the pod with sea salt","Zu Gast im":"A table at","Sushi · Nudelsuppen · Sake":"Sushi · Noodle soups · Sake","Favoriten":"Favourites","Speisekarte":"Menu","Lokal":"Restaurant","Sushi vom Brett, Ramen aus dem Topf und Sake-Drinks – an der Lindengasse 9 in der Luzerner Altstadt.":"Sushi from the board, ramen from the pot and sake drinks – on Lindengasse 9 in Lucerne’s old town.","Was am Tresen am häufigsten bestellt wird – frisch gerollt.":"What gets ordered most at the counter – freshly rolled.","Jedes Gericht hat eine Nummer – für Bestellungen am Telefon genügt sie.":"Every dish has a number – that’s all you need to order by phone.","Suchen: Gelbschwanz, Tofu, Udon, 246 …":"Search: yellowtail, tofu, udon, 246 …","Vegetarisch":"Vegetarian","Gekocht":"Cooked","Pikant":"Spicy","Abgeflämmt":"Flamed","Knusprig":"Crispy","Nichts Rohes: gekocht, abgeflämmt oder frittiert":"Nothing raw: cooked, flamed or fried","Nichts Rohes":"Nothing raw","VEG":"VEG","PIKANT":"SPICY","FLAMME":"FLAMED","KNUSPRIG":"CRISPY","Grosse Rollen":"Big rolls","Inside-Out":"Inside-out","Tempura-Rollen":"Tempura rolls","Kleine Teller & Bao":"Small plates & bao","Nudelsuppen":"Noodle soups","Die Platte":"The platter","für den Abend":"for the evening","in drei Schritten geplant":"planned in three steps","Sagen Sie uns, wie viele kommen, wie gross der Appetit ist und was Sie mögen – Auswahl und Preis stehen gleich daneben. Bestellt wird per Telefon.":"Tell us how many are coming, how hungry you are and what you like – the selection and price appear right next to it. Orders are taken by phone.","Gäste":"Guests","Appetit":"Appetite","Geschmack":"Taste","Ihre Auswahl":"Your selection","Leicht":"Light","Mittel":"Medium","Hungrig":"Hungry","Bunt":"Mixed","Ohne Fisch":"No fish","Treffen Sie oben Ihre Wahl – die Liste erscheint hier.":"Make your choice above – the list appears here.","Platte am Telefon bestellen":"Order the platter by phone","Auswahl kopieren":"Copy selection","Die Theke":"The counter","Ein Glas vorab oder zum Ausklang des Abends.":"A glass to start or to round off the evening.","Hausgemacht":"House-made","Sake Drinks":"Sake Drinks","Sake aus dem Haus":"House sake","Bier & Schaumwein":"Beer & sparkling","Japan · 4,9 % · 5 dl":"Japan · 4.9% · 50 cl","Stimmen":"Voices","unserer Gäste":"of our guests","Unsere":"Our","Preise in CHF, Mehrwertsteuer inbegriffen.":"Prices in CHF, VAT included.","Unverträglichkeiten? Sagen Sie es uns bei der Bestellung.":"Intolerances? Let us know when you order.","Lachs abgeflämmt, mit Yuzu-Mayo · 2 Stück":"Flamed salmon with yuzu mayo · 2 pieces","Knusper-Crevette, oben Thunfisch und Sriracha · 8 Stück":"Crispy prawn, topped with tuna and sriracha · 8 pieces","Knusper-Crevette unter Avocado · 8 Stück":"Crispy prawn under avocado · 8 pieces","Lachs im Tempurateig, Frischkäse · 6 Stück":"Salmon in tempura batter, cream cheese · 6 pieces","Cremige Schweinebrühe, Chashu, Ei und Mais":"Creamy pork broth, chashu, egg and corn","Schweinebauch mit Hoisin im Dampfbrötchen":"Pork belly with hoisin in a steamed bun","Drei Fische, fünfzehn Scheiben":"Three fish, fifteen slices","Sechs angebratene Teigtaschen, Ponzu-Dip":"Six pan-fried dumplings, ponzu dip","Grüne Sojabohnen mit Yuzu-Salz":"Green soybeans with yuzu salt","Teile":"pieces","je Gast":"per guest","CHF":"CHF","≈ CHF":"≈ CHF","Nigiri und Rollen neben einer schlanken Lampe, grüner Tee":"Nigiri and rolls next to a slim lamp, green tea","Gemischte Platte für vier, Blick von oben":"Mixed platter for four, from above","Kleine Rollen mit Thunfisch und Gurke":"Small rolls with tuna and cucumber","Lange Holztheke mit Sakeflaschen":"Long wooden counter with sake bottles","Unser Lokal liegt an der":"Our restaurant is on",". Dunkles Holz, weiche Bänke und warmes Licht über jedem Tisch.":". Dark wood, soft banquettes and warm light over every table.","Sake-Drinks aus dem Haus, passend zu Sushi – und ein helles Lager aus Luzern.":"House sake drinks that suit sushi – plus a pale lager from Lucerne."
   };
   const ING={"Geflämmter Gelbschwanz":"flamed yellowtail","Ponzu":"ponzu","Süsser Tofu":"sweet tofu","Yuzu-Mayo":"yuzu mayo","Shiso":"shiso","Gelbschwanz":"yellowtail","Natto":"natto","Tamago":"tamago","Shiitake":"shiitake","Spinat":"spinach","Hähnchen":"chicken","Jakobsmuschel":"scallop","Edamame-Creme":"edamame cream","Süsskartoffel in Tempura":"tempura sweet potato","Hähnchen in Panko":"panko chicken","Kokosflocken":"coconut flakes","Thunfisch in Tempura":"tempura tuna","15 Stück":"15 pieces","6 Teigtaschen":"6 dumplings","Schwein":"pork","Ponzu-Dip":"ponzu dip","Gemüse":"vegetables","in der Schote":"in the pod","Yuzu-Salz":"yuzu salt","Chili":"chilli","Knoblauch":"garlic","Tofu in Tempura":"tempura tofu","Dashi":"dashi","Hähnchen in Tempura":"tempura chicken","Zitrone":"lemon","Schweinebauch":"pork belly","Hoisin":"hoisin","Crevette in Panko":"panko prawn","Kohl":"cabbage","Schweinebrühe":"pork broth","Mais":"corn","Misobrühe":"miso broth","Gemüsebrühe":"vegetable broth",
 "1 Stück":"1 piece","5 Stück":"5 pieces","5 Calamari":"5 calamari","5 Crevetten":"5 prawns","8 Teigtaschen":"8 dumplings","Aal in Tempura":"tempura eel","Ajitama-Ei":"ajitama egg",
@@ -1364,11 +1368,12 @@ $$(".reveal,#moved").forEach(el=>io.observe(el));
     const parts=t.split(", ").map(u=>ING[u]); if(parts.some(x=>x==null)) return null; return pre+parts.join(", "); };
   const desc=d=>{ const parts=d.split(" – ").map(ing); if(parts.some(x=>x==null)) return null; return parts.map(cap).join(" – "); };
   window.__trDesc=d=>d?(desc(d)||""):"";
+  window.__trCat=t=>D[t]||t;
   const R=[
     [/^(\d+) Stück$/, (m,n)=>n+(n==="1"?" piece":" pieces")],
     [/^≈ (\d+) Stück p\. P\.$/, (m,n)=>"≈ "+n+" pieces pp"],
     [/^(\d+) Personen?$/, (m,n)=>n+(n==="1"?" person":" people")],
-    [/^(\d+) Gerichte$/, (m,n)=>n+(n==="1"?" dish":" dishes")],
+    [/^(\d+) Gerichte?$/, (m,n)=>n+(n==="1"?" dish":" dishes")],
     [/^Seite (\d+) \/ (\d+)$/, (m,a,b)=>"Page "+a+" / "+b],
     [/^Seiten (\d+)–(\d+) \/ (\d+)$/, (m,a,b,c)=>"Pages "+a+"–"+b+" / "+c],
     [/^Weiter: (.+)$/, (m,a)=>"Next: "+(D[a]||a)],
@@ -1430,6 +1435,21 @@ $$(".reveal,#moved").forEach(el=>io.observe(el));
 <style id="jr-back-css">#jr-back{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:inline-flex;align-items:center;gap:7px;padding:9px 15px 9px 12px;border-radius:999px;background:rgba(22,22,24,.86);color:#fff!important;font:600 14px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.01em;text-decoration:none!important;box-shadow:0 6px 18px -6px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.14) inset;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background-color .2s ease,transform .2s ease}#jr-back:hover,#jr-back:focus-visible{background:#000;transform:translateY(-1px)}#jr-back:focus-visible{outline:2px solid #fff;outline-offset:2px}#jr-back span[aria-hidden]{font-size:16px;line-height:1}@media (max-width:600px){#jr-back{left:12px;bottom:calc(16px + env(safe-area-inset-bottom,0px));padding:8px 13px 8px 10px;font-size:13px}}@media print{#jr-back{display:none}}</style><script>(function(){var b=document.querySelector("#jr-back [data-jrb]");if(!b)return;var T={de:"Zurück zu Julia & Robin Mirku",en:"Back to Julia & Robin Mirku",fr:"Retour à Julia & Robin Mirku"};function s(){var l=(document.documentElement.lang||"de").slice(0,2).toLowerCase();b.textContent=T[l]||T.de;var a=b.parentNode;a.lang=T[l]?l:"de";a.href="https://webstudio-mirku.ch/"+(l==="en"||l==="fr"?"?lang="+l:"")+"#muster";}s();new MutationObserver(s).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});})();</script><style id="jr-weg-css">/* 16.12 Julia: nichts schwebt ueber dem Text */
 /* 21.12: Knopf steht im Footer, die Seite endet mit dem Footer */
 html body #jr-back#jr-back{position:static!important;display:flex!important;width:max-content;max-width:calc(100% - 24px);border:0!important;text-transform:none;margin:14px auto 0!important}
+</style>
+<style id="maus-zone-22-12">
+/* Beim Zeigen bewegt sich das Element, die Zone fuer die Maus bleibt liegen */
+@media(hover:hover){
+.drink:hover{overflow:visible;min-height:0}
+.drink>img{border-radius:19px}
+.drink>.cap{border-radius:0 0 19px 19px}
+.drink:hover::after{content:"";display:block;position:absolute;inset:0 0 -8px 0;width:auto;height:auto;z-index:-1;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;opacity:1;transform:none;animation:none;pointer-events:auto}
+.sleeve:hover::after{content:"";display:block;position:absolute;inset:-6px -6px -27px;width:auto;height:auto;z-index:-1;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;opacity:1;transform:none;animation:none;pointer-events:auto}
+.nren:hover::before{content:"";display:block;position:absolute;inset:-3px -2px;width:auto;height:auto;z-index:-1;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;opacity:1;transform:none;animation:none;pointer-events:auto}
+}
+</style>
+<style id="zeilen-22-12">
+.hero:not(.off) .cord{display:none}
+#copy:disabled{cursor:default}
 </style>
 </body>
 </html>
