@@ -244,7 +244,7 @@ footer p{color:var(--plum2);font-size:14px}
 
 <section id="preise">
   <div class="wrap">
-    <div class="head up"><h2>Preise ohne <em>Kleingedrucktes</em></h2><p>Damen oder Herren? Tippen, schauen, Termin machen.</p><span class="bub"></span></div>
+    <div class="head up"><h2>Preise ohne <em>Kleingedrucktes</em></h2><p>Damen oder Herren? Tippen, schauen, Termin machen</p><span class="bub"></span></div>
     <div class="tog up" role="tablist"><button class="on" data-g="d" role="tab" aria-selected="true">Damen</button><button data-g="h" role="tab" aria-selected="false">Herren</button></div>
     <div class="pg up" data-p="d">
       <div class="card"><h3>Cut &amp; Föhn</h3><div class="row">Bubble-Cut lang<b>CHF 88</b></div><div class="row">Bubble-Cut kurz bis Kinn<b>CHF 68</b></div><div class="row">Pony nachschneiden<b>CHF 12</b></div><div class="row">Föhnfrisur ohne Schnitt<b>CHF 44</b></div></div>
@@ -265,7 +265,7 @@ footer p{color:var(--plum2);font-size:14px}
 <section id="beratung">
   <div class="wrap steps">
     <div class="up">
-      <div class="head"><h2>Extensions? <em>Erst quatschen.</em></h2><p>Rufen Sie an oder kommen Sie vorbei – das erste Gespräch kostet nichts. Wir schauen gemeinsam auf:</p></div>
+      <div class="head"><h2>Extensions? <em>Erst quatschen</em></h2><p>Rufen Sie an oder kommen Sie vorbei – das erste Gespräch kostet nichts. Wir schauen gemeinsam auf:</p></div>
       <div class="sb">
         <div class="s"><i>1</i><span><b>Farbe</b>Wir halten Strähnen an Ihr Haar</span></div>
         <div class="s"><i>2</i><span><b>Länge</b>Wie viel mehr soll’s werden</span></div>
@@ -279,7 +279,7 @@ footer p{color:var(--plum2);font-size:14px}
 
 <section id="salon">
   <div class="wrap">
-    <div class="head up"><h2>Unser <em>Wohnzimmer</em></h2><p>Samtsofa, Pflege-Wand, Barber-Ecke – schauen Sie sich um.</p><span class="bub"></span></div>
+    <div class="head up"><h2>Unser <em>Wohnzimmer</em></h2><p>Samtsofa, Pflege-Wand, Barber-Ecke – schauen Sie sich um</p><span class="bub"></span></div>
     <div class="rail-wrap up">
       <button class="arr l" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="rail">
@@ -327,7 +327,7 @@ footer p{color:var(--plum2);font-size:14px}
 </section>
 </main>
 
-<footer><div class="logo">Bubble<i>Cut</i></div><p>Musterseite – Namen und Angaben fiktiv.</p><p class="jr-fuss">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></p><a id="jr-back" href="https://webstudio-mirku.ch/#muster" lang="de"><span aria-hidden="true">←</span><b style="font-weight:600" data-jrb>Zurück zu Julia &amp; Robin Mirku</b></a></footer>
+<footer><div class="logo">Bubble<i>Cut</i></div><p>Musterseite – Namen und Angaben fiktiv.</p><p class="jr-fuss">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></p><a id="jr-back" href="https://webstudio-mirku.ch/#muster" lang="de"><span aria-hidden="true">←</span><b style="font-weight:600" data-jrb>Zurück zu Julia &amp; Robin Mirku</b></a></footer>
 <div class="lb" role="dialog" aria-modal="true" aria-label="Foto"><button class="x" aria-label="Schliessen">×</button><img alt=""></div>
 
 <script>
@@ -407,6 +407,20 @@ a.chip:hover::after{content:"";display:block;position:absolute;inset:-12px -7px;
 section[id]{scroll-margin-top:30px}
 /* Leisten mit Pfeilen: erste Karte rastet bei 0 ein, linker Pfeil geht aus */
 @media(min-width:901px){.rail{scroll-padding-inline:8px}}
+</style>
+<style id="fuss-schmal-22-12">
+/* Julia 22.12.: Fusszeile schmaler, moeglichst in einer Zeile */
+footer{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 22px;font-size:13px;line-height:1.5;text-align:center;padding-top:14px!important;padding-left:max(24px,calc((100% - 1240px)/2))!important;padding-right:max(24px,calc((100% - 1240px)/2))!important}
+footer .wrap{display:contents!important}
+footer p,footer span,footer div{text-wrap:balance}
+footer .jr-fuss{display:block;width:auto!important;flex:0 1 auto!important;padding:0!important;margin:0!important;text-align:inherit;font-size:13px;line-height:1.5;border:0!important}
+footer .jr-fuss a{padding:7px 0!important}
+html body footer #jr-back#jr-back{margin:0!important;flex:none}
+@media(min-width:1001px){footer{justify-content:space-between;text-align:left;padding-bottom:14px!important}footer .jr-fuss a{padding:3px 0!important}}
+@media(max-width:1000px){footer{padding-bottom:20px!important}}
+@media(max-width:600px){footer .wrap>*,footer .jr-fuss{flex-basis:100%!important}}
+footer .logo{font-size:28px!important;margin:0!important}footer p{margin:0;font-size:13px}
+@media(max-width:600px){footer p,footer .logo{flex-basis:auto}footer p{flex-basis:100%}}
 </style>
 </body>
 </html>

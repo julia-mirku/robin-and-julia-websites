@@ -204,10 +204,10 @@ h2{font-size:clamp(34px,6vw,60px)}
 .dips{width:250px;overflow:visible;display:block}
 .dip-feld{position:relative;width:250px}
 .dips-vorne{position:absolute;left:0;top:0;width:100%;height:auto;pointer-events:none;z-index:2}
-.fry{position:absolute;left:0;top:0;z-index:1;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;padding:10px;margin:-10px}
+.fry{position:absolute;left:0;top:0;z-index:1;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;padding:10px;margin:-10px}
 .fry svg{display:block;width:100%;height:100%;overflow:visible}
 .fry.zieht{cursor:grabbing}
-.pommes.fertig .fry{touch-action:pan-y}
+.pommes.fertig .fry{touch-action:none}
 html{overflow-x:clip}
 html.fry-zieht,html.fry-zieht *{cursor:grabbing!important}
 .fry-schatten{position:absolute;left:0;top:0;width:34px;height:10px;border-radius:50%;background:rgba(33,26,20,.18);pointer-events:none;opacity:0;z-index:0}
@@ -813,6 +813,7 @@ h2.mit-umlaut{padding-top:.36em}
           <circle cx="6.6" cy="46" r="1.1" fill="#A8611F" opacity=".5"/><circle cx="11.4" cy="69" r=".9" fill="#A8611F" opacity=".45"/><circle cx="5.2" cy="92" r=".9" fill="#A8611F" opacity=".4"/><circle cx="10.6" cy="21" r=".8" fill="#A8611F" opacity=".5"/><circle cx="18" cy="61" r=".8" fill="#9A561A" opacity=".45"/>
           <g clip-path="url(#fryCoatA)"><rect id="fryCoatRA" x="-2" y="0" width="30" height="110" fill="#C8261A"/></g>
           <g clip-path="url(#fryCoatB)"><rect id="fryCoatRB" x="-2" y="0" width="30" height="110" fill="#C8261A"/><path d="M14.6 62V108" stroke="#211A14" stroke-width="7" opacity=".12"/><path d="M3.8 66V103" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" opacity=".5"/></g>
+          <path id="fryCoatEA" d="M0 0" fill="none" stroke-width="1.4" opacity=".7"/><path id="fryCoatEB" d="M0 0" fill="none" stroke-width="1.4" opacity=".7"/>
         </g>
         <path d="M2.4 3.6L8.6 2Q15 1 19.4 1.4Q21.2 1.6 21.2 3.4C21.6 28 21.2 52 21.9 78L21.8 104.6Q21.7 106.6 19.6 106.8L11 107.4L2.6 107.2Q.6 107.1.6 105.1C.9 80 .3 56 .9 30L1 5.2Q1.1 3.8 2.4 3.6Z" fill="none" stroke="#211A14" stroke-width="2.6" stroke-linejoin="round"/>
       </svg></div>
@@ -971,7 +972,7 @@ h2.mit-umlaut{padding-top:.36em}
 <footer class="fuss">
   <div class="wrap">
     <div>Bun Stube · Lichtensteig<small>Musterentwurf – Namen und Angaben fiktiv. Alle Bilder sind Symbolbilder.</small></div>
-    <div class="jr-fuss">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></div>
+    <div class="jr-fuss">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></div>
   </div>
 <a id="jr-back" href="https://webstudio-mirku.ch/#muster" lang="de"><span aria-hidden="true">←</span><b style="font-weight:600" data-jrb>Zurück zu Julia &amp; Robin Mirku</b></a></footer>
 
@@ -1231,34 +1232,43 @@ tuete.addEventListener("pointermove",function(e){if(!pm.classList.contains("fert
 tuete.addEventListener("pointerleave",function(){letzter=-1;});
 tuete.addEventListener("pointerdown",function(e){if(e.pointerType==="mouse")return;if(!pm.classList.contains("fertig")||ruhig)return;var k=stabBei(e);if(k>-1)hebe(k);});
 wacks.forEach(function(w){w.addEventListener("animationend",function(){w.classList.remove("hoch");});});
-/* Pommes in Saucen ziehen und tunken */
+/* Pommes in Saucen ziehen und tunken. 22.12 neu: Griffpunkt bleibt unter Zeiger/Finger, keine unsichtbaren Waende,
+   Finger greift sofort, Druck unterbricht jede Animation, Sauce nur beim Eintauchen von oben (nie im Vorbeiziehen) */
 (function(){
   var feld=document.getElementById("dipFeld"),fry=document.getElementById("fry");if(!feld||!fry)return;
-  var cPA=document.getElementById("fryCoatPA"),cPB=document.getElementById("fryCoatPB"),cRA=document.getElementById("fryCoatRA"),cRB=document.getElementById("fryCoatRB");
+  var cPA=document.getElementById("fryCoatPA"),cPB=document.getElementById("fryCoatPB"),cRA=document.getElementById("fryCoatRA"),cRB=document.getElementById("fryCoatRB"),
+      eA=document.getElementById("fryCoatEA"),eB=document.getElementById("fryCoatEB");
   var schatten=document.createElement("div");schatten.className="fry-schatten";feld.appendChild(schatten);
-  /* Fritte: 22 breit, 108 lang; Spitze (unten Mitte) bei 11/108, im SVG +2 Rand */
-  var FW=26,FH=112,TX=13,TY=110,VX=10;/* sichtbare Spitze liegt VX links/oben von st */
-  var POT={ketchup:{cx:78,sy:133,rx:45,ry:9.5,rimY:132,rimRx:54,tief:34,vorn:true,fill:"#C8261A",welle:"wellenK",sauce:"sauceK",lean:-12},
-           mayo:{cx:190,sy:151,rx:34,ry:7,rimY:150,rimRx:42,tief:30,vorn:true,fill:"#FFF8E2",welle:"wellenM",sauce:"sauceM",lean:11}};
-  var REIHE=["mayo","ketchup"],FOLGE={ketchup:"mayo",mayo:"ketchup"};
-  var home="ketchup",st={x:0,y:0,rot:0,sc:1},k=1,busy=false,drag=null,raf=0,drin=null,ziel3=null;
-  var alt={f:"#C8261A",l:0},neu={f:"#C8261A",l:14};
-  function heimPos(p){var P=POT[p];return {x:P.cx+(p==="ketchup"?6:-4),y:P.sy+Math.min(12,P.tief-1),rot:P.lean,sc:1};}
+  /* st = sichtbare Spitze der Fritte (unten Mitte) in Feld-Einheiten (Feld 250 breit) */
+  var FW=26,FH=112,TX=13,TY=110;
+  var POT={ketchup:{cx:78,sy:133,rx:45,w:30,tief:50,vorn:true,fill:"#C8261A",rand:"#7A1309",welle:"wellenK",lean:-10},
+           mayo:{cx:190,sy:151,rx:34,w:23,tief:42,vorn:true,fill:"#FBF1C9",rand:"#B0924A",welle:"wellenM",lean:9}};
+  var NAMEN=["ketchup","mayo"],FOLGE={ketchup:"mayo",mayo:"ketchup"};
+  var home="ketchup",st={x:0,y:0,rot:0,sc:1},k=1,busy=false,drag=null,raf=0,drin=null,uhr=[];
+  var alt={f:"#C8261A",r:"#7A1309",l:0},neu={f:"#C8261A",r:"#7A1309",l:16};
+  function heimPos(p){var P=POT[p];return {x:P.cx-4,y:P.sy+10,rot:P.lean,sc:1};}
   function messen(){k=feld.getBoundingClientRect().width/250;fry.style.width=(FW*k+20)+"px";fry.style.height=(FH*k+20)+"px";fry.style.transformOrigin=(10+TX*k)+"px "+(10+TY*k)+"px";}
-  function welleD(l){var y=108-Math.max(0,Math.min(44,l));return "M-2 "+(y+.6).toFixed(1)+"q2.6 -2.4 5.4 -.4t5 .9q2.8 -2.6 6 -.2t5.6 .4t4 -.6V112H-2Z";}
+  function wy(l){return 108-Math.max(0,Math.min(50,l));}
+  function welleD(l){var y=wy(l);return "M-2 "+(y+.6).toFixed(1)+"q2.6 -2.4 5.4 -.4t5 .9q2.8 -2.6 6 -.2t5.6 .4t4 -.6V112H-2Z";}
+  function randD(l){var y=wy(l);return l<=0?"M0 0":"M-2 "+(y+.6).toFixed(1)+"q2.6 -2.4 5.4 -.4t5 .9q2.8 -2.6 6 -.2t5.6 .4t4 -.6";}
+  function unter(){/* in welcher Schale steckt die Spitze gerade (nur Lage) */
+    if(drag)return drin;for(var i=0;i<NAMEN.length;i++){var P=POT[NAMEN[i]];if(Math.abs(st.x-P.cx)<=P.w+6&&st.y>P.sy-1)return NAMEN[i];}return null;}
   function zeichnen(){
-    fry.style.transform="translate3d("+((st.x-TX-VX)*k).toFixed(2)+"px,"+((st.y-TY-VX)*k).toFixed(2)+"px,0) rotate("+st.rot.toFixed(2)+"deg) scale("+st.sc.toFixed(3)+")";
+    fry.style.transform="translate3d("+((st.x-TX)*k).toFixed(2)+"px,"+((st.y-TY)*k).toFixed(2)+"px,0) rotate("+st.rot.toFixed(2)+"deg) scale("+st.sc.toFixed(3)+")";
     cPA.setAttribute("d",welleD(alt.l));cRA.setAttribute("fill",alt.f);cPB.setAttribute("d",welleD(neu.l));cRB.setAttribute("fill",neu.f);
-    schatten.style.opacity=drag?.9:0;
-    schatten.style.transform="translate("+(st.x*k-17).toFixed(1)+"px,"+(st.y*k+12*k).toFixed(1)+"px) scale("+(drag?1.1:.9)+")";
-    var B=POT.bbq;if(B){var in3=drag?drin==="bbq":(Math.abs(st.x-B.cx)<=B.rimRx+4&&st.y>B.rimY-6&&st.y<B.rimY+46);feld.classList.toggle("in3",in3);}
+    if(eA){eA.setAttribute("d",randD(alt.l));eA.setAttribute("stroke",alt.r);eB.setAttribute("d",randD(neu.l));eB.setAttribute("stroke",neu.r);}
+    schatten.style.opacity=drag&&!drin?.9:0;
+    schatten.style.transform="translate("+(st.x*k-17).toFixed(1)+"px,"+((st.y+22)*k).toFixed(1)+"px) scale("+(drag?1.1:.9)+")";
+    var u=unter();fry.style.zIndex=u?"1":(drag||busy)?"3":"1";
   }
-  /* Spitze taucht ein: neue Farbe legt sich über die alte */
+  /* Spitze taucht ein: neue Farbe legt sich ueber die alte */
   function benetzen(P,tief){
     if(tief<=0)return;
-    if(neu.f!==P.fill){if(neu.l>0){alt={f:neu.f,l:neu.l};}neu={f:P.fill,l:0};}
-    neu.l=Math.max(neu.l,Math.min(36,tief+6));if(neu.l>=alt.l)alt.l=0;
+    if(neu.f!==P.fill){if(neu.l>0){alt={f:neu.f,r:neu.r,l:neu.l};}neu={f:P.fill,r:P.rand,l:0};}
+    neu.l=Math.max(neu.l,Math.min(46,tief+6));if(neu.l>=alt.l)alt.l=0;
   }
+  function spaeter(fn,ms){uhr.push(setTimeout(fn,ms));}
+  function stopAlles(){cancelAnimationFrame(raf);uhr.forEach(clearTimeout);uhr=[];busy=false;}
   function tween(ziel,dur,ease,fertig,proFrame){
     var von={x:st.x,y:st.y,rot:st.rot,sc:st.sc},t0=null;cancelAnimationFrame(raf);
     function f(t){if(!t0)t0=t;var q=Math.min(1,(t-t0)/dur),e=ease(q);
@@ -1268,158 +1278,117 @@ wacks.forEach(function(w){w.addEventListener("animationend",function(){w.classLi
     raf=requestAnimationFrame(f);
   }
   var eOut=function(q){return 1-Math.pow(1-q,3);},eInOut=function(q){return q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2;},eLift=function(q){return 1-Math.pow(1-q,2.4);};
-  var eBack=function(q){var c1=1.2,c3=c1+1;return 1+c3*Math.pow(q-1,3)+c1*Math.pow(q-1,2);};
   function welle(P){
-    if(ruhig)return;var g=document.getElementById(P.welle),ell=[].slice.call(g.children);
+    if(ruhig)return;var g=document.getElementById(P.welle);if(!g)return;var ell=[].slice.call(g.children);
     ell.forEach(function(e,n){var t0=null;function f(t){if(!t0)t0=t;var q=Math.min(1,(t-t0-n*140)/700);if(q<0){requestAnimationFrame(f);return;}
-      var rr=.3+.7*eOut(q);e.setAttribute("rx",(P.rx*rr).toFixed(1));e.setAttribute("ry",(P.ry*rr).toFixed(1));e.setAttribute("opacity",(.6*(1-q)).toFixed(2));if(q<1)requestAnimationFrame(f);}
+      var rr=.3+.7*eOut(q);e.setAttribute("rx",(P.rx*rr).toFixed(1));e.setAttribute("ry",(P.rx*rr*.21).toFixed(1));e.setAttribute("opacity",(.6*(1-q)).toFixed(2));if(q<1)requestAnimationFrame(f);}
       requestAnimationFrame(f);});
   }
+  /* Tropfen faellt von der Spitze zurueck in die Sauce, darunter zieht sich ein Faden */
   function tropf(P){
-    if(ruhig)return;var g=document.getElementById("tropfen"),NS="http://www.w3.org/2000/svg",c=document.createElementNS(NS,"path");
-    var x0=st.x,y0=st.y-2;c.setAttribute("fill",P.fill);c.setAttribute("stroke","#211A14");c.setAttribute("stroke-width","1.4");g.appendChild(c);
-    var t0=null;function f(t){if(!t0)t0=t;var q=Math.min(1,(t-t0)/380),y=y0+(P.sy-y0)*q*q;c.setAttribute("d","M"+x0+" "+(y-4)+"q2.4 3.4 2.4 5a2.4 2.4 0 0 1-4.8 0q0-1.6 2.4-5z");
-      if(q<1)requestAnimationFrame(f);else{c.remove();}}
+    if(ruhig)return;var g=document.getElementById("tropfen");if(!g)return;var NS="http://www.w3.org/2000/svg",c=document.createElementNS(NS,"path");
+    var x0=st.x,y0=st.y+1,y1=Math.abs(st.x-P.cx)<=P.rx?P.sy:y0+60;c.setAttribute("fill",P.fill);c.setAttribute("stroke","#211A14");c.setAttribute("stroke-width","1.2");g.appendChild(c);
+    var t0=null;function f(t){if(!t0)t0=t;var q=Math.min(1,(t-t0)/420),y=y0+(y1-y0)*q*q,s=q<.25?q*4:1;
+      c.setAttribute("d","M"+x0.toFixed(1)+" "+(y-4*s).toFixed(1)+"q2.4 3.4 2.4 5a2.4 2.4 0 0 1-4.8 0q0-1.6 2.4-5z");c.setAttribute("opacity",y>=y1-1?0:1);
+      if(q<1)requestAnimationFrame(f);else c.remove();}
     requestAnimationFrame(f);
   }
-  /* Weg ohne Abkürzung durch andere Schälchen: erst hoch, dann hinüber, dann hinunter */
-  var OBEN=54;
+  /* Weg ohne Abkuerzung durch andere Schaelchen: erst hoch, dann hinueber, dann hinunter */
+  var OBEN=44;
   function reise(z,fertig,schnell){
     var f=schnell?.7:1;
     function runter(){tween(z,Math.round(240*f),eOut,fertig);}
-    function rueber(){var dx=Math.abs(z.x-st.x);tween({x:z.x,rot:z.rot*.5},Math.round(Math.min(380,140+dx*1.4)*f),eInOut,runter);}
-    var weit=Math.abs(z.x-st.x)>10;
-    if(!weit){tween(z,Math.round(320*f),eOut,fertig);return;}
-    if(st.y>OBEN)tween({y:OBEN,rot:0,sc:1},Math.round(220*f),eOut,rueber);else rueber();
+    function rueber(){var dx=Math.abs(z.x-st.x);tween({x:z.x,rot:z.rot*.5,sc:1},Math.round(Math.min(380,140+dx*1.4)*f),eInOut,runter);}
+    if(Math.abs(z.x-st.x)<=10){tween(z,Math.round(300*f),eOut,fertig);return;}
+    if(st.y>OBEN)tween({y:OBEN,rot:0,sc:1},Math.round(200*f),eOut,rueber);else rueber();
   }
-  /* aus der Sauce heben, abtropfen, im Töpfchen abstellen */
+  /* aus der Sauce heben, abtropfen, im Toepfchen abstellen */
   function abschliessen(name){
-    var P=POT[name];busy=true;ziel3=name;
-    tween({y:P.sy-26,rot:P.lean*.4,sc:1},320,eLift,function(){
-      tropf(P);
-      setTimeout(function(){home=name;tween(heimPos(name),560,eInOut,function(){busy=false;ziel3=null;fry.style.willChange="";});},420);
-    });
+    var P=POT[name];busy=true;
+    tween({y:P.sy-22,rot:P.lean*.4,sc:1},260,eLift,function(){tropf(P);home=name;
+      spaeter(function(){tween(heimPos(name),380,eInOut,function(){busy=false;zeichnen();});},120);});
   }
-  function eintunken(name,vonTopf){
-    var P=POT[name];busy=true;ziel3=name;
-    var rotZ=P.lean*.6;
-    reise({x:P.cx,y:P.sy-6,rot:rotZ,sc:1},function(){
+  function eintunken(name){
+    var P=POT[name];busy=true;
+    reise({x:P.cx-4,y:P.sy-8,rot:P.lean*.6,sc:1},function(){
       var gewellt=false;
-      tween({y:P.sy+P.tief},240,eInOut,function(){setTimeout(function(){abschliessen(name);},160);},
-        function(){var tief=st.y-VX-P.sy;if(tief>0&&!gewellt){gewellt=true;welle(P);}benetzen(P,tief);});
+      tween({y:P.sy+P.tief*.75},240,eInOut,function(){spaeter(function(){abschliessen(name);},140);},
+        function(){var t=st.y-P.sy;if(t>0&&!gewellt){gewellt=true;welle(P);}benetzen(P,t);});
     });
   }
-  function treffer(){
-    var best=null,bd=1e9;
-    Object.keys(POT).forEach(function(n){var P=POT[n],dx=Math.abs(st.x-P.cx),okY=st.y>P.rimY-60&&st.y<P.rimY+110;
-      if(dx<P.rimRx*1.3&&okY&&dx<bd){bd=dx;best=n;}});
-    return best;
-  }
-  /* Grenzen beim Ziehen: Spitze bleibt in der Sauce, geht nie durch Schale oder Rand */
-  /* Grenzen beim Ziehen — gilt auch bei schnellem Ruck (jedes Bild):
-     aus der Sauce erst senkrecht ueber den Rand, hinein nur von oben,
-     unterwegs nie unter den Rand einer Schale, die auf dem Weg liegt (erst heben, dann hinueber) */
-  var raus=null,getaucht=null;
-  function deckel(x1,x2,ohne){var a=Math.min(x1,x2)-12,b=Math.max(x1,x2)+12,d=1e9;
-    for(var n in POT){if(n===ohne)continue;var P=POT[n],m=P.cx+VX;if(b>=m-P.rimRx&&a<=m+P.rimRx)d=Math.min(d,P.rimY-6);}return d;}
-  function zwang(tx,ty,rx){
-    var P,m,w,c,i,n,d;if(rx===undefined)rx=tx;
-    /* 28.11 seitlich zur anderen Sauce gezogen (echte Zeigerposition, ohne verrutschten Griff): selbst heraus heben, nicht an der Wand festhängen */
-    if(drin){P=POT[drin];m=P.cx+VX;w=Math.max(3,P.rx-14);
-      if(ty<P.sy-4||Math.abs(rx-m)>w+12){if(Math.abs(rx-m)>w+12&&drag){drag.ox=drag.ox0;drag.oy=drag.oy0;}raus=drin;drin=null;}
-      else{c={x:Math.max(m-w,Math.min(m+w,tx)),y:Math.min(ty,P.sy+P.tief)};
-        if(Math.abs(st.x-m)>w+1){d=Math.min(P.rimY-6,deckel(st.x,c.x,drin));if(st.y>d+1)return {x:st.x,y:d,heben:1};c.y=Math.min(c.y,d);if(c.y<ty)c.heben=1;}
-        return c;}
-    }
-    if(raus){P=POT[raus];m=P.cx+VX;w=Math.max(3,P.rx-14);
-      if(st.y>P.rimY-8){if(Math.abs(rx-m)>w+12&&drag){drag.ox=drag.ox0;drag.oy=drag.oy0;}if(Math.abs(rx-m)>w+12)return {x:Math.max(m-w,Math.min(m+w,st.x)),y:P.rimY-10,heben:1};
-        return {x:Math.max(m-w,Math.min(m+w,tx)),y:Math.min(ty,P.sy+P.tief)};}
-      raus=null;}
-    for(i=0;i<REIHE.length;i++){n=REIHE[i];P=POT[n];m=P.cx+VX;
-      if(Math.abs(tx-m)<=P.rx*.82&&ty>=P.sy-1&&(P.vorn||ty<=P.sy+33||st.y<P.sy)){drin=n;w=Math.max(3,P.rx-14);
-        c={x:Math.max(m-w,Math.min(m+w,tx)),y:Math.min(ty,P.sy+P.tief)};
-        if(Math.abs(st.x-m)>w+1){d=Math.min(P.rimY-6,deckel(st.x,c.x,n));if(st.y>d+1)return {x:st.x,y:d,heben:1};c.y=Math.min(c.y,d);if(c.y<ty)c.heben=1;}
-        return c;}
-    }
-    /* frei: ueber dem Rand der naechsten Schale und aller Schalen auf dem Weg */
-    var nah=null,bd=1e9;for(n in POT){P=POT[n];var e=Math.abs(tx-(P.cx+VX));if(e<bd){bd=e;nah=P;}}
-    d=Math.min(nah.rimY-6,deckel(st.x,tx));
-    if(st.y>d+1)return {x:st.x,y:d,heben:1};
-    return {x:tx,y:Math.min(ty,d),heben:ty>d?1:0};/* 28.11 über dem Rand gehalten: Griff nicht verschieben, sonst kommt sie nicht mehr hinunter */
-  }
-  /* 22.12 weiche Grenze: ausserhalb nur noch gedaempft, kein harter Anschlag */
-  function weich(v,a,b){return v<a?a-16*(1-Math.exp((v-a)/16)):v>b?b+16*(1-Math.exp((b-v)/16)):v;}
-  var vx=0,lx=0,lt=0,zielR=0,tilt=0,px=0,py=0;
-  /* 28.11 Finger: Pommes erst nach kurzem Halten (0,2 s) greifen; schneller Wisch scrollt die Seite (Scroll nie festhalten) */
-  var halten=null;
+  function feldPt(x,y){var r=feld.getBoundingClientRect();return {x:(x-r.left)/k,y:(y-r.top)/k};}
   fry.addEventListener("pointerdown",function(e){
-    if(busy||drag||halten||e.button!==0||!e.isPrimary||!pm.classList.contains("fertig"))return;
-    if(e.pointerType==="touch"){
-      halten={pointerId:e.pointerId,clientX:e.clientX,clientY:e.clientY,x0:e.clientX,y0:e.clientY,tipp:true};
-      halten.t=setTimeout(function(){var h=halten;halten=null;if(h&&!busy&&!drag)greifen(h);},200);
-      return;
-    }
-    e.preventDefault();greifen(e);
+    if(!e.isPrimary||(e.pointerType==="mouse"&&e.button!==0)||!pm.classList.contains("fertig"))return;
+    e.preventDefault();if(drag)loslassen(null,true);/* altes Loslassen kam nie an (ausserhalb des Fensters): neu greifen */
+    stopAlles();greifen(e);
   });
-  function halteEnde(){if(halten){clearTimeout(halten.t);halten=null;}}
-  fry.addEventListener("pointermove",function(e){if(halten&&e.pointerId===halten.pointerId){halten.clientX=e.clientX;halten.clientY=e.clientY;if(Math.abs(e.clientX-halten.x0)>8||Math.abs(e.clientY-halten.y0)>8)halteEnde();}});
-  /* 22.12 kurz getippt: in die naechste Sauce tunken, wie mit der Taste */
-  fry.addEventListener("pointerup",function(e){var h=halten;halteEnde();if(h&&h.tipp&&e.pointerId===h.pointerId&&!busy&&!drag){eintunken(FOLGE[home],true);dip.classList.add("weg");}});fry.addEventListener("pointercancel",halteEnde);
-  fry.addEventListener("touchmove",function(e){if(drag||halten)e.preventDefault();},{passive:false});
   function greifen(e){
     messen();try{fry.setPointerCapture(e.pointerId);}catch(x){}
-    var r=feld.getBoundingClientRect();
-    drag={id:e.pointerId,ox:(e.clientX-r.left)/k-st.x,oy:(e.clientY-r.top)/k-st.y,r:r};drag.ox0=drag.ox;drag.oy0=drag.oy;
-    drin=home;raus=null;
-    vx=0;lx=e.clientX;lt=performance.now();tilt=st.rot;px=e.clientX;py=e.clientY;
-    var lastT=performance.now();(function loop(t){if(!drag)return;var dt=Math.min(32,Math.max(1,t-lastT));lastT=t;
-      var r2=feld.getBoundingClientRect();
-      var tx=weich((px-r2.left)/k-drag.ox,8,252),ty=weich((py-r2.top)/k-drag.oy,64,236);
-      drag.tx=(px-r2.left)/k-drag.ox0;drag.ty=(py-r2.top)/k-drag.oy0;var c=zwang(tx,ty,drag.tx),a=ruhig?1:1-Math.exp(-dt/26);
-      if(!c.heben&&(c.x!==tx||c.y!==ty)){drag.ox=Math.max(-30,Math.min(30,drag.ox+(tx-c.x)));drag.oy=Math.max(-108,Math.min(10,drag.oy+(ty-c.y)));}
-      else{var rb=1-Math.exp(-dt/240);drag.ox+=(drag.ox0-drag.ox)*rb;drag.oy+=(drag.oy0-drag.oy)*rb;}st.x+=(c.x-st.x)*a;st.y+=(c.y-st.y)*a;
-      vx*=Math.exp(-dt/120);
-      zielR=ruhig?0:(drin?POT[drin].lean*.5:Math.max(-14,Math.min(14,vx*12)));tilt+=(zielR-tilt)*(1-Math.exp(-dt/90));st.rot=tilt;
-      /* Farbe und Welle erst, wenn die sichtbare Spitze die Sauce beruehrt */
-      if(drin){var tf=st.y-VX-POT[drin].sy;if(tf>0&&getaucht!==drin){getaucht=drin;welle(POT[drin]);}else if(tf<=0&&getaucht===drin)getaucht=null;benetzen(POT[drin],tf);}else getaucht=null;
-      zeichnen();
-      requestAnimationFrame(loop);})(performance.now());
+    var p=feldPt(e.clientX,e.clientY),a=-st.rot*Math.PI/180,dx=(p.x-st.x)/st.sc,dy=(p.y-st.y)/st.sc,now=performance.now();
+    drin=unter();if(drin&&st.y<=POT[drin].sy)drin=null;
+    drag={id:e.pointerId,gx:dx*Math.cos(a)-dy*Math.sin(a),gy:dx*Math.sin(a)+dy*Math.cos(a),cx:e.clientX,cy:e.clientY,x0:e.clientX,y0:e.clientY,t0:now,lt:now,
+      weg:0,vx:0,vy:0,kx:0,ky:0,schweb:null,schwebT:0,py:null,zuvor:drin};
     fry.classList.add("zieht");document.documentElement.classList.add("fry-zieht");fry.style.willChange="transform";
-    cancelAnimationFrame(raf);
-    var t0=null,sc0=st.sc;function lift(t){if(!t0)t0=t;var q=Math.min(1,(t-t0)/140);st.sc=sc0+(1.05-sc0)*eOut(q);zeichnen();if(q<1&&drag)requestAnimationFrame(lift);}requestAnimationFrame(lift);
-    dip.classList.add("weg");
+    var dip=document.querySelector(".dip-tipp");if(dip)dip.classList.add("weg");
+    drag.ls=now;(function loop(){if(!drag)return;takt();raf=requestAnimationFrame(loop);})();
+  }
+  function takt(){var d=drag,t=performance.now(),dt=Math.min(40,Math.max(0,t-d.ls));d.ls=t;schritt(dt);zeichnen();}
+  function schritt(dt){
+    var d=drag,p=feldPt(d.cx,d.cy),P,n,i;
+    d.vx*=Math.exp(-dt/110);d.vy*=Math.exp(-dt/110);
+    var zr=ruhig?0:(drin?POT[drin].lean*.5:Math.max(-12,Math.min(12,d.vx*7)));
+    st.rot+=(zr-st.rot)*(1-Math.exp(-dt/80));st.sc+=((ruhig?1:1.05)-st.sc)*(1-Math.exp(-dt/50));
+    var a=st.rot*Math.PI/180,c=Math.cos(a),s=Math.sin(a);
+    var tx=p.x-st.sc*(d.gx*c-d.gy*s),ty=p.y-st.sc*(d.gx*s+d.gy*c);
+    if(drin){P=POT[drin];
+      var raus=ty<P.sy-1||Math.abs(tx-P.cx)>P.w+16;
+      if(raus){d.kx=st.x-tx;d.ky=st.y-ty;if(st.y>P.sy-1)tropf(P);drin=null;d.schweb=null;}
+      else{st.x=Math.max(P.cx-P.w,Math.min(P.cx+P.w,tx));st.y=Math.min(ty,P.sy+P.tief);benetzen(P,st.y-P.sy);}
+    }
+    if(!drin){
+      var schweb=null;
+      for(i=0;i<NAMEN.length;i++){n=NAMEN[i];P=POT[n];var inX=Math.abs(tx-P.cx)<=P.w;
+        if(inX&&ty<=P.sy&&ty>P.sy-45)schweb=n;
+        /* nur von oben hinein: senkrecht genug, oder kurz darueber verweilt (120 ms); seitlich vorbei zaehlt nie */
+        if(inX&&d.py!==null&&d.py<=P.sy&&ty>P.sy&&(d.vy>Math.abs(d.vx)*.9||(d.schweb===n&&d.schwebT>=120))){drin=n;welle(P);d.kx=d.ky=0;
+          st.x=Math.max(P.cx-P.w,Math.min(P.cx+P.w,tx));st.y=Math.min(ty,P.sy+P.tief);benetzen(P,st.y-P.sy);break;}}
+      /* verweilen = fast still darueber */
+      if(schweb&&schweb===d.schweb&&Math.abs(d.vx)<.06)d.schwebT+=dt;else if(schweb!==d.schweb||Math.abs(d.vx)>=.06){d.schweb=schweb;d.schwebT=0;}
+      if(!drin){var q=Math.exp(-dt/45);d.kx*=q;d.ky*=q;if(Math.abs(d.kx)<.05)d.kx=0;if(Math.abs(d.ky)<.05)d.ky=0;st.x=tx+d.kx;st.y=ty+d.ky;}
+    }
+    d.py=ty;
   }
   fry.addEventListener("pointermove",function(e){
-    if(!drag||e.pointerId!==drag.id)return;
-    if(e.pointerType==="mouse"&&e.buttons===0){loslassen(e,false);return;}/* 22.12 Taste ausserhalb losgelassen */
-    var now=performance.now(),dt=Math.min(32,Math.max(1,now-lt));vx=vx*.8+((e.clientX-lx)/dt)*.2;lx=e.clientX;lt=now;px=e.clientX;py=e.clientY;
+    var d=drag;if(!d||e.pointerId!==d.id)return;
+    if(e.pointerType==="mouse"&&e.buttons===0){loslassen(e,false);return;}/* Taste ausserhalb losgelassen */
+    var now=performance.now(),dt=Math.min(40,Math.max(4,now-d.lt));
+    d.vx=d.vx*.6+((e.clientX-d.cx)/k/dt)*.4;d.vy=d.vy*.6+((e.clientY-d.cy)/k/dt)*.4;
+    d.weg+=Math.abs(e.clientX-d.cx)+Math.abs(e.clientY-d.cy);d.cx=e.clientX;d.cy=e.clientY;d.lt=now;takt();/* sofort, ohne auf das naechste Bild zu warten */
   });
   function loslassen(e,abbruch){
-    if(!drag||(e&&e.pointerId!==drag.id))return;
-    try{fry.releasePointerCapture(drag.id);}catch(x){}
-    if(abbruch===undefined)abbruch=false;
-    var zx=drag.tx,zy=drag.ty;
-    drag=null;fry.classList.remove("zieht");document.documentElement.classList.remove("fry-zieht");
-    var schon=drin;drin=null;
-    /* seitlich zu einer anderen Sauce gezogen: hinueber heben und dort tunken (nie durch die Schale) */
-    var andere=null;if(!abbruch&&zx!==undefined){var bd=1e9;Object.keys(POT).forEach(function(n){var P=POT[n],dx=Math.abs(zx-(P.cx+VX));if(dx<P.rimRx&&zy>P.rimY-40&&zy<P.rimY+90&&dx<bd){bd=dx;andere=n;}});if(andere===schon)andere=null;}
-    if(andere){eintunken(andere);}
-    else if(!abbruch&&schon&&getaucht===schon&&st.y>POT[schon].sy-2){abschliessen(schon);}/* 28.11 nur wenn die Spitze die Sauce schon berührt hat, sonst richtig eintunken */
-    else{var t=abbruch?null:treffer();
-      if(t)eintunken(t);else{busy=true;reise(heimPos(home),function(){busy=false;fry.style.willChange="";},true);}}
+    var d=drag;if(!d||(e&&e.pointerId!==undefined&&e.pointerId!==d.id))return;
+    drag=null;cancelAnimationFrame(raf);try{fry.releasePointerCapture(d.id);}catch(x){}
+    fry.classList.remove("zieht");document.documentElement.classList.remove("fry-zieht");
+    var war=drin;drin=null;
+    var tipp=!abbruch&&d.weg<8&&performance.now()-d.t0<350;
+    if(tipp){eintunken(FOLGE[home]);return;}/* kurz getippt oder geklickt: in die naechste Sauce */
+    if(!abbruch&&war&&st.y>POT[war].sy){abschliessen(war);return;}
+    var t=null;if(!abbruch)NAMEN.forEach(function(n){var P=POT[n];if(!t&&Math.abs(st.x-P.cx)<=P.rx&&st.y>P.sy-70&&st.y<=P.sy+2)t=n;});
+    if(t)eintunken(t);else{busy=true;reise(heimPos(home),function(){busy=false;fry.style.willChange="";zeichnen();},true);}
     zeichnen();
   }
   fry.addEventListener("pointerup",function(e){loslassen(e,false);});
   fry.addEventListener("pointercancel",function(e){loslassen(e,true);});
-  fry.addEventListener("lostpointercapture",function(e){if(drag)loslassen(e,true);});
+  fry.addEventListener("lostpointercapture",function(e){if(drag)loslassen(e,false);});
+  fry.addEventListener("touchstart",function(e){if(pm.classList.contains("fertig"))e.preventDefault();},{passive:false});
+  fry.addEventListener("mousedown",function(e){e.preventDefault();});
   fry.addEventListener("contextmenu",function(e){e.preventDefault();});
-  fry.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&!busy&&!drag){e.preventDefault();eintunken(FOLGE[home],true);}});
-  var dip=document.querySelector(".dip-tipp");
+  fry.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&!drag){e.preventDefault();stopAlles();eintunken(FOLGE[home]);}});
   window.addEventListener("blur",function(){if(drag)loslassen(null,false);});
   window.addEventListener("resize",function(){if(drag)loslassen(null,true);messen();zeichnen();});
   var h=heimPos(home);st.x=h.x;st.y=h.y;st.rot=h.rot;messen();zeichnen();
   /* einmaliger Hinweis: die Pommes hebt sich kurz */
-  if(!ruhig&&"IntersectionObserver" in window){var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){io2.disconnect();setTimeout(function(){if(drag||busy)return;var y0=st.y;tween({y:y0-6},300,eOut,function(){tween({y:y0},300,eInOut);});},2600);}},{threshold:.6});io2.observe(feld);}
+  if(!ruhig&&"IntersectionObserver" in window){var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){io2.disconnect();spaeter(function(){if(drag||busy)return;var y0=st.y;tween({y:y0-6},300,eOut,function(){tween({y:y0},300,eInOut);});},2600);}},{threshold:.6});io2.observe(feld);}
 })();
 
 /* Telefon-Leiste: nur wenn der Anruf-Knopf oben und unten nicht sichtbar ist */
@@ -1736,6 +1705,26 @@ korbZeigen();
 <style id="jr-back-css">#jr-back{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:inline-flex;align-items:center;gap:7px;padding:9px 15px 9px 12px;border-radius:999px;background:rgba(22,22,24,.86);color:#fff!important;font:600 14px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.01em;text-decoration:none!important;box-shadow:0 6px 18px -6px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.14) inset;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background-color .2s ease,transform .2s ease}#jr-back:hover,#jr-back:focus-visible{background:#000;transform:translateY(-1px)}#jr-back:focus-visible{outline:2px solid #fff;outline-offset:2px}#jr-back span[aria-hidden]{font-size:16px;line-height:1}@media (max-width:600px){#jr-back{left:12px;bottom:calc(82px + env(safe-area-inset-bottom,0px));padding:8px 13px 8px 10px;font-size:13px}}@media print{#jr-back{display:none}}</style><script>(function(){var b=document.querySelector("#jr-back [data-jrb]");if(!b)return;var T={de:"Zurück zu Julia & Robin Mirku",en:"Back to Julia & Robin Mirku",fr:"Retour à Julia & Robin Mirku"};function s(){var l=(document.documentElement.lang||"de").slice(0,2).toLowerCase();b.textContent=T[l]||T.de;var a=b.parentNode;a.lang=T[l]?l:"de";a.href="https://webstudio-mirku.ch/"+(l==="en"||l==="fr"?"?lang="+l:"")+"#muster";}s();new MutationObserver(s).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});})();</script><style id="jr-weg-css">/* 16.12 Julia: nichts schwebt ueber dem Text */
 /* 21.12: Knopf steht im Footer, die Seite endet mit dem Footer */
 html body #jr-back#jr-back{position:static!important;display:flex!important;width:max-content;max-width:calc(100% - 24px);border:0!important;text-transform:none;margin:14px auto 0!important}
+</style>
+<style id="maus-zone-22-12">
+/* Beim Zeigen bewegt sich die Serviette, die Zone fuer die Maus bleibt liegen */
+@media(hover:hover){
+.servietten-rahmen.live .serviette:hover::after{content:"";position:absolute;inset:-4px -9px -16px -9px;z-index:-1;margin:0;padding:0;border:0;background:none;box-shadow:none;pointer-events:auto}
+}
+</style>
+<style id="fuss-schmal-22-12">
+/* Julia 22.12.: Fusszeile schmaler, moeglichst in einer Zeile */
+footer.fuss{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 22px;font-size:13px;line-height:1.5;text-align:center;padding-top:14px!important;padding-left:max(24px,calc((100% - 1390px)/2))!important;padding-right:max(24px,calc((100% - 1390px)/2))!important}
+footer.fuss .wrap{display:contents!important}
+footer.fuss p,footer.fuss span,footer.fuss div{text-wrap:balance}
+footer.fuss .jr-fuss{display:block;width:auto!important;flex:0 1 auto!important;padding:0!important;margin:0!important;text-align:inherit;font-size:13px;line-height:1.5;border:0!important}
+footer.fuss .jr-fuss a{padding:7px 0!important}
+html body footer.fuss #jr-back#jr-back{margin:0!important;flex:none}
+@media(min-width:1001px){footer.fuss{justify-content:space-between;text-align:left;padding-bottom:14px!important}footer.fuss .jr-fuss a{padding:3px 0!important}}
+@media(max-width:1000px){}
+@media(max-width:600px){footer.fuss .wrap>*,footer.fuss .jr-fuss{flex-basis:100%!important}}
+footer.fuss small{display:inline;margin:0 0 0 16px}
+@media(max-width:1000px){footer.fuss small{display:block;margin:2px 0 0}}
 </style>
 </body>
 </html>

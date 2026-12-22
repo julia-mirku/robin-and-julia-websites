@@ -631,9 +631,9 @@ html :focus:not(:focus-visible){outline:none}
     <div class="fcol">Färbergasse 7 · 9999 Lindwil</div>
     <div class="fcol"><a href="tel:+41550000000">055 000 00 00</a></div>
     <div class="draft" data-i18n="draft">Musterentwurf – Namen und Angaben fiktiv. Alle Fotos sind Symbolbilder.</div>
-    <div class="draft jr-fuss" data-i18n="jrfuss">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></div>
-  </div></div>
-<a id="jr-back" href="https://webstudio-mirku.ch/#muster" lang="de"><span aria-hidden="true">←</span><b style="font-weight:600" data-jrb>Zurück zu Julia &amp; Robin Mirku</b></a></footer>
+    <div class="draft jr-fuss" data-i18n="jrfuss">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></div>
+  <a id="jr-back" href="https://webstudio-mirku.ch/#muster" lang="de"><span aria-hidden="true">←</span><b style="font-weight:600" data-jrb>Zurück zu Julia &amp; Robin Mirku</b></a></div></div>
+</footer>
 
 <script>
 (function(){
@@ -655,7 +655,7 @@ html :focus:not(:focus-visible){outline:none}
       src:"So oft nennen Gäste diese Stichworte in ihren Bewertungen.",
       e5:"So finden Sie uns",h2d:"Ihr Weg zu uns",
       copy:"Adresse kopieren",copied:"Adresse kopiert ✓",todayIs:"Heute ",karteAria:"Gezeichnete Karte von Lindwil",
-      bye:"Bis zum nächsten Mal im Narhof",draft:"Musterentwurf – Namen und Angaben fiktiv. Alle Fotos sind Symbolbilder.",jrfuss:"Website von <a href=\"https://webstudio-mirku.ch/\" target=\"_blank\" rel=\"noopener\">Julia &amp; Robin Mirku</a> · <a href=\"https://webstudio-mirku.ch/\" target=\"_blank\" rel=\"noopener\">Besuchen Sie unsere Website</a>",
+      bye:"Bis zum nächsten Mal im Narhof",draft:"Musterentwurf – Namen und Angaben fiktiv. Alle Fotos sind Symbolbilder.",jrfuss:"Website von <a href=\"https://webstudio-mirku.ch/\" target=\"_blank\" rel=\"noopener\">Julia &amp; Robin Mirku</a> · <a href=\"https://webstudio-mirku.ch/\" target=\"_blank\" rel=\"noopener\">Besuchen Sie unsere Website</a>",
       days:["Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag"],daysS:["Mo","Di","Mi","Do","Fr","Sa","So"],
       today:"heute",open:"Offen",closed:"Geschlossen",until:" · bis ",again:" · wieder ab ",tom:" · morgen ab ",opens:" · ab ",
       openUntil:"Jetzt offen · bis ",closedAgain:"Geschlossen · wieder ab ",closedTom:"Geschlossen · morgen ab ",opensAt:"Öffnet heute um ",
@@ -677,7 +677,7 @@ html :focus:not(:focus-visible){outline:none}
       src:"How often guests mention these words in their reviews.",
       e5:"How to find us",h2d:"Your way to us",
       copy:"Copy address",copied:"Address copied ✓",todayIs:"Today ",karteAria:"Hand-drawn map of Lindwil",
-      bye:"See you next time at Narhof",draft:"Sample design – names and details are fictitious. All photos are illustrative.",jrfuss:"Website by <a href=\"https://webstudio-mirku.ch/\" target=\"_blank\" rel=\"noopener\">Julia &amp; Robin Mirku</a> · <a href=\"https://webstudio-mirku.ch/\" target=\"_blank\" rel=\"noopener\">Visit our website</a>",
+      bye:"See you next time at Narhof",draft:"Sample design – names and details are fictitious. All photos are illustrative.",jrfuss:"Website by <a href=\"https://webstudio-mirku.ch/\" target=\"_blank\" rel=\"noopener\">Julia &amp; Robin Mirku</a> · <a href=\"https://webstudio-mirku.ch/\" target=\"_blank\" rel=\"noopener\">Visit our website</a>",
       days:["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],daysS:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
       today:"today",open:"Open",closed:"Closed",until:" · until ",again:" · back at ",tom:" · tomorrow from ",opens:" · from ",
       openUntil:"Open now · until ",closedAgain:"Closed · back at ",closedTom:"Closed · opens tomorrow at ",opensAt:"Opens today at ",
@@ -888,6 +888,12 @@ html body #jr-back#jr-back{position:static!important;display:flex!important;widt
 .settled .sbtn:hover::after{content:"";display:block;position:absolute;inset:0 -4px -5px 0;width:auto;height:auto;z-index:-1;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;opacity:1;transform:none;animation:none;pointer-events:auto}
 .settled .score .big:hover::after{content:"";display:block;position:absolute;inset:0 0 -3px 0;width:auto;height:auto;z-index:-1;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;opacity:1;transform:none;animation:none;pointer-events:auto}
 }
+</style>
+<style id="fuss-schmal-22-12">
+/* Julia 22.12.: Fusszeile schmaler, moeglichst in einer Zeile */
+footer .fine{padding:12px 0 calc(14px + env(safe-area-inset-bottom))!important}footer .fine .wrap{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 20px}footer .fine .draft{margin:0!important;padding:0!important;border:0!important;text-wrap:balance}footer .fine .jr-fuss a{padding:6px 0}html body footer #jr-back#jr-back b{color:#fff!important}html body footer #jr-back#jr-back{margin:0!important}
+@media(min-width:1001px){footer .fine .wrap{justify-content:space-between}footer .fine .wrap::before{content:"";order:1;flex:0 0 100%;height:0}footer .fine .draft,footer #jr-back{order:2}}
+@media(max-width:600px){footer .fine .draft{flex-basis:100%}footer .fine .fcol{flex:none}}
 </style>
 </body>
 </html>

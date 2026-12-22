@@ -3584,7 +3584,7 @@ a:focus-visible,button:focus-visible,[role=button]:focus-visible,[tabindex]:focu
   <div class="wrap">
     <span class="plate plate-lg"><img src="kd_logo.png" alt="Café Kardelen" width="124" height="86" loading="lazy" referrerpolicy="no-referrer"></span>
     <p class="fikt">Musterentwurf – Namen und Angaben fiktiv. Alle Fotos sind Symbolbilder.</p>
-    <p class="fikt jr-fuss">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></p>
+    <p class="fikt jr-fuss">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></p>
     <nav aria-label="Rechtliches">
       <a href="#impressum" data-recht="imp">Impressum</a>
       <a href="#datenschutz" data-recht="dat">Datenschutz</a>
@@ -3893,5 +3893,30 @@ addEventListener("scroll",f,{passive:true});addEventListener("resize",f);addEven
 <style id="recht-22-12">#rechtDlg{margin:auto;width:min(92vw,520px);max-height:86vh;overflow:auto;box-sizing:border-box;padding:28px 24px 24px;border:0;border-radius:14px;background:#FFFDF8;color:#2A1C14;font-size:16px;line-height:1.55;text-align:left}#rechtDlg::backdrop{background:rgba(0,0,0,.6)}#rechtDlg h2{margin:0 0 12px;font-size:24px;line-height:1.2;color:inherit}#rechtDlg p{margin:0 0 12px;color:inherit;font-size:16px;max-width:none}#rechtDlg button{min-height:44px;padding:0 22px;border:0;border-radius:999px;background:#2A1C14;color:#FFFDF8;font-family:inherit;font-size:16px;font-weight:600;line-height:1;cursor:pointer}</style>
 <dialog id="rechtDlg" aria-live="off"><div></div><button type="button"></button></dialog>
 <script id="recht-js-22-12">(function(){var T={"de": {"imp": "<h2>Impressum<\/h2><p>Café Kardelen<br>Musterstrasse 12, 9100 Herisau<br>Telefon 071 000 00 00<\/p><p>Diese Musterseite ist ein Entwurf von Webstudio Mirku. Namen und Angaben sind fiktiv.<\/p>", "dat": "<h2>Datenschutz<\/h2><p>Diese Musterseite ist ein Entwurf von Webstudio Mirku. Beim Aufruf speichert der Hoster technisch die IP-Adresse. Besuche, Klicks, Scrolltiefe und Verweildauer zählen wir mit Umami, ohne Cookies.<\/p><p>Links zu Google Maps öffnen deren Seiten. Dort gelten deren Datenschutzhinweise.<\/p>", "zu": "Schliessen"}, "en": {"imp": "<h2>Legal notice<\/h2><p>Café Kardelen<br>Musterstrasse 12, 9100 Herisau<br>Phone 071 000 00 00<\/p><p>This sample page is a design by Webstudio Mirku. Names and details are fictitious.<\/p>", "dat": "<h2>Privacy<\/h2><p>This sample page is a design by Webstudio Mirku. When you open it, the host records your IP address for technical reasons. We count visits, clicks, scroll depth and time on page with Umami, without cookies.<\/p><p>Links to Google Maps open their pages, where their own privacy notices apply.<\/p>", "zu": "Close"}},d=document.getElementById("rechtDlg");document.querySelectorAll("[data-recht]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();var t=T[/^en/.test(document.documentElement.lang)?"en":"de"],k=a.getAttribute("data-recht");d.style.fontFamily=getComputedStyle(a).fontFamily;d.firstChild.innerHTML=t[k];d.lastChild.textContent=t.zu;d.setAttribute("aria-label",d.querySelector("h2").textContent);d.showModal()})});d.addEventListener("click",function(e){var r=d.getBoundingClientRect(),i=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;if(e.target===d.lastChild||(e.target===d&&!i))d.close()})})();</script>
+<style id="maus-zone-buch-22-12">
+/* Beim Zeigen bewegt sich der Buchdeckel innen, die Zone fuer die Maus bleibt liegen */
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+.bk .bk-front{transition:transform .45s cubic-bezier(.3,.7,.2,1);transform-origin:0 50%}
+.bk[data-state="closed"] .bk-cover:hover{transform:translateZ(2px) rotateY(0deg)}
+.bk[data-state="closed"] .bk-cover:hover .bk-front{transform:rotateY(-10deg)}
+}
+</style>
+<style id="fuss-schmal-22-12">
+/* Julia 22.12.: Fusszeile schmaler, moeglichst in einer Zeile */
+footer.foot{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 22px;font-size:13px;line-height:1.5;text-align:center;padding-top:0!important;padding-left:max(24px,calc((100% - 1390px)/2))!important;padding-right:max(24px,calc((100% - 1390px)/2))!important}
+footer.foot .wrap{display:contents!important}
+footer.foot p,footer.foot span,footer.foot div{text-wrap:balance}
+footer.foot .jr-fuss{display:block;width:auto!important;flex:0 1 auto!important;padding:0!important;margin:0!important;text-align:inherit;font-size:13px;line-height:1.5;border:0!important}
+footer.foot .jr-fuss a{padding:7px 0!important}
+html body footer.foot #jr-back#jr-back{margin:0!important;flex:none}
+@media(min-width:1001px){footer.foot{justify-content:space-between;text-align:left;padding-bottom:14px!important}footer.foot .jr-fuss a{padding:3px 0!important}}
+@media(max-width:1000px){}
+@media(max-width:600px){footer.foot .wrap>*,footer.foot .jr-fuss{flex-basis:100%!important}}
+footer.foot{row-gap:4px}footer.foot .parquet{flex:0 0 100vw;margin:0 calc(50% - 50vw) 8px}
+@media(max-width:600px){footer.foot .wrap>.plate-lg{flex-basis:auto!important}}
+html body footer.foot .plate-lg{flex:none;width:64px!important;height:64px!important;margin:0}footer.foot p{margin:0}footer.foot nav{margin:0}footer.foot nav a{font-size:15px!important}
+footer.foot .jr-fuss a{min-height:0;padding:7px 0!important}
+@media(min-width:1001px){footer.foot{padding-left:290px!important;padding-right:24px!important;padding-bottom:12px!important}footer.foot .parquet{flex-basis:100vw;margin:0 -24px 8px -290px}footer.foot nav a{min-height:32px}}
+</style>
 </body>
 </html>
