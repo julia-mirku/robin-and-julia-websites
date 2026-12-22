@@ -19,7 +19,7 @@
 <link rel="preload" as="image" href="img/wandbild_hoch_1000.webp" imagesrcset="img/wandbild_hoch_1000.webp 1000w, img/wandbild_hoch_1500.webp 1500w" imagesizes="100vw" media="(max-width: 899px)">
 <link rel="preload" as="image" href="img/wandbild_2160.webp" imagesrcset="img/wandbild_1440.webp 1440w, img/wandbild_2160.webp 2160w, img/wandbild_3240.webp 3240w" imagesizes="100vw" media="(min-width: 900px)">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Restaurant","name":"Bodan Restaurant • Lounge","servesCuisine":["Sushi","Pizza","Pasta","Burger","Steak"],"telephone":"+41712223434","priceRange":"CHF 10–40","acceptsReservations":"True",
+{"@context":"https://schema.org","@type":"Restaurant","name":"Bodan Restaurant • Lounge","servesCuisine":["Sushi","Pizza","Pasta","Burger","Steak"],"telephone":"+41712223434","priceRange":"CHF 8–40","acceptsReservations":"True",
 "address":{"@type":"PostalAddress","streetAddress":"Bahnhofstrasse 1","postalCode":"8590","addressLocality":"Romanshorn","addressCountry":"CH"},
 "geo":{"@type":"GeoCoordinates","latitude":47.565913,"longitude":9.37891},
 "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"08:00","closes":"23:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"08:00","closes":"01:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"10:00","closes":"01:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"10:00","closes":"23:00"}]}
@@ -877,11 +877,11 @@ karten.innerHTML=POST.map(function(p){
 }).join('');
 POST.forEach(function(_,i){var b=D.createElement('button');b.type='button';b.setAttribute('aria-label','Karte '+(i+1));b.dataset.i=i;punkte.appendChild(b)});
 function schritt(){var c=karten.querySelector('.pk');var g=parseFloat(getComputedStyle(karten).columnGap)||16;return c?c.getBoundingClientRect().width+g:300}
-var gleitet=false;
+var gleitet=false,lauf=0,wohin=null;
 function gleite(ziel){
   var start=karten.scrollLeft,max=karten.scrollWidth-karten.clientWidth;ziel=Math.max(0,Math.min(max,ziel));
-  if(Math.abs(ziel-start)<2)return;gleitet=true;karten.style.scrollSnapType='none';var t0=performance.now();
-  function f(ts){var t=Math.min(1,(ts-t0)/(reduce?1:520)),e=1-Math.pow(1-t,3);karten.scrollLeft=start+(ziel-start)*e;if(t<1)requestAnimationFrame(f);else{karten.style.scrollSnapType='';gleitet=false;lage()}}
+  if(Math.abs(ziel-start)<2)return;wohin=ziel;var nr=++lauf;gleitet=true;karten.style.scrollSnapType='none';var t0=performance.now();
+  function f(ts){if(nr!==lauf)return;var t=Math.min(1,Math.max(0,ts-t0)/(reduce?1:520)),e=1-Math.pow(1-t,3);karten.scrollLeft=start+(ziel-start)*e;if(t<1)requestAnimationFrame(f);else{karten.style.scrollSnapType='';gleitet=false;wohin=null;lage()}}
   requestAnimationFrame(f);
 }
 function lage(){
@@ -889,8 +889,8 @@ function lage(){
   pfZ.disabled=karten.scrollLeft<4;pfV.disabled=karten.scrollLeft>max-4;
   [].forEach.call(punkte.children,function(b,k){b.setAttribute('aria-current',k===i?'true':'false')});
 }
-pfZ.addEventListener('click',function(){gleite(Math.round(karten.scrollLeft/schritt()-1)*schritt())});
-pfV.addEventListener('click',function(){gleite(Math.round(karten.scrollLeft/schritt()+1)*schritt())});
+pfZ.addEventListener('click',function(){gleite(Math.round((wohin===null?karten.scrollLeft:wohin)/schritt()-1)*schritt())});
+pfV.addEventListener('click',function(){gleite(Math.round((wohin===null?karten.scrollLeft:wohin)/schritt()+1)*schritt())});
 punkte.addEventListener('click',function(e){var b=e.target.closest('button');if(b)gleite(+b.dataset.i*schritt())});
 karten.addEventListener('wheel',function(e){if(e.cancelable&&e.deltaX!==0&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();var k=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;window.scrollBy(0,e.deltaY*k)}},{passive:false});
 var lr=0;karten.addEventListener('scroll',function(){if(!lr)lr=requestAnimationFrame(function(){lr=0;lage()})},{passive:true});
@@ -907,6 +907,9 @@ function datum(d){var x=new Date(jetzt);x.setDate(x.getDate()+(d-heute+7)%7);var
 function zeigTag(d){[].forEach.call(tage.children,function(b){b.setAttribute('aria-pressed',+b.dataset.d===d?'true':'false')});var f=datum(d),z=ZEIT[d];$('zTag').textContent=(d===heute?'Heute, ':'')+TL[d]+(FEIER[f]?', '+f:'');$('zH').textContent=FEIER[f]?'Zeiten auf Anfrage':hh(z[0])+' – '+hh(z[1]);$('zH').classList.toggle('frei',!!FEIER[f])}
 tage.addEventListener('click',function(e){var b=e.target.closest('button');if(b)zeigTag(+b.dataset.d)});
 zeigTag(heute);
+function tagNeu(){var n=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Zurich'}));if(n.toDateString()===jetzt.toDateString())return;
+  var b=tage.querySelector('[aria-pressed="true"]'),g=b?+b.dataset.d:heute,alt=heute;jetzt=n;heute=n.getDay();zeigTag(g===alt?heute:g)}
+setInterval(tagNeu,30000);D.addEventListener('visibilitychange',tagNeu);W.addEventListener('pageshow',tagNeu);
 
 /* ================= Lightbox ================= */
 var lb=$('lb'),lbImg=$('lbImg');
