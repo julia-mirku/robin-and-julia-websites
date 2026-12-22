@@ -1142,15 +1142,15 @@ function jetztZH(){
   return {t:wd,m:parseInt(p.hour,10)*60+parseInt(p.minute,10)};
 }
 function min(s){var a=s.split(":");return a[0]*60+ +a[1];}
-/* 22.12 24.12. und 31.12.: keine festen Zeiten, also «Zeiten auf Anfrage» */
-var SOND={1224:"Heiligabend",1231:"Silvester"};
+/* 22.12 25.12., 26.12., 1.1. und 2.1.: keine Zeiten der Firma, also «Zeiten auf Anfrage»; 24.12. und 31.12. gewohnte Zeiten (Julia 19.12.) */
+var SOND={1225:1,1226:1,101:1,102:1};
 function sonder(plus){var p={};new Intl.DateTimeFormat("de-CH",{timeZone:"Europe/Zurich",day:"numeric",month:"numeric"}).formatToParts(new Date(Date.now()+plus*864e5)).forEach(function(x){p[x.type]=x.value;});return SOND[(+p.month)*100+(+p.day)]||null;}
 function sonderTag(i){return sonder((i-jetztZH().t+7)%7);}
 var ul=document.getElementById("zeiten"),j=jetztZH();
 var tagWahl=document.getElementById("tagWahl");
 function waehle(i){
   [].forEach.call(ul.children,function(li,k){var an=k===i;li.classList.toggle("gewaehlt",an);li.setAttribute("aria-pressed",an?"true":"false");});
-  var so=sonderTag(i);tagWahl.innerHTML='<span class="tw-tag">'+TAGE[i]+(so?' <em>'+(i===j.t?'heute, ':'')+so+'</em>':(i===j.t?' <em>heute</em>':''))+'</span><span class="tw-zeit">'+(so?'<span class="tw-z">Zeiten auf Anfrage</span>':ZEIT[i].map(function(z){return '<span class="tw-z">'+z[0]+" – "+z[1]+"</span>";}).join(""))+'</span>';
+  var so=sonderTag(i);tagWahl.innerHTML='<span class="tw-tag">'+TAGE[i]+(i===j.t?' <em>heute</em>':'')+'</span><span class="tw-zeit">'+(so?'<span class="tw-z">Zeiten auf Anfrage</span>':ZEIT[i].map(function(z){return '<span class="tw-z">'+z[0]+" – "+z[1]+"</span>";}).join(""))+'</span>';
 }
 tagWahl.addEventListener("pointerdown",function(e){if(e.pointerType==="mouse")return;var z=e.target.closest(".tw-z");
   [].forEach.call(document.querySelectorAll(".zeiten .zz span.an,.tw-z.an"),function(x){if(x!==z)x.classList.remove("an");});if(z)z.classList.add("an");});
@@ -1169,7 +1169,7 @@ function status(){
   var j=jetztZH(),el=document.getElementById("status"),txt,cls="";
   var heute=ZEIT[j.t],offen=null,naechst=null;
   heute.forEach(function(z){var a=min(z[0]),b=min(z[1]);if(j.m>=a&&j.m<b)offen=b;else if(j.m<a&&naechst===null)naechst=z[0];});
-  if(sonder(0)){txt="Heute Zeiten auf Anfrage";}
+  if(sonder(0)){txt="Zeiten auf Anfrage";}
   else if(offen!==null){
     var rest=offen-j.m,bis=heute.filter(function(z){return min(z[1])===offen;})[0][1];
     if(rest<=45){cls="bald";txt="Jetzt offen · schliesst in "+rest+" Min.";}
@@ -1563,14 +1563,14 @@ korbZeigen();
   var obs=new MutationObserver(function(){bewege(tal.dataset.zeit);if(tal.dataset.zeit!=="nacht"){glint.classList.remove("an");sterne.forEach(function(c){c.classList.remove("blitz");});}});obs.observe(tal,{attributes:true,attributeFilter:["data-zeit"]});
   function jetzt(){
     var j=jetztZH(),h=j.m/60,auf=false;
-    ZEIT[j.t].forEach(function(z){if(j.m>=min(z[0])&&j.m<min(z[1]))auf=true;});
+    if(!sonder(0))ZEIT[j.t].forEach(function(z){if(j.m>=min(z[0])&&j.m<min(z[1]))auf=true;});
     tal.dataset.zeit=himmel(h);tal.classList.toggle("offen",auf);
     var st=document.querySelector("#status span");
     txt.textContent="Lichtensteig, jetzt "+("0"+Math.floor(h)).slice(-2)+":"+("0"+j.m%60).slice(-2)+" · "+(st?st.textContent:"");
   }
   var VOR={morgen:["morgen",false,"Morgens: noch zu. Unter der Woche ab 11:30 offen, am Wochenende ab 12:00"],tag:["tag",true,"Mittags: offen von 11:30 bis 14:00, am Wochenende durchgehend"],abend:["abend",true,"Abends: offen ab 17:30"],nacht:["nacht",false,"Nachts: geschlossen"]};
   var modus="jetzt";
-  function zeigeModus(m){if(m==="jetzt")jetzt();else{var v=VOR[m];tal.dataset.zeit=v[0];tal.classList.toggle("offen",v[1]);txt.textContent=v[2];}}
+  function zeigeModus(m){if(m==="jetzt")jetzt();else{var v=VOR[m],a=sonder(0);tal.dataset.zeit=v[0];tal.classList.toggle("offen",v[1]&&!a);txt.textContent=a?v[2].split(":")[0]+": Zeiten auf Anfrage":v[2];}}
   var mausTal=window.matchMedia&&window.matchMedia("(hover: hover)"),vorTimer=null,vorschau=false;
   btns.forEach(function(b){
     b.addEventListener("click",function(){
