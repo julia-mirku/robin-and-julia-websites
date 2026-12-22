@@ -833,7 +833,7 @@ function zeig(i,pg){
   if(i!==aktiv||pg===undefined)seite=0;if(pg!==undefined)seite=pg;aktiv=i;var c=KARTE[i];
   [].forEach.call(brett.children,function(b){b.setAttribute('aria-selected',+b.dataset.i===i?'true':'false')});zimmer.setAttribute('aria-labelledby','rt'+i);
   var seiten=Math.ceil(c.it.length/PRO);
-  zimmer.innerHTML=(c.img?'<figure data-big="img/'+c.img+'.webp"><img src="img/'+c.img+'.webp" alt="'+c.alt+'" loading="lazy"><figcaption>Zimmer '+(i+1)+'</figcaption>'+(c.ki?'<span class="beispiel">Beispielbild – wartet auf Ihre Fotos</span>':'')+'</figure>':'<figure class="schild" aria-hidden="true"><div><i>'+(i+1)+'</i><b>'+esc(c.n)+'</b><em>Bodan</em></div></figure>')+
+  zimmer.innerHTML=(c.img?'<figure data-big="img/'+c.img+'.webp"><img src="img/'+c.img+'.webp" alt="'+c.alt+'" loading="lazy"><figcaption>Zimmer '+(i+1)+'</figcaption>'+(c.ki?'<span class="beispiel">Beispielbild</span>':'')+'</figure>':'<figure class="schild" aria-hidden="true"><div><i>'+(i+1)+'</i><b>'+esc(c.n)+'</b><em>Bodan</em></div></figure>')+
    '<div class="liste"><div class="kopfz"><span class="nr">Zimmer '+(i+1)+'</span><h3>'+esc(c.n)+'</h3><p class="note">'+c.note+'</p></div>'+
    (seiten>1?'<div class="seiten" role="group" aria-label="Seiten">'+Array.apply(null,{length:seiten}).map(function(_,n){return '<button type="button" data-pg="'+n+'" aria-pressed="'+(n===seite)+'">'+(n*PRO+1)+(Math.min(c.it.length,n*PRO+PRO)>n*PRO+1?'–'+Math.min(c.it.length,n*PRO+PRO):'')+'</button>'}).join('')+'<span>von '+c.it.length+'</span></div>':'')+
    (c.q?'<div class="tipp"><span>Gäste schreiben</span>«'+c.q[0]+'»<cite>'+c.q[1]+', Google</cite></div>':'')+
@@ -854,7 +854,7 @@ var PUNKTE=[
  [21,19,'Lampen aus Bernsteinglas','In Trauben über den Tischen, am Abend das wärmste Licht im Raum'],
  [62,13,'Die Holzdecke','Balken im Dreiecksmuster über der ganzen Lounge'],
  [12,50,'Altholz an der Wand','Alte Bretter, grau und braun, hinter den Sofas'],
- [50,55,'Der Bahnhof vor dem Fenster','Durch die Scheiben sieht man den Bahnhof Romanshorn'],
+ [50,55,'Blick aus dem Fenster','Durch die Scheiben sieht man den Bahnhof Romanshorn'],
  [86,74,'Chesterfield','Tiefe Sofas aus schwarzem Leder für den langen Abend']
 ];
 var rb=$('raumbild'),blase=$('blase');
