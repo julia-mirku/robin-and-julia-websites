@@ -13,6 +13,7 @@
 <meta property="og:url" content="https://webstudio-mirku.ch/as-autopark/">
 <meta property="og:image" content="https://webstudio-mirku.ch/as-autopark/img/og.jpg">
 <link rel="icon" href="img/icon.png">
+<link rel="preload" as="image" type="image/webp" imagesrcset="img/hero_tiguan_640.webp 640w, img/hero_tiguan_m.webp 1000w, img/hero_tiguan_1200.webp 1200w, img/hero_tiguan_h.webp 1500w, img/hero_tiguan.webp 2000w" imagesizes="(max-width:820px) 100vw, 60vw" fetchpriority="high">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "AutoDealer", "name": "AS Autopark GmbH", "telephone": "+41763374643", "address": {"@type": "PostalAddress", "streetAddress": "St. Gallerstrasse 188", "postalCode": "8404", "addressLocality": "Winterthur", "addressCountry": "CH"}, "openingHours": ["Mo-Fr 09:00-12:00", "Mo-Fr 13:30-18:00", "Sa 09:00-13:00"]}</script>
@@ -316,6 +317,12 @@ main{position:relative}
 /* keine ein, zwei Wörter allein in der letzten Zeile */
 .h-text p,.stu p,.stu blockquote,.schild blockquote{text-wrap:balance}
 </style>
+<style id="titelbild-vorschau">
+.erst .auto img,.erst .abl-r img{display:none}
+/* erst Leder (Julia 16.12.), dann oeffnet der Vorhang; ist das Foto noch nicht da, liegt es dort unscharf */
+.hero:not(.bild-da) .buehne{background:url(data:image/webp;base64,UklGRjYEAABXRUJQVlA4ICoEAAAQFwCdASpQADwAPh0KhEEhBpqdtgQAcSygFYZqGHySfW2yFF0sR+sjb5eaLnpd+AlGfsj/E+Dvji93Stzh/5H+VYxnjuFJRJN58RTKGHihfZn1rXAB8bfJEu+KT8SpzHAIumUKvpqJTTG1EmLffd4wWsOmeTgunxQBjSIgNb/soa6wn8kqs9T0k4AmDb86EATOMOZwmxGPRfMUFdTxGpoQ6ahfQya8KbVEdNEebyYFrOa1GlkJZ4uFfvQBNPtbU9AAAP7/5UOf2USYjPqFG9Dk9VbPTy4+A6wDm5O/MUEZmcus2HWp/M5Di4dJaEv/yK58mnGOsD/89XyVSui+idoa14zjmPp+I6Mhnu6joBCL1hQZ+JKZOBHsD3cYIsdKlTC0wnP8gcdELxkRBsW3pEjHUq+8I6tPIPRESDoqUgChG8m/La577dzXC5oNkC51dZ1qsA4P6d/xfNSRn7V5gu+lGZKanfid9zKFOoft7tDj1kU+mbUrddRJaTrg9sAFTZKTDxGT/ZNIt23NBMUk0hfwm+1d9Arlsso4njg9tDrLQwXaUJ00CanGFSD1mKNz2z+J8PYZmCTbm+ktgrOqsbu2xU4N6rg8cY+z+eqmyIoEkEEXvyJAYdbh2CjRCL5YcDqtdmes2Z/Ci4kxf0VKfr4zcqgaYnvma4u1Tqx0UV/bHuFow3WSoL1ilhnqQx7x+JWz/J9fAEy2T8n49EttGk45REZkrQndrg2sY/NScIN5LffYgmKEnhU+L9pq8ENVjus83IqmkeIt5SS5cEbWA2gzj6adaiYSxz0NfMvBs/N0ilQpDsJr9LdnHk130Cfvis/QKtWwCRgAaM1oaDdtytmqRtO4/o2018d2iFQj5+L/XARBtI63MLnt7h4ZCbiUK5EmnDnKjvpjn60dWmXBy+oKciGh8kQ6mA7tiykDQcLyikz0PvdyV1QOuoSmA6OvjVZidwSL9hatUnjlXMNExV6MwRkTHB1RoS1CZDAOssrXMCkJIjmtPOdTC0iHYyZcdFLQ2BVOuo5yK47hoauLerpI3+azbxfXRHEOIwMhcb+OqUWeNxP6ZBC9W2mHdZaqVC5dcaUVE+RDMqKsa3Zmzetk74rdBdhrpfD9u91M3W9NQPGdQlreH2rir2vjP+zf2/hydV9FodNKTlYMSp8VNS3A8M1RertPNk3bbkfXNb0tKoBtsI0B3Ixxj4ffk8jNwM89C7cnUTmFW7JMGjN9IjuGt1KfMSs2N3A+BJ5+VlL/eKb36D8SB7K2Y31OZw+QkfeNwm8lJcWL61dkcoXr7gwCi2WEv8xqoKxDAfATcxj322yz7PHSc0b3KLpqpGx8xb1VXtIjogKd9OiWzdm+pEgGu2kTUbE7BfAE5TNU6DwpiaiVn/1mFEM3BZDlY3eWDyyeppGLU7LZ8AAA) 50% 78%/cover no-repeat}
+@media(max-width:820px){.hero:not(.bild-da) .buehne{background-position:50% 50%}}
+</style>
 <style id="kontakt-kompakt-20-12">
 @media(min-width:1000px) and (max-width:1180px){.k3{grid-template-columns:repeat(3,minmax(0,1fr))}.navi{grid-column:auto}.n-i{gap:10px;padding:14px 16px 16px}.n-i b{white-space:nowrap;font-size:16px}.n-i .k{padding:0 14px}}
 @media(max-width:999px){.navi svg{max-height:210px}}
@@ -325,7 +332,7 @@ main{position:relative}
 </style>
 </head>
 <body>
-<script>document.documentElement.classList.add("js")</script>
+<script>document.documentElement.classList.add("js");(function(d,h){h.classList.add("erst");var E=["scroll","wheel","touchstart","pointerdown","keydown"];function frei(){h.classList.remove("erst");d.removeEventListener("load",bild,true);E.forEach(function(x){removeEventListener(x,frei)})}function bild(e){if(e.target.parentNode&&e.target.parentNode.id==="buehne")frei()}d.addEventListener("load",bild,true);E.forEach(function(x){addEventListener(x,frei,{passive:true})});setTimeout(frei,8000)})(document,document.documentElement)</script>
 <header class="kopf"><div class="w">
   <a class="logo" href="#top" aria-label="AS Autopark GmbH, zum Seitenanfang"><img src="img/logo_as.png" width="217" height="200" alt=""><span>AUTOPARK</span></a>
   <nav class="nav" id="nav" aria-label="Hauptnavigation"><a href="#occasionen">Occasionen</a><a href="#ablauf">Ablauf</a><a href="#eintausch">Eintausch</a><a href="#bewertungen">Bewertungen</a><a href="#kontakt">Kontakt</a></nav>
@@ -342,7 +349,7 @@ main{position:relative}
     <div class="fakten"><a href="#bewertungen"><b>4,9</b> <span class="st" aria-hidden="true">★★★★★</span> 76 Bewertungen</a><a class="stat" style="margin:0;font-weight:400" href="#kontakt"><i class="punktl"></i><span class="stx">Öffnungszeiten</span></a></div>
   </div>
   <div class="h-bild">
-    <div class="buehne" id="buehne"><img class="an" src="img/hero_tiguan.webp" srcset="img/hero_tiguan_m.webp 1000w, img/hero_tiguan_h.webp 1500w, img/hero_tiguan.webp 2000w" sizes="(max-width:820px) 100vw, 60vw" style="--y:78%" width="2000" height="1500" fetchpriority="high" alt="Schwarzer VW Tiguan R-Line im Abendlicht"><button type="button" class="pf l" aria-label="Vorheriges Auto"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pf r" aria-label="Nächstes Auto"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="tupf" id="tupf"></div></div>
+    <div class="buehne" id="buehne"><img class="an" src="img/hero_tiguan.webp" srcset="img/hero_tiguan_640.webp 640w, img/hero_tiguan_m.webp 1000w, img/hero_tiguan_1200.webp 1200w, img/hero_tiguan_h.webp 1500w, img/hero_tiguan.webp 2000w" sizes="(max-width:820px) 100vw, 60vw" style="--y:78%" width="2000" height="1500" fetchpriority="high" alt="Schwarzer VW Tiguan R-Line im Abendlicht"><button type="button" class="pf l" aria-label="Vorheriges Auto"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pf r" aria-label="Nächstes Auto"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="tupf" id="tupf"></div></div>
     <button type="button" class="h-leiste" id="hleiste"><span><b>VW Tiguan R-Line</b><small>12.2025 · 23’000 km · 266 PS</small></span><span class="pr">CHF 43’500.–</span><span class="mehr"><span>Details</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
   </div>
 </section>
@@ -385,7 +392,7 @@ main{position:relative}
       <div><button type="button" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 8-7.5 9.5-4.4-1.5-7.5-4.9-7.5-9.5V6zM9 12l2.2 2.2L15.2 10"/></svg>Garantie</button><div class="auf"><div><p>Garantie ab Übernahme. Auf Wunsch mehr Schutz mit Quality1 und europaweiter&nbsp;Deckung.</p><blockquote>«Der Preis, inkl. 20’000 km oder 12 Monaten Garantie war weiss Gott nicht überrissen.»<cite>Peter Gerber, Google</cite></blockquote></div></div></div>
       <div><button type="button" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15.5" r="4.5"/><path d="M11.3 12.3 20 3.6M16 7.6l3 3M13.6 10l2 2"/></svg>Einlösen und Übergabe</button><div class="auf"><div><p>Papiere, Einlösen, Schlüssel. Das Organisatorische nehmen wir Ihnen&nbsp;ab.</p><blockquote>«Der Auto-Händler hat auch alles perfekt organisiert mit dem MFK und dem Einlösen des Autos.»<cite>Anja Perron, Google</cite></blockquote></div></div></div>
     </div></div>
-  <div class="abl-r rv"><img class="an" src="img/ablauf_cockpit.webp" alt="Cockpit eines VW Tiguan R-Line" loading="lazy"><img src="img/ablauf_front.webp" alt="Front eines weissen BMW iX1" loading="lazy"><img src="img/hero_tucson_h.webp" alt="Hyundai Tucson auf dem Platz" loading="lazy"><img src="img/hero_ateca_h.webp" alt="Weisser CUPRA Ateca bei Sonnenuntergang" loading="lazy"></div>
+  <div class="abl-r rv"><img class="an" src="img/ablauf_cockpit.webp" alt="Cockpit eines VW Tiguan R-Line" loading="lazy"><img src="img/ablauf_front.webp" alt="Front eines weissen BMW iX1" loading="lazy"><img src="img/hero_tucson_h.webp" srcset="img/hero_tucson_640.webp 640w, img/hero_tucson_m.webp 1000w, img/hero_tucson_1200.webp 1200w, img/hero_tucson_h.webp 1500w" sizes="(max-width:820px) 92vw, 50vw" alt="Hyundai Tucson auf dem Platz" loading="lazy"><img src="img/hero_ateca_h.webp" srcset="img/hero_ateca_640.webp 640w, img/hero_ateca_m.webp 1000w, img/hero_ateca_1200.webp 1200w, img/hero_ateca_h.webp 1500w" sizes="(max-width:820px) 92vw, 50vw" alt="Weisser CUPRA Ateca bei Sonnenuntergang" loading="lazy"></div>
 </div></section>
 
 <section class="dunkel" id="eintausch"><div class="w ein">
@@ -393,7 +400,7 @@ main{position:relative}
     <div class="rechner"><label class="s">Ihr Wunschauto<select id="rauto"></select></label>
       <label><span class="f-z">Ihr Auto, geschätzt <b id="rw"></b></span><input type="range" id="rwert" min="0" max="30000" step="500" value="9000" aria-label="Geschätzter Wert Ihres Autos in CHF"></label>
       <div class="erg"><div aria-live="polite"><small id="rl">Ihr Aufpreis</small><b id="re"></b></div><a class="k k1" id="rwa" href="https://wa.me/41763374643" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4A8 8 0 1 1 8 18.8zM9 8.6c-.6 2.6 3.8 7 6.4 6.4l.5-1.7-2-1-1 .9c-1-.5-1.6-1.1-2.1-2.1l.9-1-1-2z"/></svg> Anfrage senden</a></div></div></div>
-  <div class="ein-b rv"><img src="img/reihe.webp" alt="Occasionen von AS Autopark in einer Reihe auf dem Platz" loading="lazy"></div>
+  <div class="ein-b rv"><img src="img/reihe.webp" srcset="img/reihe_800.webp 800w, img/reihe_1200.webp 1200w, img/reihe.webp 1600w" sizes="(max-width:820px) 100vw, 50vw" alt="Occasionen von AS Autopark in einer Reihe auf dem Platz" loading="lazy"></div>
 </div></section>
 
 <section class="platz" id="platz" aria-label="Galerie"><div class="w">
@@ -463,14 +470,17 @@ addEventListener("scroll",function(){$$(".rv:not(.da),.anh:not(.schwingt)").forE
 var H=[["tiguan","20968073","78%"],["ix1","21028586","81%"],["ateca","20999762","73%"],["tucson","21065122","55%"]],bu_=$("#buehne"),hi=0,hero=$(".hero"),hl=$("#hleiste");
 $("#tupf").innerHTML=H.map(function(h,i){return '<button type="button" aria-label="Foto '+(i+1)+' von '+H.length+'"'+(i?"":' aria-current="true"')+'><i></i></button>'}).join("");
 var him=[$("img",bu_)];
-function hbild(i){if(!him[i]){var m=new Image;m.alt=by[H[i][1]].n;m.decoding="async";m.sizes="(max-width:820px) 100vw, 60vw";m.srcset="img/hero_"+H[i][0]+"_m.webp 1000w, img/hero_"+H[i][0]+"_h.webp 1500w, img/hero_"+H[i][0]+".webp 2000w";m.src="img/hero_"+H[i][0]+".webp";m.style.setProperty("--y",H[i][2]);bu_.insertBefore(m,$(".pf",bu_));him[i]=m}return him[i]}
+function hbild(i,leise){if(!him[i]){var m=new Image;if(leise)m.fetchPriority="low";m.alt=by[H[i][1]].n;m.decoding="async";m.sizes="(max-width:820px) 100vw, 60vw";m.srcset="_640.webp 640w,_m.webp 1000w,_1200.webp 1200w,_h.webp 1500w,.webp 2000w".split(",").map(function(s){return "img/hero_"+H[i][0]+s}).join(", ");m.src="img/hero_"+H[i][0]+".webp";m.style.setProperty("--y",H[i][2]);bu_.insertBefore(m,$(".pf",bu_));him[i]=m}return him[i]}
 function hz(i){i=(i+H.length)%H.length;var m=hbild(i);hi=i;function los(){if(hi!==i)return;him.forEach(function(x,k){if(x)x.classList.toggle("an",k===i)})}if(m.complete&&m.naturalWidth)requestAnimationFrame(los);else m.onload=los;
 var a=by[H[i][1]];$("b",hl).textContent=a.m+" "+a.s;$("small",hl).textContent=a.d+" · "+z(a.km)+" km · "+a.ps+" PS";$(".pr",hl).textContent=chf(a.p);$$("#tupf button").forEach(function(b,k){b.setAttribute("aria-current",k===i)})}
 $(".pf.l",bu_).onclick=function(){hz(hi-1)};$(".pf.r",bu_).onclick=function(){hz(hi+1)};$("#tupf").onclick=function(e){var b=e.target.closest("button");if(b)hz($$("button",this).indexOf(b))};
 hl.onclick=function(){detail(H[hi][1])};function leiste(){var m=0,b=$("b",hl),alt=b.textContent;hl.style.minHeight="";H.forEach(function(x){b.textContent=by[x[1]].m+" "+by[x[1]].s;m=Math.max(m,hl.offsetHeight)});b.textContent=alt;hl.style.minHeight=m+"px"}leiste();if(document.fonts)document.fonts.ready.then(leiste);addEventListener("resize",leiste);
 function wisch(el,f){var x=0,y=0;el.addEventListener("touchstart",function(e){x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});el.addEventListener("touchend",function(e){var t=e.changedTouches[0],dx=t.clientX-x,dy=t.clientY-y;if(Math.abs(dx)>40&&Math.abs(dx)>1.6*Math.abs(dy))f(dx<0?1:-1)},{passive:true})}
 wisch(bu_,function(d){hz(hi+d)});
-function auf(){hero.classList.add("da");setTimeout(function(){H.forEach(function(_,i){hbild(i)})},900)}
+function auf(){hero.classList.add("da")}
+/* die uebrigen Titelbilder erst, wenn das erste wirklich da ist */
+function rest(){setTimeout(function(){hero.classList.add("bild-da");H.forEach(function(_,i){hbild(i,1)})},900)}
+if(him[0].complete&&him[0].naturalWidth)rest();else him[0].addEventListener("load",rest,{once:true});
 if(him[0].complete)requestAnimationFrame(auf);else{him[0].onload=auf;setTimeout(auf,1500)}
 
 /* Occasionen */
