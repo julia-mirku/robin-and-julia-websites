@@ -2015,5 +2015,18 @@ html body .korb .korb-inhalt{padding:20px 20px 10px}
 html body .korb .korb-fuss{grid-template-columns:1fr 1fr;gap:10px;padding:8px 16px calc(12px + env(safe-area-inset-bottom))}
 html body .korb .korb-fuss .btn{min-height:48px;padding-left:8px;padding-right:8px;font-size:14.5px}
 }</style>
+<style id="karte-ruhig-22-12">/* 22.12 Julia: Menuekarten bleiben gleich gross, Platz fuer den offenen Burger ist reserviert; Zaehler liegt nicht auf dem Plus */
+html.mini-still .gericht .mini .schicht{transition:none!important}
+html.mini-mess .gericht .mini .schicht:not(:first-child){margin-top:4px!important}
+html body .gericht .plus[data-n]::after{bottom:calc(100% + 8px)}
+html body .gericht .minus{bottom:92px}
+@media(hover:hover){html body .gericht.live:hover::after,html body .gericht.live.halt::after{content:"";position:absolute;inset:-6px -8px -14px -8px;z-index:-1;border-radius:inherit}}
+</style>
+<script>/* 22.12: offene Hoehe jedes Mini-Burgers messen und vorab freihalten, damit sich beim Zeigen nichts verschiebt */
+(function(){var h=document.documentElement,M=[].slice.call(document.querySelectorAll(".gericht .mini"));if(!M.length)return;
+function mess(){h.classList.add("mini-still");M.forEach(function(m){m.style.minHeight="";m.style.height="";});h.classList.add("mini-mess");
+var a=M.map(function(m){return m.getBoundingClientRect().height;});h.classList.remove("mini-mess");
+M.forEach(function(m,i){m.style.height=Math.ceil(a[i])+"px";});void h.offsetHeight;h.classList.remove("mini-still");}
+mess();addEventListener("load",mess);var t;addEventListener("resize",function(){clearTimeout(t);t=setTimeout(mess,120);});})();</script>
 </body>
 </html>
