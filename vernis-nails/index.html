@@ -903,7 +903,7 @@ header.top .nav a:after{background:var(--perl)}
           </div>
         </div>
         <div class="akt" data-a="3">
-          <h3>Nail Art</h3><p class="sub" data-en="Charged by the minute. Bring a picture and we will create it together.">Nach Minuten gerechnet. Bringen Sie ein Bild mit, wir setzen es zusammen um.</p>
+          <h3>Nail Art</h3><p class="sub" data-en="Priced by the amount of work. Bring a picture and we will create it together.">Preis nach Aufwand. Bringen Sie ein Bild mit, wir setzen es zusammen um.</p>
           <div class="akt-cols">
           <div class="grp"><h5 data-en="Classics">Klassiker</h5>
           <div class="prow"><span data-en="French tips">French-Spitzen</span><small>12 Min.</small><b>16.–</b></div>
@@ -1063,7 +1063,6 @@ const sh=$('#sheet');$('#burger').onclick=()=>{sh.classList.add('open');sh.setAt
 const shc=()=>{sh.classList.remove('open');sh.setAttribute('aria-hidden','true')};$('#sheetX').onclick=shc;$$('#sheet a').forEach(a=>a.addEventListener('click',shc));
 
 /* Vorhang auf – Interaktion erst danach */
-if(/[?&]hero=a/.test(location.search)){const tp=$('#heroB');$('#hero').replaceWith(tp.content.cloneNode(true))}
 const hero=$('#hero');
 requestAnimationFrame(()=>requestAnimationFrame(()=>hero.classList.add('open')));
 setTimeout(()=>hero.classList.add('live'),1900);
