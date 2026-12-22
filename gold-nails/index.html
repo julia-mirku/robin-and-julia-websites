@@ -1682,7 +1682,7 @@ const passt=(a,b,v)=>fern(a,b)<=({rot:28,schwarz:17}[v]||22);
   if(best&&!best.classList.contains('on')){const pal=$('#palBtn');if(best.offsetParent===null&&pal&&!$('#colCtrl').classList.contains('pal'))pal.click();best.click()}})}
 /* Set-Studio am Telefon: Knopf bleibt unter dem Finger, auch wenn die Karte darueber waechst (wie Moon) */
 {const at=$('#atelier');let b=null,y0=0;const halt=()=>{if(!b||!b.isConnected)return;const d=b.getBoundingClientRect().top-y0;if(Math.abs(d)>1&&Math.abs(d)<240)scrollBy({top:d,behavior:'instant'})};
- at&&at.addEventListener('click',e=>{b=null;if(innerWidth>900)return;const k=e.target.closest('.ctrl button');if(!k||k.offsetParent===null)return;b=k;y0=k.getBoundingClientRect().top;setTimeout(halt,0);requestAnimationFrame(()=>{halt();b=null})},true)}
+ at&&at.addEventListener('click',e=>{b=null;if(innerWidth>900||!e.isTrusted)return;const k=e.target.closest('.ctrl button');if(!k||k.offsetParent===null)return;b=k;y0=k.getBoundingClientRect().top;setTimeout(halt,0);requestAnimationFrame(()=>{halt();b=null})},true)}
 /* 6 Tipp-Glanz */
 addEventListener('pointerdown',e=>{if(!hero.classList.contains('live')||e.button>0)return;if(e.target.closest('input,.regal-in'))return;const s=document.createElement('span');s.className='splash';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);setTimeout(()=>s.parentNode&&s.parentNode.removeChild(s),600)},{passive:true});
 /* 5 Lackband läuft mit der Galerie */
