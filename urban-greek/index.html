@@ -181,6 +181,9 @@ dialog.recht{margin:auto;width:min(560px,calc(100vw - 32px));height:fit-content;
 
 /* Kleine Gerichte auf Kraftpapier (Karte, Telefon und Tablet) */
 @media(max-width:960px){.zeile:not([data-foto])>img{width:84px;min-width:84px;max-width:none;height:84px;padding:4px;margin-left:0;object-fit:contain;transform:none;background:url(img/kraft.webp) 50%/84px no-repeat}}
+/* Fusszeile schmal: am Computer eine Zeile, am Telefon ohne Leerraum */
+footer{padding:14px 0}footer .w{align-items:center;gap:0 30px}footer .w>span{text-wrap:balance}
+@media(max-width:640px){footer{padding:10px 0 12px}footer button{padding:11px 0}footer .recht-links{gap:26px}footer .w>span:not(.recht-links){flex:1 0 100%}}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
