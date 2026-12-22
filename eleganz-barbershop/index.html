@@ -681,7 +681,7 @@ function anfrage(n){var x=new Date(now.getFullYear(),now.getMonth(),now.getDate(
 var TAG=["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"];
 function plan(n){var w=(now.getDay()+n)%7;return w===0||anfrage(n)||frei(n)?null:w===6?[8,17]:[9,19]}
 function lageJetzt(){now=new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Zurich"}));var h=now.getHours()+now.getMinutes()/60,p=plan(0),zz=function(x){return(x<10?"0":"")+x+".00"};if(p&&h>=p[0]&&h<p[1])return{offen:true,h:h,p:p,text:"Offen · bis "+zz(p[1])+" Uhr"};
- if(anfrage(0))return{offen:false,h:h,p:[9,19],text:"Heute Zeiten auf Anfrage"};var n=p&&h<p[0]?0:1;while(!plan(n)&&!anfrage(n))n++;if(anfrage(n))return{offen:false,h:h,p:p||[9,19],text:(frei(0)?"Heute Feiertag":"Geschlossen")+" · "+(n===1?"morgen":TAG[(now.getDay()+n)%7])+" Zeiten auf Anfrage"};var w=n===0?"heute":n===1?"morgen":TAG[(now.getDay()+n)%7];return{offen:false,h:h,p:p||[9,19],text:(frei(0)?"Heute Feiertag":"Geschlossen")+" · öffnet "+w+" um "+zz(plan(n)[0])}}
+ if(anfrage(0))return{offen:false,h:h,p:[0,0],text:"Heute Zeiten auf Anfrage"};var n=p&&h<p[0]?0:1;while(!plan(n)&&!anfrage(n))n++;if(anfrage(n))return{offen:false,h:h,p:p||[9,19],text:(frei(0)?"Heute Feiertag":"Geschlossen")+" · "+(n===1?"morgen":TAG[(now.getDay()+n)%7])+" Zeiten auf Anfrage"};var w=n===0?"heute":n===1?"morgen":TAG[(now.getDay()+n)%7];return{offen:false,h:h,p:p||[9,19],text:(frei(0)?"Heute Feiertag":"Geschlossen")+" · öffnet "+w+" um "+zz(plan(n)[0])}}
 
 /* ---------- Bande: ein Punkt je Stunde, die Kugel liegt auf der jetzigen ---------- */
 (function(){var ba=$("bande"),ho=$("holz"),st=$("stunden"),q=$("queueball"),qc=q.querySelector("canvas"),L=lageJetzt(),g={},M=START,x=0,dk=0,sk=1,war=false;
