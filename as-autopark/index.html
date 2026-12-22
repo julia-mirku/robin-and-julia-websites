@@ -526,7 +526,7 @@ addEventListener("keydown",function(e){if(e.key==="Escape"){if(fi.classList.cont
 
 /* Detail */
 var dd=$("#detail"),di=0,da=null;
-function dbild(i){di=(i+4)%4;$("#dimg").src="img/"+da.id+"_"+(di+1)+".webp";$("#dimg").alt=da.n+", Foto "+(di+1)+" von 4";$$("#dth button").forEach(function(b,k){b.setAttribute("aria-current",k===di)})}
+function dbild(i){di=(i+4)%4;var dm=$("#dimg");dm.style.opacity=0;dm.onload=dm.onerror=function(){dm.style.opacity=""};dm.src="img/"+da.id+"_"+(di+1)+".webp";$("#dimg").alt=da.n+", Foto "+(di+1)+" von 4";$$("#dth button").forEach(function(b,k){b.setAttribute("aria-current",k===di)})}
 function detail(id){da=by[id];$("#dm").textContent=da.m;$("#dt").innerHTML=da.t.replace(/\S+-\S+/g,'<span class="nw">$&</span>');$("#dp").textContent=chf(da.p);
 $("#dl").innerHTML=[["1. Inverkehrsetzung",da.d],["Kilometer",z(da.km)+" km"],["Leistung",da.ps+" PS"],["Treibstoff",da.f],["Getriebe",da.g==="Manuell"?"Schaltgetriebe":"Automat"],["Prüfung","ab MFK"],["Garantie",da.w||"ab Übernahme"]].map(function(x){return "<dt>"+x[0]+"</dt><dd>"+x[1]+"</dd>"}).join("");
 $("#du").innerHTML=da.x.map(function(x){return "<li>"+x+"</li>"}).join("");
