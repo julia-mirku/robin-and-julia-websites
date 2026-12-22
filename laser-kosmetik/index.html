@@ -1050,6 +1050,9 @@ footer{padding:18px 0 30px}
     function f(){qt.textContent=Q[i][0];qy.textContent=Q[i][1];qb.classList.remove('sw')}
     if(first){f();return}qb.classList.add('sw');setTimeout(f,220);}
   cl.forEach(function(c,i){c.addEventListener('click',function(){q(i)})});q(0,true);
+  /* 22.12: Höhe der Zitatkarte = längstes Zitat, damit die Seite darunter beim Wechsel nicht springt */
+  function qh(){var k=qb.cloneNode(true),b=k.querySelector('blockquote'),y=k.querySelector('figcaption'),m=0;k.removeAttribute('id');k.removeAttribute('aria-live');b.removeAttribute('id');y.removeAttribute('id');k.setAttribute('aria-hidden','true');k.style.cssText='position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;box-sizing:border-box;width:'+qb.getBoundingClientRect().width+'px';qb.parentNode.appendChild(k);Q.forEach(function(z){b.textContent=z[0];y.textContent=z[1];m=Math.max(m,k.getBoundingClientRect().height)});k.remove();qb.style.minHeight=Math.ceil(m)+'px'}
+  qh();addEventListener('resize',qh);addEventListener('load',qh);if(document.fonts)document.fonts.ready.then(qh);
 
 
   // Gutschein: Karte folgt Maus/Finger im ganzen Block (auch links über dem Text)
@@ -1082,8 +1085,8 @@ footer{padding:18px 0 30px}
 <style id="rosa-hover">html.rosa body .row.act:not(#zz) h3,html.rosa body .row:focus-visible:not(#zz) h3{color:#2A2420}
 html.rosa body .row.act:not(#zz) .no{color:#B7776A}
 @media (hover:hover){html.rosa body .row:hover:not(#zz) h3,html.rosa body .row:hover:not(#zz) .pr b,html.rosa body .pi:hover:not(#zz) b,html.rosa body .pi:hover:not(#zz) span{color:#2A2420}}
-html.rosa body .row:not(#zz),html.rosa body .pi:not(#zz){overflow:hidden;position:relative}
-html.rosa body .row:not(#zz)::before,html.rosa body .pi:not(#zz)::before{content:"";position:absolute;top:0;bottom:0;left:-40%;width:35%;pointer-events:none;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.75),rgba(255,255,255,0));transform:skewX(-18deg);opacity:0}
+html.rosa body .row:not(#zz),html.rosa body .pi:not(#zz){overflow:hidden;position:relative;isolation:isolate}
+html.rosa body .row:not(#zz)::before,html.rosa body .pi:not(#zz)::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:-40%;width:35%;pointer-events:none;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.75),rgba(255,255,255,0));transform:skewX(-18deg);opacity:0}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){html.rosa body .row:hover:not(#zz)::before,html.rosa body .pi:hover:not(#zz)::before{animation:rosaSheen .9s ease-out 1}
 html.rosa body .btn-gold:not(#zz){position:relative;overflow:hidden}
 html.rosa body .btn-gold:not(#zz)::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;pointer-events:none;background:linear-gradient(100deg,rgba(246,232,226,0),rgba(246,232,226,.45),rgba(246,232,226,0));transform:skewX(-18deg)}
