@@ -168,6 +168,8 @@ dialog h2{font-size:30px;margin-bottom:14px}dialog p+p{margin-top:12px}dialog .k
 /* Telefon quer: der Hinweis liegt auf dem hellen Teig, darum eigener dunkler Grund */
 @media(orientation:landscape) and (max-height:520px){#teig .teig-hinweis{inset:12px 12px auto auto;padding:7px 12px;border-radius:6px;background:rgba(23,24,27,.86)}}
 @media(max-width:400px){.kopf nav{gap:14px}.kopf nav a{font-size:15px}}
+@media(max-width:350px){.kopf .w{gap:10px}.kopf nav{gap:10px}.kopf nav a{font-size:14px}.lk{width:52px}}
+@media(max-width:380px){#teig .teig-hinweis{inset:10px 10px auto auto;padding:6px 10px;border-radius:6px;background:rgba(23,24,27,.86)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
@@ -404,6 +406,13 @@ dialog h2{font-size:30px;margin-bottom:14px}dialog p+p{margin-top:12px}dialog .k
     if(e.pointerType==='touch')return;
     var t=nah(q);cv.style.cursor=t?'grab':'';if(t){if(bs<.01)b=q.slice();bz=q;bsz=.16}else bsz=0;los0()});
   function auf(e){if(zeiger===null||e.pointerId!==zeiger)return;zeiger=null;ziel=null;bsz=0;buehne.classList.remove('zieht');los0()}
+  // Finger: wer kurz aufliegt, haelt den Teig und zieht in jede Richtung; ein schneller Wisch blaettert weiter die Seite
+  var t0=null,haelt=false,uhr=0;
+  cv.addEventListener('touchstart',function(e){haelt=false;clearTimeout(uhr);t0=null;if(!bereit||ruhig||e.touches.length>1)return;var f=e.touches[0];if(!nah(ort(f)))return;
+    t0=[f.clientX,f.clientY];uhr=setTimeout(function(){if(t0)haelt=true},180)},{passive:true});
+  cv.addEventListener('touchmove',function(e){if(!t0||e.touches.length>1)return;var f=e.touches[0],x=Math.abs(f.clientX-t0[0]),r=f.clientY-t0[1],y=Math.abs(r);
+    if(!haelt&&(x>5&&x>y*.7||r>4&&scrollY<=0))haelt=true;if(!haelt&&y>9){t0=null;clearTimeout(uhr);return}if(haelt&&e.cancelable)e.preventDefault()},{passive:false});
+  ['touchend','touchcancel'].forEach(function(n){cv.addEventListener(n,function(){t0=null;haelt=false;clearTimeout(uhr)})});
   cv.addEventListener('pointerup',auf);cv.addEventListener('pointercancel',auf);cv.addEventListener('lostpointercapture',auf);
   cv.addEventListener('pointerleave',function(){if(zeiger===null){bsz=0;los0()}});
   function vorfuehren(){g=[430,230];auto={t:performance.now(),dauer:2900,d:[-92,-14]};los0()}
@@ -415,6 +424,7 @@ dialog h2{font-size:30px;margin-bottom:14px}dialog p+p{margin-top:12px}dialog .k
   window.__teig={zeig:function(x,y,gx,gy){auto=null;g=[gx||470,gy||215];d=[x,y];n=[x*.9,y*.9];v=[0,0];zeichne()},stand:function(){return{d:d,bs:bs,bereit:bereit,raf:raf,gezogen:gezogen}}};
 })();
 </script>
+
 <script id="bild-nachladen-js">
 /* Bild-Nachladen 20.12.2026, v3 (v2 + Kurzschreibweise mit var(), genau ein Versuch je Fehler): Foto oder Hintergrund, das beim ersten Mal nicht kam (z. B. GitHub 503),
    wird bis zu 3 Mal neu geholt (nach 1,5 / 4 / 10 s, Adresse mit ?r=N) und noch einmal, wenn das Netz zurueckkommt.
