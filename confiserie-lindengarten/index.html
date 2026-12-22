@@ -106,7 +106,7 @@ nav.menue a{text-decoration:none;font-weight:500;font-size:15px;padding:8px 12px
 .atelier{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
 .teller{position:relative;max-width:520px;margin:0 auto;width:100%}
 .teller img{border-radius:50%;box-shadow:0 26px 50px -24px rgba(67,48,42,.5)}
-.aufschrift{position:absolute;left:29%;right:31%;top:50%;transform:translateY(-50%) rotate(-4deg);text-align:center;font:400 clamp(22px,2.6vw,36px)/1.1 "Parisienne";color:var(--sp,#A3203A);text-shadow:0 1px 0 rgba(255,255,255,.7),0 2px 3px rgba(0,0,0,.18);word-break:break-word;pointer-events:none;transition:color .3s}
+.aufschrift{position:absolute;left:29%;right:31%;top:50%;transform:translateY(-50%) rotate(-4deg);text-align:center;font:400 clamp(22px,2.6vw,36px)/1.1 "Parisienne";color:var(--sp,#A3203A);text-shadow:0 1px 0 rgba(255,255,255,.7),0 2px 3px rgba(0,0,0,.18);word-break:break-word;pointer-events:none;transition:color .3s}.aufschrift.lg{font-size:clamp(19px,2.2vw,30px)}
 .wahl{background:var(--weiss);border-radius:18px;padding:22px 24px;box-shadow:0 12px 32px -22px rgba(67,48,42,.5);margin-top:20px}
 .wahl label,.wahl .lbl{display:block;font-weight:600;font-size:15px;margin:4px 0 8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
@@ -251,8 +251,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   <div class="wrap">
     <div>
       <div class="ueber">Confiserie &amp; Café unter der Linde</div>
-      <h1><span class="schrift">Ein Stück</span>vom Lindengarten.</h1>
-      <p class="text">Torten, die wir für Ihren Tag von Hand aufschreiben, Pralinés mit Pistazie und Aprikose, frühes Brot und ein Zmorge auf der Etagere – in der Marktgasse von Bischofszell.</p>
+      <h1><span class="schrift">Ein Stück</span>vom Lindengarten</h1>
+      <p class="text">Torten, die wir für Ihren Tag von Hand beschriften, Pralinés mit Pistazie und Aprikose, frühes Brot und ein Zmorge auf der Etagere – in der Marktgasse von Bischofszell.</p>
       <ul class="eck">
         <li><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span id="jetzt"><span class="lampe"></span>Mo–Fr 6:45–18:30 · Sa 7:00–16:00 · So 8:00–12:00</span></li>
         <li><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><a href="#besuch">Marktgasse 9, 9220 Bischofszell</a></li>
@@ -294,8 +294,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
         <div class="chips" id="personen"></div>
         <span class="lbl">Füllung</span>
         <div class="chips" id="fuellung"></div>
-        <label for="gruss">Aufschrift (max. 24 Zeichen)</label>
-        <input type="text" id="gruss" maxlength="24" value="Alles Liebe, Mia" autocomplete="off">
+        <label for="gruss">Aufschrift (max. 30 Zeichen)</label>
+        <input type="text" id="gruss" maxlength="30" value="Alles Liebe, Mia" autocomplete="off">
         <div class="ergebnis"><span id="masse">Ø 20 cm · 8 Personen</span><b id="tPreis">CHF 54.–</b></div>
       </div>
       <div class="reihe ein" style="margin-top:16px"><a class="knopf" href="tel:+41710004217">Torte telefonisch bestellen</a></div>
@@ -377,7 +377,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
       <div class="box ein">
         <table class="zeiten" id="zeiten"></table>
         <ul class="eck" style="margin:0">
-          <li><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span>Marktgasse 9, 9220 Bischofszell<br><small style="color:var(--kakao2)">Zwei Minuten vom Bahnhof · Parkplätze am Marktplatz</small></span></li>
+          <li><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span>Marktgasse 9, 9220 Bischofszell<br><small style="color:var(--kakao2)">Parkplätze am Marktplatz</small></span></li>
           <li><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><a href="tel:+41710004217">071 000 42 17</a></li>
           <li><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><a href="mailto:hallo@confiserie-lindengarten.example">hallo@confiserie-lindengarten.example</a></li>
         </ul>
@@ -404,28 +404,46 @@ bg.onclick=()=>{const o=m.classList.toggle('auf');bg.setAttribute('aria-expanded
 m.querySelectorAll('a').forEach(a=>a.onclick=()=>{m.classList.remove('auf');bg.setAttribute('aria-expanded',false)});
 
 /* Zeiten: 0=So */
+/* 25., 26.12., 1. und 2.1.: Zeiten auf Anfrage; 24. und 31.12. gewohnte Zeiten */
+function jrJetzt(){return new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Zurich'}))}
+var JRZ=jrJetzt();
+function JRA(k){var x=new Date(JRZ.getFullYear(),JRZ.getMonth(),JRZ.getDate()+k);return ['12.25','12.26','1.1','1.2'].indexOf((x.getMonth()+1)+'.'+x.getDate())>=0}
+function JRD(d){return JRA((d-JRZ.getDay()+7)%7)}
 const Z={1:[6.75,18.5],2:[6.75,18.5],3:[6.75,18.5],4:[6.75,18.5],5:[6.75,18.5],6:[7,16],0:[8,12]};
 const TK=['So','Mo','Di','Mi','Do','Fr','Sa'],TL=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
 const u=h=>Math.floor(h)+':'+String(Math.round((h%1)*60)).padStart(2,'0');
-const now=new Date(),d0=now.getDay(),h=now.getHours()+now.getMinutes()/60;
-(function(){const z=Z[d0];let t,zu=false;if(h>=z[0]&&h<z[1])t='Jetzt offen bis '+u(z[1]);else if(h<z[0]){zu=true;t='Öffnet heute um '+u(z[0])}else{zu=true;const n=(d0+1)%7;t='Geschlossen · morgen ab '+u(Z[n][0])}
- document.getElementById('jetzt').innerHTML='<span class="lampe'+(zu?' zu':'')+'"></span>'+t+' <span style="color:var(--kakao2)">· sieben Tage offen</span>'})();
+let d0=JRZ.getDay(),h=JRZ.getHours()+JRZ.getMinutes()/60;
+function stand(){const z=Z[d0];let t,zu=false;if(JRA(0)){zu=true;t='Heute Zeiten auf Anfrage'}else if(h>=z[0]&&h<z[1])t='Jetzt offen bis '+u(z[1]);else if(h<z[0]){zu=true;t='Öffnet heute um '+u(z[0])}else{zu=true;const n=(d0+1)%7;t=JRA(1)?'Geschlossen · morgen Zeiten auf Anfrage':'Geschlossen · morgen ab '+u(Z[n][0])}
+ document.getElementById('jetzt').innerHTML='<span class="lampe'+(zu?' zu':'')+'"></span>'+t+(JRA(0)||zu&&JRA(1)?'':' <span style="color:var(--kakao2)">· sieben Tage offen</span>')}
+stand();
 const zt=document.getElementById('zeiten');
-[1,2,3,4,5,6,0].forEach(d=>{const tr=document.createElement('tr');if(d===d0)tr.className='heute';tr.innerHTML='<td>'+TL[d]+(d===d0?' (heute)':'')+'</td><td>'+u(Z[d][0])+' – '+u(Z[d][1])+'</td>';zt.appendChild(tr)});
+function plan(){zt.innerHTML='';[1,2,3,4,5,6,0].forEach(d=>{const tr=document.createElement('tr');if(d===d0)tr.className='heute';tr.innerHTML='<td>'+TL[d]+(d===d0?' (heute)':'')+'</td><td>'+(JRD(d)?'Zeiten auf Anfrage':u(Z[d][0])+' – '+u(Z[d][1]))+'</td>';zt.appendChild(tr)})}
+plan();
 
-/* Woche: Spezialität pro Tag */
+/* Woche: Spezialität pro Tag. Garten nur April bis Oktober, gezählt am nächsten Samstag */
+const gartenSa=()=>{const m=new Date(JRZ.getFullYear(),JRZ.getMonth(),JRZ.getDate()+6-JRZ.getDay()).getMonth();return m>=3&&m<=9};
 const S={1:['Montag','Butterzopf-Tag','Der Zopf vom Wochenende in klein: Zöpfli zu 250 g, noch warm um 7 Uhr.'],
 2:['Dienstag','Nussgipfel','Mit Haselnüssen aus dem Piemont, gefüllt bis in die Spitzen.'],
 3:['Mittwoch','Linzer Schnitte','Mit Johannisbeer-Konfitüre und viel Zimt – am Stück oder geschnitten.'],
 4:['Donnerstag','Quiche-Mittag','Lauch-Speck oder Spinat-Feta, mit Salat für CHF 16.50.'],
 5:['Freitag','Pistazien-Törtli','Unser Lieblingsgebäck mit grüner Crème und Himbeere.'],
-6:['Samstag','Zmorge-Etagere','Ab 8 Uhr, bitte reservieren – im Garten unter der Linde.'],
+6:['Samstag','Zmorge-Etagere','Ab 8 Uhr, bitte reservieren'+(gartenSa()?' – im Garten unter der Linde.':'.')],
 0:['Sonntag','Sonntagszopf','Grosser Zopf zu 750 g, nur bis Mittag.']};
 const W=document.getElementById('wocheTage'),TI=document.getElementById('tagInfo');
 [1,2,3,4,5,6,0].forEach(d=>{const b=document.createElement('button');b.type='button';b.className='tag';b.dataset.d=d;b.setAttribute('aria-pressed',d===d0);
- b.innerHTML=(d===d0?'<span class="heute">heute</span>':'')+'<b>'+TK[d]+'</b><small>'+u(Z[d][0])+'–'+u(Z[d][1])+'</small><em>'+S[d][1]+'</em>';b.onclick=()=>tag(d);W.appendChild(b)});
-function tag(d){W.querySelectorAll('.tag').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===d));TI.innerHTML='<b>'+S[d][0]+': '+S[d][1]+'</b><span>'+S[d][2]+'</span><span style="color:var(--kakao2)">Offen '+u(Z[d][0])+' – '+u(Z[d][1])+' Uhr</span>'}
-tag(d0);
+ kachel(b,d);b.onclick=()=>tag(d);W.appendChild(b)});
+function kachel(b,d){b.innerHTML=(d===d0?'<span class="heute">heute</span>':'')+'<b>'+TK[d]+'</b><small>'+(JRD(d)?'auf Anfrage':u(Z[d][0])+'–'+u(Z[d][1]))+'</small><em>'+S[d][1]+'</em>'}
+function tag(d){sel=d;W.querySelectorAll('.tag').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===d));TI.innerHTML='<b>'+S[d][0]+': '+S[d][1]+'</b><span>'+S[d][2]+'</span><span style="color:var(--kakao2)">'+(JRD(d)?'Zeiten auf Anfrage':'Offen '+u(Z[d][0])+' – '+u(Z[d][1])+' Uhr')+'</span>'}
+var sel;tag(d0);
+
+/* Seite bleibt offen: Status, Tag und Feiertage nachführen */
+let tagAlt=JRZ.toDateString();
+function nach(){JRZ=jrJetzt();const d=JRZ.getDay(),neu=JRZ.toDateString();h=JRZ.getHours()+JRZ.getMinutes()/60;
+ if(neu!==tagAlt){const s=sel===d0?d:sel;tagAlt=neu;d0=d;
+  S[6][2]='Ab 8 Uhr, bitte reservieren'+(gartenSa()?' – im Garten unter der Linde.':'.');
+  plan();W.querySelectorAll('.tag').forEach(b=>kachel(b,+b.dataset.d));tag(s)}
+ stand()}
+setInterval(nach,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)nach()});
 
 /* Torte in Stücken (Start) */
 const ST=[['Diese Woche','#woche'],['Torten','#torten'],['Zmorge','#zmorge'],['Sortiment','#sortiment'],['Garten','#garten'],['Besuch','#besuch']];
@@ -451,7 +469,7 @@ P.forEach((p,i)=>{const c=document.createElement('button');c.type='button';c.cla
 F.forEach((f,i)=>{const c=document.createElement('button');c.type='button';c.className='chip';c.innerHTML='<i style="background:'+f[2]+'"></i>'+f[0];c.onclick=()=>{fi=i;torte()};fE.appendChild(c)});
 function torte(){[...pE.children].forEach((c,i)=>c.setAttribute('aria-pressed',i===pi));[...fE.children].forEach((c,i)=>c.setAttribute('aria-pressed',i===fi));
  const p=P[pi];document.getElementById('masse').textContent='Ø '+p[1]+' cm · '+p[0]+' Personen · '+F[fi][0];document.getElementById('tPreis').textContent='CHF '+p[2]+'.–';
- au.style.setProperty('--sp',F[fi][1]);au.textContent=gr.value.trim()||'Ihr Gruss'}
+ au.style.setProperty('--sp',F[fi][1]);au.textContent=gr.value.trim()||'Ihr Gruss';au.classList.toggle('lg',au.textContent.length>24)}
 gr.addEventListener('input',torte);torte();
 
 /* Etagere */
@@ -469,6 +487,12 @@ else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e
 <style id="jr-back-css">#jr-back{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:inline-flex;align-items:center;gap:7px;padding:9px 15px 9px 12px;border-radius:999px;background:rgba(22,22,24,.86);color:#fff!important;font:600 14px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.01em;text-decoration:none!important;box-shadow:0 6px 18px -6px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.14) inset;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background-color .2s ease,transform .2s ease}#jr-back:hover,#jr-back:focus-visible{background:#000;transform:translateY(-1px)}#jr-back:focus-visible{outline:2px solid #fff;outline-offset:2px}#jr-back span[aria-hidden]{font-size:16px;line-height:1}@media (max-width:600px){#jr-back{left:12px;bottom:calc(16px + env(safe-area-inset-bottom,0px));padding:8px 13px 8px 10px;font-size:13px}}@media print{#jr-back{display:none}}</style><script>(function(){var b=document.querySelector("#jr-back [data-jrb]");if(!b)return;var T={de:"Zurück zu Julia & Robin Mirku",en:"Back to Julia & Robin Mirku",fr:"Retour à Julia & Robin Mirku"};function s(){var l=(document.documentElement.lang||"de").slice(0,2).toLowerCase();b.textContent=T[l]||T.de;var a=b.parentNode;a.lang=T[l]?l:"de";a.href="https://webstudio-mirku.ch/"+(l==="en"||l==="fr"?"?lang="+l:"")+"#muster";}s();new MutationObserver(s).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});})();</script><style id="ohne-rahmen">html body .etBild .zone:not(#zz){border:0!important;outline:0!important;box-shadow:none!important;background:none!important}html body .etBild .zone:not(#zz)::before,html body .etBild .zone:not(#zz)::after{display:none!important}</style><style id="jr-weg-css">/* 16.12 Julia: nichts schwebt ueber dem Text */
 /* 21.12: Knopf steht im Footer, die Seite endet mit dem Footer */
 html body #jr-back#jr-back{position:static!important;display:flex!important;width:max-content;max-width:calc(100% - 24px);border:0!important;text-transform:none;margin:14px auto 0!important}
+</style>
+<style id="maus-zone-22-12">
+/* Beim Zeigen bewegt sich das Element, die Zone fuer die Maus bleibt liegen */
+@media(hover:hover){
+.tag:hover::after{content:"";display:block;position:absolute;inset:0 0 -3px 0;width:auto;height:auto;z-index:-1;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;opacity:1;transform:none;animation:none;pointer-events:auto}
+}
 </style>
 </body>
 </html>
