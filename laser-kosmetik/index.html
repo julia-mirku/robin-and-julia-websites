@@ -539,6 +539,7 @@ footer{padding:18px 0 30px}
 /* Telefon: Monatsleiste ragte rechts aus der Karte («Dez») */
 @media (max-width:420px){.months{gap:2px}}
 </style>
+<style id="ecke-22-12">/* 22.12: Safari malte oben links ein schwarzes Quadrat (blur von .team::before) */.team::before{transform:translateZ(0)}</style>
 </head>
 <body class="bgn">
 
@@ -605,7 +606,7 @@ footer{padding:18px 0 30px}
         </a>
         <a class="row" href="#preise" data-img="2" data-tab="haut">
           <span class="no">03</span>
-          <div><h3>Haut &amp; Gesicht</h3><p>Falten, Poren, Narben, Pigmentflecken, Couperose – mit Palomar Icon 1540, PicoSure und IPL. Dazu Peelings und Tiefenreinigung.</p></div>
+          <div><h3>Haut &amp; Gesicht</h3><p>Falten, Poren, Narben, postinflammatorische Pigmentflecken und Couperose, behandelt mit Palomar Icon 1540, PicoSure und IPL. Dazu Peelings und Tiefenreinigung.</p></div>
           <span class="pr">ab<b>CHF 60</b></span>
           <div class="thumb"><img src="img/pico_gesicht_1400.webp" alt="" loading="lazy" decoding="async"></div>
         </a>
@@ -621,7 +622,7 @@ footer{padding:18px 0 30px}
         <img src="img/sq_tattoo_600.webp" alt="" loading="lazy" decoding="async">
         <img src="img/pico_gesicht_1400.webp" alt="" loading="lazy" decoding="async">
         <img src="img/sq_kryo_600.webp" alt="" loading="lazy" decoding="async">
-        <div class="tag"><span id="stageTxt">Haarentfernung · Vectus</span><a href="#preise">Preise ansehen</a></div>
+        <div class="tag"><span id="stageTxt">Haarentfernung · Vectus</span><a href="#preise" tabindex="-1">Preise ansehen</a></div>
       </div>
     </div>
   </div>
@@ -642,10 +643,10 @@ footer{padding:18px 0 30px}
         <div class="band" id="band1" style="left:8.3%;width:14.2%"></div>
         <div class="band" id="band2" style="left:39.2%;width:27.5%"></div>
         <div class="ticks"><span>400 nm</span><span>700</span><span>1000</span><span>1300</span><span>1600 nm</span></div>
-        <button class="mk" style="left:16%" data-d="0" type="button"><span class="nm">IPL · Breitband</span><span class="pin"></span><span class="dot"></span></button>
-        <button class="mk on" style="left:29.6%" data-d="1" type="button"><span class="nm">PicoSure · 755</span><span class="pin"></span><span class="dot"></span></button>
-        <button class="mk dn" style="left:33.3%" data-d="2" type="button"><span class="nm">Vectus · Diode</span><span class="pin"></span><span class="dot"></span></button>
-        <button class="mk" style="left:95%" data-d="3" type="button"><span class="nm" style="transform:translateX(-35%)">Icon · 1540</span><span class="pin"></span><span class="dot"></span></button>
+        <button class="mk" style="left:16%" data-d="0" type="button" aria-label="IPL · Breitband"><span class="nm">IPL · Breitband</span><span class="pin"></span><span class="dot"></span></button>
+        <button class="mk on" style="left:29.6%" data-d="1" type="button" aria-label="PicoSure · 755"><span class="nm">PicoSure · 755</span><span class="pin"></span><span class="dot"></span></button>
+        <button class="mk dn" style="left:33.3%" data-d="2" type="button" aria-label="Vectus · Diode"><span class="nm">Vectus · Diode</span><span class="pin"></span><span class="dot"></span></button>
+        <button class="mk" style="left:95%" data-d="3" type="button" aria-label="Icon · 1540"><span class="nm" style="transform:translateX(-35%)">Icon · 1540</span><span class="pin"></span><span class="dot"></span></button>
       </div>
     </div>
     <div class="chips" id="chips"><button type="button" data-d="0">IPL</button><button type="button" data-d="1" class="on">PicoSure · 755 nm</button><button type="button" data-d="2">Vectus · Diode</button><button type="button" data-d="3">Icon · 1540 nm</button></div>
@@ -709,8 +710,9 @@ footer{padding:18px 0 30px}
           <div class="pi"><span>Gesicht ohne Stirn</span><i></i><b>CHF 90</b></div>
           <div class="pgrp">Körper</div>
           <div class="pi"><span>Achseln</span><i></i><b>CHF 66</b></div>
-          <div class="pi"><span>Bikini</span><i></i><b>CHF 66</b></div>
-          <div class="pi"><span>Bikini &amp; Intim</span><i></i><b>CHF 84</b></div>
+          <div class="pi"><span>Bikini Frauen</span><i></i><b>CHF 66</b></div>
+          <div class="pi"><span>Bikini &amp; Intim Frauen</span><i></i><b>CHF 84</b></div>
+          <div class="pi"><span>Bikini &amp; Intim Männer</span><i></i><b>CHF 96</b></div>
           <div class="pi"><span>Unterschenkel</span><i></i><b>CHF 120</b></div>
           <div class="pi"><span>Beine ganz</span><i></i><b>CHF 240</b></div>
           <div class="pi"><span>Arme &amp; Hände</span><i></i><b>CHF 126</b></div>
@@ -743,10 +745,11 @@ footer{padding:18px 0 30px}
           <div class="pi"><span>Aknenarben</span><i></i><b>CHF 180</b></div>
           <div class="pi"><span>Dekolleté</span><i></i><b>CHF 160</b></div>
           <div class="pgrp">PicoSure · Pigmentflecken &amp; Hautverjüngung</div>
-          <div class="pi"><span>Pigmentflecken bis 1/3 Gesicht</span><i></i><b>CHF 100</b></div>
+          <div class="pi"><span>Postinflammatorische Pigmentflecken bis 1/3 Gesicht</span><i></i><b>CHF 100</b></div>
           <div class="pi"><span>Hautverjüngung ganzes Gesicht</span><i></i><b>CHF 200</b></div>
           <div class="pi"><span>Narben bis 7 cm</span><i></i><b>CHF 70</b></div>
           <div class="pi"><span>Narben bis 30 cm</span><i></i><b>CHF 120</b></div>
+          <div class="phinweis" style="grid-column:1/-1;padding:10px 10px 2px;font-size:13px;color:var(--muted)">Melasma und Altersflecken behandeln wir nicht</div>
           <div class="pgrp">IPL · Couperose &amp; Äderchen</div>
           <div class="pi"><span>1–3 Äderchen</span><i></i><b>CHF 60</b></div>
           <div class="pi"><span>Wangen oder Nase</span><i></i><b>CHF 75</b></div>
@@ -802,7 +805,7 @@ footer{padding:18px 0 30px}
 <section class="sec" id="bewertungen">
   <div class="wrap">
     <div class="sec-head inview">
-      <div><div class="eyebrow">Bewertungen</div><h2>Gesagt. <em>Bestätigt.</em></h2></div>
+      <div><div class="eyebrow">Bewertungen</div><h2>Gesagt. <em>Bestätigt</em></h2></div>
       <p class="lead">Was wir versprechen – und was unsere Kundinnen auf Google darüber schreiben. Tippen Sie auf ein Thema.</p>
     </div>
     <div class="proof inview">
@@ -840,13 +843,13 @@ footer{padding:18px 0 30px}
     </div>
     <div class="care inview">
       <div class="ct"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><h3>Vor Ihrem Termin</h3><small>Bitte vorher sagen</small></div>
-      <p style="color:var(--ink2);font-size:15px">Zu Ihrer Sicherheit behandeln wir nicht, wenn eines davon zutrifft – bitte sagen Sie es uns vorher:</p>
+      <p style="color:var(--ink2);font-size:15px">Zu Ihrer Sicherheit behandeln wir nicht, wenn einer dieser Punkte zutrifft:</p>
       <ul>
         <li>Schwangerschaft oder Stillzeit</li>
         <li>Frische Bräune (in den letzten 4 Wochen), Selbstbräuner oder Bräunungskapseln</li>
         <li>Lichtsensibilisierende Medikamente oder gesundheitliche Beschwerden</li>
-        <li>Tattoos, Narben oder Hautreizungen in der Behandlungszone</li>
       </ul>
+      <p style="color:var(--ink2);font-size:15px;margin-top:12px">Tattoos, Narben oder Hautreizungen in der Behandlungszone melden Sie uns bitte vorher.</p>
     </div>
   </div>
 </section>
@@ -959,6 +962,7 @@ footer{padding:18px 0 30px}
     r.addEventListener('focus',function(){act(i)});
     r.addEventListener('click',function(){openTab(r.dataset.tab)});
   });
+  document.querySelector('.stage .tag a').addEventListener('click',function(){openTab(document.querySelector('.row.act').dataset.tab)});
 
   // Technologie
   var D=[
@@ -969,7 +973,7 @@ footer{padding:18px 0 30px}
   ];
   var mks=[].slice.call(document.querySelectorAll('.mk')),body=document.getElementById('devBody'),dimg=document.getElementById('devImg'),b1=document.getElementById('band1');
   function dev(i,first){
-    var d=D[i];mks.forEach(function(m,k){m.classList.toggle('on',k==i)});[].forEach.call(document.querySelectorAll('#chips button'),function(c){c.classList.toggle('on',+c.dataset.d==i)});b1.classList.toggle('on',!!d.b);
+    var d=D[i];mks.forEach(function(m,k){m.classList.toggle('on',k==i);m.setAttribute('aria-pressed',k==i?'true':'false')});[].forEach.call(document.querySelectorAll('#chips button'),function(c){c.classList.toggle('on',+c.dataset.d==i);c.setAttribute('aria-pressed',+c.dataset.d==i?'true':'false')});b1.classList.toggle('on',!!d.b);
     function fill(){body.innerHTML='<div class="nmk">'+d.n+'</div><h3>'+d.t+'</h3><p>'+d.p+'</p><ul>'+d.l.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>';dimg.src=d.img;dimg.alt=d.alt;body.classList.remove('sw')}
     if(first){fill();return}
     body.classList.add('sw');setTimeout(fill,250);
@@ -984,14 +988,16 @@ footer{padding:18px 0 30px}
   var cells=[].slice.call(mw.querySelectorAll('.cell'));
   var PL={std:[0,1.2,2.4,3.6,4.8,6,7.2,8.4,9.6,10.8],lk:[0,3,6,9]};
   var TX={std:'Termine in 12 Monaten – bei einem Rhythmus von etwa 5 Wochen',lk:'Termine in 12 Monaten – Beispiel mit einem Abstand von 3 Monaten'};
+  var rk='lk';
   function rhy(k){
+    rk=k;
     cells.forEach(function(c){c.innerHTML=''});
     PL[k].forEach(function(v,j){var c=cells[Math.floor(v)];var i=document.createElement('i');i.style.top=(18+ (v%1)*50)+'px';c.appendChild(i);setTimeout(function(){i.classList.add('on')},60+j*70)});
     document.getElementById('ycount').textContent=PL[k].length;document.getElementById('ytxt').textContent=TX[k];
     [].forEach.call(document.querySelectorAll('.toggle button'),function(b){b.setAttribute('aria-pressed',b.dataset.r==k?'true':'false')});
   }
   [].forEach.call(document.querySelectorAll('.toggle button'),function(b){b.addEventListener('click',function(){rhy(b.dataset.r)})});
-  var yo=new IntersectionObserver(function(es){if(es[0].isIntersecting){rhy('lk');yo.disconnect()}},{threshold:.4});yo.observe(document.querySelector('.year'));
+  var yo=new IntersectionObserver(function(es){if(es[0].isIntersecting){rhy(rk);yo.disconnect()}},{threshold:.4});yo.observe(document.querySelector('.year'));
 
   // Preise Tabs
   var tabs=[].slice.call(document.querySelectorAll('.tab'));
@@ -1007,6 +1013,7 @@ footer{padding:18px 0 30px}
   function tat(){var t=T[+r.value],s=10;sq.style.width=(t[0]*s)+'px';sq.style.height=(t[1]*s)+'px';
     document.getElementById('tatP').textContent='CHF '+t[2];
     document.getElementById('tatS').innerHTML='bis '+String(t[0]).replace('.',',')+' × '+String(t[1]).replace('.',',')+' cm<br>'+(Math.round(t[0]*t[1]*100)/100).toString().replace('.',',')+' cm²';
+    r.setAttribute('aria-valuetext','bis '+String(t[0]).replace('.',',')+' × '+String(t[1]).replace('.',',')+' cm, CHF '+t[2]);
     r.style.setProperty('--p',(r.value/11*100)+'%')}
   r.addEventListener('input',tat);tat();
 
@@ -1018,13 +1025,18 @@ footer{padding:18px 0 30px}
 
   // Öffnungszeiten
   var H=[['So','Sonntag',null],['Mo','Montag','08:00–20:00'],['Di','Dienstag','08:00–20:00'],['Mi','Mittwoch','08:00–20:00'],['Do','Donnerstag','08:00–20:00'],['Fr','Freitag','08:00–20:00'],['Sa','Samstag','08:00–12:00']];
-  var order=[1,2,3,4,5,6,0],dw=document.getElementById('days'),out=document.getElementById('dayout'),today=new Date().getDay();
-  order.forEach(function(i){var b=document.createElement('button');b.type='button';b.className='day'+(i==today?' today':'');b.textContent=H[i][0];b.dataset.i=i;b.addEventListener('click',function(){sel(i)});dw.appendChild(b)});
-  var nd=new Date(),ft=['24.12','25.12','26.12','31.12','1.1','2.1'].indexOf(nd.getDate()+'.'+(nd.getMonth()+1))>=0;
-  function sel(i){[].forEach.call(dw.children,function(b){b.setAttribute('aria-pressed',+b.dataset.i==i?'true':'false')});var h=H[i];
-    if(ft&&i==today){out.innerHTML='Zeiten auf Anfrage<small>'+h[1]+' · heute · Online-Buchung jederzeit möglich</small>';return}
+  var order=[1,2,3,4,5,6,0],dw=document.getElementById('days'),out=document.getElementById('dayout'),today=new Date().getDay(),tag=new Date().toDateString(),wahl=today;
+  order.forEach(function(i){var b=document.createElement('button');b.type='button';b.className='day'+(i==today?' today':'');b.textContent=H[i][0];b.dataset.i=i;b.addEventListener('click',function(){tagNeu();sel(i)});dw.appendChild(b)});
+  /* 25./26.12 und 1./2.1: «Zeiten auf Anfrage»; jeder Tagesknopf prüft sein eigenes Datum in den nächsten 7 Tagen. 24.12 und 31.12 normale Zeiten (Julia 19.12) */
+  var FT={'25.12':'25. Dezember','26.12':'26. Dezember','1.1':'1. Januar','2.1':'2. Januar'};
+  function feier(i){var n=new Date(),d=new Date(n.getFullYear(),n.getMonth(),n.getDate()+(i-n.getDay()+7)%7);return FT[d.getDate()+'.'+(d.getMonth()+1)]}
+  function sel(i){wahl=i;[].forEach.call(dw.children,function(b){b.setAttribute('aria-pressed',+b.dataset.i==i?'true':'false')});var h=H[i],f=feier(i);
+    if(f){out.innerHTML='Zeiten auf Anfrage<small>'+h[1]+', '+f+(i==today?' · heute':'')+' · Online-Buchung jederzeit möglich</small>';return}
     out.innerHTML=(h[2]?h[2]+' Uhr':'Geschlossen')+'<small>'+h[1]+(i==today?' · heute':'')+(h[2]?' · Termine nach Vereinbarung':' · Online-Buchung jederzeit möglich')+'</small>'}
   sel(today);
+  /* Seite über Mitternacht offen: «heute» und Feiertage neu bestimmen, eigene Tageswahl bleibt */
+  function tagNeu(){var n=new Date(),s=n.toDateString();if(s===tag)return;tag=s;var alt=today;today=n.getDay();[].forEach.call(dw.children,function(b){b.classList.toggle('today',+b.dataset.i==today)});sel(wahl==alt?today:wahl)}
+  setInterval(tagNeu,10000);document.addEventListener('visibilitychange',tagNeu);addEventListener('pageshow',tagNeu);addEventListener('focus',tagNeu);
 
   // ===== Bewertungen: Beleg zu jedem Versprechen =====
   var Q=[['Auch finde ich es super, dass ich nur alle 3 Monate zur Haarentfernung muss.','Z. · Google, vor einem Monat'],
@@ -1194,7 +1206,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 /* Punkt in Knöpfen nicht zusammendrücken */
 .btn-gold i{flex:none}
 /* Route-Knopf auf dem Foto: heller Text wie alle Knöpfe */
-.mapcard .over span.btn{color:#FBF6EC;font-size:14px}
+.mapcard .over span.btn{color:#FBF6EC}
+/* 320–359: Route-Knopf passt nicht neben die Adresse, eigene Zeile */
+@media (max-width:359px){.mapcard .over{flex-wrap:wrap}}
 /* 641–900: Knopf in der Kopfzeile rechts */
 @media (max-width:900px){.hdr .logo{margin-right:auto}}
 /* Skala: Strich von Vectus nicht durch die Beschriftung darüber */
@@ -1206,5 +1220,22 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 /* 320: Preise in «Behandlungen» nicht abgeschnitten */
 @media (max-width:359px){.row{grid-template-columns:minmax(0,1fr) auto;gap:10px}.row h3{font-size:23px}.row .pr b{font-size:19px}}
 </style>
+<style id="zeilen-22-12">/* 22.12.2026 Zeilenprüfung: nur Defekte */
+/* Sprung aus dem Menü: Überschrift nicht unter der festen Kopfzeile */
+.sec[id]{scroll-margin-top:34px}#technologie{scroll-margin-top:28px}
+@media (max-width:640px){.sec[id]{scroll-margin-top:40px}#technologie{scroll-margin-top:14px}}
+/* Geschlossene Fotoansicht: Knopf nicht mit Tab erreichbar */
+.lb{visibility:hidden;transition:opacity .3s,visibility .3s}.lb.on{visibility:visible}
+/* Beschriftung der Skala lesbar (2,9:1 -> 4,6:1), gleiche Farbe wie die Zahlen darunter */
+.scale .lbl{color:var(--muted)}
+</style>
+<style id="kopf-quer">/* 22.12: Telefon quer: Ueberschrift links, Foto rechts wie auf dem Computer, statt zwei Bildschirme nur Foto */
+@media (max-width:900px) and (orientation:landscape) and (max-height:500px){
+html body .hx:not(#zz){flex-direction:row;align-items:center;min-height:100svh}
+html body .hx .hx-ph{position:absolute;top:0;right:0;bottom:0;left:auto;width:50%;height:auto;min-height:0;margin:0;order:0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%);mask-image:linear-gradient(90deg,transparent 0,#000 16%)}
+html body .hx .hx-ph img{object-position:50% 86%}
+html body .hx .hx-in{padding-top:90px;padding-bottom:24px}
+html body .hx .hx-txt{max-width:48%}
+}</style>
 </body>
 </html>
