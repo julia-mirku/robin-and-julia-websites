@@ -1128,5 +1128,35 @@ footer .jrc{padding:0}
  footer .flangs button{padding:2px 3px}
 }
 </style>
+<style id="punkte5-22-12">
+/* 22.12 Holly, 5 Punkte (Kopie, nicht live): 1 «Für wen?» als Zeile, 3 Schritte ohne harte Umbrüche, 4 hnote ohne «·» am Zeilenanfang, 5 Bildzeile einzeilig */
+.who{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 0;margin-top:26px}
+.who b{padding-right:10px}
+.who span,.who span:hover,.who span:active{display:inline;padding:0;border:0;background:none;box-shadow:none;transform:none;border-radius:0;font-size:15px;font-weight:500;color:var(--ink2);text-align:left}
+.who span,.who span:hover,.who span:active{display:inline-block;white-space:nowrap}
+.who span:not(:last-of-type)::after{content:"·";margin:0 10px;color:var(--mute)}
+@media (max-width:767px){.who{display:block;line-height:1.6}.who b{display:block;padding:0 0 2px}}
+.step p{text-wrap:pretty}
+@media (min-width:981px){.hero-tag{max-width:none;white-space:nowrap}}
+</style>
+<script id="punkte5-22-12-js">
+(function(){
+ /* 3: keine geklebten Leerzeichen in den Schritt-Karten */
+ function steps(){document.querySelectorAll('.flow .step p').forEach(function(p){var w=document.createTreeWalker(p,NodeFilter.SHOW_TEXT),n,a=[];while(n=w.nextNode())a.push(n);var t=p.textContent.replace(/\s+$/,''),k=t.search(/\s(?=\S+$)/);var pos=0;a.forEach(function(n){var d=n.data,o='';for(var i=0;i<d.length;i++){var c=d[i];o+=(c=='\u00a0'&&pos+i!==k)?' ':c}pos+=d.length;if(o!==d)n.data=o})})}
+ /* 4: Trennpunkt bleibt am Wort davor, nie am Zeilenanfang */
+ function hnote(){document.querySelectorAll('.hnote').forEach(function(e){var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode())if(/[ \u00a0]·[ \u00a0]/.test(n.data))n.data=n.data.replace(/[ \u00a0]·[ \u00a0]/g,'\u00a0· ')})}
+ function all(){steps();hnote()}
+ var orig=window.setLang;if(typeof orig==='function'){window.setLang=setLang=function(l){orig(l);all()}}
+ all();addEventListener('resize',function(){clearTimeout(window.__p5);window.__p5=setTimeout(all,400)});
+ if(document.fonts)document.fonts.ready.then(all);addEventListener('load',all);
+ /* 2: Menü schliessen: Tipp daneben, Scrollen, Esc */
+ var b=document.body,nav=document.getElementById('nav'),bur=document.getElementById('burger'),y0=0;
+ function zu(){b.classList.remove('menu-open')}
+ new MutationObserver(function(){if(b.classList.contains('menu-open'))y0=scrollY}).observe(b,{attributes:true,attributeFilter:['class']});
+ document.addEventListener('click',function(e){if(b.classList.contains('menu-open')&&!nav.contains(e.target)&&!bur.contains(e.target)&&!e.target.closest('header')){e.preventDefault();e.stopPropagation();zu()}},true);
+ addEventListener('scroll',function(){if(b.classList.contains('menu-open')&&Math.abs(scrollY-y0)>24)zu()},{passive:true});
+ addEventListener('keydown',function(e){if(e.key==='Escape')zu()});
+})();
+</script>
 </body>
 </html>
