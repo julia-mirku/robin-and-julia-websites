@@ -143,7 +143,7 @@ body{position:relative}
 .stunde small{display:block;font:600 11px/1 var(--text);letter-spacing:.18em;color:var(--gold-l);margin-bottom:6px}
 .stunde b{display:block;font:400 26px/1.05 var(--serif)}
 .stunde p{margin:6px 0 0;font-size:14px;line-height:1.4;color:rgba(247,241,231,.88)}
-@media (hover:hover){.stunde:hover{transform:translateY(-4px);box-shadow:0 22px 44px rgba(60,45,35,.24)}}
+@media (hover:hover){html:not(.maus) .stunde:hover,.stunde.hoch{transform:translateY(-4px);box-shadow:0 22px 44px rgba(60,45,35,.24)}}
 
 /* ===== Karte: Reiter mit Schlüsselanhänger ===== */
 .s-karte{padding:28px 0 20px}
@@ -257,7 +257,7 @@ body{position:relative}
 .fbild img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
 .fkarten{display:grid;gap:16px}
 .fk{position:relative;display:grid;background:var(--creme);border-radius:6px;overflow:hidden;box-shadow:0 18px 40px rgba(60,45,35,.14);transition:box-shadow .3s,transform .3s}
-@media (hover:hover){.fk:hover{box-shadow:0 24px 50px rgba(60,45,35,.22);transform:translateY(-3px)}}
+@media (hover:hover){html:not(.maus) .fk:hover,.fk.hoch{box-shadow:0 24px 50px rgba(60,45,35,.22);transform:translateY(-3px)}}
 .fk figure{margin:0;aspect-ratio:16/9;overflow:hidden;background:var(--putz3);cursor:zoom-in}
 .fk figure img{width:100%;height:100%;object-fit:cover}
 .fk .in{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px}
@@ -277,7 +277,7 @@ body{position:relative}
 .pk-vorn img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:2px}
 .pk-vorn figcaption{position:absolute;left:14px;right:14px;bottom:13px;font:500 11px/1.2 var(--text);letter-spacing:.18em;text-transform:uppercase;color:#4b3f36}
 .pk-hinten{position:relative;display:grid;gap:14px;padding:20px 20px 22px;background:#fbf7ef;color:var(--tinte);border-radius:3px;box-shadow:0 2px 3px rgba(0,0,0,.25),0 24px 50px rgba(0,0,0,.45);transform:rotate(.8deg);transition:transform .35s ease}
-@media (hover:hover){.pk-vorn:hover,.pk-hinten:hover{transform:rotate(0) translateY(-3px)}}
+@media (hover:hover){html:not(.maus) .pk-vorn:hover,html:not(.maus) .pk-hinten:hover,.pk-vorn.hoch,.pk-hinten.hoch{transform:rotate(0) translateY(-3px)}}
 .ph-gruss{font:400 19px/1.3 var(--hand);color:var(--blau);margin:0 0 12px}
 .tage{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:0 0 12px}
 .tage button{min-height:40px;border-radius:7px;border:1.5px solid rgba(42,33,28,.22);background:transparent;cursor:pointer;font-weight:600;font-size:14px;color:var(--tinte);transition:border-color .2s,background-color .2s,color .2s,box-shadow .2s}
@@ -1071,5 +1071,6 @@ if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)*1.2||(t.scrollLeft-g.s)*d<8)return
 const P=punkte(t),i=rund(P,g.a),z=P[i+d];if(z===undefined)return;const n=++lauf,t0=performance.now();let v=t.scrollLeft,still=0;
 const weiter=()=>(rund(P,t.scrollLeft)-i)*d>0,hin=()=>{ziel={t,p:z,z:performance.now()};t.scrollTo({left:z,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})};
 const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){if(!weiter())hin();return}still=h>1?0:still+1;if(still>7){if(!weiter())hin();return}if(performance.now()-t0<2500)requestAnimationFrame(sieh)};requestAnimationFrame(sieh)},o)})();</script>
+<script id="karten-hover-js">/* 22.12: Karten zittern nicht mehr, wenn die Maus am unteren Rand steht */(function(){if(!window.matchMedia||!matchMedia("(hover:hover) and (pointer:fine)").matches)return;var S=".stunde,.fk,.pk-vorn,.pk-hinten",akt=null,lx=-1,ly=-1,q=0;document.documentElement.classList.add("maus");function aus(){if(akt){akt.classList.remove("hoch");akt=null}}function pruef(x,y,el){if(akt){var r=akt.getBoundingClientRect();if(x>=r.left&&x<r.right&&y>=r.top&&y<r.bottom+5)return;aus()}var a=el&&el.closest?el.closest(S):null;if(a){akt=a;a.classList.add("hoch")}}document.addEventListener("mousemove",function(e){lx=e.clientX;ly=e.clientY;pruef(lx,ly,e.target)},{passive:true});addEventListener("scroll",function(){if(lx<0||q)return;q=requestAnimationFrame(function(){q=0;pruef(lx,ly,document.elementFromPoint(lx,ly))})},{passive:true});document.addEventListener("mouseleave",function(){lx=-1;aus()});addEventListener("blur",aus)})();</script>
 </body>
 </html>
