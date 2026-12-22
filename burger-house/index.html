@@ -29,7 +29,8 @@ html.farbwechsel *,html.farbwechsel *::before,html.farbwechsel *::after{transiti
 [hidden]{display:none!important}
 *{-webkit-tap-highlight-color:transparent}
 :focus:not(:focus-visible){outline:none}
-:focus-visible{outline:3px solid var(--senf);outline-offset:3px;border-radius:10px}
+:focus-visible{outline:3px solid var(--grill);outline-offset:3px;border-radius:10px}
+:is(.band,.tal) :focus-visible{outline-color:var(--senf)}.serviette :focus-visible{outline-color:var(--grill)}/* 22.12 Tastatur-Rahmen: Grün auf Grün und auf Weiss war nicht zu sehen */
 .korb-form input:focus-visible,.korb-form select:focus-visible,.korb-form textarea:focus-visible{outline:none}
 svg:focus,g:focus{outline:none}
 .rv:not(.live) :is(.btn,.plus,.zutat,.dazu-btn,.leer,.wk-btn,.sv-pfeil),.rv.gericht:not(.live){pointer-events:none}
@@ -162,7 +163,7 @@ h2{font-size:clamp(34px,6vw,60px)}
 .gericht.live{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .g-text{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
 .karte-fuss b{color:var(--ketchup-dunkel)}
-.gericht .nr{font-family:"Bowlby One SC",sans-serif;font-size:15px;color:var(--ketchup)!important;-webkit-text-stroke:0!important;letter-spacing:.06em;line-height:1;display:block;margin-bottom:-2px}
+.gericht .nr{font-family:"Bowlby One SC",sans-serif;font-size:15px;color:#C93523!important;-webkit-text-stroke:0!important;letter-spacing:.06em;line-height:1;display:block;margin-bottom:-2px}
 .gericht .nr-alt{font-size:58px;line-height:1;color:transparent;-webkit-text-stroke:2px var(--linie)}
 .gericht h3{font-size:22px;position:relative}
 .gericht p{margin:0;color:var(--grau);font-weight:500;font-size:16px}
@@ -330,7 +331,7 @@ h2.mit-umlaut{padding-top:.36em}
 .korb-kopf{position:relative;background:#D9B37A;border-bottom:none;padding:18px 20px 26px}
 .korb-kopf::after{content:"";position:absolute;left:0;right:0;bottom:-11px;height:12px;background:linear-gradient(-45deg,transparent 8px,#D9B37A 0) 0 0/16px 12px repeat-x,linear-gradient(45deg,transparent 8px,#D9B37A 0) 0 0/16px 12px repeat-x;filter:drop-shadow(0 2px 0 var(--grill))}
 .korb-kopf::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:repeating-linear-gradient(90deg,rgba(33,26,20,.12) 0 2px,transparent 2px 9px)}
-.korb-kicker{display:block;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(33,26,20,.7);margin-bottom:2px}
+.korb-kicker{display:block;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(33,26,20,.72);margin-bottom:2px}
 .korb-inhalt{overflow-y:auto;padding:26px 20px 16px;flex:1}
 .korb-intro{margin:0 0 6px;font-weight:600;color:var(--grau);font-size:15px}
 .korb-liste{list-style:none;margin:0;padding:0}
@@ -378,6 +379,7 @@ h2.mit-umlaut{padding-top:.36em}
 .bau-raus{min-height:44px;padding:0 16px;border-radius:999px;border:2px dashed var(--grill);background:transparent;font:800 15px/1 Figtree,sans-serif;color:var(--grill);cursor:pointer;transition:background-color .2s ease}
 @media (hover:hover){.bau-raus:hover{background:var(--senf-blass)}}
 .tuete-knopf.weg{opacity:0;transform:scale(.6);pointer-events:none}
+.tuete-knopf.weg:focus-visible{opacity:1;transform:none}/* 22.12 mit der Taste erreicht: sichtbar */
 .tuete-knopf{transition:transform .25s ease,box-shadow .2s ease,background-color .2s ease,opacity .25s ease}
 @media (max-width:640px){
   .tuete-knopf{top:auto;bottom:calc(84px + env(safe-area-inset-bottom));right:auto;left:12px;width:54px;height:54px}
@@ -797,7 +799,7 @@ html body .abschnitt{padding:44px 0}
       <div class="burger" id="heldBurger" aria-hidden="true"></div>
       <div class="sticker" id="sticker" aria-hidden="true"><small>mit</small><b>Rösti</b><small>Hausliebling</small></div>
 <!-- IDEE 3: Zisch! Grillgeräusch, standardmässig aus — zum Entfernen diesen Button und den JS-Block «IDEE 3» löschen -->
-      <button class="ton" id="tonKnopf" type="button" aria-pressed="false" aria-label="Grillgeräusch einschalten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="ton-an" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="ton-aus" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Zisch!</span></button>
+      <button class="ton" id="tonKnopf" type="button" aria-pressed="false" aria-label="Zisch! Grillgeräusch einschalten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="ton-an" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="ton-aus" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Zisch!</span></button>
       <div class="buehne-hinweis" id="heldHinweis" aria-hidden="true">Tippen: Was steckt drin?</div>
     </div>
   </div>
@@ -846,7 +848,7 @@ html body .abschnitt{padding:44px 0}
       <div class="burger" id="bauBurger"></div>
     </div>
     <div class="rv">
-      <div class="kicker" style="color:var(--ketchup)">Zum Ausprobieren</div>
+      <div class="kicker" style="color:#C93523">Zum Ausprobieren</div>
       <h2 id="bauTitel">Bauen&nbsp;Sie Ihren&nbsp;Burger</h2>
       <p style="margin:14px 0 0;font-weight:500;color:var(--grau);max-width:30em">Tippen Sie auf eine Zutat, und sie kommt auf den Burger. Nochmals tippen, und sie kommt weg. Gefällt er Ihnen? Legen Sie ihn auf&nbsp;die&nbsp;Abholliste.</p>
       <div class="zutaten" id="zutaten"></div>
@@ -898,17 +900,21 @@ html body .abschnitt{padding:44px 0}
       </g>
     </svg>
       <div class="fry" id="fry" role="button" tabindex="0" aria-label="Pommes in die Sauce tunken"><svg viewBox="-2 -2 26 112" aria-hidden="true">
-        <defs><linearGradient id="fryG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FCD772"/><stop offset=".62" stop-color="#F5C04E"/><stop offset=".63" stop-color="#E5A43A"/><stop offset="1" stop-color="#D38E2C"/></linearGradient>
-        <clipPath id="fryCoatA"><path id="fryCoatPA" d="M-2 112H28V112H-2Z"/></clipPath><clipPath id="fryCoatB"><path id="fryCoatPB" d="M-2 112H28V112H-2Z"/></clipPath><clipPath id="fryForm"><path d="M1.2 2.5Q11 .2 20.6 2.2L21.6 105.4Q11 107.6.6 105.6Z"/></clipPath></defs>
-        <path d="M1.2 2.5Q11 .2 20.6 2.2L21.6 105.4Q11 107.6.6 105.6Z" fill="url(#fryG)"/>
+        <defs><linearGradient id="fryG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFE28E"/><stop offset=".5" stop-color="#F7C858"/><stop offset=".64" stop-color="#EDB447"/><stop offset=".65" stop-color="#D99A35"/><stop offset="1" stop-color="#C7852B"/></linearGradient>
+        <linearGradient id="fryL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B8691F" stop-opacity=".85"/><stop offset=".09" stop-color="#C98A2E" stop-opacity="0"/><stop offset=".9" stop-color="#C98A2E" stop-opacity="0"/><stop offset="1" stop-color="#B8691F" stop-opacity=".6"/></linearGradient>
+        <clipPath id="fryCoatA"><path id="fryCoatPA" d="M-2 112H28V112H-2Z"/></clipPath><clipPath id="fryCoatB"><path id="fryCoatPB" d="M-2 112H28V112H-2Z"/></clipPath><clipPath id="fryForm"><path d="M2.4 3.6L8.6 2Q15 1 19.4 1.4Q21.2 1.6 21.2 3.4C21.6 28 21.2 52 21.9 78L21.8 104.6Q21.7 106.6 19.6 106.8L11 107.4L2.6 107.2Q.6 107.1.6 105.1C.9 80 .3 56 .9 30L1 5.2Q1.1 3.8 2.4 3.6Z"/></clipPath></defs>
+        <path d="M2.4 3.6L8.6 2Q15 1 19.4 1.4Q21.2 1.6 21.2 3.4C21.6 28 21.2 52 21.9 78L21.8 104.6Q21.7 106.6 19.6 106.8L11 107.4L2.6 107.2Q.6 107.1.6 105.1C.9 80 .3 56 .9 30L1 5.2Q1.1 3.8 2.4 3.6Z" fill="url(#fryG)"/>
         <g clip-path="url(#fryForm)">
-          <path d="M-1 4Q11 -1 23 4V11Q11 7-1 11Z" fill="#C9822C" opacity=".75"/>
-          <path d="M4 18v64M8.5 30v40" stroke="#FFE7A6" stroke-width="1.8" stroke-linecap="round" opacity=".75"/>
-          <circle cx="6" cy="44" r="1.3" fill="#B9712A" opacity=".55"/><circle cx="11" cy="71" r="1.1" fill="#B9712A" opacity=".5"/><circle cx="5" cy="88" r="1" fill="#B9712A" opacity=".45"/><circle cx="10" cy="22" r=".9" fill="#B9712A" opacity=".5"/>
+          <rect x="-2" y="-2" width="26" height="112" fill="url(#fryL)"/>
+          <path d="M-1 3.4Q6 .4 13 1.6T23 2.4V8.4Q16 6.2 10 7.6T-1 8.6Z" fill="#B96E22" opacity=".7"/>
+          <path d="M4.4 16C4 36 4.8 58 4.2 84M8.6 28C8.4 44 8.9 56 8.5 70" fill="none" stroke="#FFF0BE" stroke-width="1.7" stroke-linecap="round" opacity=".7"/>
+          <path d="M14.2 12V96" stroke="#FCD772" stroke-width="1" opacity=".55"/>
+          <path d="M2.4 37q2.2.9 4.2 0M12 55.5q2 .8 3.6 0M3.4 76q2.2.9 4 0M16.4 30q1.8.7 3.4 0M15.8 86q1.8.7 3.4 0" fill="none" stroke="#C07A28" stroke-width="1.1" stroke-linecap="round" opacity=".75"/>
+          <circle cx="6.6" cy="46" r="1.1" fill="#A8611F" opacity=".5"/><circle cx="11.4" cy="69" r=".9" fill="#A8611F" opacity=".45"/><circle cx="5.2" cy="92" r=".9" fill="#A8611F" opacity=".4"/><circle cx="10.6" cy="21" r=".8" fill="#A8611F" opacity=".5"/><circle cx="18" cy="61" r=".8" fill="#9A561A" opacity=".45"/>
           <g clip-path="url(#fryCoatA)"><rect id="fryCoatRA" x="-2" y="0" width="30" height="110" fill="#C8261A"/></g>
-          <g clip-path="url(#fryCoatB)"><rect id="fryCoatRB" x="-2" y="0" width="30" height="110" fill="#C8261A"/></g>
+          <g clip-path="url(#fryCoatB)"><rect id="fryCoatRB" x="-2" y="0" width="30" height="110" fill="#C8261A"/><path d="M14.6 62V108" stroke="#211A14" stroke-width="7" opacity=".12"/><path d="M3.8 66V103" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" opacity=".5"/></g>
         </g>
-        <path d="M1.2 2.5Q11 .2 20.6 2.2L21.6 105.4Q11 107.6.6 105.6Z" fill="none" stroke="#211A14" stroke-width="2.8" stroke-linejoin="round"/>
+        <path d="M2.4 3.6L8.6 2Q15 1 19.4 1.4Q21.2 1.6 21.2 3.4C21.6 28 21.2 52 21.9 78L21.8 104.6Q21.7 106.6 19.6 106.8L11 107.4L2.6 107.2Q.6 107.1.6 105.1C.9 80 .3 56 .9 30L1 5.2Q1.1 3.8 2.4 3.6Z" fill="none" stroke="#211A14" stroke-width="2.6" stroke-linejoin="round"/>
       </svg></div>
     <svg class="dips dips-hinten" viewBox="0 0 250 210" aria-hidden="true">
       <g transform="translate(9 0)">
@@ -1036,11 +1042,11 @@ html body .abschnitt{padding:44px 0}
   <div class="wrap tal-leiste">
     <p class="tal-text" id="talText" aria-live="polite">Wattwil, jetzt</p>
     <div class="tal-wahl" role="group" aria-label="Tageszeit ansehen">
-      <button type="button" class="tal-btn" data-z="morgen">Morgen</button>
-      <button type="button" class="tal-btn" data-z="tag">Mittag</button>
-      <button type="button" class="tal-btn" data-z="abend">Abend</button>
-      <button type="button" class="tal-btn" data-z="nacht">Nacht</button>
-      <button type="button" class="tal-btn tal-jetzt an" data-z="jetzt">Jetzt</button>
+      <button type="button" class="tal-btn" data-z="morgen" aria-pressed="false">Morgen</button>
+      <button type="button" class="tal-btn" data-z="tag" aria-pressed="false">Mittag</button>
+      <button type="button" class="tal-btn" data-z="abend" aria-pressed="false">Abend</button>
+      <button type="button" class="tal-btn" data-z="nacht" aria-pressed="false">Nacht</button>
+      <button type="button" class="tal-btn tal-jetzt an" data-z="jetzt" aria-pressed="true">Jetzt</button>
     </div>
   </div>
 </section>
@@ -1270,8 +1276,18 @@ var SOND={1225:1,1226:1,101:1,102:1};
 function sonder(plus){var p={};new Intl.DateTimeFormat("de-CH",{timeZone:"Europe/Zurich",day:"numeric",month:"numeric"}).formatToParts(new Date(Date.now()+plus*864e5)).forEach(function(x){p[x.type]=x.value;});return SOND[(+p.month)*100+(+p.day)]||null;}
 function sonderTag(i){return sonder((i-jetztZH().t+7)%7);}
 var ul=document.getElementById("zeiten"),j=jetztZH();
+/* 22.12 Seite bleibt über Mitternacht offen: «heute», Liste und Karte wechseln mit */
+function datumZH(){return new Intl.DateTimeFormat("de-CH",{timeZone:"Europe/Zurich",day:"numeric",month:"numeric",year:"numeric"}).format(new Date());}
+var datum=datumZH(),gewaehlt=j.t;
+function tagWechsel(){
+  var d=datumZH();if(d===datum)return;datum=d;var alt=j.t;j=jetztZH();
+  [].forEach.call(ul.children,function(li,i){li.classList.toggle("heute",i===j.t);li.querySelector(".zz").innerHTML=zeitenHtml(i);});
+  waehle(gewaehlt===alt?j.t:gewaehlt);
+}
+function zeitenHtml(i){return sonderTag(i)?"<span>Zeiten auf Anfrage</span>":ZEIT[i].map(function(z){return "<span>"+z[0]+" – "+z[1]+"</span>";}).join("");}
 var tagWahl=document.getElementById("tagWahl");
 function waehle(i){
+  gewaehlt=i;
   [].forEach.call(ul.children,function(li,k){var an=k===i;li.classList.toggle("gewaehlt",an);li.setAttribute("aria-pressed",an?"true":"false");});
   var so=sonderTag(i);tagWahl.innerHTML='<span class="tw-tag">'+TAGE[i]+(i===j.t?' <em>heute</em>':'')+'</span><span class="tw-zeit">'+(so?'<span class="tw-z">Zeiten auf Anfrage</span>':ZEIT[i].map(function(z){return '<span class="tw-z">'+z[0]+" – "+z[1]+"</span>";}).join(""))+'</span>';
 }
@@ -1280,7 +1296,7 @@ tagWahl.addEventListener("pointerdown",function(e){if(e.pointerType==="mouse")re
 TAGE.forEach(function(tag,i){
   var li=document.createElement("li");if(i===j.t)li.className="heute";
   li.tabIndex=0;li.setAttribute("role","button");
-  li.innerHTML='<span class="tag">'+tag+'</span><span class="zz">'+(sonderTag(i)?"<span>Zeiten auf Anfrage</span>":ZEIT[i].map(function(z){return "<span>"+z[0]+" – "+z[1]+"</span>";}).join(""))+"</span>";
+  li.innerHTML='<span class="tag">'+tag+'</span><span class="zz">'+zeitenHtml(i)+"</span>";
   li.addEventListener("click",function(){waehle(i);});
   li.addEventListener("pointerdown",function(e){if(e.pointerType==="mouse"||!ul.classList.contains("live"))return;
     var z=e.target.closest(".zz span");[].forEach.call(document.querySelectorAll(".zeiten .zz span.an,.tw-z.an"),function(x){if(x!==z)x.classList.remove("an");});if(z)z.classList.add("an");});
@@ -1302,7 +1318,7 @@ function status(){
   else{var m=(j.t+1)%7;txt="Geschlossen · öffnet "+(m===(j.t+1)%7?"morgen":TAGE[m])+" um "+ZEIT[m][0][0]+"\u00a0Uhr";}
   el.className="status "+cls;el.querySelector("span").textContent=txt;
 }
-try{status();setInterval(status,60000);}catch(e){}
+try{status();setInterval(function(){tagWechsel();status();},60000);}catch(e){}
 
 /* ---- Einblenden: einmal, unabhängig vom Tempo ---- */
 var rv=[].slice.call(document.querySelectorAll(".rv"));
@@ -1348,20 +1364,20 @@ wacks.forEach(function(w){w.addEventListener("animationend",function(){w.classLi
   /* Fritte: 22 breit, 108 lang; Spitze (unten Mitte) bei 11/108, im SVG +2 Rand */
   var FW=26,FH=112,TX=13,TY=110,VX=10;/* sichtbare Spitze liegt VX links/oben von st */
   var POT={ketchup:{cx:78,sy:133,rx:45,ry:9.5,rimY:132,rimRx:54,tief:34,vorn:true,fill:"#C8261A",welle:"wellenK",sauce:"sauceK",lean:-12},
-           mayo:{cx:190,sy:151,rx:34,ry:7,rimY:150,rimRx:42,tief:30,vorn:true,fill:"#F1E2A6",welle:"wellenM",sauce:"sauceM",lean:11},
+           mayo:{cx:190,sy:151,rx:34,ry:7,rimY:150,rimRx:42,tief:30,vorn:true,fill:"#FFF8E2",welle:"wellenM",sauce:"sauceM",lean:11},
            bbq:{cx:143,sy:101,rx:27,ry:6,rimY:100,rimRx:34,tief:26,vorn:false,fill:"#6B2B14",welle:"wellenB",sauce:"sauceB",lean:-4}};
   var REIHE=["mayo","ketchup","bbq"],FOLGE={ketchup:"mayo",mayo:"bbq",bbq:"ketchup"};
   var home="ketchup",st={x:0,y:0,rot:0,sc:1},k=1,busy=false,drag=null,raf=0,drin=null,ziel3=null;
   var alt={f:"#C8261A",l:0},neu={f:"#C8261A",l:14};
   function heimPos(p){var P=POT[p];return {x:P.cx+(p==="ketchup"?6:p==="mayo"?-4:-2),y:P.sy+Math.min(12,P.tief-1),rot:P.lean,sc:1};}
   function messen(){k=feld.getBoundingClientRect().width/250;fry.style.width=(FW*k+20)+"px";fry.style.height=(FH*k+20)+"px";fry.style.transformOrigin=(10+TX*k)+"px "+(10+TY*k)+"px";}
-  function welleD(l){var y=108-Math.max(0,Math.min(44,l));return "M-2 "+y.toFixed(1)+"q3 -1.8 6 0t6 0t6 0t6 0t6 0V112H-2Z";}
+  function welleD(l){var y=108-Math.max(0,Math.min(44,l));return "M-2 "+(y+.6).toFixed(1)+"q2.6 -2.4 5.4 -.4t5 .9q2.8 -2.6 6 -.2t5.6 .4t4 -.6V112H-2Z";}
   function zeichnen(){
     fry.style.transform="translate3d("+((st.x-TX-VX)*k).toFixed(2)+"px,"+((st.y-TY-VX)*k).toFixed(2)+"px,0) rotate("+st.rot.toFixed(2)+"deg) scale("+st.sc.toFixed(3)+")";
     cPA.setAttribute("d",welleD(alt.l));cRA.setAttribute("fill",alt.f);cPB.setAttribute("d",welleD(neu.l));cRB.setAttribute("fill",neu.f);
     schatten.style.opacity=drag?.9:0;
     schatten.style.transform="translate("+(st.x*k-17).toFixed(1)+"px,"+(st.y*k+12*k).toFixed(1)+"px) scale("+(drag?1.1:.9)+")";
-    var B=POT.bbq,in3=drag?drin==="bbq":(Math.abs(st.x-B.cx)<=B.rimRx+4&&st.y>B.rimY-6&&st.y<B.rimY+46);feld.classList.toggle("in3",in3);
+    var B=POT.bbq;if(B){var in3=drag?drin==="bbq":(Math.abs(st.x-B.cx)<=B.rimRx+4&&st.y>B.rimY-6&&st.y<B.rimY+46);feld.classList.toggle("in3",in3);}
   }
   /* Spitze taucht ein: neue Farbe legt sich über die alte */
   function benetzen(P,tief){
@@ -1407,7 +1423,7 @@ wacks.forEach(function(w){w.addEventListener("animationend",function(){w.classLi
     var P=POT[name];busy=true;ziel3=name;
     tween({y:P.sy-26,rot:P.lean*.4,sc:1},320,eLift,function(){
       tropf(P);
-      setTimeout(function(){home=name;tween(heimPos(name),460,eBack,function(){busy=false;ziel3=null;fry.style.willChange="";});},420);
+      setTimeout(function(){home=name;tween(heimPos(name),560,eInOut,function(){busy=false;ziel3=null;fry.style.willChange="";});},420);
     });
   }
   function eintunken(name,vonTopf){
@@ -1457,13 +1473,15 @@ wacks.forEach(function(w){w.addEventListener("animationend",function(){w.classLi
     if(st.y>d+1)return {x:st.x,y:d,heben:1};
     return {x:tx,y:Math.min(ty,d),heben:ty>d?1:0};/* 28.11 über dem Rand gehalten: Griff nicht verschieben, sonst kommt sie nicht mehr hinunter */
   }
+  /* 22.12 weiche Grenze: ausserhalb nur noch gedaempft, kein harter Anschlag */
+  function weich(v,a,b){return v<a?a-16*(1-Math.exp((v-a)/16)):v>b?b+16*(1-Math.exp((b-v)/16)):v;}
   var vx=0,lx=0,lt=0,zielR=0,tilt=0,px=0,py=0;
   /* 28.11 Finger: Pommes erst nach kurzem Halten (0,2 s) greifen; schneller Wisch scrollt die Seite (Scroll nie festhalten) */
   var halten=null;
   fry.addEventListener("pointerdown",function(e){
     if(busy||drag||halten||e.button!==0||!e.isPrimary||!pm.classList.contains("fertig"))return;
     if(e.pointerType==="touch"){
-      halten={pointerId:e.pointerId,clientX:e.clientX,clientY:e.clientY,x0:e.clientX,y0:e.clientY};
+      halten={pointerId:e.pointerId,clientX:e.clientX,clientY:e.clientY,x0:e.clientX,y0:e.clientY,tipp:true};
       halten.t=setTimeout(function(){var h=halten;halten=null;if(h&&!busy&&!drag)greifen(h);},200);
       return;
     }
@@ -1471,7 +1489,8 @@ wacks.forEach(function(w){w.addEventListener("animationend",function(){w.classLi
   });
   function halteEnde(){if(halten){clearTimeout(halten.t);halten=null;}}
   fry.addEventListener("pointermove",function(e){if(halten&&e.pointerId===halten.pointerId){halten.clientX=e.clientX;halten.clientY=e.clientY;if(Math.abs(e.clientX-halten.x0)>8||Math.abs(e.clientY-halten.y0)>8)halteEnde();}});
-  fry.addEventListener("pointerup",halteEnde);fry.addEventListener("pointercancel",halteEnde);
+  /* 22.12 kurz getippt: in die naechste Sauce tunken, wie mit der Taste */
+  fry.addEventListener("pointerup",function(e){var h=halten;halteEnde();if(h&&h.tipp&&e.pointerId===h.pointerId&&!busy&&!drag){eintunken(FOLGE[home],true);dip.classList.add("weg");}});fry.addEventListener("pointercancel",halteEnde);
   fry.addEventListener("touchmove",function(e){if(drag||halten)e.preventDefault();},{passive:false});
   function greifen(e){
     messen();try{fry.setPointerCapture(e.pointerId);}catch(x){}
@@ -1481,7 +1500,7 @@ wacks.forEach(function(w){w.addEventListener("animationend",function(){w.classLi
     vx=0;lx=e.clientX;lt=performance.now();tilt=st.rot;px=e.clientX;py=e.clientY;
     var lastT=performance.now();(function loop(t){if(!drag)return;var dt=Math.min(32,Math.max(1,t-lastT));lastT=t;
       var r2=feld.getBoundingClientRect();
-      var tx=Math.max(-30,Math.min(280,(px-r2.left)/k-drag.ox)),ty=Math.max(10,Math.min(240,(py-r2.top)/k-drag.oy));
+      var tx=weich((px-r2.left)/k-drag.ox,8,252),ty=weich((py-r2.top)/k-drag.oy,64,236);
       drag.tx=(px-r2.left)/k-drag.ox0;drag.ty=(py-r2.top)/k-drag.oy0;var c=zwang(tx,ty,drag.tx),a=ruhig?1:1-Math.exp(-dt/26);
       if(!c.heben&&(c.x!==tx||c.y!==ty)){drag.ox=Math.max(-30,Math.min(30,drag.ox+(tx-c.x)));drag.oy=Math.max(-108,Math.min(10,drag.oy+(ty-c.y)));}
       else{var rb=1-Math.exp(-dt/240);drag.ox+=(drag.ox0-drag.ox)*rb;drag.oy+=(drag.oy0-drag.oy)*rb;}st.x+=(c.x-st.x)*a;st.y+=(c.y-st.y)*a;
@@ -1498,6 +1517,7 @@ wacks.forEach(function(w){w.addEventListener("animationend",function(){w.classLi
   }
   fry.addEventListener("pointermove",function(e){
     if(!drag||e.pointerId!==drag.id)return;
+    if(e.pointerType==="mouse"&&e.buttons===0){loslassen(e,false);return;}/* 22.12 Taste ausserhalb losgelassen */
     var now=performance.now(),dt=Math.min(32,Math.max(1,now-lt));vx=vx*.8+((e.clientX-lx)/dt)*.2;lx=e.clientX;lt=now;px=e.clientX;py=e.clientY;
   });
   function loslassen(e,abbruch){
@@ -1521,6 +1541,7 @@ wacks.forEach(function(w){w.addEventListener("animationend",function(){w.classLi
   fry.addEventListener("contextmenu",function(e){e.preventDefault();});
   fry.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&!busy&&!drag){e.preventDefault();eintunken(FOLGE[home],true);}});
   var dip=document.querySelector(".dip-tipp");
+  window.addEventListener("blur",function(){if(drag)loslassen(null,false);});
   window.addEventListener("resize",function(){if(drag)loslassen(null,true);messen();zeichnen();});
   var h=heimPos(home);st.x=h.x;st.y=h.y;st.rot=h.rot;messen();zeichnen();
   /* einmaliger Hinweis: die Pommes hebt sich kurz */
@@ -1559,11 +1580,12 @@ function korbZeigen(fokus){
     li.appendChild(bild);
     var t=document.createElement("div");t.innerHTML='<span class="k-name"></span>'+(it.sub?'<span class="k-sub"></span>':'');
     t.querySelector(".k-name").textContent=it.name;if(it.sub)t.querySelector(".k-sub").textContent=it.sub;
-    var weg=document.createElement("button");weg.type="button";weg.className="k-weg";weg.textContent="Entfernen";weg.dataset.f="w"+i;
+    var weg=document.createElement("button");weg.type="button";weg.className="k-weg";weg.textContent="Entfernen";weg.dataset.f="w"+i;var ganz=it.name+(it.sub?" ("+it.sub+")":"");weg.setAttribute("aria-label","Entfernen: "+ganz);
     weg.addEventListener("click",function(){korb.splice(i,1);korbZeigen(korb.length?"w"+Math.min(i,korb.length-1):"zu");});
     t.appendChild(weg);li.appendChild(t);
     var m=document.createElement("div");m.className="k-menge";
     m.innerHTML='<button type="button" aria-label="Eins weniger">−</button><b>'+it.n+'</b><button type="button" aria-label="Eins mehr">+</button>';
+    m.children[0].setAttribute("aria-label",ganz+": eins weniger");m.children[2].setAttribute("aria-label",ganz+": eins mehr");
     m.children[0].dataset.f="m"+i;m.children[2].dataset.f="p"+i;
     m.children[0].addEventListener("click",function(){it.n--;if(it.n<1){korb.splice(i,1);korbZeigen(korb.length?"w"+Math.min(i,korb.length-1):"zu");}else korbZeigen("m"+i);});
     m.children[2].addEventListener("click",function(){it.n++;frischKey=it.key;korbZeigen("p"+i);});
@@ -1590,9 +1612,9 @@ function abgleichen(){
   [].forEach.call(document.querySelectorAll(".dazu-btn"),function(b){
     var n=menge(schluessel(DAZU[b.dataset.art])),mi=b.parentNode.querySelector(".dazu-minus");
     b.setAttribute("data-n",n);
-    if(mi)mi.hidden=n<1;
+    if(mi){mi.hidden=n<1;mi.disabled=n<1;}/* 22.12 blasses «−» ist auch für die Taste aus */
   });
-  var br=document.getElementById("bauRaus");if(br&&typeof bb!=="undefined"){var n2=menge(schluessel("Ihr Burger",bauSchichten()));br.hidden=n2<1;}
+  var br=document.getElementById("bauRaus");if(br&&typeof bb!=="undefined"){var n2=menge(schluessel("Ihr Burger",bauSchichten()));br.hidden=n2<1;br.disabled=n2<1;}
 }
 function rein(it){
   var key=schluessel(it.name,it.schichten);frischKey=key;
@@ -1649,7 +1671,7 @@ function listeText(){
 document.getElementById("korbKopie").addEventListener("click",function(){
   var t=listeText(),b=this,txt=document.getElementById("korbKopieText");
   function ok(){b.classList.add("ok");txt.textContent="Kopiert ✓";setTimeout(function(){b.classList.remove("ok");txt.textContent="Liste kopieren";},1800);}
-  function alt(){var ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");ok();}catch(e){}ta.remove();}
+  function alt(){var ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{if(document.execCommand("copy"))ok();}catch(e){}ta.remove();}
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,alt);else alt();
 });
 /* Tüte nie über Startbild, Burger-Knöpfen und dem Tal unten */
@@ -1777,7 +1799,7 @@ korbZeigen();
     b.addEventListener("focus",function(){/* 20.12 Vorschau nur bei Tastatur-Fokus: Tipp am Telefon verschob sonst die Knoepfe, der Klick ging daneben */if(b.matches&&!b.matches(":focus-visible"))return;zeigeModus(b.dataset.z);});
     b.addEventListener("blur",function(){zeigeModus(modus);});
   });
-  jetzt();bewege(tal.dataset.zeit);setInterval(function(){if(modus==="jetzt"&&!vorschau)jetzt();},60000);
+  var talDatum=datumZH();jetzt();bewege(tal.dataset.zeit);setInterval(function(){var d=datumZH(),neu=d!==talDatum;talDatum=d;if(!vorschau&&(modus==="jetzt"||neu))zeigeModus(modus);},60000);
 })();
 
 /* ==== IDEE 2: Weg-Karte ==== */
@@ -1834,7 +1856,7 @@ korbZeigen();
   }
   knopf.addEventListener("click",function(e){
     e.stopPropagation();an=!an;knopf.setAttribute("aria-pressed",an?"true":"false");
-    knopf.setAttribute("aria-label",an?"Grillgeräusch ausschalten":"Grillgeräusch einschalten");
+    knopf.setAttribute("aria-label",an?"Zisch! Grillgeräusch ausschalten":"Zisch! Grillgeräusch einschalten");
     if(an){zisch();zischBild();}
   });
   document.getElementById("heldBurger").addEventListener("click",function(){if(an){zisch();zischBild();}});
@@ -1846,7 +1868,8 @@ korbZeigen();
   var x0=0,s0=0,zieht=false,bewegt=false;
   sv.addEventListener("pointerdown",function(e){if(e.pointerType!=="mouse")return;zieht=true;bewegt=false;x0=e.clientX;s0=sv.scrollLeft;sv.classList.add("zieht");});
   window.addEventListener("pointermove",function(e){if(!zieht)return;var dx=e.clientX-x0;if(Math.abs(dx)>3)bewegt=true;sv.scrollLeft=s0-dx;});
-  window.addEventListener("pointerup",function(){if(!zieht)return;zieht=false;sv.classList.remove("zieht");});
+  function ziehEnde(){if(!zieht)return;zieht=false;sv.classList.remove("zieht");setTimeout(function(){if(!zieht)bewegt=false;},60);}/* 22.12 nach dem Klick zurücksetzen: «Übersetzen» geht danach auch mit Taste und Finger */
+  window.addEventListener("pointerup",ziehEnde);window.addEventListener("pointercancel",ziehEnde);
   var pf=[].slice.call(document.querySelectorAll(".sv-pfeil"));
   function schritt(){var c=sv.querySelector(".serviette");return c?c.getBoundingClientRect().width+18:268;}
   pf.forEach(function(b){b.addEventListener("click",function(){sv.scrollBy({left:(+b.dataset.r)*schritt(),behavior:ruhig?"auto":"smooth"});});});
@@ -1979,5 +2002,18 @@ addEventListener("online",function(){/* Netz wieder da: alles Kaputte noch einma
 if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);else start();
 })();
 </script>
+<style id="maus-zone-22-12">
+/* Beim Zeigen bewegt sich das Element, die Zone fuer die Maus bleibt liegen */
+@media(hover:hover){
+.servietten-rahmen.live .serviette:hover::after{inset:-2px -9px -11px -9px;height:auto;z-index:-1}
+}
+</style>
+<style id="korb-quer">/* 22.12: Telefon quer, die Abholliste bekommt Platz: Kopf flacher, zwei Knoepfe nebeneinander */
+@media (orientation:landscape) and (max-height:500px){
+html body .korb .korb-kopf{padding:8px 16px 12px}html body .korb .korb-kopf h2{font-size:22px}
+html body .korb .korb-inhalt{padding:20px 20px 10px}
+html body .korb .korb-fuss{grid-template-columns:1fr 1fr;gap:10px;padding:8px 16px calc(12px + env(safe-area-inset-bottom))}
+html body .korb .korb-fuss .btn{min-height:48px;padding-left:8px;padding-right:8px;font-size:14.5px}
+}</style>
 </body>
 </html>
