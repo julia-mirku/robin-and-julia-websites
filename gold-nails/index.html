@@ -1241,6 +1241,7 @@ html:has(#sheet.open){overflow:hidden}
 @media (min-width:1700px){#salons.sec{padding-top:calc(8.34vw + 2px)!important}}
 @media (min-width:600px) and (max-width:900px){#salons.sec{padding-top:128px!important}}
 </style>
+<style id="lackstrich-22-12">/* Lackstrich beim Salonwechsel nicht über den Bildschirmrand, sonst wird die Seite am Handy kurz breiter */#salons{overflow-x:clip}</style>
 </head>
 <body>
 
@@ -1312,27 +1313,27 @@ html:has(#sheet.open){overflow:hidden}
       <p class="lead" data-en="Bright tables, glowing walls and comfortable pedicure&nbsp;chairs">Helle Tische, leuchtende Wände und bequeme Pediküre&#8209;Sessel</p>
     </div>
     <div class="stages reveal" role="tablist" aria-label="Salon wählen">
-      <button class="stagecard on" data-s="icon" role="tab" aria-selected="true">
+      <div class="szone" role="presentation" onclick="if(event.target===this)this.firstElementChild.click()"><button class="stagecard on" data-s="icon" role="tab" aria-selected="true">
         <img loading="lazy" src="img/karte_tische.webp" alt="Weiße Maniküre-Tische unter blauem Licht">
         <span class="sel" data-en="In view">Im Blick</span>
         <span class="no" data-en="I · Manicure">I · Maniküre</span>
         <h3 data-en="The tables">Die Tische</h3>
         <p data-en="White tables under blue light, where gel, acrylic and Shellac sets are&nbsp;made.">Weiße Tische unter blauem Licht. Hier&nbsp;entstehen Nägel mit Gel, Acryl und&nbsp;Shellac.</p>
-      </button>
-      <button class="stagecard" data-s="icon2" role="tab" aria-selected="false">
+      </button></div>
+      <div class="szone" role="presentation" onclick="if(event.target===this)this.firstElementChild.click()"><button class="stagecard" data-s="icon2" role="tab" aria-selected="false">
         <img loading="lazy" src="img/karte_lichtwand.webp" alt="Leuchtende Wand mit Nischen und Pflanzen">
         <span class="sel" data-en="View">Ansehen</span>
         <span class="no" data-en="II · Light wall">II · Lichtwand</span>
         <h3 data-en="The light wall">Die Lichtwand</h3>
         <p data-en="Lit niches with plants and&nbsp;figures">Beleuchtete Nischen mit Pflanzen und&nbsp;Figuren</p>
-      </button>
-      <button class="stagecard" data-s="icon3" role="tab" aria-selected="false">
+      </button></div>
+      <div class="szone" role="presentation" onclick="if(event.target===this)this.firstElementChild.click()"><button class="stagecard" data-s="icon3" role="tab" aria-selected="false">
         <img loading="lazy" src="img/karte_pedi.webp" alt="Vier Pediküre-Sessel vor leuchtenden Bögen">
         <span class="sel" data-en="View">Ansehen</span>
         <span class="no" data-en="III · Pedicure">III · Pediküre</span>
         <h3 data-en="The pedicure chairs">Die <em style="font-style:italic;color:var(--gold-2)">Sessel</em></h3>
         <p data-en="Four pedicure chairs in front of glowing&nbsp;arches">Vier Pediküre&#8209;Sessel vor leuchtenden&nbsp;Bögen</p>
-      </button>
+      </button></div>
       </div>
     <div class="salon-info reveal" id="salonInfo"><span class="wipe" aria-hidden="true"></span>
       <div class="infocard" id="infoMain">
@@ -1384,7 +1385,7 @@ html:has(#sheet.open){overflow:hidden}
         <div class="ctrl"><h3>Form <span class="fin-hint" data-hint="form"></span></h3><div class="seg" id="segForm">
           <button data-v="mandel">Mandel</button><button data-v="eckig">Eckig</button>
         </div></div>
-        <div class="ctrl" id="colCtrl"><h3><span id="colTitle">Farbe</span> <span class="fin-cur" id="colName"></span> <span class="fin-hint" data-hint="col"></span></h3><p class="wandnote" id="wandNote" hidden></p><div class="colrow"><div class="seg cols" id="segCol"><div class="pgrp"><span class="pg">Nude</span><div class="pgb"><button data-v="nude" class="pin" style="--c:#D08E84" aria-label="Nude" title="Nude"></button><button data-v="milky" class="pin" style="--c:#D4BCBB" aria-label="Milky" title="Milky"></button><button data-v="sand" data-w="2" style="--c:#D8B99A" aria-label="Sand" title="Sand"></button><button data-v="champagner" data-w="2" style="--c:#E6CDB4" aria-label="Champagner" title="Champagner"></button><button data-v="pfirsich" data-w="2" style="--c:#E3A98F" aria-label="Pfirsich-Nude" title="Pfirsich-Nude"></button><button data-v="karamell" data-w="3" style="--c:#B47A55" aria-label="Karamell" title="Karamell"></button></div></div><div class="pgrp"><span class="pg">Rosa</span><div class="pgb"><button data-v="rosa" class="pin" style="--c:#EDAFB4" aria-label="Rosa" title="Rosa"></button><button data-v="babyrosa" data-w="1" style="--c:#F2C4CC" aria-label="Babyrosa" title="Babyrosa"></button><button data-v="puderrosa" data-w="1" style="--c:#E0AEB0" aria-label="Puderrosa" title="Puderrosa"></button><button data-v="altrosa" data-w="1" style="--c:#C08585" aria-label="Altrosa" title="Altrosa"></button><button data-v="pink" data-w="2" style="--c:#E0457B" aria-label="Pink" title="Pink"></button><button data-v="fuchsia" data-w="3" style="--c:#C2185B" aria-label="Fuchsia" title="Fuchsia"></button></div></div><div class="pgrp"><span class="pg">Rot</span><div class="pgb"><button data-v="rot" class="pin" style="--c:#84101D" aria-label="Rot" title="Rot"></button><button data-v="kirschrot" data-w="1" style="--c:#B0102A" aria-label="Kirschrot" title="Kirschrot"></button><button data-v="tomatenrot" data-w="3" style="--c:#D7322B" aria-label="Tomatenrot" title="Tomatenrot"></button><button data-v="koralle" data-w="2" style="--c:#F06A5A" aria-label="Koralle" title="Koralle"></button><button data-v="ziegelrot" data-w="3" style="--c:#A8442F" aria-label="Ziegelrot" title="Ziegelrot"></button></div></div><div class="pgrp"><span class="pg">Bordeaux</span><div class="pgb"><button data-v="bordeaux" class="pin" style="--c:#582427" aria-label="Bordeaux" title="Bordeaux"></button><button data-v="weinrot" data-w="1" style="--c:#6E1423" aria-label="Weinrot" title="Weinrot"></button><button data-v="beere" data-w="2" style="--c:#8C2A4B" aria-label="Beere" title="Beere"></button><button data-v="pflaume" data-w="3" style="--c:#5B2A3E" aria-label="Pflaume" title="Pflaume"></button></div></div><div class="pgrp"><span class="pg">Braun</span><div class="pgb"><button data-v="mokka" data-w="1" style="--c:#6B4A3A" aria-label="Mokka" title="Mokka"></button><button data-v="schokolade" data-w="3" style="--c:#4A2C22" aria-label="Schokolade" title="Schokolade"></button><button data-v="cappuccino" data-w="2" style="--c:#A88672" aria-label="Cappuccino" title="Cappuccino"></button><button data-v="taupe" data-w="2" style="--c:#8E7C74" aria-label="Taupe" title="Taupe"></button></div></div><div class="pgrp"><span class="pg">Flieder</span><div class="pgb"><button data-v="flieder" class="pin" style="--c:#BF98B6" aria-label="Flieder" title="Flieder"></button><button data-v="mauve" class="pin" style="--c:#A2656C" aria-label="Mauve" title="Mauve"></button><button data-v="lavendel" data-w="1" style="--c:#C3B1DA" aria-label="Lavendel" title="Lavendel"></button><button data-v="violett" data-w="3" style="--c:#6A3FA0" aria-label="Violett" title="Violett"></button><button data-v="aubergine" data-w="4" style="--c:#3F1F3A" aria-label="Aubergine" title="Aubergine"></button></div></div><div class="pgrp"><span class="pg">Blau</span><div class="pgb"><button data-v="aqua" class="pin" style="--c:#8FB1B1" aria-label="Aqua" title="Aqua"></button><button data-v="babyblau" data-w="1" style="--c:#B9D3EE" aria-label="Babyblau" title="Babyblau"></button><button data-v="himmelblau" data-w="2" style="--c:#6FA8DC" aria-label="Himmelblau" title="Himmelblau"></button><button data-v="jeansblau" data-w="4" style="--c:#3F5F8A" aria-label="Jeansblau" title="Jeansblau"></button><button data-v="navy" data-w="3" style="--c:#1E2A4A" aria-label="Navy" title="Navy"></button><button data-v="petrol" data-w="4" style="--c:#1F5F6B" aria-label="Petrol" title="Petrol"></button></div></div><div class="pgrp"><span class="pg">Grün</span><div class="pgb"><button data-v="mint" data-w="1" style="--c:#A8DCC5" aria-label="Mint" title="Mint"></button><button data-v="salbei" data-w="2" style="--c:#9CAF94" aria-label="Salbei" title="Salbei"></button><button data-v="pistazie" data-w="3" style="--c:#B9C98A" aria-label="Pistazie" title="Pistazie"></button><button data-v="olive" data-w="4" style="--c:#6B6B3A" aria-label="Olive" title="Olive"></button><button data-v="smaragd" data-w="4" style="--c:#1F6E52" aria-label="Smaragd" title="Smaragd"></button></div></div><div class="pgrp"><span class="pg">Weiß & Schwarz</span><div class="pgb"><button data-v="weiss" data-w="1" style="--c:#F4F1EC" aria-label="Weiß" title="Weiß"></button><button data-v="schwarz" class="pin p8" style="--c:#2A1E1E" aria-label="Schwarz" title="Schwarz"></button><button data-v="grau" data-w="3" style="--c:#9A9A9E" aria-label="Grau" title="Grau"></button><button data-v="anthrazit" data-w="4" style="--c:#3A3B3F" aria-label="Anthrazit" title="Anthrazit"></button></div></div><div class="pgrp"><span class="pg">Bunt</span><div class="pgb"><button data-v="gelb" data-w="4" style="--c:#F3D25B" aria-label="Gelb" title="Gelb"></button><button data-v="orange" data-w="4" style="--c:#F08A2E" aria-label="Orange" title="Orange"></button><button data-v="neonpink" data-w="4" style="--c:#FF3FA4" aria-label="Neon-Pink" title="Neon-Pink"></button><button data-v="neongruen" data-w="4" style="--c:#7CF25A" aria-label="Neon-Grün" title="Neon-Grün"></button></div></div></div><button type="button" class="palbtn" id="palBtn" aria-expanded="false" aria-controls="segCol">+ Palette</button></div><div class="frbox" id="frBox" hidden><span class="frl">Basis</span><div class="seg cols" id="segFb"><button data-v="nude" style="--c:#D08E84" aria-label="Nude" title="Basis Nude"></button><button data-v="milky" style="--c:#D5B2B0" aria-label="Milky" title="Basis Milky"></button><button data-v="rosa" style="--c:#DA9093" aria-label="Rosa" title="Basis Rosa"></button></div><span class="frl">Spitze</span><div class="seg cols" id="segFt"><button data-v="weiss" style="--c:#F6F1EF" aria-label="Weiß" title="Spitze Weiß"></button><button data-v="rot" style="--c:#84101D" aria-label="Rot" title="Spitze Rot"></button><button data-v="schwarz" style="--c:#2A1E1E" aria-label="Schwarz" title="Spitze Schwarz"></button></div><span class="fwgrp" id="fwGrp"><span class="frl">Linie</span><div class="seg fwseg" id="segFw"><button data-v="klassisch">klassisch</button><button data-v="fein">fein</button></div></span></div><p class="farbe-note" id="farbeNote">Zur Inspiration. Den genauen Farbton wählen Sie mit Ihrer Nail-Artistin.</p></div>
+        <div class="ctrl" id="colCtrl"><h3><span id="colTitle">Farbe</span> <span class="fin-cur" id="colName"></span> <span class="fin-hint" data-hint="col"></span></h3><p class="wandnote" id="wandNote" hidden></p><div class="colrow"><div class="seg cols" id="segCol"><div class="pgrp"><span class="pg">Nude</span><div class="pgb"><button data-v="nude" class="pin" style="--c:#D08E84" aria-label="Nude" title="Nude"></button><button data-v="milky" class="pin" style="--c:#D4BCBB" aria-label="Milky" title="Milky"></button><button data-v="sand" data-w="2" style="--c:#D8B99A" aria-label="Sand" title="Sand"></button><button data-v="champagner" data-w="2" style="--c:#E6CDB4" aria-label="Champagner" title="Champagner"></button><button data-v="pfirsich" data-w="2" style="--c:#E3A98F" aria-label="Pfirsich-Nude" title="Pfirsich-Nude"></button><button data-v="karamell" data-w="3" style="--c:#B47A55" aria-label="Karamell" title="Karamell"></button></div></div><div class="pgrp"><span class="pg">Rosa</span><div class="pgb"><button data-v="rosa" class="pin" style="--c:#EDAFB4" aria-label="Rosa" title="Rosa"></button><button data-v="babyrosa" data-w="1" style="--c:#F2C4CC" aria-label="Babyrosa" title="Babyrosa"></button><button data-v="puderrosa" data-w="1" style="--c:#E0AEB0" aria-label="Puderrosa" title="Puderrosa"></button><button data-v="altrosa" data-w="1" style="--c:#C08585" aria-label="Altrosa" title="Altrosa"></button><button data-v="pink" data-w="2" style="--c:#E0457B" aria-label="Pink" title="Pink"></button><button data-v="fuchsia" data-w="3" style="--c:#C2185B" aria-label="Fuchsia" title="Fuchsia"></button></div></div><div class="pgrp"><span class="pg">Rot</span><div class="pgb"><button data-v="rot" class="pin" style="--c:#84101D" aria-label="Rot" title="Rot"></button><button data-v="kirschrot" data-w="1" style="--c:#B0102A" aria-label="Kirschrot" title="Kirschrot"></button><button data-v="tomatenrot" data-w="3" style="--c:#D7322B" aria-label="Tomatenrot" title="Tomatenrot"></button><button data-v="koralle" data-w="2" style="--c:#F06A5A" aria-label="Koralle" title="Koralle"></button><button data-v="ziegelrot" data-w="3" style="--c:#A8442F" aria-label="Ziegelrot" title="Ziegelrot"></button></div></div><div class="pgrp"><span class="pg">Bordeaux</span><div class="pgb"><button data-v="bordeaux" class="pin" style="--c:#582427" aria-label="Bordeaux" title="Bordeaux"></button><button data-v="weinrot" data-w="1" style="--c:#6E1423" aria-label="Weinrot" title="Weinrot"></button><button data-v="beere" data-w="2" style="--c:#8C2A4B" aria-label="Beere" title="Beere"></button><button data-v="pflaume" data-w="3" style="--c:#5B2A3E" aria-label="Pflaume" title="Pflaume"></button></div></div><div class="pgrp"><span class="pg">Braun</span><div class="pgb"><button data-v="mokka" data-w="1" style="--c:#6B4A3A" aria-label="Mokka" title="Mokka"></button><button data-v="schokolade" data-w="3" style="--c:#4A2C22" aria-label="Schokolade" title="Schokolade"></button><button data-v="cappuccino" data-w="2" style="--c:#A88672" aria-label="Cappuccino" title="Cappuccino"></button><button data-v="taupe" data-w="2" style="--c:#8E7C74" aria-label="Taupe" title="Taupe"></button></div></div><div class="pgrp"><span class="pg">Flieder</span><div class="pgb"><button data-v="flieder" class="pin" style="--c:#BF98B6" aria-label="Flieder" title="Flieder"></button><button data-v="mauve" class="pin" style="--c:#A2656C" aria-label="Mauve" title="Mauve"></button><button data-v="lavendel" data-w="1" style="--c:#C3B1DA" aria-label="Lavendel" title="Lavendel"></button><button data-v="violett" data-w="3" style="--c:#6A3FA0" aria-label="Violett" title="Violett"></button><button data-v="aubergine" data-w="4" style="--c:#3F1F3A" aria-label="Aubergine" title="Aubergine"></button></div></div><div class="pgrp"><span class="pg">Blau</span><div class="pgb"><button data-v="aqua" class="pin" style="--c:#8FB1B1" aria-label="Aqua" title="Aqua"></button><button data-v="babyblau" data-w="1" style="--c:#B9D3EE" aria-label="Babyblau" title="Babyblau"></button><button data-v="himmelblau" data-w="2" style="--c:#6FA8DC" aria-label="Himmelblau" title="Himmelblau"></button><button data-v="jeansblau" data-w="4" style="--c:#3F5F8A" aria-label="Jeansblau" title="Jeansblau"></button><button data-v="navy" data-w="3" style="--c:#1E2A4A" aria-label="Navy" title="Navy"></button><button data-v="petrol" data-w="4" style="--c:#1F5F6B" aria-label="Petrol" title="Petrol"></button></div></div><div class="pgrp"><span class="pg">Grün</span><div class="pgb"><button data-v="mint" data-w="1" style="--c:#A8DCC5" aria-label="Mint" title="Mint"></button><button data-v="salbei" data-w="2" style="--c:#9CAF94" aria-label="Salbei" title="Salbei"></button><button data-v="pistazie" data-w="3" style="--c:#B9C98A" aria-label="Pistazie" title="Pistazie"></button><button data-v="olive" data-w="4" style="--c:#6B6B3A" aria-label="Olive" title="Olive"></button><button data-v="smaragd" data-w="4" style="--c:#1F6E52" aria-label="Smaragd" title="Smaragd"></button></div></div><div class="pgrp"><span class="pg">Weiß & Schwarz</span><div class="pgb"><button data-v="weiss" data-w="1" style="--c:#F4F1EC" aria-label="Weiß" title="Weiß"></button><button data-v="schwarz" class="pin p8" style="--c:#2A1E1E" aria-label="Schwarz" title="Schwarz"></button><button data-v="grau" data-w="3" style="--c:#9A9A9E" aria-label="Grau" title="Grau"></button><button data-v="anthrazit" data-w="4" style="--c:#3A3B3F" aria-label="Anthrazit" title="Anthrazit"></button></div></div><div class="pgrp"><span class="pg">Bunt</span><div class="pgb"><button data-v="gelb" data-w="4" style="--c:#F3D25B" aria-label="Gelb" title="Gelb"></button><button data-v="orange" data-w="4" style="--c:#F08A2E" aria-label="Orange" title="Orange"></button><button data-v="neonpink" data-w="4" style="--c:#FF3FA4" aria-label="Neon-Pink" title="Neon-Pink"></button><button data-v="neongruen" data-w="4" style="--c:#7CF25A" aria-label="Neon-Grün" title="Neon-Grün"></button></div></div></div><button type="button" class="palbtn" id="palBtn" aria-expanded="false" aria-controls="segCol">+ Palette</button></div><div class="frbox" id="frBox" hidden><span class="frgrp"><span class="frl">Basis</span><div class="seg cols" id="segFb"><button data-v="nude" style="--c:#D08E84" aria-label="Nude" title="Basis Nude"></button><button data-v="milky" style="--c:#D5B2B0" aria-label="Milky" title="Basis Milky"></button><button data-v="rosa" style="--c:#DA9093" aria-label="Rosa" title="Basis Rosa"></button></div></span><span class="frgrp"><span class="frl">Spitze</span><div class="seg cols" id="segFt"><button data-v="weiss" style="--c:#F6F1EF" aria-label="Weiß" title="Spitze Weiß"></button><button data-v="rot" style="--c:#84101D" aria-label="Rot" title="Spitze Rot"></button><button data-v="schwarz" style="--c:#2A1E1E" aria-label="Schwarz" title="Spitze Schwarz"></button></div></span><span class="fwgrp" id="fwGrp"><span class="frl">Linie</span><div class="seg fwseg" id="segFw"><button data-v="klassisch">klassisch</button><button data-v="fein">fein</button></div></span></div><p class="farbe-note" id="farbeNote">Zur Inspiration. Den genauen Farbton wählen Sie mit Ihrer Nail-Artistin.</p></div>
         <div class="ctrl fxctrl"><h3>Effekt <span class="fin-hint" data-hint="fx"></span></h3><div class="seg extras" id="segFx">
           <button data-v="none">Ohne</button><button data-v="chrome" data-p="15" data-t="15">Chrome <span>ab&nbsp;60&nbsp;€</span></button><button data-v="glitzer" data-p="0">Glitzer</button>
         </div></div>
@@ -1424,9 +1425,9 @@ html:has(#sheet.open){overflow:hidden}
       </div>
       <div class="akt-stage" id="aktStage"><span class="vh l"></span><span class="vh r"></span><span class="akt-no" id="aktNo">I</span>
         <div class="akt on" data-a="1"><h3 data-en="Nail extensions">Nagelmodellage</h3><p class="sub" data-en="Acrylic and gel are the same price.">Acryl oder Gel, der Preis ist gleich.</p><div class="akt-cols"><div class="grp"><h5 data-en="New set">Neues Set</h5><div class="prow"><span data-en="Colour, glitter or natural">Farbe, Glitzer oder Natur</span><small></small><b><em data-en="from">ab</em>50&nbsp;€</b></div><div class="prow"><span data-en="Make-up, rosé or milky white powder">Make-up-, Rosé- oder Milchweiß-Pulver</span><small></small><b><em data-en="from">ab</em>50&nbsp;€</b></div><div class="prow"><span data-en="Babyboomer, white fade">Babyboomer, Weißverlauf</span><small></small><b><em data-en="from">ab</em>55&nbsp;€</b></div><div class="prow"><span data-en="Chrome, Hailey Bieber">Chrome, Hailey Bieber</span><small></small><b><em data-en="from">ab</em>60&nbsp;€</b></div><div class="prow"><span data-en="Colour fade">Farbverlauf</span><small></small><b><em data-en="from">ab</em>60&nbsp;€</b></div><div class="prow"><span data-en="Painted French">French gemalt</span><small></small><b><em data-en="from">ab</em>60&nbsp;€</b></div><div class="prow"><span data-en="Custom design">Individuelles Design</span><small></small><b><em data-en="from">ab</em>60&nbsp;€</b></div></div><div class="grp"><h5 data-en="Infill">Auffüllen</h5><div class="prow"><span data-en="Colour, glitter or natural">Farbe, Glitzer oder Natur</span><small></small><b><em data-en="from">ab</em>45&nbsp;€</b></div><div class="prow"><span data-en="Make-up, rosé or milky white powder">Make-up-, Rosé- oder Milchweiß-Pulver</span><small></small><b><em data-en="from">ab</em>45&nbsp;€</b></div><div class="prow"><span data-en="Babyboomer, white fade">Babyboomer, Weißverlauf</span><small></small><b><em data-en="from">ab</em>50&nbsp;€</b></div><div class="prow"><span data-en="Chrome, Hailey Bieber">Chrome, Hailey Bieber</span><small></small><b><em data-en="from">ab</em>55&nbsp;€</b></div><div class="prow"><span data-en="Colour fade">Farbverlauf</span><small></small><b><em data-en="from">ab</em>55&nbsp;€</b></div><div class="prow"><span data-en="Painted French">French gemalt</span><small></small><b><em data-en="from">ab</em>55&nbsp;€</b></div><div class="prow"><span data-en="Custom design">Individuelles Design</span><small></small><b><em data-en="from">ab</em>60&nbsp;€</b></div><div class="prow"><span data-en="Full removal">Nägel komplett entfernen</span><small></small><b><em data-en="from">ab</em>15&nbsp;€</b></div></div></div></div>
-        <div class="akt" data-a="2"><h3 data-en="Manicure">Maniküre</h3><p class="sub" data-en="Classic, with polish or with Shellac">Klassisch, mit Nagellack oder mit Shellac</p><div class="akt-cols"><div class="grp"><h5 data-en="Manicure">Maniküre</h5><div class="prow"><span data-en="Manicure">Maniküre</span><small></small><b>20&nbsp;€</b></div><div class="prow"><span data-en="With polish">Mit Nagellack</span><small></small><b>35&nbsp;€</b></div><div class="prow"><span data-en="With Shellac colour">Mit Shellac-Farbe</span><small></small><b>40&nbsp;€</b></div><div class="prow"><span data-en="With Shellac French">Mit Shellac French</span><small></small><b>45&nbsp;€</b></div><div class="prow"><span data-en="With Shellac chrome">Mit Shellac Chrome</span><small></small><b>50&nbsp;€</b></div></div><div class="grp"><h5 data-en="Without manicure">Ohne Maniküre</h5><div class="prow"><span data-en="Shellac colour">Shellac-Farbe</span><small></small><b>30&nbsp;€</b></div><div class="prow"><span data-en="Shellac French">Shellac French</span><small></small><b>35&nbsp;€</b></div></div></div></div>
-        <div class="akt" data-a="3"><h3 data-en="Pedicure">Pediküre</h3><p class="sub" data-en="Classic, with Shellac or with acrylic">Klassisch, mit Shellac oder mit Acryl</p><div class="akt-cols"><div class="grp"><h5 data-en="Pedicure">Pediküre</h5><div class="prow"><span data-en="Pedicure">Pediküre</span><small></small><b>35&nbsp;€</b></div><div class="prow"><span data-en="With polish">Mit Nagellack</span><small></small><b>45&nbsp;€</b></div><div class="prow"><span data-en="With Shellac colour">Mit Shellac-Farbe</span><small></small><b>50&nbsp;€</b></div><div class="prow"><span data-en="With Shellac French">Mit Shellac French</span><small></small><b>55&nbsp;€</b></div><div class="prow"><span data-en="With Shellac chrome">Mit Shellac Chrome</span><small></small><b>60&nbsp;€</b></div></div><div class="grp"><h5 data-en="With acrylic">Mit Acryl</h5><div class="prow"><span data-en="Acrylic and colour">Acryl und Farbe</span><small></small><b>70&nbsp;€</b></div><div class="prow"><span data-en="Acrylic and French">Acryl und French</span><small></small><b>75&nbsp;€</b></div></div><div class="grp"><h5 data-en="Without pedicure">Ohne Pediküre</h5><div class="prow"><span data-en="Shellac colour">Shellac-Farbe</span><small></small><b>35&nbsp;€</b></div><div class="prow"><span data-en="Shellac French">Shellac French</span><small></small><b>40&nbsp;€</b></div></div></div></div>
-        <div class="akt" data-a="4"><h3 data-en="Lashes">Wimpern</h3><p class="sub" data-en="Lash extensions from natural to full volume">Wimpernverlängerung von natürlich bis voluminös</p><div class="akt-cols"><div class="grp"><h5 data-en="New set">Neues Set</h5><div class="prow"><span data-en="Classic 1:1">1:1-Technik</span><small data-en="45 min">45 Min.</small><b>75&nbsp;€</b></div><div class="prow"><span data-en="Natural look 2D to 3D">Natural Look 2D bis 3D</span><small data-en="60 min">60 Min.</small><b>85&nbsp;€</b></div><div class="prow"><span data-en="Mascara look 4D to 5D">Mascara Look 4D bis 5D</span><small data-en="60 min">60 Min.</small><b>95&nbsp;€</b></div><div class="prow"><span data-en="Mega volume 6D to 15D">Mega-Volumen 6D bis 15D</span><small data-en="75 min">75 Min.</small><b><em data-en="from">ab</em>105&nbsp;€</b></div></div><div class="grp"><h5 data-en="Infill">Auffüllen</h5><div class="prow"><span data-en="Lash infill">Wimpern auffüllen</span><small data-en="60 min">60 Min.</small><b><em data-en="from">ab</em>40&nbsp;€</b></div></div></div></div>
+        <div class="akt" data-a="2"><h3 data-en="Manicure">Maniküre</h3><p class="sub" data-en="Classic, with polish or with Shellac">Klassisch, mit Nagellack oder mit Shellac</p><div class="akt-cols"><div class="grp"><h5 data-en="Manicure">Maniküre</h5><div class="prow"><span data-en="Manicure">Maniküre</span><small></small><b>20&nbsp;€</b></div><div class="prow"><span data-en="With polish">Mit Nagellack</span><small></small><b>35&nbsp;€</b></div><div class="prow"><span data-en="With Shellac colour">Mit Shellac-Farbe</span><small></small><b>40&nbsp;€</b></div><div class="prow"><span data-en="With Shellac French">Mit Shellac-French</span><small></small><b>45&nbsp;€</b></div><div class="prow"><span data-en="With Shellac chrome">Mit Shellac-Chrome</span><small></small><b>50&nbsp;€</b></div></div><div class="grp"><h5 data-en="Without manicure">Ohne Maniküre</h5><div class="prow"><span data-en="Shellac colour">Shellac-Farbe</span><small></small><b>30&nbsp;€</b></div><div class="prow"><span data-en="Shellac French">Shellac-French</span><small></small><b>35&nbsp;€</b></div></div></div></div>
+        <div class="akt" data-a="3"><h3 data-en="Pedicure">Pediküre</h3><p class="sub" data-en="Classic, with Shellac or with acrylic">Klassisch, mit Shellac oder mit Acryl</p><div class="akt-cols"><div class="grp"><h5 data-en="Pedicure">Pediküre</h5><div class="prow"><span data-en="Pedicure">Pediküre</span><small></small><b>35&nbsp;€</b></div><div class="prow"><span data-en="With polish">Mit Nagellack</span><small></small><b>45&nbsp;€</b></div><div class="prow"><span data-en="With Shellac colour">Mit Shellac-Farbe</span><small></small><b>50&nbsp;€</b></div><div class="prow"><span data-en="With Shellac French">Mit Shellac-French</span><small></small><b>55&nbsp;€</b></div><div class="prow"><span data-en="With Shellac chrome">Mit Shellac-Chrome</span><small></small><b>60&nbsp;€</b></div></div><div class="grp"><h5 data-en="With acrylic">Mit Acryl</h5><div class="prow"><span data-en="Acrylic and colour">Acryl und Farbe</span><small></small><b>70&nbsp;€</b></div><div class="prow"><span data-en="Acrylic and French">Acryl und French</span><small></small><b>75&nbsp;€</b></div></div><div class="grp"><h5 data-en="Without pedicure">Ohne Pediküre</h5><div class="prow"><span data-en="Shellac colour">Shellac-Farbe</span><small></small><b>35&nbsp;€</b></div><div class="prow"><span data-en="Shellac French">Shellac-French</span><small></small><b>40&nbsp;€</b></div></div></div></div>
+        <div class="akt" data-a="4"><h3 data-en="Lashes">Wimpern</h3><p class="sub" data-en="Lash extensions from natural to full volume">Wimpernverlängerung von natürlich bis voluminös</p><div class="akt-cols"><div class="grp"><h5 data-en="New set">Neues Set</h5><div class="prow"><span data-en="Classic 1:1">1:1-Technik</span><small data-en="45 min">45 Min.</small><b>75&nbsp;€</b></div><div class="prow"><span data-en="Natural look 2D to 3D">Natural Look 2D bis 3D</span><small data-en="60 min">60 Min.</small><b>85&nbsp;€</b></div><div class="prow"><span data-en="Mascara look 4D to 5D">Mascara-Look 4D bis 5D</span><small data-en="60 min">60 Min.</small><b>95&nbsp;€</b></div><div class="prow"><span data-en="Mega volume 6D to 15D">Mega-Volumen 6D bis 15D</span><small data-en="75 min">75 Min.</small><b><em data-en="from">ab</em>105&nbsp;€</b></div></div><div class="grp"><h5 data-en="Infill">Auffüllen</h5><div class="prow"><span data-en="Lash infill">Wimpern auffüllen</span><small data-en="60 min">60 Min.</small><b><em data-en="from">ab</em>40&nbsp;€</b></div></div></div></div>
         <div class="akt" data-a="5"><h3 data-en="Lifting &amp; brows">Lifting &amp; Brauen</h3><p class="sub" data-en="Lifting always includes tinting">Lifting immer inklusive Färben</p><div class="akt-cols"><div class="grp"><h5 data-en="Lifting">Lifting</h5><div class="prow"><span data-en="Lash lift">Wimpernlifting</span><small data-en="60 min">60 Min.</small><b>55&nbsp;€</b></div><div class="prow"><span data-en="Lash perm">Wimpernwelle</span><small data-en="60 min">60 Min.</small><b>55&nbsp;€</b></div><div class="prow"><span data-en="Brow lift">Augenbrauenlifting</span><small data-en="60 min">60 Min.</small><b>55&nbsp;€</b></div><div class="prow"><span data-en="Lashes and brows">Wimpern und Augenbrauen</span><small data-en="90 min">90 Min.</small><b>100&nbsp;€</b></div></div><div class="grp"><h5 data-en="Tint &amp; tweeze">Färben &amp; Zupfen</h5><div class="prow"><span data-en="Lash tint">Wimpern färben</span><small data-en="15 min">15 Min.</small><b>20&nbsp;€</b></div><div class="prow"><span data-en="Brow tint">Augenbrauen färben</span><small data-en="15 min">15 Min.</small><b>15&nbsp;€</b></div><div class="prow"><span data-en="Brow tweezing">Augenbrauen zupfen</span><small data-en="15 min">15 Min.</small><b>10&nbsp;€</b></div></div></div></div>
         </div>
       </div>
@@ -1510,7 +1511,7 @@ html:has(#sheet.open){overflow:hidden}
           <span class="gc-foot"><span data-en="For you">Für Sie</span><span data-en="First visit">Erster Besuch</span></span>
         </div>
       </div>
-    </div>
+    <i class="rz" aria-hidden="true"></i></div>
   </div>
 </section>
 <section class="finale grain" id="kontakt">
@@ -1531,7 +1532,7 @@ html:has(#sheet.open){overflow:hidden}
   <footer class="foot">
     <div class="wrap">
       <span>© GOLD NAILS Beauty &amp; Spa · Herzogstraße 1 · 80803&nbsp;München</span>
-      <span class="recht-l"><button type="button" data-recht="imp" lang="de">Impressum</button><button type="button" data-recht="dat" lang="de">Datenschutz</button></span>
+      <span class="recht-l"><button type="button" data-recht="imp" data-en="Legal notice">Impressum</button><button type="button" data-recht="dat" data-en="Privacy">Datenschutz</button></span>
       <span class="jr-fuss" data-en="Website by &lt;a href=&quot;https://webstudio-mirku.ch/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Julia &amp;amp; Robin Mirku&lt;/a&gt;&nbsp;· for preview only&nbsp;· &lt;a href=&quot;https://webstudio-mirku.ch/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Visit our website&lt;/a&gt;&nbsp;· photos: Gold Nails&nbsp;· set examples and polish&nbsp;wall: illustrative&nbsp;images">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a>&nbsp;· nur zur Ansicht&nbsp;· <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a>&nbsp;· Fotos: Gold Nails&nbsp;· Set-Beispiele und&nbsp;Lackwand:&nbsp;Symbolbilder</span>
     </div>
   </footer>
@@ -1573,19 +1574,20 @@ const ICON={name:'GOLD NAILS Beauty & Spa',addr:'Herzogstraße 1, 80803 Münch
 const SAL={icon:ICON,icon2:ICON,icon3:ICON};
 let lang='de',cur='icon',selDay=new Date().getDay();
 const jetzt=()=>{try{return new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Berlin'}))}catch(e){return new Date()}};
-const frei=d=>{const y=d.getFullYear(),a=y%19,b=y/100|0,c=y%100,h=(19*a+b-(b>>2)-((b-((b+8)/25|0)+1)/3|0)+15)%30,l=(32+2*(b%4)+2*(c>>2)-h-c%4)%7,m=(a+11*h+22*l)/451|0,n=h+l-7*m+114,o=new Date(y,(n/31|0)-1,n%31+1),k=Math.round((new Date(y,d.getMonth(),d.getDate())-o)/864e5);return [-2,1,39,50,60].includes(k)||['1-1','1-6','5-1','8-15','10-3','11-1','12-25','12-26'].includes((d.getMonth()+1)+'-'+d.getDate())};
-const anf=d=>d.getMonth()===11&&(d.getDate()===24||d.getDate()===31),anfTag=d=>{const n=jetzt();return anf(new Date(n.getFullYear(),n.getMonth(),n.getDate()+(d-n.getDay()+7)%7))&&!!SAL[cur].hours[d]},ANF=()=>tt('Zeiten auf Anfrage','Hours on request');
+const frei=d=>{const y=d.getFullYear(),a=y%19,b=y/100|0,c=y%100,h=(19*a+b-(b>>2)-((b-((b+8)/25|0)+1)/3|0)+15)%30,l=(32+2*(b%4)+2*(c>>2)-h-c%4)%7,m=(a+11*h+22*l)/451|0,n=h+l-7*m+114,o=new Date(y,(n/31|0)-1,n%31+1),k=Math.round((new Date(y,d.getMonth(),d.getDate())-o)/864e5);return [-2,1,39,50,60].includes(k)||['1-6','5-1','8-15','10-3','11-1'].includes((d.getMonth()+1)+'-'+d.getDate())};
+const anf=d=>['12-25','12-26','1-1','1-2'].includes((d.getMonth()+1)+'-'+d.getDate()),anfTag=d=>{const n=jetzt();return anf(new Date(n.getFullYear(),n.getMonth(),n.getDate()+(d-n.getDay()+7)%7))&&!!SAL[cur].hours[d]},ANF=()=>tt('Zeiten auf Anfrage','Hours on request');
 selDay=jetzt().getDay();const std=d=>{const n=jetzt();return frei(new Date(n.getFullYear(),n.getMonth(),n.getDate()+(d-n.getDay()+7)%7))?null:SAL[cur].hours[d]};
 const tt=(de,en)=>lang==='en'?en:de;
 function stat(s){const n=jetzt(),h=frei(n)?null:SAL[s].hours[n.getDay()],t=n.getHours()+n.getMinutes()/60;
   if(h&&anf(n))return {open:false,anf:true,txt:ANF()};
   if(h&&t>=h[0]&&t<h[1])return {open:true,txt:tt('Heute bis '+h[1]+' Uhr geöffnet','Open today until '+(h[1]-12)+' pm')};
   for(let i=0;i<8;i++){const d=(n.getDay()+i)%7,hh=frei(new Date(n.getFullYear(),n.getMonth(),n.getDate()+i))?null:SAL[s].hours[d];if(hh&&i>0&&anf(new Date(n.getFullYear(),n.getMonth(),n.getDate()+i)))return {open:false,anf:true,txt:(i===1?tt('Morgen','Tomorrow'):(lang==='en'?DAYS_EN:DAYS)[d])+': '+(lang==='en'?'hours on request':ANF())};if(hh&&(i>0||t<hh[0]))return {open:false,txt:tt('Öffnet '+(i===0?'heute':i===1?'morgen':DAYS[d])+' um '+hh[0]+' Uhr','Opens '+(i===0?'today':i===1?'tomorrow':DAYS_EN[d])+' at '+hh[0]+' am')}}}
+const fest=d=>{const n=jetzt(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate()+(d-n.getDay()+7)%7),k=(t.getMonth()+1)+'-'+t.getDate();return d&&(frei(t)||anf(t))?', '+(lang==='en'?t.getDate()+' '+t.toLocaleString('en-GB',{month:'long'}):t.getDate()+'.'+(t.getMonth()+1)+'.')+(k==='1-2'?'':tt(' · Feiertag',' · public holiday')):''};
 function renderDays(){const box=$('#days');box.innerHTML='';[1,2,3,4,5,6,0].forEach(d=>{const b=document.createElement('button');const h=std(d);
   b.innerHTML=(lang==='en'?DAYS_EN:DAYS)[d]+(anfTag(d)?'<small class="anf">'+tt('Anfrage','request'):'<small>'+(h?h[0]+'–'+h[1]:'–'))+'</small>';b.className=(d===selDay?'on ':'')+(h?'':'zu');b.setAttribute('role','tab');b.setAttribute('aria-selected',d===selDay);
   b.onclick=()=>{selDay=d;renderDays()};box.appendChild(b)});
   const h=std(selDay),today=selDay===jetzt().getDay();
-  $('#dayInfo').innerHTML=(anfTag(selDay)?ANF():h?tt(h[0]+' bis '+h[1]+' Uhr',h[0]+' am to '+(h[1]-12)+' pm'):tt('Geschlossen','Closed'))+'<small>'+(today&&!anfTag(selDay)?stat(cur).txt:(lang==='en'?DAYS_EN:['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'])[selDay])+''+'</small>'}
+  $('#dayInfo').innerHTML=(anfTag(selDay)?ANF():h?tt(h[0]+' bis '+h[1]+' Uhr',h[0]+' am to '+(h[1]-12)+' pm'):tt('Geschlossen','Closed'))+'<small>'+(today&&!anfTag(selDay)?stat(cur).txt:(lang==='en'?DAYS_EN:['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'])[selDay]+fest(selDay))+'</small>'}
 function renderSalon(){const s=SAL[cur];
   $$('.stagecard').forEach(c=>{const on=c.dataset.s===cur;c.classList.toggle('on',on);c.setAttribute('aria-selected',on);c.querySelector('.sel').textContent=on?tt('Im Blick','In view'):tt('Ansehen','View')});
   $('#siName').textContent=lang==='en'&&s.name_en?s.name_en:s.name;$('#siAddr').textContent=lang==='en'&&s.addr_en?s.addr_en:s.addr;
@@ -1619,7 +1621,7 @@ $('.arr.l').onclick=()=>strip.scrollBy({left:-step(),behavior:'smooth'});$('.arr
 const upd=()=>{const i=Math.round(strip.scrollLeft/step());$$('#dots i').forEach((d,k)=>d.classList.toggle('on',k===i));$('.arr.l').disabled=strip.scrollLeft<4;$('.arr.r').disabled=strip.scrollLeft>strip.scrollWidth-strip.clientWidth-4};
 strip.addEventListener('scroll',upd,{passive:true});upd();addEventListener('resize',upd);
 /* Lightbox */
-const lb=$('#lb');fig.forEach(f=>f.addEventListener('click',()=>{$('#lbImg').src=f.querySelector('img').src;$('#lbCap').textContent=f.querySelector('figcaption').textContent;lb.classList.add('open')}));
+const lb=$('#lb');fig.forEach(f=>{f.tabIndex=0;f.setAttribute('role','button');f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f.click()}})});fig.forEach(f=>f.addEventListener('click',()=>{$('#lbImg').src=f.querySelector('img').src;$('#lbCap').textContent=f.querySelector('figcaption').textContent;lb.classList.add('open')}));
 $('#lbClose').onclick=()=>lb.classList.remove('open');lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('open')});addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
 
 /* ---------- Sprache ---------- */
@@ -1632,6 +1634,9 @@ renderSalon();
 
 
 /* ===== 24.11 Bewegungen ===== */
+let statAlt=jetzt().toDateString()+stat(cur).txt,tagAlt=jetzt().toDateString();
+const statNeu=()=>{if(document.hidden)return;const t=jetzt().toDateString(),k=t+stat(cur).txt;if(k===statAlt)return;statAlt=k;if(t!==tagAlt){tagAlt=t;selDay=jetzt().getDay()}renderSalon()};
+document.addEventListener('visibilitychange',statNeu);setInterval(statNeu,60000);
 const LW={"w": 2200, "h": 188, "bin": 6, "cols": ["be8767", "be8767", "d9af9c", "dbac95", "dcab91", "ddab8f", "d8a284", "b27959", "90644d", "a58373", "d9c0bc", "d9b2a1", "d8ae97", "d7aa92", "d8ab91", "be8b6b", "89624c", "9f8072", "d3b6b3", "d3b6b3", "d3b6b3", "bb886c", "bb886c", "bb886c", "875c46", "8b6459", "d7b5c8", "d7aaad", "d7aaad", "d7aaad", "a87262", "a87262", "835549", "dfbfbe", "e7c6bf", "eac4b7", "eac2b1", "e9beab", "dfaf99", "ae7c62", "9e7c70", "dbb4ad", "e3c4c4", "e7beae", "e6b9a6", "e2b49d", "d7a58d", "a8755d", "8f6b5f", "8f6b5f", "d0b6be", "d0b6be", "d0b6be", "ad806c", "ad806c", "8a6252", "917972", "9a7b73", "deb5ba", "e4aca5", "e5aa9e", "e3a596", "e0a493", "c4846e", "906050", "a0706f", "daaebb", "dba09c", "dd9f96", "da998f", "d5968c", "b57166", "8c5c56", "947774", "aa6d75", "d09bb7", "cc8592", "c78189", "c37e84", "b67274", "844847", "8a6b68", "d8919f", "e5aabb", "ecaba9", "eaa6a0", "e7a19a", "e19992", "ba6a64", "9c726e", "c87d8c", "e49dbb", "e894a6", "e6909d", "e38d99", "df8e97", "bb6366", "8d5354", "862d3b", "9c5772", "b14857", "af4349", "aa4045", "ab5055", "7a1f26", "5a2d2e", "5f0a18", "7a273f", "832730", "7b2027", "782327", "7d3639", "580e11", "482625", "876c68", "5e1924", "712d39", "73232b", "6e1f25", "723037", "591517", "330506", "3f0206", "844654", "842f2d", "882a25", "802825", "540c0a", "5d030c", "c31731", "c63349", "ca1e2a", "c5232d", "b52a38", "840517", "3b0207", "390713", "5b3349", "5b242a", "58252a", "603a42", "491f22", "422622", "94827b", "83535a", "9c6a80", "aa7782", "b0787d", "ac7579", "a67177", "825355", "7d6864", "876077", "9c749d", "9c749d", "9c749d", "996c81", "996c81", "996c81", "735462", "7f657d", "9b81ba", "aa91cb", "ad8cc6", "aa88c1", "a986bd", "937096", "745a74", "928384", "b8a2cb", "c7b9dd", "cdb7d4", "ccb6d2", "cab2ce", "c6afca", "7f6b78", "8e7e7a", "3b2735", "4c3351", "573e65", "553956", "533852", "5d445c", "4f3449", "2c192a", "2c192a", "090f30", "182b5e", "292d5a", "1c1e4e", "1d224f", "34355b", "0f1233", "13162a", "121b28", "011135", "1f4e82", "102d52", "092b52", "0a2b51", "1e324f", "051737", "051737", "06182e", "2c567b", "1e4964", "18465d", "1b465a", "305366", "06293f", "06293f", "24384a", "04344a", "135878", "105970", "08566d", "12586b", "1a515f", "083642", "567372", "4c8489", "72a6a9", "6aa19e", "6aa19d", "679e99", "6d9993", "54746f", "8d897c", "3b442c", "576c62", "5e694e", "5b6243", "5c6241", "6a6f4f", "555535", "8d8372", "494216", "696944", "81783f", "867934", "877a33", "887b3b", "7c6c2c", "716236", "665815", "908233", "ac9731", "b0981e", "b1991f", "b59c31", "ae931e", "9a8644", "9f8a38", "d4b214", "efd141", "f6d418", "f6d315", "f5d316", "f4d11a", "d4a816", "ae7b18", "ed9e1d", "f6b050", "fbaa30", "fbac2f", "fbaa32", "f69f2b", "af7324", "ad591c", "f48837", "f9994e", "fd9739", "fd9638", "fd973c", "f78935", "954e22", "1b0602", "3a4156", "1f1f21", "21201e", "171614", "33302c", "090807", "020302", "020408", "263136", "1e1d1c", "1e1c19", "201e1c", "35312e", "423e3b", "877b72", "dbdada", "e8e6e4", "edeae7", "efeae7", "efebe7", "e3dfda", "9a8c80", "cdc6c0", "e0dcda", "e9e8e7", "ece9e6", "ede9e6", "ede9e6", "e6e2de", "988c82", "615a53", "8a8c90", "bec8d4", "cbc9c8", "cbc8c4", "cbc8c4", "857e76", "6a6157", "614830", "664b24", "a28c6c", "cba96d", "cba561", "caa562", "c1a26e", "846a45", "846a45", "725f4c", "faf9fa", "eae8ef", "e8e2da", "e2dad1", "f6f3f0", "c6c2c0", "706669", "493c36", "5d5b5d", "74758b", "70626e", "776167", "787880", "747071", "544d4e", "5d5152", "463841", "705e7d", "7f6781", "866e7f", "8a7081", "90777f", "776770", "776770", "665b59", "47454a", "89a4c2", "c2d1be", "aec0df", "afbdcf", "c9c8c8", "838285", "838285", "665a57", "817c77", "cee4ce", "dedfc5", "beb9d0", "c7c8d6", "d6ccc0", "d6ccc0", "d2bfb6"]};
 const hx=h=>[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];
 const lighten=(c,k)=>'#'+c.map(v=>Math.round(v+(255-v)*k).toString(16).padStart(2,'0')).join('');
@@ -1663,10 +1668,17 @@ function choose(hex,x,y){if(picked===hex)return;picked=hex;
 }
 /* 2 Tropfen: einmal beim Erscheinen */
 new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){$('#drips').classList.add('flow');o.disconnect()}}),{threshold:.2}).observe($('#drips'));
+/* Farbabstand nach Auge (Lab), wie Moon */
+const labF=c=>{const [r,g,b]=c.map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}),f=v=>v>.008856?Math.cbrt(v):7.787*v+16/116,x=f((.4124*r+.3576*g+.1805*b)/.9505),y=f(.2126*r+.7152*g+.0722*b),z=f((.0193*r+.1192*g+.9505*b)/1.089);return [116*y-16,500*(x-y),200*(y-z)]};
+const fern=(a,b)=>{const p=labF(a),q=labF(b);return Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])};
+const passt=(a,b,v)=>fern(a,b)<=({rot:28,schwarz:17}[v]||22);
 /* Chip: Wandfarbe ins Set-Studio */
-{const ch=$('#wandChip');if(ch)ch.addEventListener('click',()=>{if(!picked)return;const c=hx(picked);let best=null,bd=1e9;
+{const ch=$('#wandChip');if(ch)ch.addEventListener('click',()=>{if(!picked)return;window.__wandFest=st.fin&&!COLFIN(st.fin)?[lab('fin',st.fin),picked,!$$('#segCol button').some(b=>{const m=(b.getAttribute('style')||'').match(/--c:#([0-9a-fA-F]{6})/);return !b.hidden&&m&&passt(hx(picked),hx(m[1]),b.dataset.v)})]:null;if(window.__wandFest)return;const c=hx(picked);let best=null,bd=1e9;
   $$('#segCol button').forEach(b=>{if(b.hidden||b.disabled)return;const m=(b.getAttribute('style')||'').match(/--c:#([0-9a-fA-F]{6})/);if(!m)return;const q=hx(m[1]);const dd=(q[0]-c[0])**2+(q[1]-c[1])**2+(q[2]-c[2])**2;if(dd<bd){bd=dd;best=b}});
   if(best&&!best.classList.contains('on')){const pal=$('#palBtn');if(best.offsetParent===null&&pal&&!$('#colCtrl').classList.contains('pal'))pal.click();best.click()}})}
+/* Set-Studio am Telefon: Knopf bleibt unter dem Finger, auch wenn die Karte darueber waechst (wie Moon) */
+{const at=$('#atelier');let b=null,y0=0;const halt=()=>{if(!b||!b.isConnected)return;const d=b.getBoundingClientRect().top-y0;if(Math.abs(d)>1&&Math.abs(d)<240)scrollBy({top:d,behavior:'instant'})};
+ at&&at.addEventListener('click',e=>{b=null;if(innerWidth>900)return;const k=e.target.closest('.ctrl button');if(!k||k.offsetParent===null)return;b=k;y0=k.getBoundingClientRect().top;setTimeout(halt,0);requestAnimationFrame(()=>{halt();b=null})},true)}
 /* 6 Tipp-Glanz */
 addEventListener('pointerdown',e=>{if(!hero.classList.contains('live')||e.button>0)return;if(e.target.closest('input,.regal-in'))return;const s=document.createElement('span');s.className='splash';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);setTimeout(()=>s.parentNode&&s.parentNode.removeChild(s),600)},{passive:true});
 /* 5 Lackband läuft mit der Galerie */
@@ -1726,7 +1738,7 @@ const LEN={natur:'Kurz natur (Maniküre mit Shellac)',kurz:'Kurz',medium:'Medium
 const FIN={farbe:'einfarbig',french:'mit French',ombre:'mit Babyboomer',geo:'mit Gold-Linien'};
 /* Jedes wählbare Set ist ein echtes Foto dieser Hand: Länge|Form|Finish|Farbe|Effekt → Bild */
 const FR={natur:'11',
- 'xl|mandel|french|-|none|milky|rot':'c_xl-mandel-french-milky-rot_xl28.webp',
+ 'xl|mandel|french|-|none|milky|rot':'c_xl-mandel-french-milky-rot_xl28_t22.webp',
  'xl|mandel|french|-|none|milky|rot||T2':'k_xl-mandel-french-milky-rot_T2_xl28.webp',
  'xl|mandel|french|-|none|milky|rot||T3':'k_xl-mandel-french-milky-rot_T3_xl28.webp',
  'xl|mandel|french|-|none|milky|rot||T4':'k_xl-mandel-french-milky-rot_T4_xl28.webp',
@@ -1751,22 +1763,22 @@ const FR={natur:'11',
  'kurz|mandel|french|-|none|rosa|weiss|fein':'c_kurz-mandel-frenchfein-rosa-weiss_v3_op28.webp',
  'lang|eckig|french|-|none|milky|rot|fein':'c_lang-eckig-frenchfein-milky-rot_v2.webp',
  'lang|eckig|french|-|none|milky|schwarz|fein':'c_lang-eckig-frenchfein-milky-schwarz_v2.webp',
- 'lang|eckig|french|-|none|milky|weiss|fein':'c_lang-eckig-frenchfein-milky-weiss_v2.webp',
+ 'lang|eckig|french|-|none|milky|weiss|fein':'c_lang-eckig-frenchfein-milky-weiss_v2_t22.webp',
  'lang|eckig|french|-|none|nude|rot|fein':'c_lang-eckig-frenchfein-nude-rot_v3_op28.webp',
  'lang|eckig|french|-|none|nude|schwarz|fein':'c_lang-eckig-frenchfein-nude-schwarz_v3_op28.webp',
  'lang|eckig|french|-|none|nude|weiss|fein':'c_lang-eckig-frenchfein-nude-weiss_v3_op28.webp',
  'lang|eckig|french|-|none|rosa|rot|fein':'c_lang-eckig-frenchfein-rosa-rot_v3_op28.webp',
  'lang|eckig|french|-|none|rosa|schwarz|fein':'c_lang-eckig-frenchfein-rosa-schwarz_v3_op28.webp',
  'lang|eckig|french|-|none|rosa|weiss|fein':'c_lang-eckig-frenchfein-rosa-weiss_v3_op28.webp',
- 'lang|mandel|french|-|none|milky|rot|fein':'c_lang-mandel-frenchfein-milky-rot_v2.webp',
- 'lang|mandel|french|-|none|milky|schwarz|fein':'c_lang-mandel-frenchfein-milky-schwarz_v2.webp',
- 'lang|mandel|french|-|none|milky|weiss|fein':'c_lang-mandel-frenchfein-milky-weiss_v2.webp',
- 'lang|mandel|french|-|none|nude|rot|fein':'c_lang-mandel-frenchfein-nude-rot_v3_op28.webp',
- 'lang|mandel|french|-|none|nude|schwarz|fein':'c_lang-mandel-frenchfein-nude-schwarz_v3_op28.webp',
- 'lang|mandel|french|-|none|nude|weiss|fein':'c_lang-mandel-frenchfein-nude-weiss_v3_op28.webp',
- 'lang|mandel|french|-|none|rosa|rot|fein':'c_lang-mandel-frenchfein-rosa-rot_v3_op28.webp',
- 'lang|mandel|french|-|none|rosa|schwarz|fein':'c_lang-mandel-frenchfein-rosa-schwarz_v3_op28.webp',
- 'lang|mandel|french|-|none|rosa|weiss|fein':'c_lang-mandel-frenchfein-rosa-weiss_v3_op28.webp',
+ 'lang|mandel|french|-|none|milky|rot|fein':'c_lang-mandel-frenchfein-milky-rot_v2_t22.webp',
+ 'lang|mandel|french|-|none|milky|schwarz|fein':'c_lang-mandel-frenchfein-milky-schwarz_v2_t22.webp',
+ 'lang|mandel|french|-|none|milky|weiss|fein':'c_lang-mandel-frenchfein-milky-weiss_v2_t22.webp',
+ 'lang|mandel|french|-|none|nude|rot|fein':'c_lang-mandel-frenchfein-nude-rot_v3_op28_t22.webp',
+ 'lang|mandel|french|-|none|nude|schwarz|fein':'c_lang-mandel-frenchfein-nude-schwarz_v3_op28_t22.webp',
+ 'lang|mandel|french|-|none|nude|weiss|fein':'c_lang-mandel-frenchfein-nude-weiss_v3_op28_t22.webp',
+ 'lang|mandel|french|-|none|rosa|rot|fein':'c_lang-mandel-frenchfein-rosa-rot_v3_op28_t22.webp',
+ 'lang|mandel|french|-|none|rosa|schwarz|fein':'c_lang-mandel-frenchfein-rosa-schwarz_v3_op28_t22.webp',
+ 'lang|mandel|french|-|none|rosa|weiss|fein':'c_lang-mandel-frenchfein-rosa-weiss_v3_op28_t22.webp',
  'medium|eckig|french|-|none|milky|rot|fein':'c_medium-eckig-frenchfein-milky-rot_v2.webp',
  'medium|eckig|french|-|none|milky|schwarz|fein':'c_medium-eckig-frenchfein-milky-schwarz_v2.webp',
  'medium|eckig|french|-|none|milky|weiss|fein':'c_medium-eckig-frenchfein-milky-weiss_v2.webp',
@@ -2121,7 +2133,7 @@ const FR={natur:'11',
  'kurz|eckig|farbe|bordeaux|none||||T3':'k_kurz-eckig-bordeaux_T3_v4.webp',
  'kurz|eckig|farbe|bordeaux|none||||T4':'k_kurz-eckig-bordeaux_T4_v4.webp',
  'kurz|eckig|farbe|bordeaux|none||||T5':'k_kurz-eckig-bordeaux_T5_v4.webp',
- 'kurz|eckig|farbe|aqua|none|||geo':'c_kurz-eckig-geo-aqua.webp',
+ 'kurz|eckig|farbe|aqua|none|||geo':'c_kurz-eckig-geo-aqua_t22.webp',
  'kurz|eckig|farbe|aqua|none|||geo|T2':'k_kurz-eckig-geo-aqua_T2_v2.webp',
  'kurz|eckig|farbe|aqua|none|||geo|T3':'k_kurz-eckig-geo-aqua_T3_v2.webp',
  'kurz|eckig|farbe|aqua|none|||geo|T4':'k_kurz-eckig-geo-aqua_T4_v2.webp',
@@ -2136,7 +2148,7 @@ const FR={natur:'11',
  'kurz|eckig|farbe|flieder|none|||geo|T3':'k_kurz-eckig-geo-flieder_T3_v2.webp',
  'kurz|eckig|farbe|flieder|none|||geo|T4':'k_kurz-eckig-geo-flieder_T4_v2.webp',
  'kurz|eckig|farbe|flieder|none|||geo|T5':'k_kurz-eckig-geo-flieder_T5_v2.webp',
- 'kurz|eckig|farbe|mauve|none|||geo':'c_kurz-eckig-geo-mauve.webp',
+ 'kurz|eckig|farbe|mauve|none|||geo':'c_kurz-eckig-geo-mauve_t22.webp',
  'kurz|eckig|farbe|mauve|none|||geo|T2':'k_kurz-eckig-geo-mauve_T2_v2.webp',
  'kurz|eckig|farbe|mauve|none|||geo|T3':'k_kurz-eckig-geo-mauve_T3_v2.webp',
  'kurz|eckig|farbe|mauve|none|||geo|T4':'k_kurz-eckig-geo-mauve_T4_v2.webp',
@@ -2286,92 +2298,92 @@ const FR={natur:'11',
  'lang|mandel|ombre|-|none||||T3':'k_lang-mandel-baby_T3_v2.webp',
  'lang|mandel|ombre|-|none||||T4':'k_lang-mandel-baby_T4_v2.webp',
  'lang|mandel|ombre|-|none||||T5':'k_lang-mandel-baby_T5_v2.webp',
- 'lang|mandel|french|-|none|milky|rot':'c_lang-mandel-french-milky-rot_b28.webp',
+ 'lang|mandel|french|-|none|milky|rot':'c_lang-mandel-french-milky-rot_b28_t22.webp',
  'lang|mandel|french|-|none|milky|rot||T2':'k_lang-mandel-french-milky-rot_T2_v2.webp',
  'lang|mandel|french|-|none|milky|rot||T3':'k_lang-mandel-french-milky-rot_T3_v2.webp',
  'lang|mandel|french|-|none|milky|rot||T4':'k_lang-mandel-french-milky-rot_T4_v2.webp',
  'lang|mandel|french|-|none|milky|rot||T5':'k_lang-mandel-french-milky-rot_T5_v2.webp',
- 'lang|mandel|french|-|none|milky|schwarz':'c_lang-mandel-french-milky-schwarz_b28.webp',
+ 'lang|mandel|french|-|none|milky|schwarz':'c_lang-mandel-french-milky-schwarz_b28_t22.webp',
  'lang|mandel|french|-|none|milky|schwarz||T2':'k_lang-mandel-french-milky-schwarz_T2_v2.webp',
  'lang|mandel|french|-|none|milky|schwarz||T3':'k_lang-mandel-french-milky-schwarz_T3_v2.webp',
  'lang|mandel|french|-|none|milky|schwarz||T4':'k_lang-mandel-french-milky-schwarz_T4_v2.webp',
  'lang|mandel|french|-|none|milky|schwarz||T5':'k_lang-mandel-french-milky-schwarz_T5_v2.webp',
- 'lang|mandel|french|-|none|milky|weiss':'c_lang-mandel-french-milky-weiss_v2.webp',
+ 'lang|mandel|french|-|none|milky|weiss':'c_lang-mandel-french-milky-weiss_v2_t22.webp',
  'lang|mandel|french|-|none|milky|weiss||T2':'k_lang-mandel-frenchfein-milky-weiss_T2_v3.webp',
  'lang|mandel|french|-|none|milky|weiss||T3':'k_lang-mandel-frenchfein-milky-weiss_T3_v3.webp',
  'lang|mandel|french|-|none|milky|weiss||T4':'k_lang-mandel-frenchfein-milky-weiss_T4_v3.webp',
  'lang|mandel|french|-|none|milky|weiss||T5':'k_lang-mandel-frenchfein-milky-weiss_T5_v3.webp',
- 'lang|mandel|french|-|none|nude|rot':'c_lang-mandel-french-nude-rot_b28.webp',
+ 'lang|mandel|french|-|none|nude|rot':'c_lang-mandel-french-nude-rot_b28_t22.webp',
  'lang|mandel|french|-|none|nude|rot||T2':'k_lang-mandel-french-nude-rot_T2_v2.webp',
  'lang|mandel|french|-|none|nude|rot||T3':'k_lang-mandel-french-nude-rot_T3_v2.webp',
  'lang|mandel|french|-|none|nude|rot||T4':'k_lang-mandel-french-nude-rot_T4_v2.webp',
  'lang|mandel|french|-|none|nude|rot||T5':'k_lang-mandel-french-nude-rot_T5_v2.webp',
- 'lang|mandel|french|-|none|nude|schwarz':'c_lang-mandel-french-nude-schwarz_b28.webp',
+ 'lang|mandel|french|-|none|nude|schwarz':'c_lang-mandel-french-nude-schwarz_b28_t22.webp',
  'lang|mandel|french|-|none|nude|schwarz||T2':'k_lang-mandel-french-nude-schwarz_T2_v2.webp',
  'lang|mandel|french|-|none|nude|schwarz||T3':'k_lang-mandel-french-nude-schwarz_T3_v2.webp',
  'lang|mandel|french|-|none|nude|schwarz||T4':'k_lang-mandel-french-nude-schwarz_T4_v2.webp',
  'lang|mandel|french|-|none|nude|schwarz||T5':'k_lang-mandel-french-nude-schwarz_T5_v2.webp',
- 'lang|mandel|french|-|none|nude|weiss':'c_lang-mandel-french-nude-weiss_b28.webp',
+ 'lang|mandel|french|-|none|nude|weiss':'c_lang-mandel-french-nude-weiss_b28_t22.webp',
  'lang|mandel|french|-|none|nude|weiss||T2':'k_lang-mandel-french-nude-weiss_T2_v2.webp',
  'lang|mandel|french|-|none|nude|weiss||T3':'k_lang-mandel-french-nude-weiss_T3_v2.webp',
  'lang|mandel|french|-|none|nude|weiss||T4':'k_lang-mandel-french-nude-weiss_T4_v2.webp',
  'lang|mandel|french|-|none|nude|weiss||T5':'k_lang-mandel-french-nude-weiss_T5_v2.webp',
- 'lang|mandel|french|-|none|rosa|rot':'c_lang-mandel-french-rosa-rot_b28.webp',
+ 'lang|mandel|french|-|none|rosa|rot':'c_lang-mandel-french-rosa-rot_b28_t22.webp',
  'lang|mandel|french|-|none|rosa|rot||T2':'k_lang-mandel-french-rosa-rot_T2_v2.webp',
  'lang|mandel|french|-|none|rosa|rot||T3':'k_lang-mandel-french-rosa-rot_T3_v2.webp',
  'lang|mandel|french|-|none|rosa|rot||T4':'k_lang-mandel-french-rosa-rot_T4_v2.webp',
  'lang|mandel|french|-|none|rosa|rot||T5':'k_lang-mandel-french-rosa-rot_T5_v2.webp',
- 'lang|mandel|french|-|none|rosa|schwarz':'c_lang-mandel-french-rosa-schwarz_b28.webp',
+ 'lang|mandel|french|-|none|rosa|schwarz':'c_lang-mandel-french-rosa-schwarz_b28_t22.webp',
  'lang|mandel|french|-|none|rosa|schwarz||T2':'k_lang-mandel-french-rosa-schwarz_T2_v2.webp',
  'lang|mandel|french|-|none|rosa|schwarz||T3':'k_lang-mandel-french-rosa-schwarz_T3_v2.webp',
  'lang|mandel|french|-|none|rosa|schwarz||T4':'k_lang-mandel-french-rosa-schwarz_T4_v2.webp',
  'lang|mandel|french|-|none|rosa|schwarz||T5':'k_lang-mandel-french-rosa-schwarz_T5_v2.webp',
- 'lang|mandel|french|-|none|rosa|weiss':'c_lang-mandel-french-rosa-weiss_b28.webp',
+ 'lang|mandel|french|-|none|rosa|weiss':'c_lang-mandel-french-rosa-weiss_b28_t22.webp',
  'lang|mandel|french|-|none|rosa|weiss||T2':'k_lang-mandel-french-rosa-weiss_T2_v2.webp',
  'lang|mandel|french|-|none|rosa|weiss||T3':'k_lang-mandel-french-rosa-weiss_T3_v2.webp',
  'lang|mandel|french|-|none|rosa|weiss||T4':'k_lang-mandel-french-rosa-weiss_T4_v2.webp',
  'lang|mandel|french|-|none|rosa|weiss||T5':'k_lang-mandel-french-rosa-weiss_T5_v2.webp',
- 'lang|mandel|farbe|aqua|none|||geo':'c_lang-mandel-geo-aqua.webp',
+ 'lang|mandel|farbe|aqua|none|||geo':'c_lang-mandel-geo-aqua_t22.webp',
  'lang|mandel|farbe|aqua|none|||geo|T2':'k_lang-mandel-geo-aqua_T2_v2.webp',
  'lang|mandel|farbe|aqua|none|||geo|T3':'k_lang-mandel-geo-aqua_T3_v2.webp',
  'lang|mandel|farbe|aqua|none|||geo|T4':'k_lang-mandel-geo-aqua_T4_v2.webp',
  'lang|mandel|farbe|aqua|none|||geo|T5':'k_lang-mandel-geo-aqua_T5_v2.webp',
- 'lang|mandel|farbe|bordeaux|none|||geo':'c_lang-mandel-geo-bordeaux.webp',
+ 'lang|mandel|farbe|bordeaux|none|||geo':'c_lang-mandel-geo-bordeaux_t22.webp',
  'lang|mandel|farbe|bordeaux|none|||geo|T2':'k_lang-mandel-geo-bordeaux_T2_v2.webp',
  'lang|mandel|farbe|bordeaux|none|||geo|T3':'k_lang-mandel-geo-bordeaux_T3_v2.webp',
  'lang|mandel|farbe|bordeaux|none|||geo|T4':'k_lang-mandel-geo-bordeaux_T4_v2.webp',
  'lang|mandel|farbe|bordeaux|none|||geo|T5':'k_lang-mandel-geo-bordeaux_T5_v2.webp',
- 'lang|mandel|farbe|flieder|none|||geo':'c_lang-mandel-geo-flieder.webp',
+ 'lang|mandel|farbe|flieder|none|||geo':'c_lang-mandel-geo-flieder_t22.webp',
  'lang|mandel|farbe|flieder|none|||geo|T2':'k_lang-mandel-geo-flieder_T2_v2.webp',
  'lang|mandel|farbe|flieder|none|||geo|T3':'k_lang-mandel-geo-flieder_T3_v2.webp',
  'lang|mandel|farbe|flieder|none|||geo|T4':'k_lang-mandel-geo-flieder_T4_v2.webp',
  'lang|mandel|farbe|flieder|none|||geo|T5':'k_lang-mandel-geo-flieder_T5_v2.webp',
- 'lang|mandel|farbe|mauve|none|||geo':'c_lang-mandel-geo-mauve.webp',
+ 'lang|mandel|farbe|mauve|none|||geo':'c_lang-mandel-geo-mauve_t22.webp',
  'lang|mandel|farbe|mauve|none|||geo|T2':'k_lang-mandel-geo-mauve_T2_v2.webp',
  'lang|mandel|farbe|mauve|none|||geo|T3':'k_lang-mandel-geo-mauve_T3_v2.webp',
  'lang|mandel|farbe|mauve|none|||geo|T4':'k_lang-mandel-geo-mauve_T4_v2.webp',
  'lang|mandel|farbe|mauve|none|||geo|T5':'k_lang-mandel-geo-mauve_T5_v2.webp',
- 'lang|mandel|milky|-|none|||geo':'c_lang-mandel-geo-milky.webp',
+ 'lang|mandel|milky|-|none|||geo':'c_lang-mandel-geo-milky_t22.webp',
  'lang|mandel|milky|-|none|||geo|T2':'k_lang-mandel-geo-milky_T2_v2.webp',
  'lang|mandel|milky|-|none|||geo|T3':'k_lang-mandel-geo-milky_T3_v2.webp',
  'lang|mandel|milky|-|none|||geo|T4':'k_lang-mandel-geo-milky_T4_v2.webp',
  'lang|mandel|milky|-|none|||geo|T5':'k_lang-mandel-geo-milky_T5_v2.webp',
- 'lang|mandel|farbe|nude|none|||geo':'c_lang-mandel-geo-nude.webp',
+ 'lang|mandel|farbe|nude|none|||geo':'c_lang-mandel-geo-nude_t22.webp',
  'lang|mandel|farbe|nude|none|||geo|T2':'k_lang-mandel-geo-nude_T2_v2.webp',
  'lang|mandel|farbe|nude|none|||geo|T3':'k_lang-mandel-geo-nude_T3_v2.webp',
  'lang|mandel|farbe|nude|none|||geo|T4':'k_lang-mandel-geo-nude_T4_v2.webp',
  'lang|mandel|farbe|nude|none|||geo|T5':'k_lang-mandel-geo-nude_T5_v2.webp',
- 'lang|mandel|farbe|rosa|none|||geo':'c_lang-mandel-geo-rosa.webp',
+ 'lang|mandel|farbe|rosa|none|||geo':'c_lang-mandel-geo-rosa_t22.webp',
  'lang|mandel|farbe|rosa|none|||geo|T2':'k_lang-mandel-geo-rosa_T2_v2.webp',
  'lang|mandel|farbe|rosa|none|||geo|T3':'k_lang-mandel-geo-rosa_T3_v2.webp',
  'lang|mandel|farbe|rosa|none|||geo|T4':'k_lang-mandel-geo-rosa_T4_v2.webp',
  'lang|mandel|farbe|rosa|none|||geo|T5':'k_lang-mandel-geo-rosa_T5_v2.webp',
- 'lang|mandel|farbe|rot|none|||geo':'c_lang-mandel-geo-rot.webp',
+ 'lang|mandel|farbe|rot|none|||geo':'c_lang-mandel-geo-rot_t22.webp',
  'lang|mandel|farbe|rot|none|||geo|T2':'k_lang-mandel-geo-rot_T2_v2.webp',
  'lang|mandel|farbe|rot|none|||geo|T3':'k_lang-mandel-geo-rot_T3_v2.webp',
  'lang|mandel|farbe|rot|none|||geo|T4':'k_lang-mandel-geo-rot_T4_v2.webp',
  'lang|mandel|farbe|rot|none|||geo|T5':'k_lang-mandel-geo-rot_T5_v2.webp',
- 'lang|mandel|farbe|schwarz|none|||geo':'c_lang-mandel-geo-schwarz.webp',
+ 'lang|mandel|farbe|schwarz|none|||geo':'c_lang-mandel-geo-schwarz_t22.webp',
  'lang|mandel|farbe|schwarz|none|||geo|T2':'k_lang-mandel-geo-schwarz_T2_v2.webp',
  'lang|mandel|farbe|schwarz|none|||geo|T3':'k_lang-mandel-geo-schwarz_T3_v2.webp',
  'lang|mandel|farbe|schwarz|none|||geo|T4':'k_lang-mandel-geo-schwarz_T4_v2.webp',
@@ -2411,7 +2423,7 @@ const FR={natur:'11',
  'medium|eckig|farbe|schwarz|none|||geo|T3':'k_medium-eckig-geo-schwarz_T3_v2.webp',
  'medium|eckig|farbe|schwarz|none|||geo|T4':'k_medium-eckig-geo-schwarz_T4_v2.webp',
  'medium|eckig|farbe|schwarz|none|||geo|T5':'k_medium-eckig-geo-schwarz_T5_v2.webp',
- 'medium|mandel|farbe|aqua|none|||geo':'c_medium-mandel-geo-aqua.webp',
+ 'medium|mandel|farbe|aqua|none|||geo':'c_medium-mandel-geo-aqua_t22.webp',
  'medium|mandel|farbe|aqua|none|||geo|T2':'k_medium-mandel-geo-aqua_T2_v2.webp',
  'medium|mandel|farbe|aqua|none|||geo|T3':'k_medium-mandel-geo-aqua_T3_v2.webp',
  'medium|mandel|farbe|aqua|none|||geo|T4':'k_medium-mandel-geo-aqua_T4_v2.webp',
@@ -2476,42 +2488,42 @@ const FR={natur:'11',
  'xl|mandel|ombre|-|none||||T3':'k_xl-mandel-baby_T3_v2.webp',
  'xl|mandel|ombre|-|none||||T4':'k_xl-mandel-baby_T4_v2.webp',
  'xl|mandel|ombre|-|none||||T5':'k_xl-mandel-baby_T5_v2.webp',
- 'xl|mandel|french|-|none|milky|schwarz':'c_xl-mandel-french-milky-schwarz_xl28.webp',
+ 'xl|mandel|french|-|none|milky|schwarz':'c_xl-mandel-french-milky-schwarz_xl28_t22.webp',
  'xl|mandel|french|-|none|milky|schwarz||T2':'k_xl-mandel-french-milky-schwarz_T2_xl28.webp',
  'xl|mandel|french|-|none|milky|schwarz||T3':'k_xl-mandel-french-milky-schwarz_T3_xl28.webp',
  'xl|mandel|french|-|none|milky|schwarz||T4':'k_xl-mandel-french-milky-schwarz_T4_xl28.webp',
  'xl|mandel|french|-|none|milky|schwarz||T5':'k_xl-mandel-french-milky-schwarz_T5_xl28.webp',
- 'xl|mandel|french|-|none|milky|weiss':'c_xl-mandel-french-milky-weiss_xl28.webp',
+ 'xl|mandel|french|-|none|milky|weiss':'c_xl-mandel-french-milky-weiss_xl28_t22.webp',
  'xl|mandel|french|-|none|milky|weiss||T2':'k_xl-mandel-french-milky-weiss_T2_xl28.webp',
  'xl|mandel|french|-|none|milky|weiss||T3':'k_xl-mandel-french-milky-weiss_T3_xl28.webp',
  'xl|mandel|french|-|none|milky|weiss||T4':'k_xl-mandel-french-milky-weiss_T4_xl28.webp',
  'xl|mandel|french|-|none|milky|weiss||T5':'k_xl-mandel-french-milky-weiss_T5_xl28.webp',
- 'xl|mandel|french|-|none|nude|rot':'c_xl-mandel-french-nude-rot_xl28.webp',
+ 'xl|mandel|french|-|none|nude|rot':'c_xl-mandel-french-nude-rot_xl28_t22.webp',
  'xl|mandel|french|-|none|nude|rot||T2':'k_xl-mandel-french-nude-rot_T2_xl28.webp',
  'xl|mandel|french|-|none|nude|rot||T3':'k_xl-mandel-french-nude-rot_T3_xl28.webp',
  'xl|mandel|french|-|none|nude|rot||T4':'k_xl-mandel-french-nude-rot_T4_xl28.webp',
  'xl|mandel|french|-|none|nude|rot||T5':'k_xl-mandel-french-nude-rot_T5_xl28.webp',
- 'xl|mandel|french|-|none|nude|schwarz':'c_xl-mandel-french-nude-schwarz_xl28.webp',
+ 'xl|mandel|french|-|none|nude|schwarz':'c_xl-mandel-french-nude-schwarz_xl28_t22.webp',
  'xl|mandel|french|-|none|nude|schwarz||T2':'k_xl-mandel-french-nude-schwarz_T2_xl28.webp',
  'xl|mandel|french|-|none|nude|schwarz||T3':'k_xl-mandel-french-nude-schwarz_T3_xl28.webp',
  'xl|mandel|french|-|none|nude|schwarz||T4':'k_xl-mandel-french-nude-schwarz_T4_xl28.webp',
  'xl|mandel|french|-|none|nude|schwarz||T5':'k_xl-mandel-french-nude-schwarz_T5_xl28.webp',
- 'xl|mandel|french|-|none|nude|weiss':'c_xl-mandel-french-nude-weiss_xl28.webp',
+ 'xl|mandel|french|-|none|nude|weiss':'c_xl-mandel-french-nude-weiss_xl28_t22.webp',
  'xl|mandel|french|-|none|nude|weiss||T2':'k_xl-mandel-french-nude-weiss_T2_xl28.webp',
  'xl|mandel|french|-|none|nude|weiss||T3':'k_xl-mandel-french-nude-weiss_T3_xl28.webp',
  'xl|mandel|french|-|none|nude|weiss||T4':'k_xl-mandel-french-nude-weiss_T4_xl28.webp',
  'xl|mandel|french|-|none|nude|weiss||T5':'k_xl-mandel-french-nude-weiss_T5_xl28.webp',
- 'xl|mandel|french|-|none|rosa|rot':'c_xl-mandel-french-rosa-rot_xl28.webp',
+ 'xl|mandel|french|-|none|rosa|rot':'c_xl-mandel-french-rosa-rot_xl28_t22.webp',
  'xl|mandel|french|-|none|rosa|rot||T2':'k_xl-mandel-french-rosa-rot_T2_xl28.webp',
  'xl|mandel|french|-|none|rosa|rot||T3':'k_xl-mandel-french-rosa-rot_T3_xl28.webp',
  'xl|mandel|french|-|none|rosa|rot||T4':'k_xl-mandel-french-rosa-rot_T4_xl28.webp',
  'xl|mandel|french|-|none|rosa|rot||T5':'k_xl-mandel-french-rosa-rot_T5_xl28.webp',
- 'xl|mandel|french|-|none|rosa|schwarz':'c_xl-mandel-french-rosa-schwarz_xl28.webp',
+ 'xl|mandel|french|-|none|rosa|schwarz':'c_xl-mandel-french-rosa-schwarz_xl28_t22.webp',
  'xl|mandel|french|-|none|rosa|schwarz||T2':'k_xl-mandel-french-rosa-schwarz_T2_xl28.webp',
  'xl|mandel|french|-|none|rosa|schwarz||T3':'k_xl-mandel-french-rosa-schwarz_T3_xl28.webp',
  'xl|mandel|french|-|none|rosa|schwarz||T4':'k_xl-mandel-french-rosa-schwarz_T4_xl28.webp',
  'xl|mandel|french|-|none|rosa|schwarz||T5':'k_xl-mandel-french-rosa-schwarz_T5_xl28.webp',
- 'xl|mandel|french|-|none|rosa|weiss':'c_xl-mandel-french-rosa-weiss_xl28.webp',
+ 'xl|mandel|french|-|none|rosa|weiss':'c_xl-mandel-french-rosa-weiss_xl28_t22.webp',
  'xl|mandel|french|-|none|rosa|weiss||T2':'k_xl-mandel-french-rosa-weiss_T2_xl28.webp',
  'xl|mandel|french|-|none|rosa|weiss||T3':'k_xl-mandel-french-rosa-weiss_T3_xl28.webp',
  'xl|mandel|french|-|none|rosa|weiss||T4':'k_xl-mandel-french-rosa-weiss_T4_xl28.webp',
@@ -2561,47 +2573,47 @@ const FR={natur:'11',
  'xl|eckig|ombre|-|none||||T3':'k_xl-eckig-baby_T3_v2.webp',
  'xl|eckig|ombre|-|none||||T4':'k_xl-eckig-baby_T4_v2.webp',
  'xl|eckig|ombre|-|none||||T5':'k_xl-eckig-baby_T5_v2.webp',
- 'xl|eckig|french|-|none|milky|rot':'c_xl-eckig-french-milky-rot_xl28.webp',
+ 'xl|eckig|french|-|none|milky|rot':'c_xl-eckig-french-milky-rot_xl28_t22.webp',
  'xl|eckig|french|-|none|milky|rot||T2':'k_xl-eckig-french-milky-rot_T2_xl28.webp',
  'xl|eckig|french|-|none|milky|rot||T3':'k_xl-eckig-french-milky-rot_T3_xl28.webp',
  'xl|eckig|french|-|none|milky|rot||T4':'k_xl-eckig-french-milky-rot_T4_xl28.webp',
  'xl|eckig|french|-|none|milky|rot||T5':'k_xl-eckig-french-milky-rot_T5_xl28.webp',
- 'xl|eckig|french|-|none|milky|schwarz':'c_xl-eckig-french-milky-schwarz_xl28.webp',
+ 'xl|eckig|french|-|none|milky|schwarz':'c_xl-eckig-french-milky-schwarz_xl28_t22.webp',
  'xl|eckig|french|-|none|milky|schwarz||T2':'k_xl-eckig-french-milky-schwarz_T2_xl28.webp',
  'xl|eckig|french|-|none|milky|schwarz||T3':'k_xl-eckig-french-milky-schwarz_T3_xl28.webp',
  'xl|eckig|french|-|none|milky|schwarz||T4':'k_xl-eckig-french-milky-schwarz_T4_xl28.webp',
  'xl|eckig|french|-|none|milky|schwarz||T5':'k_xl-eckig-french-milky-schwarz_T5_xl28.webp',
- 'xl|eckig|french|-|none|milky|weiss':'c_xl-eckig-french-milky-weiss_xl28.webp',
+ 'xl|eckig|french|-|none|milky|weiss':'c_xl-eckig-french-milky-weiss_xl28_t22.webp',
  'xl|eckig|french|-|none|milky|weiss||T2':'k_xl-eckig-french-milky-weiss_T2_xl28.webp',
  'xl|eckig|french|-|none|milky|weiss||T3':'k_xl-eckig-french-milky-weiss_T3_xl28.webp',
  'xl|eckig|french|-|none|milky|weiss||T4':'k_xl-eckig-french-milky-weiss_T4_xl28.webp',
  'xl|eckig|french|-|none|milky|weiss||T5':'k_xl-eckig-french-milky-weiss_T5_xl28.webp',
- 'xl|eckig|french|-|none|nude|rot':'c_xl-eckig-french-nude-rot_xl28.webp',
+ 'xl|eckig|french|-|none|nude|rot':'c_xl-eckig-french-nude-rot_xl28_t22.webp',
  'xl|eckig|french|-|none|nude|rot||T2':'k_xl-eckig-french-nude-rot_T2_xl28.webp',
  'xl|eckig|french|-|none|nude|rot||T3':'k_xl-eckig-french-nude-rot_T3_xl28.webp',
  'xl|eckig|french|-|none|nude|rot||T4':'k_xl-eckig-french-nude-rot_T4_xl28.webp',
  'xl|eckig|french|-|none|nude|rot||T5':'k_xl-eckig-french-nude-rot_T5_xl28.webp',
- 'xl|eckig|french|-|none|nude|schwarz':'c_xl-eckig-french-nude-schwarz_xl28.webp',
+ 'xl|eckig|french|-|none|nude|schwarz':'c_xl-eckig-french-nude-schwarz_xl28_t22.webp',
  'xl|eckig|french|-|none|nude|schwarz||T2':'k_xl-eckig-french-nude-schwarz_T2_xl28.webp',
  'xl|eckig|french|-|none|nude|schwarz||T3':'k_xl-eckig-french-nude-schwarz_T3_xl28.webp',
  'xl|eckig|french|-|none|nude|schwarz||T4':'k_xl-eckig-french-nude-schwarz_T4_xl28.webp',
  'xl|eckig|french|-|none|nude|schwarz||T5':'k_xl-eckig-french-nude-schwarz_T5_xl28.webp',
- 'xl|eckig|french|-|none|nude|weiss':'c_xl-eckig-french-nude-weiss_xl28.webp',
+ 'xl|eckig|french|-|none|nude|weiss':'c_xl-eckig-french-nude-weiss_xl28_t22.webp',
  'xl|eckig|french|-|none|nude|weiss||T2':'k_xl-eckig-french-nude-weiss_T2_xl28.webp',
  'xl|eckig|french|-|none|nude|weiss||T3':'k_xl-eckig-french-nude-weiss_T3_xl28.webp',
  'xl|eckig|french|-|none|nude|weiss||T4':'k_xl-eckig-french-nude-weiss_T4_xl28.webp',
  'xl|eckig|french|-|none|nude|weiss||T5':'k_xl-eckig-french-nude-weiss_T5_xl28.webp',
- 'xl|eckig|french|-|none|rosa|rot':'c_xl-eckig-french-rosa-rot_xl28.webp',
+ 'xl|eckig|french|-|none|rosa|rot':'c_xl-eckig-french-rosa-rot_xl28_t22.webp',
  'xl|eckig|french|-|none|rosa|rot||T2':'k_xl-eckig-french-rosa-rot_T2_xl28.webp',
  'xl|eckig|french|-|none|rosa|rot||T3':'k_xl-eckig-french-rosa-rot_T3_xl28.webp',
  'xl|eckig|french|-|none|rosa|rot||T4':'k_xl-eckig-french-rosa-rot_T4_xl28.webp',
  'xl|eckig|french|-|none|rosa|rot||T5':'k_xl-eckig-french-rosa-rot_T5_xl28.webp',
- 'xl|eckig|french|-|none|rosa|schwarz':'c_xl-eckig-french-rosa-schwarz_xl28.webp',
+ 'xl|eckig|french|-|none|rosa|schwarz':'c_xl-eckig-french-rosa-schwarz_xl28_t22.webp',
  'xl|eckig|french|-|none|rosa|schwarz||T2':'k_xl-eckig-french-rosa-schwarz_T2_xl28.webp',
  'xl|eckig|french|-|none|rosa|schwarz||T3':'k_xl-eckig-french-rosa-schwarz_T3_xl28.webp',
  'xl|eckig|french|-|none|rosa|schwarz||T4':'k_xl-eckig-french-rosa-schwarz_T4_xl28.webp',
  'xl|eckig|french|-|none|rosa|schwarz||T5':'k_xl-eckig-french-rosa-schwarz_T5_xl28.webp',
- 'xl|eckig|french|-|none|rosa|weiss':'c_xl-eckig-french-rosa-weiss_xl28.webp',
+ 'xl|eckig|french|-|none|rosa|weiss':'c_xl-eckig-french-rosa-weiss_xl28_t22.webp',
  'xl|eckig|french|-|none|rosa|weiss||T2':'k_xl-eckig-french-rosa-weiss_T2_xl28.webp',
  'xl|eckig|french|-|none|rosa|weiss||T3':'k_xl-eckig-french-rosa-weiss_T3_xl28.webp',
  'xl|eckig|french|-|none|rosa|weiss||T4':'k_xl-eckig-french-rosa-weiss_T4_xl28.webp',
@@ -2646,7 +2658,7 @@ const FR={natur:'11',
  'xl|eckig|farbe|rot|none|||geo|T3':'k_xl-eckig-geo-rot_T3_v2.webp',
  'xl|eckig|farbe|rot|none|||geo|T4':'k_xl-eckig-geo-rot_T4_v2.webp',
  'xl|eckig|farbe|rot|none|||geo|T5':'k_xl-eckig-geo-rot_T5_v2.webp',
- 'xl|eckig|farbe|schwarz|none|||geo':'c_xl-eckig-geo-schwarz.webp',
+ 'xl|eckig|farbe|schwarz|none|||geo':'c_xl-eckig-geo-schwarz_t22.webp',
  'xl|eckig|farbe|schwarz|none|||geo|T2':'k_xl-eckig-geo-schwarz_T2_v2.webp',
  'xl|eckig|farbe|schwarz|none|||geo|T3':'k_xl-eckig-geo-schwarz_T3_v2.webp',
  'xl|eckig|farbe|schwarz|none|||geo|T4':'k_xl-eckig-geo-schwarz_T4_v2.webp',
@@ -2761,7 +2773,7 @@ const FR={natur:'11',
  'xl|eckig|farbe|mauve|glitzer||||T3':'k_xl-eckig-glitzer-mauve_T3_v2.webp',
  'xl|eckig|farbe|mauve|glitzer||||T4':'k_xl-eckig-glitzer-mauve_T4_v2.webp',
  'xl|eckig|farbe|mauve|glitzer||||T5':'k_xl-eckig-glitzer-mauve_T5_v2.webp',
- 'xl|eckig|milky|-|glitzer':'c_xl-eckig-glitzer-milky.webp',
+ 'xl|eckig|milky|-|glitzer':'c_xl-eckig-glitzer-milky_t22.webp',
  'xl|eckig|milky|-|glitzer||||T2':'k_xl-eckig-glitzer-milky_T2_v2.webp',
  'xl|eckig|milky|-|glitzer||||T3':'k_xl-eckig-glitzer-milky_T3_v2.webp',
  'xl|eckig|milky|-|glitzer||||T4':'k_xl-eckig-glitzer-milky_T4_v2.webp',
@@ -2977,97 +2989,97 @@ const FR={natur:'11',
  
  
  
- 'lang|mandel|farbe|aqua|chrome':'c_lang-mandel-chrome-aqua.webp',
+ 'lang|mandel|farbe|aqua|chrome':'c_lang-mandel-chrome-aqua_t22.webp',
  'lang|mandel|farbe|aqua|chrome||||T2':'k_lang-mandel-chrome-aqua_T2_v2.webp',
  'lang|mandel|farbe|aqua|chrome||||T3':'k_lang-mandel-chrome-aqua_T3_v2.webp',
  'lang|mandel|farbe|aqua|chrome||||T4':'k_lang-mandel-chrome-aqua_T4_v2.webp',
  'lang|mandel|farbe|aqua|chrome||||T5':'k_lang-mandel-chrome-aqua_T5_v2.webp',
- 'lang|mandel|farbe|bordeaux|chrome':'c_lang-mandel-chrome-bordeaux.webp',
+ 'lang|mandel|farbe|bordeaux|chrome':'c_lang-mandel-chrome-bordeaux_t22.webp',
  'lang|mandel|farbe|bordeaux|chrome||||T2':'k_lang-mandel-chrome-bordeaux_T2_v2.webp',
  'lang|mandel|farbe|bordeaux|chrome||||T3':'k_lang-mandel-chrome-bordeaux_T3_v2.webp',
  'lang|mandel|farbe|bordeaux|chrome||||T4':'k_lang-mandel-chrome-bordeaux_T4_v2.webp',
  'lang|mandel|farbe|bordeaux|chrome||||T5':'k_lang-mandel-chrome-bordeaux_T5_v2.webp',
- 'lang|mandel|farbe|flieder|chrome':'c_lang-mandel-chrome-flieder.webp',
+ 'lang|mandel|farbe|flieder|chrome':'c_lang-mandel-chrome-flieder_t22.webp',
  'lang|mandel|farbe|flieder|chrome||||T2':'k_lang-mandel-chrome-flieder_T2_v2.webp',
  'lang|mandel|farbe|flieder|chrome||||T3':'k_lang-mandel-chrome-flieder_T3_v2.webp',
  'lang|mandel|farbe|flieder|chrome||||T4':'k_lang-mandel-chrome-flieder_T4_v2.webp',
  'lang|mandel|farbe|flieder|chrome||||T5':'k_lang-mandel-chrome-flieder_T5_v2.webp',
- 'lang|mandel|farbe|mauve|chrome':'c_lang-mandel-chrome-mauve.webp',
+ 'lang|mandel|farbe|mauve|chrome':'c_lang-mandel-chrome-mauve_t22.webp',
  'lang|mandel|farbe|mauve|chrome||||T2':'k_lang-mandel-chrome-mauve_T2_v2.webp',
  'lang|mandel|farbe|mauve|chrome||||T3':'k_lang-mandel-chrome-mauve_T3_v2.webp',
  'lang|mandel|farbe|mauve|chrome||||T4':'k_lang-mandel-chrome-mauve_T4_v2.webp',
  'lang|mandel|farbe|mauve|chrome||||T5':'k_lang-mandel-chrome-mauve_T5_v2.webp',
- 'lang|mandel|milky|-|chrome':'c_lang-mandel-chrome-milky.webp',
+ 'lang|mandel|milky|-|chrome':'c_lang-mandel-chrome-milky_t22.webp',
  'lang|mandel|milky|-|chrome||||T2':'k_lang-mandel-chrome-milky_T2_v2.webp',
  'lang|mandel|milky|-|chrome||||T3':'k_lang-mandel-chrome-milky_T3_v2.webp',
  'lang|mandel|milky|-|chrome||||T4':'k_lang-mandel-chrome-milky_T4_v2.webp',
  'lang|mandel|milky|-|chrome||||T5':'k_lang-mandel-chrome-milky_T5_v2.webp',
- 'lang|mandel|farbe|nude|chrome':'c_lang-mandel-chrome-nude.webp',
+ 'lang|mandel|farbe|nude|chrome':'c_lang-mandel-chrome-nude_t22.webp',
  'lang|mandel|farbe|nude|chrome||||T2':'k_lang-mandel-chrome-nude_T2_v2.webp',
  'lang|mandel|farbe|nude|chrome||||T3':'k_lang-mandel-chrome-nude_T3_v2.webp',
  'lang|mandel|farbe|nude|chrome||||T4':'k_lang-mandel-chrome-nude_T4_v2.webp',
  'lang|mandel|farbe|nude|chrome||||T5':'k_lang-mandel-chrome-nude_T5_v2.webp',
- 'lang|mandel|farbe|rosa|chrome':'c_lang-mandel-chrome-rosa.webp',
+ 'lang|mandel|farbe|rosa|chrome':'c_lang-mandel-chrome-rosa_t22.webp',
  'lang|mandel|farbe|rosa|chrome||||T2':'k_lang-mandel-chrome-rosa_T2_v2.webp',
  'lang|mandel|farbe|rosa|chrome||||T3':'k_lang-mandel-chrome-rosa_T3_v2.webp',
  'lang|mandel|farbe|rosa|chrome||||T4':'k_lang-mandel-chrome-rosa_T4_v2.webp',
  'lang|mandel|farbe|rosa|chrome||||T5':'k_lang-mandel-chrome-rosa_T5_v2.webp',
- 'lang|mandel|farbe|rot|chrome':'c_lang-mandel-chrome-rot.webp',
+ 'lang|mandel|farbe|rot|chrome':'c_lang-mandel-chrome-rot_t22.webp',
  'lang|mandel|farbe|rot|chrome||||T2':'k_lang-mandel-chrome-rot_T2_v2.webp',
  'lang|mandel|farbe|rot|chrome||||T3':'k_lang-mandel-chrome-rot_T3_v2.webp',
  'lang|mandel|farbe|rot|chrome||||T4':'k_lang-mandel-chrome-rot_T4_v2.webp',
  'lang|mandel|farbe|rot|chrome||||T5':'k_lang-mandel-chrome-rot_T5_v2.webp',
- 'lang|mandel|farbe|schwarz|chrome':'c_lang-mandel-chrome-schwarz.webp',
+ 'lang|mandel|farbe|schwarz|chrome':'c_lang-mandel-chrome-schwarz_t22.webp',
  'lang|mandel|farbe|schwarz|chrome||||T2':'k_lang-mandel-chrome-schwarz_T2_v2.webp',
  'lang|mandel|farbe|schwarz|chrome||||T3':'k_lang-mandel-chrome-schwarz_T3_v2.webp',
  'lang|mandel|farbe|schwarz|chrome||||T4':'k_lang-mandel-chrome-schwarz_T4_v2.webp',
  'lang|mandel|farbe|schwarz|chrome||||T5':'k_lang-mandel-chrome-schwarz_T5_v2.webp',
- 'lang|mandel|farbe|aqua|glitzer':'c_lang-mandel-glitzer-aqua.webp',
+ 'lang|mandel|farbe|aqua|glitzer':'c_lang-mandel-glitzer-aqua_t22.webp',
  'lang|mandel|farbe|aqua|glitzer||||T2':'k_lang-mandel-glitzer-aqua_T2_v2.webp',
  'lang|mandel|farbe|aqua|glitzer||||T3':'k_lang-mandel-glitzer-aqua_T3_v2.webp',
  'lang|mandel|farbe|aqua|glitzer||||T4':'k_lang-mandel-glitzer-aqua_T4_v2.webp',
  'lang|mandel|farbe|aqua|glitzer||||T5':'k_lang-mandel-glitzer-aqua_T5_v2.webp',
- 'lang|mandel|farbe|bordeaux|glitzer':'c_lang-mandel-glitzer-bordeaux.webp',
+ 'lang|mandel|farbe|bordeaux|glitzer':'c_lang-mandel-glitzer-bordeaux_t22.webp',
  'lang|mandel|farbe|bordeaux|glitzer||||T2':'k_lang-mandel-glitzer-bordeaux_T2_v2.webp',
  'lang|mandel|farbe|bordeaux|glitzer||||T3':'k_lang-mandel-glitzer-bordeaux_T3_v2.webp',
  'lang|mandel|farbe|bordeaux|glitzer||||T4':'k_lang-mandel-glitzer-bordeaux_T4_v2.webp',
  'lang|mandel|farbe|bordeaux|glitzer||||T5':'k_lang-mandel-glitzer-bordeaux_T5_v2.webp',
- 'lang|mandel|farbe|flieder|glitzer':'c_lang-mandel-glitzer-flieder.webp',
+ 'lang|mandel|farbe|flieder|glitzer':'c_lang-mandel-glitzer-flieder_t22.webp',
  'lang|mandel|farbe|flieder|glitzer||||T2':'k_lang-mandel-glitzer-flieder_T2_v2.webp',
  'lang|mandel|farbe|flieder|glitzer||||T3':'k_lang-mandel-glitzer-flieder_T3_v2.webp',
  'lang|mandel|farbe|flieder|glitzer||||T4':'k_lang-mandel-glitzer-flieder_T4_v2.webp',
  'lang|mandel|farbe|flieder|glitzer||||T5':'k_lang-mandel-glitzer-flieder_T5_v2.webp',
- 'lang|mandel|farbe|mauve|glitzer':'c_lang-mandel-glitzer-mauve.webp',
+ 'lang|mandel|farbe|mauve|glitzer':'c_lang-mandel-glitzer-mauve_t22.webp',
  'lang|mandel|farbe|mauve|glitzer||||T2':'k_lang-mandel-glitzer-mauve_T2_v2.webp',
  'lang|mandel|farbe|mauve|glitzer||||T3':'k_lang-mandel-glitzer-mauve_T3_v2.webp',
  'lang|mandel|farbe|mauve|glitzer||||T4':'k_lang-mandel-glitzer-mauve_T4_v2.webp',
  'lang|mandel|farbe|mauve|glitzer||||T5':'k_lang-mandel-glitzer-mauve_T5_v2.webp',
- 'lang|mandel|milky|-|glitzer':'c_lang-mandel-glitzer-milky.webp',
+ 'lang|mandel|milky|-|glitzer':'c_lang-mandel-glitzer-milky_t22.webp',
  'lang|mandel|milky|-|glitzer||||T2':'k_lang-mandel-glitzer-milky_T2_v2.webp',
  'lang|mandel|milky|-|glitzer||||T3':'k_lang-mandel-glitzer-milky_T3_v2.webp',
  'lang|mandel|milky|-|glitzer||||T4':'k_lang-mandel-glitzer-milky_T4_v2.webp',
  'lang|mandel|milky|-|glitzer||||T5':'k_lang-mandel-glitzer-milky_T5_v2.webp',
- 'lang|mandel|farbe|nude|glitzer':'c_lang-mandel-glitzer-nude.webp',
+ 'lang|mandel|farbe|nude|glitzer':'c_lang-mandel-glitzer-nude_t22.webp',
  'lang|mandel|farbe|nude|glitzer||||T2':'k_lang-mandel-glitzer-nude_T2_v2.webp',
  'lang|mandel|farbe|nude|glitzer||||T3':'k_lang-mandel-glitzer-nude_T3_v2.webp',
  'lang|mandel|farbe|nude|glitzer||||T4':'k_lang-mandel-glitzer-nude_T4_v2.webp',
  'lang|mandel|farbe|nude|glitzer||||T5':'k_lang-mandel-glitzer-nude_T5_v2.webp',
- 'lang|mandel|farbe|rosa|glitzer':'c_lang-mandel-glitzer-rosa.webp',
+ 'lang|mandel|farbe|rosa|glitzer':'c_lang-mandel-glitzer-rosa_t22.webp',
  'lang|mandel|farbe|rosa|glitzer||||T2':'k_lang-mandel-glitzer-rosa_T2_v2.webp',
  'lang|mandel|farbe|rosa|glitzer||||T3':'k_lang-mandel-glitzer-rosa_T3_v2.webp',
  'lang|mandel|farbe|rosa|glitzer||||T4':'k_lang-mandel-glitzer-rosa_T4_v2.webp',
  'lang|mandel|farbe|rosa|glitzer||||T5':'k_lang-mandel-glitzer-rosa_T5_v2.webp',
- 'lang|mandel|farbe|rot|glitzer':'c_lang-mandel-glitzer-rot.webp',
+ 'lang|mandel|farbe|rot|glitzer':'c_lang-mandel-glitzer-rot_t22.webp',
  'lang|mandel|farbe|rot|glitzer||||T2':'k_lang-mandel-glitzer-rot_T2_v2.webp',
  'lang|mandel|farbe|rot|glitzer||||T3':'k_lang-mandel-glitzer-rot_T3_v2.webp',
  'lang|mandel|farbe|rot|glitzer||||T4':'k_lang-mandel-glitzer-rot_T4_v2.webp',
  'lang|mandel|farbe|rot|glitzer||||T5':'k_lang-mandel-glitzer-rot_T5_v2.webp',
- 'lang|mandel|farbe|schwarz|glitzer':'c_lang-mandel-glitzer-schwarz.webp',
+ 'lang|mandel|farbe|schwarz|glitzer':'c_lang-mandel-glitzer-schwarz_t22.webp',
  'lang|mandel|farbe|schwarz|glitzer||||T2':'k_lang-mandel-glitzer-schwarz_T2_v2.webp',
  'lang|mandel|farbe|schwarz|glitzer||||T3':'k_lang-mandel-glitzer-schwarz_T3_v2.webp',
  'lang|mandel|farbe|schwarz|glitzer||||T4':'k_lang-mandel-glitzer-schwarz_T4_v2.webp',
  'lang|mandel|farbe|schwarz|glitzer||||T5':'k_lang-mandel-glitzer-schwarz_T5_v2.webp',
- 'lang|mandel|milky|-|none':'c_lang-mandel-milky.webp',
+ 'lang|mandel|milky|-|none':'c_lang-mandel-milky_t22.webp',
  'lang|mandel|milky|-|none||||T2':'k_lang-mandel-milky_T2_v2.webp',
  'lang|mandel|milky|-|none||||T3':'k_lang-mandel-milky_T3_v2.webp',
  'lang|mandel|milky|-|none||||T4':'k_lang-mandel-milky_T4_v2.webp',
@@ -4193,11 +4205,11 @@ const FR={natur:'11',
  'lang|eckig|farbe|bordeaux|none':'c_lang-eckig-bordeaux_v2.webp',
  'lang|eckig|farbe|rot|none':'c_lang-eckig-rot.webp',
  'lang|eckig|farbe|rosa|none':'c_lang-eckig-rosa.webp',
- 'medium|mandel|milky|-|none|||geo':'c_medium-mandel-geo-milky.webp',
- 'medium|mandel|farbe|nude|none|||geo':'c_medium-mandel-geo-nude.webp',
+ 'medium|mandel|milky|-|none|||geo':'c_medium-mandel-geo-milky_t22.webp',
+ 'medium|mandel|farbe|nude|none|||geo':'c_medium-mandel-geo-nude_t22.webp',
  
  'medium|mandel|farbe|flieder|chrome':'c_medium-mandel-chrome-flieder.webp',
- 'medium|mandel|milky|-|chrome':'c_medium-mandel-chrome-milky.webp',
+ 'medium|mandel|milky|-|chrome':'c_medium-mandel-chrome-milky_t22.webp',
  
  
  
@@ -4219,7 +4231,7 @@ const FR={natur:'11',
  
  'medium|eckig|farbe|flieder|chrome':'c_medium-eckig-chrome-flieder.webp',
  'medium|eckig|milky|-|chrome':'c_medium-eckig-chrome-milky.webp',
- 'medium|eckig|farbe|nude|chrome':'c_medium-eckig-chrome-nude.webp',
+ 'medium|eckig|farbe|nude|chrome':'c_medium-eckig-chrome-nude_t22.webp',
  'medium|eckig|ombre|-|none':'c_medium-eckig-baby.webp',
  'medium|eckig|french|-|none|rosa|schwarz':'c_medium-eckig-french-rosa-schwarz_v2.webp',
  'medium|eckig|french|-|none|rosa|weiss':'c_medium-eckig-french-rosa-weiss_v2.webp',
@@ -4277,7 +4289,7 @@ const FR={natur:'11',
  'kurz|eckig|farbe|mauve|none':'c_kurz-eckig-mauve_v2.webp',
  'kurz|mandel|farbe|nude|none':'01','medium|mandel|farbe|nude|none':'02','lang|mandel|farbe|nude|none':'03','xl|mandel|farbe|nude|none':'04','medium|eckig|farbe|nude|none':'05','kurz|eckig|farbe|nude|none':'c_kurz-eckig-nude_v2.webp','lang|eckig|farbe|nude|none':'23','xl|eckig|farbe|nude|none':'24',
  'medium|mandel|milky|-|none':'06','medium|mandel|french|-|none|nude|weiss':'07','medium|mandel|ombre|-|none':'08',
- 'medium|mandel|farbe|nude|chrome':'10','medium|mandel|farbe|nude|glitzer':'18',
+ 'medium|mandel|farbe|nude|chrome':'set_10_t22.webp','medium|mandel|farbe|nude|glitzer':'set_18_t22.webp',
  'medium|mandel|farbe|rot|none':'c_medium-mandel-rot.webp','medium|mandel|farbe|bordeaux|none':'13','medium|mandel|farbe|rosa|none':'14','medium|mandel|farbe|schwarz|none':'15','medium|mandel|farbe|flieder|none':'16','medium|mandel|farbe|aqua|none':'set_17_v3.webp'};
 /* Nichts ist vorausgewählt; ein zweiter Klick nimmt die Wahl zurück. Nichts wird zwischen Besuchen gespeichert. */
 const AXES=['len','form','fin','col','fx','fb','ft','dz','tn','fw'];
@@ -4373,7 +4385,7 @@ function update(user){
   /* Text und Preis nur aus dem, was wirklich gewählt ist; Preis = neues Set, Auffüllen darunter (Preisliste) */
   const parts=[];
   if(st.len)parts.push(nat()?LEN.natur:LEN[st.len]);
-  if(!nat()||NATD){if(st.fin==='french'&&(st.fb||st.ft))parts.push('mit French'+(st.fw==='fein'?' fein':'')+(st.fb?' '+lab('fb',st.fb):''),...(st.ft?['Spitze '+lab('ft',st.ft)]:[]));else if(st.fin)parts.push(FIN[st.fin]+(st.fin==='french'&&st.fw==='fein'?' fein':''));if(st.col&&!colOff())parts.push(lab('col',st.col));if(st.form)parts.push(st.form==='eckig'?'Eckig':'Mandel');if(st.fx&&st.fx!=='none')parts.push(lab('fx',st.fx))}
+  if(!nat()||NATD){if(st.fin==='french'&&(st.fb||st.ft))parts.push(st.fw==='fein'?'mit feinem French':'mit French',...(st.fb?['Basis '+lab('fb',st.fb)]:[]),...(st.ft?['Spitze '+lab('ft',st.ft)]:[]));else if(st.fin)parts.push(st.fin==='french'&&st.fw==='fein'?'mit feinem French':FIN[st.fin]);if(st.col&&!colOff())parts.push(lab('col',st.col));if(st.form)parts.push(st.form==='eckig'?'Eckig':'Mandel');if(st.fx&&st.fx!=='none')parts.push(lab('fx',st.fx))}
   const exs=nat()?[]:st.ex.map(v=>$(`#segEx [data-v="${v}"]`));exs.forEach(b=>parts.push(b.childNodes[0].textContent.trim()));
   const fxb=st.fx&&!nat()?$(`#segFx [data-v="${st.fx}"]`):null;
   const geoB=st.fin==='geo'&&!nat()?$('#segFin [data-v="geo"]'):null;
@@ -4401,7 +4413,7 @@ function update(user){
   showPhoto();
 }
 /* Bildwechsel: neues Foto blendet über dem alten ein, das alte bleibt stehen – kein Aufhellen, kein Abdunkeln */
-const SRC=n=>n.includes('.')?'/shared/nagelbilder/'+n:'/shared/nagelbilder/set_'+n+'.webp';
+const SRC=n=>n.startsWith('img/')?n:n.includes('.')?'/shared/nagelbilder/'+n:'/shared/nagelbilder/set_'+n+'.webp';
 let pBase=$('#phA'),pTop=$('#phB'),curSrc=pBase.getAttribute('src'),tok=0,fadeT=0;
 [pBase,pTop].forEach(i=>{i.style.transition='none';i.style.transform='none'});
 pBase.style.opacity=1;pBase.style.zIndex=1;pTop.style.opacity=0;pTop.style.zIndex=2;
@@ -4439,14 +4451,14 @@ const KEN=[['nur bei Nude ohne Effekt','only with nude and no finish'],['nur bei
  ['Ihr Set erscheint hier','Your set appears here'],['genauer Preis mit Design','exact price with design'],
  ['Auffüllen ab CHF','Infill from CHF'],['Preis im Salon','price in the salon'],
  ['Neues Set','New set'],['Kurz natur','Short natural'],['Extra lang','Extra long'],['einfarbig','one colour'],['Einfarbig','One colour'],
- ['mit French','with French'],['mit Gold-Linien','with gold lines'],['Gold-Linien','Gold lines'],['Glitzer','Glitter'],['Mandel','Almond'],['Eckig','Square'],['Strass','Rhinestones'],
+ ['mit feinem French','with fine French'],['mit French','with French'],['mit Gold-Linien','with gold lines'],['Gold-Linien','Gold lines'],['Glitzer','Glitter'],['Mandel','Almond'],['Eckig','Square'],['Strass','Rhinestones'],
  ['Hautton','Skin tone'],['Länge','Length'],['Form','Shape'],['Farbe','Colour'],['Effekt','Finish'],['Ohne','None'],['Spitze','tip'],['Basis','base'],['Ihr Set','Your set'],['Vorschau','Preview'],
  ['Schließen','Close'],['Palette','Palette'],['ab\u00a0','from\u00a0'],['Kurz','Short'],['Lang','Long'],['Min.','min'],[' nur bei ',' only with '],[' – nur ',' – only '],[': nur ',': only '],['kein ','no '],['bei ','with '],
  ['Foto: nur ','photo: only '],['ohne Foto: ','no photo: '],[' · im Salon möglich',' · possible in the salon'],['Weiß & Schwarz','White & black'],['Bordeaux','Burgundy'],['Blau','Blue'],['Braun','Brown'],['Bunt','Colourful'],['Grün','Green'],['Weiß','White'],['Rot','Red'],['Rosa','Pink'],['Schwarz','Black'],['Flieder','Lilac'],['klassisch','classic'],['Linie','Line'],[' fein',' fine'],['fein','fine']];
 let kLang='de';
 function trK(){const root=$('#atelier');const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
   while(n=w.nextNode()){if(!n.nodeValue.trim())continue;if(n.__de===undefined||(n.__en!==undefined&&n.nodeValue!==n.__en))n.__de=n.nodeValue;
-    if(kLang==='en'){let t=n.__de;KEN.forEach(([d,e])=>{t=t.split(d).join(e)});t=t.replace(/(\d+)[ \u00a0]€/g,'€$1');t=t.replace(/with French fine/g,'with fine French').replace(/(with (?:fine )?French) ([^·]+?) · tip ([^·]+)/g,'$1, $2 base · $3 tip');n.__en=t;if(n.nodeValue!==t)n.nodeValue=t}else if(n.nodeValue!==n.__de){n.nodeValue=n.__de}}}
+    if(kLang==='en'){let t=n.__de;KEN.forEach(([d,e])=>{t=t.split(d).join(e)});t=t.replace(/(\d+)[ \u00a0]€/g,'€$1');t=t.replace(/(with (?:fine )?French)\s· base ([^·]+?)(?=\s·|\s*$)/g,'$1, $2 base').replace(/( base)(\s· )tip ([^·]+?)(?=\s·|\s*$)/g,'$1$2$3 tip');n.__en=t;if(n.nodeValue!==t)n.nodeValue=t}else if(n.nodeValue!==n.__de){n.nodeValue=n.__de}}}
 const _upd=update;update=function(u){_upd(u);['resName','resEx','stageCap'].forEach(id=>{const e=document.getElementById(id);if(e)e.childNodes.forEach(n=>{if(n.nodeType===3&&/ (Min\.|CHF)/.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(/ (Min\.|CHF)/g,'\u00a0$1')})});if(kLang==='en')trK()};
 window.__konfLang=l=>{kLang=l;trK();update();trK()};
 if(document.documentElement.lang==='en')window.__konfLang('en');
@@ -4505,6 +4517,8 @@ if(document.documentElement.lang==='en')window.__konfLang('en');
   const mid=()=>regal.style.setProperty('--rm',(rin.offsetTop+rin.offsetHeight/2)+'px');mid();addEventListener('resize',mid);addEventListener('load',mid);
   const mobile=()=>matchMedia('(max-width:900px)').matches;
   const go=()=>{setTimeout(()=>{const ch=document.getElementById('wandChip');if(ch){ch.click();ch.hidden=true}
+      if(window.__wandFest&&window.__wandFest[2]){const t=tip.querySelector('b'),alt=t.innerHTML,neu=document.documentElement.lang==='en'?'no example photo':'kein Beispielfoto';if(alt!==neu){let x0=null;const zu=()=>{rin.removeEventListener('pointerdown',zu);rin.removeEventListener('pointermove',mv);if(t.textContent===neu)t.innerHTML=alt},mv=e=>{if(x0===null)x0=e.clientX;else if(Math.abs(e.clientX-x0)>14)zu()};t.textContent=neu;rin.addEventListener('pointerdown',zu);rin.addEventListener('pointermove',mv);setTimeout(zu,4000)}tip.classList.add('on');return}
+      if(window.__wandFest&&mobile()){document.getElementById('colCtrl').scrollIntoView({block:'center',behavior:'smooth'});return}
       const a=document.querySelector('.nav a[href="#atelier"]');if(a)a.click();else document.getElementById('atelier').scrollIntoView({behavior:'smooth'})},750)};
   window.__wandGo=go;})();
 </script>
@@ -4643,8 +4657,10 @@ html body #atelier #stage .result.res-kopie .price{font-size:30px}}
 </style>
 <style>.recht-l{display:inline-flex;gap:18px}.recht-l button{background:none;border:0;padding:6px 0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.recht-l button:hover{opacity:.75}
 .recht-d{width:min(520px,calc(100% - 32px));max-height:85vh;overflow:auto;box-sizing:border-box;margin:auto;border:0;border-radius:18px;padding:28px;background:#fffdf9;color:#2a2320;font-size:16px;line-height:1.55;text-align:left}.recht-d::backdrop{background:rgba(15,10,8,.6)}.recht-d h2{margin:0 0 12px;font-size:26px;line-height:1.2;color:inherit}.recht-d p{margin:0 0 12px;color:inherit;font-size:16px}.recht-d button{margin-top:6px;padding:12px 22px;border:0;border-radius:999px;background:#2a2320;color:#fffdf9;font:inherit;cursor:pointer}.recht-d button:hover{background:#4a3f39}</style>
-<dialog class="recht-d" id="recht-imp" lang="de" aria-labelledby="r1"><h2 id="r1">Impressum</h2><p>GOLD NAILS Beauty &amp; Spa<br>Herzogstraße 1, 80803 München<br>Telefon 0177 166 26 89</p><p> Die vollständigen Angaben ergänzt der Betrieb vor der Veröffentlichung.</p><button type="button">Schließen</button></dialog>
-<dialog class="recht-d" id="recht-dat" lang="de" aria-labelledby="r2"><h2 id="r2">Datenschutz</h2><p>Diese Website setzt keine Cookies. Beim Aufruf verarbeitet der Hoster technisch nötige Daten wie die IP-Adresse.</p><p>Anfragen über WhatsApp laufen über den Dienst von WhatsApp. Dort gelten dessen Datenschutzhinweise.</p><button type="button">Schließen</button></dialog>
+<dialog class="recht-d" id="recht-imp" lang="de" aria-labelledby="r1"><h2 id="r1" data-e="Legal notice">Impressum</h2><p data-e="GOLD NAILS Beauty &amp;amp; Spa&lt;br&gt;Herzogstraße 1, 80803 München&lt;br&gt;Phone 0177 166 26 89">GOLD NAILS Beauty &amp; Spa<br>Herzogstraße 1, 80803 München<br>Telefon 0177 166 26 89</p><p data-e="The salon will add the full details before publication."> Die vollständigen Angaben ergänzt der Betrieb vor der Veröffentlichung.</p><button type="button" data-e="Close">Schließen</button></dialog>
+<dialog class="recht-d" id="recht-dat" lang="de" aria-labelledby="r2"><h2 id="r2" data-e="Privacy">Datenschutz</h2><p data-e="This website does not set cookies. When you open it, the host processes technically necessary data such as your IP address.">Diese Website setzt keine Cookies. Beim Aufruf verarbeitet der Hoster technisch nötige Daten wie die IP-Adresse.</p><p data-e="WhatsApp enquiries are handled by WhatsApp’s service. Its privacy policy applies there.">Anfragen über WhatsApp laufen über den Dienst von WhatsApp. Dort gelten dessen Datenschutzhinweise.</p><button type="button" data-e="Close">Schließen</button></dialog>
+<script id="recht-en-22-12">(()=>{const H=document.documentElement,D=[...document.querySelectorAll('.recht-d')],R=[...document.querySelectorAll('.recht-d [data-e]')].map(e=>[e,e.innerHTML]);
+const f=()=>{const en=H.lang==='en';R.forEach(([e,d])=>{e.innerHTML=en?e.dataset.e:d});D.forEach(d=>{d.lang=en?'en':'de'})};f();new MutationObserver(f).observe(H,{attributes:true,attributeFilter:['lang']})})()</script>
 <script>document.querySelectorAll("[data-recht]").forEach(function(b){b.onclick=function(){document.getElementById("recht-"+b.dataset.recht).showModal()}});document.querySelectorAll(".recht-d").forEach(function(d){d.onclick=function(e){if(e.target===d||e.target.tagName==="BUTTON")d.close()}})</script>
 <script>(()=>{const k=document.querySelector('#hero .ticket'),h=k&&k.querySelector('hr');if(!h)return;const f=()=>k.style.setProperty('--kb',(k.clientHeight-h.offsetTop)+'px');f();if('ResizeObserver' in window)new ResizeObserver(f).observe(k)})()</script>
 <script>(()=>{const g=el=>{let t=0;new MutationObserver(()=>{t=Date.now()}).observe(el,{attributes:true,attributeFilter:['class','open']});el.addEventListener('click',e=>{if(e.target===el&&Date.now()-t<450)e.stopImmediatePropagation()},true)};['lb','recht-imp','recht-dat'].forEach(i=>{const e=document.getElementById(i);if(e)g(e)})})()</script>
@@ -4659,10 +4675,11 @@ if(lb&&im){document.querySelectorAll('.stagecard').forEach(c=>c.addEventListener
   new MutationObserver(()=>{if(!lb.classList.contains('open')&&lb.classList.contains('solo'))lb.classList.remove('solo')}).observe(lb,{attributes:true,attributeFilter:['class']});
   addEventListener('keydown',e=>{if(lb.classList.contains('solo')&&(e.key==='ArrowLeft'||e.key==='ArrowRight'))e.stopImmediatePropagation()},true);
   lb.addEventListener('touchend',e=>{if(lb.classList.contains('solo'))e.stopImmediatePropagation()},true)}
-const ch=document.getElementById('wandChip'),no=document.getElementById('wandNote'),H=document.documentElement;if(!ch||!no)return;let nm=null,hx=null;
-const zeig=()=>{if(!nm){no.hidden=true;return}no.innerHTML='<i style="background:#'+hx+'"></i>'+(H.lang==='en'?'Closest shade in our selection: ':'Ähnlichster Ton aus unserer Auswahl: ')+nm;no.hidden=false};
-ch.addEventListener('click',()=>{const b=document.querySelector('#segCol button.on');if(!b)return;const m=(b.getAttribute('style')||'').match(/--c:#([0-9a-fA-F]{6})/);nm=b.getAttribute('title')||b.getAttribute('aria-label');hx=m?m[1]:'ccc';zeig()});
+const ch=document.getElementById('wandChip'),no=document.getElementById('wandNote'),H=document.documentElement;if(!ch||!no)return;let nm=null,hx=null,fest=null,kein=false;
+const zeig=()=>{if(fest){no.innerHTML='<i style="background:#'+hx+'"></i>'+(kein?(H.lang==='en'?'no example photo':'kein Beispielfoto'):H.lang==='en'?'Colours go with One colour or Gold lines, '+fest+' stays selected':'Farbe nur bei Einfarbig oder Gold-Linien, '+fest+' bleibt gewählt');no.hidden=false;return}if(!nm){no.hidden=true;return}no.innerHTML='<i style="background:#'+hx+'"></i>'+(H.lang==='en'?'Closest shade in our selection: ':'Ähnlichster Ton aus unserer Auswahl: ')+nm;no.hidden=false};
+ch.addEventListener('click',()=>{const f=window.__wandFest;if(f){[fest,hx,kein]=f;nm=null;zeig();return}fest=null;const b=document.querySelector('#segCol button.on');if(!b)return;const m=(b.getAttribute('style')||'').match(/--c:#([0-9a-fA-F]{6})/);nm=b.getAttribute('title')||b.getAttribute('aria-label');hx=m?m[1]:'ccc';zeig()});
 document.getElementById('segCol').addEventListener('click',e=>{if(e.isTrusted&&e.target.closest('button')){nm=null;zeig()}});
+document.getElementById('segFin').addEventListener('click',e=>{if(e.target.closest('button')&&(nm||fest)){nm=fest=null;zeig()}});
 new MutationObserver(zeig).observe(H,{attributes:true,attributeFilter:['lang']})})()</script>
 <script id="julia-16-12-3-js">
 (()=>{const H=document.documentElement,gr=[...document.querySelectorAll('main>.grain')];
@@ -4807,5 +4824,21 @@ addEventListener("online",function(){/* Netz wieder da: alles Kaputte noch einma
 if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);else start();
 })();
 </script>
+<style id="set-studio-22-12">#atelier .wandnote{text-wrap:balance}.frgrp{display:inline-flex;align-items:center;gap:12px}@media (max-width:420px){.frgrp{gap:8px}}
+@media (max-width:400px){html[lang="en"] #salonInfo .btn-ghost{letter-spacing:.06em;padding-left:12px;padding-right:12px}}</style>
+<style id="maus-zone-22-12">
+/* Beim Zeigen bewegt sich das Element, die Zone fuer die Maus bleibt liegen */
+.rz{display:none}
+@media(hover:hover){
+.gs-ticket:hover>.rz{display:block;position:absolute;inset:auto 0 -5px 0;height:8px;z-index:-1}
+}
+</style>
+<style id="nachtrag-32-22-12">
+@media(min-width:901px){.akt-cols .grp{margin-bottom:0!important;padding-bottom:18px}.akt-cols h5{margin-top:0!important}}
+.szone{display:grid;min-width:0}
+@media(hover:hover){.szone{cursor:pointer}
+.live .szone:hover .stagecard{transform:translateY(-4px);box-shadow:0 0 0 1px var(--gold-2),0 30px 60px -30px rgba(17,23,57,.7)}
+.live .szone:hover .stagecard img{transform:scale(1.05)}}
+</style>
 </body>
 </html>
