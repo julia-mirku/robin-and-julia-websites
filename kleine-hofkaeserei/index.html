@@ -40,8 +40,10 @@
 <script>(function(){var H=document.documentElement;if(!document.fonts||!document.fonts.load||!window.Promise)return;H.classList.add('sl');var fertig=function(){H.classList.remove('sl')};
 var b=new Image();b.fetchPriority='high';b.src='img/'+(H.classList.contains('kh')?'keller_beige_hero3_':'keller_anschnitt_hero_')+(matchMedia('(max-aspect-ratio:3/4)').matches?'m':'l')+'.webp';
 var bild=b.decode?b.decode().catch(function(){}):0,da=new Promise(function(r){document.readyState==='loading'?document.addEventListener('DOMContentLoaded',r):r()});
-Promise.all([bild,da].concat(['400 16px "Abril Fatface"','500 16px "Grenze Gotisch"','700 16px "Grenze Gotisch"','400 16px "Rethink Sans"','600 16px "Rethink Sans"','700 16px "Rethink Sans"'].map(function(f){return document.fonts.load(f).catch(function(){})}))).then(function(){var l=document.querySelector('.brand img');return l&&l.decode?l.decode().catch(function(){}):0}).then(function(){requestAnimationFrame(function(){requestAnimationFrame(fertig)})});
+var lg=new Image();lg.src='img/logo.webp';Promise.all([bild,da,lg.decode?lg.decode().catch(function(){}):0].concat(['400 16px "Abril Fatface"','500 16px "Grenze Gotisch"','700 16px "Grenze Gotisch"','400 16px "Rethink Sans"','600 16px "Rethink Sans"','700 16px "Rethink Sans"'].map(function(f){return document.fonts.load(f).catch(function(){})}))).then(function(){var l=document.querySelector('.brand img');return l&&!l.complete?new Promise(function(r){l.onload=l.onerror=r}):0}).then(function(){requestAnimationFrame(function(){requestAnimationFrame(fertig)})});
 setTimeout(fertig,800)})()</script>
+<script id="fon-vorab">/* 22.12. Hintergrund und Bilder von Block 2 sind fertig, bevor jemand scrollt */(function(){var h=document.documentElement.classList.contains('kh'),L=h?['fon_c_band_l','hero_uebergang3_'+(matchMedia('(max-aspect-ratio:3/4)').matches?'m':'l')]:['fon_rinde_dunkel_l'];
+window.__fonVorab=L.concat('rund_kraeuter2','rund_nackerter2').map(function(u){var i=new Image();i.src='img/'+u+'.webp';if(i.decode)i.decode().catch(function(){});return i})})()</script>
 <style>
 :root{
   --milk:#FBF5E8; --milk2:#F3E8CF; --rind:#7A4E25; --rind2:#4A2E16; --cellar:#1B1712; --cellar2:#2A231A;
@@ -1381,6 +1383,5 @@ if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)*1.2||(t.scrollLeft-g.s)*d<8)return
 const P=punkte(t),i=rund(P,g.a),z=P[i+d];if(z===undefined)return;const n=++lauf,t0=performance.now();let v=t.scrollLeft,still=0;
 const weiter=()=>(rund(P,t.scrollLeft)-i)*d>0,hin=()=>{ziel={t,p:z,z:performance.now()};t.scrollTo({left:z,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})};
 const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){if(!weiter())hin();return}still=h>1?0:still+1;if(still>7){if(!weiter())hin();return}if(performance.now()-t0<2500)requestAnimationFrame(sieh)};requestAnimationFrame(sieh)},o)})();</script>
-<script id="kaese-vorab">/* 22.12. Käsefotos nach dem Laden der Reihe nach vorbereiten */addEventListener('load',function(){setTimeout(function(){var L=[].slice.call(document.querySelectorAll('#kpic > img'));(function w(){var i=L.shift();if(!i)return;i.decoding='async';i.loading='eager';(i.decode?i.decode():Promise.resolve()).catch(function(){}).then(function(){setTimeout(w,60)})})()},300)})</script>
 </body>
 </html>
