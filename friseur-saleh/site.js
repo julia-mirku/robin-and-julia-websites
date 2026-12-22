@@ -18,13 +18,13 @@ const besonders=o=>{const x=tag(o),md=(x.getMonth()+1)*100+x.getDate(),fix={101:
  const dd=Math.round((x-ostern(x.getFullYear()))/864e5),bew={'-2':'Karfreitag','1':'Ostermontag','39':'Christi Himmelfahrt','50':'Pfingstmontag','60':'Fronleichnam'};return bew[dd]?{a:0,n:bew[dd]}:null};
 $$('.js-today').forEach(el=>{const st=$('.st',el),hs=$('.hs',el),dot=$('.dot',el),h=H[td],b=besonders(0);
  if(h&&b&&b.a){dot.classList.add('af');st.textContent='Heute Zeiten auf Anfrage';hs.textContent=b.n;return}
- if(h&&!b&&hr>=h[0]&&hr<h[1]){st.textContent='Jetzt geöffnet';hs.textContent='heute bis '+f(h[1])+' Uhr';return}
+ if(h&&!b&&hr>=h[0]&&hr<h[1]){st.textContent='Jetzt geöffnet';hs.textContent='heute bis '+f(h[1])+'\u00a0Uhr';return}
  dot.classList.add('zu');
- if(h&&!b&&hr<h[0]){st.textContent='Heute ab '+f(h[0])+' Uhr';hs.textContent='bis '+f(h[1])+' Uhr';return}
+ if(h&&!b&&hr<h[0]){st.textContent='Heute ab '+f(h[0])+'\u00a0Uhr';hs.textContent='bis '+f(h[1])+'\u00a0Uhr';return}
  const zu=j=>{const s=besonders(j);return !H[(td+j)%7]||(s&&!s.a)};
  let k=1;while(k<60&&zu(k))k++;const n=(td+k)%7,bk=besonders(k),sp=[...Array(k).keys()].some(j=>j>0&&H[(td+j)%7]);
  st.textContent=b?'Heute geschlossen':'Gerade geschlossen';
- hs.textContent=(b?b.n+' · ':'')+(bk?(k===1?'morgen':DL[n])+' '+bk.n+': Zeiten auf Anfrage':(sp?'regulär wieder '+DL[n]+' ab ':'öffnet '+(k===1?'morgen':DL[n])+' ')+f(H[n][0])+' Uhr')});
+ hs.textContent=(b?b.n+' · ':'')+(bk?(k===1?'morgen':DL[n])+' '+bk.n+': Zeiten auf Anfrage':(sp?'regulär wieder '+DL[n]+' ab ':'öffnet '+(k===1?'morgen':DL[n])+' ')+f(H[n][0])+'\u00a0Uhr')});
 $$('.week').forEach(w=>{const di=w.nextElementSibling;
  [1,2,3,4,5,6,0].forEach(d=>{const b=document.createElement('button'),s=H[d]&&besonders((d-td+7)%7);b.type='button';b.innerHTML=DN[d]+'<small>'+(s?'Feiertag':(H[d]?H[d][0]+'–'+H[d][1]:'zu'))+'</small>';if(!H[d]||(s&&!s.a))b.classList.add('zu');b.dataset.d=d;w.appendChild(b)});
  const pick=d=>{const o=(d-td+7)%7,s=H[d]&&besonders(o),x=tag(o);$$('button',w).forEach(b=>b.classList.toggle('on',+b.dataset.d===d));
