@@ -1264,18 +1264,22 @@ function jetztZH(){
   return {t:wd,m:parseInt(p.hour,10)*60+parseInt(p.minute,10)};
 }
 function min(s){var a=s.split(":");return a[0]*60+ +a[1];}
+/* 22.12 24.12. und 31.12.: keine festen Zeiten, also «Zeiten auf Anfrage» */
+var SOND={1224:"Heiligabend",1231:"Silvester"};
+function sonder(plus){var p={};new Intl.DateTimeFormat("de-CH",{timeZone:"Europe/Zurich",day:"numeric",month:"numeric"}).formatToParts(new Date(Date.now()+plus*864e5)).forEach(function(x){p[x.type]=x.value;});return SOND[(+p.month)*100+(+p.day)]||null;}
+function sonderTag(i){return sonder((i-jetztZH().t+7)%7);}
 var ul=document.getElementById("zeiten"),j=jetztZH();
 var tagWahl=document.getElementById("tagWahl");
 function waehle(i){
   [].forEach.call(ul.children,function(li,k){var an=k===i;li.classList.toggle("gewaehlt",an);li.setAttribute("aria-pressed",an?"true":"false");});
-  tagWahl.innerHTML='<span class="tw-tag">'+TAGE[i]+(i===j.t?' <em>heute</em>':'')+'</span><span class="tw-zeit">'+ZEIT[i].map(function(z){return '<span class="tw-z">'+z[0]+" – "+z[1]+"</span>";}).join("")+'</span>';
+  var so=sonderTag(i);tagWahl.innerHTML='<span class="tw-tag">'+TAGE[i]+(so?' <em>'+(i===j.t?'heute, ':'')+so+'</em>':(i===j.t?' <em>heute</em>':''))+'</span><span class="tw-zeit">'+(so?'<span class="tw-z">Zeiten auf Anfrage</span>':ZEIT[i].map(function(z){return '<span class="tw-z">'+z[0]+" – "+z[1]+"</span>";}).join(""))+'</span>';
 }
 tagWahl.addEventListener("pointerdown",function(e){if(e.pointerType==="mouse")return;var z=e.target.closest(".tw-z");
   [].forEach.call(document.querySelectorAll(".zeiten .zz span.an,.tw-z.an"),function(x){if(x!==z)x.classList.remove("an");});if(z)z.classList.add("an");});
 TAGE.forEach(function(tag,i){
   var li=document.createElement("li");if(i===j.t)li.className="heute";
   li.tabIndex=0;li.setAttribute("role","button");
-  li.innerHTML='<span class="tag">'+tag+'</span><span class="zz">'+ZEIT[i].map(function(z){return "<span>"+z[0]+" – "+z[1]+"</span>";}).join("")+"</span>";
+  li.innerHTML='<span class="tag">'+tag+'</span><span class="zz">'+(sonderTag(i)?"<span>Zeiten auf Anfrage</span>":ZEIT[i].map(function(z){return "<span>"+z[0]+" – "+z[1]+"</span>";}).join(""))+"</span>";
   li.addEventListener("click",function(){waehle(i);});
   li.addEventListener("pointerdown",function(e){if(e.pointerType==="mouse"||!ul.classList.contains("live"))return;
     var z=e.target.closest(".zz span");[].forEach.call(document.querySelectorAll(".zeiten .zz span.an,.tw-z.an"),function(x){if(x!==z)x.classList.remove("an");});if(z)z.classList.add("an");});
@@ -1287,11 +1291,13 @@ function status(){
   var j=jetztZH(),el=document.getElementById("status"),txt,cls="";
   var heute=ZEIT[j.t],offen=null,naechst=null;
   heute.forEach(function(z){var a=min(z[0]),b=min(z[1]);if(j.m>=a&&j.m<b)offen=b;else if(j.m<a&&naechst===null)naechst=z[0];});
-  if(offen!==null){
+  if(sonder(0)){txt="Heute Zeiten auf Anfrage";}
+  else if(offen!==null){
     var rest=offen-j.m,bis=heute.filter(function(z){return min(z[1])===offen;})[0][1];
     if(rest<=45){cls="bald";txt="Jetzt offen · schliesst in "+rest+"\u00a0Min.";}
     else{cls="offen";txt="Jetzt offen · bis "+bis+"\u00a0Uhr";}
   }else if(naechst){txt="Geschlossen · öffnet heute um "+naechst+"\u00a0Uhr";}
+  else if(sonder(1)){txt="Geschlossen · morgen Zeiten auf Anfrage";}
   else{var m=(j.t+1)%7;txt="Geschlossen · öffnet "+(m===(j.t+1)%7?"morgen":TAGE[m])+" um "+ZEIT[m][0][0]+"\u00a0Uhr";}
   el.className="status "+cls;el.querySelector("span").textContent=txt;
 }
