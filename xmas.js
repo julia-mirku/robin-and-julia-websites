@@ -9,19 +9,21 @@ window.__jrXmas = 1;
 
 var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 var WA = '41774705928', MAIL = 'info@webstudio-mirku.ch';
+/* 01.01.–14.01.: Neujahrsgruss, ohne Adventskalender. html.xny setzt das Skript xmas-load (Zürcher Datum) */
+var NY = document.documentElement.classList.contains('xny');
 var SALT = 'jr-weihnachten-2026|q7Lm2x', SALT_C = 'jr-code-2026|Vt9pK4';
 var NB = ' ';
 
 /* ---------- Texte ---------- */
 var T = {
 de: {
-  star_l: 'Kleine Überraschung', star_h: 'Eine Sternschnuppe für Sie', star_p: 'Frohe Weihnachten und alles Gute im neuen Jahr<br>Julia & Robin',
+  star_l: 'Kleine Überraschung', star_h: 'Eine Sternschnuppe für Sie', star_p: NY ? 'Alles Gute im neuen Jahr!<strong>Julia & Robin</strong>' : 'Frohe Weihnachten <br class="xt-br">und alles Gute im neuen Jahr!<strong>Julia & Robin</strong>',
   tree_hint: 'Klicken Sie auf eine Kugel',
   g_h: 'Ein Geschenk für Ihren Betrieb', g_l: 'Namen eintragen und ein Päckchen öffnen',
   g_f: 'Für welchen Betrieb?', g_ph: 'Name des Betriebs', g_err: 'Bitte zuerst den Namen Ihres Betriebs eintragen.', g_box: 'Päckchen öffnen',
   p_k: 'Ihr Geschenk', p_code: 'Code', p_for: 'Betrieb', p_ref: 'Empfohlen von <i>(freiwillig)</i>',
   p_save: 'Geschenk sichern', p_mail: 'oder per E-Mail senden',
-  c_ok: 'Code aktiviert', c_until: 'Gültig bis 31.01.2027. Nennen Sie den Code einfach, wenn Sie Ihre Website bestellen.', c_keep: 'Der Code bleibt auf dieser Seite für Sie gespeichert.', c_copy: 'Code kopieren', c_copied: 'Kopiert', c_other: 'Anderer Betrieb',
+  c_ok: 'Code aktiviert', c_until: 'Gültig bis 31.01.2027. Nennen Sie den Code einfach, wenn Sie Ihre Website bestellen.', c_keep: 'Der Code bleibt in diesem Browser gespeichert.', c_copy: 'Code kopieren', c_copied: 'Kopiert', c_other: 'Anderer Betrieb',
   pr_5: '5' + NB + '% Rabatt', pr_5d: 'auf Ihre Website',
   pr_10: '10' + NB + '% Rabatt', pr_10d: 'auf Ihre Website',
   pr_g: 'Google-Profil gratis', pr_gd: 'Wir richten Ihr Google-Profil ein, ohne Kosten.',
@@ -31,17 +33,17 @@ de: {
   m_gift: 'Mein Geschenk', m_code: 'Code', m_b: 'Betrieb', m_ref: 'Empfohlen von', m_subj: 'Mein Weihnachtsgeschenk',
   a_h: 'Adventskalender', a_l: 'Jeden Tag ein Türchen mit einem kleinen Tipp für Ihren Betrieb.<br>Die Türchen der vergangenen Tage können Sie nachlesen.',
   a_today: 'Heute', a_door: 'Türchen', a_fut: 'Dieses Türchen öffnet sich am {d}.', a_past: 'Dieses Türchen war am {d} dran.',
-  sg_h: 'Schneekugel', sg_l: 'Schneekugel: drücken oder ziehen', sg_hint: 'Drücken oder ziehen, dann schneit es.',
+  sg_h: 'Schneekugel', sg_l: 'Schneekugel: drücken oder ziehen', sg_hint: 'Drücken oder ziehen, dann schneit es',
   w_k: 'Wunschzettel', w_h: 'Was wünschen Sie sich für Ihr Geschäft?', w1: 'Website', w2: 'Google-Profil', w3: 'Social Media',
   w_ref: 'Empfohlen von <i>(freiwillig)</i>',
-  wm_i: 'Grüezi, hier ist mein Wunschzettel.', wm_w: 'Ich wünsche mir', wm_s: 'Wunschzettel', wm_b: 'Betrieb', wm_o: 'Ort', wm_l: 'Link', wm_t: 'Telefon oder WhatsApp', wm_r: 'Empfohlen von',
+  wm_i: 'Grüezi, hier ist mein Wunschzettel. Ich möchte einen Gratis-Entwurf.', wm_w: 'Ich wünsche mir', wm_s: 'Wunschzettel', wm_b: 'Betrieb', wm_o: 'Ort', wm_l: 'Link', wm_t: 'Telefon oder WhatsApp', wm_r: 'Empfohlen von',
   tips: [
     'Tragen Sie Ihre Öffnungszeiten über die Feiertage jetzt bei Google ein. Dann steht niemand vor verschlossener Tür.',
     'Ein neues Foto pro Woche hält Ihr Google-Profil lebendig.',
     'Antworten Sie auf jede Bewertung, auch auf die ganz kurzen. Ein Danke genügt.',
     'Ihre Telefonnummer sollte auf dem Handy mit einem Tipp anrufbar sein.',
     'Schreiben Sie Ihre Preise auf die Website. Das spart Ihnen viele Anrufe.',
-    'Heute ist Samichlaus. Ein kleines Dankeschön an Ihre Stammkunden kommt immer gut an.',
+    'Am 6. Dezember ist Samichlaus. Ein kleines Dankeschön an Ihre Stammkunden kommt immer gut an.',
     'Prüfen Sie, ob Ihr Eintrag auf Google Maps genau an der richtigen Stelle sitzt.',
     'Verkaufen Sie Gutscheine? Sagen Sie es auf Ihrer Website. Viele suchen gerade nach Geschenken.',
     'Fotos vom Handy reichen völlig. Am besten bei Tageslicht, nah am Fenster.',
@@ -63,33 +65,33 @@ de: {
   ]
 },
 en: {
-  star_l: 'A little surprise', star_h: 'A shooting star, just for you', star_p: 'Merry Christmas and all the best for the new year<br>Julia & Robin',
+  star_l: 'A little surprise', star_h: 'A shooting star, just for you', star_p: NY ? 'All the best for the new year!<strong>Julia & Robin</strong>' : 'Merry Christmas <br class="xt-br">and all the best for the new year!<strong>Julia & Robin</strong>',
   tree_hint: 'Click on a bauble',
   g_h: 'A gift for your business', g_l: 'Enter your business name and open a present',
   g_f: 'Which business is it for?', g_ph: 'Name of your business', g_err: 'Please enter the name of your business first.', g_box: 'Open the present',
   p_k: 'Your gift', p_code: 'Code', p_for: 'Business', p_ref: 'Recommended by <i>(optional)</i>',
   p_save: 'Claim your gift', p_mail: 'or send it by email',
-  c_ok: 'Code activated', c_until: 'Valid until 31 January 2027. Just mention the code when you order your website.', c_keep: 'The code stays saved on this page for you.', c_copy: 'Copy code', c_copied: 'Copied', c_other: 'Another business',
-  pr_5: '5' + NB + '% off', pr_5d: 'your website',
-  pr_10: '10' + NB + '% off', pr_10d: 'your website',
+  c_ok: 'Code activated', c_until: 'Valid until 31 January 2027. Just mention the code when you order your website.', c_keep: 'The code stays saved in this browser.', c_copy: 'Copy code', c_copied: 'Copied', c_other: 'Another business',
+  pr_5: '5% off', pr_5d: 'your website',
+  pr_10: '10% off', pr_10d: 'your website',
   pr_g: 'Free Google profile', pr_gd: 'We set up your Google profile at no cost.',
-  pr_s: 'Free special block', pr_sd: 'An animation, a calculator or a builder for your website',
+  pr_s: 'Free special block', pr_sd: 'An animation, a calculator or a configurator for your website',
   small1: 'Valid if you send us the code by 31 January 2027. One gift per business. The code is only valid for the business named.',
-  small2: 'With a referral, an extra 5' + NB + '%, up to 15' + NB + '% in total.',
+  small2: 'With a referral, an extra 5%, up to 15% in total.',
   m_gift: 'My gift', m_code: 'Code', m_b: 'Business', m_ref: 'Recommended by', m_subj: 'My Christmas gift',
   a_h: 'Advent calendar', a_l: 'A door a day, each with a small tip for your business.<br>You can reread the doors of past days.',
   a_today: 'Today', a_door: 'Door', a_fut: 'This door opens on {d}.', a_past: 'This door was for {d}.',
-  sg_h: 'Snow globe', sg_l: 'Snow globe: press or drag', sg_hint: 'Press or drag to make it snow.',
+  sg_h: 'Snow globe', sg_l: 'Snow globe: press or drag', sg_hint: 'Press or drag to make it snow',
   w_k: 'Wish list', w_h: 'What would you like for your business?', w1: 'Website', w2: 'Google profile', w3: 'Social media',
   w_ref: 'Recommended by <i>(optional)</i>',
-  wm_i: 'Hello, here is my wish list.', wm_w: 'I would like', wm_s: 'Wish list', wm_b: 'Business', wm_o: 'Town', wm_l: 'Link', wm_t: 'Phone or WhatsApp', wm_r: 'Recommended by',
+  wm_i: 'Hello, here is my wish list. I would like a free draft.', wm_w: 'I would like', wm_s: 'Wish list', wm_b: 'Business', wm_o: 'Town', wm_l: 'Link', wm_t: 'Phone or WhatsApp', wm_r: 'Recommended by',
   tips: [
     'Add your holiday opening hours to Google now. Then nobody turns up to a closed door.',
     'One new photo a week keeps your Google profile alive.',
     'Reply to every review, even the very short ones. A thank you is enough.',
     'On a phone, your number should be one tap away from a call.',
     'Put your prices on your website. It saves you a lot of phone calls.',
-    'Today is St Nicholas Day. A small thank you to your regulars always goes down well.',
+    '6 December is St Nicholas Day. A small thank you to your regulars always goes down well.',
     'Check that your pin on Google Maps sits exactly in the right place.',
     'Do you sell gift vouchers? Say so on your website. Lots of people are looking for presents right now.',
     'Photos from your phone are perfectly fine. Daylight near a window works best.',
@@ -111,13 +113,13 @@ en: {
   ]
 },
 fr: {
-  star_l: 'Petite surprise', star_h: 'Une étoile filante pour vous', star_p: 'Joyeux Noël et tous nos vœux pour la nouvelle année<br>Julia & Robin',
+  star_l: 'Petite surprise', star_h: 'Une étoile filante pour vous', star_p: NY ? 'Tous nos vœux pour la nouvelle&nbsp;année&nbsp;!<strong>Julia & Robin</strong>' : 'Joyeux Noël<br>et tous nos vœux pour la nouvelle&nbsp;année&nbsp;!<strong>Julia & Robin</strong>',
   tree_hint: 'Cliquez sur une boule',
   g_h: 'Un cadeau pour votre entreprise', g_l: 'Indiquez le nom et ouvrez un paquet',
   g_f: 'Pour quelle entreprise ?', g_ph: 'Nom de l’entreprise', g_err: 'Veuillez d’abord indiquer le nom de votre entreprise.', g_box: 'Ouvrir le paquet',
   p_k: 'Votre cadeau', p_code: 'Code', p_for: 'Entreprise', p_ref: 'Recommandé par <i>(facultatif)</i>',
   p_save: 'Réserver mon cadeau', p_mail: 'ou l’envoyer par e‑mail',
-  c_ok: 'Code activé', c_until: 'Valable jusqu’au 31.01.2027. Indiquez simplement le code lors de votre commande.', c_keep: 'Le code reste enregistré pour vous sur cette page.', c_copy: 'Copier le code', c_copied: 'Copié', c_other: 'Autre entreprise',
+  c_ok: 'Code activé', c_until: 'Valable jusqu’au 31.01.2027. Indiquez simplement le code lors de votre commande.', c_keep: 'Le code reste enregistré dans ce navigateur.', c_copy: 'Copier le code', c_copied: 'Copié', c_other: 'Autre entreprise',
   pr_5: '5' + NB + '% de rabais', pr_5d: 'sur votre site web',
   pr_10: '10' + NB + '% de rabais', pr_10d: 'sur votre site web',
   pr_g: 'Profil Google offert', pr_gd: 'Nous configurons votre profil Google gratuitement.',
@@ -127,17 +129,17 @@ fr: {
   m_gift: 'Mon cadeau', m_code: 'Code', m_b: 'Entreprise', m_ref: 'Recommandé par', m_subj: 'Mon cadeau de Noël',
   a_h: 'Calendrier de l’Avent', a_l: 'Chaque jour une petite fenêtre avec un conseil pour votre entreprise.<br>Vous pouvez relire les fenêtres des jours passés.',
   a_today: 'Aujourd’hui', a_door: 'Fenêtre', a_fut: 'Cette fenêtre s’ouvre le {d}.', a_past: 'Cette fenêtre était celle du {d}.',
-  sg_h: 'Boule à neige', sg_l: 'Boule à neige : appuyer ou glisser', sg_hint: 'Appuyez ou glissez pour faire neiger.',
+  sg_h: 'Boule à neige', sg_l: 'Boule à neige : appuyer ou glisser', sg_hint: 'Appuyez ou glissez pour faire neiger',
   w_k: 'Liste de souhaits', w_h: 'Que souhaitez-vous pour votre entreprise ?', w1: 'Site web', w2: 'Profil Google', w3: 'Réseaux sociaux',
   w_ref: 'Recommandé par <i>(facultatif)</i>',
-  wm_i: 'Bonjour, voici ma liste de souhaits.', wm_w: 'Je souhaite', wm_s: 'Liste de souhaits', wm_b: 'Entreprise', wm_o: 'Localité', wm_l: 'Lien', wm_t: 'Téléphone ou WhatsApp', wm_r: 'Recommandé par',
+  wm_i: 'Bonjour, voici ma liste de souhaits. Je souhaite une maquette gratuite.', wm_w: 'Je souhaite', wm_s: 'Liste de souhaits', wm_b: 'Entreprise', wm_o: 'Localité', wm_l: 'Lien', wm_t: 'Téléphone ou WhatsApp', wm_r: 'Recommandé par',
   tips: [
     'Indiquez dès maintenant vos horaires des fêtes sur Google. Ainsi, personne ne trouve porte close.',
     'Une nouvelle photo par semaine garde votre profil Google bien vivant.',
     'Répondez à chaque avis, même aux plus courts. Un merci suffit.',
     'Sur mobile, votre numéro doit pouvoir être appelé d’un seul geste.',
     'Affichez vos prix sur votre site. Cela vous évite bien des appels.',
-    'C’est la Saint-Nicolas. Un petit merci à vos fidèles clients fait toujours plaisir.',
+    'Le 6 décembre, c’est la Saint-Nicolas. Un petit merci à vos fidèles clients fait toujours plaisir.',
     'Vérifiez que votre repère sur Google Maps est exactement au bon endroit.',
     'Vous vendez des bons cadeaux ? Dites-le sur votre site. Beaucoup cherchent des cadeaux en ce moment.',
     'Des photos prises au téléphone suffisent. Le mieux : à la lumière du jour, près d’une fenêtre.',
@@ -229,6 +231,8 @@ function prizeName(p) { return t({ p5: 'pr_5', p10: 'pr_10', google: 'pr_g', spe
 function prizeDesc(p) { return t({ p5: 'pr_5d', p10: 'pr_10d', google: 'pr_gd', spezial: 'pr_sd' }[p]); }
 var PRIZE_DE = { p5: '5 %', p10: '10 %', google: 'Google-Profil gratis', spezial: 'Spezial-Block gratis' };
 
+/* Farben aller Lämpchen: rot, grün, blau, orange, gelb */
+var BUNT = ['#F0483B', '#6FDD93', '#5A9BFF', '#FF8F2E', '#FFD23A'];
 /* ---------- 1. Lichterkette an der Kopfzeile ---------- */
 function headerGarland() {
   var h = document.querySelector('header.top'); if (!h) return;
@@ -239,38 +243,71 @@ function headerGarland() {
     var step = w < 640 ? 34 : 46, n = Math.ceil(w / step), d = 'M0 2', s = '', i;
     for (i = 0; i < n; i++) { var x0 = i * step; d += ' Q' + (x0 + step / 2) + ' 21 ' + (x0 + step) + ' 2'; }
     for (i = 0; i < n; i++) {
-      var x = i * step + step / 2, cl = ['', 'xgb-w', 'xgb-g'][i % 3];
-      s += '<g class="xgb ' + cl + '" style="--d:' + ((i * 0.53) % 2.6).toFixed(2) + 's" transform="translate(' + x + ' 11.5)"><circle class="xgh" cx="0" cy="9" r="8.5"/><rect x="-2.2" y="-.5" width="4.4" height="3.6" rx=".8" fill="#0F3523"/><ellipse cx="0" cy="8.6" rx="4.1" ry="5.9"/></g>';
+      var x = i * step + step / 2, f = BUNT[i % 5];
+      s += '<g class="xgb" fill="' + f + '" style="--d:' + ((i * 0.53) % 2.6).toFixed(2) + 's" transform="translate(' + x + ' 11.5)"><circle class="xgh" cx="0" cy="9" r="8.5"/><rect x="-2.2" y="-.5" width="4.4" height="3.6" rx=".8" fill="#0F3523"/><ellipse cx="0" cy="8.6" rx="4.1" ry="5.9"/></g>';
     }
     g.innerHTML = '<svg width="' + w + '" height="32" viewBox="0 0 ' + w + ' 32"><path d="' + d + '" fill="none" stroke="#0F3523" stroke-width="1.8"/>' + s + '</svg>';
   }
   draw(); var tm; addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(draw, 120); });
 }
 
-/* ---------- 2. Stern in der Kopfzeile (einmal) ---------- */
+/* ---------- 2. Stern in der Kopfzeile: einmal pro Seitenaufruf ---------- */
+/* Lichterkette rund um den Gruss: bunte Lämpchen, Kabel in kleinen Bögen */
+function grussKette(m) {
+  var w = m.offsetWidth, h = m.offsetHeight, r = 26, F = BUNT;
+  var L = 2 * (w + h - 4 * r) + 2 * Math.PI * r, n = Math.round(L / 34 / 5) * 5, st = L / n, d = '', s = '';
+  function pt(t) { /* Punkt auf dem Rand mit Richtung nach aussen */
+    var a = w - 2 * r, b = h - 2 * r, q = Math.PI * r / 2, k = [a, q, b, q, a, q, b, q], i = 0, u; t = ((t % L) + L) % L;
+    while (t > k[i] && i < 7) t -= k[i++];
+    if (i === 0) return [r + t, 0, -90]; if (i === 2) return [w, r + t, 0]; if (i === 4) return [w - r - t, h, 90]; if (i === 6) return [0, h - r - t, 180];
+    u = (i - 1) / 2 * 90 - 90 + t / q * 90; var c = [[w - r, r], [w - r, h - r], [r, h - r], [r, r]][(i - 1) / 2];
+    return [c[0] + Math.cos(u * Math.PI / 180) * r, c[1] + Math.sin(u * Math.PI / 180) * r, u];
+  }
+  for (var j = 0; j <= n * 8; j++) { var p = pt(j * st / 8), o = 2 + Math.abs(Math.sin(j * Math.PI / 8)) * 4, a = p[2] * Math.PI / 180; d += (j ? 'L' : 'M') + (p[0] + 22 + Math.cos(a) * o).toFixed(1) + ' ' + (p[1] + 22 + Math.sin(a) * o).toFixed(1); }
+  for (var i = 0; i < n; i++) {
+    var e = pt((i + .5) * st), f = F[i % 5], b = e[2] * Math.PI / 180;
+    s += '<g transform="translate(' + (e[0] + 22 + Math.cos(b) * 5).toFixed(1) + ' ' + (e[1] + 22 + Math.sin(b) * 5).toFixed(1) + ') rotate(' + (e[2] - 90).toFixed(1) + ')"><g class="xgr-l" style="--d:-' + ((i * 1.13) % 2.8).toFixed(2) + 's"><circle class="xgr-h" cy="8" r="9.5" fill="' + f + '"/><rect x="-2.3" y="-1" width="4.6" height="4.4" rx="1" fill="#0F3523"/><ellipse cy="8.4" rx="4.4" ry="6" fill="' + f + '"/><ellipse cx="-1.4" cy="6.8" rx="1" ry="2" fill="#fff" opacity=".65"/></g></g>';
+  }
+  m.insertAdjacentHTML('beforeend', '<svg aria-hidden="true" width="' + (w + 44) + '" height="' + (h + 44) + '"><path d="' + d + 'Z" fill="#FFF3C4" stroke="#0F3523" stroke-width="1.8" stroke-linejoin="round"/>' + s + '</svg>');
+}
+
 function starEgg() {
   var h = document.querySelector('header.top'), mk = h && h.querySelector('.brand-mark'); if (!mk) return;
-  try { if (localStorage.getItem('jr-xmas-star')) return; } catch (e) {}
   var b = el('<button type="button" class="xstar" data-xl="star_l"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.8 6.1 6.6.7-5 4.4 1.5 6.6L12 16.8l-5.9 3.4 1.5-6.6-5-4.4 6.6-.7z"/></svg></button>');
   applyT(b.parentNode || (function () { var d = document.createElement('div'); d.appendChild(b); return d; })());
   h.appendChild(b);
+  /* eigener Behälter: der Gruss löst keine Neuberechnung der ganzen Seite aus */
+  var kiste = document.createElement('div'); kiste.style.display = 'contents'; document.body.appendChild(kiste);
   function pos() { var hr = h.getBoundingClientRect(), r = mk.getBoundingClientRect(); b.style.left = (r.right - hr.left - 13) + 'px'; b.style.top = (r.top - hr.top - 10) + 'px'; }
   pos(); addEventListener('resize', pos); addEventListener('load', pos);
+  var weg = false;
+  addEventListener('pageshow', function (e) { if (!e.persisted) return; [].forEach.call(document.querySelectorAll('.xtoast,.xblur'), function (x) { x.remove(); }); H.classList.remove('xgr-an', 'xgr-ruhe'); dispatchEvent(new Event('xgr-ende')); weg = false; b.style.visibility = ''; pos(); });
   b.addEventListener('click', function () {
-    try { localStorage.setItem('jr-xmas-star', '1'); } catch (e) {}
-    var r = b.getBoundingClientRect(); b.remove();
+    /* 22.12.2026 (Julia): nach dem Klick weg bis zum nächsten Laden der Seite */
+    if (weg) return; weg = true;
+    var r = b.getBoundingClientRect(); b.style.visibility = 'hidden';
     if (!RM) {
       var s = el('<div class="xshoot" aria-hidden="true"><i></i></div>');
       var dx = Math.min(innerWidth * 0.72, 760), dy = Math.min(innerHeight * 0.6, 460);
       s.style.left = r.left + 'px'; s.style.top = r.top + 'px';
       s.style.setProperty('--a', (Math.atan2(dy, dx) * 180 / Math.PI).toFixed(1) + 'deg');
-      document.body.appendChild(s);
+      kiste.appendChild(s);
       requestAnimationFrame(function () { requestAnimationFrame(function () { s.style.transform = 'translate(' + dx + 'px,' + dy + 'px) rotate(200deg)'; s.style.opacity = '0'; }); });
       setTimeout(function () { s.remove(); }, 1500);
     }
-    var m = el('<div class="xtoast" role="status"><b data-xt="star_h"></b><span data-xh="star_p"></span></div>');
-    var wr = document.createElement('div'); wr.appendChild(m); applyT(wr); document.body.appendChild(m);
-    setTimeout(function () { m.classList.add('out'); setTimeout(function () { m.remove(); }, 500); }, RM ? 5000 : 4600);
+    var m = el('<div class="xtoast" role="status"><b data-xt="star_h"></b><span data-xh="star_p"></span></div>'), bl = el('<div class="xblur" aria-hidden="true"></div>');
+    var wr = document.createElement('div'); wr.appendChild(m); applyT(wr); kiste.appendChild(bl); kiste.appendChild(m); grussKette(m); H.classList.add('xgr-an', 'xgr-ruhe');
+    /* geht nach der Lesezeit von selbst, unabhängig von der Maus; Berühren oder Esc schliesst früher; einmal begonnen, läuft es zu Ende */
+    var geht = false, seit = performance.now(), uhr = setTimeout(gehen, RM ? 5500 : 6500);
+    function gehen() {
+      if (geht) return;
+      var rest = RM ? 0 : 1000 - (performance.now() - seit); if (rest > 0) { clearTimeout(uhr); uhr = setTimeout(gehen, rest); return; }
+      geht = true; clearTimeout(uhr); removeEventListener('keydown', taste); m.removeEventListener('click', gehen);
+      m.classList.add('out'); bl.classList.add('out'); H.classList.remove('xgr-an');
+      setTimeout(function () { m.remove(); bl.remove(); H.classList.remove('xgr-ruhe'); dispatchEvent(new Event('xgr-ende')); }, RM ? 60 : 1950);
+    }
+    function taste(e) { if (e.key === 'Escape') gehen(); }
+    addEventListener('keydown', taste); m.addEventListener('click', gehen);
   });
 }
 
@@ -289,7 +326,7 @@ function heroSnow() {
     while (F.length < n) F.push(mk(true)); F.length = n;
   }
   function tick(ts) {
-    raf = 0; if (!vis || document.hidden) return;
+    raf = 0; if (!vis || document.hidden || H.classList.contains('xgr-ruhe')) return;
     var dt = last ? Math.min(0.05, (ts - last) / 1000) : 0.016; last = ts;
     x.clearRect(0, 0, W, Hh); x.fillStyle = '#fff';
     for (var i = 0; i < F.length; i++) {
@@ -303,7 +340,7 @@ function heroSnow() {
   size();
   if (window.ResizeObserver) new ResizeObserver(function () { size(); }).observe(s); else addEventListener('resize', size);
   if (window.IntersectionObserver) new IntersectionObserver(function (e) { vis = e[0].isIntersecting; start(); }).observe(s);
-  document.addEventListener('visibilitychange', start); start();
+  document.addEventListener('visibilitychange', start); addEventListener('xgr-ende', start); start();
 }
 
 /* ---------- 4. Schnee auf den Buchstaben der Überschrift ---------- */
@@ -392,45 +429,12 @@ function snowCaps() {
 
 /* ---------- 5. Muster als Weihnachtsbaum + Geschenke ---------- */
 function treeSvg() {
-  var tiers = [[200, 44, 150, 72], [200, 98, 246, 116], [200, 170, 340, 160], [200, 248, 424, 198]], ink = '#1F2328';
-  var s = '<svg viewBox="0 0 400 500" aria-hidden="true">';
-  s += '<defs><radialGradient id="xtglow"><stop offset="0" stop-color="#FFE27A" stop-opacity=".9"/><stop offset="1" stop-color="#FFE27A" stop-opacity="0"/></radialGradient></defs>';
-  /* Schnee am Boden */
-  s += '<ellipse cx="200" cy="482" rx="170" ry="16" fill="#E6EFE9"/>';
-  s += '<rect x="181" y="418" width="38" height="52" rx="4" fill="#7A5634" stroke="' + ink + '" stroke-width="3"/>';
-  s += '<path d="M190 430v32M206 426v38" stroke="#5E4127" stroke-width="2.5" stroke-linecap="round"/>';
-  /* kleine Päckchen unter dem Baum */
-  s += '<g stroke="' + ink + '" stroke-width="3" stroke-linejoin="round"><rect x="118" y="446" width="44" height="34" rx="4" fill="#FFC81A"/><path d="M140 446v34" stroke="#1E5E3F" stroke-width="7"/><path d="M140 446c-10-12-22-8-16-1c3 3 10 2 16 1c6 1 13 2 16-1c6-7-6-11-16 1z" fill="#1E5E3F"/>' +
-       '<rect x="236" y="452" width="50" height="28" rx="4" fill="#1E5E3F"/><path d="M261 452v28" stroke="#FFC81A" stroke-width="7"/><path d="M261 452c-10-12-22-8-16-1c3 3 10 2 16 1c6 1 13 2 16-1c6-7-6-11-16 1z" fill="#FFC81A"/></g>';
-  var garl = '', snow = '', lights = '', li = 0;
-  tiers.forEach(function (tr, i) {
-    var cx = tr[0], ay = tr[1], by = tr[2], hw = tr[3], n = 4 + i * 2, step = hw * 2 / n, d = 'M' + cx + ' ' + ay + ' L' + (cx + hw) + ' ' + by;
-    for (var k = n - 1; k >= 0; k--) { var x1 = cx - hw + k * step; d += ' Q' + (x1 + step / 2) + ' ' + (by + 13) + ' ' + x1 + ' ' + by; }
-    d += ' Z';
-    s += '<path d="' + d + '" fill="' + (i % 2 ? '#22694A' : '#1E5E3F') + '" stroke="' + ink + '" stroke-width="3" stroke-linejoin="round"/>';
-    /* Schatten rechts, Licht links */
-    s += '<path d="M' + cx + ' ' + (ay + 6) + ' L' + (cx + hw - 8) + ' ' + (by - 2) + ' L' + (cx + hw * .35) + ' ' + (by + 4) + ' Z" fill="#0F3523" opacity=".22"/>';
-    s += '<path d="M' + (cx - 4) + ' ' + (ay + 14) + ' L' + (cx - hw * .62) + ' ' + (by - 10) + '" stroke="#3E8F68" stroke-width="5" stroke-linecap="round" opacity=".55"/>';
-    /* Schnee auf den Zweigspitzen */
-    for (var k2 = 0; k2 < 7 + i * 3; k2++) { var fy = ay + 18 + ((k2 * 53 + i * 17) % 100) / 100 * (by - ay - 26), fw = hw * (fy - ay) / (by - ay) - 10, fx = cx - fw + ((k2 * 37 + i * 29) % 100) / 100 * fw * 2; snow += '<circle cx="' + fx.toFixed(1) + '" cy="' + fy.toFixed(1) + '" r="' + (1.6 + (k2 % 3) * .6).toFixed(1) + '" fill="#fff" opacity=".8"/>'; }
-    /* Lichterkette als Girlande */
-    var y1 = ay + (by - ay) * .5, y2 = ay + (by - ay) * .82, xl = cx - hw * (y1 - ay) / (by - ay) + 6, xr = cx + hw * (y2 - ay) / (by - ay) - 6;
-    if (i % 2) { var tx = xl; xl = 2 * cx - xr; xr = 2 * cx - tx; var ty = y1; y1 = y2; y2 = ty; }
-    var mx = (xl + xr) / 2, my = (y1 + y2) / 2 + 22;
-    garl += '<path d="M' + xl.toFixed(1) + ' ' + y1.toFixed(1) + ' Q' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + xr.toFixed(1) + ' ' + y2.toFixed(1) + '" fill="none" stroke="#0F3523" stroke-width="2.4"/>';
-    var nb = 4 + i * 2;
-    for (var b = 1; b < nb; b++) {
-      var t = b / nb, u = 1 - t, px = u * u * xl + 2 * u * t * mx + t * t * xr, py = u * u * y1 + 2 * u * t * my + t * t * y2;
-      lights += '<g class="xt-l" style="animation-delay:' + ((li * 0.37) % 2.4).toFixed(2) + 's"><circle cx="' + px.toFixed(1) + '" cy="' + (py + 6).toFixed(1) + '" r="9" fill="url(#xtglow)"/><ellipse cx="' + px.toFixed(1) + '" cy="' + (py + 6).toFixed(1) + '" rx="3.6" ry="5" fill="' + (li % 3 === 1 ? '#FFF6DA' : '#FFC81A') + '" stroke="' + ink + '" stroke-width="1.4"/></g>';
-      li++;
-    }
-  });
-  s += snow + garl + lights;
-  /* Stern mit Schein */
-  s += '<circle class="xt-glow" cx="200" cy="33" r="40" fill="url(#xtglow)"/>';
-  s += '<g class="xt-rays" stroke="#FFC81A" stroke-width="3" stroke-linecap="round"><path d="M200 -2v8M164 33h8M228 33h8M175 8l5 5M225 8l-5 5M175 58l5-5M225 58l-5-5"/></g>';
-  s += '<path d="M200 10l7.6 16.4 17.9 2-13.4 12 3.8 17.6L200 49l-15.9 9 3.8-17.6-13.4-12 17.9-2z" fill="#FFC81A" stroke="' + ink + '" stroke-width="3" stroke-linejoin="round"/>';
-  return s + '</svg>';
+  /* 21.12.2026: echte Tanne in Schichten (baum/). Alte gezeichnete Tanne: xmas_alte_elka.js */
+  function im(n, w, h, c) { return '<img class="' + c + '" src="baum/' + n + '.webp" width="' + w + '" height="' + h + '" alt="" decoding="async" fetchpriority="low" draggable="false">'; }
+  return '<div class="xt-w" aria-hidden="true"><i class="xt-boden"></i>' + im('tanne_bunt', 960, 1200, 'xt-i') +
+    [1, 2, 3, 4].map(function (n) { return im('licht' + n + '_bunt', 960, 1200, 'xt-i xt-l xt-l' + n); }).join('') +
+    im('paket_gruen', 260, 243, 'xt-p xt-p1') + im('paket_gelb', 260, 243, 'xt-p xt-p2') + im('paket_weiss', 260, 243, 'xt-p xt-p3') +
+    '<i class="xt-glow"></i>' + im('stern', 240, 230, 'xt-star') + '<i class="xt-glint"></i></div>';
 }
 /* schöner runder Ausschnitt pro Muster: [Mitte x, Mitte y, Kantenlänge in Bildhöhe] (Юля 11.12) */
 var XCROP = {'kiku':[0.34,0.64,0.58],'lindengarten':[0.7497,0.4567,0.47],'linea9':[0.31,0.5,1],'vernis':[0.31,0.5,1],'chaesi_karte':[0.31,0.5,1],'aurin':[0.66,0.46,0.95],'velin':[0.725,0.55,0.85],'bunstube':[0.36,0.5,1],'bubblecut':[0.31,0.5,1],'kardelen':[0.4,0.5,1],'narhof':[0.4,0.5,1],'sonnenberg':[0.31,0.5,1],'kumo':[0.633,0.51,0.58]};
@@ -444,8 +448,82 @@ function crop(src) {
 var XKUGEL = ' kalvaro uferlicht kiku lindengarten linea9 vernis chaesi_karte aurin velin bunstube bubblecut kardelen narhof sonnenberg kumo ';
 function kugel(src) {
   var m = /([\w-]+)\.jpg/.exec(src || '');
-  if (m && XKUGEL.indexOf(' ' + m[1] + ' ') > -1) return '<img class="xb-b" src="kugeln/' + m[1] + '.webp" width="248" height="312" alt="" draggable="false" style="position:absolute;left:0;top:0;width:100%;height:100%">';
+  if (m && XKUGEL.indexOf(' ' + m[1] + ' ') > -1) return '<img class="xb-b" src="kugeln/' + m[1] + '.webp" width="248" height="312" alt="" decoding="async" fetchpriority="low" draggable="false" style="position:absolute;left:0;top:0;width:100%;height:100%">';
   return '<span class="xb-g" style="background-image:url(\'' + src + '\');' + crop(src) + '"></span><span class="xb-c"></span>';
+}
+/* ---------- Päckchen mit Deckel, Licht und Funken (21.12.2026) ---------- */
+function paket(n) {
+  var f = ['gruen', 'gelb', 'weiss'][n - 1];
+  function im(t, c) { return '<img class="' + c + '" src="baum/' + f + '_' + t + '.webp" width="420" height="420" alt="" decoding="async" fetchpriority="low" draggable="false">'; }
+  return '<span class="xk" aria-hidden="true"><i class="xk-boden"></i>' + im('box', 'xk-b') + '<i class="xk-kante"></i><i class="xk-in"></i><i class="xk-strahl"></i>' + im('deckel', 'xk-d') + '</span>';
+}
+function paketMagie(wrap, bx, boxes) {
+  var cv = bx.querySelector('.xk-fx'), x = cv.getContext('2d'), inp = wrap.querySelector('.xg-name'), stage = wrap.querySelector('.xg-stage');
+  var P = [], raf = 0, last = 0, W = 0, H = 0, oben = 0, sicht = false, dran = 0, zeit = 0, quellen = [], api = { auf: function () {} };
+  if (RM) return api;
+  /* Funken einmal vorzeichnen, danach nur noch kopieren */
+  function funke(kern, rand, stern) {
+    var c = document.createElement('canvas'), k = c.getContext('2d'); c.width = c.height = 48;
+    var g = k.createRadialGradient(24, 24, 0, 24, 24, 22); g.addColorStop(0, rand); g.addColorStop(1, 'rgba(255,190,40,0)');
+    k.globalAlpha = stern ? .5 : .75; k.fillStyle = g; k.fillRect(0, 0, 48, 48); k.globalAlpha = 1; k.fillStyle = kern; k.beginPath();
+    if (stern) for (var i = 0; i < 8; i++) { var a = i * Math.PI / 4, r = i % 2 ? 4 : 21; k[i ? 'lineTo' : 'moveTo'](24 + Math.cos(a) * r, 24 + Math.sin(a) * r); }
+    else k.arc(24, 24, 7, 0, 6.2832);
+    k.fill(); return c;
+  }
+  var S = [funke('#F0A800', 'rgba(255,200,60,.9)', true), funke('#FFC81A', 'rgba(255,190,40,.8)', true), funke('#E89B00', 'rgba(255,200,60,.8)', false), funke('#FFE08A', 'rgba(240,165,0,.9)', false)];
+  function mass() {
+    var r = bx.getBoundingClientRect(), i = inp.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+    oben = Math.max(0, Math.round(r.top - i.bottom - 3)); W = Math.round(r.width); H = Math.round(r.height) + oben;
+    cv.style.top = -oben + 'px'; cv.style.height = H + 'px'; cv.width = W * dpr; cv.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    quellen = [].map.call(boxes, function (b) { var k = b.querySelector('.xk'), q = k.getBoundingClientRect(); b.style.setProperty('--hoch', -Math.round(Math.min(q.height * .5, q.top - i.bottom - 6 + q.height * .02)) + 'px'); var st = (q.top - i.bottom - 3 + q.height * .568) / (q.height * .848); [['--s1', .75], ['--s2', 1], ['--s3', 1.1]].forEach(function (z) { b.style.setProperty(z[0], Math.max(.3, Math.min(z[1], st)).toFixed(3)); }); return { b: b, x: q.left - r.left + q.width / 2, y: q.top - r.top + oben + q.height * .5, w: q.width * .36, h: q.height }; });
+  }
+  function neu(q, stark) {
+    var u = Math.random() * 2 - 1, v = (stark ? 150 + Math.random() * 190 : 34 + Math.random() * 40) * Math.min(1.1, q.h / 125);
+    if (P.length < 150) P.push({ x: q.x + u * q.w, y: q.y - 2, vx: u * (stark ? 120 : 16) + (Math.random() - .5) * 14, vy: -v, t: 0, d: stark ? .8 + Math.random() * .9 : 1.1 + Math.random() * .9, r: (stark ? 5 : 4) + Math.random() * (stark ? 8 : 6), s: S[Math.random() * 4 | 0], w: Math.random() * 6, g: stark ? 210 : 6 });
+  }
+  function bild(n) {
+    raf = 0; if (!sicht) return;
+    var dt = Math.min(.05, (n - last) / 1000 || .016); last = n;
+    quellen.forEach(function (q) { var k = q.b.classList, rate = k.contains('open') ? 0 : k.contains('hot') ? 20 : k.contains('an') ? 7 : 0; if (rate && Math.random() < rate * dt) neu(q, false); });
+    x.clearRect(0, 0, W, H);
+    for (var i = P.length - 1; i >= 0; i--) {
+      var p = P[i]; p.t += dt; if (p.t >= p.d) { P.splice(i, 1); continue; }
+      p.vy += p.g * dt; p.x += (p.vx + Math.sin(p.t * 4 + p.w) * 8) * dt; p.y += p.vy * dt;
+      var a = Math.min(1, p.t * 8) * Math.min(1, (p.d - p.t) * 2.4) * Math.max(0, Math.min(1, (p.y - p.r) / 8, (p.x - p.r) / 8, (W - p.x - p.r) / 8)) * (.7 + .3 * Math.sin(p.t * 14 + p.w)), r = p.r;
+      if (a > 0) { x.globalAlpha = a; x.drawImage(p.s, p.x - r, p.y - r, r * 2, r * 2); }
+    }
+    x.globalAlpha = 1;
+    if (P.length || quellen.some(function (q) { return /\b(an|hot)\b/.test(q.b.className); })) los();
+  }
+  function los() { if (!raf && sicht) { raf = requestAnimationFrame(function (n) { if (n - last > 200) last = n - 16; bild(n); }); } }
+  /* Ruhe: ein Päckchen nach dem anderen atmet kurz auf */
+  function runde() {
+    clearTimeout(zeit); if (!sicht || bx.classList.contains('done')) return;
+    var b = boxes[dran % 3]; dran++; b.classList.add('an'); los();
+    zeit = setTimeout(function () { b.classList.remove('an'); zeit = setTimeout(runde, 500); }, 2300);
+  }
+  function stopp() { clearTimeout(zeit); if (raf) cancelAnimationFrame(raf); raf = 0; P.length = 0; x.clearRect(0, 0, W, H); [].forEach.call(boxes, function (b) { b.classList.remove('an'); }); }
+  function stand(an) { an = an && !document.hidden; if (an === sicht) return; sicht = an; wrap.classList.toggle('xk-ruht', !an); if (an) { mass(); runde(); } else stopp(); }
+  var imBild = false; wrap.classList.add('xk-ruht');
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { imBild = e[e.length - 1].isIntersecting; stand(imBild); }, { threshold: .15 }).observe(bx);
+  document.addEventListener('visibilitychange', function () { stand(imBild); });
+  addEventListener('resize', function () { if (sicht) mass(); });
+  [].forEach.call(boxes, function (b) {
+    function an() { if (!b.disabled) { mass(); b.classList.add('hot'); los(); } }
+    function aus() { b.classList.remove('hot'); }
+    b.addEventListener('pointerenter', an); b.addEventListener('pointerdown', an); b.addEventListener('focus', function () { if (b.matches(':focus-visible')) an(); });
+    b.addEventListener('pointerleave', aus); b.addEventListener('pointercancel', aus); b.addEventListener('blur', aus);
+  });
+  api.auf = function (b, pz) {
+    clearTimeout(zeit); mass(); [].forEach.call(boxes, function (o) { o.classList.remove('an', 'hot'); });
+    var q = quellen.filter(function (z) { return z.b === b; })[0], s = stage.getBoundingClientRect(), r = b.getBoundingClientRect();
+    pz.style.setProperty('--ox', Math.round(r.left - s.left + r.width / 2) + 'px'); pz.style.setProperty('--oy', Math.round(r.top - s.top + r.height * .45) + 'px');
+    stage.classList.add('xgo'); setTimeout(function () { stage.classList.remove('xgo'); pz.classList.remove('pop'); }, 1500);
+    if (!q) return;
+    setTimeout(function () { for (var i = 0; i < 46; i++) neu(q, true); los(); }, 170);
+    setTimeout(function () { for (var i = 0; i < 22; i++) neu(q, true); los(); }, 430);
+  };
+  return api;
 }
 function treeAndGifts() {
   var sec = document.getElementById('muster'); if (!sec) return;
@@ -464,7 +542,7 @@ function treeAndGifts() {
       '<label class="xg-f"><span data-xt="g_f"></span><input type="text" class="xg-name" maxlength="80" autocomplete="organization" data-xp="g_ph"></label>' +
       '<p class="xg-err" role="alert" hidden data-xt="g_err"></p>' +
       '<div class="xg-stage"><div class="xg-pick">' +
-      '<div class="xboxes">' + [1, 2, 3].map(function (n) { return '<button type="button" class="xbox xbox-' + n + '" data-xl="g_box"><span class="xb-body"></span><span class="xb-lid"><i class="xb-bow"></i></span></button>'; }).join('') + '</div><p class="xg-small"></p></div>' +
+      '<div class="xboxes">' + [1, 2, 3].map(function (n) { return '<button type="button" class="xbox xbox-' + n + '" data-xl="g_box">' + paket(n) + '</button>'; }).join('') + '<canvas class="xk-fx" aria-hidden="true"></canvas></div><p class="xg-small"></p></div>' +
       '<div class="xprize" hidden aria-live="polite"><p class="xp-k"><span class="xp-k1" data-xt="p_k"></span><span class="xp-k2"><i aria-hidden="true">✓</i> <span data-xt="c_ok"></span></span></p><p class="xp-v"></p><p class="xp-d"></p>' +
         '<div class="xp-row"><span class="xp-code"><span data-xt="p_code"></span>: <b></b></span><span class="xp-for"><span data-xt="p_for"></span>: <b></b></span></div>' +
         '<label class="xg-f"><span data-xh="p_ref"></span><input type="text" class="xg-ref" maxlength="80" autocomplete="off"></label>' +
@@ -476,7 +554,7 @@ function treeAndGifts() {
   applyT(wrap);
 
   var inp = wrap.querySelector('.xg-name'), err = wrap.querySelector('.xg-err'), bx = wrap.querySelector('.xboxes'),
-      pz = wrap.querySelector('.xprize'), ref = wrap.querySelector('.xg-ref'), wa = wrap.querySelector('.xp-wa'), ml = wrap.querySelector('.xp-mail'), cur = null;
+      pz = wrap.querySelector('.xprize'), ref = wrap.querySelector('.xg-ref'), wa = wrap.querySelector('.xp-wa'), ml = wrap.querySelector('.xp-mail'), cur = null, boxes = bx.querySelectorAll('.xbox'), magie = paketMagie(wrap, bx, boxes);
   try { var saved = localStorage.getItem('jr-xmas-gift'); if (saved) inp.value = saved; } catch (e) {}
   var claimed = null; try { claimed = JSON.parse(localStorage.getItem('jr-xmas-claim') || 'null'); } catch (e) {}
   /* 21.12 V3: ein Geschenk pro Browser – das erste bleibt */
@@ -501,9 +579,9 @@ function treeAndGifts() {
   }
   function reset() {
     cur = null; pz.hidden = true; pz.classList.remove('claimed'); claimed = null; try { localStorage.removeItem('jr-xmas-claim'); } catch (e) {} bx.classList.remove('done');
-    [].forEach.call(bx.children, function (b) { b.classList.remove('open'); b.disabled = false; });
+    [].forEach.call(boxes, function (b) { b.classList.remove('open'); b.disabled = false; });
   }
-  [].forEach.call(bx.children, function (b) {
+  [].forEach.call(boxes, function (b) {
     b.addEventListener('click', function () {
       if (cur) return;
       var name = inp.value.replace(/\s+/g, ' ').trim(), g = giftFor(name);
@@ -512,13 +590,13 @@ function treeAndGifts() {
       try { localStorage.setItem('jr-xmas-gift', name); localStorage.setItem('jr-xmas-first', JSON.stringify(cur)); } catch (e) {}
       inp.readOnly = true;
       b.classList.add('open'); bx.classList.add('done');
-      [].forEach.call(bx.children, function (o) { o.disabled = true; });
-      show(); pz.hidden = false; pz.classList.remove('pop'); void pz.offsetWidth; pz.classList.add('pop');
+      [].forEach.call(boxes, function (o) { o.disabled = true; });
+      magie.auf(b, pz); show(); pz.hidden = false; pz.classList.remove('pop'); void pz.offsetWidth; pz.classList.add('pop');
       track('xmas-gift-open', { prize: PRIZE_DE[g.prize], betrieb: name.slice(0, 80), code: g.code });
     });
   });
   inp.addEventListener('input', function () { err.hidden = true; inp.classList.remove('bad'); inp.setAttribute('placeholder', t('g_ph')); if (cur && !inp.readOnly && inp.value.replace(/\s+/g, ' ').trim() !== cur.name) reset(); });
-  inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); bx.children[0].click(); } });
+  inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); boxes[0].click(); } });
   ref.addEventListener('input', links);
   function claim() {
     pz.classList.add('claimed'); ref.disabled = true;
@@ -531,7 +609,14 @@ function treeAndGifts() {
       return;
     }
     var s2 = wa.querySelector('.xp-s2'), done = function () { s2.textContent = t('c_copied'); wa.classList.add('copied'); setTimeout(function () { s2.textContent = t('c_copy'); wa.classList.remove('copied'); }, 1800); };
-    try { navigator.clipboard.writeText(cur.code).then(done, function () { done(); }); } catch (e) { done(); }
+    /* «Kopiert» nur, wenn es geklappt hat; sonst bleibt der Code markiert */
+    var selbst = function () {
+      var s = window.getSelection(), r = document.createRange(), ok = false;
+      r.selectNodeContents(pz.querySelector('.xp-code b')); s.removeAllRanges(); s.addRange(r);
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      if (ok) { s.removeAllRanges(); done(); }
+    };
+    try { navigator.clipboard.writeText(cur.code + (ref.value.trim() ? '\n' + t('m_ref') + ': ' + ref.value.trim() : '')).then(done, selbst); } catch (e) { selbst(); }
     track('xmas-gift-copy', { code: cur.code });
   });
   /* bereits aktivierter Code: beim nächsten Besuch gleich anzeigen */
@@ -539,7 +624,7 @@ function treeAndGifts() {
     var g0 = giftFor(claimed.name);
     if (g0 && g0.code === claimed.code) {
       inp.value = claimed.name; cur = { name: claimed.name, prize: g0.prize, code: g0.code }; ref.value = claimed.ref || '';
-      bx.classList.add('done'); [].forEach.call(bx.children, function (o) { o.disabled = true; }); bx.children[0].classList.add('open');
+      bx.classList.add('done'); [].forEach.call(boxes, function (o) { o.disabled = true; }); boxes[0].classList.add('open');
       show(); pz.hidden = false; pz.classList.add('claimed'); ref.disabled = true; inp.readOnly = true;
     }
   }
@@ -547,7 +632,7 @@ function treeAndGifts() {
     var g1 = giftFor(first.name);
     if (g1 && g1.code === first.code) {
       inp.value = first.name; cur = { name: first.name, prize: g1.prize, code: g1.code }; inp.readOnly = true;
-      bx.classList.add('done'); [].forEach.call(bx.children, function (o) { o.disabled = true; }); bx.children[0].classList.add('open');
+      bx.classList.add('done'); [].forEach.call(boxes, function (o) { o.disabled = true; }); boxes[0].classList.add('open');
       show(); pz.hidden = false;
     }
   }
@@ -577,7 +662,10 @@ function treeAndGifts() {
 function todayDay() {
   var q = null; try { q = new URLSearchParams(location.search).get('xmasday'); } catch (e) {}
   if (q && /^\d{1,2}$/.test(q)) return +q;
-  var d = new Date(); return d.getMonth() === 11 ? d.getDate() : (d.getMonth() === 0 ? 99 : 0);
+  /* Zürcher Datum, wie bei xmas-mode */
+  var d = new Date(), m = d.getMonth() + 1, g = d.getDate();
+  try { var c = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Zurich', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d).split('-'); if (c.length === 3) { m = +c[1]; g = +c[2]; } } catch (e) {}
+  return m === 12 ? g : (m === 1 ? 99 : 0);
 }
 function advent() {
   var before = document.getElementById('preise'); if (!before || !document.getElementById('muster')) return;
@@ -587,9 +675,9 @@ function advent() {
     var st = n === today ? 'today' : n < today ? 'past' : 'future';
     return '<button type="button" class="xdoor ' + st + '" data-d="' + n + '"><span class="xd-in">' + star + '</span><span class="xd-f">' + n + (st === 'today' ? '<small data-xt="a_today"></small>' : '') + '</span></button>';
   }).join('');
-  var s = el('<section class="xadv" id="advent" aria-labelledby="xadv-h"><div class="wrap"><div class="xadv-g">' +
-    '<div class="xadv-cal"><div class="eyebrow-line"></div><h2 id="xadv-h" data-xt="a_h"></h2><p class="lead" data-xh="a_l"></p><div class="xdoors">' + doors + '</div></div>' +
-    '<div class="xglobe-col"><h3 data-xt="sg_h"></h3><div class="xglobe-wrap"><div class="xglobe" role="button" tabindex="0" data-xl="sg_l"><div class="xgl-mk">J<i>&amp;</i>R</div><canvas></canvas><div class="xgl-gl"></div></div><div class="xglobe-base">Webstudio Mirku</div></div>' + (RM ? '' : '<p class="xg-hint" data-xt="sg_hint"></p>') + '</div>' +
+  var s = el('<section class="xadv" id="advent" aria-labelledby="' + (NY ? 'xsg-h' : 'xadv-h') + '"><div class="wrap"><div class="xadv-g">' +
+    (NY ? '' : '<div class="xadv-cal"><div class="eyebrow-line"></div><h2 id="xadv-h" data-xt="a_h"></h2><p class="lead" data-xh="a_l"></p><div class="xdoors">' + doors + '</div></div>') +
+    '<div class="xglobe-col"><h3 id="xsg-h" data-xt="sg_h"></h3><div class="xglobe-wrap"><div class="xglobe" role="button" tabindex="0" data-xl="sg_l">' + gassenKugel() + '</div>' + '<div class="xsk-fuss"><img src="schnee/globus_sockel.webp" width="620" height="219" alt="" loading="lazy" decoding="async" draggable="false"><svg viewBox="0 0 820 290" aria-hidden="true"><text x="410" y="164" text-anchor="middle" textLength="190" lengthAdjust="spacingAndGlyphs">Webstudio Mirku</text></svg></div></div>' + (RM ? '' : '<p class="xg-hint" data-xt="sg_hint"></p>') + '</div>' +
     '<div class="xdoor-out" hidden aria-live="polite"></div>' +
     '</div></div></section>');
   before.parentNode.insertBefore(s, before);
@@ -605,153 +693,135 @@ function advent() {
     if (out.querySelector('.xtbr')) { var lh = parseFloat(getComputedStyle(out).lineHeight) || 26, b0 = out.querySelector('b');
       if (out.clientHeight - b0.offsetHeight - 30 > lh * 1.5) out.classList.add('split'); }
   }
+  /* Seite über Mitternacht offen: Türchen nachstellen */
+  function tagNeu() {
+    var h = todayDay(); if (h === today || NY) return; today = h;
+    [].forEach.call(s.querySelectorAll('.xdoor'), function (b) {
+      var n = +b.getAttribute('data-d'); b.className = 'xdoor ' + (n === today ? 'today' : n < today ? 'past' : 'future');
+      b.querySelector('.xd-f').innerHTML = n + (n === today ? '<small data-xt="a_today"></small>' : ''); applyT(b);
+    });
+    render();
+  }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) tagNeu(); }); addEventListener('pageshow', tagNeu); addEventListener('focus', tagNeu);
   [].forEach.call(s.querySelectorAll('.xdoor'), function (b) {
     var n = +b.getAttribute('data-d');
     b.setAttribute('aria-label', t('a_door') + ' ' + n);
     b.addEventListener('click', function () {
-      if (n === today) b.classList.add('open');
+      tagNeu(); if (n === today) b.classList.add('open');
       shown = n; out.hidden = false; render();
     });
   });
   onLang.push(function () { render(); [].forEach.call(s.querySelectorAll('.xdoor'), function (b) { b.setAttribute('aria-label', t('a_door') + ' ' + b.getAttribute('data-d')); }); });
   snowGlobe(s.querySelector('.xglobe'));
 }
+/* Schneekugel mit Gasse: fünf Läden, Schneesturm, Lichter gehen nacheinander an */
+function gassenKugel() {
+  function im(n, c, w) { return '<img class="' + c + '" src="schnee/' + n + '.webp" width="' + w + '" height="' + w + '" alt="" loading="lazy" decoding="async" draggable="false">'; }
+  var l = ''; for (var i = 1; i < 6; i++) l += im('globus_hell', 'xsk-i xsk-l xsk-l' + i, 680);
+  return '<span class="xsk" aria-hidden="true">' + im('globus_hinten', 'xsk-h', 660) + '<canvas class="xsk-c1"></canvas>' +
+    '<span class="xsk-g">' + im('globus_dunkel', 'xsk-i', 680) + l + im('globus_hell', 'xsk-i xsk-l xsk-l6', 680) + '<svg viewBox="140 60 920 920"><text x="604" y="641" text-anchor="middle">J&amp;R</text></svg></span>' +
+    im('globus_vorne', 'xsk-v', 720) + '<span class="xsk-nebel"></span><canvas class="xsk-c2"></canvas></span>' + im('globus_glanz', 'xsk-glas xsk-glanz', 690) + im('globus_rand', 'xsk-glas', 690);
+}
 function snowGlobe(g) {
   if (!g) return;
-  var c = g.querySelector('canvas'), x = c.getContext('2d'), S = 0, R = 0, cx = 0, cy = 0, P = [], raf = 0, last = 0, N = 380, T = 0;
-  function size() {
-    var s = g.clientWidth; if (!s || s === S) return; var old = S; S = s;
-    var dpr = Math.min(2, window.devicePixelRatio || 1); c.width = Math.round(S * dpr); c.height = Math.round(S * dpr); x.setTransform(dpr, 0, 0, dpr, 0, 0);
-    R = S / 2 - 3; cx = S / 2; cy = S / 2;
-    if (!P.length) { for (var i = 0; i < N; i++) { var gold = Math.random() < 0.16; P.push({ x: cx + (Math.random() - 0.5) * R, y: cy + (Math.random() - 0.5) * R, vx: 0, vy: 0, r: gold ? 0.9 + Math.random() * 1.3 : 0.8 + Math.random() * 2.2, gold: gold, ph: Math.random() * 6.28, fs: 0.55 + Math.random() * 0.9, rest: false }); } settle(); }
-    else if (old) { var k = S / old; P.forEach(function (p) { p.x *= k; p.y *= k; }); }
-    paint();
-  }
+  var wrap = g.parentNode, k = [g.querySelector('.xsk-c1'), g.querySelector('.xsk-c2')], x = [k[0].getContext('2d'), k[1].getContext('2d')];
+  var hin = g.querySelector('.xsk-h'), gas = g.querySelector('.xsk-g'), vor = g.querySelector('.xsk-v'), gla = g.querySelector('.xsk-glanz'), neb = g.querySelector('.xsk-nebel'), nz = 0, seit = 9, licht = [].slice.call(g.querySelectorAll('.xsk-l'));
+  var S = 0, P = [], N = innerWidth < 901 ? 110 : 190, ruhig = 26, vis = false, raf = 0, last = 0, T = 0, sturm = 0, tm = [], mx = 0, my = 0, zx = 0, zy = 0;
+  /* Koordinaten: Mitte 0/0, Radius 1; vorn = grössere Flocken vor den Häusern */
+  function neu(p, oben) { var a = Math.random() * 6.2832, r = Math.sqrt(Math.random()) * 0.92; p.x = Math.cos(a) * r; p.y = oben ? -Math.sqrt(Math.max(0, 0.86 - p.x * p.x)) : Math.sin(a) * r; p.vx = 0; p.vy = 0.1; return p; }
+  for (var i = 0; i < N; i++) P.push(neu({ v: i % 5 < 2 || i % 10 === 3 ? 1 : 0, n: i % 10 === 3, g: i % 8 === 0, r: 0.5 + Math.random(), ph: Math.random() * 6.28, f: 0.7 + Math.random() * 0.6, a: i < ruhig ? 1 : 0, dauer: i < ruhig, boden: 0.5 + Math.random() * 0.36 }));
+  /* weiche Flocken als Vorlage: klein mit zartem Rand, gross und unscharf direkt am Glas, golden */
+  function flocke(rgb, st) { var c = document.createElement('canvas'), n = c.width = c.height = 48, y = c.getContext('2d'), v = y.createRadialGradient(24, 24, 0, 24, 24, 24); st.forEach(function (s) { v.addColorStop(s[0], 'rgba(' + rgb + ',' + s[1] + ')'); }); y.fillStyle = v; y.fillRect(0, 0, n, n); return c; }
+  var fein = flocke('255,255,255', [[0, 1], [0.45, 0.95], [1, 0]]), nah = flocke('255,255,255', [[0, 0.75], [0.35, 0.6], [0.7, 0.22], [1, 0]]), gold = flocke('255,216,115', [[0, 1], [0.45, 0.95], [1, 0]]);
+  function size() { var s = g.clientWidth; if (!s || s === S) return; S = s; var d = Math.min(2, window.devicePixelRatio || 1); k.forEach(function (c, i) { c.width = c.height = Math.round(S * d); x[i].setTransform(d * S / 2, 0, 0, d * S / 2, d * S / 2, d * S / 2); }); paint(); }
   function step(dt) {
-    var moving = 0; T += dt;
-    for (var i = 0; i < P.length; i++) {
-      var p = P[i]; if (p.rest) continue;
-      p.vy += 16 * (p.fs || 1) * dt; p.vx += Math.sin(T * 1.3 + p.ph) * 7 * dt; var dr = Math.exp(-2.1 * dt); p.vx *= dr; p.vy *= dr;
-      p.x += p.vx * dt; p.y += p.vy * dt;
-      var dx = p.x - cx, dy = p.y - cy, d = Math.sqrt(dx * dx + dy * dy), lim = R - p.r - 1;
-      if (d > lim) { p.x = cx + dx / d * lim; p.y = cy + dy / d * lim; var nx = dx / d, ny = dy / d, vn = p.vx * nx + p.vy * ny; if (vn > 0) { p.vx -= vn * nx * 1.3; p.vy -= vn * ny * 1.3; } p.vx *= 0.9; p.vy *= 0.9;
-        if (ny > 0.55 && p.vx * p.vx + p.vy * p.vy < 6) p.rest = true; }
-      if (!p.rest) moving++;
+    T += dt; sturm = Math.max(0, sturm - dt); var wild = Math.min(1, sturm / 1.6);
+    for (var i = 0; i < N; i++) { var p = P[i]; if (p.a <= 0) continue;
+      /* Wirbel lässt nach, danach sinkt der Schnee */
+      p.vx += (-p.y * 2.2 * wild - p.x * 3.4 * wild + Math.sin(T * 5 + p.y * 6 + p.ph) * 5 * wild + Math.sin(T * 1.4 + p.ph) * 0.14) * dt; p.vy += (p.x * 2.2 * wild - p.y * 3.4 * wild + Math.cos(T * 4.3 + p.x * 6 + p.ph * 2) * 5 * wild + 0.42 * p.f * (1 - wild * 0.8)) * dt;
+      var br = Math.exp(-1.7 * dt); p.vx *= br; p.vy *= br; p.x += p.vx * dt; p.y += p.vy * dt;
+      var d = Math.sqrt(p.x * p.x + p.y * p.y); if (d > 0.95) { var nx = p.x / d, ny = p.y / d, vn = p.vx * nx + p.vy * ny; p.x = nx * 0.95; p.y = ny * 0.95; if (vn > 0) { p.vx -= 1.4 * vn * nx; p.vy -= 1.4 * vn * ny; } }
+      if (p.y > p.boden && wild < 0.5) { p.a -= dt * 2.2; if (p.a <= 0 && p.dauer) { neu(p, true); p.a = 1; } }
     }
-    return moving;
   }
-  function settle() { for (var i = 0; i < 900; i++) if (!step(0.03)) break; P.forEach(function (p) { p.rest = true; p.vx = p.vy = 0; }); }
-  function fir(px, by, h, col) { var w = h * 0.62; x.fillStyle = col; for (var k = 0; k < 3; k++) { var t = by - h * k * 0.27, ww = w * (1 - k * 0.24); x.beginPath(); x.moveTo(px - ww / 2, t); x.lineTo(px + ww / 2, t); x.lineTo(px, t - h * 0.46); x.closePath(); x.fill(); }
-    x.fillStyle = '#fff'; x.globalAlpha = 0.9; x.beginPath(); x.moveTo(px - w * 0.12, by - h * 0.62); x.lineTo(px + w * 0.12, by - h * 0.62); x.lineTo(px, by - h * 0.8); x.closePath(); x.fill(); x.globalAlpha = 1;
-    /* blinkende Lichter */
-    var L = [[-0.30, 0.06], [0.05, 0.1], [0.28, 0.04], [-0.18, 0.32], [0.16, 0.3], [-0.04, 0.5], [0.1, 0.62]], rr = Math.max(1.2, h * 0.045);
-    L.forEach(function (q, i) { var on = Math.sin(tw * 2.2 + i * 2.1 + px) > -0.2; x.fillStyle = i % 3 === 1 ? '#FFF3C4' : '#FFC81A'; x.globalAlpha = on ? 1 : 0.28;
-      if (on) { x.shadowColor = 'rgba(255,200,26,.95)'; x.shadowBlur = rr * 3; }
-      x.beginPath(); x.arc(px + q[0] * w, by - h * 0.05 - q[1] * h, rr, 0, 6.2832); x.fill(); x.shadowBlur = 0; });
-    x.globalAlpha = 1; }
-  function scene() {
-    var u = S / 100;
-    /* Nordlicht, ganz leise */
-    [['63,163,111', 0], ['120,210,190', 2.1], ['255,216,77', 4.2]].forEach(function (c, i) {
-      var sh = Math.sin(tw * 0.35 + c[1]), yb = (24 + i * 9 + sh * 4) * u;
-      x.globalAlpha = 0.10 + 0.07 * (0.5 + 0.5 * Math.sin(tw * 0.5 + c[1] * 1.3));
-      var gr = x.createLinearGradient(0, yb - 12 * u, 0, yb + 12 * u); gr.addColorStop(0, 'rgba(' + c[0] + ',0)'); gr.addColorStop(0.5, 'rgba(' + c[0] + ',1)'); gr.addColorStop(1, 'rgba(' + c[0] + ',0)');
-      x.fillStyle = gr; x.beginPath(); x.moveTo(0, yb + 12 * u);
-      for (var k = 0; k <= 10; k++) { var xx = k * 10 * u; x.lineTo(xx, yb - 8 * u + Math.sin(k * 0.8 + tw * 0.6 + c[1]) * 5 * u); }
-      for (var k2 = 10; k2 >= 0; k2--) { var xx2 = k2 * 10 * u; x.lineTo(xx2, yb + 8 * u + Math.sin(k2 * 0.8 + tw * 0.6 + c[1] + 0.7) * 4 * u); }
-      x.closePath(); x.fill(); });
-    x.globalAlpha = 1;
-    /* Sterne/Lichter im Hintergrund */
-    x.fillStyle = '#FFC81A';
-    [[24, 30], [74, 24], [82, 44], [18, 52], [62, 14]].forEach(function (s, i) { x.globalAlpha = 0.35 + 0.35 * Math.abs(Math.sin(tw + i * 1.7)); x.beginPath(); x.arc(s[0] * u, s[1] * u, 1.3 * u * 0.9, 0, 6.2832); x.fill(); });
-    x.globalAlpha = 1;
-    /* Tannen links und rechts */
-    fir(22 * u, 84 * u, 20 * u, '#2F7A55'); fir(31 * u, 86 * u, 14 * u, '#3E8F68');
-    fir(84 * u, 85 * u, 16 * u, '#2F7A55');
-    /* Häuschen mit Licht */
-    var hx = 71 * u, hy = 83.5 * u, hw = 11 * u, hh = 7.5 * u;
-    x.fillStyle = '#F4E6C8'; x.fillRect(hx - hw / 2, hy - hh, hw, hh);
-    x.fillStyle = '#0F3523'; x.beginPath(); x.moveTo(hx - hw * 0.62, hy - hh); x.lineTo(hx + hw * 0.62, hy - hh); x.lineTo(hx, hy - hh - 4.5 * u); x.closePath(); x.fill();
-    x.fillStyle = '#fff'; x.beginPath(); x.moveTo(hx - hw * 0.62, hy - hh); x.lineTo(hx + hw * 0.62, hy - hh); x.lineTo(hx + hw * 0.4, hy - hh - 1.6 * u); x.lineTo(hx - hw * 0.4, hy - hh - 1.6 * u); x.closePath(); x.fill();
-    x.fillStyle = '#FFC81A'; x.shadowColor = 'rgba(255,200,26,.9)'; x.shadowBlur = 6 * u * 0.6; x.fillRect(hx - hw * 0.36, hy - hh * 0.7, 2.6 * u, 2.6 * u); x.shadowBlur = 0;
-    /* Tür mit Kranz */
-    x.fillStyle = '#7A4E2D'; x.fillRect(hx + hw * 0.08, hy - hh * 0.62, hw * 0.26, hh * 0.62);
-    x.strokeStyle = '#2F7A55'; x.lineWidth = Math.max(1, 0.7 * u); x.beginPath(); x.arc(hx + hw * 0.21, hy - hh * 0.4, 0.9 * u, 0, 6.2832); x.stroke();
-    x.fillStyle = '#E2483D'; x.beginPath(); x.arc(hx + hw * 0.21, hy - hh * 0.4 + 0.9 * u, 0.4 * u, 0, 6.2832); x.fill();
-    /* Lichterkette unter dem Dach */
-    for (var k = 0; k <= 6; k++) { var lx = hx - hw * 0.55 + k * hw * 1.1 / 6, ly = hy - hh + 0.9 * u + Math.sin(k / 6 * Math.PI) * 0.9 * u, on2 = Math.sin(tw * 2.6 + k * 1.3) > -0.1;
-      x.fillStyle = k % 2 ? '#FFF3C4' : '#FFC81A'; x.globalAlpha = on2 ? 1 : 0.3; if (on2) { x.shadowColor = 'rgba(255,200,26,.95)'; x.shadowBlur = 3 * u * 0.6; }
-      x.beginPath(); x.arc(lx, ly, Math.max(1, 0.55 * u), 0, 6.2832); x.fill(); x.shadowBlur = 0; }
-    x.globalAlpha = 1;
-    /* Schneehügel */
-    x.fillStyle = '#EAF2EC'; x.beginPath(); x.ellipse(50 * u, 96 * u, 52 * u, 14 * u, 0, 0, 6.2832); x.fill();
-    x.fillStyle = '#fff'; x.beginPath(); x.ellipse(40 * u, 98 * u, 40 * u, 11 * u, 0, 0, 6.2832); x.fill();
-  }
-  var tw = 0;
   function paint() {
-    x.clearRect(0, 0, S, S); x.save(); x.beginPath(); x.arc(cx, cy, R, 0, 6.2832); x.clip(); scene();
-    for (var i = 0; i < P.length; i++) { var p = P[i];
-      if (p.gold) { x.fillStyle = '#FFD84D'; x.globalAlpha = 0.55 + 0.45 * Math.abs(Math.sin(tw * 2 + p.ph)); }
-      else { x.fillStyle = '#fff'; x.globalAlpha = 0.88; }
-      x.beginPath(); x.arc(p.x, p.y, p.r, 0, 6.2832); x.fill(); }
-    x.globalAlpha = 1; x.restore();
+    if (!S) return; var u = 2 / S;
+    x.forEach(function (c) { c.clearRect(-1, -1, 2, 2); });
+    for (var i = 0; i < N; i++) { var p = P[i]; if (p.a <= 0) continue; var c = x[p.v]; c.globalAlpha = Math.max(0, p.a) * (p.g ? 0.6 + 0.4 * Math.sin(T * 3 + p.ph) : p.n ? 0.8 : p.v ? 0.95 : 0.7); var q = u * (p.n ? 4.5 + p.r * 2.5 : p.v ? 1.1 + p.r * 1.2 : 0.8 + p.r * 0.8); c.drawImage(p.n ? nah : p.g ? gold : fein, p.x - q, p.y - q, 2 * q, 2 * q); }
   }
-  /* sanftes Funkeln, nur wenn sichtbar */
-  var twRaf = 0, vis = false;
-  var twLast = 0; function twinkle(ts) { twRaf = 0; if (!vis || RM) return; tw = ts / 600; if (!raf && ts - twLast > 60) { twLast = ts; paint(); } twRaf = requestAnimationFrame(twinkle); }
-  if (window.IntersectionObserver) new IntersectionObserver(function (e) { vis = e[0].isIntersecting; if (vis && !twRaf && !RM) twRaf = requestAnimationFrame(twinkle); }).observe(g);
-  function loop(ts) { raf = 0; var dt = last ? Math.min(0.04, (ts - last) / 1000) : 0.016; last = ts; var m = step(dt); paint(); if (m) raf = requestAnimationFrame(loop); }
-  function go() { if (!raf) { last = 0; raf = requestAnimationFrame(loop); } }
-  function swirl(px, py, power) {
-    if (RM) return;
-    P.forEach(function (p) {
-      var dx = p.x - cx, dy = p.y - cy, dist = Math.sqrt(dx * dx + dy * dy) || 1;
-      var near = px == null ? 1 : Math.max(0.35, 1 - Math.hypot(p.x - px, p.y - py) / (R * 1.6));
-      p.rest = false;
-      /* rassypchato: jede Flocke fliegt zu einem eigenen zufälligen Punkt im ganzen Glas */
-      var a = Math.random() * 6.2832, rr = Math.sqrt(Math.random()) * R * 0.88, tx = cx + Math.cos(a) * rr, ty = cy - R * 0.12 + Math.sin(a) * rr * 0.85;
-      var k = 2.1;
-      p.vx = (tx - p.x) * k + (Math.random() - 0.5) * 30 + (-dy / dist) * 25;
-      p.vy = (ty - p.y) * k - 10 + (Math.random() - 0.5) * 30 + (dx / dist) * 25;
-    });
-    go();
+  function schieb() { function s(e, n) { e.style.transform = 'translate3d(' + (zx * n).toFixed(2) + 'px,' + (zy * n * 0.5).toFixed(2) + 'px,0)'; } s(hin, -3); s(gas, 1.5); s(vor, 4.5); s(gla, -6); }
+  /* weisser Dunst steigt auf, die Fenster gehen darin aus, bis 1,7 s ist er weg */
+  function nebel(dt) { seit += dt; if (seit > 3 && !nz) return; nz += ((seit < 0.85 ? 1 : 0) - nz) * (1 - Math.exp(-dt * (seit < 0.85 ? 8 : 5.5))); if (seit > 2) nz = 0; neb.style.opacity = (nz * 0.94).toFixed(3); neb.style.transform = 'translate3d(' + (Math.sin(seit * 4) * 4).toFixed(2) + '%,' + (seit < 0.85 ? (1 - nz) * 42 : (nz - 1) * 6).toFixed(2) + '%,0)'; }
+  function loop(ts) {
+    raf = 0; if (!vis) { last = 0; return; }
+    var dt = last ? (ts - last) / 1000 : 0.016;
+    /* in Ruhe genügt halbe Bildrate */
+    if (sturm || dt > 0.03 || !last) { last = ts; step(Math.min(0.05, dt)); paint(); nebel(Math.min(0.05, dt)); if (Math.abs(mx - zx) + Math.abs(my - zy) > 0.004) { zx += (mx - zx) * 0.16; zy += (my - zy) * 0.16; schieb(); } }
+    raf = requestAnimationFrame(loop);
   }
-  var down = false, lx = 0, ly = 0;
-  function rel(e) { var r = g.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
-  g.addEventListener('pointerdown', function (e) { var p = rel(e); down = true; lx = p[0]; ly = p[1]; swirl(p[0], p[1], 1); });
+  function an(on) { licht.forEach(function (l) { l.classList.toggle('aus', !on); }); }
+  function schuetteln(kraft, still) {
+    if (RM) return; tm.forEach(clearTimeout); tm = []; an(false);
+    /* Zeiten in ms: Bäckerei, Barber, Café, Garage, Juwelier, zuletzt die Laterne */
+    [1700, 2050, 2400, 2750, 3100, 3700].forEach(function (z, i) { tm.push(setTimeout(function () { licht[i].classList.remove('aus'); }, z)); });
+    sturm = 2.4; if (seit > 0.5) seit = nz * 0.3; P.forEach(function (p) { if (p.a <= 0) neu(p); p.a = 1; var a = Math.random() * 6.2832, v = (0.9 + Math.random() * 1.5) * (kraft || 1); p.vx = Math.cos(a) * v; p.vy = Math.sin(a) * v - 0.6; });
+    if (!still && wrap.animate) wrap.animate([0, -7, 6, -4.5, 3, -1.5, 0].map(function (w) { return { transform: 'rotate(' + w + 'deg)' }; }), { duration: 1000, easing: 'ease-in-out' });
+  }
+  /* Schütteln: waagrecht ziehen; senkrechtes Wischen scrollt die Seite (touch-action: pan-y) */
+  var unten = false, x0 = 0, y0 = 0, lx = 0, weg = 0, ri = 0, zog = false;
+  g.addEventListener('pointerdown', function (e) { if (RM || e.button) return; unten = true; zog = false; x0 = lx = e.clientX; y0 = e.clientY; weg = 0; ri = 0; });
   g.addEventListener('pointermove', function (e) {
-    if (RM) return; var p = rel(e); if (!down && e.pointerType !== 'mouse') return;
-    var dx = p[0] - lx, dy = p[1] - ly; lx = p[0]; ly = p[1]; if (!down) return;
-    P.forEach(function (q) { var f = Math.max(0, 1 - Math.hypot(q.x - p[0], q.y - p[1]) / (R * 0.9)); if (f > 0) { q.rest = false; q.vx += dx * 9 * f; q.vy += dy * 9 * f - 20 * f; } }); go();
+    if (RM) return;
+    if (e.pointerType === 'mouse') { var r = g.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width * 2 - 1; my = (e.clientY - r.top) / r.height * 2 - 1; }
+    if (!unten) return; var d = e.clientX - lx; lx = e.clientX; weg += Math.abs(d);
+    if (!zog && Math.abs(e.clientX - x0) > 6) { zog = true; try { g.setPointerCapture(e.pointerId); } catch (_) {} }
+    if (!zog) return;
+    wrap.style.transition = 'none'; wrap.style.transform = 'rotate(' + Math.max(-9, Math.min(9, (e.clientX - x0) * 0.12)).toFixed(2) + 'deg)';
+    var s = d > 0 ? 1 : d < 0 ? -1 : 0; if (weg > 46 && s && s !== ri) { ri = s; schuetteln(1.1, true); }
   });
-  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) { g.addEventListener(ev, function () { down = false; }); });
-  g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); swirl(null, null, 1.1); } });
+  function los(e) { if (!unten) return; unten = false; if (zog) { wrap.style.transition = 'transform .7s cubic-bezier(.3,1.7,.4,1)'; wrap.style.transform = ''; if (!ri) schuetteln(1, true); } else if (e.type === 'pointerup' && Math.abs(e.clientY - y0) < 10) schuetteln(1); }
+  g.addEventListener('pointerup', los); g.addEventListener('pointercancel', function (e) { los(e); });
+  g.addEventListener('pointerleave', function () { mx = my = 0; });
+  g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); schuetteln(1); } });
   size(); if (window.ResizeObserver) new ResizeObserver(size).observe(g); else addEventListener('resize', size);
-  if (!RM && window.IntersectionObserver) {
-    var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); setTimeout(function () { swirl(null, null, 0.8); }, 300); } }, { threshold: 0.6 });
-    io.observe(g);
-  }
+  if (RM || !window.IntersectionObserver) return;
+  new IntersectionObserver(function (e) { vis = e[e.length - 1].isIntersecting; if (vis && !raf) { last = 0; raf = requestAnimationFrame(loop); } }).observe(g);
+  var io = new IntersectionObserver(function (e) { if (e[e.length - 1].isIntersecting) { io.disconnect(); setTimeout(function () { schuetteln(0.9); }, 500); } }, { threshold: 0.6 }); io.observe(g);
 }
 
 /* ---------- 7. Über uns: Kugel am Zweig statt Herz ---------- */
+/* Über uns: Glaskugel am verschneiten Zweig, ein Druck zeichnet ein goldenes Herz */
 function aboutOrnament() {
-  var svg = document.querySelector('.usart'); if (!svg || !svg.querySelector('.heart')) return;
-  var ns = 'http://www.w3.org/2000/svg', g = document.createElementNS(ns, 'g');
-  g.setAttribute('class', 'xorn');
-  g.innerHTML = '<path d="M96 124 C130 112 196 110 248 122" fill="none" stroke="#1E5E3F" stroke-width="7" stroke-linecap="round"/>' +
-    '<path d="M112 118l-6-9M126 115l-4-10M142 113l-2-10M198 113l3-10M214 115l5-9M230 118l7-8M118 121l-8 5M136 117l-6 7M204 116l6 7M222 119l7 6" stroke="#2E8A5C" stroke-width="3.2" stroke-linecap="round"/>' +
-    '<g class="xorn-b"><path d="M170 117v18" stroke="#1F2328" stroke-width="2.5"/>' +
-    '<rect x="162" y="133" width="16" height="10" rx="2.5" fill="#E9A800" stroke="#1F2328" stroke-width="3"/>' +
-    '<circle class="xorn-c" cx="170" cy="170" r="27" fill="#FFC81A" stroke="#1F2328" stroke-width="4"/>' +
-    '<path d="M145 166q25 11 50 0" fill="none" stroke="#1E5E3F" stroke-width="3.5" stroke-linecap="round"/>' +
-    '<ellipse cx="159" cy="157" rx="5.5" ry="8.5" fill="#fff" opacity=".7" transform="rotate(32 159 157)"/></g>';
-  var cur = svg.querySelector('.cursor'); svg.insertBefore(g, cur || null);
-  var heart = svg.querySelector('.heart'), ball = g.querySelector('.xorn-c'), bg = g.querySelector('.xorn-b');
-  new MutationObserver(function () {
-    var f = heart.style.fill; if (!f) return;
-    ball.style.fill = f;
-    bg.classList.remove('pop'); void bg.getBBox(); bg.classList.add('pop');
-  }).observe(heart, { attributes: true, attributeFilter: ['style'] });
+  var svg = document.querySelector('.usart'), w = document.querySelector('.usimg .usw'); if (!svg || !w || !svg.querySelector('.heart')) return;
+  function im(n, c, b, h) { return '<img class="' + c + '" src="schnee/' + n + '.webp" width="' + b + '" height="' + h + '" alt="" loading="lazy" decoding="async" draggable="false">'; }
+  var HERZ = 'M474 825C474 825 474 824 474 823C474 821 474 819 472 815C471 812 470 808 467 804C465 799 461 794 457 789C453 783 447 777 441 771C435 765 427 758 419 752C412 745 403 738 395 731C387 723 378 716 371 708C363 700 355 692 350 684C344 675 338 666 335 657C332 649 330 639 330 630C330 621 331 612 334 604C337 595 342 587 348 580C354 573 361 567 369 562C376 558 385 554 394 552C403 550 412 550 420 551C429 552 437 555 444 558C452 562 459 567 464 572C470 577 474 583 478 589C482 594 484 600 486 605C488 609 488 613 489 616C489 619 489 620 489 620C489 620 489 619 490 616C490 613 491 609 493 605C495 600 497 594 501 589C504 583 509 577 514 572C519 567 526 562 533 558C540 555 547 552 555 551C563 550 572 550 579 552C587 554 595 558 602 562C609 567 616 573 621 580C626 587 630 595 632 604C635 612 636 621 635 630C635 639 633 649 629 657C626 666 621 675 615 684C609 692 602 700 594 708C586 716 578 723 569 731C561 738 552 745 543 752C535 758 527 765 520 771C512 777 506 783 500 789C495 794 490 799 486 804C483 808 480 812 478 815C476 819 475 821 475 823C474 824 474 825 474 825';
+  var o = el('<span class="xzk" aria-hidden="true"><span class="xzk-b"><i class="xzk-sch"></i>' + im('kugel', 'xzk-k', 330, 402) + '<span class="xzk-s">' + im('kugel_spiegel', 'xzk-r', 330, 402) + '</span>' +
+    '<svg class="xzk-h" viewBox="0 0 820 1000"><defs><linearGradient id="xzkg" gradientUnits="userSpaceOnUse" x1="330" y1="540" x2="630" y2="800"><stop offset="0" stop-color="#FFF3C4"/><stop offset=".3" stop-color="#F2CF70"/><stop offset=".65" stop-color="#C8922E"/><stop offset="1" stop-color="#8A5C14"/></linearGradient></defs>' +
+    /* versetzte Züge derselben Linie: Schatten, Gold (wird je nach Richtung dicker oder dünner), Lichtkante */
+    [['s', 5, 6], ['g', 0, 0], ['g', 4, -3], ['g', 7, -5], ['l', 0, -4]].map(function (q) { return '<path class="xzk-' + q[0] + 'z" transform="translate(' + q[1] + ' ' + q[2] + ')" pathLength="1" d="' + HERZ + '"/>'; }).join('') + '</svg></span>' + im('zweig', 'xzk-z', 760, 392) + '</span>');
+  w.appendChild(o);
+  var b = o.querySelector('.xzk-b'), r = o.querySelector('.xzk-r'), h = o.querySelector('.xzk-h'), p = [].slice.call(h.querySelectorAll('path')), laeuft = [], frost = 0;
+  function herz() {
+    laeuft.forEach(function (a) { a.cancel(); }); laeuft = [];
+    if (RM || !h.animate) { h.style.opacity = 1; clearTimeout(herz.t); herz.t = setTimeout(function () { h.style.opacity = ''; }, 3000); return; }
+    laeuft = p.map(function (l) { return l.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 1100, easing: 'cubic-bezier(.45,.05,.35,1)', fill: 'forwards' }); }).concat([
+      h.animate([{ opacity: 1 }, { opacity: 1, offset: 0.86 }, { opacity: 0 }], { duration: 4900 })]);
+    if (b.animate) b.animate([0, 4, -3, 2, -1, 0].map(function (g) { return { transform: 'rotate(' + g + 'deg)' }; }), { duration: 1500, easing: 'ease-in-out', composite: 'add' });
+  }
+  b.addEventListener('click', herz);
+  svg.addEventListener('click', function (e) { if (e.isTrusted && !(e.target.closest && e.target.closest('.wdot,.whit'))) herz(); });
+  function rieseln() {
+    var jetzt = Date.now(); if (RM || jetzt - frost < 2500 || !o.animate) return; frost = jetzt;
+    for (var i = 0; i < 9; i++) (function (i) { var f = document.createElement('i'); f.className = 'xzk-f'; f.style.left = 22 + Math.random() * 46 + '%'; f.style.top = 6 + Math.random() * 12 + '%'; o.appendChild(f);
+      f.animate([{ transform: 'translate(0,0)', opacity: 0 }, { opacity: 1, offset: 0.15 }, { transform: 'translate(' + (Math.random() * 26 - 13) + 'px,' + (90 + Math.random() * 70) + 'px)', opacity: 0 }], { duration: 1500 + Math.random() * 900, delay: i * 70, easing: 'ease-in', fill: 'backwards' }).onfinish = function () { f.remove(); }; })(i);
+  }
+  if (!RM) {
+    w.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') rieseln(); });
+    w.addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse') return; var q = b.getBoundingClientRect(), dx = Math.max(-1, Math.min(1, (e.clientX - q.left - q.width / 2) / 160)), dy = Math.max(-1, Math.min(1, (e.clientY - q.top - q.height * 0.6) / 160));
+      b.style.rotate = (-dx * 3).toFixed(2) + 'deg'; r.style.transform = 'translate(' + (dx * 4.5).toFixed(2) + '%,' + (dy * 3).toFixed(2) + '%)'; });
+    w.addEventListener('pointerleave', function () { b.style.rotate = ''; r.style.transform = ''; });
+    if (window.IntersectionObserver) new IntersectionObserver(function (e) { o.classList.toggle('lebt', e[e.length - 1].isIntersecting); }).observe(o);
+  }
 }
 
 /* ---------- 8. Wunschzettel statt Formular ---------- */
@@ -781,7 +851,7 @@ function wishList() {
 /* ---------- 9. Lichterkette als Scroll-Anzeige ---------- */
 function scrollLights() {
   var n = 14, h = '';
-  for (var i = 0; i < n; i++) h += '<i class="' + (i % 3 === 1 ? 'w' : '') + '" style="top:' + (i / (n - 1) * 100).toFixed(2) + '%"></i>';
+  for (var i = 0; i < n; i++) h += '<i style="top:' + (i / (n - 1) * 100).toFixed(2) + '%"></i>';
   var d = el('<div class="xsl" aria-hidden="true">' + h + '</div>'); document.body.appendChild(d);
   var bs = d.children, tk = false, lit = -1;
   function upd() {

@@ -17,7 +17,11 @@ html.xmas,html.xgift{--xg:#1E5E3F;--xg2:#174B32;--xg3:#2A7A52;--xy:#FFC81A;--xy2
 #xload .xl-mk i{font-style:normal;color:var(--xg);font-size:30px;margin:0 2px}
 #xload .xl-b{fill:#335E48;transition:fill .2s}
 #xload .xl-b.on{fill:var(--xy)}
-#xload .xl-b.on.w{fill:#FFF3C4}
+#xload g:nth-of-type(5n+1) .xl-b.on,#xload g:nth-of-type(5n+1) .xl-h{fill:#F0483B}
+#xload g:nth-of-type(5n+2) .xl-b.on,#xload g:nth-of-type(5n+2) .xl-h{fill:#6FDD93}
+#xload g:nth-of-type(5n+3) .xl-b.on,#xload g:nth-of-type(5n+3) .xl-h{fill:#5A9BFF}
+#xload g:nth-of-type(5n+4) .xl-b.on,#xload g:nth-of-type(5n+4) .xl-h{fill:#FF8F2E}
+#xload g:nth-of-type(5n+5) .xl-b.on,#xload g:nth-of-type(5n+5) .xl-h{fill:#FFD23A}
 #xload .xl-h{fill:var(--xy);opacity:0;transition:opacity .2s}
 #xload .xl-h.on{opacity:.28}
 #xload .xl-t{position:relative;min-height:3.2em;width:min(90vw,680px);color:var(--xc);font:600 19px/1.4 'Albert Sans',system-ui,sans-serif}
@@ -35,11 +39,8 @@ html.xmas,html.xgift{--xg:#1E5E3F;--xg2:#174B32;--xg3:#2A7A52;--xy:#FFC81A;--xy2
 html.xmas header.top{overflow:visible}
 .xg{position:absolute;left:0;right:0;top:100%;height:32px;margin-top:-9px;pointer-events:none;z-index:2}
 .xg svg{display:block;overflow:visible}
-.xgb ellipse{fill:var(--xy)}
-.xgb-w ellipse{fill:#FFF3C4;stroke:#E9D9A0;stroke-width:.6}
-.xgb-g ellipse{fill:var(--xy2)}
 .xgb{animation:xtw 2.6s ease-in-out infinite;animation-delay:var(--d)}
-.xgh{fill:#FFC81A;opacity:.2}.xgb-w .xgh{fill:#FFF3C4}
+.xgh{opacity:.28}
 @keyframes xtw{0%,100%{opacity:1}50%{opacity:.7}}
 
 /* ---------- Stern (Überraschung) ---------- */
@@ -49,9 +50,30 @@ html.xmas header.top{overflow:visible}
 .xshoot{position:fixed;z-index:900;width:22px;height:22px;pointer-events:none;transition:transform 1.3s cubic-bezier(.3,.1,.5,1),opacity 1.3s ease-in}
 .xshoot i{position:absolute;inset:0;background:var(--xy);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
 .xshoot:before{content:"";position:absolute;right:50%;top:50%;width:140px;height:3px;margin-top:-1.5px;border-radius:3px;background:linear-gradient(90deg,rgba(255,200,26,0),rgba(255,200,26,.9));transform-origin:100% 50%;transform:rotate(var(--a,30deg))}
-.xtoast{position:fixed;z-index:901;left:50%;top:96px;transform:translateX(-50%);width:min(92vw,420px);background:var(--xg);color:#FFF6DA;border:2px solid var(--xi);border-radius:18px;box-shadow:0 6px 0 var(--xi);padding:16px 20px;text-align:center;font:500 16px/1.45 'Albert Sans',system-ui,sans-serif;transition:opacity .45s}
-.xtoast b{display:block;font:800 19px/1.25 Sora,'Albert Sans',sans-serif;color:var(--xy);margin-bottom:4px}
-.xtoast.out{opacity:0}
+.xtoast{position:fixed;z-index:901;left:50%;top:142px;width:min(100vw - 56px,430px);margin-left:calc(min(100vw - 56px,430px) / -2);box-sizing:border-box;color:#174B32;padding:20px 18px 18px;text-align:center;font:600 17px/1.45 'Albert Sans',system-ui,sans-serif;animation:xgr-in 1s cubic-bezier(.22,.8,.3,1) both}
+.xtoast b{display:block;font:800 21px/1.25 Sora,'Albert Sans',sans-serif;color:#174B32;margin-bottom:6px}
+.xtoast strong{display:block;font:800 19px/1.3 Sora,'Albert Sans',sans-serif;margin-top:8px}
+.xtoast.out{animation:xgr-aus 1.9s ease-in-out both;pointer-events:none}
+.xtoast.out .xgr-l{animation-play-state:paused}
+.xblur{position:fixed;inset:0;z-index:899;pointer-events:none;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:xbl-in .9s ease-out both}
+/* auf dem Telefon sind weiche Hintergründe sonst abgeschaltet; hier kurz erlaubt, der Schnee steht dabei */
+html body .xblur:not(#z){-webkit-backdrop-filter:blur(3px)!important;backdrop-filter:blur(3px)!important}
+.xblur.out{animation:xbl-aus 1.7s ease-in-out both}
+html.xgr-ruhe .xgb{animation-play-state:paused}
+@keyframes xbl-in{from{opacity:0}to{opacity:1}}
+@keyframes xbl-aus{from{opacity:1}to{opacity:0}}
+.xtoast span{display:block;text-wrap:balance}
+.xtoast svg{position:absolute;z-index:-1;left:-22px;top:-22px;overflow:visible;pointer-events:none}
+.xgr-l{animation:xgr-fl 2.8s ease-in-out infinite;animation-delay:var(--d)}
+.xgr-h{opacity:.34}
+@media (max-width:700px){html.xmas section.hero h1,html.xmas section.hero .sub{transition:opacity .9s ease}html.xgr-an section.hero h1,html.xgr-an section.hero .sub{opacity:.08!important}}
+@media (min-width:701px){.xtoast{top:132px}}
+@media (max-width:360px){.xtoast{top:182px}}
+@keyframes xgr-in{from{opacity:0;transform:translateY(18px) scale(.95);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes xgr-aus{from{opacity:1;transform:none;filter:blur(0) brightness(1)}45%{opacity:.72}to{opacity:0;transform:translateY(-38px) scale(1.07);filter:blur(16px) brightness(1.18)}}
+@keyframes xgr-fl{0%,100%{opacity:1}50%{opacity:.78}}
+@media (prefers-reduced-motion:reduce){.xtoast,.xtoast.out,.xgr-l,.xblur,.xblur.out{animation:none!important}.xtoast.out,.xblur.out{opacity:0}}
+@media (min-width:481px){.xtoast .xt-br{display:none}}
 
 /* ---------- Erster Bildschirm ---------- */
 html.xmas section.hero{background:var(--xg);overflow:hidden}
@@ -100,20 +122,7 @@ html.xmas #muster .mbox{display:none}
 .xg-err{margin-top:8px;font-weight:700;color:var(--xg);font-size:15px}
 .xboxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px;align-items:end}
 .xbox{position:relative;height:128px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.xbox .xb-body{position:absolute;left:8%;right:8%;bottom:0;height:68%;border:2.5px solid var(--xi);border-radius:8px;background:var(--b1)}
-.xbox .xb-body:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:16%;margin-left:-8%;background:var(--b2);border-left:2px solid var(--xi);border-right:2px solid var(--xi)}
-.xbox .xb-lid{position:absolute;left:3%;right:3%;bottom:62%;height:20%;border:2.5px solid var(--xi);border-radius:7px;background:var(--b1);transition:transform .5s cubic-bezier(.3,1.4,.5,1);z-index:1}
-.xbox .xb-lid:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:15%;margin-left:-7.5%;background:var(--b2);border-left:2px solid var(--xi);border-right:2px solid var(--xi)}
-.xbox .xb-bow{position:absolute;left:50%;bottom:100%;width:44px;height:22px;margin-left:-22px}
-.xbox .xb-bow:before,.xbox .xb-bow:after{content:"";position:absolute;bottom:-2px;width:22px;height:18px;border:2.5px solid var(--xi);background:var(--b2);border-radius:60% 40% 20% 60%}
-.xbox .xb-bow:before{left:0;transform:rotate(-14deg)}
-.xbox .xb-bow:after{right:0;transform:rotate(14deg) scaleX(-1)}
-.xbox-1{--b1:var(--xg);--b2:var(--xy)}
-.xbox-2{--b1:var(--xy);--b2:var(--xg)}
-.xbox-3{--b1:#fff;--b2:var(--xg)}
 .xbox-2{height:112px}.xbox-3{height:120px}
-@media (hover:hover) and (prefers-reduced-motion:no-preference){.xbox:not(:disabled):hover .xb-lid{transform:translateY(-6px) rotate(-3deg)}}
-.xbox.open .xb-lid{transform:translate(18%,-70%) rotate(24deg)}
 .xboxes.done .xbox:not(.open){opacity:.35}
 .xbox:disabled{cursor:default}
 .xprize{margin-top:18px;background:#fff;border:2px solid var(--xi);border-radius:18px;padding:18px 18px 16px}
@@ -157,29 +166,41 @@ html.xmas #muster .mbox{display:none}
 .xdoor-out a{color:var(--xg);font-weight:700}
 .xglobe-col{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:8px}
 .xglobe-col h3{font-size:26px}
-.xglobe-wrap{position:relative;width:min(100%,270px);margin-top:18px}
-.xglobe{position:relative;width:100%;max-width:300px;margin:0 auto;aspect-ratio:1/1;border-radius:50%;border:3px solid var(--xi);background:#123D29;overflow:hidden;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent;z-index:1}
-.xglobe:focus-visible{outline:3px solid var(--xy);outline-offset:4px}
-.xglobe canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2}
-.xglobe .xgl-mk{position:absolute;left:50%;top:54%;width:36%;aspect-ratio:1/1;transform:translate(-50%,-50%);border-radius:24%;background:var(--xy);border:3px solid var(--xi);box-shadow:0 5px 0 var(--xi);display:flex;align-items:center;justify-content:center;font:800 clamp(22px,3vw,34px)/1 Sora,'Albert Sans',sans-serif;color:var(--xi);letter-spacing:-1px;z-index:1}
-.xglobe .xgl-mk i{font-style:normal;color:var(--xg);font-size:.8em;margin:0 1px}
-.xglobe .xgl-gl{position:absolute;left:16%;top:9%;width:34%;height:22%;border-radius:50%;background:rgba(255,255,255,.16);transform:rotate(-30deg);z-index:3;pointer-events:none}
-.xglobe-base{position:relative;width:74%;max-width:222px;height:46px;margin:-10px auto 0;background:var(--xy);border:3px solid var(--xi);border-radius:10px 10px 16px 16px;box-shadow:0 5px 0 var(--xi);display:flex;align-items:center;justify-content:center;font:800 14px/1 Sora,'Albert Sans',sans-serif;color:var(--xi);padding-top:6px}
 .xg-hint{margin-top:16px;color:#E2EEE7;font-size:16px}
 
 /* ---------- Über uns: Kugel am Zweig ---------- */
 html.xmas .usart .heart{display:none}
-@media (hover:hover) and (prefers-reduced-motion:no-preference){.j122us .usw:hover .xorn-b{animation:xsw 1.4s ease-in-out infinite}}
-.xorn-b{transform-box:view-box;transform-origin:170px 118px}
-.xorn-c{transition:fill .35s ease}
-.xorn-b.pop{animation:xpop .6s cubic-bezier(.2,1.6,.4,1)}
 @keyframes xpop{0%{transform:scale(1)}40%{transform:scale(1.14)}100%{transform:scale(1)}}
-.xt-l{animation:xtw 2.4s ease-in-out infinite}
-@keyframes xtw{0%,100%{opacity:1}50%{opacity:.3}}
-.xt-glow{transform-box:fill-box;transform-origin:50% 50%;animation:xgl 3s ease-in-out infinite}
-@keyframes xgl{0%,100%{transform:scale(.85);opacity:.7}50%{transform:scale(1.15);opacity:1}}
-.xt-rays{transform-box:view-box;transform-origin:200px 33px;animation:xry 3s ease-in-out infinite}
-@keyframes xry{0%,100%{opacity:.35}50%{opacity:1}}
+/* ---------- Echte Tanne in Schichten, 21.12.2026 ---------- */
+.xt-w{position:absolute;inset:0;pointer-events:none}
+.xt-w img{position:absolute;display:block;max-width:none;-webkit-user-select:none;user-select:none}
+.xt-w .xt-i{left:0;top:0;width:100%;height:100%}
+.xhint{position:relative;z-index:2}
+.xt-boden{position:absolute;left:12%;right:12%;top:87.6%;height:12.4%;background:radial-gradient(6.5% 7% at 50% 36.5%,rgba(8,22,15,.95) 40%,rgba(8,22,15,0)),radial-gradient(15% 18% at 50% 40%,rgba(12,34,24,.6),rgba(12,34,24,0)),radial-gradient(13% 12% at 32.5% 92%,rgba(12,34,24,.55),rgba(12,34,24,0)),radial-gradient(13% 12% at 69.5% 92%,rgba(12,34,24,.55),rgba(12,34,24,0)),radial-gradient(50% 42% at 50% 56%,rgba(18,48,34,.30),rgba(18,48,34,.11) 55%,rgba(18,48,34,0))}
+.xt-w .xt-p{height:auto}
+.xt-w .xt-p1{width:15.4%;left:20.5%;bottom:1.9%}
+.xt-w .xt-p2{width:12.2%;left:32.6%;bottom:.4%}
+.xt-w .xt-p3{width:14%;left:57.5%;bottom:1%}
+.xt-w .xt-star{width:18.5%;height:auto;left:40.75%;top:1.4%}
+.xt-glow{position:absolute;left:33%;top:-4.4%;width:34%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,200,60,.62),rgba(255,214,110,.26) 48%,rgba(255,226,140,0));animation:xgl 5s ease-in-out infinite}
+@keyframes xgl{0%,100%{transform:scale(.88);opacity:.6}50%{transform:scale(1.08);opacity:1}}
+.xt-glint{position:absolute;left:45.4%;top:1.8%;width:9%;aspect-ratio:1;background:radial-gradient(closest-side,#fff,rgba(255,246,214,.55) 14%,rgba(255,246,214,0) 40%),radial-gradient(50% 3.5% at 50% 50%,#fff,rgba(255,255,255,0)),radial-gradient(3.5% 50% at 50% 50%,#fff,rgba(255,255,255,0));opacity:0;animation:xgt 5s ease-in-out infinite}
+@keyframes xgt{0%,34%,66%,100%{opacity:0;transform:scale(.5) rotate(0)}50%{opacity:.95;transform:scale(1) rotate(20deg)}}
+.xt-l{animation:xtw 3.1s ease-in-out infinite}
+.xt-l2{animation-duration:4.3s;animation-delay:-1.4s}
+.xt-l3{animation-duration:3.7s;animation-delay:-2.6s}
+.xt-l4{animation-duration:5.1s;animation-delay:-.8s}
+@keyframes xtw{0%,100%{opacity:1}50%{opacity:.22}}
+/* Kugeln: Öse, Schatten auf den Nadeln, sanftes Schwingen */
+.xtree .xb-sw{transform-origin:50% -11px}
+.xtree .xb-s{top:-11px;width:7px;height:16px;margin-left:-3.5px;background:none;border:1.5px solid #B98A2E;border-radius:50% 50% 46% 46%;box-shadow:0 1px 1px rgba(8,26,17,.5)}
+.xtree .xball:before{content:"";pointer-events:none;position:absolute;left:-9%;width:124%;height:calc(var(--bs) * 1.24);bottom:calc(var(--bs) * -.2);border-radius:50%;background:radial-gradient(closest-side,rgba(5,22,14,.62) 62%,rgba(5,22,14,.3) 80%,rgba(5,22,14,0))}
+.xtree .xball:nth-last-child(-n+5):before{width:112%;left:-5%;height:calc(var(--bs) * 1.1);bottom:calc(var(--bs) * -.06);opacity:.6}
+.xtree .xball:has(.xb-b) .xb-sw:before{display:none}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .xtree .xball:hover .xb-sw,.xtree .xball:focus-visible .xb-sw{animation:xswb 2.2s ease-in-out infinite}
+}
+@keyframes xswb{0%,100%{transform:rotate(0)}25%{transform:rotate(4deg)}75%{transform:rotate(-4deg)}}
 
 /* ---------- Wunschzettel ---------- */
 html.xmas form.gform.xwish>h3{display:none}
@@ -199,8 +220,11 @@ html.xmas form.gform.xwish .xw-ref{grid-column:1/-1}
 .xsl i{position:absolute;left:1px;width:11px;height:15px;margin-top:-7px}
 .xsl i:before{content:"";position:absolute;left:3px;top:0;width:5px;height:4px;border-radius:1px;background:var(--xg)}
 .xsl i:after{content:"";position:absolute;left:0;top:3px;width:11px;height:12px;border-radius:50% 50% 50% 50%/45% 45% 55% 55%;background:rgba(255,255,255,.25);border:1.2px solid rgba(30,94,63,.6);transition:background .3s,box-shadow .3s}
-.xsl i.on:after{background:var(--xy);box-shadow:0 0 8px 2px rgba(255,200,26,.6)}
-.xsl i.on.w:after{background:#FFF3C4}
+.xsl i.on:nth-child(5n+1):after{background:#F0483B;box-shadow:0 0 8px 2px rgba(240,72,59,.6)}
+.xsl i.on:nth-child(5n+2):after{background:#6FDD93;box-shadow:0 0 8px 2px rgba(111,221,147,.6)}
+.xsl i.on:nth-child(5n+3):after{background:#5A9BFF;box-shadow:0 0 8px 2px rgba(90,155,255,.6)}
+.xsl i.on:nth-child(5n+4):after{background:#FF8F2E;box-shadow:0 0 8px 2px rgba(255,143,46,.6)}
+.xsl i.on:nth-child(5n+5):after{background:#FFD23A;box-shadow:0 0 8px 2px rgba(255,210,58,.6)}
 
 /* ---------- Preise als Anhänger ---------- */
 html.xmas .j122kpg .kpc>b,html.xmas .pcard .pv,html.xmas .pkc:not(.pk0) .pkp{position:relative;display:inline-block;align-self:flex-start;background:var(--xc);border:2px solid var(--xi);border-radius:6px 12px 12px 6px;padding:5px 14px 5px 26px;transform:rotate(-3deg);transform-origin:10px 50%;margin-top:14px}
@@ -234,7 +258,7 @@ html.xmas .j122kpg .kpc,html.xmas .pcard,html.xmas .pkc{box-shadow:inset 0 7px 0
 
 /* ---------- Ohne Bewegung ---------- */
 @media (prefers-reduced-motion:reduce){
-  #xload,#xload *,.xg *,.xstar,.xshoot,.xtoast,.xball *,.xbox *,.xt-l,.xt-glow,.xt-rays,.xorn-b.pop,.xprize,.xdoor,.xdoor *,.xsl *,.xsl i:after,.xorn-b,
+  #xload,#xload *,.xg *,.xstar,.xshoot,.xtoast,.xball *,.xbox *,.xt-l,.xt-glow,.xt-glint,.xorn-b.pop,.xprize,.xdoor,.xdoor *,.xsl *,.xsl i:after,.xorn-b,
   html.xmas .j122kpg .kpc>b,html.xmas .pcard .pv,html.xmas .pkc:not(.pk0) .pkp{animation:none!important;transition:none!important}
 }
 
@@ -252,7 +276,7 @@ html.xmas .j122kpg .kpc,html.xmas .pcard,html.xmas .pkc{box-shadow:inset 0 7px 0
 .xdoor-out .xtbr{display:none}
 @media (max-width:640px){.xdoor-out .xtbr{display:inline}}
 /* ---------- Geschenk-Karte oben auf Höhe der Tannenspitze, nicht unten (Юля 11.12: «обрезается блок») ---------- */
-@media (min-width:901px){.xtg>.xgifts{align-self:start;margin-top:33px}}
+@media (min-width:901px){.xtg>.xgifts{align-self:center;margin-top:33px}}
 
 /* ---------- Geschenk-Karte: Größe bleibt beim Klicken gleich (Юля 11.12) ---------- */
 .xg-stage{display:grid;margin-top:20px}
@@ -321,3 +345,82 @@ html.xmas .uwhy:hover,html.xmas .uwhy:focus-visible,html.xmas .uwhy:active{backg
 .xtg.xtg-solo{grid-template-columns:minmax(0,1fr);max-width:640px;margin-left:auto;margin-right:auto}
 .xtg-solo>.xgifts{margin-top:0}
 .xtg-solo .xg-stage:has(>.xprize:not([hidden]))>.xg-pick{visibility:hidden}
+
+/* 01.01.–14.01.: ohne Adventskalender, nur die Schneekugel */
+html.xny .xadv-g{grid-template-columns:minmax(0,1fr)}
+html.xny .xadv-g>.xglobe-col{margin-top:0;padding-top:0}
+
+/* ---------- Päckchen mit Deckel, Licht und Funken, 21.12.2026 ---------- */
+.xboxes{position:relative}
+.xk{position:absolute;left:50%;bottom:0;height:auto;width:min(105%,143px);aspect-ratio:1;transform:translateX(-50%);display:block}
+.xbox-2 .xk{width:min(97%,127px)}
+.xbox-3 .xk{width:min(101%,135px)}
+.xk img{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;display:block;-webkit-user-select:none;user-select:none}
+.xk i{position:absolute;pointer-events:none}
+.xk-boden{left:-4%;right:-4%;bottom:-6%;height:17%;background:radial-gradient(closest-side,rgba(60,42,8,.42),rgba(60,42,8,.16) 60%,rgba(60,42,8,0))}
+.xk-in{inset:0;clip-path:polygon(14.6% 21.8%,86% 21.8%,94.3% 56.8%,5.8% 56.8%);background:radial-gradient(43% 19% at 50% 43%,#FFFFFA,#FFF8D2 42%,rgba(255,226,120,.8) 68%,rgba(255,196,50,0));opacity:0;transition:opacity .7s ease}
+.xk-kante{left:6%;right:6%;top:69.5%;height:8%;background:linear-gradient(rgba(20,14,0,.42),rgba(20,14,0,0));transition:opacity .5s ease}
+.xk-strahl{left:-16%;right:-16%;top:-28%;height:84.8%;background:radial-gradient(50% 100% at 50% 100%,rgba(255,236,160,.25),rgba(255,214,90,.35) 24%,rgba(255,200,50,.72) 44%,rgba(255,210,90,.4) 66%,rgba(255,220,120,0));clip-path:polygon(17% 100%,83% 100%,100% 0,0 0);opacity:0;transform:scaleY(.4);transform-origin:50% 100%;transition:opacity .7s ease,transform .9s ease}
+.xk-d{transition:transform .8s cubic-bezier(.35,.1,.25,1);transform-origin:10% 66%}
+.xk-fx{position:absolute;left:0;width:100%;pointer-events:none;z-index:2}
+.xbox.an .xk-d{transform:translateY(-9%) rotate(-5.5deg)}
+.xbox.an .xk-kante,.xbox.hot .xk-kante,.xbox.open .xk-kante{opacity:0}
+.xbox.an .xk-in{opacity:.95}
+.xbox.an .xk-strahl{opacity:.6;transform:scaleY(var(--s1,.6))}
+.xbox.hot .xk-d{transform:translateY(-15%) rotate(-8deg);transition-duration:.4s}
+.xbox.hot .xk-in{opacity:1;transition-duration:.3s}
+.xbox.hot .xk-strahl{opacity:1;transform:scaleY(var(--s2,.6));transition-duration:.35s}
+.xbox.open .xk-in{opacity:1;transition-duration:.2s}
+.xbox.open .xk-d{transform:translateY(var(--hoch,-40px)) rotate(-16deg);opacity:0;transition:transform .8s cubic-bezier(.2,.7,.3,1),opacity .35s ease .5s}
+.xbox.open .xk-strahl{opacity:1;transform:scaleY(var(--s3,.6));transition-duration:.3s}
+.xg-stage:not(.xgo) .xbox.open .xk-strahl{opacity:0}
+.xg-stage.xgo>.xg-pick{visibility:visible!important}
+@media (prefers-reduced-motion:no-preference){
+  .xg-stage.xgo>.xprize.pop{transform-origin:var(--ox,50%) var(--oy,40%);animation:xk-her .55s cubic-bezier(.2,.9,.3,1) .85s backwards}
+}
+@keyframes xk-her{from{transform:scale(.12);opacity:0;visibility:hidden}30%{opacity:1}to{transform:none;opacity:1;visibility:visible}}
+@media (prefers-reduced-motion:reduce){.xk-fx{display:none}.xbox .xk-d,.xbox .xk-in,.xbox .xk-kante,.xbox .xk-strahl{transition:none!important}}
+
+/* ---------- Schneekugel mit Gasse, 22.12.2026 ---------- */
+.xglobe-wrap{position:relative;width:min(100%,290px);aspect-ratio:1/1.228;margin-top:10px}
+.xglobe{position:relative;width:100%;margin:0 auto;aspect-ratio:1/1;border-radius:50%;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent;z-index:1;-webkit-user-select:none;user-select:none}
+.xglobe:focus-visible{outline:3px solid var(--xy);outline-offset:6px}
+.xsk{position:absolute;inset:0;border-radius:50%;overflow:hidden;isolation:isolate}
+.xsk img,.xsk canvas,.xsk svg,.xsk-glas{position:absolute;display:block;max-width:none;pointer-events:none}
+.xsk-g,.xsk-i,.xsk-g svg,.xsk canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+.xsk .xsk-h,.xsk .xsk-v{left:-4.35%;top:-4.35%;width:108.7%;height:108.7%}
+.xsk-g text{font:800 29px Sora,'Albert Sans',sans-serif;fill:#FFD873;letter-spacing:.5px}
+.xglobe-wrap{transform-origin:50% 96%}
+.xsk-l{transition:opacity .55s ease}
+.xsk-l.aus{opacity:0;transition:opacity .28s ease .22s}
+.xsk-nebel{position:absolute;left:-15%;top:-5%;width:130%;height:115%;opacity:0;pointer-events:none;background:radial-gradient(ellipse 34% 24% at 28% 66%,rgba(255,255,255,.95),rgba(255,255,255,0)),radial-gradient(ellipse 36% 26% at 70% 60%,rgba(255,255,255,.95),rgba(255,255,255,0)),radial-gradient(ellipse 30% 20% at 50% 48%,rgba(255,255,255,.75),rgba(255,255,255,0)),radial-gradient(ellipse 62% 34% at 50% 84%,rgba(255,255,255,1),rgba(255,255,255,0)),radial-gradient(ellipse 60% 56% at 50% 62%,rgba(244,249,252,.62),rgba(244,249,252,0))}
+.xsk-l1{clip-path:polygon(10% 40%,27.6% 40%,29.4% 63%,29.4% 77%,10% 77%)}
+.xsk-l2{clip-path:polygon(26% 47%,42.2% 47%,42.2% 75.5%,29.4% 75.5%,29.4% 63%,26% 55%)}
+.xsk-l3{clip-path:polygon(41% 41%,59.6% 41%,59.4% 74.6%,52.6% 74.6%,52.6% 64%,48.3% 64%,48.3% 74.6%,42.2% 74.6%)}
+.xsk-l4{clip-path:polygon(59.4% 49%,75.6% 49%,75.6% 56%,72.4% 64%,72.4% 76.8%,59.4% 76.8%)}
+.xsk-l5{clip-path:polygon(72.4% 64%,75.6% 55%,90% 55%,90% 78%,72.4% 78%)}
+.xsk-glas{position:absolute;display:block;max-width:none;pointer-events:none;left:-1.09%;top:-1.09%;width:102.2%;height:102.2%}
+.xsk-fuss{position:absolute;left:5.4%;width:89.1%;bottom:0;pointer-events:none}
+.xsk-fuss img,.xsk-fuss svg{display:block;width:100%;height:auto}
+.xsk-fuss svg{position:absolute;inset:0}
+.xsk-fuss text{font:800 23px Sora,'Albert Sans',sans-serif;fill:#2A2208}
+@media (max-width:900px){.xglobe-wrap{width:270px}}
+/* ---------- Kugel am Zweig, 22.12.2026 ---------- */
+html.xmas .usart .mini,html.xmas .usart .ring{display:none}
+.xzk{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.xzk img{display:block;max-width:none}
+.xzk-z{position:absolute;width:56%;left:10.3%;top:-9.7%;height:auto}
+.xzk-b{position:absolute;width:27%;left:26.2%;top:34.3%;transform-origin:50% -55%;pointer-events:auto;cursor:pointer;transition:rotate .6s cubic-bezier(.3,1.4,.5,1);-webkit-tap-highlight-color:transparent}
+.xzk-b:before{content:'';position:absolute;left:50%;bottom:97.6%;width:1.5px;height:57%;margin-left:-.75px;background:linear-gradient(90deg,#B8860B,#FFE08A)}
+.xzk-k{position:relative;width:100%;height:auto}
+.xzk-s{position:absolute;inset:0;clip-path:circle(43.5% at 50% 59%)}
+.xzk-r{width:100%;height:auto;transition:transform .5s ease-out}
+.xzk-h{position:absolute;inset:0;width:100%;height:100%;opacity:0;overflow:visible}
+.xzk-h path{fill:none;stroke:url(#xzkg);stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1}
+.xzk-h .xzk-sz{stroke:#04170d;stroke-opacity:.55;stroke-width:12}
+.xzk-h .xzk-lz{stroke:#FFFBE6;stroke-opacity:.75;stroke-width:3}
+.xzk-sch{position:absolute;left:-2%;top:16.4%;width:120%;aspect-ratio:1;background:radial-gradient(circle closest-side,rgba(24,44,34,.32) 0 62%,rgba(24,44,34,.16) 78%,rgba(24,44,34,.05) 90%,rgba(24,44,34,0) 100%)}
+.xzk-f{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(140,165,185,.45)}
+@media (prefers-reduced-motion:no-preference){.xzk.lebt .xzk-b{animation:xzkw 6s ease-in-out infinite}.xzk.lebt .xzk-s{animation:xzkg 3.4s ease-in-out infinite}}
+@keyframes xzkw{0%,100%{transform:rotate(-1.1deg)}50%{transform:rotate(1.1deg)}}
+@keyframes xzkg{0%,100%{opacity:1}50%{opacity:.8}}
