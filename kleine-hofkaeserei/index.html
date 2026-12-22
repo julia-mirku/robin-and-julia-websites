@@ -792,8 +792,12 @@ html .kswitch.kfloat.ruht:not(#zz){visibility:hidden;transition:opacity .25s,vis
 /* Rechner: Karte bleibt gleich hoch */
 #gtxt{min-height:var(--gth,0)}
 .pot .potimg,#kpic{isolation:isolate}
-/* Teller: Nachbarkäse am Rand sah wie abgebissen aus */
-#pimgF{transform:scale(1.05)}
+/* Neue Bildausschnitte 22.12.: Ton steckt schon im Bild */
+#pimgR{filter:none!important}
+#kpic img{object-position:50% 50%}
+#kpic img[src*=chilli2_k]{object-position:92% 50%}
+/* Spieße ganz im Teller, nichts ragt über den Rand */
+.fork{height:40%!important}
 /* Antwort auf den Finger */
 .harp:active{box-shadow:0 0 0 10px rgba(242,199,102,.3),0 10px 24px rgba(0,0,0,.45)}
 .stop:active{transform:scale(1.18);box-shadow:0 0 0 6px rgba(242,199,102,.18)}
@@ -854,8 +858,8 @@ html.kh #preise:before{content:"";position:absolute;left:0;right:0;top:0;height:
   <div class="wrap pgrid">
     <div class="ptxt rv"><span class="kick">Handarbeit</span><h2 data-nonb>Jede Sorte geht durch unsere Hände</h2><p>Wir machen den Käse selbst und richten ihn in der Theke liebevoll an. Schauen und Probieren gehört dazu.</p></div>
     <div class="medals">
-      <div class="medal rv" data-swing><div class="disc foto" role="img" aria-label="Käselaib mit einer Decke aus bunten Kräutern" style="background-image:url(img/rund_kraeuter.webp)"></div><h3>Vom Laib</h3><p>Schnittkäse mit Kräutern</p></div>
-      <div class="medal rv" data-swing><div class="disc foto" role="img" aria-label="Eingelegter Käse mit Oliven und getrockneten Tomaten" style="background-image:url(img/rund_nackerter.webp)"></div><h3>Unser „Nackerter“</h3><p>Eingelegt, mediterran oder mit Kürbis</p></div>
+      <div class="medal rv" data-swing><div class="disc foto" role="img" aria-label="Käselaib mit einer Decke aus bunten Kräutern" style="background-image:url(img/rund_kraeuter2.webp)"></div><h3>Vom Laib</h3><p>Schnittkäse mit Kräutern</p></div>
+      <div class="medal rv" data-swing><div class="disc foto" role="img" aria-label="Eingelegter Käse mit Oliven und getrockneten Tomaten" style="background-image:url(img/rund_nackerter2.webp)"></div><h3>Unser „Nackerter“</h3><p>Eingelegt, mediterran oder mit Kürbis</p></div>
     </div>
   </div>
 </section>
@@ -890,7 +894,7 @@ html.kh #preise:before{content:"";position:absolute;left:0;right:0;top:0;height:
 
 <section class="brotzeit sec" id="brotzeit">
   <div class="wrap fgrid">
-    <div class="pot rv" id="pot"><div class="potimg"><img id="pimgF" class="on" src="img/teller_rund.webp" alt="Teller mit Käsestücken, Walnüssen und Cranberrys"><img id="pimgR" src="img/rosmarin_rund.webp" alt="Runder Käse mit Gewürzen und Rosmarin"></div></div>
+    <div class="pot rv" id="pot"><div class="potimg"><img id="pimgF" class="on" src="img/teller2_rund.webp" alt="Käsekugeln und Käsesterne mit Gewürzen auf einem dunklen Teller"><img id="pimgR" src="img/rosmarin2_rund.webp" alt="Runder Käse mit Gewürzen und Rosmarin"></div></div>
     <div class="calc rv">
       <span class="kick" id="calckick">Für die Brotzeit mit Gästen</span>
       <h2>Wie viel Käse für Ihre Runde?</h2>
@@ -913,7 +917,7 @@ html.kh #preise:before{content:"";position:absolute;left:0;right:0;top:0;height:
 
 <section class="familie sec fade-top" id="familie">
   <div class="wrap famgrid">
-    <div class="famcol"><div class="famimg"><img src="img/laden.webp" alt="Hofladen mit Käsetheke, Holzboden und dem Logo an der Wand"></div><div class="famimg"><img src="img/eingelegt.webp" alt="Eingelegter Käse mit Oliven und Tomaten in der Theke"></div></div>
+    <div class="famcol"><div class="famimg"><img src="img/laden2.webp" alt="Hofladen mit Käsetheke, Holzboden und dem Logo an der Wand"></div><div class="famimg"><img src="img/eingelegt2.webp" alt="Eingelegter Käse mit Oliven und Tomaten in der Theke"></div></div>
     <div class="rv">
       <span class="kick">Familie Gaßner</span>
       <h2>Vom Hof direkt in die&nbsp;Tasche</h2>
@@ -980,7 +984,6 @@ html.kh #preise:before{content:"";position:absolute;left:0;right:0;top:0;height:
 <section class="weg" id="weg">
   <div class="ftex" aria-hidden="true"><i></i></div>
   <picture><source media="(max-aspect-ratio:3/4)" srcset="img/huegel_m.webp"><img src="img/huegel_l.webp" alt="Grüne Wiesen am Morgen"></picture>
-  <span class="symb">Symbolbild</span>
   <div class="wrap">
     <span class="kick" style="color:var(--gold2)">Hofladen</span>
     <h2>Kommen Sie vorbei</h2>
@@ -992,7 +995,7 @@ html.kh #preise:before{content:"";position:absolute;left:0;right:0;top:0;height:
 <div class="kswitch kfloat" role="group" aria-label="Farbwelt: hell oder dunkel"><span class="kslab">Beide Farbwelten zum Ansehen</span><button type="button" data-k="d" aria-pressed="true">Dunkel</button><button type="button" data-k="h" aria-pressed="false">Hell</button></div>
 <footer><div class="wrap"><span>Kleine Hofkäserei · Familie Gaßner · Raiffeisenstraße 5a · 85669 Pastetten</span><a href="tel:+4981249685">08124 9685</a><span class="jr-fuss">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · nur zur Ansicht · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></span><span class="recht"><button type="button" data-dlg="impressum">Impressum</button><button type="button" data-dlg="datenschutz">Datenschutz</button></span></div></footer>
 <dialog id="impressum" aria-labelledby="d1"><h2 id="d1">Impressum</h2><p>Kleine Hofkäserei<br>Familie Gaßner<br>Raiffeisenstraße 5a<br>85669 Pastetten</p><p>Telefon: 08124 9685<br>E-Mail: kleine-hofkaeserei@t-online.de</p><button class="btn btn-dark" type="button" data-zu>Schließen</button></dialog><dialog id="datenschutz" aria-labelledby="d2"><h2 id="d2">Datenschutz</h2><p>Verantwortlich: Kleine Hofkäserei, Familie Gaßner, Raiffeisenstraße 5a, 85669 Pastetten, 08124&nbsp;9685.</p><p>Diese Website setzt keine Cookies. Beim Aufruf verarbeitet der Hoster technisch nötige Daten wie die IP-Adresse.</p><button class="btn btn-dark" type="button" data-zu>Schließen</button></dialog>
-<script>document.querySelectorAll("[data-dlg]").forEach(function(b){b.onclick=function(){document.getElementById(b.dataset.dlg).showModal()}});document.querySelectorAll("dialog").forEach(function(d){d.onclick=function(e){if((e.target===d&&e.detail<2)||e.target.hasAttribute("data-zu"))d.close()}})</script>
+<script>document.querySelectorAll("[data-dlg]").forEach(function(b){b.onclick=function(){document.getElementById(b.dataset.dlg).showModal()}});document.querySelectorAll("dialog").forEach(function(d){d.onclick=function(e){var r=d.getBoundingClientRect(),aus=e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom;if((e.target===d&&aus&&e.detail<2)||e.target.hasAttribute("data-zu"))d.close()}})</script>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true"><img alt=""><button aria-label="Schließen">×</button></div>
 
@@ -1015,12 +1018,12 @@ const fmt=m=>Math.floor(m/60)+(m%60?':'+String(m%60).padStart(2,'0'):''), fmt2=m
 const zh=()=>{const p=new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
   const wd={'So':0,'Mo':1,'Di':2,'Mi':3,'Do':4,'Fr':5,'Sa':6}; const g=t=>p.find(x=>x.type===t).value;
   return {d:wd[g('weekday').replace('.','').slice(0,2)], m:(+g('hour')%24)*60+(+g('minute'))};};
-/* Feiertage Bayern: geschlossen, 24.12. und 31.12.: Zeiten der Firma unbekannt, darum nie offen */
+/* Feiertage Bayern: geschlossen, 24.12. und 31.12.: übliche Zeiten */
 const tag=i=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('-').map(Number); return new Date(Date.UTC(p[0],p[1]-1,p[2]+i));};
 const feier=t=>{const y=t.getUTCFullYear(),a=y%19,b=Math.floor(y/100),c=y%100,h=(19*a+b-Math.floor(b/4)-Math.floor((b-Math.floor((b+8)/25)+1)/3)+15)%30,l=(32+2*(b%4)+2*Math.floor(c/4)-h-c%4)%7,q=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*q+114)/31),da=(h+l-7*q+114)%31+1;
   const o=Math.round((t-Date.UTC(y,mo-1,da))/864e5), k=(t.getUTCMonth()+1)+'-'+t.getUTCDate();
   return ['1-1','1-6','5-1','8-15','10-3','11-1','12-25','12-26'].includes(k)||[-2,1,39,50,60].includes(o);};
-const anf=t=>{const k=(t.getUTCMonth()+1)+'-'+t.getUTCDate(); return HOURS[t.getUTCDay()].length?(k==='12-24'?'Heiligabend':k==='12-31'?'Silvester':''):'';};
+const anf=t=>{const k=(t.getUTCMonth()+1)+'-'+t.getUTCDate(); return '';};
 /* Sonderzeiten laut Google, nur 22. und 23.12.2026 */
 const SONDER={'2026-12-22':[[540,720],[840,990]],'2026-12-23':[[540,720],[840,990]]};
 const zeiten=i=>{const t=tag(i), so=SONDER[t.toISOString().slice(0,10)]; if(so) return so; if(feier(t)||anf(t)) return []; const s=HOURS[t.getUTCDay()]; return s;};
@@ -1100,11 +1103,11 @@ QA('.rv').forEach(e=>io.observe(e));
 
 /* --- Käse-Regler --- */
 const K=[
- {n:'Kräuter-Frischkäse',s:'Als Herz oder im Becher',t:'Cremig und mild, außen mit frischen Kräutern. Passt gut aufs Brot.',tag:'mild',img:'kraeuter'},
- {n:'Cranberry-Käse',s:'Mit Cranberrys und roten Zwiebeln',t:'Fruchtig und leicht süß, ein Hingucker auf jeder Käseplatte',tag:'fruchtig',img:'cranberry'},
- {n:'Bärlauchkäse',s:'In Scheiben geschnitten',t:'Feiner Bärlauch im hellen Teig. Schmeckt auf dem Brot und in der Pfanne.',tag:'Kräuter',img:'baerlauch'},
- {n:'Pfefferkäse',s:'Rund und rundherum gewürzt',t:'Kleine runde Käse mit grobem Pfeffer, dazu Sorten mit Kernen und Paprika',tag:'würzig',img:'pfeffer'},
- {n:'Chili-Käse',s:'Mit roten Flocken',t:'Cremig im ersten Moment, dann kommt langsam die Schärfe.',tag:'scharf',img:'chilli'}
+ {n:'Kräuter-Frischkäse',s:'Als Herz oder im Becher',t:'Cremig und mild, außen mit frischen Kräutern. Passt gut aufs Brot.',tag:'mild',img:'kraeuter2'},
+ {n:'Cranberry-Käse',s:'Mit Cranberrys und roten Zwiebeln',t:'Fruchtig und leicht süß, ein Hingucker auf jeder Käseplatte',tag:'fruchtig',img:'cranberry2'},
+ {n:'Bärlauchkäse',s:'In Scheiben geschnitten',t:'Feiner Bärlauch im hellen Teig. Schmeckt auf dem Brot und in der Pfanne.',tag:'Kräuter',img:'baerlauch2'},
+ {n:'Pfefferkäse',s:'Rund und rundherum gewürzt',t:'Kleine runde Käse mit grobem Pfeffer, dazu Sorten mit Kernen und Paprika',tag:'würzig',img:'pfeffer2'},
+ {n:'Chili-Käse',s:'Mit roten Flocken',t:'Cremig im ersten Moment, dann kommt langsam die Schärfe.',tag:'scharf',img:'chilli2'}
 ];
 const weich=(els,ab,ms,y)=>{ if(matchMedia('(prefers-reduced-motion:reduce)').matches) return; els.forEach(x=>{ if(!x||!x.animate) return; if(x.__w) x.__w.cancel(); x.__w=x.animate([{opacity:ab,transform:y?'translateY('+y+'px)':'none'},{opacity:1,transform:'none'}],{duration:ms,easing:y?'cubic-bezier(.22,.8,.24,1)':'ease-out'}); }); };
 const kpic=Q('#kpic'), stops=Q('#stops'), harp=Q('#harp'), track=Q('#track'); let cur=-1, herbI=0;
@@ -1170,11 +1173,11 @@ const stepW=()=>cards[1].offsetLeft-cards[0].offsetLeft;
 let ziel=null,lauf=0; const ort=()=>ziel===null?rail.scrollLeft:ziel;
 const smooth=(to)=>{ ziel=to; const nr=++lauf; const from=rail.scrollLeft, t0=performance.now(), D=500; rail.style.scrollSnapType='none';
   const st=t=>{if(nr!==lauf)return; const p=Math.min(1,Math.max(0,(t-t0)/D)), e=1-Math.pow(1-p,3); rail.scrollLeft=from+(to-from)*e; if(p<1) requestAnimationFrame(st); else {rail.style.scrollSnapType='';ziel=null;}}; requestAnimationFrame(st); };
-const upd=()=>{ const i=Math.round(rail.scrollLeft/stepW()); QA('#dots i').forEach((d,j)=>d.classList.toggle('on',j===i));
+const upd=()=>{ const mx=rail.scrollWidth-rail.clientWidth, n=Math.round(mx/stepW()), i=Math.min(n,Math.round(rail.scrollLeft/stepW())); QA('#dots i').forEach((d,j)=>d.style.display=j>n?'none':''); QA('#dots i').forEach((d,j)=>d.classList.toggle('on',j===i));
   Q('#al').disabled=rail.scrollLeft<12; Q('#ar').disabled=rail.scrollLeft>rail.scrollWidth-rail.clientWidth-4; };
 Q('#al').addEventListener('click',()=>smooth(Math.max(0,Math.round(ort()/stepW()-1)*stepW())));
 Q('#ar').addEventListener('click',()=>smooth(Math.min(rail.scrollWidth-rail.clientWidth,Math.round(ort()/stepW()+1)*stepW())));
-rail.addEventListener('scroll',upd,{passive:true}); upd();
+rail.addEventListener('scroll',upd,{passive:true}); addEventListener('resize',upd); upd();
 
 /* --- Lightbox --- */
 const lb=Q('#lb'); function openLb(src){ lb.querySelector('img').src=src; lb.classList.add('open'); }
