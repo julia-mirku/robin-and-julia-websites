@@ -1218,5 +1218,12 @@ footer .fz .jr-fuss .pkt{display:inline}footer .fz .jr-fuss .bes{display:inline;
 @media (max-width:1060px){footer .wrap.fz{justify-content:center;text-align:center}footer .fz .jr-fuss-z{margin-left:0;width:100%;flex-basis:100%;text-align:center}}
 @media (max-width:560px){html body footer{padding:12px 0 calc(14px + env(safe-area-inset-bottom,0px))}footer .wrap.fz{gap:4px 18px}footer .fz .jr-fuss .pkt{display:none}footer .fz .jr-fuss .bes{display:table;margin:1px auto 0}}
 </style>
+<script id="minh-wisch-22-12">(()=>{const t=document.getElementById('carTrack');if(!t)return;let x0=null,y0=0,z0=0,ziel=-1,zt=0;
+const idx=()=>Math.round(t.scrollLeft/Math.max(1,t.children[0].getBoundingClientRect().width+20));
+const hin=()=>{if(ziel<0)return;if(idx()!==ziel)t.scrollTo({left:t.children[ziel].offsetLeft-t.children[0].offsetLeft,behavior:'smooth'});ziel=-1};
+t.addEventListener('touchstart',e=>{if(e.touches.length!==1){x0=null;return}x0=e.touches[0].clientX;y0=e.touches[0].clientY;z0=idx();ziel=-1;clearTimeout(zt)},{passive:true});
+t.addEventListener('touchend',e=>{if(x0===null)return;const c=e.changedTouches[0],dx=c.clientX-x0,dy=c.clientY-y0;x0=null;
+ if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)*1.2)return;const z=z0+(dx<0?1:-1);if(z<0||z>=t.children.length)return;ziel=z;zt=setTimeout(hin,140)},{passive:true});
+t.addEventListener('touchcancel',()=>{x0=null},{passive:true});t.addEventListener('scrollend',()=>{if(ziel>=0){clearTimeout(zt);hin()}});})();</script>
 </body>
 </html>

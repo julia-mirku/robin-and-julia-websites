@@ -495,7 +495,14 @@ footer .logo{width:86px;height:26px;color:var(--creme)}
 </style>
 <style id="jr-link-css">[data-jr]{cursor:pointer;pointer-events:auto!important}.jr-link{color:inherit;font:inherit;text-decoration:none;cursor:pointer}.jr-link:hover,.jr-link:focus-visible{text-decoration:underline;text-underline-offset:2px}</style><script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
-<style id="jr-fuss-css">/* 06.12 Julia: Fusszeile mit Link zu uns statt Entwurf-Leiste */.jr-fuss a{color:inherit!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:2px!important;border:0!important;background:none!important;box-shadow:none!important}.jr-fuss a{white-space:nowrap}.jr-fuss a:hover{opacity:.75}.jr-fuss-z{display:block;width:100%;flex-basis:100%;text-align:center;font-size:13px;line-height:1.5;padding:10px 16px 12px}</style><style id="fuss-schmal-22-12">/* 22.12 Julia: Fusszeile schmaler; Computer bleibt einzeilig wie bisher */
+<style id="jr-fuss-css">/* 06.12 Julia: Fusszeile mit Link zu uns statt Entwurf-Leiste */.jr-fuss a{color:inherit!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:2px!important;border:0!important;background:none!important;box-shadow:none!important}.jr-fuss a{white-space:nowrap}.jr-fuss a:hover{opacity:.75}.jr-fuss-z{display:block;width:100%;flex-basis:100%;text-align:center;font-size:13px;line-height:1.5;padding:10px 16px 12px}</style><style id="recht-22-12">/* 22.12: Impressum und Datenschutz wie auf den Nachbarseiten */
+footer .recht{display:flex;gap:4px 16px}footer .recht button{border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;cursor:pointer}footer .recht button:hover{opacity:.75}
+@media (pointer:coarse){footer .recht button{padding:6px 0}}
+.rdlg{border:0;border-radius:10px;background:var(--creme);color:var(--tinte);padding:24px 24px 20px;width:min(92vw,480px);max-height:84vh;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.35)}.rdlg::backdrop{background:rgba(12,10,9,.7)}
+.rdlg h2{font:400 28px/1.15 var(--serif);margin:0 0 12px}.rdlg p{margin:0 0 10px;font-size:15.5px;line-height:1.5}
+.rdlg .rzu{margin-top:6px;border:1px solid var(--tinte);background:none;color:var(--tinte);border-radius:999px;padding:9px 18px;font:inherit;font-size:15px;cursor:pointer;min-height:42px}
+</style>
+<style id="fuss-schmal-22-12">/* 22.12 Julia: Fusszeile schmaler; Computer bleibt einzeilig wie bisher */
 @media (max-width:1099px){footer{padding:16px 0 calc(16px + env(safe-area-inset-bottom))}footer .wrap{row-gap:6px}}
 </style>
 </head>
@@ -689,7 +696,10 @@ footer .logo{width:86px;height:26px;color:var(--creme)}
 </main>
 
 <div class="nacht" aria-hidden="true"></div>
-<footer><div class="wrap"><span class="logo" aria-hidden="true"></span><span>Bodan Restaurant • Lounge</span><span class="jr-fuss">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a> · nur&nbsp;zur&nbsp;Ansicht</span></div></footer>
+<footer><div class="wrap"><span class="logo" aria-hidden="true"></span><span>Bodan Restaurant • Lounge</span><nav class="recht" aria-label="Rechtliches"><button type="button" data-auf="imp">Impressum</button><button type="button" data-auf="dat">Datenschutz</button></nav><span class="jr-fuss">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a> · nur&nbsp;zur&nbsp;Ansicht</span></div></footer>
+<dialog class="rdlg" id="imp" aria-labelledby="imp-t"><h2 id="imp-t">Impressum</h2><p>Diese Vorschau ist ein Entwurf von Webstudio Mirku, info@webstudio-mirku.ch, und nicht die offizielle Website des Betriebs.</p><p>Gezeigter Betrieb: Bodan Restaurant • Lounge, Bahnhofstrasse 1, 8590 Romanshorn. Telefon 071&nbsp;222&nbsp;34&nbsp;34.</p><p>Speisekarte und Preise: Just Eat. Öffnungszeiten: local.ch. Kundenstimmen: öffentliches Google-Profil des Betriebs. Fotos: Google-Profil des Betriebs und Symbolbilder.</p><button class="rzu" type="button">Schliessen</button></dialog>
+<dialog class="rdlg" id="dat" aria-labelledby="dat-t"><h2 id="dat-t">Datenschutz</h2><p>Diese Vorschau ist ein Entwurf von Webstudio Mirku. Beim Aufruf speichert der Anbieter GitHub die IP-Adresse. Die Schriften kommen von Google Fonts, dabei erhält auch Google die IP-Adresse. Die Seite setzt keine Cookies.</p><p>Die Besuche zählt der Dienst Umami, ebenfalls ohne Cookies.</p><p>Ein Klick auf die Telefonnummer, Tisch reservieren, Route planen, Liefern lassen oder Instagram öffnet Ihre Telefon-App, local.ch, Google Maps, Just Eat oder Instagram.</p><button class="rzu" type="button">Schliessen</button></dialog>
+
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Bild gross"><img id="lbImg" alt=""><button type="button" aria-label="Schliessen">×</button></div>
 
 <template id="tA">
@@ -1044,5 +1054,6 @@ if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);els
 .pk:hover::after{content:"";position:absolute;inset:-3px -7px -9px -7px;z-index:-1;margin:0;padding:0;border:0;background:none;box-shadow:none;opacity:1;transform:none;pointer-events:auto}
 }
 </style>
+<script>/* 22.12 Impressum/Datenschutz */(function(){var D=document;[].forEach.call(D.querySelectorAll('[data-auf]'),function(b){b.addEventListener('click',function(){var d=D.getElementById(b.getAttribute('data-auf'));if(d.showModal)d.showModal();else d.setAttribute('open','')})});[].forEach.call(D.querySelectorAll('.rdlg'),function(d){function zu(){if(d.close)d.close();else d.removeAttribute('open')}d.querySelector('.rzu').addEventListener('click',zu);d.addEventListener('click',function(e){if(e.target===d)zu()})})})();</script>
 </body>
 </html>

@@ -965,6 +965,13 @@ if("IntersectionObserver" in window&&!ruhig){
 @media(hover:hover){
 .btn:hover::after{content:"";position:absolute;inset:0 0 -4px 0;z-index:-1;margin:0;padding:0;border:0;background:none;box-shadow:none;opacity:1;transform:none;pointer-events:auto}
 }
+
+/* Fusszeile schmaler, 22.12.2026 */
+@media(max-width:599px){.foot{padding:0 14px 8px;gap:0 22px}.foot button{min-height:40px}.foot .jr-fuss{min-height:0}.foot .jr-fuss a{padding-block:3px;margin-block:-3px}}
+@media(max-width:400px){.foot{font-size:14px}.foot .jr-fuss .pk{display:inline}.foot .jr-fuss .nz{flex-basis:auto}}
+
+/* Letzte Korrekturen, 22.12.2026: die Zone fuer die Maus bleibt unten liegen */
+@media(hover:hover){.quotes li:hover::after{content:"";position:absolute;z-index:-1;margin:0;padding:0;border:0;background:none;box-shadow:none;opacity:1;transform:none;pointer-events:auto;inset:100% 0 auto 0;height:5px}}
 </style>
 </body>
 </html>

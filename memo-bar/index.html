@@ -610,7 +610,7 @@ html.st-js[data-stil="3"] .tafel.st-auf:not(.st-da),html.st-js[data-stil="3"] .f
 .hero-bild{-webkit-mask-image:linear-gradient(#000 46%,#0000 93%),radial-gradient(ellipse 40% 37% at 86% 58%,#000 84%,#0000 100%);mask-image:linear-gradient(#000 46%,#0000 93%),radial-gradient(ellipse 40% 37% at 86% 58%,#000 84%,#0000 100%);-webkit-mask-composite:source-over;mask-composite:add}
 @media(max-width:860px){.hero-bild{-webkit-mask-image:linear-gradient(#000 70%,#0000 100%);mask-image:linear-gradient(#000 70%,#0000 100%)}.hero-bild::after{background:linear-gradient(0deg,rgba(18,19,20,.85) 0%,rgba(18,19,20,0) 34%)}}
 </style>
-</head>
+<style id="fuss-22-12">html body footer.fuss2 .wrap{padding-top:12px}@media(min-width:761px){html body footer.fuss2 .wrap{padding-bottom:12px}html body footer.fuss2 .jr-fuss{margin-left:auto}}@media(max-width:760px){html body footer.fuss2 .wrap{gap:6px 14px;padding-bottom:14px}}@media(max-width:400px){html body footer.fuss2 :is(.fuss-name,.fuss-links a){font-size:14px}html body footer.fuss2 .fuss-links{gap:14px}html body footer.fuss2 .jr-fuss{font-size:14px}}</style></head>
 <body>
 <div class="oben" id="oben">
   <header class="kopf">
@@ -1354,6 +1354,9 @@ if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);els
 .btn:hover::after,html[data-stil="1"] .opt:hover::after{content:"";position:absolute;inset:0 0 -4px 0;z-index:-1;margin:0;padding:0;border:0;background:none;box-shadow:none;opacity:1;transform:none;pointer-events:auto}
 html[data-stil="3"] .opt:hover::after{content:"";position:absolute;inset:0 -5px -5px 0;z-index:-1;margin:0;padding:0;border:0;background:none;box-shadow:none;opacity:1;transform:none;pointer-events:auto}
 }
+
+/* Letzte Korrekturen, 22.12.2026: die Zone fuer die Maus bleibt unten liegen */
+@media(hover:hover){.slat:not(.is-on):hover::after{content:"";position:absolute;z-index:-1;margin:0;padding:0;border:0;background:none;box-shadow:none;opacity:1;transform:none;pointer-events:auto;inset:100% 0 auto 0;height:7px}}
 </style>
 </body>
 </html>
