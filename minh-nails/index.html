@@ -860,10 +860,11 @@ const daysEl=$('#days'),hoursEl=$('#hours');
 const today=(new Date().getDay()+6)%7;
 DAYS.forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.className='day'+(HRS[i]?'':' off');b.textContent=SHORT[i];b.setAttribute('role','tab');b.setAttribute('aria-label',d);b.addEventListener('click',()=>selDay(i));daysEl.appendChild(b)});
 function feiertag(i){const n=new Date(),d=new Date(n.getFullYear(),n.getMonth(),n.getDate()+(i-today+7)%7),j=d.getFullYear();
+  if(['11-24','11-31'].includes(d.getMonth()+'-'+d.getDate()))return 2;
   if(['0-1','7-1','10-1','11-25','11-26'].includes(d.getMonth()+'-'+d.getDate()))return true;
   const a=j%19,b=j/100|0,c=j%100,e=(19*a+b-(b>>2)-((b-((b+8)/25|0)+1)/3|0)+15)%30,f=(32+2*(b%4)+2*(c>>2)-e-c%4)%7,g=(a+11*e+22*f)/451|0,o=e+f-7*g+114;
   return [-2,1,39,50].some(k=>+new Date(j,(o/31|0)-1,o%31+1+k)===+d)}
-function selDay(i){const fei=HRS[i]&&feiertag(i);$$('.day').forEach((b,j)=>{b.classList.toggle('on',i===j);b.setAttribute('aria-selected',i===j)});hoursEl.innerHTML='<span>'+DAYS[i]+(i===today?' · heute':'')+(fei?' · Feiertag':'')+'</span>'+(fei?'Zeiten auf Anfrage':HRS[i]?HRS[i]+' Uhr':'geschlossen')}
+function selDay(i){const fei=HRS[i]&&feiertag(i);$$('.day').forEach((b,j)=>{b.classList.toggle('on',i===j);b.setAttribute('aria-selected',i===j)});hoursEl.innerHTML='<span>'+DAYS[i]+(i===today?' · heute':'')+(fei===true?' · Feiertag':'')+'</span>'+(fei?'Zeiten auf Anfrage':HRS[i]?HRS[i]+' Uhr':'geschlossen')}
 selDay(today);
 
 /* nav: thin aquamarine line glides to the section in view */
@@ -908,7 +909,7 @@ const LEN={natur:'Kurz natur',kurz:'Kurz',medium:'Medium',lang:'Lang',xl:'Extra 
 const FIN={nude:'Nude',french:'French',pink:'Pink',kirsch:'Kirschrot',bordeaux:'Bordeaux',violett:'Violett'};
 const FORM={mandel:'Mandel',eckig:'Eckig'};
 const KS=[['natur','','','img/hand/natur.webp']];
-['kurz','medium','lang','xl'].forEach(l=>Object.keys(FIN).forEach(f=>Object.keys(FORM).forEach(o=>KS.push([l,f,o,'img/hand/'+l+'-'+f+'-'+o+'.webp']))));
+['kurz','medium','lang','xl'].forEach(l=>Object.keys(FIN).forEach(f=>Object.keys(FORM).forEach(o=>KS.push([l,f,o,'img/hand/'+l+'-'+f+'-'+o+(f==='french'?(['xl-mandel','lang-mandel','lang-eckig','medium-eckig'].includes(l+'-'+o)?'_k3':'_k2'):'')+'.webp']))));
 const gibt=(key,v)=>KS.some(k=>k[{len:0,fin:1,form:2}[key]]===v);
 const st={len:'medium',fin:'nude',form:'mandel'};
 const passt=(l,f,o)=>KS.find(k=>l==='natur'?k[0]==='natur':k[0]===l&&k[1]===f&&k[2]===o);
@@ -933,7 +934,7 @@ function update(){
   Object.entries(GR).forEach(([id,key])=>$$('#'+id+' button').forEach(b=>{const on=b.dataset.v===st[key];b.classList.toggle('on',on);
     b.disabled=(nat&&key!=='len')||!gibt(key,b.dataset.v);b.setAttribute('aria-pressed',!b.disabled&&on);
     const s={...st,[key]:b.dataset.v};b.classList.toggle('weit',!nat&&!on&&!b.disabled&&s.len!=='natur'&&!passt(s.len,s.fin,s.form))}));
-  $('#ksHint').textContent=nat?'bei «Kurz natur» ohne Farbe':'';
+  $('#ksHint').textContent=nat?'bei «Kurz natur» nicht wählbar':'';
   $('#ksRes').textContent=label();
   $('#ksWa').href='https://wa.me/41764154339?text='+encodeURIComponent(waText());
   const K=passt(st.len,st.fin,st.form),k=K[3];
