@@ -662,7 +662,7 @@ footer .flangs button:hover,footer .flangs button.on{color:var(--ink)}
   </div>
   <div class="wrap legal">
     <div id="impressum"><h3 data-t="lg1">Impressum</h3><p>Deko Gardina GmbH · Schorenstrasse&nbsp;13, 8603&nbsp;Schwerzenbach · <a href="tel:+41766981098">076 698 10 98</a> · <a href="mailto:info@deko-gardina.ch">info@deko-gardina.ch</a></p></div>
-    <div id="datenschutz"><h3 data-t="lg2">Datenschutz</h3><p data-t="ds_p">Ihre Angaben verwenden wir nur, um Ihre Anfrage zu beantworten. Wir geben sie nicht weiter. Google Maps öffnet sich erst nach Ihrem Klick.</p></div>
+    <div id="datenschutz"><h3 data-t="lg2">Datenschutz</h3><p data-t="ds_p">Ihre Angaben verwenden wir nur, um Ihre Anfrage zu beantworten. Wir geben sie nicht weiter. Google Maps öffnet sich erst nach Ihrem Klick. Die Schriften werden von Google Fonts geladen. Dabei erhält Google Ihre IP-Adresse. Besuche, Klicks, Scrolltiefe und Verweildauer werden mit Umami gezählt, ohne Cookies.</p></div>
   </div>
 </footer>
 
@@ -715,7 +715,7 @@ thx_p:"Your email program should now open with your enquiry. If it doesn’t, ju
 mapb:"Open in Google Maps",
 lg1:"Legal notice",
 lg2:"Privacy",
-ds_p:"We use your details only to answer your enquiry and do not pass them on. Google Maps opens only after you click."},
+ds_p:"We use your details only to answer your enquiry and do not pass them on. Google Maps opens only after you click. The fonts are loaded from Google Fonts. In the process, Google receives your IP address. Visits, clicks, scroll depth and time on page are counted with Umami, without cookies."},
 ru:{hnote:"Консультация у вас дома или у нас · Понятная смета без скрытых расходов",mq:"Монтаж, который видно, – и который не замечаешь, потому что всё просто работает.",who_h:"Для кого",who1:"Частные клиенты",who2:"Архитекторы и дизайнеры интерьера",who3:"Коммерческие и корпоративные проекты",who_p:"От одного окна в гостиной до оснащения целого офиса.",mapst:"станция",
 cr1:"Сайт сделали",cr2:"Посетите наш сайт",n1:"Планирование",n2:"Пошив",n3:"Проекты",n5:"Монтаж",n6:"Контакты",
 p3h:"Гостиная",p3p:"Шторы «волной» от потолка до пола",p3t:"Складка «волна»",htag:"Проект: гостиная · шторы «волной»",heye:"Шторы, плиссе и римские шторы на заказ",
@@ -763,7 +763,7 @@ thx_p:"Сейчас должна открыться ваша почтовая п
 mapb:"Открыть в Google Maps",
 lg1:"Правовая информация",
 lg2:"Защита данных",
-ds_p:"Ваши данные мы используем только для ответа на запрос и никому не передаём. Google Maps открывается только после вашего клика."},
+ds_p:"Ваши данные мы используем только для ответа на запрос и никому не передаём. Google Maps открывается только после вашего клика. Шрифты загружаются с Google Fonts. При этом Google получает ваш IP-адрес. Посещения, клики, глубину прокрутки и время на странице считает Umami, без cookies."},
 uk:{hnote:"Консультація у вас удома або в нас · Зрозумілий кошторис без прихованих витрат",mq:"Монтаж, який видно, – і який не помічаєш, бо все просто працює.",who_h:"Для кого",who1:"Приватні клієнти",who2:"Архітектори й дизайнери інтер’єру",who3:"Комерційні та корпоративні проєкти",who_p:"Від одного вікна у вітальні до оснащення цілого офісу.",mapst:"станція",
 cr1:"Сайт зробили",cr2:"Відвідайте наш сайт",n1:"Планування",n2:"Пошиття",n3:"Проєкти",n5:"Монтаж",n6:"Контакти",
 p3h:"Вітальня",p3p:"Штори «хвилею» від підлоги до стелі",p3t:"Складка «хвиля»",htag:"Проєкт: вітальня · штори «хвилею»",heye:"Штори, плісе та римські штори на замовлення",
@@ -811,7 +811,7 @@ thx_p:"Зараз має відкритися ваша поштова прогр
 mapb:"Відкрити в Google Maps",
 lg1:"Правова інформація",
 lg2:"Захист даних",
-ds_p:"Ваші дані ми використовуємо лише для відповіді на запит і нікому не передаємо. Google Maps відкривається лише після вашого кліку."}
+ds_p:"Ваші дані ми використовуємо лише для відповіді на запит і нікому не передаємо. Google Maps відкривається лише після вашого кліку. Шрифти завантажуються з Google Fonts. При цьому Google отримує вашу IP-адресу. Відвідування, кліки, глибину прокрутки та час на сторінці рахує Umami, без cookies."}
 };
 /* Fenster-Finder */
 const R={
@@ -1156,6 +1156,49 @@ footer .jrc{padding:0}
  document.addEventListener('click',function(e){if(b.classList.contains('menu-open')&&!nav.contains(e.target)&&!bur.contains(e.target)&&!e.target.closest('header')){e.preventDefault();e.stopPropagation();zu()}},true);
  addEventListener('scroll',function(){if(b.classList.contains('menu-open')&&Math.abs(scrollY-y0)>24)zu()},{passive:true});
  addEventListener('keydown',function(e){if(e.key==='Escape')zu()});
+})();
+</script>
+<style id="maus-zone-22-12">
+/* Beim Zeigen bewegt sich das Element, die Zone fuer die Maus bleibt liegen */
+@media(hover:hover){
+.btn-dark:hover,.btn-line:hover,.card:hover,.chip:hover,.tool:hover{position:relative}
+.btn-dark:hover::after,.btn-line:hover::after,.chip:hover::after{content:"";position:absolute;inset:0 0 -4px 0;z-index:-1;margin:0;padding:0;border:0;background:none;box-shadow:none;opacity:1;transform:none;pointer-events:auto}
+.step:hover::after,.tool:hover::after{content:"";position:absolute;inset:0 0 -6px 0;z-index:-1;margin:0;padding:0;border:0;background:none;box-shadow:none;opacity:1;transform:none;pointer-events:auto}
+.card:hover::after{content:"";position:absolute;inset:0 0 -7px 0;z-index:-1;margin:0;padding:0;border:0;background:none;box-shadow:none;opacity:1;transform:none;pointer-events:auto}
+.tl li:hover::before{content:"";position:absolute;inset:0 0 0 -6px;z-index:-1;margin:0;padding:0;border:0;background:none;box-shadow:none;opacity:1;transform:none;pointer-events:auto}
+.swh{position:relative;display:grid;min-width:0}
+.swh:hover>.sw{transform:translateY(-5px) rotate(-.6deg);box-shadow:0 18px 34px rgba(34,48,58,.12)}
+}
+@media(hover:hover) and (max-width:640px){.swh:hover>.sw{transform:translateY(-3px)}}
+</style>
+<script id="maus-zone-22-12-js">
+/* Stoffkarten haben overflow:hidden: eine ruhige Huelle haelt die Maus */
+document.querySelectorAll('#swatches>.sw').forEach(function(b){var h=document.createElement('div');h.className='swh';b.parentNode.insertBefore(h,b);h.appendChild(b)});
+</script>
+<script id="menue-zu-22-12">
+/* Tipp daneben 22.12.2026: Safari auf dem iPhone meldet beim Tippen auf Fotos und Flaechen keinen Klick, deshalb blieb das Menue offen.
+   Kommt nach einem kurzen Tipp kein Klick, wird genau einer nachgereicht. Wischen, Links, Knoepfe und Felder bleiben unberuehrt, die Maus auch. */
+(function(){
+  if(window.__menueZu||!window.PointerEvent||!('ontouchstart' in window))return;window.__menueZu=1;
+  var T=null,klick=0,uhr=0,gerollt=0,nach=null;
+  var AKTIV='a,button,input,select,textarea,label,summary,option,video,audio,iframe,[role=button],[role=tab],[role=slider],[onclick],[contenteditable]';
+  addEventListener('scroll',function(){gerollt=Date.now()},{passive:true,capture:true});
+  addEventListener('click',function(e){
+    if(!e.isTrusted)return;klick=Date.now();clearTimeout(uhr);
+    /* echter Klick kommt doch noch: nicht zweimal zaehlen */
+    if(nach&&nach.z===e.target&&klick-nach.t<700)e.stopImmediatePropagation();
+    nach=null},true);
+  addEventListener('touchstart',function(e){
+    clearTimeout(uhr);var t=e.touches[0],z=e.target;z=z&&z.nodeType===3?z.parentElement:z;
+    T=e.touches.length>1||!z||!z.closest||z.closest(AKTIV)||Date.now()-gerollt<150?null:{x:t.clientX,y:t.clientY,s:scrollY,t:Date.now(),z:z}},{passive:true,capture:true});
+  addEventListener('touchmove',function(e){var t=e.touches[0];if(T&&(e.touches.length>1||Math.abs(t.clientX-T.x)>10||Math.abs(t.clientY-T.y)>10))T=null},{passive:true,capture:true});
+  addEventListener('touchcancel',function(){T=null},{passive:true,capture:true});
+  addEventListener('touchend',function(e){
+    var a=T;T=null;if(!a||e.touches.length||Date.now()-a.t>500)return;
+    uhr=setTimeout(function(){
+      if(e.defaultPrevented||klick>=a.t||Math.abs(scrollY-a.s)>4||!a.z.isConnected)return;
+      nach={z:a.z,t:Date.now()};
+      a.z.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,composed:true,view:window,detail:1,clientX:a.x,clientY:a.y}))},150)},{passive:true,capture:true});
 })();
 </script>
 </body>
