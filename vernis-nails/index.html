@@ -195,6 +195,7 @@ html.nb-off .top{top:0}
 .days{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .days button{width:46px;height:46px;border-radius:12px;border:1px solid var(--linie);font-family:"Tenor Sans";font-size:13px;letter-spacing:.06em;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;transition:border-color .2s,background .2s,color .2s}
 .days button small{font-size:9px;opacity:.6;letter-spacing:.04em}
+@media (max-width:460px),(min-width:901px) and (max-width:1120px){.days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:310px}.days button{width:100%}}
 .days button.on{background:var(--lack);color:var(--gold-3);border-color:var(--lack)}
 .days button.zu{color:rgba(42,26,30,.4)}
 .dayinfo{margin-top:12px;font-family:"Prata";font-size:24px}
@@ -342,6 +343,7 @@ html.nb-off .top{top:0}
 .fin-big{font-family:"Prata";font-weight:400;font-size:clamp(40px,5vw,76px);line-height:1}
 .fin-big em{color:var(--lack)}
 .fin-adr{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+@media (max-width:430px){.hero-cta.fin-cta{gap:8px}.hero-cta.fin-cta .btn{flex:1 1 auto;padding:0 12px;letter-spacing:.06em}}
 .fin-adr a{display:block;padding:18px 20px;border-radius:18px;border:1px solid var(--linie);background:rgba(255,255,255,.5);transition:border-color .25s,box-shadow .25s,background .25s}
 .fin-adr small{font-family:"Tenor Sans";font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
 .fin-adr b{display:block;font-family:"Prata";font-weight:500;font-size:20px;margin-top:3px}
@@ -704,6 +706,26 @@ header.top .nav a:after{background:var(--perl)}
 </style>
 <style id="jr-fuss-css">/* 06.12 Julia: Fusszeile mit Link zu uns statt Entwurf-Leiste */.jr-fuss a{color:inherit!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:2px!important;border:0!important;background:none!important;box-shadow:none!important}.jr-fuss a{white-space:nowrap}.jr-fuss a:hover{opacity:.75}.jr-fuss-z{display:block;width:100%;flex-basis:100%;text-align:center;font-size:13px;line-height:1.5;padding:10px 16px 12px}</style><script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
+<style id="anprobe-22-12">
+.ap-mini{display:none}
+/* Fläschchen: beim Anheben bleibt die Trefferfläche unten stehen, sonst zittert es am Rand */
+.live .ap-s:not(.on):hover:after{content:"";position:absolute;left:0;right:0;top:100%;height:5px}
+.ap-glass img.neu{opacity:0}
+.ihrset{display:flex;align-items:center;gap:16px;max-width:560px;margin:0 0 26px;padding:12px 18px 12px 12px;border-radius:6px;background:var(--papier);box-shadow:0 0 0 1px var(--gold-2)}
+.ihrset[hidden],.siset[hidden]{display:none}
+.ihrset img{width:60px;height:75px;object-fit:cover;border-radius:4px;flex:none}
+.ihrset div{flex:1;min-width:0}
+.ihrset .ap-k{margin:0 0 2px}
+.ihrset b{display:block;font:400 18px "Prata";line-height:1.3;color:var(--tinte)}
+.ihrset em{display:block;font-style:normal;font-size:13px;color:var(--tinte-2);margin-top:2px}
+.ihrset a{flex:none;padding:12px 0;font-size:14px;color:var(--lack);text-decoration:underline;text-underline-offset:4px}
+.infocard .siset{margin:16px 0 14px;font-size:15px;color:var(--tinte)}
+@media (max-width:1000px){
+.ap-step:has(.ap-mini)>div{position:relative;padding-right:120px;min-height:134px}
+@media (max-width:600px){.ap-step:has(.ap-mini) .ap-cols{display:grid;grid-template-columns:repeat(4,30px);gap:20px 12px}}
+.ap-mini{display:block;position:absolute;right:0;top:0;width:104px;height:130px;object-fit:cover;border-radius:4px;box-shadow:0 0 0 1px var(--gold-2)}
+}
+</style>
 </head>
 <body>
 
@@ -742,7 +764,7 @@ header.top .nav a:after{background:var(--perl)}
   <div class="vx-text">
     <div class="vx-l">
       <span class="kicker rise" data-en="Polish atelier · Winterthur · since 2014">Lack-Atelier · Winterthur · seit 2014</span>
-      <h1 class="rise d1" data-en="Colour, <em>set by hand.</em>">Farbe, <em>von Hand gesetzt.</em></h1>
+      <h1 class="rise d1" data-en="Colour, <em>set by hand</em>">Farbe, <em>von Hand gesetzt</em></h1>
     </div>
     <div class="vx-r">
       <p class="sub rise d2" data-en="Filed, cared for, painted layer by layer – calmly and with a precise eye. Your set lasts three weeks and more.">Gefeilt, gepflegt, Schicht für Schicht lackiert – in Ruhe und mit genauem Blick. Ihr Set hält drei Wochen und länger.</p>
@@ -760,23 +782,24 @@ header.top .nav a:after{background:var(--perl)}
       <h2 class="t" data-en="Where shall <em>it be?</em>">Wo darf <em>es sein?</em></h2></div>
       <p class="lead" data-en="Old Town or Neuwiesen – both studios work from the same menu. Take whichever is closer.">Altstadt oder Neuwiesen – beide Studios arbeiten nach derselben Karte. Nehmen Sie das, was näher liegt.</p>
     </div>
+    <div class="ihrset" id="ihrSet" hidden><img alt="" aria-hidden="true" width="60" height="75"><div><span class="ap-k" data-en="Your set">Ihr Set</span><b></b><em></em></div><a href="#atelier" data-en="Change">Ändern</a></div>
     <div class="stages reveal" role="tablist" aria-label="Salon wählen">
       <button class="stagecard on" data-s="altstadt" role="tab" aria-selected="true">
-        <img loading="lazy" src="img/v_wartebereich.webp" alt="Wartebereich: Samtsofa, Marmortisch, zwei Tassen Kaffee">
+        <img loading="lazy" src="img/v_wartebereich.webp" alt="Wartebereich: Samtsofa, Marmortisch, zwei Tassen Kaffee" data-alt-en="Waiting area: velvet sofa, marble table, two cups of coffee">
         <span class="sel" data-en="Selected">Gewählt</span>
         <span class="no" data-en="I · The original · since 2014">I · Das Original · seit 2014</span>
-        <h3>Altstadt <em style="font-style:italic;color:var(--gold-2)">an der Marktgasse</em></h3>
-        <p data-en="Our first atelier, right in the Old Town. Lashes and brows are here too.">Unser erstes Atelier, mitten in der Altstadt. Hier gibt es auch Wimpern und Brauen.</p>
+        <h3>Altstadt <em data-en="on Marktgasse" style="font-style:italic;color:var(--gold-2)">an der Marktgasse</em></h3>
+        <p data-en="Our first atelier. Lashes and brows are here too.">Unser erstes Atelier. Hier gibt es auch Wimpern und Brauen.</p>
       </button>
       <button class="stagecard" data-s="bruch" role="tab" aria-selected="false">
-        <img loading="lazy" src="img/v_lackwand.webp" alt="Lackwand nach Farben, Samtsofa">
+        <img loading="lazy" src="img/v_lackwand.webp" alt="Lackwand nach Farben, Samtsofa" data-alt-en="Polish wall sorted by colour, velvet sofa">
         <span class="sel" data-en="Choose">Wählen</span>
         <span class="no" data-en="II · Full of daylight">II · Mit viel Tageslicht</span>
         <h3>Neuwiesen</h3>
         <p data-en="Big windows, quiet music – and the bus stop is just around the corner.">Grosse Fenster, leise Musik – und die Bushaltestelle liegt gleich um die Ecke.</p>
       </button>
       <button class="stagecard" data-s="zuhause" role="tab" aria-selected="false">
-        <img loading="lazy" src="img/v_tablett.webp" alt="Goldene Instrumente auf dem Tablett, Tücher, Kerze">
+        <img loading="lazy" src="img/v_tablett.webp" alt="Goldene Instrumente auf dem Tablett, Tücher, Kerze" data-alt-en="Golden tools on a tray, towels, candle">
         <span class="sel" data-en="Choose">Wählen</span>
         <span class="no" data-en="III · Mobile">III · Mobil</span>
         <h3 data-en="On the road">Unterwegs <em style="font-style:italic;color:var(--gold-2)">zu Ihnen</em></h3>
@@ -788,6 +811,7 @@ header.top .nav a:after{background:var(--perl)}
         <h4 id="siName">VERNIS Altstadt</h4>
         <p class="addr" id="siAddr">Marktgasse 7, 8400 Winterthur</p>
         <div class="chips" id="siChips"></div>
+        <p class="siset" id="siSet" hidden></p>
         <div class="acts" id="siActs"></div>
       </div>
       <div class="infocard" id="infoHours">
@@ -804,21 +828,21 @@ header.top .nav a:after{background:var(--perl)}
   <div class="wrap">
     <div class="sec-head reveal">
       <div><span class="kicker" data-en="Colour test · see it before you book">Farbprobe · erst ansehen, dann buchen</span>
-      <h2 class="t" data-en="The colour test – <em>your set in three steps.</em>">Die Farbprobe – <em>Ihr Set in drei Schritten.</em></h2></div>
+      <h2 class="t" data-en="The colour test – <em>your set in three steps</em>">Die Farbprobe – <em>Ihr Set in drei Schritten</em></h2></div>
       <p class="lead" data-en="Choose length, shape and colour – the photo shows your set and the price is right beside it. Just show it at your appointment.">Wählen Sie Länge, Form und Farbe – das Foto zeigt Ihr Set, der Preis steht gleich daneben. Zeigen Sie es einfach beim Termin.</p>
       <button class="wandchip" id="wandChip" hidden><i></i><span data-en="Take the colour from the shelf">Farbe vom Regal mitnehmen</span></button>
     </div>
 <div class="anprobe" id="anprobe">
-      <figure class="ap-pic"><div class="ap-glass"><img id="apA" alt="" src="img/anprobe/medium-mandel-nude-none.webp"><img id="apB" alt="" aria-hidden="true"></div>
+      <figure class="ap-pic"><div class="ap-glass"><img id="apA" alt="" src="img/anprobe/medium-mandel-nude-none.webp"></div>
         <figcaption id="apCap"></figcaption></figure>
       <div class="ap-steps">
         <div class="ap-step"><span class="ap-n">1</span><div><span class="ap-k" data-en="Length">Länge</span><div class="ap-row" id="apLen" role="radiogroup" aria-label="Länge"><button class="ap-t" data-l="kurz"><span data-en="Short">Kurz</span></button><button class="ap-t" data-l="medium"><span data-en="Medium">Medium</span></button><button class="ap-t" data-l="lang"><span data-en="Long">Lang</span></button><button class="ap-t" data-l="xl"><span data-en="Extra long">Extra lang</span></button></div></div></div>
         <div class="ap-step"><span class="ap-n">2</span><div><span class="ap-k" data-en="Shape">Form</span><div class="ap-row" id="apForm" role="radiogroup" aria-label="Form">
           <button class="ap-t" data-f="mandel"><span data-en="Almond">Mandel</span></button><button class="ap-t" data-f="eckig"><span data-en="Square">Eckig</span></button></div></div></div>
-        <div class="ap-step"><span class="ap-n">3</span><div><span class="ap-k" data-en="Colour">Farbe</span> <span class="ap-cn" id="apCn"></span><div class="ap-cols" id="apCols" role="radiogroup" aria-label="Farbe"><button class="ap-s" data-c="rosa" style="--c:#DA9898" aria-label="Rosé"><i></i></button><button class="ap-s" data-c="mauve" style="--c:#9E6062" aria-label="Mauve"><i></i></button><button class="ap-s" data-c="flieder" style="--c:#B1899F" aria-label="Flieder"><i></i></button><button class="ap-s" data-c="nude" style="--c:#CA867C" aria-label="Nude"><i></i></button><button class="ap-s" data-c="rot" style="--c:#910B1E" aria-label="Kirschrot"><i></i></button><button class="ap-s" data-c="bordeaux" style="--c:#531A20" aria-label="Bordeaux"><i></i></button><button class="ap-s" data-c="aqua" style="--c:#87ADAA" aria-label="Aqua"><i></i></button><button class="ap-s" data-c="schwarz" style="--c:#221916" aria-label="Schwarz"><i></i></button></div></div></div>
+        <div class="ap-step"><span class="ap-n">3</span><div><span class="ap-k" data-en="Colour">Farbe</span> <span class="ap-cn" id="apCn"></span><img class="ap-mini" id="apMini" alt="" aria-hidden="true" width="104" height="130" src="img/anprobe/medium-mandel-nude-none.webp"><div class="ap-cols" id="apCols" role="radiogroup" aria-label="Farbe"><button class="ap-s" data-c="rosa" style="--c:#DA9898" aria-label="Rosé"><i></i></button><button class="ap-s" data-c="mauve" style="--c:#9E6062" aria-label="Mauve"><i></i></button><button class="ap-s" data-c="flieder" style="--c:#B1899F" aria-label="Flieder"><i></i></button><button class="ap-s" data-c="nude" style="--c:#CA867C" aria-label="Nude"><i></i></button><button class="ap-s" data-c="rot" style="--c:#910B1E" aria-label="Kirschrot"><i></i></button><button class="ap-s" data-c="bordeaux" style="--c:#531A20" aria-label="Bordeaux"><i></i></button><button class="ap-s" data-c="aqua" style="--c:#87ADAA" aria-label="Aqua"><i></i></button><button class="ap-s" data-c="schwarz" style="--c:#221916" aria-label="Schwarz"><i></i></button></div></div></div>
         <div class="ap-sum"><div><span class="ap-k" data-en="Your set">Ihr Set</span><b id="apName"></b><em id="apTime"></em></div>
           <div class="ap-pr"><small>CHF</small><span id="apPrice"></span></div></div>
-        <a class="btn btn-ink ap-go" href="#salons" data-en="Book this set">Dieses Set buchen</a>
+        <a class="btn btn-ink ap-go" id="apGo" href="#salons" data-en="Book this set">Dieses Set buchen</a>
       </div>
     </div>
   </div>
@@ -829,7 +853,7 @@ header.top .nav a:after{background:var(--perl)}
   <div class="wrap">
     <div class="sec-head reveal">
       <div><span class="kicker" data-en="Price list · in CHF">Preisliste · in CHF</span>
-      <h2 class="t" data-en="Our prices, <em>clear at a glance.</em>">Unsere Preise, <em>klar auf einen Blick.</em></h2></div>
+      <h2 class="t" data-en="Our prices, <em>clear at a glance</em>">Unsere Preise, <em>klar auf einen Blick</em></h2></div>
       <p class="lead" data-en="Colour always goes on as gel polish and lasts until your next visit.">Farbe tragen wir immer als Gellack auf, er hält bis zum nächsten Termin.</p>
     </div>
     <div class="pk reveal">
@@ -845,80 +869,80 @@ header.top .nav a:after{background:var(--perl)}
           <h3 data-en="Manicure">Maniküre</h3><p class="sub" data-en="Dry manicure with fine burrs – neat cuticles, no soaking at all.">Trockene Maniküre mit feinen Fräsern – gepflegte Nagelhaut, ganz ohne Einweichen.</p>
           <div class="akt-cols">
           <div class="grp"><h5 data-en="With colour">Mit Farbe</h5>
-          <div class="prow"><span>Atelier-Maniküre mit Gellack</span><small>55 Min.</small><b>92.–</b></div>
-          <div class="prow"><span>Atelier-Maniküre, Abnahme inbegriffen</span><small>65 Min.</small><b>104.–</b></div>
-          <div class="prow"><span>Grand-Maniküre mit Handpackung</span><small>80 Min.</small><b>128.–</b></div>
-          <div class="prow"><span>Aufbau-Maniküre mit Gel-Overlay</span><small>100 Min.</small><b>158.–</b></div></div>
+          <div class="prow"><span data-en="Atelier manicure with gel polish">Atelier-Maniküre mit Gellack</span><small>55 Min.</small><b>92.–</b></div>
+          <div class="prow"><span data-en="Atelier manicure, removal included">Atelier-Maniküre, Abnahme inbegriffen</span><small>65 Min.</small><b>104.–</b></div>
+          <div class="prow"><span data-en="Grand manicure with hand mask">Grand-Maniküre mit Handpackung</span><small>80 Min.</small><b>128.–</b></div>
+          <div class="prow"><span data-en="Builder manicure with gel overlay">Aufbau-Maniküre mit Gel-Overlay</span><small>100 Min.</small><b>158.–</b></div></div>
           <div class="grp"><h5 data-en="Care only">Pflege pur</h5>
-          <div class="prow"><span>Kurzmaniküre ohne Lack</span><small>25 Min.</small><b>48.–</b></div>
-          <div class="prow"><span>Pflegemaniküre mit Peeling</span><small>40 Min.</small><b>72.–</b></div>
-          <div class="prow"><span>Herrenmaniküre</span><small>35 Min.</small><b><em>ab</em>58.–</b></div>
-          <div class="prow"><span>Warmes Paraffin-Handbad</span><small>20 Min.</small><b>38.–</b></div></div>
+          <div class="prow"><span data-en="Express manicure without polish">Kurzmaniküre ohne Lack</span><small>25 Min.</small><b>48.–</b></div>
+          <div class="prow"><span data-en="Care manicure with scrub">Pflegemaniküre mit Peeling</span><small>40 Min.</small><b>72.–</b></div>
+          <div class="prow"><span data-en="Men’s manicure">Herrenmaniküre</span><small>35 Min.</small><b><em data-en="from">ab</em>58.–</b></div>
+          <div class="prow"><span data-en="Warm paraffin hand bath">Warmes Paraffin-Handbad</span><small>20 Min.</small><b>38.–</b></div></div>
           <div class="grp"><h5 data-en="First visit">Zum Kennenlernen</h5>
-          <div class="prow"><span>Beratung mit Probe-Nagel</span><small>50 Min.</small><b>68.–</b></div></div>
+          <div class="prow"><span data-en="Consultation with a trial nail">Beratung mit Probe-Nagel</span><small>50 Min.</small><b>68.–</b></div></div>
           </div>
         </div>
         <div class="akt" data-a="2">
           <h3 data-en="Gel &amp; extensions">Gel &amp; Verlängerung</h3><p class="sub" data-en="An overlay strengthens your own nail; for length we use tips or forms.">Overlay stärkt den eigenen Nagel; für Länge arbeiten wir mit Tips oder auf Schablone.</p>
           <div class="akt-cols">
           <div class="grp"><h5>Overlay</h5>
-          <div class="prow"><span>Gel-Overlay kurz</span><small>70 Min.</small><b>112.–</b></div>
-          <div class="prow"><span>Gel-Overlay lang</span><small>85 Min.</small><b>132.–</b></div>
-          <div class="prow"><span>Overlay-Refill</span><small>65 Min.</small><b>98.–</b></div></div>
+          <div class="prow"><span data-en="Gel overlay, short" data-z="kurz">Gel-Overlay kurz</span><small>70 Min.</small><b>112.–</b></div>
+          <div class="prow"><span data-en="Gel overlay, long" data-z="medium">Gel-Overlay lang</span><small>85 Min.</small><b>132.–</b></div>
+          <div class="prow"><span data-en="Overlay refill">Overlay-Refill</span><small>65 Min.</small><b>98.–</b></div></div>
           <div class="grp"><h5 data-en="Extensions">Verlängerung</h5>
-          <div class="prow"><span>Tip-Verlängerung, ganzes Set</span><small>110 Min.</small><b>176.–</b></div>
-          <div class="prow"><span>Modellage auf Schablone, ganzes Set</span><small>130 Min.</small><b>194.–</b></div></div>
+          <div class="prow"><span data-en="Tip extensions, full set" data-z="lang">Tip-Verlängerung, ganzes Set</span><small>110 Min.</small><b>176.–</b></div>
+          <div class="prow"><span data-en="Sculpted on forms, full set" data-z="xl">Modellage auf Schablone, ganzes Set</span><small>130 Min.</small><b>194.–</b></div></div>
           <div class="grp"><h5>Refill</h5>
-          <div class="prow"><span>Refill nach drei Wochen</span><small>95 Min.</small><b>116.–</b></div>
-          <div class="prow"><span>Refill nach vier Wochen</span><small>100 Min.</small><b>126.–</b></div></div>
+          <div class="prow"><span data-en="Refill after three weeks">Refill nach drei Wochen</span><small>95 Min.</small><b>116.–</b></div>
+          <div class="prow"><span data-en="Refill after four weeks">Refill nach vier Wochen</span><small>100 Min.</small><b>126.–</b></div></div>
           <div class="grp"><h5 data-en="Small jobs">Kleinigkeiten</h5>
-          <div class="prow"><span>Abnahme von Gel oder Lack</span><small>20 Min.</small><b>26.–</b></div>
-          <div class="prow"><span>Abnahme von Acryl</span><small>35 Min.</small><b>42.–</b></div>
-          <div class="prow"><span>Einzelnen Nagel ersetzen</span><small>12 Min.</small><b>12.–</b></div>
-          <div class="prow"><span>Formwechsel</span><small>20 Min.</small><b>18.–</b></div></div>
+          <div class="prow"><span data-en="Gel or polish removal">Abnahme von Gel oder Lack</span><small>20 Min.</small><b>26.–</b></div>
+          <div class="prow"><span data-en="Acrylic removal">Abnahme von Acryl</span><small>35 Min.</small><b>42.–</b></div>
+          <div class="prow"><span data-en="Replace a single nail">Einzelnen Nagel ersetzen</span><small>12 Min.</small><b>12.–</b></div>
+          <div class="prow"><span data-en="Change of shape">Formwechsel</span><small>20 Min.</small><b>18.–</b></div></div>
           </div>
         </div>
         <div class="akt" data-a="3">
           <h3>Nail Art</h3><p class="sub" data-en="Charged by the minute. Bring a picture and we will create it together.">Nach Minuten gerechnet. Bringen Sie ein Bild mit, wir setzen es zusammen um.</p>
           <div class="akt-cols">
           <div class="grp"><h5 data-en="Classics">Klassiker</h5>
-          <div class="prow"><span>French-Spitzen</span><small>12 Min.</small><b>16.–</b></div>
-          <div class="prow"><span>Chrom- oder Perlmutt-Finish</span><small>18 Min.</small><b>22.–</b></div>
-          <div class="prow"><span>Farbverlauf</span><small>28 Min.</small><b>28.–</b></div></div>
+          <div class="prow"><span data-en="French tips">French-Spitzen</span><small>12 Min.</small><b>16.–</b></div>
+          <div class="prow"><span data-en="Chrome or pearl finish">Chrom- oder Perlmutt-Finish</span><small>18 Min.</small><b>22.–</b></div>
+          <div class="prow"><span data-en="Colour gradient">Farbverlauf</span><small>28 Min.</small><b>28.–</b></div></div>
           <div class="grp"><h5 data-en="Freehand">Freihand</h5>
-          <div class="prow"><span>Kleines Motiv</span><small>8 Min.</small><b>8.–</b></div>
-          <div class="prow"><span>Motiv auf zwei Nägeln</span><small>20 Min.</small><b>18.–</b></div>
-          <div class="prow"><span>Ganze Hand</span><small>40 Min.</small><b>38.–</b></div>
-          <div class="prow"><span>Statement-Set</span><small>70 Min.</small><b>62.–</b></div></div>
+          <div class="prow"><span data-en="Small design">Kleines Motiv</span><small>8 Min.</small><b>8.–</b></div>
+          <div class="prow"><span data-en="Design on two nails">Motiv auf zwei Nägeln</span><small>20 Min.</small><b>18.–</b></div>
+          <div class="prow"><span data-en="Whole hand">Ganze Hand</span><small>40 Min.</small><b>38.–</b></div>
+          <div class="prow"><span data-en="Statement set">Statement-Set</span><small>70 Min.</small><b>62.–</b></div></div>
           </div>
         </div>
         <div class="akt" data-a="4">
           <h3 data-en="Pedicure">Pediküre</h3><p class="sub" data-en="Foot care in the armchair with a heat pad – short, classic or long.">Fusspflege im Sessel mit Wärmekissen – kurz, klassisch oder ausgiebig.</p>
           <div class="akt-cols">
           <div class="grp"><h5 data-en="With colour">Mit Farbe</h5>
-          <div class="prow"><span>Kurzpediküre mit Gellack</span><small>50 Min.</small><b>82.–</b></div>
-          <div class="prow"><span>Kurzpediküre, Abnahme inbegriffen</span><small>55 Min.</small><b>94.–</b></div>
-          <div class="prow"><span>Klassische Pediküre mit Gellack</span><small>70 Min.</small><b>118.–</b></div>
-          <div class="prow"><span>Klassische Pediküre, Abnahme inbegriffen</span><small>75 Min.</small><b>129.–</b></div>
-          <div class="prow"><span>Spa-Pediküre mit Gellack</span><small>85 Min.</small><b>146.–</b></div></div>
+          <div class="prow"><span data-en="Express pedicure with gel polish">Kurzpediküre mit Gellack</span><small>50 Min.</small><b>82.–</b></div>
+          <div class="prow"><span data-en="Express pedicure, removal included">Kurzpediküre, Abnahme inbegriffen</span><small>55 Min.</small><b>94.–</b></div>
+          <div class="prow"><span data-en="Classic pedicure with gel polish">Klassische Pediküre mit Gellack</span><small>70 Min.</small><b>118.–</b></div>
+          <div class="prow"><span data-en="Classic pedicure, removal included">Klassische Pediküre, Abnahme inbegriffen</span><small>75 Min.</small><b>129.–</b></div>
+          <div class="prow"><span data-en="Spa pedicure with gel polish">Spa-Pediküre mit Gellack</span><small>85 Min.</small><b>146.–</b></div></div>
           <div class="grp"><h5 data-en="Without colour">Ohne Farbe</h5>
-          <div class="prow"><span>Klassische Pediküre ohne Lack</span><small>55 Min.</small><b>96.–</b></div>
-          <div class="prow"><span>Spa-Pediküre ohne Lack</span><small>70 Min.</small><b>128.–</b></div>
-          <div class="prow"><span>Hornhaut-Extra</span><small>12 Min.</small><b>14.–</b></div></div>
+          <div class="prow"><span data-en="Classic pedicure without polish">Klassische Pediküre ohne Lack</span><small>55 Min.</small><b>96.–</b></div>
+          <div class="prow"><span data-en="Spa pedicure without polish">Spa-Pediküre ohne Lack</span><small>70 Min.</small><b>128.–</b></div>
+          <div class="prow"><span data-en="Callus extra">Hornhaut-Extra</span><small>12 Min.</small><b>14.–</b></div></div>
           </div>
         </div>
         <div class="akt" data-a="5">
-          <h3 data-en="Lashes &amp; brows">Wimpern &amp; Brauen</h3><p class="sub" data-en="The finishing touch for your eyes.">Der Feinschliff für den Blick.</p>
+          <h3 data-en="Lashes &amp; brows">Wimpern &amp; Brauen</h3><p class="sub" data-en="The finishing touch for your eyes">Der Feinschliff für den Blick</p>
           <div class="akt-cols">
           <div class="grp"><h5 data-en="Lashes">Wimpern</h5>
-          <div class="prow"><span>Wimpernlifting mit Färben</span><small>55 Min.</small><b>84.–</b></div>
-          <div class="prow"><span>Klassisches Wimpern-Set</span><small>100 Min.</small><b>148.–</b></div>
-          <div class="prow"><span>Leichtes Volumen-Set</span><small>110 Min.</small><b>158.–</b></div>
-          <div class="prow"><span>Wimpern-Refill nach zwei Wochen</span><small>55 Min.</small><b>78.–</b></div></div>
+          <div class="prow"><span data-en="Lash lift with tint">Wimpernlifting mit Färben</span><small>55 Min.</small><b>84.–</b></div>
+          <div class="prow"><span data-en="Classic lash set">Klassisches Wimpern-Set</span><small>100 Min.</small><b>148.–</b></div>
+          <div class="prow"><span data-en="Light volume set">Leichtes Volumen-Set</span><small>110 Min.</small><b>158.–</b></div>
+          <div class="prow"><span data-en="Lash refill after two weeks">Wimpern-Refill nach zwei Wochen</span><small>55 Min.</small><b>78.–</b></div></div>
           <div class="grp"><h5 data-en="Brows">Brauen</h5>
-          <div class="prow"><span>Brauen zupfen und färben</span><small>25 Min.</small><b>40.–</b></div>
-          <div class="prow"><span>Brauenlifting mit Färben</span><small>40 Min.</small><b>78.–</b></div>
-          <div class="prow"><span>Brauenlifting mit Styling</span><small>55 Min.</small><b>98.–</b></div></div>
+          <div class="prow"><span data-en="Brow shaping and tint">Brauen zupfen und färben</span><small>25 Min.</small><b>40.–</b></div>
+          <div class="prow"><span data-en="Brow lift with tint">Brauenlifting mit Färben</span><small>40 Min.</small><b>78.–</b></div>
+          <div class="prow"><span data-en="Brow lift with styling">Brauenlifting mit Styling</span><small>55 Min.</small><b>98.–</b></div></div>
           </div>
         </div>
       </div>
@@ -931,16 +955,16 @@ header.top .nav a:after{background:var(--perl)}
   <div class="wrap">
     <div class="sec-head reveal">
       <div><span class="kicker">#vernisatelier · @vernis.studio</span>
-      <h2 class="t" data-en="Fresh from <em>the atelier.</em>">Frisch aus <em>dem Atelier.</em></h2></div>
+      <h2 class="t" data-en="Fresh from <em>the atelier</em>">Frisch aus <em>dem Atelier</em></h2></div>
     </div>
     <div class="strip-wrap reveal">
       <button class="arr l" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="strip" id="strip">
-        <figure><img loading="lazy" src="img/v_french.webp" alt="French auf Mandelform, dunkle Haut, Seidentuch"><figcaption>French · Mandel</figcaption></figure>
-        <figure><img loading="lazy" src="img/v_lacke_marmor.webp" alt="Fünf Lacke mit Goldkappen auf Marmor"><figcaption>Unsere Lacke</figcaption></figure>
-        <figure><img loading="lazy" src="img/v_flakon.webp" alt="Kirschroter Lack, eckige Form, Flakon mit Goldkappe"><figcaption>Kirschrot · eckig</figcaption></figure>
-        <figure><img loading="lazy" src="img/v_flasche_samt.webp" alt="Bordeaux-Flakon auf Samt mit Rosenblättern"><figcaption>Bordeaux</figcaption></figure>
-        <figure><img loading="lazy" src="img/v_tropfen.webp" alt="Tropfen Kirschlack mit Goldschimmer"><figcaption>Gold-Schimmer</figcaption></figure>
+        <figure><img loading="lazy" src="img/v_french.webp" alt="French auf Mandelform, dunkle Haut, Seidentuch" data-alt-en="French manicure on almond shape, dark skin, silk scarf"><figcaption data-en="French · almond">French · Mandel</figcaption></figure>
+        <figure><img loading="lazy" src="img/v_lacke_marmor.webp" alt="Fünf Lacke mit Goldkappen auf Marmor" data-alt-en="Five polishes with gold caps on marble"><figcaption data-en="Our polishes">Unsere Lacke</figcaption></figure>
+        <figure><img loading="lazy" src="img/v_flakon.webp" alt="Kirschroter Lack, eckige Form, Flakon mit Goldkappe" data-alt-en="Cherry red polish, square shape, bottle with gold cap"><figcaption data-en="Cherry · square">Kirschrot · eckig</figcaption></figure>
+        <figure><img loading="lazy" src="img/v_flasche_samt.webp" alt="Bordeaux-Flakon auf Samt mit Rosenblättern" data-alt-en="Bordeaux bottle on velvet with rose petals"><figcaption>Bordeaux</figcaption></figure>
+        <figure><img loading="lazy" src="img/v_tropfen.webp" alt="Tropfen Kirschlack mit Goldschimmer" data-alt-en="Drop of cherry polish with gold shimmer"><figcaption data-en="Gold shimmer">Gold-Schimmer</figcaption></figure>
       </div>
       <button class="arr r" aria-label="Weiter"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
       <div class="dots" id="dots"></div>
@@ -953,19 +977,19 @@ header.top .nav a:after{background:var(--perl)}
   <div class="wrap">
     <div class="sec-head reveal">
       <div><span class="kicker" data-en="Feedback">Rückmeldungen</span>
-      <h2 class="t" data-en="What our clients <em>tell us.</em>">Was Kundinnen <em>uns sagen.</em></h2></div>
-      <div class="score"><div><b>5,0</b><span data-en="average">im Schnitt</span></div><div><b>600+</b><span data-en="reviews">Bewertungen</span></div></div>
+      <h2 class="t" data-en="What our clients <em>tell us</em>">Was Kundinnen <em>uns sagen</em></h2></div>
+      <div class="score"><div><b data-en="5.0">5,0</b><span data-en="average">im Schnitt</span></div><div><b>600+</b><span data-en="reviews">Bewertungen</span></div></div>
     </div>
     <div class="krit reveal">
       <figure class="kq big"><span class="st">★★★★★</span>
-        <blockquote>«Vor meiner Hochzeit war ich hier – die Farbe war genau richtig, ruhig und präzise aufgetragen.»</blockquote>
-        <cite><b>Lena M.</b> · Stammkundin</cite></figure>
+        <blockquote data-en="«I came here before my wedding – the colour was exactly right, applied calmly and precisely.»">«Vor meiner Hochzeit war ich hier – die Farbe war genau richtig, ruhig und präzise aufgetragen.»</blockquote>
+        <cite><b>Lena M.</b> · <span data-en="regular client">Stammkundin</span></cite></figure>
       <figure class="kq"><span class="st">★★★★★</span>
-        <blockquote>«Die Farbprobe auf der Website hat mir die Wahl leicht gemacht – im Atelier sah es genau so aus.»</blockquote>
-        <cite><b>Nina K.</b> · Stammkundin</cite></figure>
+        <blockquote data-en="«The colour test on the website made choosing easy – at the atelier it looked exactly the same.»">«Die Farbprobe auf der Website hat mir die Wahl leicht gemacht – im Atelier sah es genau so aus.»</blockquote>
+        <cite><b>Nina K.</b> · <span data-en="regular client">Stammkundin</span></cite></figure>
       <figure class="kq"><span class="st">★★★★★</span>
         <blockquote>«Perfect shape, flawless cuticles and they lasted four weeks.»</blockquote>
-        <cite><b>Sarah B.</b> · Stammkundin</cite></figure>
+        <cite><b>Sarah B.</b> · <span data-en="regular client">Stammkundin</span></cite></figure>
     </div>
   </div>
 </section>
@@ -975,23 +999,23 @@ header.top .nav a:after{background:var(--perl)}
   <div class="wrap">
     <div class="sec-head reveal">
       <div><span class="kicker">VERNIS Academy</span>
-      <h2 class="t" data-en="From the first file <em>to your own studio.</em>">Von der ersten Feile <em>bis ins eigene Studio.</em></h2></div>
+      <h2 class="t" data-en="From the first file <em>to your own studio</em>">Von der ersten Feile <em>bis ins eigene Studio</em></h2></div>
       <p class="lead" data-en="Our founder learned her craft in Paris and Milan and now passes it on in small groups – in German and Italian.">Unsere Gründerin hat das Handwerk in Paris und Mailand gelernt und gibt es heute in kleinen Gruppen weiter – auf Deutsch und Italienisch.</p>
     </div>
     <div class="ac-grid reveal">
       <div>
-        <div class="ac-photo"><img loading="lazy" src="img/v_studio_1.webp" alt="Arbeitsplatz in der Academy: Marmortisch, Goldleuchte"><span class="script">Handwerk</span></div>
+        <div class="ac-photo"><img loading="lazy" src="img/v_studio_1.webp" alt="Arbeitsplatz in der Academy: Marmortisch, Goldleuchte" data-alt-en="Workstation at the academy: marble table, golden lamp"><span class="script" data-en="Craft">Handwerk</span></div>
       </div>
       <div>
         <div class="passes">
-          <div class="pass"><span class="lv" data-en="Basics · 3 days">Grundkurs · 3 Tage</span><h4 data-en="Manicure from scratch">Maniküre von Grund auf</h4><p data-en="Cuticles, filing, polish: everything a clean manicure needs.">Nagelhaut, Feilen, Lack: alles, was eine saubere Maniküre braucht.</p><div class="pm"><small>3 Tage</small><b>CHF 1290</b></div></div>
-          <div class="pass"><span class="lv" data-en="Next step · 2 days">Aufbau · 2 Tage</span><h4 data-en="Gel sculpting &amp; overlay">Gel-Modellage &amp; Overlay</h4><p data-en="For those who can already file and now want length.">Für alle, die schon feilen können und jetzt Länge lernen wollen.</p><div class="pm"><small>2 Tage</small><b>CHF 1150</b></div></div>
-          <div class="pass"><span class="lv" data-en="Compact · 4 hours">Kompakt · 4 Stunden</span><h4 data-en="Tips in one afternoon">Tips an einem Nachmittag</h4><p data-en="A quick switch to tip extensions.">Der schnelle Umstieg auf Tip-Verlängerung.</p><div class="pm"><small>4 Std.</small><b>CHF 390</b></div></div>
-          <div class="pass"><span class="lv" data-en="Feet · 1 day">Füsse · 1 Tag</span><h4 data-en="Spa pedicure">Spa-Pediküre</h4><p data-en="Routine, hygiene and massage for foot care.">Ablauf, Hygiene und Massage für die Fusspflege.</p><div class="pm"><small>1 Tag</small><b>CHF 640</b></div></div>
-          <div class="pass"><span class="lv" data-en="Complete · 5 days">Komplett · 5 Tage</span><h4 data-en="Nail designer, complete">Nageldesignerin komplett</h4><p data-en="Five days with a final exam and certificate.">Fünf Tage mit Abschlussprüfung und Zertifikat.</p><div class="pm"><small>5 Tage</small><b>CHF 2950</b></div></div>
-          <div class="pass boss"><span class="lv">Masterclass · 1 Tag</span><h4 data-en="From your chair to your own studio">Vom Platz zum eigenen Studio</h4><p data-en="Prices, bookings, clients: planning your own studio.">Preise, Termine, Kundinnen: das eigene Studio planen.</p><div class="pm"><small>1 Tag</small><b>CHF 820</b></div></div>
+          <div class="pass"><span class="lv" data-en="Basics · 3 days">Grundkurs · 3 Tage</span><h4 data-en="Manicure from scratch">Maniküre von Grund auf</h4><p data-en="Cuticles, filing, polish: everything a clean manicure needs">Nagelhaut, Feilen, Lack: alles, was eine saubere Maniküre braucht</p><div class="pm"><small data-en="3 days">3 Tage</small><b>CHF 1290</b></div></div>
+          <div class="pass"><span class="lv" data-en="Next step · 2 days">Aufbau · 2 Tage</span><h4 data-en="Gel sculpting &amp; overlay">Gel-Modellage &amp; Overlay</h4><p data-en="For those who can already file and now want length">Für alle, die schon feilen können und jetzt Länge lernen wollen</p><div class="pm"><small data-en="2 days">2 Tage</small><b>CHF 1150</b></div></div>
+          <div class="pass"><span class="lv" data-en="Compact · 4 hours">Kompakt · 4 Stunden</span><h4 data-en="Tips in one afternoon">Tips an einem Nachmittag</h4><p data-en="A quick switch to tip extensions">Der schnelle Umstieg auf Tip-Verlängerung</p><div class="pm"><small data-en="4 hrs">4 Std.</small><b>CHF 390</b></div></div>
+          <div class="pass"><span class="lv" data-en="Feet · 1 day">Füsse · 1 Tag</span><h4 data-en="Spa pedicure">Spa-Pediküre</h4><p data-en="Routine, hygiene and massage for foot care">Ablauf, Hygiene und Massage für die Fusspflege</p><div class="pm"><small data-en="1 day">1 Tag</small><b>CHF 640</b></div></div>
+          <div class="pass"><span class="lv" data-en="Complete · 5 days">Komplett · 5 Tage</span><h4 data-en="Nail designer, complete">Nageldesignerin komplett</h4><p data-en="Five days with a final exam and certificate">Fünf Tage mit Abschlussprüfung und Zertifikat</p><div class="pm"><small data-en="5 days">5 Tage</small><b>CHF 2950</b></div></div>
+          <div class="pass boss"><span class="lv" data-en="Masterclass · 1 day">Masterclass · 1 Tag</span><h4 data-en="From your chair to your own studio">Vom Platz zum eigenen Studio</h4><p data-en="Prices, bookings, clients: planning your own studio">Preise, Termine, Kundinnen: das eigene Studio planen</p><div class="pm"><small data-en="1 day">1 Tag</small><b>CHF 820</b></div></div>
         </div>
-        <div class="ac-cta"><a class="btn btn-ink" href="#" target="_blank" rel="noopener" data-en="All courses">Alle Kurse</a><a class="btn btn-ghost" href="tel:+41520000000" data-en="Ask the academy">Academy anfragen</a></div>
+        <div class="ac-cta"><a class="btn btn-ink" href="tel:+41520000000" data-en="Ask the academy">Academy anfragen</a></div>
       </div>
     </div>
   </div>
@@ -1004,19 +1028,19 @@ header.top .nav a:after{background:var(--perl)}
     <div class="fin-grid reveal">
       <div>
         <span class="kicker" data-en="Visit us">Besuch</span>
-        <p class="fin-big" style="margin-top:12px" data-en="See you soon <em>at the atelier.</em>">Bis bald <em>im Atelier.</em></p>
+        <p class="fin-big" style="margin-top:12px" data-en="See you soon <em>at the atelier</em>">Bis bald <em>im Atelier</em></p>
         <div class="fin-adr">
-          <a href="#" target="_blank" rel="noopener"><small>Altstadt</small><b>Marktgasse 7</b><span>8400 Winterthur · Di–Fr 9–18, Do bis 20, Sa 8–15</span></a>
-          <a href="#" target="_blank" rel="noopener"><small>Neuwiesen</small><b>Neuwiesenstrasse 30</b><span>8400 Winterthur · Di–Fr 9–18, Do bis 20, Sa 8–15</span></a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Winterthur+Altstadt" target="_blank" rel="noopener"><small>Altstadt</small><b>Marktgasse 7</b><span data-en="8400 Winterthur · Tue–Fri 9–18, Thu until 20, &lt;span style=&quot;white-space:nowrap&quot;&gt;Sat 8–15&lt;/span&gt;">8400 Winterthur · Di–Fr 9–18, Do bis 20, <span style="white-space:nowrap">Sa 8–15</span></span></a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Winterthur+Neuwiesen" target="_blank" rel="noopener"><small>Neuwiesen</small><b>Neuwiesenstrasse 30</b><span data-en="8400 Winterthur · Tue–Fri 9–18, Thu until 20, &lt;span style=&quot;white-space:nowrap&quot;&gt;Sat 8–15&lt;/span&gt;">8400 Winterthur · Di–Fr 9–18, Do bis 20, <span style="white-space:nowrap">Sa 8–15</span></span></a>
         </div>
-        <div class="hero-cta" style="margin-top:18px"><a class="btn btn-ink" href="tel:+41520000000">052 000 00 00</a><a class="btn btn-ghost" href="#" target="_blank" rel="noopener">Instagram</a><a class="btn btn-ghost" href="#" target="_blank" rel="noopener">TikTok</a></div>
+        <div class="hero-cta fin-cta" style="margin-top:18px"><a class="btn btn-ink" href="tel:+41520000000">052 000 00 00</a><a class="btn btn-ghost" href="#salons" data-en="Book now">Termin buchen</a></div>
       </div>
-      <div class="fin-photo"><img loading="lazy" src="img/v_schaufenster.webp" alt="Schaufenster VERNIS am Abend"></div>
+      <div class="fin-photo"><img loading="lazy" src="img/v_schaufenster.webp" alt="Schaufenster VERNIS am Abend" data-alt-en="VERNIS shop window in the evening"></div>
     </div>
   </div>
   <footer class="foot">
     <div class="wrap">
-      <span>© VERNIS Nail Studio · Winterthur · Namen und Angaben fiktiv</span>
+      <span data-en="© VERNIS Nail Studio · Winterthur · names and details are fictitious">© VERNIS Nail Studio · Winterthur · Namen und Angaben fiktiv</span>
       <span class="jr-fuss" data-en="Website by &lt;a href=&quot;https://webstudio-mirku.ch/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Julia &amp;amp; Robin Mirku&lt;/a&gt; · &lt;a href=&quot;https://webstudio-mirku.ch/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Visit our website&lt;/a&gt; · fictitious details · images: illustrative">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a> · fiktive Angaben · Bilder: Symbolbilder</span>
     </div>
   <a id="jr-back" href="https://webstudio-mirku.ch/#muster" lang="de"><span aria-hidden="true">←</span><b style="font-weight:600" data-jrb>Zurück zu Julia &amp; Robin Mirku</b></a></footer>
@@ -1053,38 +1077,47 @@ setTimeout(()=>$$('.reveal').forEach(el=>{const r=el.getBoundingClientRect();if(
 
 /* ---------- Salons ---------- */
 const DAYS=['So','Mo','Di','Mi','Do','Fr','Sa'],DAYS_EN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+/* 25., 26.12., 1. und 2.1.: Zeiten auf Anfrage; 24. und 31.12. gewohnte Zeiten */
+/* 22.12: Uhr und Datum immer in Zuerich, bei jedem Aufruf neu */
+function ZH(){var p={};new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Zurich',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(x){p[x.type]=+x.value});return new Date(p.year,p.month-1,p.day,p.hour%24,p.minute)}
+var JRZ=ZH();
+function JRA(k){var x=new Date(JRZ.getFullYear(),JRZ.getMonth(),JRZ.getDate()+k);return ['12.25','12.26','1.1','1.2'].indexOf((x.getMonth()+1)+'.'+x.getDate())>=0}
+function JRD(d){return JRA((d-JRZ.getDay()+7)%7)}
+var JRF=JRZ.getMonth()===11&&JRZ.getDate()>17||JRZ.getMonth()===0&&JRZ.getDate()<3;
 const WK={0:null,1:null,2:[9,18],3:[9,18],4:[9,20],5:[9,18],6:[8,15]};
 const SAL={
  altstadt:{name:'VERNIS Altstadt',addr:'Marktgasse 7, 8400 Winterthur',short:'Marktgasse 7',
-   chips:{de:['Mitten in der Altstadt','Bus Stadthaus','Nails · Lashes · Brows','Wimpern & Brauen','DE · IT · EN'],en:['In the Old Town','Bus Stadthaus','Nails · Lashes · Brows','Lashes & brows','DE · IT · EN']},
-   book:'#',
-   map:'#',hours:WK},
+   chips:{de:['Bus Stadthaus','Nails · Lashes · Brows','Wimpern & Brauen','DE · IT · EN'],en:['Bus Stadthaus','Nails · Lashes · Brows','Lashes & brows','DE · IT · EN']},
+   book:'tel:+41520000000',
+   map:'https://www.google.com/maps/search/?api=1&query=Winterthur+Altstadt',hours:WK},
  bruch:{name:'VERNIS Neuwiesen',addr:'Neuwiesenstrasse 30, 8400 Winterthur',short:'Neuwiesenstr. 30',
    chips:{de:['Velo-Ständer vor dem Haus','Bus Neuwiesen','Nails · Pedicure · Lashes','Kurse im Obergeschoss','DE · EN · FR'],en:['Bike rack outside','Bus Neuwiesen','Nails · Pedicure · Lashes','Courses upstairs','DE · EN · FR']},
-   book:'#',
-   map:'#',hours:WK},
+   book:'tel:+41520000000',
+   map:'https://www.google.com/maps/search/?api=1&query=Winterthur+Neuwiesen',hours:WK},
  zuhause:{name:'VERNIS Hausbesuch',name_en:'VERNIS House call',addr:'In Winterthur und Umgebung – nach Absprache',addr_en:'Winterthur and surroundings – by arrangement',short:'Hausbesuch',
    chips:{de:['Unser Team kommt zu Ihnen','Brautstyling','Foto-Shootings','Termin per Telefon'],en:['Our team comes to you','Bridal styling','Photo shoots','Book by phone']},
    book:'tel:+41520000000',map:null,hours:WK}
 };
-let lang='de',cur='altstadt',selDay=new Date().getDay();
+let lang='de',cur='altstadt',selDay=JRZ.getDay();
 const tt=(de,en)=>lang==='en'?en:de;
-function stat(s){const n=new Date(),h=SAL[s].hours[n.getDay()],t=n.getHours()+n.getMinutes()/60;
+function stat(s){JRZ=ZH();const n=JRZ,h=SAL[s].hours[n.getDay()],t=n.getHours()+n.getMinutes()/60;
+  if(h&&JRA(0))return {open:false,txt:tt('Heute Zeiten auf Anfrage','Today: hours on request')};
   if(h&&t>=h[0]&&t<h[1])return {open:true,txt:tt('Heute geöffnet bis '+h[1]+':00','Open today until '+(h[1]-12)+' pm')};
-  for(let i=0;i<8;i++){const d=(n.getDay()+i)%7,hh=SAL[s].hours[d];if(hh&&(i>0||t<hh[0]))return {open:false,txt:tt('Öffnet '+(i===0?'heute':i===1?'morgen':DAYS[d])+' um '+hh[0]+':00','Opens '+(i===0?'today':i===1?'tomorrow':DAYS_EN[d])+' at '+hh[0]+' am')}}}
-function renderDays(){const box=$('#days');box.innerHTML='';[1,2,3,4,5,6,0].forEach(d=>{const b=document.createElement('button');const h=SAL[cur].hours[d];
-  b.innerHTML=(lang==='en'?DAYS_EN:DAYS)[d]+'<small>'+(h?h[0]+'–'+h[1]:'–')+'</small>';b.className=(d===selDay?'on ':'')+(h?'':'zu');b.setAttribute('role','tab');b.setAttribute('aria-selected',d===selDay);
+  for(let i=0;i<8;i++){const d=(n.getDay()+i)%7,hh=SAL[s].hours[d];if(hh&&i>0&&JRA(i))return {open:false,txt:tt((i===1?'Morgen':DAYS[d])+' Zeiten auf Anfrage',(i===1?'Tomorrow':DAYS_EN[d])+': hours on request')};if(hh&&(i>0||t<hh[0]))return {open:false,txt:tt('Öffnet '+(i===0?'heute':i===1?'morgen':DAYS[d])+' um '+hh[0]+':00','Opens '+(i===0?'today':i===1?'tomorrow':DAYS_EN[d])+' at '+hh[0]+' am')}}}
+function renderDays(){JRZ=ZH();const box=$('#days');box.innerHTML='';[1,2,3,4,5,6,0].forEach(d=>{const b=document.createElement('button');const h=SAL[cur].hours[d];
+  b.innerHTML=(lang==='en'?DAYS_EN:DAYS)[d]+'<small>'+(h?JRD(d)?tt('Anfrage','request'):h[0]+'–'+h[1]:'–')+'</small>';b.className=(d===selDay?'on ':'')+(h?'':'zu');b.setAttribute('role','tab');b.setAttribute('aria-selected',d===selDay);
   b.onclick=()=>{selDay=d;renderDays()};box.appendChild(b)});
-  const h=SAL[cur].hours[selDay],today=selDay===new Date().getDay();
-  $('#dayInfo').innerHTML=(h?h[0]+':00 – '+h[1]+':00':tt('Geschlossen','Closed'))+'<small>'+(today?stat(cur).txt:(lang==='en'?DAYS_EN:['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'])[selDay])+(cur==='zuhause'?tt(' · Hausbesuch nach Absprache',' · house calls by arrangement'):'')+'</small>'}
+  const h=SAL[cur].hours[selDay],today=selDay===JRZ.getDay();
+  $('#dayInfo').innerHTML=(h&&JRD(selDay)?tt('Zeiten auf Anfrage','Hours on request'):h?h[0]+':00 – '+h[1]+':00':tt('Geschlossen','Closed'))+'<small>'+(today?stat(cur).txt:(lang==='en'?DAYS_EN:['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'])[selDay])+(cur==='zuhause'?tt(' · Hausbesuch nach Absprache',' · house calls by arrangement'):'')+'</small>'}
 function renderSalon(){const s=SAL[cur];
   $$('.stagecard').forEach(c=>{const on=c.dataset.s===cur;c.classList.toggle('on',on);c.setAttribute('aria-selected',on);c.querySelector('.sel').textContent=on?tt('Gewählt','Selected'):tt('Wählen','Choose')});
   $('#siName').textContent=lang==='en'&&s.name_en?s.name_en:s.name;$('#siAddr').textContent=lang==='en'&&s.addr_en?s.addr_en:s.addr;
   $('#siChips').innerHTML=s.chips[lang].map(c=>'<span class="chip">'+c+'</span>').join('');
-  $('#siActs').innerHTML=(cur==='zuhause'?'<a class="btn btn-ink" href="tel:+41520000000">'+tt('Hausbesuch anfragen','Request a house call')+'</a>':'<a class="btn btn-ink" href="'+s.book+'" target="_blank" rel="noopener">'+tt('Termin in ','Book at ')+s.short.replace('Marktgasse 7','Altstadt').replace('Neuwiesenstr. 30','Neuwiesen')+'</a>')+
+  $('#siActs').innerHTML=(cur==='zuhause'?'<a class="btn btn-ink" href="tel:+41520000000">'+tt('Hausbesuch anfragen','Request a house call')+'</a>':'<a class="btn btn-ink" href="'+s.book+'">'+tt('Termin in ','Book at ')+s.short.replace('Marktgasse 7','Altstadt').replace('Neuwiesenstr. 30','Neuwiesen')+'</a>')+
     '<a class="btn btn-ghost" href="tel:+41520000000">052 000 00 00</a>'+(s.map?'<a class="btn btn-ghost" href="'+s.map+'" target="_blank" rel="noopener">'+tt('Route','Directions')+'</a>':'');
   renderDays();renderTicket()}
 $$('.stagecard').forEach(c=>c.addEventListener('click',()=>{if(cur===c.dataset.s)return;cur=c.dataset.s;const si=$('#salonInfo');si.classList.remove('wiping');void si.offsetWidth;si.classList.add('wiping');$$('.stagecard').forEach(x=>x.classList.toggle('on',x===c));setTimeout(renderSalon,380);setTimeout(()=>si.classList.remove('wiping'),850)}));
+if(JRF)$$('a small+b+span').forEach(e=>{if(e.textContent.includes('Sa 8–15')){e.innerHTML+='<br>25./26.12., 1./2.1. auf Anfrage';e.dataset.en+='<br>25/26 Dec, 1/2 Jan on request'}});
 /* Ticket im Hero */
 function renderTicket(){const t=$('#ticket');if(!t)return;const s=SAL[cur==='zuhause'?'altstadt':cur];const k=cur==='zuhause'?'altstadt':cur;
   $$('#ticket .tsal button').forEach(b=>b.classList.toggle('on',b.dataset.s===k));
@@ -1112,13 +1145,19 @@ const lb=$('#lb');fig.forEach(f=>f.addEventListener('click',()=>{$('#lbImg').src
 $('#lbClose').onclick=()=>lb.classList.remove('open');lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('open')});addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
 
 /* ---------- Sprache ---------- */
-const DE=new Map();$$('[data-en]').forEach(el=>DE.set(el,el.innerHTML));
-function setLang(l){lang=l;H.lang=l;$$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
-  const y=scrollY;$$('[data-en]').forEach(el=>{el.innerHTML=l==='en'?el.dataset.en:DE.get(el)});renderSalon();window.__konfLang&&window.__konfLang(l);scrollTo(0,y)}
+const DE=new Map(),ALT=new Map();$$('[data-alt-en]').forEach(el=>ALT.set(el,el.alt));$$('[data-en]').forEach(el=>DE.set(el,el.innerHTML));
+/* 22.12: Namen fuer Vorleser auch auf EN */
+const AR={'Hauptmenü':'Main menu','Menü':'Menu','Schliessen':'Close','Sprache':'Language','Salon wählen':'Choose a salon','Wochentag wählen':'Choose a day','Länge':'Length','Form':'Shape','Farbe':'Colour','Kategorie':'Category','Zurück':'Previous','Weiter':'Next','Grossansicht':'Enlarged photo','Flieder':'Lilac','Kirschrot':'Cherry','Schwarz':'Black'},ARD=new Map();$$('[aria-label]').forEach(el=>{const v=el.getAttribute('aria-label');if(AR[v])ARD.set(el,v)});
+function setLang(l){lang=l;H.lang=l;ARD.forEach((v,el)=>el.setAttribute('aria-label',l==='en'?AR[v]:v));$$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+  const y=scrollY;$$('[data-en]').forEach(el=>{el.innerHTML=l==='en'?el.dataset.en:DE.get(el)});ALT.forEach((a,el)=>{el.alt=l==='en'?el.dataset.altEn:a});$$('.prow>small').forEach(el=>{el.textContent=parseInt(el.textContent)+(l==='en'?' min':' Min.')});renderSalon();window.__konfLang&&window.__konfLang(l);scrollTo(0,y)}
 $$('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
-{const h1=$('#hero h1');if(h1)h1.dataset.en='Colour, <em>set by hand.</em>';DE.set(h1,h1.innerHTML)}
+{const h1=$('#hero h1');if(h1)h1.dataset.en='Colour, <em>set by hand</em>';DE.set(h1,h1.innerHTML)}
 if(/[?&]lang=en/.test(location.search))setLang('en');
 renderSalon();
+/* 22.12: Seite bleibt offen: Status und Tag laufen mit */
+{let zt=JRZ.getDay(),zk=JRZ.getDate()+stat(cur).txt;
+const tick=()=>{JRZ=ZH();const d=JRZ.getDay();if(d!==zt){if(selDay===zt)selDay=d;zt=d}const k=JRZ.getDate()+stat(cur).txt;if(k!==zk){zk=k;renderDays()}};
+setInterval(tick,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()})}
 
 
 /* ===== 24.11 Bewegungen ===== */
@@ -1213,10 +1252,25 @@ if(H.classList.contains('sv')){(()=>{const stg=$('#aktStage');if(!stg)return;con
 (()=>{const ap=$('#anprobe');if(!ap)return;
 const COLS=[["rosa", "Ros\u00e9", "Ros\u00e9", "#DA9898"], ["mauve", "Mauve", "Mauve", "#9E6062"], ["flieder", "Flieder", "Lilac", "#B1899F"], ["nude", "Nude", "Nude", "#CA867C"], ["rot", "Kirschrot", "Cherry", "#910B1E"], ["bordeaux", "Bordeaux", "Bordeaux", "#531A20"], ["aqua", "Aqua", "Aqua", "#87ADAA"], ["schwarz", "Schwarz", "Black", "#221916"]],LENS=[["kurz", "Kurz", "Short"], ["medium", "Medium", "Medium"], ["lang", "Lang", "Long"], ["xl", "Extra lang", "Extra long"]],PR={"len": {"kurz": [90, 60], "medium": [140, 75], "lang": [170, 90], "xl": [200, 120]}, "fx": {"none": [0, 0], "chrome": [20, 15], "cat": [15, 15], "glitzer": [15, 15]}};
 let st={l:'medium',f:'mandel',c:'nude'};
-const src=()=>`img/anprobe/${st.l}-${st.f}-${st.c}-none.webp`;
-let A=$('#apA'),B=$('#apB'),cur=A.getAttribute('src'),tok=0;
-function show(){const s=src();if(s===cur)return;cur=s;const my=++tok;const im=new Image();im.src=s;(im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>{if(my!==tok)return;
-  B.style.transition='none';B.style.opacity=0;B.src=s;void B.offsetWidth;B.style.transition='';B.style.opacity=1;setTimeout(()=>{if(my!==tok)return;A.src=s;B.style.transition='none';B.style.opacity=0},380)})}
+/* Kurz Eckig in Rosé, Kirschrot, Bordeaux: Lack statt Chrom */
+const datei=(l,f,c)=>`img/anprobe/${l}-${f}-${c}-none${l==='kurz'&&f==='eckig'&&/^(rosa|rot|bordeaux)$/.test(c)?'_v2':''}.webp`,src=()=>datei(st.l,st.f,st.c);
+/* Foto: das bisherige bleibt stehen, bis das neue wirklich geladen ist; bei Netzfehler neuer Versuch */
+const glas=$('.ap-glass'),mini=$('#apMini');let da=$('#apA').getAttribute('src'),laeuft='',warte=0;
+const cap=l=>{const en=typeof lang!=='undefined'&&lang==='en';$('#apCap').textContent=l?(en?'Photo is loading':'Foto wird geladen'):(en?'Example photo · your set':'Beispielfoto · Ihr Set')};
+function zeige(s,u){da=s;laeuft='';clearTimeout(warte);cap(false);mini.src=u;
+  const n=new Image();n.alt='';n.className='neu';n.src=u;glas.appendChild(n);void n.offsetWidth;n.classList.remove('neu');
+  setTimeout(()=>{while(n.parentNode&&glas.firstElementChild!==n)glas.firstElementChild.remove()},400);setzSet();preload()}
+function lade(s,k){laeuft=s;const im=new Image(),u=k?s+'?r='+k:s;im.onload=()=>{if(s===src()&&s!==da)zeige(s,u)};
+  im.onerror=()=>{if(s!==src()||s===da)return;laeuft='';if(k<3)setTimeout(()=>{if(s===src()&&s!==da&&!laeuft)lade(s,k+1)},[1500,4000,10000][k])};im.src=u}
+function show(){const s=src();clearTimeout(warte);if(s===da){laeuft='';cap(false);return}warte=setTimeout(()=>cap(true),500);if(laeuft!==s)lade(s,0)}
+addEventListener('online',()=>{if(src()!==da){laeuft='';show()}});
+/* Preis und Dauer kommen aus der Preisliste auf derselben Seite */
+const ZEN={kurz:'Gel overlay, short',medium:'Gel overlay, long',lang:'Tip extensions',xl:'Sculpted on forms'},ZEILE={kurz:'Gel-Overlay kurz',medium:'Gel-Overlay lang',lang:'Tip-Verlängerung, ganzes Set',xl:'Modellage auf Schablone, ganzes Set'};
+Object.keys(ZEILE).forEach(l=>{const r=$$('#pkList .prow').find(x=>x.querySelector('span').dataset.z===l);if(r)PR.len[l]=[parseInt(r.querySelector('b').textContent),parseInt(r.querySelector('small').textContent)]});
+/* gewähltes Set geht mit zur Studiowahl */
+let gebucht=false;function setzSet(){if(!gebucht)return;const en=lang==='en',b=$('#ihrSet'),p=PR.len[st.l],n=$('#apName').textContent,z='CHF '+p[0]+' · '+$('#apTime').textContent;
+  b.hidden=false;b.querySelector('img').src=mini.src;b.querySelector('b').textContent=n;b.querySelector('em').textContent=z;const t=$('#siSet');t.hidden=false;t.textContent=(en?'Your set: ':'Ihr Set: ')+n}
+$('#apGo').addEventListener('click',()=>{gebucht=true;setzSet()});
 function render(){const en=typeof lang!=='undefined'&&lang==='en';
   $$('#apLen .ap-t').forEach(b=>{const on=b.dataset.l===st.l;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
   $$('#apForm .ap-t').forEach(b=>{const on=b.dataset.f===st.f;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
@@ -1225,17 +1279,16 @@ function render(){const en=typeof lang!=='undefined'&&lang==='en';
   const fn=en?(st.f==='mandel'?'almond':'square'):(st.f==='mandel'?'Mandel':'Eckig');
   $('#apCn').textContent=en?C[2]:C[1];
   $('#apName').textContent=[en?L[2]:L[1],fn,en?C[2]:C[1]].join(' · ');
-  $('#apCap').textContent=en?'Example photo · your set':'Beispielfoto · Ihr Set';
-  $('#apPrice').textContent=p[0];$('#apTime').textContent=(en?'approx. ':'ca. ')+p[1]+(en?' min · new set':' Min. · neues Set');
-  show();preload()}
-let pre=new Set();function preload(){COLS.forEach(c=>{const s=`img/anprobe/${st.l}-${st.f}-${c[0]}-none.webp`;if(!pre.has(s)){pre.add(s);const i=new Image();i.src=s}})}
+  $('#apPrice').textContent=p[0];$('#apTime').textContent=(en?'approx. ':'ca. ')+p[1]+(en?' min · ':' Min. · ')+(en?ZEN[st.l]:ZEILE[st.l].split(',')[0].replace('-','‑'));
+  show();setzSet()}
+let pre=new Set();function preload(){COLS.forEach(c=>{const s=datei(st.l,st.f,c[0]);if(!pre.has(s)){pre.add(s);const i=new Image();i.fetchPriority='low';i.onerror=()=>pre.delete(s);i.src=s}})}
 $$('#apLen .ap-t').forEach(b=>b.addEventListener('click',()=>{st.l=b.dataset.l;render()}));
 $$('#apForm .ap-t').forEach(b=>b.addEventListener('click',()=>{st.f=b.dataset.f;render()}));
 $$('.ap-s').forEach(b=>b.addEventListener('click',()=>{st.c=b.dataset.c;render()}));
 /* Farbe vom Regal übernehmen */
 const ch=$('#wandChip');if(ch)ch.addEventListener('click',()=>{const v=getComputedStyle(H).getPropertyValue('--pick').trim().replace('#','');if(v.length!==6)return;const q=[0,2,4].map(i=>parseInt(v.slice(i,i+2),16));let best=0,bd=1e9;COLS.forEach((c,k)=>{const h=c[3].slice(1);const w=[0,2,4].map(i=>parseInt(h.slice(i,i+2),16));const d=w.reduce((s,x,i)=>s+(x-q[i])**2,0);if(d<bd){bd=d;best=k}});st.c=COLS[best][0];render();$('#anprobe').scrollIntoView({behavior:'smooth',block:'center'})});
 window.__konfLang=()=>render();
-render();
+render();preload();
 })();
 
 /* ===== №104 Leiste unten weg, sobald «Ihr Set» mit Preis im Bild ist ===== */
@@ -1271,5 +1324,20 @@ html body .sheet{z-index:95}
 /* 21.12: Knopf steht im Footer, die Seite endet mit dem Footer */
 html body #jr-back#jr-back{position:static!important;display:flex!important;width:max-content;max-width:calc(100% - 24px);border:0!important;text-transform:none;margin:14px auto 0!important}@media (max-width:700px){html body #jr-back#jr-back{margin-bottom:calc(66px + env(safe-area-inset-bottom,0px))!important}}
 </style>
+<style id="maus-zone-22-12">
+/* Beim Zeigen bewegt sich das Element, die Zone fuer die Maus bleibt liegen */
+@media(hover:hover){
+.live .stagecard:hover,.live .pass:hover{overflow:visible}
+.stagecard:before{border-radius:22px}
+.stagecard img{clip-path:inset(0 round 22px);transition:transform 1.1s var(--ease),clip-path 1.1s var(--ease)}
+.live .stagecard:hover img{clip-path:inset(2.381% round 20.95px)}
+@keyframes sceneZ{from{transform:scale(1.12);clip-path:inset(5.357% round 19.64px)}to{transform:none;clip-path:inset(0 round 22px)}}
+.stagecard.on img{animation-name:sceneZ}
+.pass:before{width:18px;border-radius:17px 0 0 17px;background-size:6px 100%;background-repeat:no-repeat}
+.live .stagecard:hover::after{content:"";display:block;position:absolute;inset:0 0 -5px 0;width:auto;height:auto;z-index:-2;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;opacity:1;transform:none;animation:none;pointer-events:auto}
+.live .kq:hover::after,.live .pass:hover::after{content:"";display:block;position:absolute;inset:0 0 -5px 0;width:auto;height:auto;z-index:-1;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;opacity:1;transform:none;animation:none;pointer-events:auto}
+}
+</style>
+<style id="zeilen-22-12">@media (max-width:600px){html body .sheet .lang{display:flex}}</style>
 </body>
 </html>
