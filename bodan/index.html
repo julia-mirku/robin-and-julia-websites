@@ -9,7 +9,7 @@
 <meta name="description" content="Bodan Restaurant • Lounge, Bahnhofstrasse 1, Romanshorn: Zmorge, Mittagessen, abends Sushi, Steaks und Pizza, Lounge und Bar. Tisch reservieren: 071 222 34 34.">
 <meta property="og:title" content="Bodan Restaurant • Lounge, Romanshorn">
 <meta property="og:description" content="Das alte Hotel Bodan lebt an unserer Wand weiter.">
-<meta property="og:image" content="img/og.jpg">
+<meta property="og:image" content="https://webstudio-mirku.ch/bodan/img/og.jpg">
 <meta name="theme-color" content="#2a211c">
 <link rel="icon" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-icon.png">
@@ -733,7 +733,7 @@ var sz=klebe.querySelector('.szene'),et=klebe.querySelector('.eintritt'),vh=kleb
 klebe.insertBefore(ag,na);
 sl.style.transition='none';hw.style.transition='opacity .3s ease';
 /* Texte nur ganz oder gar nicht: Zustand per Schwelle, Ein-/Ausblenden über Zeit (Julia: kein halbdurchsichtiger Titel beim Anhalten) */
-na.style.transition='opacity .45s ease';na.style.transform='none';et.style.transition='opacity .4s ease';if(vh)vh.style.transition='opacity .4s ease';fz.style.transition='opacity .35s ease';
+na.style.transition='opacity .45s ease,visibility .45s';na.style.transform='none';et.style.transition='opacity .4s ease';if(vh)vh.style.transition='opacity .4s ease';fz.style.transition='opacity .35s ease,visibility .35s';
 function cl(x){return x<0?0:x>1?1:x}
 function eo(t){return 1-Math.pow(1-t,3)}
 var mob=false,F=160,maxS=1,p=0,pZiel=0,tk=0;
@@ -754,10 +754,10 @@ function render(q){
   hw.style.opacity=q<0.04?'1':'0';
   sl.style.opacity=cl((q-0.12)/0.33).toFixed(3);
   var r=na.getBoundingClientRect(),kh=kopf.offsetHeight,frei=r.top>kh+40;
-  var da=q>=0.32&&frei;na.style.opacity=da?'1':'0';na.style.pointerEvents=da?'auto':'none';
+  var da=q>=0.32&&frei;na.style.opacity=da?'1':'0';na.style.pointerEvents=da?'auto':'none';na.style.visibility=da?'visible':'hidden';
   na.style.transform='translateY('+(-F*0.3*cl((q-0.78)/0.22)).toFixed(1)+'px)';
   ag.style.opacity=cl((q-0.78)/0.22).toFixed(3);
-  var fv=q<0.75;fz.style.opacity=fv?'1':'0';fz.style.pointerEvents=fv?'auto':'none';
+  var fv=q<0.75;fz.style.opacity=fv?'1':'0';fz.style.pointerEvents=fv?'auto':'none';fz.style.visibility=fv?'visible':'hidden';
 }
 function tick(){tk=0;var d=pZiel-p;p=Math.abs(d)<0.002?pZiel:p+d*0.2;render(p);if(p!==pZiel)tk=requestAnimationFrame(tick)}
 function ziel(){pZiel=maxS>0?cl(W.scrollY/maxS):1;if(reduce){p=pZiel;render(p);return}if(!tk)tk=requestAnimationFrame(tick)}
@@ -816,6 +816,7 @@ KARTE.forEach(function(c,i){
 });
 function esc(s){return s.replace(/&(?!amp;)/g,'&amp;')}
 function zeig(i,pg){
+  var fa=D.activeElement,drin=zimmer.contains(fa),vonPg=drin&&fa.dataset.pg!==undefined;
   if(i!==aktiv||pg===undefined)seite=0;if(pg!==undefined)seite=pg;aktiv=i;var c=KARTE[i];
   [].forEach.call(brett.children,function(b){b.setAttribute('aria-selected',+b.dataset.i===i?'true':'false')});zimmer.setAttribute('aria-labelledby','rt'+i);
   var seiten=Math.ceil(c.it.length/PRO);
@@ -825,10 +826,11 @@ function zeig(i,pg){
    (c.q?'<div class="tipp"><span>Gäste schreiben</span>«'+c.q[0]+'»<cite>'+c.q[1]+', Google</cite></div>':'')+
    c.it.slice(seite*PRO,seite*PRO+PRO).map(function(p){return '<div class="pos"><b>'+esc(p[0])+(p[3]===1?' <em class="gt">Gäste-Tipp</em>':'')+'</b>'+(p[1]?'<small>'+p[1]+'</small>':'')+'<span class="pr'+(p[3]===2||/[A-Za-zØ]/.test(p[2].replace('ab ',''))?' s':'')+'">'+p[2]+'</span></div>'}).join('')+
    '<div class="weiter">'+(i>0?'<button type="button" data-geh="'+(i-1)+'">‹ '+esc(KARTE[i-1].n)+'</button>':'')+(i<KARTE.length-1?'<button type="button" class="vor" data-geh="'+(i+1)+'">Weiter: '+esc(KARTE[i+1].n)+' ›</button>':'')+'</div>'+'</div>';
+  if(drin){var zf=vonPg?zimmer.querySelector('[data-pg="'+seite+'"]'):brett.children[i];if(zf)zf.focus({preventScroll:true})}
 }
 function geh(i,oben){if(i<0||i>=KARTE.length)return;zimmer.classList.add('weg');setTimeout(function(){zeig(i);zimmer.classList.remove('weg')},reduce?0:160);if(oben){var r=zimmer.getBoundingClientRect(),hh=parseInt(getComputedStyle(D.documentElement).getPropertyValue('--hh'))||64;if(r.top<hh)W.scrollBy({top:r.top-hh-12,behavior:reduce?'auto':'smooth'})}}
 brett.addEventListener('click',function(e){var b=e.target.closest('.rt');if(b)geh(+b.dataset.i)});
-brett.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'||e.key==='ArrowDown'?1:e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:0;if(!d)return;e.preventDefault();var n=(aktiv+d+KARTE.length)%KARTE.length;geh(n);brett.children[n].focus()});
+brett.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'||e.key==='ArrowDown'?1:e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:0;if(!d)return;e.preventDefault();var n=(+D.activeElement.dataset.i+d+KARTE.length)%KARTE.length;geh(n);brett.children[n].focus()});
 (function(){var x0,y0,t0;zimmer.addEventListener('touchstart',function(e){var t=e.touches[0];x0=t.clientX;y0=t.clientY;t0=Date.now()},{passive:true});
 zimmer.addEventListener('touchend',function(e){if(x0==null)return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6&&Date.now()-t0<700)geh(aktiv+(dx<0?1:-1))},{passive:true})})();
 zimmer.addEventListener('click',function(e){var gb=e.target.closest('.weiter button');if(gb){geh(+gb.dataset.geh,1);return}var pb=e.target.closest('.seiten button');if(pb){zeig(aktiv,+pb.dataset.pg);return}var p=e.target.closest('.pos');if(!p)return;[].forEach.call(zimmer.querySelectorAll('.pos.tap'),function(x){if(x!==p)x.classList.remove('tap')});p.classList.toggle('tap')});
@@ -839,7 +841,7 @@ var PUNKTE=[
  [21,19,'Lampen aus Bernsteinglas','In Trauben über den Tischen, am Abend das wärmste Licht im Raum'],
  [62,13,'Die Holzdecke','Balken im Dreiecksmuster über der ganzen Lounge'],
  [12,50,'Altholz an der Wand','Alte Bretter, grau und braun, hinter den Sofas'],
- [50,55,'Der Bahnhof vor dem Fenster','Durch die Scheiben sieht man den Bahnhof Romanshorn.'],
+ [50,55,'Der Bahnhof vor dem Fenster','Durch die Scheiben sieht man den Bahnhof Romanshorn'],
  [86,74,'Chesterfield','Tiefe Sofas aus schwarzem Leder für den langen Abend']
 ];
 var rb=$('raumbild'),blase=$('blase');
@@ -885,7 +887,7 @@ function gleite(ziel){
   requestAnimationFrame(f);
 }
 function lage(){
-  var st=schritt(),i=Math.round(karten.scrollLeft/st),max=karten.scrollWidth-karten.clientWidth;
+  var st=schritt(),max=karten.scrollWidth-karten.clientWidth,i=karten.scrollLeft>max-4&&max>0?punkte.children.length-1:Math.round(karten.scrollLeft/st);
   pfZ.disabled=karten.scrollLeft<4;pfV.disabled=karten.scrollLeft>max-4;
   [].forEach.call(punkte.children,function(b,k){b.setAttribute('aria-current',k===i?'true':'false')});
 }
@@ -912,10 +914,17 @@ function tagNeu(){var n=new Date(new Date().toLocaleString('en-US',{timeZone:'Eu
 setInterval(tagNeu,30000);D.addEventListener('visibilitychange',tagNeu);W.addEventListener('pageshow',tagNeu);
 
 /* ================= Lightbox ================= */
-var lb=$('lb'),lbImg=$('lbImg');
-D.addEventListener('click',function(e){var el=e.target.closest('[data-big]');if(!el)return;var im=el.querySelector('img');lbImg.src=el.dataset.big;lbImg.alt=im?im.alt:'';lb.classList.add('offen')});
-lb.addEventListener('click',function(e){if(e.target!==lbImg)lb.classList.remove('offen')});
-D.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('offen')});
+var lb=$('lb'),lbImg=$('lbImg'),lbZu=lb.querySelector('button'),lbVon=null;
+function lbAuf(el){var im=el.querySelector('img');lbImg.src=el.dataset.big;lbImg.alt=im?im.alt:'';lbVon=el;lb.classList.add('offen');lbZu.focus({preventScroll:true})}
+function lbWeg(){if(!lb.classList.contains('offen'))return;lb.classList.remove('offen');lbImg.removeAttribute('src');if(lbVon&&lbVon.isConnected)lbVon.focus({preventScroll:true});lbVon=null}
+function bigTasten(){[].forEach.call(D.querySelectorAll('figure[data-big]'),function(f){f.tabIndex=0;f.setAttribute('role','button')})}
+bigTasten();new MutationObserver(bigTasten).observe(zimmer,{childList:true});
+D.addEventListener('click',function(e){var el=e.target.closest('[data-big]');if(el)lbAuf(el)});
+lb.addEventListener('click',function(e){if(e.target!==lbImg)lbWeg()});
+D.addEventListener('keydown',function(e){
+  if(lb.classList.contains('offen')){if(e.key==='Escape')lbWeg();else if(e.key==='Tab')e.preventDefault();return}
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('figure[data-big]')){e.preventDefault();lbAuf(e.target)}
+});
 })();
 /* ================= Dunkle Ebene: ein langer Übergang über die Feiern-Karten bis in die Lounge ================= */
 (function(){var D=document,W=window,n=D.querySelector('.nacht'),a=D.querySelector('.s-feiern .fkarten'),b=D.querySelector('.s-lounge .wrap');if(!n||!a||!b)return;
