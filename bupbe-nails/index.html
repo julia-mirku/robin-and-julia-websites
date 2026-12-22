@@ -40,6 +40,7 @@ h2{font-size:clamp(40px,5vw,68px)}
 h2 em{display:inline-block}.nw{white-space:nowrap}
 :focus:not(:focus-visible){outline:none}
 :focus-visible{outline:3px solid var(--pf2);outline-offset:3px;border-radius:12px}
+.wk :focus-visible,.lb :focus-visible{outline-color:#fbeee9}
 .wrap{width:min(1200px,100% - 40px);margin-inline:auto}
 .ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}
 .lead{color:var(--leise);font-size:clamp(17px,1.400vw,19px)}
@@ -197,7 +198,7 @@ a.fakt:hover{background:var(--pf);color:#fff}a.fakt:hover .sterne{color:#f3cfc5}
 .fon{display:inline-block;font:600 34px/1.150 var(--disp);font-variant-numeric:lining-nums;transition:color .2s}.fon:hover{color:var(--pf2)}
 .tage{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:18px 0 12px}
 .tage button{height:46px;border-radius:12px 12px 12px 3px;background:var(--rose);font-weight:600;font-size:15.500px;transition:background-color .2s,color .2s}.tage button.frei{background:transparent;box-shadow:inset 0 0 0 1.500px var(--rose);color:var(--leise)}.tage button.an{background:var(--pf);color:#fff;box-shadow:none}
-@media (hover:hover){.tage button:not(.an):hover{background:var(--rose2)}}
+@media (hover:hover){.tage button:not(.an):hover{background:var(--rose2)}.tage button.frei:not(.an):hover{color:var(--tinte)}}
 .zeit{min-height:62px}.zeit b{display:block;font:600 29px/1.150 var(--disp);font-variant-numeric:lining-nums}.zeit small{font-size:15px;color:var(--leise)}
 @media (max-width:411px){.zeit b{font-size:6.500vw}}.info .cta{margin-top:18px;gap:10px}
 @media (max-width:820px){.karte{grid-template-columns:minmax(0,1fr)}.ort{min-height:220px}.theke{border-radius:26px 26px 26px 8px}}
@@ -405,7 +406,7 @@ if("IntersectionObserver" in window){var io_=new IntersectionObserver(function(e
 var lb=$("#lb"),zur;
 function gross(s,t){zur=document.activeElement;$("#lbi").src=s;$("#lbi").alt=t;$("#lbt").textContent=t;lb.classList.add("auf");sperr_(lb,true);B.classList.add("zu");$("#lbz").focus({preventScroll:true})}
 function lbz(){if(!lb.classList.contains("auf"))return;sperr_(lb,false);lb.classList.remove("auf");B.classList.remove("zu");if(zur&&zur.focus)zur.focus({preventScroll:true})}
-F.concat($$(".bilder figure"),[$(".h-bild")]).forEach(function(f){var go=function(){var m=$("img",f),c=$("figcaption",f);gross(f.dataset.gross||m.getAttribute("src"),f.dataset.t||(c?c.textContent:m.alt))};f.tabIndex=0;f.setAttribute("role","button");if(!f.hasAttribute("aria-label"))f.setAttribute("aria-label",(f.dataset.t||$("img",f).alt)+", gross ansehen");f.addEventListener("click",go);f.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})});
+F.concat($$(".bilder figure"),[$(".h-bild")]).forEach(function(f){var go=function(){var m=$("img",f),c=$("figcaption",f);gross(f.dataset.gross||m.getAttribute("src"),f.dataset.t||(c?c.textContent:m.alt))};f.tabIndex=0;f.setAttribute("role","button");if(!f.hasAttribute("aria-label"))f.setAttribute("aria-label",(f.dataset.t||($("figcaption",f)?$("figcaption",f).textContent+", ":"")+$("img",f).alt)+", gross ansehen");f.addEventListener("click",go);f.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})});
 $("#lbz").addEventListener("click",lbz);lb.addEventListener("click",function(e){if(e.target===lb)lbz()});
 /* Kombi, Preise von Treatwell */
 var K=[["hf", "Maniküre mit Shellac<br>Pediküre&nbsp;Deluxe mit&nbsp;Shellac", "1 Std. 35 Min.", 126], ["hf", "Auffüllen mit Farbe<br>Pediküre&nbsp;Deluxe mit&nbsp;Shellac", "2 Std.", 144], ["hf", "Neuset mit Farbe<br>Pediküre&nbsp;Deluxe mit&nbsp;Shellac", "2 Std.", 149], ["hw", "Auffüllen mit Farbe<br>Wimpern", "2 Std.", 147], ["hw", "Neuset mit Farbe<br>Wimpern", "2 Std.", 152], ["fw", "Pediküre mit Shellac<br>Wimpern", "1 Std. 40 Min.", 143], ["hfw", "Auffüllen mit Farbe<br>Pediküre&nbsp;Deluxe mit&nbsp;Shellac<br>Wimpern", "2 Std. 55 Min.", 212], ["hfw", "Neuset mit Farbe<br>Pediküre&nbsp;Deluxe mit&nbsp;Shellac<br>Wimpern", "2 Std. 55 Min.", 216]],kb=$$(".kb");
@@ -438,19 +439,26 @@ function zuklappen(){qs.forEach(function(o){o.style.alignSelf=o.style.height="";
 function weg_(){var o=$(".quote.auf",sp);if(!o)return;var a=o.getBoundingClientRect(),b=sp.getBoundingClientRect();if(a.right<b.left+a.width*.5||a.left>b.right-a.width*.5){zuklappen();var c=sp.getBoundingClientRect();if(c.bottom<200)scrollBy({top:c.top-100,behavior:"instant"})}}
 var t1,t2;sp.addEventListener("scroll",function(){clearTimeout(t1);t1=setTimeout(function(){zi=null;an();weg_()},120)},{passive:true});var bw=innerWidth;addEventListener("resize",function(){clearTimeout(t2);t2=setTimeout(function(){if(innerWidth!==bw){bw=innerWidth;zuklappen()}bau()},150)});addEventListener("load",bau);bau();
 /* Öffnungszeiten, Zürcher Zeit */
-var D=[["So","Sonntag"],["Mo","Montag",9,20],["Di","Dienstag",9,20],["Mi","Mittwoch",9,20],["Do","Donnerstag",9,20],["Fr","Freitag",9,20],["Sa","Samstag",9,19]],ch=new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Zurich"})),heute=ch.getDay(),h=ch.getHours()+ch.getMinutes()/60,tg=$("#tage");
-var so20=ch.getFullYear()===2026&&ch.getMonth()===11&&ch.getDate()>13&&ch.getDate()<21;if(so20)D[0]=["So","Sonntag",10,17];
+var D,ch,heute,h,so20,wh26,AF,d0,offen,tx,tg=$("#tage");
+function uhr(){D=[["So","Sonntag"],["Mo","Montag",9,20],["Di","Dienstag",9,20],["Mi","Mittwoch",9,20],["Do","Donnerstag",9,20],["Fr","Freitag",9,20],["Sa","Samstag",9,19]];ch=new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Zurich"}));heute=ch.getDay();h=ch.getHours()+ch.getMinutes()/60;
+so20=ch.getFullYear()===2026&&ch.getMonth()===11&&ch.getDate()>13&&ch.getDate()<21;if(so20)D[0]=["So","Sonntag",10,17];
 /* 25. und 26.12.2026 geschlossen, laut Google */
-var wh26=ch.getFullYear()===2026&&ch.getMonth()===11&&ch.getDate()>20&&ch.getDate()<28;if(wh26){D[5]=["Fr","Freitag"];D[6]=["Sa","Samstag"]}
-/* 24.12., 31.12., 1. und 2.1.: Zeiten des Salons unbekannt, darum nie «offen» */
-var AF={"2026-12-24":["Heiligabend","24.&nbsp;Dezember"],"2026-12-31":["Silvester","31.&nbsp;Dezember"],"2027-1-1":["Neujahr","1.&nbsp;Januar"],"2027-1-2":["Berchtoldstag","2.&nbsp;Januar"]};
+wh26=ch.getFullYear()===2026&&ch.getMonth()===11&&ch.getDate()>20&&ch.getDate()<28;if(wh26){D[5]=["Fr","Freitag"];D[6]=["Sa","Samstag"]}
+/* 1. und 2.1.: Zeiten des Salons unbekannt, darum nie «offen» */
+AF={"2027-1-1":["Neujahr","1.&nbsp;Januar"],"2027-1-2":["Berchtoldstag","2.&nbsp;Januar"]};
 function datum(i){var x=new Date(ch.getFullYear(),ch.getMonth(),ch.getDate()+(i+6)%7-(heute+6)%7);return x.getFullYear()+"-"+(x.getMonth()+1)+"-"+x.getDate()}
 D.forEach(function(d,i){var a=AF[datum(i)];if(a)D[i]=[d[0],d[1],0,0,a]});
-var d0=D[heute],offen=d0[2]&&h>=d0[2]&&h<d0[3],tx;
+d0=D[heute];offen=d0[2]&&h>=d0[2]&&h<d0[3];
 if(d0[4])tx=d0[4][0]+" · Zeiten auf Anfrage";else if(offen)tx="Jetzt offen bis "+d0[3]+" Uhr";else if(d0[2]&&h<d0[2])tx="Heute ab "+d0[2]+" Uhr offen";else{var m=(heute+1)%7;tx=D[m][4]?"Jetzt geschlossen":D[m][2]?"Morgen ab "+D[m][2]+" Uhr offen":"Montag ab 9 Uhr offen"}
-$("#jetzt").textContent=tx;$("#pkt").classList.toggle("aus",!offen);
+$("#jetzt").textContent=tx;$("#pkt").classList.toggle("aus",!offen)}
+uhr();
 function tag(i){$$("button",tg).forEach(function(b){var o=+b.dataset.d===i;b.classList.toggle("an",o);b.setAttribute("aria-pressed",o)});var d=D[i],n=[];if(d[4]){$("#zeit").innerHTML="<b>"+d[4][0]+" ·<br>Zeiten&nbsp;auf&nbsp;Anfrage</b><small>"+(i===heute?"Heute · ":"")+d[1]+", "+d[4][1]+"</small>";return}if(i===heute)n.push("Heute"+(d[2]?(offen?", jetzt offen":", jetzt geschlossen"):""));if(i===0&&so20)n.push("Nur am 20.&nbsp;Dezember");if(wh26&&(i===5||i===6))n.push("Nur am "+(i+20)+".&nbsp;Dezember");if(i===6&&!wh26)n.push("Online-Termine bis 18 Uhr");$("#zeit").innerHTML="<b>"+d[1]+(d[2]?" "+d[2]+" bis&nbsp;"+d[3]+"&nbsp;Uhr":" geschlossen")+"</b><small>"+(n.join(" · ")||"&nbsp;")+"</small>"}
-[1,2,3,4,5,6,0].forEach(function(i){var b=document.createElement("button");b.type="button";b.dataset.d=i;b.textContent=D[i][0];b.setAttribute("aria-label",D[i][1]);if(!D[i][2]&&!D[i][4])b.classList.add("frei");b.addEventListener("click",function(){tag(i)});tg.appendChild(b)});tag(heute);
+[1,2,3,4,5,6,0].forEach(function(i){var b=document.createElement("button");b.type="button";b.dataset.d=i;b.textContent=D[i][0];b.setAttribute("aria-label",D[i][1]);b.addEventListener("click",function(){tag(i)});tg.appendChild(b)});
+function frei(){$$("button",tg).forEach(function(b){var d=D[+b.dataset.d];b.classList.toggle("frei",!d[2]&&!d[4])})}frei();tag(heute);
+/* Tab blieb offen: Status und Tag neu rechnen, ein selbst gewählter Tag bleibt gewählt */
+function neu(){if(document.hidden)return;var a=ch.toDateString(),s=tx,v=heute,g=+$(".an",tg).dataset.d;uhr();var n=ch.toDateString()!==a;if(n)frei();if(n||tx!==s&&g===heute)tag(g===v?heute:g)}
+document.addEventListener("visibilitychange",neu);addEventListener("pageshow",neu);
+(function takt(){setTimeout(function(){neu();takt()},60050-Date.now()%60000)})();
 /* Impressum, Datenschutz */
 $$("[data-dlg]").forEach(function(b){b.addEventListener("click",function(){document.getElementById(b.dataset.dlg).showModal();B.classList.add("zu")})});
 $$("dialog").forEach(function(g){g.addEventListener("close",function(){B.classList.remove("zu")});g.addEventListener("click",function(e){var r=g.getBoundingClientRect();if(e.target===g&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)||e.target.closest("[data-zu]"))g.close()})});
@@ -896,5 +904,12 @@ addEventListener("online",function(){/* Netz wieder da: alles Kaputte noch einma
 if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);else start();
 })();
 </script>
+<style id="maus-zone-22-12">
+/* Beim Zeigen bewegt sich das Element, die Zone fuer die Maus bleibt liegen */
+@media(hover:hover){
+.btn:hover{position:relative;z-index:0}
+.btn:hover::after{content:"";position:absolute;inset:-1.5px;z-index:-1;margin:0;padding:0;border:0;border-radius:0 0 0 4px;background:none;box-shadow:none;opacity:1;transform:none;pointer-events:auto}
+}
+</style>
 </body>
 </html>
