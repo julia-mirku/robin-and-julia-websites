@@ -236,9 +236,9 @@ dialog{width:min(560px,calc(100% - 32px));max-height:86vh;border:0;border-radius
 <style id="kopf-lack">
 /* 21.12: Kopfzeile aus Lack (Julia: Variante A) */
 .top{background:linear-gradient(#e2aea5,#e2aea5) 0 0/100% 58px no-repeat}.top.fest{box-shadow:none}.top.weg{transform:translateY(calc(-100% - 90px))}
-/* unten der Lack mit kurzen Nasen, darueber derselbe mit langen Tropfen: nur am Seitenanfang, danach weich weg */
+/* unten der Lack mit kurzen Nasen, darueber derselbe mit langen Tropfen */
 .top::before,.top::after{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:200px;pointer-events:none;background:url(kopf_kurz.webp) 0 0/max(2600px,100vw) auto no-repeat}
-.top::after{background:url(kopf_gross.webp) 0 0/max(2600px,100vw) auto no-repeat;transition:opacity .45s}.top.fest::after{opacity:0}
+.top::after{background:url(kopf_gross.webp) 0 0/max(2600px,100vw) auto no-repeat}
 .nav a:hover{background:rgba(255,252,249,.55)}
 @media (max-width:900px){.top::after{display:none}.top .wrap{height:76px}}
 @media (max-width:560px){.top{height:72px}.top::before{height:110px;background:url(kopf_klein.webp) 0 0/900px auto no-repeat}.top .wrap{height:64px}}
@@ -247,8 +247,9 @@ dialog{width:min(560px,calc(100% - 32px));max-height:86vh;border:0;border-radius
 /* 21.12: Lack leicht bewegt. Tropfen: jede Laenge ein eigenes Lackbild, Spitze immer rund; ohne Skript oder bei weniger Bewegung bleibt der Kopf wie er ist */
 .top.lebt::before,.top.lebt::after{z-index:-2}
 .top.lebt::after{background-image:url(kopf_kurz.webp)}
-/* sobald die Tropfen gezeichnet sind: darunter der Lack ohne Nasen. Beim Scrollen kommen die kurzen Nasen weich zurueck */
-@media (min-width:901px){.top.lebt.kl-an::after{background-image:url(kopf_glatt.webp)}.top.kl-an::before{opacity:0;transition:opacity .2s}.top.kl-an.fest::before{opacity:1}}
+/* sobald die Tropfen gezeichnet sind: darunter der Lack ohne Nasen. 22.12: auch beim Scrollen, ein geflossener Tropfen bleibt geflossen und geht mit dem Kopf als ein Stueck */
+@media (min-width:901px){.top.lebt.kl-an::after{background-image:url(kopf_glatt.webp)}.top.kl-an::before{opacity:0}}
+.top.lebt{transition:transform .6s cubic-bezier(.45,0,.2,1)}
 .kl,.kl span,.kl i{position:absolute;display:block;pointer-events:none}
 .kl{z-index:-1;left:0;right:0;top:0}
 .kl-g{height:80px;overflow:hidden}
@@ -259,7 +260,7 @@ dialog{width:min(560px,calc(100% - 32px));max-height:86vh;border:0;border-radius
 .kl-k{display:none}
 @keyframes kl-g1{to{transform:translate3d(1400px,0,0)}}
 @keyframes kl-g2{to{transform:translate3d(1900px,0,0)}}
-.top.fest .kl-d{opacity:0}.top.ruht .kl *{animation-play-state:paused!important}
+.top.ruht .kl *{animation-play-state:paused!important}
 @media (max-width:900px){.kl-d{display:none}}
 @media (max-width:560px){.top.lebt::before{background-image:url(kopf_klein_kurz.webp)}.kl-k{display:block}.kl-g i:first-child{animation-duration:70s}.kl-g i:last-child{animation-duration:140s}}
 </style>
@@ -287,12 +288,12 @@ o.mal=function(dt){o.zeit+=dt;var s=o.zeit-a[7],p,u;if(s<=0)p=0;else if(s<a[8]){
 if(Math.abs(p-o.p)<.02)return;o.p=p;var n=Math.floor(p),f=p-n;x.globalCompositeOperation="copy";teil(n,1-f);if(f>.004&&n<a[5]){x.globalCompositeOperation="lighter";teil(n+1,f)}};return o}
 var gl=0;function fertig(){if(!L.d||!L.d.every(function(o){return o.da}))return;if(!gl){gl=new Image();gl.onload=function(){gl.da=1;fertig();lauf()};gl.src="kopf_glatt.webp";return}if(gl.da&&!t.classList.contains("kl-an")){L.d.forEach(function(o){o.mal(0)});t.classList.add("kl-an")}}
 function satz(){return gr.matches?"d":kl.matches?"k":""}
-function darf(s){return bereit&&s&&h.length&&(s==="k"||t.classList.contains("kl-an"))&&!t.classList.contains("ruht")&&!(s==="d"&&t.classList.contains("fest"))}
+function darf(s){return bereit&&s&&h.length&&(s==="k"||t.classList.contains("kl-an"))&&!t.classList.contains("ruht")}
 var vor=0;function takt(n){bild=0;var s=satz();if(!darf(s)){vor=0;return}var dt=vor?Math.min(.05,(n-vor)/1000):0;vor=n;L[s].forEach(function(o){if(o.da)o.mal(dt)});bild=requestAnimationFrame(takt)}
 function lauf(){var s=satz();if(!s||!h.length)return;if(!L[s]){var w=t.querySelector(".kl-"+s);L[s]=T[s].map(function(a){return tropfen(a,w)})}if(!bild&&darf(s))bild=requestAnimationFrame(takt)}
 function an(){if(h.length)return;z("kl-t kl-k");z("kl-t kl-d");z("kl-g","<i></i><i></i>");t.classList.add("lebt");lauf()}
 function aus(){h.forEach(function(d){d.remove()});h=[];L.d=L.k=null;t.classList.remove("lebt","kl-an")}
-function ruhe(){clearTimeout(uhr);if(document.hidden)t.classList.add("ruht");else if(t.classList.contains("weg"))uhr=setTimeout(function(){t.classList.add("ruht")},450);else t.classList.remove("ruht")}
+function ruhe(){clearTimeout(uhr);if(document.hidden)t.classList.add("ruht");else if(t.classList.contains("weg"))uhr=setTimeout(function(){t.classList.add("ruht")},650);else t.classList.remove("ruht")}
 function hoer(q,f){if(q.addEventListener)q.addEventListener("change",f)}
 function wahl(){m.matches?aus():an()}wahl();hoer(m,wahl);hoer(gr,lauf);hoer(kl,lauf);
 var w=t.classList.contains("weg");new MutationObserver(function(){var n=t.classList.contains("weg");if(n!==w){w=n;ruhe()}lauf()}).observe(t,{attributes:true,attributeFilter:["class"]});
