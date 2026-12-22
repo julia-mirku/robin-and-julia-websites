@@ -778,7 +778,7 @@ footer{padding-top:132px}
 @media(max-width:820px){.weit.weit{grid-template-columns:minmax(0,1fr)}.weit .st+.st{margin-top:12px}}
 
 /* Bild in der Speisekarte: zeichnet sich wie die Karten darüber */
-html.neu .mbild .mb{opacity:0;visibility:hidden;position:absolute;left:0;top:0;width:100%;transition:opacity .2s ease,visibility 0s .2s}
+html.neu .mbild .mb{opacity:0;visibility:hidden;position:absolute;left:0;top:0;width:100%;transition:opacity .12s ease,visibility 0s .12s}
 html.neu .mbild .mb.on{opacity:1;visibility:visible;position:relative;transition:none}
 .mbild .ill{width:100%;height:auto}
 .mb.in .ill .ln{animation:illdraw 1.05s cubic-bezier(.45,.05,.3,1) forwards}
@@ -1060,7 +1060,7 @@ html[lang="de"] :is(a,button,.badge,.enjoy,.recht-d,.tag,.ph,.tfx) .l[data-l="en
         <span class="chip"><b>12×</b><span data-i18n="p1">Dönerladen</span></span>
         <span class="chip"><b>10×</b><span data-i18n="p2">Zutaten</span></span>
         <span class="chip"><b>8×</b><span data-i18n="p3">perfekt</span></span>
-        <span class="chip"><b>7×</b><span data-i18n="p4">Gastfreundschaft</span></span>
+        <span class="chip"><b>7×</b><span data-i18n="p4">Gast&shy;freundschaft</span></span>
       </div>
       <p class="src" data-i18n="src">So oft nennen Gäste diese Wörter in Google-Bewertungen, Stand Dezember 2026.</p>
     </div>
@@ -1147,7 +1147,7 @@ Es schmeckt sehr lecker und man fühlt sich einfach wohl hier. […]</blockquote
       e3:"Öffnungszeiten",h2c:"Montag bis Samstag",subc:"<span class=\"bs2\">Am Montag Pause von 14.00 bis 17.00&nbsp;Uhr.</span> Dienstag bis Samstag durchgehend, am Samstag ab&nbsp;11.00&nbsp;Uhr. <span class=\"bs2\">Am Freitag und Samstag bis 23.30&nbsp;Uhr.</span> <span class=\"bs2\">Am Sonntag haben wir Ruhetag.</span>",
       hint:"Tag wählen, um die Zeiten zu sehen",hnote:"An Feiertagen können die Zeiten abweichen.",
       gloss:"Das erwähnen Gäste oft:",
-      cnt:"Bewertungen auf Google",glink:"Alle Bewertungen ansehen",p1:"Dönerladen",p2:"Zutaten",p3:"perfekt",p4:"Gastfreundschaft",
+      cnt:"Bewertungen auf Google",glink:"Alle Bewertungen ansehen",p1:"Dönerladen",p2:"Zutaten",p3:"perfekt",p4:"Gast&shy;freundschaft",
       src:"So oft nennen Gäste diese Wörter in Google-Bewertungen, Stand Dezember 2026.",
       e5:"So finden Sie uns",h2d:"Drinnen, draussen oder unter Blättern",walk:"Tische drinnen und draussen",
       kBar:"Zum Abholen",kTitle:"Bestellung zum Abholen",kTotal:"Total",kNote:"Bestellt wird am Telefon, die Liste bleibt hier stehen, zum Vorlesen.",kCall:"Anrufen und bestellen",kCopy:"Liste kopieren",kCopied:"Liste kopiert ✓",kClear:"Liste leeren",copy:"Adresse kopieren",copied:"Adresse kopiert ✓", todayIs:"Heute ",karteAria:"Route zu Bebek Oriental Food öffnen",
@@ -1444,12 +1444,13 @@ Es schmeckt sehr lecker und man fühlt sich einfach wohl hier. […]</blockquote
     // 1 Bild zur Karte folgt dem Reiter und zeichnet sich wie die Karten darüber, sobald es zu sehen ist
     (function(){
       var box=document.querySelector('.mbild');if(!box)return;
-      var bs=[].slice.call(box.querySelectorAll('.mb')),da=false,uhr=0,jetzt=bs[0];
+      var bs=[].slice.call(box.querySelectorAll('.mb')),da=false,uhr=0,wart=0,jetzt=bs[0];
       function zeichne(){clearTimeout(uhr);var b=jetzt;b.classList.add('in');uhr=setTimeout(function(){b.classList.add('settled')},2000)}
       function wahl(){var t=document.querySelector('.mtab[aria-selected="true"]');if(!t)return;
         var b=bs.filter(function(x){return x.dataset.t===t.dataset.tab})[0];if(!b||b===jetzt)return;
-        clearTimeout(uhr);jetzt=b;b.classList.remove('in','settled');bs.forEach(function(x){x.classList.toggle('on',x===b)});
-        if(da){void b.offsetWidth;zeichne()}}
+        clearTimeout(uhr);clearTimeout(wart);jetzt=b;bs.forEach(function(x){x.classList.remove('on')});
+        function her(){b.classList.remove('in','settled');b.classList.add('on');if(da){void b.offsetWidth;zeichne()}}
+        if(reduce)her();else wart=setTimeout(her,150)}
       new MutationObserver(wahl).observe($('mtabs'),{subtree:true,attributes:true,attributeFilter:['aria-selected']});
       if(!('IntersectionObserver' in window)){da=true;zeichne();return}
       var o=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting})){da=true;o.disconnect();zeichne()}},{threshold:.6});o.observe(box);
@@ -1473,7 +1474,7 @@ Es schmeckt sehr lecker und man fühlt sich einfach wohl hier. […]</blockquote
     var RX={'Dönerladen':/dönerladen/i,'Zutaten':/zutaten/i,'perfekt':/perfekt/i,'Gastfreundschaft':/gastfreund/i};
     var chips=[].slice.call(document.querySelectorAll('#chips .chip')),bags=[].slice.call(document.querySelectorAll('#tueten .tuete')),tf=$('tfilter'),tt=$('tueten');
     chips.forEach(function(c){c.setAttribute('role','button');c.tabIndex=0;c.setAttribute('aria-pressed','false');
-      function go(){ if(!root.classList.contains('neu'))return; var key=c.querySelector('[data-i18n]').dataset.i18n,w=T.de[key],an=c.getAttribute('aria-pressed')!=='true';
+      function go(){ if(!root.classList.contains('neu'))return; var key=c.querySelector('[data-i18n]').dataset.i18n,w=T.de[key].replace('&shy;',''),an=c.getAttribute('aria-pressed')!=='true';
         chips.forEach(function(x){x.setAttribute('aria-pressed','false')});
         var n=0; bags.forEach(function(b){var ok=!an||RX[w].test(b.textContent);b.hidden=!ok;if(ok)n++});
         if(an){c.setAttribute('aria-pressed','true');tf.hidden=false;
@@ -1495,14 +1496,14 @@ Es schmeckt sehr lecker und man fühlt sich einfach wohl hier. […]</blockquote
 <script>/* schraeg-02-12: Rad/Touchpad schräg über der Menü-Reiter (Telefonbreite) = die Seite scrollt */document.querySelectorAll('#mtabs').forEach(function(el){el.addEventListener('wheel',function(e){var k=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;if(!e.cancelable)return;if(e.ctrlKey||e.deltaX===0||Math.abs(e.deltaY)<Math.abs(e.deltaX))return;e.preventDefault();window.scrollBy({top:e.deltaY*k,left:0,behavior:'instant'});},{passive:false});});</script>
 <style id="juli-14-12">/* 14.12: Döner zum Zusammenstellen mit Fotos statt Zeichnung */
 .bau .bbild{position:relative;aspect-ratio:1440/1075;overflow:hidden;border-radius:14px}
-.bau .bbild .bz{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(.94) translateY(10px);transition:opacity .4s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
-.bau .bbild .bz.an{opacity:1;transform:none}
+.bau .bbild .bz{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(.94) translateY(10px);transition:opacity .12s ease,transform 0s .13s}
+.bau .bbild .bz.an{opacity:1;transform:none;transition:opacity .2s ease .14s,transform .4s cubic-bezier(.2,.8,.2,1) .14s}
 @media (min-width:821px){.bau .bsatz{max-width:430px;text-wrap:balance}}
-@media (prefers-reduced-motion:reduce){.bau .bbild .bz{transition:none}}</style>
+@media (prefers-reduced-motion:reduce){.bau .bbild .bz,.bau .bbild .bz.an,html.neu .mbild .mb,html.neu .mbild .mb.on{transition:none!important}}</style>
 <style>.recht-l{display:inline-flex;gap:18px}.recht-l button{background:none;border:0;padding:6px 0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.recht-l button:hover{opacity:.75}
 .recht-d{width:min(520px,calc(100% - 32px));max-height:85vh;overflow:auto;box-sizing:border-box;margin:auto;border:0;border-radius:18px;padding:28px;background:#fffdf9;color:#2a2320;font-size:16px;line-height:1.55;text-align:left}.recht-d::backdrop{background:rgba(15,10,8,.6)}.recht-d h2{margin:0 0 12px;font-size:26px;line-height:1.2;color:inherit}.recht-d p{margin:0 0 12px;color:inherit;font-size:16px}.recht-d button{margin-top:6px;padding:12px 22px;border:0;border-radius:999px;background:#2a2320;color:#fffdf9;font:inherit;cursor:pointer}.recht-d button:hover{background:#4a3f39}</style>
 <dialog class="recht-d" id="recht-imp" aria-labelledby="r1 r1e"><div class="l" data-l="de" lang="de"><h2 id="r1">Impressum</h2><p>Bebek Oriental Food GmbH<br>Flawilerstrasse 4, 9242 Oberuzwil<br>Telefon 071 950 11 69</p><p>UID CHE-336.249.811. Die vollständigen Angaben ergänzt der Betrieb vor der Veröffentlichung.</p><button type="button">Schliessen</button></div><div class="l" data-l="en" lang="en"><h2 id="r1e">Legal notice</h2><p>Bebek Oriental Food GmbH<br>Flawilerstrasse 4, 9242 Oberuzwil<br>Telephone 071 950 11 69</p><p>UID CHE-336.249.811. The business will complete these details before the site is published.</p><button type="button">Close</button></div></dialog>
-<dialog class="recht-d" id="recht-dat" aria-labelledby="r2 r2e"><div class="l" data-l="de" lang="de"><h2 id="r2">Datenschutz</h2><p>Diese Website setzt keine Cookies. Beim Aufruf verarbeitet der Hoster technisch nötige Daten wie die IP-Adresse.</p><p>Die gewählte Sprache bleibt nur in Ihrem Browser gespeichert.</p><button type="button">Schliessen</button></div><div class="l" data-l="en" lang="en"><h2 id="r2e">Privacy</h2><p>This website does not set any cookies. When it is opened, the hosting provider processes technically necessary data such as the IP address.</p><p>The language you choose is stored only in your browser.</p><button type="button">Close</button></div></dialog>
+<dialog class="recht-d" id="recht-dat" aria-labelledby="r2 r2e"><div class="l" data-l="de" lang="de"><h2 id="r2">Datenschutz</h2><p>Diese Website setzt keine Cookies. Beim Aufruf verarbeitet der Hoster technisch nötige Daten wie die IP-Adresse.</p><p>Besuche, Klicks, Scrolltiefe und Verweildauer werden mit Umami gezählt, ohne Cookies.</p><p>Die gewählte Sprache bleibt nur in Ihrem Browser gespeichert.</p><button type="button">Schliessen</button></div><div class="l" data-l="en" lang="en"><h2 id="r2e">Privacy</h2><p>This website does not set any cookies. When it is opened, the hosting provider processes technically necessary data such as the IP address.</p><p>Visits, clicks, scroll depth and time on page are counted with Umami, without cookies.</p><p>The language you choose is stored only in your browser.</p><button type="button">Close</button></div></dialog>
 <script>document.querySelectorAll("[data-recht]").forEach(function(b){b.onclick=function(){var d=document.getElementById("recht-"+b.dataset.recht);d.auf=Date.now();d.showModal()}});document.querySelectorAll(".recht-d").forEach(function(d){d.onclick=function(e){if(Date.now()-d.auf<500)return;var q=d.getBoundingClientRect();if(e.target.tagName==="BUTTON"||(e.target===d&&(e.clientX<q.left||e.clientX>q.right||e.clientY<q.top||e.clientY>q.bottom)))d.close()}})</script>
 <script id="ideen-bebek-js">
 (function(){
@@ -1629,6 +1630,29 @@ if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);els
 }
 /* Computer: die zweite Ueberschrift beginnt unter dem Bildschirm */
 @media(min-width:961px) and (max-height:860px){.hero .wrap{min-height:max(calc(100svh - 60px - var(--nh,0px)),calc(var(--sw)*.64 + 104px))}}
+/* Handy: der naechste Abschnitt beginnt unter dem Bildschirm, die Abstaende im Text teilen sich den Platz */
+@media(max-width:620px) and (orientation:portrait){.hero{min-height:min(calc(100svh - 60px - var(--nh,0px)),880px)}.hero .wrap,.hero .htxt,.hero h1{display:flex;flex-direction:column;align-items:stretch}.hero .wrap,.hero .htxt,.hero h1{flex:1 0 auto}.hero h1{justify-content:space-evenly}.hero h1>*{align-self:flex-start}.hero .wares{margin-top:23px}.hero .claim{margin-top:19px}}
+/* Grosse Schrift: Sterne rutschen unter die Zahl, statt ueber den Rand */
+@media(max-width:620px){.score{flex-wrap:wrap}.score>.big+div{width:min-content;flex:1 1 auto}.tbar{flex-wrap:wrap}.tbar .gloss.gloss{max-width:100%}}
+/* 13 Bebek */
+.score .big{flex:none!important}
+@media(max-width:620px){.tag{flex-wrap:wrap!important;height:auto!important;row-gap:0!important}.tag span{white-space:nowrap!important}.btn{padding-left:10px!important;padding-right:10px!important}}
 </style>
+<script id="wisch-22-12">/* Ruhiges Wischen mit dem Finger blaettert eine Karte weiter, statt zurueckzuspringen */
+(()=>{let b=null,lauf=0,ziel=null;
+const rund=(P,x)=>{let k=0;P.forEach((p,i)=>{if(Math.abs(p-x)<Math.abs(P[k]-x))k=i});return k};
+const spur=e=>{for(;e&&e.nodeType===1&&e!==document.body;e=e.parentElement){if(e.matches('input,select,textarea'))return null;if(e.scrollWidth-e.clientWidth<9)continue;const c=getComputedStyle(e);if(!/auto|scroll/.test(c.overflowX))continue;return /^(x|inline|both) mandatory/.test(c.scrollSnapType)&&c.direction!=='rtl'?e:null}return null};
+const punkte=t=>{const c=getComputedStyle(t),r=t.getBoundingClientRect(),w=t.clientWidth,m=t.scrollWidth-w,px=v=>/%$/.test(v)?parseFloat(v)*w/100:parseFloat(v)||0,l=px(c.scrollPaddingLeft),q=px(c.scrollPaddingRight),P=[];
+const geh=e=>{for(const k of e.children){const s=getComputedStyle(k),a=s.scrollSnapAlign.split(' ').pop();if(a==='none'){geh(k);continue}const z=k.getBoundingClientRect();if(!z.width)continue;const x=z.left-r.left-t.clientLeft+t.scrollLeft-px(s.scrollMarginLeft),y=x+z.width+px(s.scrollMarginLeft)+px(s.scrollMarginRight);
+P.push(Math.max(0,Math.min(m,a==='center'?(x+y)/2-(l+w-q)/2:a==='end'?y-w+q:x-l)))}};geh(t);
+return P.sort((x,y)=>x-y).filter((p,i)=>!i||p-P[i-1]>2)};
+const o={passive:true,capture:true};
+addEventListener('touchstart',e=>{lauf++;b=null;if(e.touches.length!==1||(window.visualViewport&&visualViewport.scale>1.05))return;const t=spur(e.target);if(!t)return;const f=e.touches[0],s=t.scrollLeft,u=ziel&&ziel.t===t&&performance.now()-ziel.z<900;b={t,s,a:u?ziel.p:s,x:f.clientX,y:f.clientY};ziel=null},o);
+addEventListener('touchcancel',()=>{b=null},o);
+addEventListener('touchend',e=>{const g=b;b=null;if(!g||e.touches.length)return;const t=g.t,f=e.changedTouches[0],dx=f.clientX-g.x,dy=f.clientY-g.y,d=dx<0?1:-1;
+if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)*1.2||(t.scrollLeft-g.s)*d<8)return;/* nur wenn der Browser die Spur selbst mitgezogen hat */
+const P=punkte(t),i=rund(P,g.a),z=P[i+d];if(z===undefined)return;const n=++lauf,t0=performance.now();let v=t.scrollLeft,still=0;
+const weiter=()=>(rund(P,t.scrollLeft)-i)*d>0,hin=()=>{ziel={t,p:z,z:performance.now()};t.scrollTo({left:z,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})};
+const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){if(!weiter())hin();return}still=h>1?0:still+1;if(still>7){if(!weiter())hin();return}if(performance.now()-t0<2500)requestAnimationFrame(sieh)};requestAnimationFrame(sieh)},o)})();</script>
 </body>
 </html>
