@@ -1028,7 +1028,7 @@ footer{padding:18px 0 30px}
   var order=[1,2,3,4,5,6,0],dw=document.getElementById('days'),out=document.getElementById('dayout'),today=new Date().getDay(),tag=new Date().toDateString(),wahl=today;
   order.forEach(function(i){var b=document.createElement('button');b.type='button';b.className='day'+(i==today?' today':'');b.textContent=H[i][0];b.dataset.i=i;b.addEventListener('click',function(){tagNeu();sel(i)});dw.appendChild(b)});
   /* 25./26.12 und 1./2.1: «Zeiten auf Anfrage»; jeder Tagesknopf prüft sein eigenes Datum in den nächsten 7 Tagen. 24.12 und 31.12 normale Zeiten (Julia 19.12) */
-  var FT={'25.12':'25. Dezember','26.12':'26. Dezember','1.1':'1. Januar','2.1':'2. Januar'};
+  var FT={'24.12':'24. Dezember','25.12':'25. Dezember','26.12':'26. Dezember','31.12':'31. Dezember','1.1':'1. Januar','2.1':'2. Januar'};/* 22.12 K/78: Shore-Buchung 24. und 31.12 geschlossen, daher auf Anfrage */
   function feier(i){var n=new Date(),d=new Date(n.getFullYear(),n.getMonth(),n.getDate()+(i-n.getDay()+7)%7);return FT[d.getDate()+'.'+(d.getMonth()+1)]}
   function sel(i){wahl=i;[].forEach.call(dw.children,function(b){b.setAttribute('aria-pressed',+b.dataset.i==i?'true':'false')});var h=H[i],f=feier(i);
     if(f){out.innerHTML='Zeiten auf Anfrage<small>'+h[1]+', '+f+(i==today?' · heute':'')+' · Online-Buchung jederzeit möglich</small>';return}
