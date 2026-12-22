@@ -1048,7 +1048,6 @@ html body .abschnitt{padding:44px 0}
       <div class="tal-karte rv">
         <div class="kicker">So finden Sie uns</div>
         <h2 class="tal-titel" id="talTitel">Poststrasse 15</h2>
-        <p class="tal-weg">480 m vom Bahnhof · 6 Min. zu Fuss</p>
         <div class="tal-knoepfe">
           <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Burger+House+Poststrasse+15+9630+Wattwil" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>Route planen</a>
           <a class="btn btn-call" href="tel:+41719900428"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>071 990 04 28</a>
@@ -1110,7 +1109,7 @@ html body .abschnitt{padding:44px 0}
 </footer>
 
 <dialog class="rdlg" id="bhImp" aria-labelledby="bhImpT"><h2 id="bhImpT">Impressum</h2><p>Diese Vorschau ist ein Entwurf von Webstudio Mirku, info@webstudio-mirku.ch, und nicht die offizielle Website des Betriebs.</p><p>Gezeigter Betrieb: Burger House, Poststrasse 15, 9630 Wattwil. Inhaber: Maurizio Calvello. Telefon 071&nbsp;990&nbsp;04&nbsp;28.</p><p>Kundenstimmen: öffentliches Google-Profil des Betriebs. Bilder: Illustrationen, keine Fotos.</p><button class="rzu" type="button">Schliessen</button></dialog>
-<dialog class="rdlg" id="bhDat" aria-labelledby="bhDatT"><h2 id="bhDatT">Datenschutz</h2><p>Diese Vorschau ist ein Entwurf von Webstudio Mirku. Beim Aufruf speichert der Anbieter GitHub die IP-Adresse. Die Schriften kommen von Google Fonts, dabei erhält auch Google die IP-Adresse. Die Seite setzt keine Cookies.</p><p>Die Besuche zählt der Dienst Umami, ebenfalls ohne Cookies.</p><p>Die gewählte Farbe merkt sich Ihr Browser auf Ihrem Gerät. Die Abholliste bleibt auf dieser Seite, nichts wird gesendet.</p><p>Ein Klick auf die Telefonnummer oder auf Route öffnet Ihre Telefon-App oder Google Maps.</p><button class="rzu" type="button">Schliessen</button></dialog>
+<dialog class="rdlg" id="bhDat" aria-labelledby="bhDatT"><h2 id="bhDatT">Datenschutz</h2><p>Diese Vorschau ist ein Entwurf von Webstudio Mirku. Beim Aufruf speichert der Anbieter GitHub die IP-Adresse. Die Schriften kommen von Google Fonts, dabei erhält auch Google die IP-Adresse. Die Seite setzt keine Cookies.</p><p>Die Besuche zählt der Dienst Umami, ebenfalls ohne Cookies.</p><p>Die gewählte Farbe merkt sich Ihr Browser auf Ihrem Gerät. Die Abholliste bleibt auf dieser Seite. Klicks auf Gerichte zählt Umami mit.</p><p>Ein Klick auf die Telefonnummer oder auf Route öffnet Ihre Telefon-App oder Google Maps.</p><button class="rzu" type="button">Schliessen</button></dialog>
 <div class="leiste" id="leiste" aria-hidden="true">
   <a class="btn btn-call" href="tel:+41719900428" tabindex="-1">Anrufen</a>
   <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Burger+House+Poststrasse+15+9630+Wattwil" target="_blank" rel="noopener" tabindex="-1">Route</a>
@@ -2034,5 +2033,21 @@ var a=M.map(function(m){return m.getBoundingClientRect().height;});h.classList.r
 M.forEach(function(m,i){m.style.height=Math.ceil(a[i])+"px";});void h.offsetHeight;h.classList.remove("mini-still");}
 mess();addEventListener("load",mess);var t;addEventListener("resize",function(){clearTimeout(t);t=setTimeout(mess,120);});})();</script>
 <script>/* 22.12 Impressum/Datenschutz: zu mit Knopf, Esc oder Klick daneben */(function(){var D=document;[].forEach.call(D.querySelectorAll('.fuss [data-auf]'),function(b){b.addEventListener('click',function(e){e.stopPropagation();var d=D.getElementById(b.getAttribute('data-auf'));if(d.showModal){if(!d.open)d.showModal();}else d.setAttribute('open','');});});[].forEach.call(D.querySelectorAll('.rdlg'),function(d){function zu(){if(d.close)d.close();else d.removeAttribute('open');}d.querySelector('.rzu').addEventListener('click',zu);d.addEventListener('click',function(e){var r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)zu();});d.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();zu();}});});})();</script>
+<script id="wisch-22-12">/* Ruhiges Wischen mit dem Finger blaettert eine Karte weiter, statt zurueckzuspringen */
+(()=>{let b=null,lauf=0,ziel=null;
+const rund=(P,x)=>{let k=0;P.forEach((p,i)=>{if(Math.abs(p-x)<Math.abs(P[k]-x))k=i});return k};
+const spur=e=>{for(;e&&e.nodeType===1&&e!==document.body;e=e.parentElement){if(e.matches('input,select,textarea'))return null;if(e.scrollWidth-e.clientWidth<9)continue;const c=getComputedStyle(e);if(!/auto|scroll/.test(c.overflowX))continue;return /^(x|inline|both) mandatory/.test(c.scrollSnapType)&&c.direction!=='rtl'?e:null}return null};
+const punkte=t=>{const c=getComputedStyle(t),r=t.getBoundingClientRect(),w=t.clientWidth,m=t.scrollWidth-w,px=v=>/%$/.test(v)?parseFloat(v)*w/100:parseFloat(v)||0,l=px(c.scrollPaddingLeft),q=px(c.scrollPaddingRight),P=[];
+const geh=e=>{for(const k of e.children){const s=getComputedStyle(k),a=s.scrollSnapAlign.split(' ').pop();if(a==='none'){geh(k);continue}const z=k.getBoundingClientRect();if(!z.width)continue;const x=z.left-r.left-t.clientLeft+t.scrollLeft-px(s.scrollMarginLeft),y=x+z.width+px(s.scrollMarginLeft)+px(s.scrollMarginRight);
+P.push(Math.max(0,Math.min(m,a==='center'?(x+y)/2-(l+w-q)/2:a==='end'?y-w+q:x-l)))}};geh(t);
+return P.sort((x,y)=>x-y).filter((p,i)=>!i||p-P[i-1]>2)};
+const o={passive:true,capture:true};
+addEventListener('touchstart',e=>{lauf++;b=null;if(e.touches.length!==1||(window.visualViewport&&visualViewport.scale>1.05))return;const t=spur(e.target);if(!t)return;const f=e.touches[0],s=t.scrollLeft,u=ziel&&ziel.t===t&&performance.now()-ziel.z<900;b={t,s,a:u?ziel.p:s,x:f.clientX,y:f.clientY};ziel=null},o);
+addEventListener('touchcancel',()=>{b=null},o);
+addEventListener('touchend',e=>{const g=b;b=null;if(!g||e.touches.length)return;const t=g.t,f=e.changedTouches[0],dx=f.clientX-g.x,dy=f.clientY-g.y,d=dx<0?1:-1;
+if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)*1.2||(t.scrollLeft-g.s)*d<8)return;/* nur wenn der Browser die Spur selbst mitgezogen hat */
+const P=punkte(t),i=rund(P,g.a),z=P[i+d];if(z===undefined)return;const n=++lauf,t0=performance.now();let v=t.scrollLeft,still=0;
+const weiter=()=>(rund(P,t.scrollLeft)-i)*d>0,hin=()=>{ziel={t,p:z,z:performance.now()};t.scrollTo({left:z,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})};
+const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){if(!weiter())hin();return}still=h>1?0:still+1;if(still>7){if(!weiter())hin();return}if(performance.now()-t0<2500)requestAnimationFrame(sieh)};requestAnimationFrame(sieh)},o)})();</script>
 </body>
 </html>
