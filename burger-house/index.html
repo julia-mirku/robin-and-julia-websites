@@ -221,7 +221,7 @@ html.fry-zieht,html.fry-zieht *{cursor:grabbing!important;-webkit-user-select:no
 .dip-tipp{white-space:nowrap} /* 20.12 «Ziehen Sie…» ist laenger: Spalte bleibt so breit wie vorher, Hinweis bricht um */ @media (min-width:861px){.dips-box .dip-tipp{width:0;min-width:100%;white-space:normal}.dips-box{min-width:301px}}
 @media (max-width:640px){.dip-tipp{font-size:12.5px;margin:0 0 -2px 0}}
 .pommes.fertig .dip-tipp{opacity:1}
-.pommes.fertig .dip-tipp.weg{opacity:0}
+.pommes.fertig .dip-tipp.weg{opacity:0}.dip-tipp{pointer-events:none}
 .topf{transition:transform .25s ease}
 .tuete{overflow:visible}
 .wack.hoch{animation:note .45s cubic-bezier(.3,1.5,.5,1) both}
@@ -1447,6 +1447,12 @@ wacks.forEach(function(w){w.addEventListener("animationend",function(){w.classLi
     if(!e.isPrimary||(e.pointerType==="mouse"&&e.button!==0)||!pm.classList.contains("fertig"))return;
     e.preventDefault();if(drag)loslassen(null,true);/* altes Loslassen kam nie an (ausserhalb des Fensters): neu greifen */
     stopAlles();greifen(e);
+  });
+  /* Maus knapp neben der (gerade zurueckfahrenden) Pommes: trotzdem greifen, bis 8 px um das Staebchen */
+  (feld.parentNode||feld).addEventListener("pointerdown",function(e){
+    if(e.pointerType==="touch"||fry.contains(e.target)||!e.isPrimary||e.button!==0||!pm.classList.contains("fertig"))return;
+    var r=fry.getBoundingClientRect();if(e.clientX<r.left-8||e.clientX>r.right+8||e.clientY<r.top-8||e.clientY>r.bottom+8)return;
+    e.preventDefault();if(drag)loslassen(null,true);stopAlles();greifen(e);
   });
   function greifen(e){
     messen();try{fry.setPointerCapture(e.pointerId);}catch(x){}
