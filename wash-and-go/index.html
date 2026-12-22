@@ -71,6 +71,10 @@ h1{font-size:clamp(38px,3.6vw,54px);font-weight:900}
 .punkt{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ffc55c;margin-right:8px}
 .offen .punkt{background:#63dc8f}
 
+/* Oeffnen: bis das Foto der Wand da ist, steht eine unscharfe Vorschau; die Leuchtringe erst mit dem Foto */
+.innen:not(.da) img{background:url(data:image/webp;base64,UklGRjADAABXRUJQVlA4ICQDAABQKQCdASrIAGoAPvFmp1A7NTSmt/w822AeCWUDsB1ib0qgHnc+E/+Hlz9UC+2QF/7ztu3L6M2Wgo4+ZA1RbP6KYpqIhAAqDP43lTOge/Mdb/frwnmdFfEQI2FohnLVKlOrGBiArP1JVXwBAliKbizZ7w6VxJh/bE/N2swYe3905qXFzSLmTkXg6tjNm/toZTvCoPMix8jd14FKl+bxxBW6JBCyZo6M/h85TaX7rjOrvy33Tl8vLKe7y9szDkT6vQPNtZhHu/hxxRdzLFWTB1CuSL9LQpHrQHt2rOOM3Jo0NSjM6Sshlth1IFmiuNKWqE0blTp3ncHJCkz8xYNS0zjL3N6G/ZevrCPUlt26I90jvtPhWOr70h41VPNm5EaN6nlsue8iIy/rFr8kOcgGIm0+oC72FcgbUuqgVxDUW0YBBrPhPDplhHKOlqZ6eGE8eGqY6gAA/u+9UqKIOoFYRrvUPbkCJ99XpAu8xDAPVsWBC3n3nZbL6oE2Yo6YxcjO0lPQ+SWcvI1x2QQLkN/ObcYx+SuEJomojSFC7ay04+LKQDLtfqYStBurw6Lg/S2k9jEGJ7OcZ+xYyDUFovOFZvN3T30ErV91DJBhTjnrhQ1g4YncUXapQFJeaFyBrMw4jYFLx4gPayVqSIqxEoD8pKmx2A5pINWOmRSB9QItG+0rMcqitcQ5EbdE9mT51LMqYIu3w5MGKkGFGY6ko5kVLcqwJgJ73KCRr4ALpq0rNo79o5Tr/to0aQRfwBB9bJdWXhuyeoeQkSRhM2sHcPG5pVVexDb+GVnhn+wX1RRRPoVcQwD9xf7dncw5WkgmB5ej3+v/PXn6VDfAyjbK9xWh3O3oXgCga+9T/Y7mnI2kxEuHOJ2tmMReC+VCL+sigoUvqfchlaf0OqRom6zRZw/hD2RpO57u1eaBSut6U0l39vanHcjQ3uNL/qVi9J52QevqBAwG8TTZPP1FZ6JCAows8559n1lSEDFa2EN0AbEpjCRdvVlGnhqNFP7fi/uXY27g+td4WXxLww4g45nhHsRoFHkNvvrHIehVG5E2va5gTT7HvU8SAAA=) 0 0/100% 100% no-repeat}
+.innen svg{transition:opacity .25s}.innen:not(.da) svg{opacity:0}
+
 /* Tafel */
 .tafel{padding:13px 18px 14px}
 .tafel h2{font-size:21px;letter-spacing:0}
@@ -236,7 +240,7 @@ dialog h2{font-size:26px;margin-bottom:12px}dialog p{margin-bottom:12px}
   </div>
  </div>
  <div class="foto r" id="foto">
-  <div class="innen" id="innen"><img src="wand.webp" width="2197" height="1166" alt="Die Wand mit 16 Maschinen in der Filiale West" data-ta="aw" fetchpriority="high"><canvas id="wasser" aria-hidden="true"></canvas><svg id="zonen" viewBox="0 0 2197 1166"></svg></div>
+  <div class="innen" id="innen"><img src="wand.webp" width="2197" height="1166" alt="Die Wand mit 16 Maschinen in der Filiale West" data-ta="aw" fetchpriority="high"><script>(function(i){function da(){(i.decode?i.decode():Promise.resolve()).catch(function(){}).then(function(){i.parentNode.classList.add('da')})}i.addEventListener('load',da);i.addEventListener('error',da);if(i.complete&&i.naturalWidth)da()})(document.querySelector('#innen img'));</script><canvas id="wasser" aria-hidden="true"></canvas><svg id="zonen" viewBox="0 0 2197 1166"></svg></div>
   <div class="schild" id="schild" aria-hidden="true"></div>
  </div>
  <div class="haelften" id="haelften"><button data-h="l" aria-pressed="false">Nr. 1–4, 9–12</button><button data-h="r" aria-pressed="true">Nr. 5–8, 13–16</button></div>
