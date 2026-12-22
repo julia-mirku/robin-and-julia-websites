@@ -439,20 +439,20 @@ function zuklappen(){qs.forEach(function(o){o.style.alignSelf=o.style.height="";
 function weg_(){var o=$(".quote.auf",sp);if(!o)return;var a=o.getBoundingClientRect(),b=sp.getBoundingClientRect();if(a.right<b.left+a.width*.5||a.left>b.right-a.width*.5){zuklappen();var c=sp.getBoundingClientRect();if(c.bottom<200)scrollBy({top:c.top-100,behavior:"instant"})}}
 var t1,t2;sp.addEventListener("scroll",function(){clearTimeout(t1);t1=setTimeout(function(){zi=null;an();weg_()},120)},{passive:true});var bw=innerWidth;addEventListener("resize",function(){clearTimeout(t2);t2=setTimeout(function(){if(innerWidth!==bw){bw=innerWidth;zuklappen()}bau()},150)});addEventListener("load",bau);bau();
 /* Öffnungszeiten, Zürcher Zeit */
-var D,ch,heute,h,so20,wh26,AF,d0,offen,tx,tg=$("#tage");
+var D,ch,heute,h,so20,wh26,AF,SZ,d0,offen,tx,tg=$("#tage");
 function uhr(){D=[["So","Sonntag"],["Mo","Montag",9,20],["Di","Dienstag",9,20],["Mi","Mittwoch",9,20],["Do","Donnerstag",9,20],["Fr","Freitag",9,20],["Sa","Samstag",9,19]];ch=new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Zurich"}));heute=ch.getDay();h=ch.getHours()+ch.getMinutes()/60;
 so20=ch.getFullYear()===2026&&ch.getMonth()===11&&ch.getDate()>13&&ch.getDate()<21;if(so20)D[0]=["So","Sonntag",10,17];
 /* 25. und 26.12.2026 geschlossen, laut Google */
 wh26=ch.getFullYear()===2026&&ch.getMonth()===11&&ch.getDate()>20&&ch.getDate()<28;if(wh26){D[5]=["Fr","Freitag"];D[6]=["Sa","Samstag"]}
-/* 1. und 2.1.: Zeiten des Salons unbekannt, darum nie «offen» */
-AF={"2027-1-1":["Neujahr","1.&nbsp;Januar"],"2027-1-2":["Berchtoldstag","2.&nbsp;Januar"]};
+/* 1.1.: Zeiten des Salons unbekannt, darum nie «offen»; 24.12. und 2.1. laut Online-Buchung, 31.12. übliche Zeiten */
+AF={"2027-1-1":["Neujahr","1.&nbsp;Januar"]};SZ={"2026-12-24":[9,17,"24.&nbsp;Dezember"],"2027-1-2":[9,18,"2.&nbsp;Januar"]};
 function datum(i){var x=new Date(ch.getFullYear(),ch.getMonth(),ch.getDate()+(i+6)%7-(heute+6)%7);return x.getFullYear()+"-"+(x.getMonth()+1)+"-"+x.getDate()}
-D.forEach(function(d,i){var a=AF[datum(i)];if(a)D[i]=[d[0],d[1],0,0,a]});
+D.forEach(function(d,i){var a=AF[datum(i)],s=SZ[datum(i)];if(a)D[i]=[d[0],d[1],0,0,a];if(s)D[i]=[d[0],d[1],s[0],s[1],0,s[2]]});
 d0=D[heute];offen=d0[2]&&h>=d0[2]&&h<d0[3];
 if(d0[4])tx=d0[4][0]+" · Zeiten auf Anfrage";else if(offen)tx="Jetzt offen bis "+d0[3]+" Uhr";else if(d0[2]&&h<d0[2])tx="Heute ab "+d0[2]+" Uhr offen";else{var m=(heute+1)%7;tx=D[m][4]?"Jetzt geschlossen":D[m][2]?"Morgen ab "+D[m][2]+" Uhr offen":"Montag ab 9 Uhr offen"}
 $("#jetzt").textContent=tx;$("#pkt").classList.toggle("aus",!offen)}
 uhr();
-function tag(i){$$("button",tg).forEach(function(b){var o=+b.dataset.d===i;b.classList.toggle("an",o);b.setAttribute("aria-pressed",o)});var d=D[i],n=[];if(d[4]){$("#zeit").innerHTML="<b>"+d[4][0]+" ·<br>Zeiten&nbsp;auf&nbsp;Anfrage</b><small>"+(i===heute?"Heute · ":"")+d[1]+", "+d[4][1]+"</small>";return}if(i===heute)n.push("Heute"+(d[2]?(offen?", jetzt offen":", jetzt geschlossen"):""));if(i===0&&so20)n.push("Nur am 20.&nbsp;Dezember");if(wh26&&(i===5||i===6))n.push("Nur am "+(i+20)+".&nbsp;Dezember");if(i===6&&!wh26)n.push("Online-Termine bis 18 Uhr");$("#zeit").innerHTML="<b>"+d[1]+(d[2]?" "+d[2]+" bis&nbsp;"+d[3]+"&nbsp;Uhr":" geschlossen")+"</b><small>"+(n.join(" · ")||"&nbsp;")+"</small>"}
+function tag(i){$$("button",tg).forEach(function(b){var o=+b.dataset.d===i;b.classList.toggle("an",o);b.setAttribute("aria-pressed",o)});var d=D[i],n=[];if(d[4]){$("#zeit").innerHTML="<b>"+d[4][0]+" ·<br>Zeiten&nbsp;auf&nbsp;Anfrage</b><small>"+(i===heute?"Heute · ":"")+d[1]+", "+d[4][1]+"</small>";return}if(i===heute)n.push("Heute"+(d[2]?(offen?", jetzt offen":", jetzt geschlossen"):""));if(i===0&&so20)n.push("Nur am 20.&nbsp;Dezember");if(wh26&&(i===5||i===6))n.push("Nur am "+(i+20)+".&nbsp;Dezember");if(d[5])n.push("Nur am "+d[5]);if(i===6&&!wh26&&!d[5])n.push("Online-Termine bis 18 Uhr");$("#zeit").innerHTML="<b>"+d[1]+(d[2]?" "+d[2]+" bis&nbsp;"+d[3]+"&nbsp;Uhr":" geschlossen")+"</b><small>"+(n.join(" · ")||"&nbsp;")+"</small>"}
 [1,2,3,4,5,6,0].forEach(function(i){var b=document.createElement("button");b.type="button";b.dataset.d=i;b.textContent=D[i][0];b.setAttribute("aria-label",D[i][1]);b.addEventListener("click",function(){tag(i)});tg.appendChild(b)});
 function frei(){$$("button",tg).forEach(function(b){var d=D[+b.dataset.d];b.classList.toggle("frei",!d[2]&&!d[4])})}frei();tag(heute);
 /* Tab blieb offen: Status und Tag neu rechnen, ein selbst gewählter Tag bleibt gewählt */
