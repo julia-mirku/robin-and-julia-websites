@@ -319,6 +319,8 @@ main{position:relative}
 @media(min-width:1000px) and (max-width:1180px){.k3{grid-template-columns:repeat(3,minmax(0,1fr))}.navi{grid-column:auto}.n-i{gap:10px;padding:14px 16px 16px}.n-i b{white-space:nowrap;font-size:16px}.n-i .k{padding:0 14px}}
 @media(max-width:999px){.navi svg{max-height:210px}}
 @media(max-width:600px){.navi svg{max-height:176px;margin-top:6px}.n-i{padding:10px 16px 12px}}
+/* Grosse Schrift am Telefon, K76 */
+@media(max-width:820px){.hero h1 span{white-space:normal!important}}
 </style>
 </head>
 <body>
@@ -424,7 +426,7 @@ main{position:relative}
 <div class="d-t"><small class="m" id="dm"></small><h2 id="dt"></h2><div class="p" id="dp"></div><dl id="dl"></dl><ul id="du"></ul><div class="d-k"><a class="k k1" id="dwa" href="https://wa.me/41763374643" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4A8 8 0 1 1 8 18.8zM9 8.6c-.6 2.6 3.8 7 6.4 6.4l.5-1.7-2-1-1 .9c-1-.5-1.6-1.1-2.1-2.1l.9-1-1-2z"/></svg> Probefahrt anfragen</a><a class="k k2" href="tel:+41763374643"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l1.6 4.4L8.4 10a12 12 0 0 0 5.6 5.6l1.6-2.2L20 15v4a1.5 1.5 0 0 1-1.6 1.5C10.600 20 4 13.400 3.500 5.600A1.500 1.500 0 0 1 5 4z"/></svg> 076 337 46 43</a><a id="das" href="https://www.autoscout24.ch/de/s/seller-1847638" target="_blank" rel="noopener">Inserat auf AutoScout24</a></div></div></div></dialog>
 <dialog id="gross" aria-label="Grossansicht"><button type="button" class="zu" data-zu aria-label="Schliessen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><img id="gimg" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt=""><p id="gt"></p></dialog>
 <dialog id="impressum" class="klein" aria-labelledby="i1"><button type="button" class="zu" data-zu aria-label="Schliessen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="i1">Impressum</h2><p>AS Autopark GmbH<br>St. Gallerstrasse 188<br>8404 Winterthur</p><p>Geschäftsführer: Adnan Al Shaghore</p><p>Telefon: <a href="tel:+41763374643">076 337 46 43</a></p><p>UID: CHE-359.093.342</p></dialog>
-<dialog id="datenschutz" class="klein" aria-labelledby="i2"><button type="button" class="zu" data-zu aria-label="Schliessen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="i2">Datenschutz</h2><p>Verantwortlich: AS Autopark GmbH, St.&nbsp;Gallerstrasse&nbsp;188, 8404&nbsp;Winterthur, 076&nbsp;337&nbsp;46&nbsp;43.</p><p>Diese Website setzt keine Cookies. Beim Aufruf verarbeitet der Hoster technisch nötige Daten wie die IP-Adresse.</p><p>Links zu WhatsApp, Google Maps und AutoScout24 öffnen deren Seiten. Dort gelten deren&nbsp;Datenschutzhinweise.</p></dialog>
+<dialog id="datenschutz" class="klein" aria-labelledby="i2"><button type="button" class="zu" data-zu aria-label="Schliessen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="i2">Datenschutz</h2><p>Verantwortlich: AS Autopark GmbH, St.&nbsp;Gallerstrasse&nbsp;188, 8404&nbsp;Winterthur, 076&nbsp;337&nbsp;46&nbsp;43.</p><p>Diese Website setzt keine Cookies. Beim Aufruf verarbeitet der Hoster technisch nötige Daten wie die IP-Adresse. Besuche, Klicks, Scrolltiefe und Verweildauer werden mit Umami gezählt, ohne Cookies.</p><p>Links zu WhatsApp, Google Maps und AutoScout24 öffnen deren Seiten. Dort gelten deren&nbsp;Datenschutzhinweise.</p></dialog>
 
 <script>
 (function(){"use strict";
@@ -741,6 +743,48 @@ addEventListener("online",function(){/* Netz wieder da: alles Kaputte noch einma
   kaputtImg.slice().forEach(function(img){imgNeu(img,"o"+Date.now()%1e4)});
   Object.keys(stand).forEach(function(a){var s=stand[a];if(s.ok)return;var im=new Image(),k="o"+Date.now()%1e4;if(maske[a]&&!bild[a])im.crossOrigin="anonymous";im.onload=function(){s.ok=1;ersetze(a,k)};im.src=mitR(a,k)})});
 if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);else start();
+})();
+</script>
+<script id="wisch-22-12">/* Ruhiges Wischen mit dem Finger blaettert eine Karte weiter, statt zurueckzuspringen */
+(()=>{let b=null,lauf=0,ziel=null;
+const rund=(P,x)=>{let k=0;P.forEach((p,i)=>{if(Math.abs(p-x)<Math.abs(P[k]-x))k=i});return k};
+const spur=e=>{for(;e&&e.nodeType===1&&e!==document.body;e=e.parentElement){if(e.matches('input,select,textarea'))return null;if(e.scrollWidth-e.clientWidth<9)continue;const c=getComputedStyle(e);if(!/auto|scroll/.test(c.overflowX))continue;return /^(x|inline|both) mandatory/.test(c.scrollSnapType)&&c.direction!=='rtl'?e:null}return null};
+const punkte=t=>{const c=getComputedStyle(t),r=t.getBoundingClientRect(),w=t.clientWidth,m=t.scrollWidth-w,px=v=>/%$/.test(v)?parseFloat(v)*w/100:parseFloat(v)||0,l=px(c.scrollPaddingLeft),q=px(c.scrollPaddingRight),P=[];
+const geh=e=>{for(const k of e.children){const s=getComputedStyle(k),a=s.scrollSnapAlign.split(' ').pop();if(a==='none'){geh(k);continue}const z=k.getBoundingClientRect();if(!z.width)continue;const x=z.left-r.left-t.clientLeft+t.scrollLeft-px(s.scrollMarginLeft),y=x+z.width+px(s.scrollMarginLeft)+px(s.scrollMarginRight);
+P.push(Math.max(0,Math.min(m,a==='center'?(x+y)/2-(l+w-q)/2:a==='end'?y-w+q:x-l)))}};geh(t);
+return P.sort((x,y)=>x-y).filter((p,i)=>!i||p-P[i-1]>2)};
+const o={passive:true,capture:true};
+addEventListener('touchstart',e=>{lauf++;b=null;if(e.touches.length!==1||(window.visualViewport&&visualViewport.scale>1.05))return;const t=spur(e.target);if(!t)return;const f=e.touches[0],s=t.scrollLeft,u=ziel&&ziel.t===t&&performance.now()-ziel.z<900;b={t,s,a:u?ziel.p:s,x:f.clientX,y:f.clientY};ziel=null},o);
+addEventListener('touchcancel',()=>{b=null},o);
+addEventListener('touchend',e=>{const g=b;b=null;if(!g||e.touches.length)return;const t=g.t,f=e.changedTouches[0],dx=f.clientX-g.x,dy=f.clientY-g.y,d=dx<0?1:-1;
+if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)*1.2||(t.scrollLeft-g.s)*d<8)return;/* nur wenn der Browser die Spur selbst mitgezogen hat */
+const P=punkte(t),i=rund(P,g.a),z=P[i+d];if(z===undefined)return;const n=++lauf,t0=performance.now();let v=t.scrollLeft,still=0;
+const weiter=()=>(rund(P,t.scrollLeft)-i)*d>0,hin=()=>{ziel={t,p:z,z:performance.now()};t.scrollTo({left:z,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})};
+const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){if(!weiter())hin();return}still=h>1?0:still+1;if(still>7){if(!weiter())hin();return}if(performance.now()-t0<2500)requestAnimationFrame(sieh)};requestAnimationFrame(sieh)},o)})();</script>
+<script id="menue-zu-22-12">
+/* Tipp daneben 22.12.2026: Safari auf dem iPhone meldet beim Tippen auf Fotos und Flaechen keinen Klick, deshalb blieb das Menue offen.
+   Kommt nach einem kurzen Tipp kein Klick, wird genau einer nachgereicht. Wischen, Links, Knoepfe und Felder bleiben unberuehrt, die Maus auch. */
+(function(){
+  if(window.__menueZu||!window.PointerEvent||!('ontouchstart' in window))return;window.__menueZu=1;
+  var T=null,klick=0,uhr=0,gerollt=0,nach=null;
+  var AKTIV='a,button,input,select,textarea,label,summary,option,video,audio,iframe,[role=button],[role=tab],[role=slider],[onclick],[contenteditable]';
+  addEventListener('scroll',function(){gerollt=Date.now()},{passive:true,capture:true});
+  addEventListener('click',function(e){
+    if(!e.isTrusted)return;klick=Date.now();clearTimeout(uhr);
+    /* echter Klick kommt doch noch: nicht zweimal zaehlen */
+    if(nach&&nach.z===e.target&&klick-nach.t<700)e.stopImmediatePropagation();
+    nach=null},true);
+  addEventListener('touchstart',function(e){
+    clearTimeout(uhr);var t=e.touches[0],z=e.target;z=z&&z.nodeType===3?z.parentElement:z;
+    T=e.touches.length>1||!z||!z.closest||z.closest(AKTIV)||Date.now()-gerollt<150?null:{x:t.clientX,y:t.clientY,s:scrollY,t:Date.now(),z:z}},{passive:true,capture:true});
+  addEventListener('touchmove',function(e){var t=e.touches[0];if(T&&(e.touches.length>1||Math.abs(t.clientX-T.x)>10||Math.abs(t.clientY-T.y)>10))T=null},{passive:true,capture:true});
+  addEventListener('touchcancel',function(){T=null},{passive:true,capture:true});
+  addEventListener('touchend',function(e){
+    var a=T;T=null;if(!a||e.touches.length||Date.now()-a.t>500)return;
+    uhr=setTimeout(function(){
+      if(e.defaultPrevented||klick>=a.t||Math.abs(scrollY-a.s)>4||!a.z.isConnected)return;
+      nach={z:a.z,t:Date.now()};
+      a.z.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,composed:true,view:window,detail:1,clientX:a.x,clientY:a.y}))},150)},{passive:true,capture:true});
 })();
 </script>
 </body>
