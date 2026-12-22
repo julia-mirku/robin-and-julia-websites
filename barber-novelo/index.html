@@ -359,6 +359,9 @@ dialog:not(#menue){width:min(620px,calc(100vw - 32px));padding:20px 28px 18px}di
 .misch.leer .summe .gross,.misch.leer .summe small{visibility:hidden}.misch.leer .hinw{display:block}
 .misch.leer #misch-buchen{opacity:.35;pointer-events:none;cursor:default}
 .entw{margin-top:10px;font-size:13px;line-height:1.4;color:#a9b1b7}
+/* Grosse Schrift am Telefon, K76 */
+@media(max-width:700px){.stat div{grid-template-columns:minmax(88px,max-content) 1fr!important}.note{width:auto!important;max-width:100%!important}.kopfz h2{overflow-wrap:break-word!important;hyphens:manual!important}}
+@media(max-width:700px) and (min-height:501px){.buehne{height:clamp(330px,max(57svh,100svh - 322px),600px)}}/* 22.12 erster Bildschirm: Foto fuellt bis unten, naechster Block schaut nicht herein */
 </style>
 </head>
 <body>
@@ -460,7 +463,7 @@ dialog:not(#menue){width:min(620px,calc(100vw - 32px));padding:20px 28px 18px}di
 </div></section>
 
 <section class="sec st" id="stimmen" aria-labelledby="h-stimmen"><div class="wrap">
-  <div class="kopfz auf"><picture class="licht" aria-hidden="true"><img src="img/fenster_5.webp" width="1100" height="489" loading="lazy" decoding="async" alt=""></picture><h2 id="h-stimmen">«Cut so guet, grad Beförderung&nbsp;becho»<span>Marc Klauser auf Google</span></h2>
+  <div class="kopfz auf"><picture class="licht" aria-hidden="true"><img src="img/fenster_5.webp" width="1100" height="489" loading="lazy" decoding="async" alt=""></picture><h2 id="h-stimmen">«Cut so guet, grad Beför&shy;derung&nbsp;becho»<span>Marc Klauser auf Google</span></h2>
     <a class="note" href="https://www.google.com/maps/search/?api=1&amp;query=Barber+Novelo+Gossauerstrasse+16+9100+Herisau" target="_blank" rel="noopener"><b>5,0</b><span><i aria-hidden="true">★★★★★</i><u>47 Bewertungen auf&nbsp;Google</u></span></a></div>
   <div class="kar auf" id="k-stimmen" data-kar>
     <div class="bahn" tabindex="0" role="group" aria-label="Bewertungen"><article class="sti"><p>«Der Fade sitzt komplett sauber, die Übergänge sind brutal und jedes Detail wird perfekt ausgearbeitet.»</p><footer>Bojan Trifkovic<span>Google</span></footer></article><article class="sti"><p>«Besonders hervorheben möchte ich, dass hier nicht einfach nur mit der Maschine ein 08/15-Haarschnitt gemacht wird. Stattdessen steckt echtes Handwerk dahinter.»</p><footer>Nivek_Explores<span>Google</span></footer></article><article class="sti"><p>«Meine beide Jungs waren sehr zufrieden mit ihren neuen Frisuren. Sehr freundlich. Jeder Handgriff sitzt und er hat mit viel Liebe zum Detail gearbeitet.»</p><footer>Lorena Lüchinger<span>Google</span></footer></article><article class="sti"><p>«Er weiss was er macht. Nach langem suchen mal wieder richtig zufrieden.»</p><footer>Pirmin Harb<span>Google</span></footer></article><article class="sti"><p>«Endlich habe ich den Barbier gefunden, den ich schon lange gesucht habe und gebraucht habe! Ich komme auf&nbsp;jeden&nbsp;Fall wieder.»</p><footer>Emanuele Giambruno<span>Google</span></footer></article><article class="sti"><p>«Endlich einer der sein Fach versteht und weiss wie mit Schere, Messer und Maschine umzugehen ist. Saubere Schnitttechniken vom&nbsp;feinsten.»</p><footer>Daniele Imondi<span>Google</span></footer></article></div>
@@ -488,7 +491,7 @@ dialog:not(#menue){width:min(620px,calc(100vw - 32px));padding:20px 28px 18px}di
 <nav aria-label="Menü"><a href="#schnitte" data-zu>Schnitte</a><a href="#preise" data-zu>Preise</a><a href="#handwerk" data-zu>Handwerk</a><a href="#shop" data-zu>Shop</a><a href="#kontakt" data-zu>Kontakt</a></nav>
 <a class="btn n" href="https://salonkee.ch/salon/barber-novelo?lang=de" target="_blank" rel="noopener">Termin buchen</a></dialog>
 <dialog id="impressum" aria-labelledby="d1"><h2 id="d1">Impressum</h2><p>Barber Novelo<br>Gossauerstrasse 16<br>9100 Herisau</p><p>Telefon <a href="tel:+41794230754">079 423 07 54</a></p><button class="btn" type="button" data-zu>Schliessen</button></dialog>
-<dialog id="datenschutz" aria-labelledby="d2"><h2 id="d2">Datenschutz</h2><p>Diese Website setzt keine Cookies und hat keine Formulare. Beim Aufruf verarbeitet der Hoster technische Daten wie die <span class="nw">IP-Adresse</span>.</p><p>Salonkee, WhatsApp, Instagram und Google Maps öffnen sich erst nach einem Klick. Dort gelten die Regeln der jeweiligen&nbsp;Anbieter.</p><p>Fragen zum Datenschutz: <a href="tel:+41794230754">079 423 07 54</a></p><button class="btn" type="button" data-zu>Schliessen</button></dialog>
+<dialog id="datenschutz" aria-labelledby="d2"><h2 id="d2">Datenschutz</h2><p>Diese Website setzt keine Cookies und hat keine Formulare. Beim Aufruf verarbeitet der Hoster technische Daten wie die <span class="nw">IP-Adresse</span>. Besuche, Klicks, Scrolltiefe und Verweildauer werden mit Umami gezählt, ohne Cookies.</p><p>Salonkee, WhatsApp, Instagram und Google Maps öffnen sich erst nach einem Klick. Dort gelten die Regeln der jeweiligen&nbsp;Anbieter.</p><p>Fragen zum Datenschutz: <a href="tel:+41794230754">079 423 07 54</a></p><button class="btn" type="button" data-zu>Schliessen</button></dialog>
 
 <script>
 (function(){
@@ -663,5 +666,21 @@ addEventListener("online",function(){/* Netz wieder da: alles Kaputte noch einma
 if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);else start();
 })();
 </script>
+<script id="wisch-22-12">/* Ruhiges Wischen mit dem Finger blaettert eine Karte weiter, statt zurueckzuspringen */
+(()=>{let b=null,lauf=0,ziel=null;
+const rund=(P,x)=>{let k=0;P.forEach((p,i)=>{if(Math.abs(p-x)<Math.abs(P[k]-x))k=i});return k};
+const spur=e=>{for(;e&&e.nodeType===1&&e!==document.body;e=e.parentElement){if(e.matches('input,select,textarea'))return null;if(e.scrollWidth-e.clientWidth<9)continue;const c=getComputedStyle(e);if(!/auto|scroll/.test(c.overflowX))continue;return /^(x|inline|both) mandatory/.test(c.scrollSnapType)&&c.direction!=='rtl'?e:null}return null};
+const punkte=t=>{const c=getComputedStyle(t),r=t.getBoundingClientRect(),w=t.clientWidth,m=t.scrollWidth-w,px=v=>/%$/.test(v)?parseFloat(v)*w/100:parseFloat(v)||0,l=px(c.scrollPaddingLeft),q=px(c.scrollPaddingRight),P=[];
+const geh=e=>{for(const k of e.children){const s=getComputedStyle(k),a=s.scrollSnapAlign.split(' ').pop();if(a==='none'){geh(k);continue}const z=k.getBoundingClientRect();if(!z.width)continue;const x=z.left-r.left-t.clientLeft+t.scrollLeft-px(s.scrollMarginLeft),y=x+z.width+px(s.scrollMarginLeft)+px(s.scrollMarginRight);
+P.push(Math.max(0,Math.min(m,a==='center'?(x+y)/2-(l+w-q)/2:a==='end'?y-w+q:x-l)))}};geh(t);
+return P.sort((x,y)=>x-y).filter((p,i)=>!i||p-P[i-1]>2)};
+const o={passive:true,capture:true};
+addEventListener('touchstart',e=>{lauf++;b=null;if(e.touches.length!==1||(window.visualViewport&&visualViewport.scale>1.05))return;const t=spur(e.target);if(!t)return;const f=e.touches[0],s=t.scrollLeft,u=ziel&&ziel.t===t&&performance.now()-ziel.z<900;b={t,s,a:u?ziel.p:s,x:f.clientX,y:f.clientY};ziel=null},o);
+addEventListener('touchcancel',()=>{b=null},o);
+addEventListener('touchend',e=>{const g=b;b=null;if(!g||e.touches.length)return;const t=g.t,f=e.changedTouches[0],dx=f.clientX-g.x,dy=f.clientY-g.y,d=dx<0?1:-1;
+if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)*1.2||(t.scrollLeft-g.s)*d<8)return;/* nur wenn der Browser die Spur selbst mitgezogen hat */
+const P=punkte(t),i=rund(P,g.a),z=P[i+d];if(z===undefined)return;const n=++lauf,t0=performance.now();let v=t.scrollLeft,still=0;
+const weiter=()=>(rund(P,t.scrollLeft)-i)*d>0,hin=()=>{ziel={t,p:z,z:performance.now()};t.scrollTo({left:z,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})};
+const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){if(!weiter())hin();return}still=h>1?0:still+1;if(still>7){if(!weiter())hin();return}if(performance.now()-t0<2500)requestAnimationFrame(sieh)};requestAnimationFrame(sieh)},o)})();</script>
 </body>
 </html>
