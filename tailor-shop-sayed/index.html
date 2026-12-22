@@ -171,6 +171,10 @@ figcaption span{font-size:15px;color:var(--leise)}
 .kno .heute b,.kno .heute span{color:var(--tinte);font-weight:600}
 .kno em{display:none;font:600 15px/1.2 var(--sans);font-style:normal;color:#b3371f}
 .kno .heute em{display:block}
+.kno .fest:not(.heute) em{display:block;color:var(--leise)}
+@media (max-width:1100px) and (min-width:700px){.kno .fest span i{width:min-content;white-space:normal;margin-inline:auto}}
+@media (max-width:699px){.kno .fest span{font-size:14px}}
+@media (max-width:400px){#kno{grid-template-columns:repeat(4,minmax(0,1fr))}.kno .fest span{font-size:13px}}
 .zu .knopf::before{display:none}
 .heute .knopf{margin-bottom:12px}
 .knopf .ring{inset:-13.6%;width:127.2%;height:127.2%}
@@ -488,6 +492,11 @@ var NS='http://www.w3.org/2000/svg',ruhig=matchMedia('(prefers-reduced-motion:re
 
 /* Knöpfe der Wochentage: angenäht auf den Stoff der Seite, Sonntag nur das leere Knopfloch */
 (function(){
+/* Tage ohne Angabe des Betriebs, «Zeiten auf Anfrage»: Feiertage in Zürich, dazu 24.12., 31.12. und 02.01. Gilt für den nächsten Tag mit diesem Namen, also heute bis in sechs Tagen. */
+var KURZ=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],heut=null;try{var hp=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Zurich',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('-');heut=Date.UTC(+hp[0],hp[1]-1,+hp[2])}catch(_){}
+function feier(t){var d=new Date(t),j=d.getUTCFullYear(),k=(d.getUTCMonth()+1)*100+d.getUTCDate();if([101,102,501,801,1224,1225,1226,1231].indexOf(k)>=0)return true;
+ var a=j%19,b=Math.floor(j/100),c=j%100,h=(19*a+b-Math.floor(b/4)-Math.floor((b-Math.floor((b+8)/25)+1)/3)+15)%30,l=(32+2*(b%4)+2*Math.floor(c/4)-h-c%4)%7,m=Math.floor((a+11*h+22*l)/451),n=h+l-7*m+114,o=Date.UTC(j,Math.floor(n/31)-1,n%31+1),x=Math.round((t-o)/864e5);return [-2,1,39,50].indexOf(x)>=0}
+if(heut)for(var fi=0;fi<7;fi++){var ft=heut+fi*864e5,fd0=new Date(ft),fl=$('#kno li[data-d='+KURZ[fd0.getUTCDay()]+']');if(fl.dataset.d!=='Sun'&&feier(ft)){fl.classList.add('fest');$('span',fl).innerHTML='Zeiten <i>auf Anfrage</i>';if(fi)$('em',fl).textContent=('0'+fd0.getUTCDate()).slice(-2)+'.'+('0'+(fd0.getUTCMonth()+1)).slice(-2)+'.'}}
 var hx=36.3,tag='';try{tag=new Intl.DateTimeFormat('en-GB',{weekday:'short',timeZone:'Europe/Zurich'}).format(new Date())}catch(_){}
 var N={Mon:'mo',Tue:'di',Wed:'mi',Thu:'do_v2',Fri:'fr_v2',Sat:'sa_v2'},ohne={Fri:1,Sat:1};/* bezogener Knopf und Jeansknopf haben keine Löcher */
 $$('#kno li').forEach(function(li){var d=li.dataset.d,h=d===tag,a='<div class="knopf">';if(h)li.classList.add('heute');
