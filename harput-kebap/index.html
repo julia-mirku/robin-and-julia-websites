@@ -365,6 +365,8 @@ html .hero-txt{padding-top:calc(var(--top-h,69px) + 15px)}
 html .hero h1{font-size:17vh}
 html .hero .status{padding-top:6px;padding-bottom:6px}
 }
+/* 22.12 Telefon: erster Bildschirm gleichmaessig verteilt, die Karte schaut unten nicht herein */
+@media(max-width:640px) and (min-height:742px){html{--luft:clamp(0px,(100svh - 742px)/9,22px)}.hero-txt{row-gap:var(--luft)}html.v-new .secnav{margin-top:calc(6px + var(--luft));margin-bottom:calc(28px + 4*var(--luft))}}
 </style>
 </head>
 <body>
@@ -675,10 +677,6 @@ function idx(){return Math.round(rail.scrollLeft/step());}
 function railUI(){const i=idx(); $$('i',dots).forEach((d,k)=>d.classList.toggle('on',k===i));
   $('.arrow.l',rail.parentNode).disabled=rail.scrollLeft<4; $('.arrow.r',rail.parentNode).disabled=rail.scrollLeft>rail.scrollWidth-rail.clientWidth-4;}
 rail.addEventListener('scroll',()=>requestAnimationFrame(railUI),{passive:true}); railUI();
-/* Langer Wisch: nur das Nachbarbild darf einrasten, also immer genau eines weiter */
-{let t=0; const frei=()=>shots.forEach(x=>x.style.scrollSnapAlign='');
- rail.addEventListener('touchstart',()=>{clearTimeout(t); const i=idx(); shots.forEach((x,k)=>x.style.scrollSnapAlign=Math.abs(k-i)>1?'none':'');},{passive:true});
- ['touchend','touchcancel'].forEach(n=>rail.addEventListener(n,e=>{if(!e.touches.length){clearTimeout(t); t=setTimeout(frei,1200);}},{passive:true}));}
 /* Pfeile: schnelle Klicks zählen vom Ziel aus, keiner geht verloren */
 function schritt(jetzt,max,gehe){let z=null,t=0; return d=>{z=Math.max(0,Math.min(max(),(z===null?jetzt():z)+d)); clearTimeout(t); t=setTimeout(()=>{z=null;},600); gehe(z);};}
 const railGeh=schritt(idx,()=>Math.ceil((rail.scrollWidth-rail.clientWidth)/step()-.05),i=>{shots.forEach(x=>x.style.scrollSnapAlign=''); rail.scrollTo({left:i*step(),behavior:'smooth'});});
@@ -931,7 +929,7 @@ main>section:not(.hero)>:not(.deko){position:relative;z-index:1}
 body{display:flow-root}
 .platz{--g:min(460px,31.5vw);position:absolute;z-index:1;width:var(--g);height:var(--g);bottom:calc(100% - 28px);right:calc(-1*min(100px,(100vw - 100%)/2 - 16px));pointer-events:none}
 .gericht{position:absolute;inset:0;visibility:hidden;transform:translate(calc(100% + max(60px,(100vw - 1176px)/2)),20px);
-  filter:drop-shadow(0 3px 3px rgba(62,40,24,.28)) drop-shadow(9px 16px 16px rgba(62,40,24,.32));
+  filter:drop-shadow(9px 16px 16px rgba(62,40,24,.32));
   transition:transform .62s cubic-bezier(.5,0,.85,.5),visibility 0s .62s}
 .gericht.da{visibility:visible;transform:none;transition:transform .95s cubic-bezier(.16,.84,.3,1) .2s,visibility 0s .2s}
 .dreh{position:absolute;inset:0;border-radius:50%;transform:rotate(calc(var(--w,0deg) + 64deg));transition:transform .62s cubic-bezier(.5,0,.85,.5);touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -1113,6 +1111,23 @@ addEventListener("online",function(){/* Netz wieder da: alles Kaputte noch einma
 if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);else start();
 })();
 </script>
+<style id="wisch-stop-22-12">#rail .shot{scroll-snap-stop:always}</style>
+<script id="wisch-22-12">/* Ruhiges Wischen mit dem Finger blaettert eine Karte weiter, statt zurueckzuspringen */
+(()=>{let b=null,lauf=0,ziel=null;
+const rund=(P,x)=>{let k=0;P.forEach((p,i)=>{if(Math.abs(p-x)<Math.abs(P[k]-x))k=i});return k};
+const spur=e=>{for(;e&&e.nodeType===1&&e!==document.body;e=e.parentElement){if(e.matches('input,select,textarea'))return null;if(e.scrollWidth-e.clientWidth<9)continue;const c=getComputedStyle(e);if(!/auto|scroll/.test(c.overflowX))continue;return /^(x|inline|both) mandatory/.test(c.scrollSnapType)&&c.direction!=='rtl'?e:null}return null};
+const punkte=t=>{const c=getComputedStyle(t),r=t.getBoundingClientRect(),w=t.clientWidth,m=t.scrollWidth-w,px=v=>/%$/.test(v)?parseFloat(v)*w/100:parseFloat(v)||0,l=px(c.scrollPaddingLeft),q=px(c.scrollPaddingRight),P=[];
+const geh=e=>{for(const k of e.children){const s=getComputedStyle(k),a=s.scrollSnapAlign.split(' ').pop();if(a==='none'){geh(k);continue}const z=k.getBoundingClientRect();if(!z.width)continue;const x=z.left-r.left-t.clientLeft+t.scrollLeft-px(s.scrollMarginLeft),y=x+z.width+px(s.scrollMarginLeft)+px(s.scrollMarginRight);
+P.push(Math.max(0,Math.min(m,a==='center'?(x+y)/2-(l+w-q)/2:a==='end'?y-w+q:x-l)))}};geh(t);
+return P.sort((x,y)=>x-y).filter((p,i)=>!i||p-P[i-1]>2)};
+const o={passive:true,capture:true};
+addEventListener('touchstart',e=>{lauf++;b=null;if(e.touches.length!==1||(window.visualViewport&&visualViewport.scale>1.05))return;const t=spur(e.target);if(!t)return;const f=e.touches[0],s=t.scrollLeft,u=ziel&&ziel.t===t&&performance.now()-ziel.z<900;b={t,s,a:u?ziel.p:s,x:f.clientX,y:f.clientY};ziel=null},o);
+addEventListener('touchcancel',()=>{b=null},o);
+addEventListener('touchend',e=>{const g=b;b=null;if(!g||e.touches.length)return;const t=g.t,f=e.changedTouches[0],dx=f.clientX-g.x,dy=f.clientY-g.y,d=dx<0?1:-1;
+if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)*1.2||(t.scrollLeft-g.s)*d<8)return;/* nur wenn der Browser die Spur selbst mitgezogen hat */
+const P=punkte(t),i=rund(P,g.a),z=P[i+d];if(z===undefined)return;const n=++lauf,t0=performance.now();let v=t.scrollLeft,still=0;
+const weiter=()=>(rund(P,t.scrollLeft)-i)*d>0,hin=()=>{ziel={t,p:z,z:performance.now()};t.scrollTo({left:z,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})};
+const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){if(!weiter())hin();return}still=h>1?0:still+1;if(still>7){if(!weiter())hin();return}if(performance.now()-t0<2500)requestAnimationFrame(sieh)};requestAnimationFrame(sieh)},o)})();</script>
 </body>
 </html>
 
