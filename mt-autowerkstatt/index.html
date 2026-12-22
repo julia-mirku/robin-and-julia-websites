@@ -685,6 +685,8 @@ function schreib(T){brief.textContent="";T.forEach(function(x){if(!x[1])return;v
 var mess=document.createElement("p");mess.className="mess";mess.setAttribute("aria-hidden","true");brief.parentNode.appendChild(mess);
 function platz(){var m=0;L.forEach(function(a){mess.textContent="Grüezi, gerne möchte ich einen Termin vereinbaren. Es geht um: "+a.n+". Mein Auto: Mercedes-Benz Sprinter 319 CDI 4x4 Kaste, rund 300’000 km.";m=Math.max(m,mess.offsetHeight)});mess.textContent="";brief.style.minHeight=m+"px"}
 rs.onchange=ra.oninput=rechne;rk.oninput=function(){km=+rk.value>0;rechne()};rk.value=0;rs.value="";rechne();platz();if(document.fonts)document.fonts.ready.then(platz);addEventListener("resize",platz);
+/* Nach «zurück» füllt der Browser Felder wieder aus, die Nachricht zieht nach */
+addEventListener("pageshow",function(){km=+rk.value>0;rechne();});
 $$("input[type=range]").forEach(function(s){var v=s.value,kv=km;s.addEventListener("pointerdown",function(){v=s.value;kv=km},true);s.addEventListener("pointercancel",function(){var w=v,kw=kv;requestAnimationFrame(function(){s.value=w;km=kw;rechne()})})});
 
 /* Karussell: ein Schritt pro Klick */
