@@ -758,6 +758,12 @@ html body .abschnitt{padding:44px 0}
 @media (min-width:761px){.fuss{padding-bottom:16px}.fuss .wrap{flex-wrap:nowrap}.fuss .wrap>div{white-space:nowrap}}
 @media (max-width:760px){.fuss .wrap{flex-direction:column;align-items:flex-start}.jr-fuss small{display:block;margin-top:2px}.jr-fuss small::before{content:none}}
 </style>
+<style id="drei-22-12">/* 22.12: Fusszeile unten ohne leeren Streifen; Pfeil zeigt auf die Saucen; grosse Schrift: Uhrzeiten nicht abgeschnitten (K/76) */
+@media (max-width:860px){.fuss{padding-bottom:calc(18px + env(safe-area-inset-bottom))}body:has(.tuete-knopf:not([hidden])) .fuss{padding-bottom:calc(84px + env(safe-area-inset-bottom))}}
+@media (min-width:861px){.dips-box .dip-tipp{display:block}.dips-box .dip-tipp svg{display:inline-block;vertical-align:-14px;margin-left:6px}}
+@media(max-width:700px){.tw-z{white-space:normal!important}.zeiten-karte .zeiten-kasten .tw-zeit{flex-wrap:wrap!important}}
+@media(min-width:361px) and (max-width:640px){.zeiten li{grid-template-columns:minmax(6.4em,max-content) 1fr!important}}
+</style>
 </head>
 <body>
 
@@ -896,7 +902,7 @@ html body .abschnitt{padding:44px 0}
         <span class="dazu-gruppe"><button class="dazu-btn" type="button" data-art="mayo">+ Mayo</button><button class="dazu-minus" type="button" hidden data-art="mayo" aria-label="Mayo: eins weniger">−</button></span>
       </div>
     </div>
-    <div class="dips-box"><p class="dip-tipp" aria-hidden="true"><svg viewBox="0 0 40 30"><path d="M4 4q18 2 26 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M24 22l6 3 1-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Ziehen&nbsp;Sie die&nbsp;Pommes in&nbsp;eine&nbsp;Sauce</p>
+    <div class="dips-box"><p class="dip-tipp" aria-hidden="true">Ziehen&nbsp;Sie die&nbsp;Pommes in&nbsp;eine&nbsp;Sauce<svg viewBox="0 0 40 30"><path d="M4 4q18 2 26 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M24 22l6 3 1-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
     <div class="dip-feld" id="dipFeld">
     <svg class="dips" viewBox="0 0 250 210" aria-hidden="true">
       <g class="topf topf-3" transform="translate(9 0)">
@@ -1535,10 +1541,10 @@ wacks.forEach(function(w){w.addEventListener("animationend",function(){w.classLi
 var leiste=document.getElementById("leiste"),sicht={held:true,besuch:false};
 if("IntersectionObserver" in window){
   var lo=new IntersectionObserver(function(es){
-    es.forEach(function(e){sicht[e.target.id==="heldAnruf"?"held":"besuch"]=e.isIntersecting;});
-    leiste.classList.toggle("an",!sicht.held&&!sicht.besuch);var kk=document.getElementById("korbKnopf");if(kk)kk.classList.toggle("ohne-leiste",!leiste.classList.contains("an"));/* 20.12 Tuete rutscht runter, wenn die Leiste weg ist: deckte sonst die Fusszeile ab */
+    es.forEach(function(e){sicht[e.target.id==="heldAnruf"?"held":e.target.classList.contains("fuss")?"fuss":"besuch"]=e.isIntersecting;});
+    leiste.classList.toggle("an",!sicht.held&&!sicht.besuch&&!sicht.fuss);var kk=document.getElementById("korbKnopf");if(kk)kk.classList.toggle("ohne-leiste",!leiste.classList.contains("an"));/* 20.12 Tuete rutscht runter, wenn die Leiste weg ist: deckte sonst die Fusszeile ab */
   });
-  lo.observe(document.getElementById("heldAnruf"));lo.observe(document.getElementById("besuch"));
+  lo.observe(document.getElementById("heldAnruf"));lo.observe(document.getElementById("besuch"));var fz=document.querySelector(".fuss");if(fz)lo.observe(fz);/* 22.12 unten an der Fusszeile keine Leiste: deckt nichts ab */
 }
 
 /* ---- Bestellung (Entwurf: nichts wird gesendet) ---- */
