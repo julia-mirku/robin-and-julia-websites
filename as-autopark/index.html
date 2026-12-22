@@ -14,10 +14,11 @@
 <meta property="og:image" content="https://webstudio-mirku.ch/as-autopark/img/og.jpg">
 <link rel="icon" href="img/icon.png">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "AutoDealer", "name": "AS Autopark GmbH", "telephone": "+41763374643", "address": {"@type": "PostalAddress", "streetAddress": "St. Gallerstrasse 188", "postalCode": "8404", "addressLocality": "Winterthur", "addressCountry": "CH"}, "openingHours": ["Mo-Fr 09:00-12:00", "Mo-Fr 13:30-18:00", "Sa 09:00-13:00"]}</script>
 <style>
-@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:400 700;font-stretch:100% 125%;font-display:swap}
-@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:400 700;font-stretch:100% 125%;font-display:block}
+@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:400 700;font-display:block}
 :root{--petrol:#003636;--tief:#002a2a;--petrol2:#0b4646;--petrol3:#1b5a59;--creme:#E4C49D;--creme2:#f0d8b9;--grund:#F1F4F3;--linie:#d9e0de;--text:#0c2020;--leise:#4d6160;--hell:#eef4f2;--hell2:#b4c9c6;
 --kopf:Archivo,"Arial",sans-serif;--lauf:Figtree,system-ui,sans-serif;--r:14px;--kopfh:68px}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -245,7 +246,7 @@ main{position:relative}
 .leder{position:absolute;left:0;right:0;top:0;bottom:-2px;z-index:-1;overflow:hidden;pointer-events:none}
 .leder>div,.leder>svg{position:absolute;left:0;top:0;width:100%;height:100%}
 .leder .l-wange{background:rgba(128,92,52,.15)}
-.leder .l-petrol{background:url(img/leder_petrol.webp) 50% 0/400px}
+.leder .l-petrol{background:var(--petrol) url(img/leder_petrol.webp) 50% 0/400px}
 .leder .l-loch{background:radial-gradient(circle at 50% 50%,rgba(0,12,12,.85) 1.5px,rgba(0,12,12,0) 2.1px) 0 0/14px 14px,radial-gradient(circle at 50% 50%,rgba(0,12,12,.85) 1.5px,rgba(0,12,12,0) 2.1px) 7px 7px/14px 14px,radial-gradient(circle at 50% 58%,rgba(150,205,198,.3) 1.9px,rgba(150,205,198,0) 2.5px) 0 0/14px 14px,radial-gradient(circle at 50% 58%,rgba(150,205,198,.3) 1.9px,rgba(150,205,198,0) 2.5px) 7px 7px/14px 14px}
 .leder-an .dunkel,.leder-an .brett{background:none}
 .leder-an .brett::before{display:none}
@@ -311,7 +312,7 @@ main{position:relative}
 @media(min-width:381px) and (max-width:440px){#zahl .aw{display:none}.e-k{gap:10px}}
 @media(min-width:381px) and (max-width:489px){.e-k{flex-wrap:wrap;gap:8px 14px}.e-k select{flex:1 1 100%}}
 /* Grossansicht: Fenster so breit wie das Foto, ein Klick daneben schliesst */
-#gross{width:min(1200px,100vw - 32px,(100dvh - 90px)*var(--r,1.3333))}#gross img{height:auto}
+#gross{width:min(1200px,100vw - 32px,(100dvh - 90px)*var(--r,1.3333))}#gross img{height:auto;aspect-ratio:var(--r,1.3333)}
 /* keine ein, zwei Wörter allein in der letzten Zeile */
 .h-text p,.stu p,.stu blockquote,.schild blockquote{text-wrap:balance}
 </style>
