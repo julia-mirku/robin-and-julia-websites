@@ -427,7 +427,7 @@ const S={1:['Montag','Butterzopf-Tag','Der Zopf vom Wochenende in klein: Zöpfli
 3:['Mittwoch','Linzer Schnitte','Mit Johannisbeer-Konfitüre und viel Zimt – am Stück oder geschnitten.'],
 4:['Donnerstag','Quiche-Mittag','Lauch-Speck oder Spinat-Feta, mit Salat für CHF 16.50.'],
 5:['Freitag','Pistazien-Törtli','Unser Lieblingsgebäck mit grüner Crème und Himbeere.'],
-6:['Samstag','Zmorge-Etagere','Ab 8 Uhr, bitte reservieren'+(gartenSa()?' – im Garten unter der Linde.':'.')],
+6:['Samstag','Zmorge-Etagere',(JRD(6)?'Bitte reservieren':'Ab 8 Uhr, bitte reservieren')+(gartenSa()?' – im Garten unter der Linde.':'.')],
 0:['Sonntag','Sonntagszopf','Grosser Zopf zu 750 g, nur bis Mittag.']};
 const W=document.getElementById('wocheTage'),TI=document.getElementById('tagInfo');
 [1,2,3,4,5,6,0].forEach(d=>{const b=document.createElement('button');b.type='button';b.className='tag';b.dataset.d=d;b.setAttribute('aria-pressed',d===d0);
@@ -440,7 +440,7 @@ var sel;tag(d0);
 let tagAlt=JRZ.toDateString();
 function nach(){JRZ=jrJetzt();const d=JRZ.getDay(),neu=JRZ.toDateString();h=JRZ.getHours()+JRZ.getMinutes()/60;
  if(neu!==tagAlt){const s=sel===d0?d:sel;tagAlt=neu;d0=d;
-  S[6][2]='Ab 8 Uhr, bitte reservieren'+(gartenSa()?' – im Garten unter der Linde.':'.');
+  S[6][2]=(JRD(6)?'Bitte reservieren':'Ab 8 Uhr, bitte reservieren')+(gartenSa()?' – im Garten unter der Linde.':'.');
   plan();W.querySelectorAll('.tag').forEach(b=>kachel(b,+b.dataset.d));tag(s)}
  stand()}
 setInterval(nach,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)nach()});
