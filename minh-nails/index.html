@@ -787,7 +787,7 @@ $('#stage').addEventListener('pointercancel',()=>sx=null);
 function renderMsg(){
   const txt='Hallo Mimi, ich hätte gern einen Termin. Wunschfarbe: '+cur.n+'. Vielen Dank!';
   $$('.wa-pick').forEach(a=>a.href='https://wa.me/41764154339?text='+encodeURIComponent(txt));
-  $('#waVisit').href='https://wa.me/41764154339?text='+encodeURIComponent(picked?txt:'Hallo Mimi, ich hätte gern einen Termin. Vielen Dank!');
+  $('#waVisit').href=window.minhSet?$('#ksWa').href:'https://wa.me/41764154339?text='+encodeURIComponent(picked?txt:'Hallo Mimi, ich hätte gern einen Termin. Vielen Dank!');
 }
 renderMsg();
 
@@ -857,15 +857,17 @@ const DAYS=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Son
 const SHORT=['Mo','Di','Mi','Do','Fr','Sa','So'];
 const HRS=['9.00–19.00','9.00–19.00','9.00–19.00','9.00–19.00','9.00–19.00','9.00–17.00',null];
 const daysEl=$('#days'),hoursEl=$('#hours');
-const today=(new Date().getDay()+6)%7;
-DAYS.forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.className='day'+(HRS[i]?'':' off');b.textContent=SHORT[i];b.setAttribute('role','tab');b.setAttribute('aria-label',d);b.addEventListener('click',()=>selDay(i));daysEl.appendChild(b)});
+let today=(new Date().getDay()+6)%7,tagStr=new Date().toDateString();
+function tagNeu(){const s=new Date().toDateString();if(s===tagStr)return false;tagStr=s;today=(new Date().getDay()+6)%7;return true}
+DAYS.forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.className='day'+(HRS[i]?'':' off');b.textContent=SHORT[i];b.setAttribute('role','tab');b.setAttribute('aria-label',d);b.addEventListener('click',()=>{tagNeu();selDay(i)});daysEl.appendChild(b)});
 function feiertag(i){const n=new Date(),d=new Date(n.getFullYear(),n.getMonth(),n.getDate()+(i-today+7)%7),j=d.getFullYear();
-  if(['11-24','11-31','0-2'].includes(d.getMonth()+'-'+d.getDate()))return 2;
+  if(['0-2'].includes(d.getMonth()+'-'+d.getDate()))return 2;
   if(['0-1','7-1','10-1','11-25','11-26'].includes(d.getMonth()+'-'+d.getDate()))return true;
   const a=j%19,b=j/100|0,c=j%100,e=(19*a+b-(b>>2)-((b-((b+8)/25|0)+1)/3|0)+15)%30,f=(32+2*(b%4)+2*(c>>2)-e-c%4)%7,g=(a+11*e+22*f)/451|0,o=e+f-7*g+114;
   return [-2,1,39,50].some(k=>+new Date(j,(o/31|0)-1,o%31+1+k)===+d)}
 function selDay(i){const fei=HRS[i]&&feiertag(i);$$('.day').forEach((b,j)=>{b.classList.toggle('on',i===j);b.setAttribute('aria-selected',i===j)});hoursEl.innerHTML='<span>'+DAYS[i]+(i===today?' · heute':'')+(fei===true?' · Feiertag':'')+'</span>'+(fei?'Zeiten auf Anfrage':HRS[i]?HRS[i]+' Uhr':'geschlossen')}
 selDay(today);
+const tagPruef=()=>{if(!document.hidden&&tagNeu())selDay(today)};document.addEventListener('visibilitychange',tagPruef);addEventListener('pageshow',tagPruef);addEventListener('focus',tagPruef);setInterval(tagPruef,60000);
 
 /* nav: thin aquamarine line glides to the section in view */
 const navLinks=$$('.nav a'),navLn=document.querySelector('.nav-ln');
@@ -922,7 +924,7 @@ const grid=$('#ksGrid');
 const live=()=>!!grid.querySelector('.ks-side.ready');
 const GR={ksLen:'len',ksFin:'fin',ksForm:'form'};
 function bind(id,key){$$('#'+id+' button').forEach(b=>b.addEventListener('click',()=>{
-  if(b.disabled)return;waehle(key,b.dataset.v);update();vor()}))}
+  if(b.disabled)return;window.minhSet=true;waehle(key,b.dataset.v);update();vor()}))}
 bind('ksLen','len');bind('ksFin','fin');bind('ksForm','form');
 function label(){return st.len==='natur'?'Kurz natur · ohne Verlängerung':LEN[st.len]+' · '+FIN[st.fin]+' · '+FORM[st.form]}
 function waText(){return st.len==='natur'
@@ -936,7 +938,7 @@ function update(){
     const s={...st,[key]:b.dataset.v};b.classList.toggle('weit',!nat&&!on&&!b.disabled&&s.len!=='natur'&&!passt(s.len,s.fin,s.form))}));
   $('#ksHint').textContent=nat?'bei «Kurz natur» nicht wählbar':'';
   $('#ksRes').textContent=label();
-  $('#ksWa').href='https://wa.me/41764154339?text='+encodeURIComponent(waText());
+  $('#ksWa').href='https://wa.me/41764154339?text='+encodeURIComponent(waText());if(window.minhSet)$('#waVisit').href=$('#ksWa').href;
   const K=passt(st.len,st.fin,st.form),k=K[3];
   $('#ksCapT').textContent=label();
   if(k===curKey)return;curKey=k;
@@ -1203,6 +1205,10 @@ html body .ks-seg{gap:7px}html body .ks-seg button{padding:8px 13px;font-size:14
 html body .ks-form{min-height:0}
 html body .ks-mini{width:52px;right:3px;top:auto;bottom:0;border-radius:12px}
 html body .ks-side .ks-res{margin-top:4px;padding:14px 0 0;gap:12px}}
+</style>
+<style id="minh-22-12-vorschlag">.ks-seg button.on:disabled{background:linear-gradient(180deg,#fff,#F2F8F6);color:inherit;border-color:var(--line2)}
+@media (max-width:900px){html body .ks-mini{width:92px;height:72px;aspect-ratio:auto}html body .ks-mini img{position:absolute;max-width:none;width:148%;height:auto;left:-28px;top:-21px;object-fit:fill}}
+@media (min-width:901px) and (max-height:500px){html body .ks-mini{display:block;width:92px;height:72px;aspect-ratio:auto}html body .ks-mini img{position:absolute;max-width:none;width:148%;height:auto;left:-28px;top:-21px;object-fit:fill}}
 </style>
 </body>
 </html>
