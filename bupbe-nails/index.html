@@ -15,6 +15,8 @@
 <meta property="og:image" content="https://webstudio-mirku.ch/bupbe-nails/img/og.jpg">
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" as="font" type="font/woff2" href="fonts/cormorant-n-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/cormorant-i-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/hanken-n-latin.woff2" crossorigin>
 <link rel="preload" as="image" href="img/hero_m.webp" media="(max-width:900px)" fetchpriority="high">
 <link rel="preload" as="image" href="img/hero_l.webp" media="(min-width:901px)" fetchpriority="high">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NailSalon", "name": "BUPBE Nails & Beauty", "telephone": "+41789886868", "address": {"@type": "PostalAddress", "streetAddress": "Zweierstrasse 119", "postalCode": "8003", "addressLocality": "Zürich", "addressCountry": "CH"}, "openingHours": ["Mo-Fr 09:00-20:00", "Sa 09:00-19:00"], "sameAs": ["https://www.instagram.com/bupbenailsbeauty.ch"]}</script>
@@ -261,7 +263,11 @@ dialog{width:min(560px,calc(100% - 32px));max-height:86vh;border:0;border-radius
 @media (max-width:900px){.kl-d{display:none}}
 @media (max-width:560px){.top.lebt::before{background-image:url(kopf_klein_kurz.webp)}.kl-k{display:block}.kl-g i:first-child{animation-duration:70s}.kl-g i:last-child{animation-duration:140s}}
 </style>
-<style id="fuss-22-12">@media(max-width:400px){html body footer.fuss{gap:4px 12px;font-size:13.5px;padding:0 14px 16px}}</style></head>
+<style id="fuss-22-12">@media(max-width:400px){html body footer.fuss{gap:4px 12px;font-size:13.5px;padding:0 14px 16px}}</style><style id="schrift-22-12">/* Text im ersten Bild erscheint erst mit der richtigen Schrift, kein Wechsel mitten im Einblenden */
+.fw .h-text>*{animation-play-state:paused!important}.fw .nav,.fw .fakten{visibility:hidden}</style>
+<script id="schrift-22-12-js">(function(){var d=document.documentElement,f=document.fonts;if(!f||!f.load||!window.Promise)return;d.classList.add("fw");function los(){d.classList.remove("fw")}setTimeout(los,1500);
+Promise.all(['600 20px "Cormorant Garamond"','italic 500 20px "Cormorant Garamond"','400 20px "Hanken Grotesk"'].map(function(s){return f.load(s)})).then(los,los)})();</script>
+</head>
 <body>
 <header class="top" id="top"><div class="wrap">
   <a class="logo" href="#start" aria-label="BUPBE Nails &amp; Beauty, zum Seitenanfang"><img src="img/logo_v2.png" width="657" height="200" alt="BUPBE Nails &amp; Beauty"></a>
@@ -404,7 +410,7 @@ $$(".tipp").forEach(function(b){b.addEventListener("click",function(){ton(b)})})
 if("IntersectionObserver" in window){var io_=new IntersectionObserver(function(e){if(e[0].isIntersecting){io_.disconnect();F.forEach(function(f){$("img",f).loading="eager"})}},{rootMargin:"500px"});io_.observe($("#arbeiten"))}
 /* Grossansicht */
 var lb=$("#lb"),zur;
-function gross(s,t){zur=document.activeElement;$("#lbi").src=s;$("#lbi").alt=t;$("#lbt").textContent=t;lb.classList.add("auf");sperr_(lb,true);B.classList.add("zu");$("#lbz").focus({preventScroll:true})}
+function gross(s,t){zur=document.activeElement;var li=$("#lbi"),lk_=li.parentNode,nr=lb.nr=(lb.nr||0)+1,da=function(){if(lb.nr===nr)lk_.style.visibility=""};/* 22.12: erst zeigen, wenn das neue Foto da ist, nie das vorige */lk_.style.visibility="hidden";li.src=s;if(li.decode)li.decode().then(da,da);else da();$("#lbi").alt=t;$("#lbt").textContent=t;lb.classList.add("auf");sperr_(lb,true);B.classList.add("zu");$("#lbz").focus({preventScroll:true})}
 function lbz(){if(!lb.classList.contains("auf"))return;sperr_(lb,false);lb.classList.remove("auf");B.classList.remove("zu");if(zur&&zur.focus)zur.focus({preventScroll:true})}
 F.concat($$(".bilder figure"),[$(".h-bild")]).forEach(function(f){var go=function(){var m=$("img",f),c=$("figcaption",f);gross(f.dataset.gross||m.getAttribute("src"),f.dataset.t||(c?c.textContent:m.alt))};f.tabIndex=0;f.setAttribute("role","button");if(!f.hasAttribute("aria-label"))f.setAttribute("aria-label",(f.dataset.t||($("figcaption",f)?$("figcaption",f).textContent+", ":"")+$("img",f).alt)+", gross ansehen");f.addEventListener("click",go);f.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})});
 $("#lbz").addEventListener("click",lbz);lb.addEventListener("click",function(e){if(e.target===lb)lbz()});
