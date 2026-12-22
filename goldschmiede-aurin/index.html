@@ -403,7 +403,7 @@ const M=t.getMonth(),T=t.getDate(),sa=t.getDay()==6,zu2=sa?960:1110;$('#offen').
 if(JRF)$('table.dt tr:nth-child(3)').insertAdjacentHTML('afterend','<tr><td>25./26.12., 1./2.1.</td><td>auf Anfrage</td></tr>');
 const g=$('#gross'),b=$$('#hg button');let i=0;const z=n=>{i=(n+b.length)%b.length;const e=$('em',b[i]).textContent;$('img',g).src=`stueck_${i+1}.webp`;$('img',g).alt=e;$('p',g).textContent=e};
 b.forEach((x,n)=>x.onclick=()=>{z(n);g.showModal()});$$('.pf',g).forEach(x=>x.onclick=()=>z(i+ +x.dataset.d));g.addEventListener('keydown',e=>{if(e.key=='ArrowRight')z(i+1);if(e.key=='ArrowLeft')z(i-1)});{const gi=$('img',g);let sx=null;gi.draggable=false;gi.style.touchAction='pan-y';gi.addEventListener('pointerdown',e=>{sx=e.clientX;try{gi.setPointerCapture(e.pointerId)}catch{}});gi.addEventListener('pointerup',e=>{if(sx!=null&&Math.abs(e.clientX-sx)>40)z(i+(e.clientX<sx?1:-1));sx=null});gi.addEventListener('pointercancel',()=>sx=null)}
-$$('[data-auf]').forEach(x=>x.onclick=()=>$('#'+x.dataset.auf).showModal());$$('dialog').forEach(x=>x.addEventListener('click',e=>{if(e.target==x||e.target.closest('.zu,.blatt .kn,.mn a'))x.close()}));
+$$('[data-auf]').forEach(x=>x.onclick=()=>$('#'+x.dataset.auf).showModal());$$('dialog').forEach(x=>x.addEventListener('click',e=>{const r=x.getBoundingClientRect(),drin=x.matches('.blatt')&&e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;if(e.target==x&&!drin||e.target.closest('.zu,.blatt .kn,.mn a'))x.close()}));
 })();
 </script>
 <script>
@@ -415,7 +415,7 @@ const L=document.querySelector('.lage'),$=(s,e=L)=>e.querySelector(s),$$=(s,e=L)
 const DATEI=['kette_gelb.webp','kette_weiss.webp','kette_rose.webp'],
  TON=[['#6b3f0c','#b67a22','#e3b04e','#fbe6a6','#fff8dc'],['#555e5a','#929b97','#c6cdca','#f1f4f3','#ffffff'],['#6f3524','#b9765b','#e0a68b','#fbdccb','#fff3ec']];
 const bilder=[];let met=0,K=[],Z=1,W=0,dpr=1,auf=ruhig?1:0,gezeigt=ruhig;
-const bild=m=>bilder[m]||(bilder[m]=new Promise(r=>{const i=new Image;i.onload=()=>r(bilder[m].i=i);i.src=DATEI[m]}));
+const bild=m=>bilder[m]||(bilder[m]=new Promise(r=>{const i=new Image;i.onload=()=>r(bilder[m].i=i);i.onerror=()=>{delete bilder[m]};i.src=DATEI[m]}));
 const schatten=document.createElement('canvas');schatten.width=schatten.height=96;{const g=schatten.getContext('2d'),a=g.createRadialGradient(48,48,6,48,48,48);a.addColorStop(0,'rgba(31,87,69,.36)');a.addColorStop(.45,'rgba(31,87,69,.17)');a.addColorStop(1,'rgba(31,87,69,0)');g.fillStyle=a;g.fillRect(0,0,96,96)}
 
 

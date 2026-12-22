@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="google" content="notranslate">
-<title>Uferlicht Restaurant • Lounge – Zug, direkt am See</title>
+<title>Uferlicht Restaurant • Lounge – Zug</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="Uferlicht Restaurant • Lounge am Zugersee: Kaffee mit Seeblick, Mittagstisch, abends Sushi, Holzofenpizza und Pasta, Lounge am Wasser. Musterentwurf – Namen und Angaben fiktiv.">
 <meta property="og:title" content="Uferlicht Restaurant • Lounge, Zug">
 <meta property="og:description" content="Ein Panorama aus der Belle Époque – Musterentwurf von Julia &amp; Robin Mirku.">
-<meta property="og:image" content="img/og.jpg">
+<meta property="og:image" content="https://webstudio-mirku.ch/uferlicht-lounge/img/og.jpg">
 <meta name="theme-color" content="#16201d">
 <link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -644,7 +644,7 @@ footer .fiktiv{display:inline-block;padding:3px 9px;border:1px solid rgba(244,24
       <a class="knopf" href="https://www.google.com/maps/search/?api=1&query=Zug%2C+Zugersee" target="_blank" rel="noopener">Anfahrt</a>
     </div>
     <ul class="weg rise">
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 21l-2-4M15 21l2-4"/></svg><span><b>Zug</b>Bahnhof Zug, zehn Minuten zu Fuss</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 21l-2-4M15 21l2-4"/></svg><span><b>Zug</b>Bahnhof Zug</span></li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0M5 14l1-5h12l1 5M9 9V5h6v4"/></svg><span><b>Schiff</b>Schiffsteg direkt vor dem Haus</span></li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 16h14l-1.5-5.5A2 2 0 0 0 15.6 9H8.4a2 2 0 0 0-1.9 1.5zM5 16v3M19 16v3"/><circle cx="8" cy="16" r="1.5"/><circle cx="16" cy="16" r="1.5"/></svg><span><b>Auto</b>Parkhaus in der Nähe</span></li>
     </ul>
@@ -676,13 +676,13 @@ footer .fiktiv{display:inline-block;padding:3px 9px;border:1px solid rgba(244,24
   <div class="nachher">
     <p class="kick">Seeküche · Lounge · Bar</p>
     <h1>Willkommen im Uferlicht</h1>
-    <p>Direkt am Zugersee: morgens Kaffee mit Seeblick, abends Sushi, Holzofenpizza und Pasta, danach die Lounge am Wasser.</p>
+    <p>Morgens Kaffee mit Seeblick, abends Sushi, Holzofenpizza und Pasta, danach die Lounge am Wasser.</p>
     <div class="reihe">
       <a class="knopf gold" href="#besuch">Tisch buchen</a>
       <a class="knopf" href="#karte">Zum Menü</a>
     </div>
   </div>
-  <div class="fusszeile"><a href="#besuch">Am Uferweg 7<span class="lang">, direkt am See</span></a><a href="tel:+41410000000">041 000 00 00</a></div>
+  <div class="fusszeile"><a href="#besuch">Am Uferweg 7</a><a href="tel:+41410000000">041 000 00 00</a></div>
   <div class="hinweis" aria-hidden="true"><span>Scrollen</span><i></i></div>
 </template>
 
@@ -823,7 +823,7 @@ var POST=[
  ['Nicole S.','vor 4 Monaten',5,'Die Kinder waren im Spielzimmer glücklich, und wir konnten in Ruhe essen. Familienfreundlich und trotzdem stilvoll.'],
  ['Reto B.','vor 5 Monaten',5,'Nach dem Konzert noch in die Lounge: weiche Sessel, gute Musik, ein perfekter Negroni. Und bis halb eins offen!'],
  ['Barbara H.','vor 5 Monaten',5,'Zmorge am Sonntag mit Blick auf die Schiffe. Frische Gipfeli, guter Kaffee, ein freundliches Team.'],
- ['Lukas W.','vor 8 Monaten',5,'Mit dem Schiff angekommen, zwei Minuten zu Fuss bis zum Tisch. Die Pasta war hausgemacht und richtig gut.']
+ ['Lukas W.','vor 8 Monaten',5,'Mit dem Schiff angekommen. Die Pasta war hausgemacht und richtig gut.']
 ];
 var karten=$('karten'),punkte=$('punkte'),pfZ=$('pfZ'),pfV=$('pfV');
 function sterne(n){return '★★★★★'.slice(0,n)}
@@ -835,7 +835,7 @@ karten.innerHTML=POST.map(function(p){
 POST.forEach(function(_,i){var b=D.createElement('button');b.type='button';b.setAttribute('aria-label','Karte '+(i+1));b.dataset.i=i;punkte.appendChild(b)});
 function schritt(){var c=karten.querySelector('.pk');var g=parseFloat(getComputedStyle(karten).columnGap)||16;return c?c.getBoundingClientRect().width+g:300}
 var gleitet=false;
-function gleite(ziel){
+function gleite(ziel){if(gleitet)return;
   var start=karten.scrollLeft,max=karten.scrollWidth-karten.clientWidth;ziel=Math.max(0,Math.min(max,ziel));
   if(Math.abs(ziel-start)<2)return;gleitet=true;karten.style.scrollSnapType='none';var t0=performance.now();
   function f(ts){var t=Math.min(1,(ts-t0)/(reduce?1:520)),e=1-Math.pow(1-t,3);karten.scrollLeft=start+(ziel-start)*e;if(t<1)requestAnimationFrame(f);else{karten.style.scrollSnapType='';gleitet=false;lage()}}

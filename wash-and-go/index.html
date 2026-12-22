@@ -79,7 +79,7 @@ h1{font-size:clamp(38px,3.6vw,54px);font-weight:900}
 .zeile small{font-size:15px;color:#3b4f6d;grid-column:1;line-height:1.2}
 .zeile .nr{font:800 23px/1.15 D,system-ui,sans-serif;color:#1f2f86;grid-column:1}
 .zeile .nr.leer{font:600 16px/1.3 T,system-ui,sans-serif;color:#4a5b75}
-.zeile .chf{grid-column:2;grid-row:1/3;font:800 21px/1 D,system-ui,sans-serif}
+.zeile .chf{white-space:nowrap;grid-column:2;grid-row:1/3;font:800 21px/1 D,system-ui,sans-serif}
 .total{display:flex;justify-content:space-between;align-items:baseline;background:var(--tinte);color:#fff;border-radius:11px;padding:10px 14px;font-weight:700}
 .total span:last-child{font:900 29px/1 D,system-ui,sans-serif}
 .kasse{font-size:15px;line-height:1.38;margin-top:8px;color:#22385a;min-height:42px}
@@ -373,7 +373,7 @@ var vor={w:16,t:7};
 function wahl(n){var r=n<9?'t':'w',b=vor[r];vor[r]=0;if(b&&b!==n){delete aus[b];wasser&&wasser.stoss(b)}
   if(aus[n])delete aus[n];else aus[n]=1;malen();wasser&&wasser.stoss(n)}
 function reihe(a,nr,chf,preis,leer){var el=$(nr);el.classList.toggle('leer',!a.length);
-  el.textContent=a.length===1?JT[L].n1+a[0]+' '+name(a[0]).replace(/ /g,'\u00a0'):a.length?JT[L].nm+a.join(', '):leer;$(chf).textContent=a.length?'CHF '+a.length*preis:''}
+  el.textContent=a.length===1?JT[L].n1+a[0]+' '+(name(a[0]).length>14?name(a[0]):name(a[0]).replace(/ /g,'\u00a0')):a.length?JT[L].nm+a.join(', '):leer;$(chf).textContent=a.length?'CHF '+a.length*preis:''}
 function malen(){var w=[],t=[],J=JT[L];Object.keys(G).forEach(function(k){var n=+k,an=!!aus[n];G[n].classList.toggle('an',an);G[n].setAttribute('aria-pressed',an);
     G[n].setAttribute('aria-label',(n<9?J.t:J.w)+' '+J.ni+n+', '+name(n)+', CHF '+(n<9?8:14));if(an)(n<9?t:w).push(n)});
   reihe(w,'#nw','#cw',14,J.lw);reihe(t,'#nt','#ct',8,J.lt);
@@ -396,7 +396,7 @@ function sprache(l){L=l;$('meta[name=description]').content=TX[l].md;document.do
   $$('[data-z]').forEach(function(e){e.textContent=l==='en'?e.textContent.replace(',','.'):e.textContent.replace('.',',')});
   $$('#haelften button').forEach(function(b){b.textContent=JT[l].nm+(b.dataset.h==='l'?'1–4, 9–12':'5–8, 13–16')});
   malen();status()}
-$$('.spr button').forEach(function(b){b.onclick=function(){sprache(b.dataset.l)}});
+$$('.spr button').forEach(function(b){b.onclick=function(){sprache(b.dataset.l);try{sessionStorage.setItem('washgo-sprache',b.dataset.l)}catch(e){}}});
 
 /* Zeiten: immer Schweizer Zeit; 25.12., 26.12., 1.1., 2.1. auf Anfrage */
 function status(){var p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(window.__jetzt||new Date()).forEach(function(x){p[x.type]=+x.value});
@@ -498,7 +498,8 @@ var wasser=(function(){
   return {neu:function(){weck()},stoss:function(n){var s=zu[n];s.w=aus[n]?0:99;if(!ruhig)s.vz+=1.6;weck()},stand:function(){return {roh:!!roh,leise:!!uhr,zu:zu}}};
 })();
 window.__wasser=wasser;
-sprache('de');
+var merk;try{merk=sessionStorage.getItem('washgo-sprache')}catch(e){}
+sprache(/^(de|en|fr|it)$/.test(merk)?merk:'de');
 })();
 
 </script>
