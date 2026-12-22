@@ -2,6 +2,7 @@
 <html lang="de" translate="no">
 <head>
 <meta charset="utf-8">
+<script id="farbwelt-merken">try{if(localStorage.getItem("kleine-hofkaeserei-farbwelt")==="h")document.documentElement.classList.add("kh")}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="google" content="notranslate">
 <meta name="robots" content="noindex,nofollow">
@@ -992,7 +993,7 @@ html.kh #preise:before{content:"";position:absolute;left:0;right:0;top:0;height:
   </div>
 </section>
 </main>
-<div class="kswitch kfloat" role="group" aria-label="Farbwelt: hell oder dunkel"><span class="kslab">Beide Farbwelten zum Ansehen</span><button type="button" data-k="d" aria-pressed="true">Dunkel</button><button type="button" data-k="h" aria-pressed="false">Hell</button></div>
+<div class="kswitch kfloat" role="group" aria-label="Farbwelt: hell oder dunkel"><span class="kslab">Beide Farbwelten zum Ansehen</span><button type="button" data-k="d" aria-pressed="true">Dunkel</button><button type="button" data-k="h" aria-pressed="false">Hell</button></div><script>if(document.documentElement.classList.contains("kh"))document.querySelectorAll(".kswitch button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.k==="h"))})</script>
 <footer><div class="wrap"><span>Kleine Hofkäserei · Familie Gaßner · Raiffeisenstraße 5a · 85669 Pastetten</span><a href="tel:+4981249685">08124 9685</a><span class="jr-fuss">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · nur zur Ansicht · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></span><span class="recht"><button type="button" data-dlg="impressum">Impressum</button><button type="button" data-dlg="datenschutz">Datenschutz</button></span></div></footer>
 <dialog id="impressum" aria-labelledby="d1"><h2 id="d1">Impressum</h2><p>Kleine Hofkäserei<br>Familie Gaßner<br>Raiffeisenstraße 5a<br>85669 Pastetten</p><p>Telefon: 08124 9685<br>E-Mail: kleine-hofkaeserei@t-online.de</p><button class="btn btn-dark" type="button" data-zu>Schließen</button></dialog><dialog id="datenschutz" aria-labelledby="d2"><h2 id="d2">Datenschutz</h2><p>Verantwortlich: Kleine Hofkäserei, Familie Gaßner, Raiffeisenstraße 5a, 85669 Pastetten, 08124&nbsp;9685.</p><p>Diese Website setzt keine Cookies. Beim Aufruf verarbeitet der Hoster technisch nötige Daten wie die IP-Adresse.</p><button class="btn btn-dark" type="button" data-zu>Schließen</button></dialog>
 <script>document.querySelectorAll("[data-dlg]").forEach(function(b){b.onclick=function(){document.getElementById(b.dataset.dlg).showModal()}});document.querySelectorAll("dialog").forEach(function(d){d.onclick=function(e){var r=d.getBoundingClientRect(),aus=e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom;if((e.target===d&&aus&&e.detail<2)||e.target.hasAttribute("data-zu"))d.close()}})</script>
@@ -1238,7 +1239,7 @@ s();addEventListener('load',s);addEventListener('resize',s);if(document.fonts&&d
 function f(){var ar=mq.matches?864/1536:2752/1536,W=h.clientWidth,H=h.clientHeight,w=Math.max(W,H*ar);q.style.setProperty('--sw',w+'px');q.style.setProperty('--sh',(w*922/(mq.matches?864:2752))+'px')}
 f();addEventListener('resize',f);addEventListener('load',f);if(window.ResizeObserver)new ResizeObserver(f).observe(h)})();</script>
 <script>
-(function(){var H=document.documentElement,bs=document.querySelectorAll('.kswitch button');bs.forEach(function(b){b.addEventListener('click',function(){var h=b.dataset.k==='h';H.classList.toggle('kh',h);bs.forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});dispatchEvent(new Event('resize'))})})})();</script>
+(function(){var H=document.documentElement,bs=document.querySelectorAll('.kswitch button');bs.forEach(function(b){b.addEventListener('click',function(){var h=b.dataset.k==='h';H.classList.toggle('kh',h);try{localStorage.setItem('kleine-hofkaeserei-farbwelt',h?'h':'d')}catch(e){}bs.forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});dispatchEvent(new Event('resize'))})})})();</script>
 <script>
 (function(){var r=document.getElementById('rail');if(!r)return;r.addEventListener('wheel',function(e){if(e.ctrlKey||!e.cancelable)return;var dx=e.deltaX,dy=e.deltaY;if(Math.abs(dy)<=Math.abs(dx))return;e.preventDefault();var k=e.deltaMode===1?16:(e.deltaMode===2?innerHeight:1);window.scrollBy({top:dy*k,left:0,behavior:'instant'})},{passive:false})})();</script>
 <style id="kheronorinde">html:not(.kh) body .hero .krinde:not(#zz){display:none!important}</style>
