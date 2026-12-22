@@ -874,7 +874,7 @@ $$('.lauf').forEach(function(l){
 /* Seitliche Baender fangen keinen senkrechten Scroll ab (Trackpad diagonal) */
 $$('.spur, .leisten').forEach(function(el){
   el.addEventListener('wheel',function(e){
-    if(e.ctrlKey || e.deltaX===0) return;
+    if(e.ctrlKey || e.deltaX===0 || !e.cancelable) return;
     if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){
       e.preventDefault();
       var f=e.deltaMode===1?16:(e.deltaMode===2?innerHeight:1);
@@ -942,15 +942,18 @@ function status(){var n=zh(), heute=TAGE[n.w], gestern=TAGE[(n.w+6)%7];
   if(n.m<480) return {offen:false,txt:'Öffnet heute um 08:00'};
   return {offen:false,txt:'Jetzt geschlossen'+(feierMorgen()?'':' · morgen ab 08:00')}}
 var tage=$('#tage'), karte=$('#tagkarte'), jetzt=zh();
+/* Feiertag in den naechsten 7 Tagen: Kachel und Karte wie der Status */
+function abstand(i){return (i-jetzt.w+7)%7}
+function klein(i){return feier(abstand(i))?'Feier\u00ADtag':'bis '+bis(TAGE[i][2])}
 TAGE.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.className='tag'+(t[2]===25?' spaet':'');b.setAttribute('role','tab');
-  b.innerHTML='<b>'+t[0]+'</b><small>bis '+bis(t[2])+'</small>'; b.addEventListener('click',function(){tagZeig(i)}); tage.appendChild(b)});
+  b.innerHTML='<b>'+t[0]+'</b><small>'+klein(i)+'</small>'; b.addEventListener('click',function(){tagZeig(i)}); tage.appendChild(b)});
 var gewaehlt=0;
 function tagZeig(i){gewaehlt=i;$$('.tag',tage).forEach(function(b,j){b.classList.toggle('an',j===i);b.setAttribute('aria-selected',j===i?'true':'false')});
   var t=TAGE[i]; $('.t',karte).textContent=t[1]+(i===jetzt.w?' · heute':'');
-  var ft=i===jetzt.w?feier():''; $('.z',karte).textContent=ft||'08:00 bis '+bis(t[2]);
-  var s=$('.s',karte); if(i===jetzt.w){var st=ft?{offen:false,txt:'Auskunft zu den Zeiten: 044 431 35 00'}:status(); s.textContent=st.txt; s.classList.toggle('offen',st.offen)} else {s.textContent='Durchgehend offen'; s.classList.remove('offen')}}
+  var ft=feier(abstand(i)); $('.z',karte).textContent=ft||'08:00 bis '+bis(t[2]);
+  var s=$('.s',karte); if(i===jetzt.w){var st=ft?{offen:false,txt:'Auskunft zu den Zeiten: 044 431 35 00'}:status(); s.textContent=st.txt; s.classList.toggle('offen',st.offen)} else {s.textContent=ft?'Auskunft zu den Zeiten: 044 431 35 00':'Durchgehend offen'; s.classList.remove('offen')}}
 tagZeig(jetzt.w);
-function tagNeu(){var alt=jetzt.w, i=gewaehlt; jetzt=zh(); if(i===alt||i===jetzt.w) tagZeig(i===alt?jetzt.w:i); $('#heute').textContent=feier()?feier()+', Zeiten telefonisch':'Heute 08:00 bis '+bis(TAGE[jetzt.w][2])}
+function tagNeu(){var alt=jetzt.w, i=gewaehlt; jetzt=zh(); $$('.tag small',tage).forEach(function(k,j){k.textContent=klein(j)}); if(i===alt||i===jetzt.w) tagZeig(i===alt?jetzt.w:i); $('#heute').textContent=feier()?feier()+', Zeiten telefonisch':'Heute 08:00 bis '+bis(TAGE[jetzt.w][2])}
 $('#heute').textContent=feier()?feier()+', Zeiten telefonisch':'Heute 08:00 bis '+bis(TAGE[jetzt.w][2]);
 
 
