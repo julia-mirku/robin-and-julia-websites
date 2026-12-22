@@ -505,7 +505,7 @@ dialog h2:focus{outline:none}
       <div class="boards">
         <article class="board r" aria-labelledby="h-g1">
           <h3 id="h-g1">Haare</h3>
-          <div class="feat" data-b="Waschen, Schneiden und Styling"><span class="nm">Waschen, Schneiden und&nbsp;Styling<em>kurze Haare, 45 Min.</em></span><span class="big">30&nbsp;€</span></div>
+          <div class="feat" data-b="Waschen, Schneiden und Styling, kurze Haare"><span class="nm">Waschen, Schneiden und&nbsp;Styling<em>kurze Haare, 45 Min.</em></span><span class="big">30&nbsp;€</span></div>
           <ul class="menu"><li data-b="Trockenschnitt und Styling" style="--i:1"><span class="nm">Trockenschnitt und&nbsp;Styling<em>30 Min.</em></span><span class="lead" aria-hidden="true"></span><span class="pr">25&nbsp;€</span></li><li data-b="Kinderschnitt" style="--i:2"><span class="nm">Kinderschnitt<em>20 Min.</em></span><span class="lead" aria-hidden="true"></span><span class="pr">20&nbsp;€</span></li></ul>
         </article>
         <article class="board r" style="--d:.1s" aria-labelledby="h-g2">
@@ -627,20 +627,23 @@ dialog h2:focus{outline:none}
   sgr.addEventListener("touchend",function(e){if(!sx)return;var q=e.changedTouches[0],x=q.clientX-sx[0],y=q.clientY-sx[1];sx=null;
     if(Math.abs(x)>40&&Math.abs(x)>Math.abs(y)*1.4){sw=Date.now();zeig(sn+(x<0?1:-1));}},{passive:true});
   /* Zeiten, immer in Stuttgarter Zeit */
-  var DN=["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"],Z=(function(){var r={};new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Berlin",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date()).forEach(function(x){r[x.type]=parseInt(x.value,10);});return r;})();
+  var DN=["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"],uhr=function(){var r={};new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Berlin",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date()).forEach(function(x){r[x.type]=parseInt(x.value,10);});return r;},Z=uhr();
   var H=new Date(Z.year,Z.month-1,Z.day),d=H.getDay(),tiles=$$(".tile"),dbs=$$(".dbtn");
   function tileOf(n){return tiles.filter(function(t){return (" "+t.dataset.days+" ").indexOf(" "+n+" ")>-1;})[0];}
-  tileOf(d).classList.add("is-today");$('.days li[data-d="'+d+'"]').classList.add("d-today");
-  function choose(n){dbs.forEach(function(b){var o=b.dataset.d===String(n);b.setAttribute("aria-pressed",o);b.parentNode.classList.toggle("d-sel",o);});$("#pick-d").textContent=DN[n]+(n===d?", heute":n===(d+1)%7?", morgen":"");var w=$(".time",tileOf(1)),f=n&&frei(plus(H,(n-d+7)%7));w.dataset.z=w.dataset.z||w.textContent;var an=anf(plus(H,(n-d+7)%7));w.textContent=f?"geschlossen":an?"auf Anfrage":w.dataset.z;$("#pick-t").textContent=f?"Feiertag, geschlossen":an?an+", Zeiten auf\u00a0Anfrage":$(".time",tileOf(n)).textContent;}
+  function heute(){$$(".is-today").forEach(function(e){e.classList.remove("is-today");});$$(".d-today").forEach(function(e){e.classList.remove("d-today");});tileOf(d).classList.add("is-today");$('.days li[data-d="'+d+'"]').classList.add("d-today");}heute();
+  function choose(n){dbs.forEach(function(b){var o=b.dataset.d===String(n);b.setAttribute("aria-pressed",o);b.parentNode.classList.toggle("d-sel",o);});$("#pick-d").textContent=DN[n]+(n===d?", heute":n===(d+1)%7?", morgen":"");var w=$(".time",tileOf(1)),f=n&&frei(plus(H,(n-d+7)%7));w.dataset.z=w.dataset.z||w.textContent;var an=anf(plus(H,(n-d+7)%7));w.textContent=f?DN[n].slice(0,2)+" geschlossen":an?DN[n].slice(0,2)+" auf\u00a0Anfrage":w.dataset.z;$("#pick-t").textContent=f?"Feiertag, geschlossen":an?an+", Zeiten auf\u00a0Anfrage":$(".time",tileOf(n)).textContent;}
   dbs.forEach(function(b){b.addEventListener("click",function(){choose(+b.dataset.d);});});choose(d);
   function plus(x,n){return new Date(x.getFullYear(),x.getMonth(),x.getDate()+n);}
   function ostern(y){var a=y%19,b=Math.floor(y/100),c=y%100,D=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-D-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451);return new Date(y,Math.floor((h+l-7*m+114)/31)-1,((h+l-7*m+114)%31)+1);}
-  function anf(x){var k=(x.getMonth()+1)+"-"+x.getDate();return x.getDay()?(k==="12-24"?"Heiligabend":k==="12-31"?"Silvester":""):"";}
+  function anf(x){var k=(x.getMonth()+1)+"-"+x.getDate();return "";}
   function frei(x){var k=(x.getMonth()+1)+"-"+x.getDate();if(["1-1","1-6","5-1","10-3","11-1","12-25","12-26"].indexOf(k)>-1)return true;var o=ostern(x.getFullYear());return [-2,1,39,50,60].some(function(n){return +plus(o,n)===+x;});}
-  var hh=Z.hour%24+Z.minute/60,t="",zu=false,ht=$("#heute-t");
+  var hh,t,zu,nx,ht=$("#heute-t");
   function naechst(){for(var n=1;n<9;n++){var x=plus(H,n);if(x.getDay()!==0&&!frei(x)){if(anf(x))return "";return (n===1?"morgen":DN[x.getDay()])+" ab 10 Uhr";}}return "";}
-  var nx=naechst();if(anf(H)){zu=true;t=anf(H)+" · Zeiten auf\u00a0Anfrage";}else if(d===0||frei(H)||hh>=20){zu=true;t=frei(H)?(nx?"Heute Feiertag, wieder\u00a0offen\u00a0ab\u00a0"+nx.replace(" ab 10 Uhr",",\u00a010\u00a0Uhr"):"Heute Feiertag, geschlossen"):(nx?"Geschlossen, "+nx:"Geschlossen");}else if(hh<10){zu=true;t="Heute ab 10 Uhr geöffnet";}else t="Jetzt geöffnet bis 20 Uhr";
-  ht.textContent=t;if(anf(H))$(".cz").insertAdjacentHTML("afterbegin","<b>Heute "+anf(H)+", Zeiten auf\u00a0Anfrage</b><br>");if(d&&frei(H))$(".cz").insertAdjacentHTML("afterbegin","<b>Heute Feiertag, geschlossen</b><br>");$("#heute").classList.toggle("zu",zu);
+  function stand(){hh=Z.hour%24+Z.minute/60;t="";zu=false;nx=naechst();if(anf(H)){zu=true;t=anf(H)+" · Zeiten auf\u00a0Anfrage";}else if(d===0||frei(H)||hh>=20){zu=true;t=frei(H)?(nx?"Heute Feiertag, wieder\u00a0offen\u00a0ab\u00a0"+nx.replace(" ab 10 Uhr",",\u00a010\u00a0Uhr"):"Heute Feiertag, geschlossen"):(nx?"Geschlossen, "+nx:"Geschlossen");}else if(hh<10){zu=true;t="Heute ab 10 Uhr geöffnet";}else t="Jetzt geöffnet bis 20 Uhr";
+  ht.textContent=t;$$(".cz .hf").forEach(function(e){e.parentNode.removeChild(e);});if(anf(H))$(".cz").insertAdjacentHTML("afterbegin","<b class=\"hf\" style=\"display:block\">Heute "+anf(H)+", Zeiten auf\u00a0Anfrage</b>");if(d&&frei(H))$(".cz").insertAdjacentHTML("afterbegin","<b class=\"hf\" style=\"display:block\">Heute Feiertag, geschlossen</b>");$("#heute").classList.toggle("zu",zu);}stand();
+  /* Tab blieb offen: Status und Tag neu rechnen */
+  function neu(){if(document.hidden)return;var alt=+H;Z=uhr();H=new Date(Z.year,Z.month-1,Z.day);d=H.getDay();stand();if(+H!==alt){heute();choose(d);dispatchEvent(new Event("resize"));}}
+  document.addEventListener("visibilitychange",neu);addEventListener("pageshow",neu);setInterval(neu,60000);
   /* Impressum, Datenschutz */
   $$("[data-dlg]").forEach(function(b){b.addEventListener("click",function(){var g=document.getElementById(b.dataset.dlg),R=document.documentElement,l=innerWidth-R.clientWidth;g.auf=Date.now();g.showModal();g.scrollTop=0;requestAnimationFrame(function(){g.scrollTop=0;});R.style.overflow="hidden";if(l>0)R.style.paddingRight=l+"px";});});
   $$("dialog").forEach(function(g){var neben=false,aus=function(e){var r=g.getBoundingClientRect();return e.target===g&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom);};g.addEventListener("pointerdown",function(e){neben=aus(e);});g.addEventListener("click",function(e){if(e.target.closest("[data-zu]")||(neben&&aus(e)&&Date.now()-g.auf>600))g.close();});g.addEventListener("close",function(){var s=document.documentElement.style;s.overflow="";s.paddingRight="";});});
@@ -957,5 +960,11 @@ if("IntersectionObserver" in window&&!ruhig){
  new IntersectionObserver(function(e){box.classList.toggle("ruht",!e[e.length-1].isIntersecting)}).observe(w)}else an();
 })();
 </script>
+<style id="maus-zone-22-12">
+/* Beim Zeigen bewegt sich das Element, die Zone fuer die Maus bleibt liegen */
+@media(hover:hover){
+.btn:hover::after{content:"";position:absolute;inset:0 0 -4px 0;z-index:-1;margin:0;padding:0;border:0;background:none;box-shadow:none;opacity:1;transform:none;pointer-events:auto}
+}
+</style>
 </body>
 </html>
