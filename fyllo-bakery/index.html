@@ -122,12 +122,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--kruste);outline-off
 .hund{text-align:center}
 .st-hund{width:190px;margin:0 auto 16px;--w2:-4deg}
 .hund p{line-height:1.35}.hund .fenster{font-weight:600;text-transform:uppercase;font-size:15px;letter-spacing:.02em}
-.fuss{background:var(--karton);color:#1B1510;padding:22px 0 24px;font-size:15px}
+.fuss{background:var(--karton);color:#1B1510;padding:9px 0;font-size:15px;line-height:24px}
 .fuss button{font:inherit;font-weight:600;color:inherit;background:none;border:0;padding:4px 0;margin-right:22px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}.fuss button:hover{text-decoration-thickness:2px}
 dialog{margin:auto;border:0;border-radius:var(--r);padding:32px 34px;width:min(520px,calc(100% - 32px));background:var(--papier);color:var(--tinte)}dialog::backdrop{background:rgba(33,27,22,.6)}
 dialog h2{font-size:30px;margin-bottom:14px}dialog p+p{margin-top:12px}dialog .k{border:0;font:inherit;font-weight:600;cursor:pointer;margin-top:22px}
 .pfeile{display:none}
-.fuss .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 30px;align-items:baseline}
+.fuss .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 24px;align-items:center}.fuss button:last-child{margin-right:0}@media(max-width:820px){.fuss{padding:10px 0}.fuss button{padding:9px 0}}@media(max-width:375px){.fuss .w>span:last-child{letter-spacing:-.15px}}
 @media(max-width:1180px){
  .regal{grid-template-columns:1fr 1fr;gap:36px}.regal>.mitte{display:none}
  .bes{grid-template-columns:1fr 1fr}.hund{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:24px;text-align:left}.st-hund{width:120px;margin:0}
@@ -171,6 +171,8 @@ dialog h2{font-size:30px;margin-bottom:14px}dialog p+p{margin-top:12px}dialog .k
 @media(max-width:350px){.kopf .w{gap:10px}.kopf nav{gap:10px}.kopf nav a{font-size:14px}.lk{width:52px}}
 @media(max-width:380px){#teig .teig-hinweis{inset:10px 10px auto auto;padding:6px 10px;border-radius:6px;background:rgba(23,24,27,.86)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+/* grosse Schrift auf Android: das Logo gibt nach, nicht die Seite */
+@media(max-width:820px){.kopf .marke{flex:0 1 62px!important;min-width:36px!important}.kopf .lk{width:100%!important}}@media(max-width:350px){.kopf .marke{flex-basis:52px!important}}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
