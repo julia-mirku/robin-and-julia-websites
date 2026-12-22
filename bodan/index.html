@@ -901,7 +901,7 @@ var ZEIT={1:[8,23],2:[8,23],3:[8,23],4:[8,23],5:[8,25],6:[10,25],0:[10,23]};
 var TN=['So','Mo','Di','Mi','Do','Fr','Sa'],TL=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
 function hh(h){h=((h%24)+24)%24;var H=Math.floor(h),M=Math.round((h-H)*60);return (H<10?'0':'')+H+':'+(M<10?'0':'')+M}
 var jetzt=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Zurich'})),heute=jetzt.getDay(),tage=$('tage');
-var FEIER={'24.12.':1,'25.12.':1,'26.12.':1,'31.12.':1,'01.01.':1,'02.01.':1};
+var FEIER={'25.12.':1,'26.12.':1,'01.01.':1,'02.01.':1};
 function datum(d){var x=new Date(jetzt);x.setDate(x.getDate()+(d-heute+7)%7);var t=x.getDate(),m=x.getMonth()+1;return (t<10?'0':'')+t+'.'+(m<10?'0':'')+m+'.'}
 [1,2,3,4,5,6,0].forEach(function(d){var b=D.createElement('button');b.type='button';b.textContent=TN[d];b.dataset.d=d;b.setAttribute('aria-label',TL[d]);tage.appendChild(b)});
 function zeigTag(d){[].forEach.call(tage.children,function(b){b.setAttribute('aria-pressed',+b.dataset.d===d?'true':'false')});var f=datum(d),z=ZEIT[d];$('zTag').textContent=(d===heute?'Heute, ':'')+TL[d]+(FEIER[f]?', '+f:'');$('zH').textContent=FEIER[f]?'Zeiten auf Anfrage':hh(z[0])+' – '+hh(z[1]);$('zH').classList.toggle('frei',!!FEIER[f])}
@@ -1023,5 +1023,11 @@ addEventListener("online",function(){/* Netz wieder da: alles Kaputte noch einma
 if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);else start();
 })();
 </script>
+<style id="maus-zone-22-12">
+/* Beim Zeigen bewegt sich das Element, die Zone fuer die Maus bleibt liegen */
+@media(hover:hover){
+.pk:hover::after{content:"";position:absolute;inset:-3px -7px -9px -7px;z-index:-1;margin:0;padding:0;border:0;background:none;box-shadow:none;opacity:1;transform:none;pointer-events:auto}
+}
+</style>
 </body>
 </html>
