@@ -639,7 +639,7 @@ footer .recht{display:flex;gap:4px 16px}footer .recht button{border:0;background
       <h2>Die Lounge</h2>
       <p class="lead">Tippen Sie auf die Lichter im Bild. Am Abend: Cocktails, Whisky und Bier vom Fass, bis 23 Uhr, am Freitag und Samstag bis 1 Uhr.</p>
       <ul class="bar-liste">
-        <li><b>Cocktails</b><span>auch Hugo</span></li>
+        <li><b>Cocktails</b></li>
         <li><b>Japanischer Whisky</b><span>und weitere Spirituosen</span></li>
         <li><b>Bier vom Fass</b><span>frisch gezapft</span></li>
         <li><b>Wein</b><span>abends Rotwein im Glas</span></li>
@@ -819,7 +819,7 @@ var KARTE=[
   ['Cheeseburger','','ab 12.50'],['Chicken Burger','','ab 13.–'],['Chili Cheeseburger','scharf','ab 14.–'],['Creamy Burger','','ab 15.–',1],['BBQ Burger','','ab 16.–'],['Trüffelburger','','ab 18.–'],
   ['Poke Bowl Crispy-Poulet','','18.–'],['Süsskartoffel-Pommes','','10.–'],['Gemischter Salat','Cherrytomaten, Mais, Hausdressing','10.–']]},
  {n:'Bar',img:'wein',alt:'Rotwein wird am Tisch eingeschenkt',note:'Bis 23:00, Freitag und Samstag bis 01:00',q:['Gutes Essen, gutes Bier, sehr aufmerksame und freundliche Bedienung und dann auch noch Dart.','Thomas Hellmich'],it:[
-  ['Cocktails','von der Bar, auch Hugo','Bar'],['Japanischer Whisky','und weitere Spirituosen','Bar'],['Bier vom Fass','','Zapfhahn'],['Wein','abends Rotwein im Glas','Glas',1],['Espresso','zum Abschluss','Bar']]}
+  ['Cocktails','von der Bar','Bar'],['Japanischer Whisky','und weitere Spirituosen','Bar'],['Bier vom Fass','','Zapfhahn'],['Wein','abends Rotwein im Glas','Glas',1],['Espresso','zum Abschluss','Bar']]}
 ];
 var brett=$('reiter'),zimmer=$('zimmer'),aktiv=1,seite=0,PRO=W.innerWidth>=900?(W.innerHeight<=820?4:6):8;
 KARTE.forEach(function(c,i){
@@ -1055,5 +1055,21 @@ if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);els
 }
 </style>
 <script>/* 22.12 Impressum/Datenschutz */(function(){var D=document;[].forEach.call(D.querySelectorAll('[data-auf]'),function(b){b.addEventListener('click',function(){var d=D.getElementById(b.getAttribute('data-auf'));if(d.showModal)d.showModal();else d.setAttribute('open','')})});[].forEach.call(D.querySelectorAll('.rdlg'),function(d){function zu(){if(d.close)d.close();else d.removeAttribute('open')}d.querySelector('.rzu').addEventListener('click',zu);d.addEventListener('click',function(e){if(e.target===d)zu()})})})();</script>
+<script id="wisch-22-12">/* Ruhiges Wischen mit dem Finger blaettert eine Karte weiter, statt zurueckzuspringen */
+(()=>{let b=null,lauf=0,ziel=null;
+const rund=(P,x)=>{let k=0;P.forEach((p,i)=>{if(Math.abs(p-x)<Math.abs(P[k]-x))k=i});return k};
+const spur=e=>{for(;e&&e.nodeType===1&&e!==document.body;e=e.parentElement){if(e.matches('input,select,textarea'))return null;if(e.scrollWidth-e.clientWidth<9)continue;const c=getComputedStyle(e);if(!/auto|scroll/.test(c.overflowX))continue;return /^(x|inline|both) mandatory/.test(c.scrollSnapType)&&c.direction!=='rtl'?e:null}return null};
+const punkte=t=>{const c=getComputedStyle(t),r=t.getBoundingClientRect(),w=t.clientWidth,m=t.scrollWidth-w,px=v=>/%$/.test(v)?parseFloat(v)*w/100:parseFloat(v)||0,l=px(c.scrollPaddingLeft),q=px(c.scrollPaddingRight),P=[];
+const geh=e=>{for(const k of e.children){const s=getComputedStyle(k),a=s.scrollSnapAlign.split(' ').pop();if(a==='none'){geh(k);continue}const z=k.getBoundingClientRect();if(!z.width)continue;const x=z.left-r.left-t.clientLeft+t.scrollLeft-px(s.scrollMarginLeft),y=x+z.width+px(s.scrollMarginLeft)+px(s.scrollMarginRight);
+P.push(Math.max(0,Math.min(m,a==='center'?(x+y)/2-(l+w-q)/2:a==='end'?y-w+q:x-l)))}};geh(t);
+return P.sort((x,y)=>x-y).filter((p,i)=>!i||p-P[i-1]>2)};
+const o={passive:true,capture:true};
+addEventListener('touchstart',e=>{lauf++;b=null;if(e.touches.length!==1||(window.visualViewport&&visualViewport.scale>1.05))return;const t=spur(e.target);if(!t)return;const f=e.touches[0],s=t.scrollLeft,u=ziel&&ziel.t===t&&performance.now()-ziel.z<900;b={t,s,a:u?ziel.p:s,x:f.clientX,y:f.clientY};ziel=null},o);
+addEventListener('touchcancel',()=>{b=null},o);
+addEventListener('touchend',e=>{const g=b;b=null;if(!g||e.touches.length)return;const t=g.t,f=e.changedTouches[0],dx=f.clientX-g.x,dy=f.clientY-g.y,d=dx<0?1:-1;
+if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)*1.2||(t.scrollLeft-g.s)*d<8)return;/* nur wenn der Browser die Spur selbst mitgezogen hat */
+const P=punkte(t),i=rund(P,g.a),z=P[i+d];if(z===undefined)return;const n=++lauf,t0=performance.now();let v=t.scrollLeft,still=0;
+const weiter=()=>(rund(P,t.scrollLeft)-i)*d>0,hin=()=>{ziel={t,p:z,z:performance.now()};t.scrollTo({left:z,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})};
+const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){if(!weiter())hin();return}still=h>1?0:still+1;if(still>7){if(!weiter())hin();return}if(performance.now()-t0<2500)requestAnimationFrame(sieh)};requestAnimationFrame(sieh)},o)})();</script>
 </body>
 </html>

@@ -207,6 +207,12 @@ dialog h2{font-size:26px;margin-bottom:12px}dialog p{margin-bottom:12px}
 /* Finger: wer die Reibe selbst anfasst, fuehrt sie in jede Richtung; daneben rollt die Seite wie bisher */
 @media (any-pointer:coarse){#rb{pointer-events:auto;touch-action:none;-webkit-touch-callout:none}#rb::before{content:"";position:absolute;inset:-14px}#rb img{-webkit-user-drag:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}}
+/* Erster Bildschirm fuellt das Fenster, der Platz geht an den Teller */
+@media (min-width:1181px){.held{max-height:1000px}.tisch{--d:min(max(546px,min(100svh - 240px,43.5vw,650px)),100svh - 160px)}}
+@media (min-width:1500px){.tisch{--d:min(max(620px,min(100svh - 240px,650px)),100svh - 160px)}}
+@media (max-width:599px){.held{min-height:min(100svh,1000px)}.held .w{margin:0 auto;align-content:space-between}.tisch{--d:max(min(316px,100vw - 60px),min(100svh - 485px,100vw - 40px))}}
+/* 4 Bellavista, вид 1 */
+@media(max-width:900px){.held .kn .knopf{text-align:center!important;padding:6px 10px!important}}
 </style>
 </head>
 <body>
@@ -281,7 +287,7 @@ dialog h2{font-size:26px;margin-bottom:12px}dialog p{margin-bottom:12px}
 </main>
 <footer class="fuss"><div class="w"><span>Bellavista Spiez GmbH</span><span class="links"><button type="button" data-d="impressum">Impressum</button><button type="button" data-d="datenschutz">Datenschutz</button></span><span>Website von Julia &amp; Robin&nbsp;Mirku · nur zur Ansicht</span></div></footer>
 <dialog id="impressum"><h2>Impressum</h2><p>Bellavista Spiez GmbH<br>Oberlandstrasse 37, 3700 Spiez<br>UID CHE-413.377.338</p><p>031 991 99 99<br>bellavistaspiez@gmail.com</p><button class="knopf" type="button">Schliessen</button></dialog>
-<dialog id="datenschutz"><h2>Datenschutz</h2><p>Beim Aufruf speichert der Anbieter GitHub die IP-Adresse. Besuche, Klicks, Scrolltiefe und Verweildauer zählen wir mit Umami, ohne Cookies. Ihre Angaben zur Reservation bleiben in Ihrem Browser, bis Sie die E-Mail selbst senden.</p><button class="knopf" type="button">Schliessen</button></dialog>
+<dialog id="datenschutz"><h2>Datenschutz</h2><p>Beim Aufruf speichert der Anbieter GitHub die IP-Adresse. Besuche, Klicks, Scrolltiefe und Verweildauer zählen wir mit Umami, ohne Cookies. Ihre Reservation senden Sie selbst per E-Mail ab. Klicks auf Tag und Uhrzeit zählt Umami mit.</p><button class="knopf" type="button">Schliessen</button></dialog>
 <script>
 (function(){"use strict";
 var $=function(i){return document.getElementById(i)},ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
