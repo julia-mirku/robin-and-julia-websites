@@ -773,7 +773,7 @@ html .kswitch.kfloat:not(#zz){top:auto;bottom:14px;transition:opacity .25s}html 
 @media (min-width:641px){html body .days .day small,html body .days .day.zu small,html body .days .day small span{font-size:12px!important;line-height:1.15!important}}
 html body .days .day .today:not(#zz){font-size:10.5px!important;letter-spacing:.02em}</style>
 <style id="nachtrag-16-12">@media (min-width:1500px){html body .hero .shade:not(#zz){--k:calc(50vw - 620px + 480px);background:linear-gradient(90deg,rgba(28,21,14,.88) 0,rgba(28,21,14,.74) calc(var(--k) - 120px),rgba(28,21,14,.6) var(--k),rgba(28,21,14,0) calc(var(--k) + 190px)),linear-gradient(180deg,rgba(28,21,14,.55) 0,rgba(28,21,14,0) 22%)!important}html.kh body .hero .shade:not(#zz){background:linear-gradient(90deg,rgba(251,245,232,.92) 0,rgba(251,245,232,.84) calc(var(--k) - 120px),rgba(251,245,232,.72) var(--k),rgba(251,245,232,0) calc(var(--k) + 190px)),linear-gradient(180deg,rgba(251,245,232,.6) 0,rgba(251,245,232,0) 22%)!important}}
-html.kh .ptxt{position:relative;top:40px}@media (max-width:1020px){html.kh .ptxt{top:0}html.kh #preise{padding-top:max(110px,20vw)!important}}
+.ptxt{position:relative;top:40px}@media (max-width:1020px){.ptxt{top:0}html.kh #preise{padding-top:max(110px,20vw)!important}}
 #kaese{scroll-margin-top:76px}#laden,#stimmen{scroll-margin-top:54px}#fondue{scroll-margin-top:12px}#familie{scroll-margin-top:42px}
 @media (max-width:1020px){#laden,#stimmen,#fondue,#familie{scroll-margin-top:70px}}
 @media (min-width:1021px){footer .wrap{column-gap:18px;font-size:13px}}
@@ -844,6 +844,10 @@ html body .days .day.frei:not(#zz){padding-left:4px;padding-right:4px}
 @media (max-width:400px){html body .days:has(.frei) .day .today:not(#zz){font-size:9px!important;letter-spacing:0}}
 </style>
 <style id="sprung-22-12">.famcol .famimg+.famimg{width:78%}</style>
+<style id="ruhig-22-12">
+#preise .rv,#kaese .rv{will-change:transform,opacity}
+#kpic>img{will-change:opacity}
+</style>
 </head>
 <body>
 
@@ -1364,5 +1368,8 @@ if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)*1.2||(t.scrollLeft-g.s)*d<8)return
 const P=punkte(t),i=rund(P,g.a),z=P[i+d];if(z===undefined)return;const n=++lauf,t0=performance.now();let v=t.scrollLeft,still=0;
 const weiter=()=>(rund(P,t.scrollLeft)-i)*d>0,hin=()=>{ziel={t,p:z,z:performance.now()};t.scrollTo({left:z,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})};
 const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){if(!weiter())hin();return}still=h>1?0:still+1;if(still>7){if(!weiter())hin();return}if(performance.now()-t0<2500)requestAnimationFrame(sieh)};requestAnimationFrame(sieh)},o)})();</script>
+<script id="ruhig-js-22-12">/* Käsefotos gleich nach dem Laden holen und entpacken, nicht erst beim Hereinrollen */
+(function(){var L=[].slice.call(document.querySelectorAll('#kpic>img'));function eins(){var i=L.shift();if(!i)return;i.loading='eager';var w=function(){setTimeout(eins,60)};(i.decode?i.decode():Promise.resolve()).then(w,w)}
+function los(){setTimeout(eins,200)}if(document.readyState==='complete')los();else addEventListener('load',los)})();</script>
 </body>
 </html>
