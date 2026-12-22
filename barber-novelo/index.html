@@ -392,7 +392,7 @@ dialog:not(#menue){width:min(620px,calc(100vw - 32px));padding:20px 28px 18px}di
       <div class="cta"><a class="btn n" href="https://salonkee.ch/salon/barber-novelo?lang=de" target="_blank" rel="noopener">Termin buchen</a><a class="btn w" href="#preise">Preise</a></div>
     </div>
     <div class="start-r">
-      <a class="info" href="#stimmen"><b>5,0 ★★★★★</b><span>46 Bewertungen auf&nbsp;Google</span></a>
+      <a class="info" href="#stimmen"><b>5,0 ★★★★★</b><span>47 Bewertungen auf&nbsp;Google</span></a>
       <a class="info" href="#kontakt" id="jetzt"><b>Öffnungszeiten</b><span>Montag bis Samstag</span></a>
     </div>
   </div>
@@ -461,11 +461,11 @@ dialog:not(#menue){width:min(620px,calc(100vw - 32px));padding:20px 28px 18px}di
 
 <section class="sec st" id="stimmen" aria-labelledby="h-stimmen"><div class="wrap">
   <div class="kopfz auf"><picture class="licht" aria-hidden="true"><img src="img/fenster_5.webp" width="1100" height="489" loading="lazy" decoding="async" alt=""></picture><h2 id="h-stimmen">«Cut so guet, grad Beförderung&nbsp;becho»<span>Marc Klauser auf Google</span></h2>
-    <a class="note" href="https://www.google.com/maps/search/?api=1&amp;query=Barber+Novelo+Gossauerstrasse+16+9100+Herisau" target="_blank" rel="noopener"><b>5,0</b><span><i aria-hidden="true">★★★★★</i><u>46 Bewertungen auf&nbsp;Google</u></span></a></div>
+    <a class="note" href="https://www.google.com/maps/search/?api=1&amp;query=Barber+Novelo+Gossauerstrasse+16+9100+Herisau" target="_blank" rel="noopener"><b>5,0</b><span><i aria-hidden="true">★★★★★</i><u>47 Bewertungen auf&nbsp;Google</u></span></a></div>
   <div class="kar auf" id="k-stimmen" data-kar>
     <div class="bahn" tabindex="0" role="group" aria-label="Bewertungen"><article class="sti"><p>«Der Fade sitzt komplett sauber, die Übergänge sind brutal und jedes Detail wird perfekt ausgearbeitet.»</p><footer>Bojan Trifkovic<span>Google</span></footer></article><article class="sti"><p>«Besonders hervorheben möchte ich, dass hier nicht einfach nur mit der Maschine ein 08/15-Haarschnitt gemacht wird. Stattdessen steckt echtes Handwerk dahinter.»</p><footer>Nivek_Explores<span>Google</span></footer></article><article class="sti"><p>«Meine beide Jungs waren sehr zufrieden mit ihren neuen Frisuren. Sehr freundlich. Jeder Handgriff sitzt und er hat mit viel Liebe zum Detail gearbeitet.»</p><footer>Lorena Lüchinger<span>Google</span></footer></article><article class="sti"><p>«Er weiss was er macht. Nach langem suchen mal wieder richtig zufrieden.»</p><footer>Pirmin Harb<span>Google</span></footer></article><article class="sti"><p>«Endlich habe ich den Barbier gefunden, den ich schon lange gesucht habe und gebraucht habe! Ich komme auf&nbsp;jeden&nbsp;Fall wieder.»</p><footer>Emanuele Giambruno<span>Google</span></footer></article><article class="sti"><p>«Endlich einer der sein Fach versteht und weiss wie mit Schere, Messer und Maschine umzugehen ist. Saubere Schnitttechniken vom&nbsp;feinsten.»</p><footer>Daniele Imondi<span>Google</span></footer></article></div>
   </div>
-  <p class="klein stand">Stand 13.12.2026. Auswahl, teilweise gekürzt</p>
+  <p class="klein stand">Stand 22.12.2026. Auswahl, teilweise gekürzt</p>
 </div></section>
 
 <section class="ko" id="kontakt" aria-labelledby="h-kontakt"><div class="wrap">
@@ -477,7 +477,7 @@ dialog:not(#menue){width:min(620px,calc(100vw - 32px));padding:20px 28px 18px}di
       <div class="tage" role="group" aria-label="Öffnungszeiten nach Wochentag"></div>
       <div class="zeit" id="zeit" aria-live="polite"></div>
       <div class="cta"><a class="btn n" href="https://salonkee.ch/salon/barber-novelo?lang=de" target="_blank" rel="noopener">Termin buchen</a><a class="btn w" href="https://wa.me/41794230754?text=Gr%C3%BCezi%2C%20ich%20h%C3%A4tte%20gerne%20einen%20Termin." target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a><a class="btn w" href="https://www.google.com/maps/dir/?api=1&amp;destination=Barber+Novelo+Gossauerstrasse+16+9100+Herisau" target="_blank" rel="noopener"><svg><use href="#i-ort"/></svg>Route</a></div>
-      <p class="wa">Termine ausserhalb der Öffnungszeiten sind per WhatsApp&nbsp;möglich.</p>
+      <p class="wa">Termine ausserhalb der Öffnungszeiten per WhatsApp&nbsp;anfragen</p>
     </div>
   </div>
   <footer class="fuss"><button type="button" data-dlg="impressum">Impressum</button><button type="button" data-dlg="datenschutz">Datenschutz</button><span>Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></span><span>nur zur Ansicht</span></footer>
@@ -539,20 +539,23 @@ $$(".wahl button").forEach(function(b){b.addEventListener("click",function(){b.s
 
 /* Öffnungszeiten, Ortszeit Schweiz */
 var D=[["So","Sonntag"],["Mo","Montag",12,20],["Di","Dienstag",8,19],["Mi","Mittwoch",8,19],["Do","Donnerstag",8,19],["Fr","Freitag",8,19],["Sa","Samstag",8,17]];
-var z=new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Zurich"})),heute=z.getDay(),std=z.getHours()+z.getMinutes()/60,h=D[heute],offen=!!h[2]&&std>=h[2]&&std<h[3];
+var z,heute,std,h,offen;function uhr(){z=new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Zurich"}));heute=z.getDay();std=z.getHours()+z.getMinutes()/60;h=D[heute];offen=!!h[2]&&std>=h[2]&&std<h[3]}uhr();
 /* Feiertage in Appenzell Ausserrhoden: Zeiten der Firma nicht bekannt, darum weder «offen» noch «geschlossen» behaupten */
-function feier(q){var x=new Date(Date.UTC(z.getFullYear(),z.getMonth(),z.getDate()+q)),j=x.getUTCFullYear(),k=(x.getUTCMonth()+1)*100+x.getUTCDate(),f={101:"Neujahr",102:"2. Januar",801:"Bundesfeier",1224:"Heiligabend",1225:"Weihnachten",1226:"Stephanstag",1231:"Silvester"}[k];if(f)return f;
+function feier(q){var x=new Date(Date.UTC(z.getFullYear(),z.getMonth(),z.getDate()+q)),j=x.getUTCFullYear(),k=(x.getUTCMonth()+1)*100+x.getUTCDate(),f={101:"Neujahr",102:"2. Januar",801:"Bundesfeier",1225:"Weihnachten",1226:"Stephanstag"}[k];if(f)return f;
 var a=j%19,b=Math.floor(j/100),c=j%100,e=(19*a+b-Math.floor(b/4)-Math.floor((b-Math.floor((b+8)/25)+1)/3)+15)%30,l=(32+2*(b%4)+2*Math.floor(c/4)-e-c%4)%7,m=Math.floor((a+11*e+22*l)/451),n=e+l-7*m+114,o=Date.UTC(j,Math.floor(n/31)-1,n%31+1);return {"-2":"Karfreitag",1:"Ostermontag",39:"Auffahrt",50:"Pfingstmontag"}[Math.round((x-o)/864e5)]||""}
-var fh=h[2]?feier(0):"";if(fh)offen=false;
-function naechster(){if(h[2]&&std<h[2])return "Wieder offen heute ab\u00a0"+h[2]+"\u00a0Uhr";for(var i=1,r=0;i<12;i++){var d=D[(heute+i)%7];if(d[2]&&feier(i))r=1;else if(d[2])return (r?"Regulär wieder ":"Wieder offen ")+(i===1?"morgen":d[1])+" ab\u00a0"+d[2]+"\u00a0Uhr"}}
-var j=$("#jetzt");j.classList.toggle("offen",offen);j.innerHTML='<b><i class="punkt"></i>'+(offen?"Jetzt offen":fh||"Geschlossen")+"</b><span>"+(offen?"bis\u00a0"+h[3]+"\u00a0Uhr":fh?"Zeiten auf\u00a0Anfrage":naechster())+"</span>";
+var fh;function fest(){fh=h[2]?feier(0):"";if(fh)offen=false}fest();
+function naechster(){if(h[2]&&std<h[2])return "Wieder offen heute ab\u00a0"+h[2]+"\u00a0Uhr";for(var i=1,r=0;i<12;i++){var d=D[(heute+i)%7];if(d[2]&&feier(i))r=1;else if(d[2])return r?"Regulär offen ab "+(i===1?"morgen":d[1])+", "+d[2]+"\u00a0Uhr":"Wieder offen "+(i===1?"morgen":d[1])+" ab\u00a0"+d[2]+"\u00a0Uhr"}}
+var j=$("#jetzt"),jt="";function stand(){var s='<b><i class="punkt"></i>'+(offen?"Jetzt offen":fh||"Geschlossen")+"</b><span>"+(offen?"bis\u00a0"+h[3]+"\u00a0Uhr":fh?"Zeiten auf\u00a0Anfrage":naechster())+"</span>";if(s===jt)return false;jt=s;j.classList.toggle("offen",offen);j.innerHTML=s;return true}stand();
 var tg=$(".tage");
 function tag(i){$$("button",tg).forEach(function(b){b.setAttribute("aria-pressed",+b.dataset.d===i)});var d=D[i],f=d[2]?feier((i-heute+7)%7):"";$("#zeit").innerHTML="<b>"+(f?"Zeiten auf\u00a0Anfrage":d[2]?d[2]+" bis "+d[3]+" Uhr":"Geschlossen")+"</b>"+d[1]+(f?", "+f:"")+(i===heute?", heute"+(offen?", jetzt offen":""):"")}
 [1,2,3,4,5,6,0].forEach(function(i){var b=document.createElement("button");b.type="button";b.dataset.d=i;b.textContent=D[i][0];b.setAttribute("aria-label",D[i][1]);b.addEventListener("click",function(){tag(i)});tg.appendChild(b)});tag(heute);
+/* Tab blieb offen: Status und Tag neu rechnen */
+function neu(){if(document.hidden)return;var alt=heute,g=$("[aria-pressed=true]",tg);uhr();fest();var anders=stand();if(alt!==heute)tag(heute);else if(anders&&g)tag(+g.dataset.d)}
+document.addEventListener("visibilitychange",neu);addEventListener("pageshow",neu);setInterval(neu,60000);
 
 /* Menü, Impressum, Datenschutz */
-$$("[data-dlg]").forEach(function(b){b.addEventListener("click",function(){var g=document.getElementById(b.dataset.dlg);g.tabIndex=-1;g.showModal();g.focus()})});
-$$("dialog").forEach(function(g){g.addEventListener("click",function(e){var r=g.getBoundingClientRect(),innen=g.id!=="menue"&&e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom;if(e.target===g&&!innen||e.target.closest("[data-zu]"))g.close()})});
+$$("[data-dlg]").forEach(function(b){b.addEventListener("click",function(){var g=document.getElementById(b.dataset.dlg);g.tabIndex=-1;g.auf=Date.now();g.showModal();g.focus()})});
+$$("dialog").forEach(function(g){g.addEventListener("click",function(e){if(Date.now()-g.auf<500)return;var r=g.getBoundingClientRect(),innen=g.id!=="menue"&&e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom;if(e.target===g&&!innen||e.target.closest("[data-zu]"))g.close()})});
 /* Handy quer: Handwerk und Kontakt beginnen mit einem Foto, darum direkt zur Überschrift */
 $$('a[href="#handwerk"],a[href="#kontakt"]').forEach(function(a){a.addEventListener("click",function(e){if(!matchMedia("(max-width:980px) and (max-height:560px)").matches)return;e.preventDefault();var z=a.getAttribute("href");if($("#menue").open)$("#menue").close();history.pushState(null,"",z);for(var y=-88,h=$("#h-"+z.slice(1));h;h=h.offsetParent)y+=h.offsetTop;scrollTo({top:y,behavior:ruhe?"auto":"smooth"})})});
 /* Bewertungen: Zeilen gleichmässig, kein einzelnes Wort am Schluss */
