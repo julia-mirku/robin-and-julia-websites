@@ -414,9 +414,9 @@ $("#jetzt").textContent=tx;$("#pkt").classList.toggle("aus",!offen)}uhr()})()</s
 <script>
 (function(){"use strict";
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))},R=document.documentElement,B=document.body;
-/* Kopfzeile: runter weg, rauf wieder da */
-var top_=$("#top"),ly=scrollY,still=0,tk=0;
-function sc(){tk=0;var y=scrollY;top_.classList.toggle("fest",y>60);if(Date.now()>still&&Math.abs(y-ly)>6){top_.classList.toggle("weg",y>ly&&y>300);ly=y}else if(Date.now()<=still)ly=y}
+/* Kopfzeile: bleibt bis zur «Auswahl» mit den Beispielen stehen (Julia, 23.12), danach runter weg, rauf wieder da */
+var top_=$("#top"),bei=$("#ton"),ly=scrollY,still=0,tk=0;
+function sc(){tk=0;var y=scrollY;top_.classList.toggle("fest",y>60);if(Date.now()>still&&Math.abs(y-ly)>6){top_.classList.toggle("weg",y>ly&&bei.getBoundingClientRect().top<130);ly=y}else if(Date.now()<=still)ly=y}
 addEventListener("scroll",function(){if(!tk)tk=requestAnimationFrame(sc)},{passive:true});sc();
 top_.addEventListener("focusin",function(){top_.classList.remove("weg")});
 /* Einblenden */
