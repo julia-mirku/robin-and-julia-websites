@@ -393,6 +393,7 @@ html.nb-off .top{top:0}
 .dots i.on{background:var(--lack);width:20px;border-radius:4px}
 @media (max-width:1100px){.strip figure{flex-basis:calc((100% - 32px)/3)}.arr.l{left:-14px}.arr.r{right:-14px}}
 @media (max-width:700px){.strip figure{flex-basis:78%}.arr{display:none}.dots{display:flex}}
+@media (max-width:1100px){.strip figure{scroll-snap-stop:always}}
 .lb{position:fixed;inset:0;z-index:95;background:rgba(6,9,28,.94);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
 .lb.open{opacity:1;pointer-events:auto}
 .lb img{max-width:92vw;max-height:84svh;border-radius:12px;touch-action:pinch-zoom}
@@ -411,7 +412,7 @@ html.nb-off .top{top:0}
 .score{display:flex;gap:28px;flex-wrap:wrap}
 .score div{font-family:"Josefin Sans";font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--tinte-2)}
 .score b{display:block;font-family:"Playfair Display";font-weight:400;font-size:38px;letter-spacing:0;color:var(--lack);line-height:1}
-@media (max-width:900px){.krit{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:10px;margin:0 -4vw;padding:2px 4vw 6px;touch-action:pan-x pan-y}.krit::-webkit-scrollbar{display:none}.kq{flex:0 0 84%;scroll-snap-align:center}.kq blockquote,.kq.big blockquote{font-size:18px}.score{gap:18px}.score b{font-size:30px}}
+@media (max-width:900px){.krit{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:10px;margin:0 -4vw;padding:2px 4vw 6px;touch-action:pan-x pan-y}.krit::-webkit-scrollbar{display:none}.kq{flex:0 0 84%;scroll-snap-align:center;scroll-snap-stop:always}.kq blockquote,.kq.big blockquote{font-size:18px}.score{gap:18px}.score b{font-size:30px}}
 
 /* ---------- Finale ---------- */
 .finale{position:relative;padding:clamp(70px,9svh,110px) 0 0;background:linear-gradient(180deg,var(--papier-2),var(--puder) 70%)}
@@ -1579,13 +1580,13 @@ const SAL={icon:ICON,icon2:ICON,icon3:ICON};
 let lang='de',cur='icon',selDay=new Date().getDay();
 const jetzt=()=>{try{return new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Berlin'}))}catch(e){return new Date()}};
 const frei=d=>{const y=d.getFullYear(),a=y%19,b=y/100|0,c=y%100,h=(19*a+b-(b>>2)-((b-((b+8)/25|0)+1)/3|0)+15)%30,l=(32+2*(b%4)+2*(c>>2)-h-c%4)%7,m=(a+11*h+22*l)/451|0,n=h+l-7*m+114,o=new Date(y,(n/31|0)-1,n%31+1),k=Math.round((new Date(y,d.getMonth(),d.getDate())-o)/864e5);return [-2,1,39,50,60].includes(k)||['5-1','8-15','10-3','11-1'].includes((d.getMonth()+1)+'-'+d.getDate())};
-const anf=d=>['12-25','12-26','1-1',...(d.getFullYear()===2027?[]:['1-6'])].includes((d.getMonth()+1)+'-'+d.getDate()),anfTag=d=>{const n=jetzt();return anf(new Date(n.getFullYear(),n.getMonth(),n.getDate()+(d-n.getDay()+7)%7))&&!!SAL[cur].hours[d]},ANF=()=>tt('Zeiten auf Anfrage','Hours on request');
-selDay=jetzt().getDay();const std=d=>{const n=jetzt();return frei(new Date(n.getFullYear(),n.getMonth(),n.getDate()+(d-n.getDay()+7)%7))?null:SAL[cur].hours[d]};
+const anf=d=>['12-25','12-26','1-1',...(d.getFullYear()===2027?[]:['1-6'])].includes((d.getMonth()+1)+'-'+d.getDate())||/* feiertage-2027 */frei(d),anfTag=d=>{const n=jetzt();return anf(new Date(n.getFullYear(),n.getMonth(),n.getDate()+(d-n.getDay()+7)%7))&&!!SAL[cur].hours[d]},ANF=()=>tt('Zeiten auf Anfrage','Hours on request');
+selDay=jetzt().getDay();const std=d=>{const n=jetzt();return SAL[cur].hours[d]};
 const tt=(de,en)=>lang==='en'?en:de;
-function stat(s){const n=jetzt(),h=frei(n)?null:SAL[s].hours[n.getDay()],t=n.getHours()+n.getMinutes()/60;
+function stat(s){const n=jetzt(),h=SAL[s].hours[n.getDay()],t=n.getHours()+n.getMinutes()/60;
   if(h&&anf(n))return {open:false,anf:true,txt:ANF()};
   if(h&&t>=h[0]&&t<h[1])return {open:true,txt:tt('Heute bis '+h[1]+' Uhr geöffnet','Open today until '+(h[1]-12)+' pm')};
-  for(let i=0;i<8;i++){const d=(n.getDay()+i)%7,hh=frei(new Date(n.getFullYear(),n.getMonth(),n.getDate()+i))?null:SAL[s].hours[d];if(hh&&i>0&&anf(new Date(n.getFullYear(),n.getMonth(),n.getDate()+i)))return {open:false,anf:true,txt:(i===1?tt('Morgen','Tomorrow'):(lang==='en'?DAYS_EN:DAYS)[d])+': '+(lang==='en'?'hours on request':ANF())};if(hh&&(i>0||t<hh[0]))return {open:false,txt:tt('Öffnet '+(i===0?'heute':i===1?'morgen':DAYS[d])+' um '+hh[0]+' Uhr','Opens '+(i===0?'today':i===1?'tomorrow':DAYS_EN[d])+' at '+hh[0]+' am')}}}
+  for(let i=0;i<8;i++){const d=(n.getDay()+i)%7,hh=SAL[s].hours[d];if(hh&&i>0&&anf(new Date(n.getFullYear(),n.getMonth(),n.getDate()+i)))return {open:false,anf:true,txt:(i===1?tt('Morgen','Tomorrow'):(lang==='en'?DAYS_EN:DAYS)[d])+': '+(lang==='en'?'hours on request':ANF())};if(hh&&(i>0||t<hh[0]))return {open:false,txt:tt('Öffnet '+(i===0?'heute':i===1?'morgen':DAYS[d])+' um '+hh[0]+' Uhr','Opens '+(i===0?'today':i===1?'tomorrow':DAYS_EN[d])+' at '+hh[0]+' am')}}}
 const fest=d=>{const n=jetzt(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate()+(d-n.getDay()+7)%7),k=(t.getMonth()+1)+'-'+t.getDate();return d&&(frei(t)||anf(t))?', '+(lang==='en'?t.getDate()+' '+t.toLocaleString('en-GB',{month:'long'}):t.getDate()+'.'+(t.getMonth()+1)+'.')+(k==='1-2'?'':tt(' · Feiertag',' · public holiday')):''};
 function renderDays(){const box=$('#days');box.innerHTML='';[1,2,3,4,5,6,0].forEach(d=>{const b=document.createElement('button');const h=std(d);
   b.innerHTML=(lang==='en'?DAYS_EN:DAYS)[d]+(anfTag(d)?'<small class="anf">'+tt('Anfrage','on<br>request'):'<small>'+(h?h[0]+'–'+h[1]:'–'))+'</small>';b.className=(d===selDay?'on ':'')+(h?'':'zu');b.setAttribute('role','tab');b.setAttribute('aria-selected',d===selDay);
