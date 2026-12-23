@@ -8,6 +8,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#8CC63F" id="themeFarbe">
 <script>(function(){var _f="gruen";try{_f=(/farbe=(senf|gruen)/.exec(location.search)||[])[1]||localStorage.getItem("bhFarbe3")||"gruen";}catch(e){}if(_f==="senf")document.documentElement.setAttribute("data-farbe","senf");})();</script>
+<script>document.documentElement.setAttribute("data-look","papier");</script>
 <title>Burger House, Wattwil</title>
 <meta name="description" content="Burger House, Poststrasse 15, 9630 Wattwil. Burger, Rösti-Burger und knusprige Pommes. Öffnungszeiten, Telefon 071 990 04 28, Route.">
 <meta property="og:title" content="Burger House, Wattwil">
@@ -781,13 +782,103 @@ html body .abschnitt{padding:44px 0}
 .rdlg .rzu:hover{background:var(--senf-hell)}
 @media (max-width:640px){.zeiten-karte .zeiten .zz{min-width:0}.zeiten-karte .zeiten .zz span{max-width:100%;white-space:normal!important}}
 </style>
-<style id="pommes-bild-22-12">[data-v="2"] .fry .fry-linie{vector-effect:non-scaling-stroke;stroke-width:3.2px}</style>
+<style id="v2-22-12">
+/* Umschalter 1 / 2 (nur Entwurf) */
+.v-wahl{display:flex;flex:none;gap:2px;margin-left:18px;padding:3px;border:2px solid var(--grill);border-radius:999px;background:var(--weiss)}
+.v-wahl a{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;font:800 15px/1 Figtree,sans-serif;color:var(--grill);text-decoration:none}
+.v-wahl a.an{background:var(--grill);color:var(--weiss)}
+@media (hover:hover){.v-wahl a:not(.an):hover{background:var(--senf-blass)}}
+@media (max-width:520px),(min-width:641px) and (max-width:700px){.v-wahl{margin-left:8px;padding:2px;gap:0}.v-wahl a{width:28px;height:28px;font-size:14px}.kopf .marke{gap:8px}.kopf .marke b{white-space:normal;width:min-content;font-size:16px;line-height:1.02}}
+@media (max-width:350px){.kopf .marke{gap:5px}.v-wahl{margin-left:5px}.v-wahl a{width:25px}}
+
+/* ===== Variante 1 (data-look="papier"): Pommes in die Sauce als grosse Szene, die Mitte auf einem Papier ===== */
+[data-look="papier"]{--creme:#FBF1DC}
+[data-look="papier"] .tal-weg{display:none!important}
+[data-look="papier"] .tal-titel{margin-bottom:16px}
+/* erster Bildschirm füllt das Fenster, darunter schaut nichts hervor */
+[data-look="papier"] .held{border-bottom:0;display:flex;align-items:center;min-height:calc(100vh - 64.5px);min-height:calc(100svh - 64.5px)}
+@media (max-width:640px){[data-look="papier"] .held{min-height:calc(100vh - 58.5px);min-height:calc(100svh - 58.5px)}}
+[data-look="papier"] .mitte{position:relative;background:var(--creme) url(papier_v2.webp) 0 0/420px 420px;padding-bottom:62px}
+[data-look="papier"] .mitte>*{position:relative}
+[data-look="papier"] .mitte .bau{background:none;border:0}
+
+[data-look="papier"] .held::before{-webkit-mask-image:linear-gradient(#000 calc(100% - 190px),transparent);mask-image:linear-gradient(#000 calc(100% - 190px),transparent)}
+
+/* Bewertungen: das Schwarz ist weg, die Zettel bleiben */
+[data-look="papier"] .band{background:none;color:var(--grill)}
+[data-look="papier"] .note .zahl,[data-look="papier"] .note.live:hover .zahl{color:var(--grill);text-shadow:none}
+[data-look="papier"] .note .st{color:#C4700F}
+[data-look="papier"] .chips span{border-color:var(--grill);color:var(--grill)}
+[data-look="papier"] .serviette{box-shadow:0 1px 0 rgba(33,26,20,.08),0 8px 18px rgba(90,60,20,.2)}
+@media (hover:hover){[data-look="papier"] .servietten-rahmen.live .serviette:hover{box-shadow:0 1px 0 rgba(33,26,20,.08),0 14px 24px rgba(90,60,20,.26)}}
+[data-look="papier"] .sv-punkte i{background:rgba(33,26,20,.25)}[data-look="papier"] .sv-punkte i.an{background:var(--grill)}
+[data-look="papier"] .band :focus-visible{outline-color:var(--grill)}
+
+/* Die Szene */
+html[data-look="papier"] body .tunk{padding:100px 0 56px}
+[data-look="papier"] .pommes{grid-template-columns:minmax(0,1fr) 620px;grid-template-areas:"kopf szene" "text szene";grid-template-rows:1fr 1.25fr;gap:0 28px}
+[data-look="papier"] .pommes>.pm-kopf{grid-area:kopf;align-self:end;order:0}
+[data-look="papier"] .pommes>.rv:not(.pm-kopf){grid-area:text;align-self:start;order:0}
+[data-look="papier"] .dips-box{grid-area:szene;position:relative;isolation:isolate;width:620px;min-width:0;height:420px;pointer-events:none}
+[data-look="papier"] .unterlage{position:absolute;left:0;top:0;width:100%;z-index:-2;overflow:visible}
+[data-look="papier"] .unterlage .karo{fill:var(--senf);opacity:.3}
+[data-look="papier"] .unterlage .blatt{fill:#FFFDF8}
+[data-look="papier"] .unterlage .ecke,[data-look="papier"] .unterlage .umriss{stroke:#211A14;stroke-width:3px;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+[data-look="papier"] .unterlage .umriss{fill:none}[data-look="papier"] .unterlage .ecke{fill:#F6EFE2}
+[data-look="papier"] .krumen{fill:#E3A034;stroke:#211A14;stroke-width:.7}
+[data-look="papier"] .pommes .tuete{position:absolute;z-index:-1;width:41%;left:58%;top:14%;pointer-events:auto}
+[data-look="papier"] .dip-feld,[data-look="papier"] .dips{width:500px}
+[data-look="papier"] .dip-feld{pointer-events:none}
+[data-look="papier"] .dip-feld svg.dips{pointer-events:none}
+[data-look="papier"] .pommes .fry{pointer-events:auto}
+[data-look="papier"] .fry::after{content:"";position:absolute;inset:-8px}
+[data-look="papier"] .dips [stroke="#211A14"][stroke-width="3"]{vector-effect:non-scaling-stroke;stroke-width:3.2px}
+[data-look="papier"] .dips-box .dip-tipp{position:absolute;z-index:5;left:30%;top:9%;width:150px;min-width:0;margin:0;font-size:15px;line-height:1.25;color:var(--ketchup-dunkel);white-space:normal}
+@media (max-width:1120px) and (min-width:861px){[data-look="papier"] .pommes{grid-template-columns:minmax(0,1fr) 465px;gap:0 28px}[data-look="papier"] .dips-box{width:465px;height:315px}[data-look="papier"] .dip-feld,[data-look="papier"] .dips{width:375px}[data-look="papier"] .dips-box .dip-tipp{width:112px;font-size:13px}}
+@media (max-width:860px){
+html[data-look="papier"] body .tunk{padding:70px 0 24px}
+[data-look="papier"] .pommes{grid-template-columns:minmax(0,1fr);grid-template-areas:"kopf" "szene" "text";grid-template-rows:none;gap:14px;justify-content:stretch}
+[data-look="papier"] .pommes h2{margin:0}
+[data-look="papier"] .dips-box{--w:min(100vw - 24px,560px);width:var(--w);height:calc(var(--w)*.8);justify-self:center;margin:0 -8px}
+[data-look="papier"] .dip-feld,[data-look="papier"] .dips{width:calc(var(--w)*.93)}
+[data-look="papier"] .dip-feld{position:absolute;left:0;bottom:0}
+[data-look="papier"] .unterlage{top:auto;bottom:0;width:100%}
+[data-look="papier"] .pommes .tuete{width:47%;left:52%;top:0}
+[data-look="papier"] .dips-box .dip-tipp{display:block;left:31%;top:6%;width:104px;font-size:13.5px}
+[data-look="papier"] .dips-box .dip-tipp svg{display:inline-block;width:26px;height:20px;vertical-align:-10px;margin-left:4px}
+[data-look="papier"] .unterlage{transform:scaleY(1.24);transform-origin:50% 100%}
+}
+/*KANTE*/
+[data-look="papier"]{--lippe:#6E9F2C;--salat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='840' height='44' viewBox='0 0 840 44'%3E%3Cpath d='M-8 0L-8 22.6 -4 24.7 0 26.9 4 29.1 8 31.2 12 33.0 16 34.4 20 35.4 24 35.8 28 35.9 32 35.5 36 34.8 40 33.7 44 32.5 48 31.2 52 29.9 56 28.6 60 27.3 64 26.0 68 24.8 72 23.7 76 22.6 80 21.5 84 20.5 88 19.7 92 19.0 96 18.5 100 18.3 104 18.5 108 19.0 112 19.9 116 21.2 120 22.7 124 24.4 128 26.2 132 28.0 136 29.5 140 30.8 144 31.8 148 32.3 152 32.3 156 31.9 160 31.2 164 30.1 168 28.9 172 27.5 176 26.0 180 24.6 184 23.3 188 22.0 192 20.8 196 19.7 200 18.6 204 17.5 208 16.5 212 15.5 216 14.5 220 13.7 224 13.0 228 12.5 232 12.3 236 12.5 240 13.0 244 13.9 248 15.1 252 16.7 256 18.4 260 20.3 264 22.1 268 23.8 272 25.3 276 26.6 280 27.6 284 28.2 288 28.6 292 28.7 296 28.7 300 28.6 304 28.4 308 28.1 312 27.9 316 27.6 320 27.3 324 27.0 328 26.5 332 25.9 336 25.0 340 24.0 344 22.9 348 21.6 352 20.3 356 19.0 360 17.9 364 17.0 368 16.3 372 16.1 376 16.1 380 16.6 384 17.3 388 18.3 392 19.4 396 20.6 400 21.8 404 23.0 408 24.1 412 25.1 416 26.1 420 26.9 424 27.8 428 28.7 432 29.7 436 30.7 440 31.8 444 32.9 448 34.0 452 35.0 456 35.8 460 36.3 464 36.5 468 36.4 472 35.9 476 35.0 480 33.8 484 32.4 488 30.8 492 29.2 496 27.6 500 26.1 504 24.8 508 23.6 512 22.6 516 21.8 520 21.1 524 20.5 528 19.9 532 19.3 536 18.7 540 18.1 544 17.6 548 17.3 552 17.1 556 17.2 560 17.5 564 18.2 568 19.1 572 20.4 576 21.8 580 23.4 584 25.0 588 26.6 592 27.9 596 29.0 600 29.7 604 30.1 608 30.1 612 29.8 616 29.3 620 28.5 624 27.6 628 26.6 632 25.6 636 24.6 640 23.6 644 22.6 648 21.5 652 20.5 656 19.3 660 18.1 664 16.8 668 15.6 672 14.4 676 13.3 680 12.5 684 12.0 688 11.9 692 12.2 696 13.0 700 14.2 704 15.8 708 17.7 712 19.8 716 21.9 720 24.0 724 25.8 728 27.4 732 28.7 736 29.6 740 30.1 744 30.3 748 30.2 752 29.8 756 29.3 760 28.7 764 27.9 768 27.1 772 26.3 776 25.4 780 24.4 784 23.4 788 22.3 792 21.2 796 20.1 800 19.1 804 18.3 808 17.7 812 17.5 816 17.7 820 18.3 824 19.3 828 20.8 832 22.6 836 24.7 840 26.9 844 29.1 848 31.2L848 0Z'/%3E%3C/svg%3E");--salat-l:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='840' height='44' viewBox='0 0 840 44'%3E%3Cpath d='M-8 22.6 -4 24.7 0 26.9 4 29.1 8 31.2 12 33.0 16 34.4 20 35.4 24 35.8 28 35.9 32 35.5 36 34.8 40 33.7 44 32.5 48 31.2 52 29.9 56 28.6 60 27.3 64 26.0 68 24.8 72 23.7 76 22.6 80 21.5 84 20.5 88 19.7 92 19.0 96 18.5 100 18.3 104 18.5 108 19.0 112 19.9 116 21.2 120 22.7 124 24.4 128 26.2 132 28.0 136 29.5 140 30.8 144 31.8 148 32.3 152 32.3 156 31.9 160 31.2 164 30.1 168 28.9 172 27.5 176 26.0 180 24.6 184 23.3 188 22.0 192 20.8 196 19.7 200 18.6 204 17.5 208 16.5 212 15.5 216 14.5 220 13.7 224 13.0 228 12.5 232 12.3 236 12.5 240 13.0 244 13.9 248 15.1 252 16.7 256 18.4 260 20.3 264 22.1 268 23.8 272 25.3 276 26.6 280 27.6 284 28.2 288 28.6 292 28.7 296 28.7 300 28.6 304 28.4 308 28.1 312 27.9 316 27.6 320 27.3 324 27.0 328 26.5 332 25.9 336 25.0 340 24.0 344 22.9 348 21.6 352 20.3 356 19.0 360 17.9 364 17.0 368 16.3 372 16.1 376 16.1 380 16.6 384 17.3 388 18.3 392 19.4 396 20.6 400 21.8 404 23.0 408 24.1 412 25.1 416 26.1 420 26.9 424 27.8 428 28.7 432 29.7 436 30.7 440 31.8 444 32.9 448 34.0 452 35.0 456 35.8 460 36.3 464 36.5 468 36.4 472 35.9 476 35.0 480 33.8 484 32.4 488 30.8 492 29.2 496 27.6 500 26.1 504 24.8 508 23.6 512 22.6 516 21.8 520 21.1 524 20.5 528 19.9 532 19.3 536 18.7 540 18.1 544 17.6 548 17.3 552 17.1 556 17.2 560 17.5 564 18.2 568 19.1 572 20.4 576 21.8 580 23.4 584 25.0 588 26.6 592 27.9 596 29.0 600 29.7 604 30.1 608 30.1 612 29.8 616 29.3 620 28.5 624 27.6 628 26.6 632 25.6 636 24.6 640 23.6 644 22.6 648 21.5 652 20.5 656 19.3 660 18.1 664 16.8 668 15.6 672 14.4 676 13.3 680 12.5 684 12.0 688 11.9 692 12.2 696 13.0 700 14.2 704 15.8 708 17.7 712 19.8 716 21.9 720 24.0 724 25.8 728 27.4 732 28.7 736 29.6 740 30.1 744 30.3 748 30.2 752 29.8 756 29.3 760 28.7 764 27.9 768 27.1 772 26.3 776 25.4 780 24.4 784 23.4 788 22.3 792 21.2 796 20.1 800 19.1 804 18.3 808 17.7 812 17.5 816 17.7 820 18.3 824 19.3 828 20.8 832 22.6 836 24.7 840 26.9 844 29.1 848 31.2' fill='none' stroke='%23000' stroke-width='5'/%3E%3C/svg%3E");--papk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='40' viewBox='0 0 960 40'%3E%3Cpath d='M-8 0L-8 28.8 -4 29.3 0 29.8 4 30.3 8 30.5 12 30.4 16 30.0 20 29.5 24 29.1 28 28.8 32 28.9 36 29.1 40 29.4 44 29.5 48 29.5 52 29.3 56 29.0 60 28.9 64 29.0 68 29.2 72 29.6 76 29.8 80 29.8 84 29.4 88 28.8 92 28.1 96 27.5 100 27.1 104 26.9 108 26.9 112 26.9 116 26.7 120 26.4 124 26.0 128 25.8 132 25.7 136 26.0 140 26.6 144 27.3 148 28.0 152 28.4 156 28.6 160 28.7 164 28.6 168 28.6 172 28.7 176 29.0 180 29.2 184 29.3 188 29.1 192 28.6 196 27.9 200 27.3 204 26.9 208 26.7 212 26.8 216 26.9 220 27.1 224 27.0 228 26.7 232 26.3 236 26.0 240 25.8 244 25.7 248 25.8 252 25.9 256 25.7 260 25.3 264 24.5 268 23.6 272 22.7 276 22.0 280 21.6 284 21.3 288 21.2 292 21.0 296 20.7 300 20.3 304 19.9 308 19.7 312 19.8 316 20.3 320 21.0 324 21.7 328 22.3 332 22.6 336 22.8 340 22.8 344 22.8 348 23.0 352 23.4 356 23.8 360 24.2 364 24.4 368 24.3 372 24.1 376 23.8 380 23.7 384 23.8 388 24.2 392 24.9 396 25.5 400 26.0 404 26.3 408 26.3 412 26.4 416 26.5 420 26.7 424 27.1 428 27.5 432 27.8 436 27.7 440 27.3 444 26.7 448 26.0 452 25.5 456 25.1 460 25.0 464 25.1 468 25.1 472 25.1 476 24.9 480 24.7 484 24.5 488 24.6 492 25.0 496 25.7 500 26.5 504 27.1 508 27.6 512 27.8 516 27.8 520 27.7 524 27.8 528 28.0 532 28.4 536 28.8 540 29.0 544 29.1 548 28.9 552 28.7 556 28.5 560 28.6 564 29.0 568 29.6 572 30.3 576 30.9 580 31.2 584 31.3 588 31.3 592 31.3 596 31.3 600 31.5 604 31.7 608 31.8 612 31.7 616 31.2 620 30.5 624 29.5 628 28.6 632 27.9 636 27.5 640 27.2 644 27.0 648 26.7 652 26.3 656 25.7 660 25.2 664 24.8 668 24.7 672 24.9 676 25.2 680 25.5 684 25.6 688 25.4 692 25.0 696 24.5 700 24.1 704 23.8 708 23.7 712 23.8 716 23.9 720 23.8 724 23.5 728 23.1 732 22.7 736 22.6 740 22.8 744 23.3 748 23.9 752 24.6 756 25.1 760 25.3 764 25.4 768 25.3 772 25.4 776 25.5 780 25.8 784 26.1 788 26.2 792 26.0 796 25.4 800 24.7 804 23.9 808 23.3 812 23.0 816 22.9 820 22.9 824 22.9 828 22.8 832 22.5 836 22.2 840 21.9 844 21.9 848 22.1 852 22.5 856 23.0 860 23.3 864 23.4 868 23.1 872 22.8 876 22.4 880 22.2 884 22.2 888 22.4 892 22.6 896 22.8 900 22.9 904 22.8 908 22.7 912 22.8 916 23.2 920 23.9 924 24.8 928 25.8 932 26.7 936 27.4 940 27.8 944 28.1 948 28.4 952 28.8 956 29.3 960 29.8 964 30.3 968 30.5L968 0Z'/%3E%3C/svg%3E");--papk-l:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='40' viewBox='0 0 960 40'%3E%3Cpath d='M-8 28.8 -4 29.3 0 29.8 4 30.3 8 30.5 12 30.4 16 30.0 20 29.5 24 29.1 28 28.8 32 28.9 36 29.1 40 29.4 44 29.5 48 29.5 52 29.3 56 29.0 60 28.9 64 29.0 68 29.2 72 29.6 76 29.8 80 29.8 84 29.4 88 28.8 92 28.1 96 27.5 100 27.1 104 26.9 108 26.9 112 26.9 116 26.7 120 26.4 124 26.0 128 25.8 132 25.7 136 26.0 140 26.6 144 27.3 148 28.0 152 28.4 156 28.6 160 28.7 164 28.6 168 28.6 172 28.7 176 29.0 180 29.2 184 29.3 188 29.1 192 28.6 196 27.9 200 27.3 204 26.9 208 26.7 212 26.8 216 26.9 220 27.1 224 27.0 228 26.7 232 26.3 236 26.0 240 25.8 244 25.7 248 25.8 252 25.9 256 25.7 260 25.3 264 24.5 268 23.6 272 22.7 276 22.0 280 21.6 284 21.3 288 21.2 292 21.0 296 20.7 300 20.3 304 19.9 308 19.7 312 19.8 316 20.3 320 21.0 324 21.7 328 22.3 332 22.6 336 22.8 340 22.8 344 22.8 348 23.0 352 23.4 356 23.8 360 24.2 364 24.4 368 24.3 372 24.1 376 23.8 380 23.7 384 23.8 388 24.2 392 24.9 396 25.5 400 26.0 404 26.3 408 26.3 412 26.4 416 26.5 420 26.7 424 27.1 428 27.5 432 27.8 436 27.7 440 27.3 444 26.7 448 26.0 452 25.5 456 25.1 460 25.0 464 25.1 468 25.1 472 25.1 476 24.9 480 24.7 484 24.5 488 24.6 492 25.0 496 25.7 500 26.5 504 27.1 508 27.6 512 27.8 516 27.8 520 27.7 524 27.8 528 28.0 532 28.4 536 28.8 540 29.0 544 29.1 548 28.9 552 28.7 556 28.5 560 28.6 564 29.0 568 29.6 572 30.3 576 30.9 580 31.2 584 31.3 588 31.3 592 31.3 596 31.3 600 31.5 604 31.7 608 31.8 612 31.7 616 31.2 620 30.5 624 29.5 628 28.6 632 27.9 636 27.5 640 27.2 644 27.0 648 26.7 652 26.3 656 25.7 660 25.2 664 24.8 668 24.7 672 24.9 676 25.2 680 25.5 684 25.6 688 25.4 692 25.0 696 24.5 700 24.1 704 23.8 708 23.7 712 23.8 716 23.9 720 23.8 724 23.5 728 23.1 732 22.7 736 22.6 740 22.8 744 23.3 748 23.9 752 24.6 756 25.1 760 25.3 764 25.4 768 25.3 772 25.4 776 25.5 780 25.8 784 26.1 788 26.2 792 26.0 796 25.4 800 24.7 804 23.9 808 23.3 812 23.0 816 22.9 820 22.9 824 22.9 828 22.8 832 22.5 836 22.2 840 21.9 844 21.9 848 22.1 852 22.5 856 23.0 860 23.3 864 23.4 868 23.1 872 22.8 876 22.4 880 22.2 884 22.2 888 22.4 892 22.6 896 22.8 900 22.9 904 22.8 908 22.7 912 22.8 916 23.2 920 23.9 924 24.8 928 25.8 932 26.7 936 27.4 940 27.8 944 28.1 948 28.4 952 28.8 956 29.3 960 29.8 964 30.3 968 30.5' fill='none' stroke='%23000' stroke-width='4'/%3E%3C/svg%3E")}
+[data-look="papier"][data-farbe="senf"]{--lippe:#CF8F16}
+[data-look="papier"] .mitte::before,[data-look="papier"] .mitte::after{content:"";position:absolute;left:0;right:0;top:-1px;height:44px;pointer-events:none;background:var(--senf);-webkit-mask:var(--salat) 0 0/840px 44px repeat-x;mask:var(--salat) 0 0/840px 44px repeat-x}
+[data-look="papier"] .mitte{isolation:isolate}[data-look="papier"] .mitte::before,[data-look="papier"] .mitte::after{z-index:-1}/* 22.12 Kante liegt hinter der gezogenen Pommes */
+[data-look="papier"] .mitte::after{background:var(--lippe);-webkit-mask-image:var(--salat-l);mask-image:var(--salat-l)}
+[data-look="papier"] .tal{border-top:0;isolation:isolate}
+[data-look="papier"] .tal-svg{overflow:visible;clip-path:inset(-36px 0 0 0)}
+[data-look="papier"] .kante{position:absolute;left:0;right:0;top:-40px;height:40px;pointer-events:none}
+[data-look="papier"] .kante-himmel{z-index:-1;height:42px;background:#4FB0E8;transition:background-color 1.8s ease}
+[data-look="papier"] .tal[data-zeit="morgen"] .kante-himmel{background:#8EC8EE}
+[data-look="papier"] .tal[data-zeit="abend"] .kante-himmel{background:#5E5A9A}
+[data-look="papier"] .tal[data-zeit="nacht"] .kante-himmel{background:#0E1530}
+[data-look="papier"] .kante-papier{background:var(--creme) url(papier_v2.webp) 0 0/420px 420px;-webkit-mask:var(--papk) 0 0/960px 40px repeat-x;mask:var(--papk) 0 0/960px 40px repeat-x}
+[data-look="papier"] .kante-rand{background:#D9C39A;-webkit-mask:var(--papk-l) 0 0/960px 40px repeat-x;mask:var(--papk-l) 0 0/960px 40px repeat-x}
+@media (max-width:640px){[data-look="papier"] .mitte::before,[data-look="papier"] .mitte::after{height:32px;-webkit-mask-size:611px 32px;mask-size:611px 32px}}
+@media (min-width:861px){[data-look="papier"] .held{padding-bottom:clamp(0px,calc(100vh - 680px),70px)}}
+@media (max-width:860px){[data-look="papier"] .pommes>.pm-kopf{position:relative;z-index:2;pointer-events:none;margin-bottom:28px}}
+/*ENDE*/
+</style>
+
+<style id="tal-weich-23-12">/* 23.12 Julia: unten weicher, gleiche Szene */.tal .haeuser{stroke-width:2.2;stroke-linejoin:round}.tal .tal-tiefe,.tal .tal-tiefe path{fill:#211A14;stroke:none;opacity:.09;pointer-events:none}.tal g.tal-tiefe{opacity:1}.tal[data-zeit="nacht"] .tal-tiefe,.tal[data-zeit="nacht"] .tal-tiefe path{opacity:.16}.tal[data-zeit="nacht"] g.tal-tiefe{opacity:1}.tal .laden [stroke-width="2.5"]{stroke-width:2}.tal .laden rect,.tal .laden path{stroke-linejoin:round}</style>
+<style id="held-sofort-23-12">[data-look="papier"] .teller{opacity:0}[data-look="papier"] .buehne.da .teller{opacity:1}[data-look="papier"] .burger .schicht.setzt{animation:setzen .6s cubic-bezier(.3,.8,.4,1) both}@keyframes setzen{0%{transform:translateY(var(--hub,-40px))}64%{transform:translateY(0)}82%{transform:translateY(calc(var(--hub,-40px)*.1))}100%{transform:translateY(0)}}</style>
+<style id="reihenfolge-23-12">html[data-look="papier"] body .mitte>.abschnitt:first-child{padding-top:96px}html[data-look="papier"] body .tunk{padding:56px 0 40px}@media (max-width:860px){html[data-look="papier"] body .tunk{padding:40px 0 20px}}@media (max-width:760px){html[data-look="papier"] body .mitte>.abschnitt:first-child{padding-top:64px}}</style>
+<style id="pommes-bild-22-12">[data-look="papier"] .fry .fry-linie{vector-effect:non-scaling-stroke;stroke-width:3.2px}</style>
 <style id="sticker-umbruch-22-12">
 @media (max-width:640px){.sticker{width:106px;height:106px}.sticker small{font-size:10.5px;letter-spacing:.03em}}
 @media (orientation:landscape) and (max-height:500px){.sticker{width:96px;height:96px}.sticker small{font-size:9.5px;letter-spacing:.03em}}
 .kopfzeile:has(#karteTitel) p,.serviette blockquote{text-wrap:balance}
 .serviette .zus{display:inline-block;margin-right:-6px}
-html:not([data-v="2"]) .pommes p{text-wrap:balance}
+html:not([data-look="papier"]) .pommes p{text-wrap:balance}
 @media (max-width:640px){.pommes p{text-wrap:balance}}
 </style>
 </head>
@@ -1013,21 +1104,20 @@ html:not([data-v="2"]) .pommes p{text-wrap:balance}
     <rect class="himmel h-morgen" y="-300" width="1440" height="600" fill="url(#hMorgen)"/><rect class="himmel h-tag" y="-300" width="1440" height="600" fill="url(#hTag)"/><rect class="himmel h-abend" y="-300" width="1440" height="600" fill="url(#hAbend)"/><rect class="himmel h-nacht" y="-300" width="1440" height="600" fill="url(#hNacht)"/>
     <g class="sterne"><circle cx="90" cy="-240" r="1.6"/><circle cx="300" cy="-180" r="2"/><circle cx="470" cy="-260" r="1.5"/><circle cx="640" cy="-120" r="1.8"/><circle cx="700" cy="-230" r="1.4"/><circle cx="820" cy="-200" r="2"/><circle cx="930" cy="-90" r="1.5"/><circle cx="990" cy="-250" r="1.8"/><circle cx="1110" cy="-150" r="1.6"/><circle cx="1290" cy="-230" r="2"/><circle cx="1380" cy="-100" r="1.5"/><circle cx="560" cy="-40" r="1.4"/><circle cx="120" cy="40" r="2"/><circle cx="260" cy="90" r="1.5"/><circle cx="420" cy="30" r="2"/><circle cx="560" cy="70" r="1.4"/><circle cx="720" cy="26" r="2"/><circle cx="880" cy="80" r="1.6"/><circle cx="1010" cy="34" r="1.8"/><circle cx="1180" cy="60" r="1.5"/><circle cx="1330" cy="28" r="2"/><circle cx="1390" cy="96" r="1.4"/><circle cx="640" cy="120" r="1.3"/><circle cx="330" cy="140" r="1.2"/></g>
     <defs><radialGradient id="glintSchein"><stop offset="0" stop-color="#FFF6D8" stop-opacity=".75"/><stop offset="1" stop-color="#FFF6D8" stop-opacity="0"/></radialGradient></defs><g class="glint" id="glint"><circle r="14" fill="url(#glintSchein)"/><path d="M0-18L2.4-2.4 18 0 2.4 2.4 0 18-2.4 2.4-18 0-2.4-2.4z" fill="#FFF9E6"/><circle r="2.6" fill="#FFFFFF"/></g>
-    <g class="sonne"><circle r="70" fill="url(#talSchein)"/><circle r="30" fill="#FFD36B" stroke="#211A14" stroke-width="3"/></g>
-    <g class="mond"><circle r="24" fill="#F5EFD9" stroke="#211A14" stroke-width="3"/><circle cx="-7" cy="-5" r="4" fill="#E2D8B8"/><circle cx="8" cy="7" r="3" fill="#E2D8B8"/></g>
-    <path class="berg-fern" d="M0 210 L80 150 L150 175 L230 120 L300 165 L380 110 L450 150 L520 105 L600 160 L680 128 L760 170 L840 118 L920 160 L1000 122 L1080 168 L1160 130 L1240 172 L1320 136 L1440 180 V300 H0Z" stroke="#211A14" stroke-width="3" stroke-linejoin="round"/>
-    <path class="berg-nah" d="M0 250 C120 205 240 215 360 235 C480 255 560 200 700 212 C840 224 920 260 1060 238 C1200 216 1300 222 1440 240 V300 H0Z" stroke="#211A14" stroke-width="3"/>
+    <g class="sonne"><circle r="70" fill="url(#talSchein)"/><circle r="30" fill="#FFD36B" stroke="#211A14" stroke-width="2.2"/><circle cx="-9" cy="-10" r="12" fill="#FFF1BF" opacity=".55"/></g>
+    <g class="mond"><circle r="24" fill="#F5EFD9" stroke="#211A14" stroke-width="2.2"/><circle cx="-7" cy="-5" r="4" fill="#E2D8B8"/><circle cx="8" cy="7" r="3" fill="#E2D8B8"/></g>
+    <defs><clipPath id="bergFernForm"><path d="M0 210C24 210 58.4 150 80 150C98.9 150 115 175 150 175C190 175 208.4 120 230 120C248.9 120 265 165 300 165C340 165 358.4 110 380 110C398.9 110 415 150 450 150C485 150 501.1 105 520 105C541.6 105 560 160 600 160C640 160 658.4 128 680 128C701.6 128 720 170 760 170C800 170 818.4 118 840 118C861.6 118 880 160 920 160C960 160 978.4 122 1000 122C1021.6 122 1040 168 1080 168C1120 168 1138.4 130 1160 130C1181.6 130 1200 172 1240 172C1280 172 1298.4 136 1320 136C1352.4 136 1380 180 1440 180V300H0Z"/></clipPath><clipPath id="bergNahForm"><path d="M0 250 C120 205 240 215 360 235 C480 255 560 200 700 212 C840 224 920 260 1060 238 C1200 216 1300 222 1440 240 V300 H0Z"/></clipPath></defs><path class="berg-fern" d="M0 210C24 210 58.4 150 80 150C98.9 150 115 175 150 175C190 175 208.4 120 230 120C248.9 120 265 165 300 165C340 165 358.4 110 380 110C398.9 110 415 150 450 150C485 150 501.1 105 520 105C541.6 105 560 160 600 160C640 160 658.4 128 680 128C701.6 128 720 170 760 170C800 170 818.4 118 840 118C861.6 118 880 160 920 160C960 160 978.4 122 1000 122C1021.6 122 1040 168 1080 168C1120 168 1138.4 130 1160 130C1181.6 130 1200 172 1240 172C1280 172 1298.4 136 1320 136C1352.4 136 1380 180 1440 180V300H0Z" stroke="#211A14" stroke-width="2" stroke-linejoin="round"/><g clip-path="url(#bergFernForm)"><path class="tal-tiefe" d="M0 210C24 210 58.4 150 80 150C98.9 150 115 175 150 175C190 175 208.4 120 230 120C248.9 120 265 165 300 165C340 165 358.4 110 380 110C398.9 110 415 150 450 150C485 150 501.1 105 520 105C541.6 105 560 160 600 160C640 160 658.4 128 680 128C701.6 128 720 170 760 170C800 170 818.4 118 840 118C861.6 118 880 160 920 160C960 160 978.4 122 1000 122C1021.6 122 1040 168 1080 168C1120 168 1138.4 130 1160 130C1181.6 130 1200 172 1240 172C1280 172 1298.4 136 1320 136C1352.4 136 1380 180 1440 180V300H-30V210Z" transform="translate(15 11)"/></g>
+    <path class="berg-nah" d="M0 250 C120 205 240 215 360 235 C480 255 560 200 700 212 C840 224 920 260 1060 238 C1200 216 1300 222 1440 240 V300 H0Z" stroke="#211A14" stroke-width="2"/><g clip-path="url(#bergNahForm)"><path class="tal-tiefe" d="M0 250 C120 205 240 215 360 235 C480 255 560 200 700 212 C840 224 920 260 1060 238 C1200 216 1300 222 1440 240 V300 H0Z" transform="translate(0 11)"/></g>
     <g class="haeuser">
-      <path d="M150 262v-34l22-18 22 18v34z"/><path d="M230 262v-26l18-14 18 14v26z"/><path d="M1140 262v-30l20-16 20 16v30z"/><path d="M1220 262v-24l16-12 16 12v24z"/>
-      <path d="M318 262v-60h6v-14l6-10 6 10v14h6v60z"/>
-    </g>
+      <path d="M150 262L150 231.5Q150 228 152.7 225.8L168.1 213.2Q172 210 175.9 213.2L191.3 225.8Q194 228 194 231.5L194 262Z"/><path d="M230 262L230 239.5Q230 236 232.8 233.9L244.1 225.1Q248 222 251.9 225.1L263.2 233.9Q266 236 266 239.5L266 262Z"/><path d="M1140 262L1140 235.5Q1140 232 1142.7 229.8L1156.1 219.1Q1160 216 1163.9 219.1L1177.3 229.8Q1180 232 1180 235.5L1180 262Z"/><path d="M1220 262L1220 241.5Q1220 238 1222.8 235.9L1232 229Q1236 226 1240 229L1249.2 235.9Q1252 238 1252 241.5L1252 262Z"/><path d="M318 262L318 204.5Q318 202 320.5 202L322.5 202Q324 202 324 200.5L324 189.5Q324 188 324.8 186.7L328.5 180.6Q330 178 331.5 180.6L335.2 186.7Q336 188 336 189.5L336 200.5Q336 202 337.5 202L339.5 202Q342 202 342 204.5L342 262Z"/>
+    </g><clipPath id="haeuserForm"><path d="M150 262L150 231.5Q150 228 152.7 225.8L168.1 213.2Q172 210 175.9 213.2L191.3 225.8Q194 228 194 231.5L194 262Z"/><path d="M230 262L230 239.5Q230 236 232.8 233.9L244.1 225.1Q248 222 251.9 225.1L263.2 233.9Q266 236 266 239.5L266 262Z"/><path d="M1140 262L1140 235.5Q1140 232 1142.7 229.8L1156.1 219.1Q1160 216 1163.9 219.1L1177.3 229.8Q1180 232 1180 235.5L1180 262Z"/><path d="M1220 262L1220 241.5Q1220 238 1222.8 235.9L1232 229Q1236 226 1240 229L1249.2 235.9Q1252 238 1252 241.5L1252 262Z"/><path d="M318 262L318 204.5Q318 202 320.5 202L322.5 202Q324 202 324 200.5L324 189.5Q324 188 324.8 186.7L328.5 180.6Q330 178 331.5 180.6L335.2 186.7Q336 188 336 189.5L336 200.5Q336 202 337.5 202L339.5 202Q342 202 342 204.5L342 262Z"/></clipPath><g class="tal-tiefe" clip-path="url(#haeuserForm)"><path d="M172 200H196V262H172Z"/><path d="M248 200H268V262H248Z"/><path d="M1160 200H1182V262H1160Z"/><path d="M1236 200H1254V262H1236Z"/><path d="M330 170H344V262H330Z"/></g>
     <g class="laden" transform="translate(720 0)">
-      <path d="M-86 262v-70h172v70z" fill="#E9DCC2" stroke="#211A14" stroke-width="3"/>
+      <path d="M-86 262v-70h172v70z" fill="#E9DCC2" stroke="#211A14" stroke-width="2.4" stroke-linejoin="round"/><path class="tal-tiefe" d="M-84 194h169v9c-56 5-113 5-169 0z"/>
       <path d="M-86 252h172" stroke="#CDBB9A" stroke-width="2"/>
-      <path d="M-96 194l96-40 96 40z" fill="#A92A1A" stroke="#211A14" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M-91 194Q-96 194 -91.4 192.1L-6.5 156.7Q0 154 6.5 156.7L91.4 192.1Q96 194 91 194Z" fill="#A92A1A" stroke="#211A14" stroke-width="2.4" stroke-linejoin="round"/>
       <path d="M-70 186l70-29 70 29" fill="none" stroke="#C8402E" stroke-width="2" opacity=".7"/>
-      <rect x="40" y="150" width="16" height="26" fill="#6B5A4A" stroke="#211A14" stroke-width="2.5"/>
-      <rect x="37" y="146" width="22" height="6" rx="1.5" fill="#5A4A3C" stroke="#211A14" stroke-width="2"/>
+      <rect x="40" y="150" width="16" height="26" rx="2" fill="#6B5A4A" stroke="#211A14" stroke-width="2"/>
+      <rect x="37" y="146" width="22" height="6" rx="3" fill="#5A4A3C" stroke="#211A14" stroke-width="1.8"/>
       <g class="rauch"><circle cx="48" cy="138" r="7"/><circle cx="48" cy="138" r="8"/><circle cx="48" cy="138" r="6.5"/><circle cx="48" cy="138" r="7.5"/></g>
       <rect class="schild" x="-70" y="200" width="140" height="26" rx="6" stroke="#211A14" stroke-width="2.5"/>
       <text class="schild-text" x="0" y="219" text-anchor="middle">BURGER HOUSE</text>
@@ -1049,14 +1139,14 @@ html:not([data-v="2"]) .pommes p{text-wrap:balance}
       <g class="tischchen"><path d="M108 262v-14M102 248h22M124 262v-14" stroke="#211A14" stroke-width="2.5"/><rect x="101" y="245" width="25" height="4" rx="2" fill="#A26C2C" stroke="#211A14" stroke-width="1.8"/><path d="M98 262v-8h7M130 262v-8h-7" fill="none" stroke="#211A14" stroke-width="2"/></g>
     </g>
     <g class="wegweiser" transform="translate(884 0)">
-      <path d="M0 262V174" stroke="#211A14" stroke-width="6" stroke-linecap="round"/><path d="M0 260V176" stroke="#8A6A45" stroke-width="2.5"/>
-      <path class="ww-brett" d="M138 178H-6l-13 11 13 11H138z" stroke="#211A14" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M0 262V174" stroke="#211A14" stroke-width="5.4" stroke-linecap="round"/><path d="M0 260V176" stroke="#8A6A45" stroke-width="2.5"/>
+      <path class="ww-brett" d="M138 182Q138 178 134 178L-3 178Q-6 178 -8.3 179.9L-15.9 186.4Q-19 189 -15.9 191.6L-8.3 198.1Q-6 200 -3 200L134 200Q138 200 138 196Z" stroke="#211A14" stroke-width="2" stroke-linejoin="round"/>
       <text class="ww-text" x="0" y="194">POSTSTRASSE 15</text>
-      <path class="ww-brett2" d="M-4 207h116l13 11-13 11H-4z" stroke="#211A14" stroke-width="2.5" stroke-linejoin="round"/>
+      <path class="ww-brett2" d="M-4 211Q-4 207 0 207L109 207Q112 207 114.3 208.9L121.9 215.4Q125 218 121.9 220.6L114.3 227.1Q112 229 109 229L0 229Q-4 229 -4 225Z" stroke="#211A14" stroke-width="2" stroke-linejoin="round"/>
       <text class="ww-text2" x="5" y="223">9630 WATTWIL</text>
     </g>
-    <rect y="262" width="1440" height="38" class="strasse"/>
-    <path d="M0 280h1440" stroke="#FFFDF8" stroke-width="3" stroke-dasharray="26 22" opacity=".35"/>
+    <rect y="262" width="1440" height="38" class="strasse"/><path class="tal-tiefe" d="M0 262h1440v5H0z"/>
+    <path d="M0 280h1440" stroke="#FFFDF8" stroke-width="3" stroke-linecap="round" stroke-dasharray="24 24" opacity=".35"/>
   </svg>
   <div class="tal-finale">
     <div class="wrap">
@@ -1130,6 +1220,34 @@ html:not([data-v="2"]) .pommes p{text-wrap:balance}
   <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Burger+House+Poststrasse+15+9630+Wattwil" target="_blank" rel="noopener" tabindex="-1">Route</a>
 </div>
 
+<template id="unterlageV2"><svg class="unterlage" viewBox="0 0 310 210" aria-hidden="true">
+  <defs><pattern id="karoV2" width="18" height="9" patternUnits="userSpaceOnUse" patternTransform="skewX(-24)"><rect width="9" height="4.5" class="karo"/><rect x="9" y="4.5" width="9" height="4.5" class="karo"/></pattern></defs>
+  <path d="M14 206L300 209Q306 209 305 205L280 139Q279 136 275 136L45 133Q41 133 39 137L9 201Q7 206 14 206Z" fill="#211A14" opacity=".13" transform="translate(3 4)"/>
+  <path id="blattV2" d="M13 203L286 206L305 193L281 134Q280 131 276 131L45 128Q41 128 39 132L8 198Q7 203 13 203Z" class="blatt"/>
+  <path d="M13 203L286 206L305 193L281 134Q280 131 276 131L45 128Q41 128 39 132L8 198Q7 203 13 203Z" fill="url(#karoV2)"/>
+  <path d="M286 206L288 195Q289 192 292 192L305 193Z" class="blatt ecke"/>
+  <path d="M13 203L286 206L305 193L281 134Q280 131 276 131L45 128Q41 128 39 132L8 198Q7 203 13 203Z" class="umriss"/>
+  <g class="krumen"><path d="M139 186l2.4-1 1 2-2.2 1zM30 168l2-1.4 1.4 1.8-2 1.2zM250 197l2.6-.6.4 2-2.6.4zM128 199l1.8-1 1 1.6-1.8.8z"/></g>
+</svg></template>
+<script>
+/* Entwurf: Umschalter 1 / 2. Die Papier-Fassung (Variante 1) ordnet die Seite um, bevor der übrige Code startet */
+(function(){
+  var papier=document.documentElement.getAttribute("data-look")==="papier",$=function(q){return document.querySelector(q);};
+  [].forEach.call(document.querySelectorAll(".v-wahl a"),function(a){if((a.dataset.v==="1")===papier){a.className="an";a.setAttribute("aria-current","true");}});
+  if(!papier)return;
+  var pm=$("#pommes"),sek=pm.parentNode,band=$("#bewertungen"),tal=$("#tal"),mitte=document.createElement("div");
+  mitte.className="mitte";band.parentNode.insertBefore(mitte,band);sek.classList.add("tunk");
+  [$("#karte"),$("#bauen"),sek,band].forEach(function(e){mitte.appendChild(e);});
+  tal.insertAdjacentHTML("beforeend",'<i class="kante kante-himmel" aria-hidden="true"></i><i class="kante kante-papier" aria-hidden="true"></i><i class="kante kante-rand" aria-hidden="true"></i>');
+  /* Szene: Tüte und Unterlage hinter die Saucen */
+  var box=pm.querySelector(".dips-box"),kopf=document.createElement("div");
+  kopf.className="rv pm-kopf";kopf.appendChild($("#pommesTitel"));pm.insertBefore(kopf,pm.firstChild);
+  box.insertBefore(pm.querySelector(".tuete"),box.firstChild);
+  box.insertAdjacentHTML("afterbegin",$("#unterlageV2").innerHTML);
+  $("#bauTitel").innerHTML="Ihr&nbsp;Burger, Ihre&nbsp;Zutaten";
+  $("#bauTitel").nextElementSibling.innerHTML="Ein Tipp auf eine Zutat legt sie auf den Burger, ein zweiter nimmt sie wieder weg. Ihr Burger kommt danach auf&nbsp;Wunsch auf&nbsp;die&nbsp;Abholliste.";
+})();
+</script>
 <script>
 (function(){
 "use strict";
@@ -1190,7 +1308,7 @@ var ruhig=(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce
 /* ---- Held-Burger: fällt einmal zusammen ---- */
 var hb=document.getElementById("heldBurger"),hinweis=document.getElementById("heldHinweis");
 var hOrdnung=["deckel","salat","tomate","kaese","roesti","fleisch","boden"];
-var hEl=hOrdnung.map(function(k){var s=schicht(k);hb.appendChild(s);return s;});dicht(hb);
+var hEl=hOrdnung.map(function(k){var s=schicht(k);hb.appendChild(s);return s;});dicht(hb);hb.parentNode.classList.add("da");
 function funke(ziel,behaelter){
   var f=document.createElementNS("http://www.w3.org/2000/svg","svg");
   f.setAttribute("viewBox","0 0 40 40");f.setAttribute("class","funke");
@@ -1217,14 +1335,14 @@ function dampf(st,oben,klein){
 function heldBereit(){hb.classList.add("bereit");if(!ruhig)dampf();hinweis.classList.add("an");document.getElementById("sticker").classList.add("an");}
 if(ruhig){heldBereit();}
 else{
-  var n=hEl.length;
+  var n=hEl.length,sofort=document.documentElement.getAttribute("data-look")==="papier";
   hEl.forEach(function(el,i){
     var rang=n-1-i; /* unten zuerst */
-    el.style.animationDelay=(0.15+rang*0.17)+"s";
-    el.classList.add("faellt");
+    if(sofort){el.style.setProperty("--hub",(-(6+rang*12))+"px");el.style.animationDelay=(0.06+rang*0.045)+"s";el.classList.add("setzt");}
+    else{el.style.animationDelay=(0.15+rang*0.17)+"s";el.classList.add("faellt");}
   });
   hEl[0].addEventListener("animationend",function(){
-    hEl.forEach(function(el){el.classList.remove("faellt");el.style.animationDelay="";});
+    hEl.forEach(function(el){el.classList.remove("faellt");el.classList.remove("setzt");el.style.animationDelay="";});
     heldBereit();
   },{once:true});
   hEl[4].addEventListener("animationend",function(){funke(hEl[4],hb);},{once:true});
@@ -1409,8 +1527,9 @@ wacks.forEach(function(w,k){var s=w.closest(".stab");if(s)s.addEventListener("an
 tuete.addEventListener("pointerleave",function(){letzter=-1;});
 tuete.addEventListener("pointerdown",function(e){if(e.pointerType==="mouse"||ruhig)return;var k=stabBei(e);if(k>-1){if(steigt(k))tipp=k;else hebe(k);}});
 wacks.forEach(function(w){w.addEventListener("animationend",function(){w.classList.remove("hoch");});});
-/* Pommes in Saucen ziehen und tunken. 22.12 neu: Griffpunkt bleibt unter Zeiger/Finger, keine unsichtbaren Waende,
-   Finger greift sofort, Druck unterbricht jede Animation, Sauce nur beim Eintauchen von oben (nie im Vorbeiziehen) */
+/* Pommes in Saucen ziehen und tunken. 23.12 neu: eine einzige weiche Bahn statt einzelner Stuecke (kein Ruck beim Losfahren,
+   Umsteigen und Eintauchen), die Pommes bleibt innerhalb der Sauce und schaut nie neben dem Becher heraus, die Eintauchlinie ist glatt.
+   Geblieben: Griffpunkt unter Zeiger/Finger, Finger greift sofort, Druck unterbricht jede Bewegung, Sauce nur beim Eintauchen von oben */
 (function(){
   var feld=document.getElementById("dipFeld"),fry=document.getElementById("fry");if(!feld||!fry)return;
   var cPA=document.getElementById("fryCoatPA"),cPB=document.getElementById("fryCoatPB"),cRA=document.getElementById("fryCoatRA"),cRB=document.getElementById("fryCoatRB"),
@@ -1418,40 +1537,53 @@ wacks.forEach(function(w){w.addEventListener("animationend",function(){w.classLi
   var schatten=document.createElement("div");schatten.className="fry-schatten";feld.insertBefore(schatten,feld.querySelector(".dips-hinten")||null);var BODEN=199;
   /* st = sichtbare Spitze der Fritte (unten Mitte) in Feld-Einheiten (Feld 250 breit) */
   var FW=26,FH=112,TX=13,TY=110;
-  var POT={ketchup:{cx:78,sy:133,rx:45,w:32,tief:50,vorn:true,fill:"#C8261A",rand:"#7A1309",welle:"wellenK",lean:-10},
-           mayo:{cx:190,sy:151,rx:34,w:22,tief:42,vorn:true,fill:"#FBF1C9",rand:"#B0924A",welle:"wellenM",lean:9},
-           bbq:{cx:143,sy:101,rx:27,w:13,tief:34,vorn:false,fill:"#6B2B14",rand:"#2A0E04",welle:"wellenB",lean:-4}};
-  var NAMEN=["ketchup","bbq","mayo"],FOLGE={ketchup:"mayo",mayo:"bbq",bbq:"ketchup"};
-  var davor=false,home="ketchup",st={x:0,y:0,rot:0,sc:1},k=1,busy=false,drag=null,raf=0,drin=null,uhr=[];
-  var alt={f:"#C8261A",r:"#7A1309",l:0},neu={f:"#C8261A",r:"#7A1309",l:16};
-  function heimPos(p){var P=POT[p];return {x:P.cx-4,y:P.sy+10,rot:P.lean,sc:1};}
+  /* w = so weit darf die Mitte der Pommes an der Eintauchlinie von der Becher-Mitte weg: sie bleibt ganz in der Sauce */
+  var POT={ketchup:{cx:78,sy:133,rx:45,w:28,tief:50,vorn:true,fill:"#C8261A",rand:"#7A1309",welle:"wellenK",lean:-10},
+           mayo:{cx:190,sy:151,rx:34,w:17,tief:42,vorn:true,fill:"#FBF1C9",rand:"#B0924A",welle:"wellenM",lean:9},
+           bbq:{cx:143,sy:101,rx:27,w:10,tief:34,vorn:false,fill:"#6B2B14",rand:"#2A0E04",welle:"wellenB",lean:-4}};
+  var NAMEN=["ketchup","bbq","mayo"],FOLGE={ketchup:"mayo",mayo:"bbq",bbq:"ketchup"},LMIN=11,LMAX=42;
+  var home="ketchup",st={x:0,y:0,rot:0,sc:1},k=1,busy=false,drag=null,raf=0,drin=null,uhr=[],lauf=null,clipAlt="",UEBER=7;
+  var alt={f:"#C8261A",r:"#7A1309",l:0},neu={f:"#C8261A",r:"#7A1309",l:11};
+  /* Ruhelage: der Rand der Sauce an der Pommes liegt entweder klar ueber der Eintauchlinie oder ganz darunter, nie genau darauf */
+  function ruhe(P){var R=10,i,o,t=[oben(neu.l),oben(alt.l)];for(i=0;i<4;i++){o=t[i%2];if(o>R-9&&o<R+12)R=o+9;}return Math.min(R,P.tief-4);}
+  function heimPos(p){var P=POT[p];return {x:P.cx-4,y:P.sy+ruhe(P),rot:P.lean,sc:1};}
   function messen(){k=feld.getBoundingClientRect().width/250;fry.style.width=(FW*k+20)+"px";fry.style.height=(FH*k+20)+"px";fry.style.transformOrigin=(10+TX*k)+"px "+(10+TY*k)+"px";}
   /* Sauce: eigene Schicht, dicker als das Staebchen, unregelmaessiger Rand oben, runder Tropfen unten */
   function wy(l){return Math.min(97,108-l);}
+  function oben(l){return l>0?110-wy(l):0;}/* so hoch ueber der Spitze endet die Sauce */
   function sauceT(l,teil){/* 0 ganze Flaeche, 1 nur oberer Rand, 2 nur Aussenkante */
     if(l<=0)return "M0 0";var y=wy(l),b=Math.min(1.7,l*.15),L=(1.3-b).toFixed(1),R=(21.6+b).toFixed(1),f=function(n){return (y+n).toFixed(1);};
     var oben="M"+L+" "+f(2.6)+"C"+L+" "+f(.6)+" 3.4 "+f(.2)+" 5 "+f(1.2)+"C7.4 "+f(2.8)+" 8.4 "+f(4.6)+" 10.8 "+f(3)+"C13 "+f(1.4)+" 14.4 "+f(-1.6)+" 17 "+f(-1)+"C19 "+f(-.5)+" "+R+" "+f(-.6)+" "+R+" "+f(1.8);
     var um="L"+R+" 101C"+R+" 106.4 20 108 16.6 108.7C13.6 109.4 12.6 110.7 10.4 110.6C8 110.5 7.6 109.3 5.6 108.7C2.2 107.8 "+L+" 105.8 "+L+" 101Z";
     return teil===1?oben:teil===2?"M"+R+" "+f(1.8)+um.replace("Z","L"+L+" "+f(2.6)):oben+um;}
   function glanzD(l){if(l<14)return "M0 0";var y=wy(l),h=Math.min(15,l*.38);return "M4.4 "+(y+7).toFixed(1)+"V"+(y+7+h).toFixed(1)+(l>28?"M4.4 "+(y+12.5+h).toFixed(1)+"v.6":"");}
-  function unter(){/* in welcher Schale steckt die Spitze gerade (nur Lage) */
-    if(drag)return drin;if(davor)return null;for(var i=0;i<NAMEN.length;i++){var P=POT[NAMEN[i]];if(Math.abs(st.x-P.cx)<=P.w+6&&st.y>P.sy-1)return NAMEN[i];}return null;}
+  /* Spitze so halten, dass die Pommes an der Eintauchlinie in der Sauce bleibt (Neigung eingerechnet) */
+  function klemm(P,x){var o=Math.max(0,st.y-P.sy)*Math.tan(st.rot*Math.PI/180);return Math.max(P.cx-P.w-o,Math.min(P.cx+P.w-o,x));}
+  function unter(){/* in welchem Becher steckt die Pommes gerade (hinter der vorderen Wand) */
+    if(drag)return drin||drag.raus||null;if(lauf)return lauf.topf();
+    for(var i=0;i<NAMEN.length;i++){var P=POT[NAMEN[i]];if(Math.abs(st.x-P.cx)<=P.rx&&st.y>P.sy-UEBER)return NAMEN[i];}return null;}
   function zeichnen(){
     fry.style.transform="translate3d("+((st.x-TX)*k).toFixed(2)+"px,"+((st.y-TY)*k).toFixed(2)+"px,0) rotate("+st.rot.toFixed(2)+"deg) scale("+st.sc.toFixed(3)+")";
+    var u=unter(),c="";
     cPA.setAttribute("d",sauceT(alt.l,0));cRA.setAttribute("fill",alt.f);cPB.setAttribute("d",sauceT(neu.l,0));cRB.setAttribute("fill",neu.f);
     eA.setAttribute("d",sauceT(alt.l,2));eB.setAttribute("d",sauceT(neu.l,2));rA.setAttribute("d",sauceT(alt.l,1));rA.setAttribute("stroke",alt.r);rB.setAttribute("d",sauceT(neu.l,1));rB.setAttribute("stroke",neu.r);gl.setAttribute("d",glanzD(neu.l));
-    var hoehe=Math.max(0,BODEN-st.y);schatten.style.opacity=drag&&!drin?Math.max(0,.85-hoehe/260).toFixed(2):0;
+    var hoehe=Math.max(0,BODEN-st.y);schatten.style.opacity=drag&&!u?Math.max(0,.85-hoehe/260).toFixed(2):0;
     schatten.style.transform="translate("+(st.x*k-17).toFixed(1)+"px,"+((BODEN-4)*k).toFixed(1)+"px) scale("+(Math.max(.6,1.25-hoehe/320)*k).toFixed(3)+","+(Math.max(.6,1.25-hoehe/320)*k).toFixed(3)+")";
-    var u=unter()||(drag&&drag.raus)||null;fry.style.zIndex=u?"1":(drag||busy)?"3":"1";feld.classList.toggle("in3",u==="bbq");
+    fry.style.zIndex=u?"1":(drag||busy)?"3":"1";feld.classList.toggle("in3",u==="bbq");
+    /* im Becher: alles unter der Eintauchlinie ist weg, auch neben dem Becher (Halbebene, in die Lage der Pommes umgerechnet) */
+    if(u){var a=st.rot*Math.PI/180,co=Math.cos(a),si=Math.sin(a),dy=(POT[u].sy+1-st.y)*k,B=700,ox=10+TX*k,oy=10+TY*k,
+        e=function(dx,dY){return ((dx*co+dY*si)/st.sc+ox).toFixed(1)+"px "+((-dx*si+dY*co)/st.sc+oy).toFixed(1)+"px";};
+      c="polygon("+e(-B,dy)+","+e(B,dy)+","+e(B,dy-B)+","+e(-B,dy-B)+")";}
+    if(c!==clipAlt){fry.style.webkitClipPath=c;fry.style.clipPath=c;clipAlt=c;}
   }
-  /* Spitze taucht ein: neue Farbe legt sich ueber die alte */
+  /* Sauce bleibt nur dort haften, wo die Pommes wirklich eingetaucht war; der Rand liegt etwas unter der Linie, solange sie drinsteckt */
   function benetzen(P,tief){
-    if(tief<=0)return;
+    var l=Math.min(LMAX,tief-5.5);if(l<LMIN)return;
     if(neu.f!==P.fill){if(neu.l>0){alt={f:neu.f,r:neu.r,l:neu.l};}neu={f:P.fill,r:P.rand,l:0};}
-    neu.l=Math.max(neu.l,Math.min(42,tief+6));if(neu.l>=alt.l)alt.l=0;
+    neu.l=Math.max(neu.l,l);if(neu.l>=alt.l)alt.l=0;
   }
   function spaeter(fn,ms){uhr.push(setTimeout(fn,ms));}
-  function stopAlles(){cancelAnimationFrame(raf);uhr.forEach(clearTimeout);uhr=[];busy=false;davor=false;}
+  function stopAlles(){cancelAnimationFrame(raf);uhr.forEach(clearTimeout);uhr=[];busy=false;lauf=null;}
   function tween(ziel,dur,ease,fertig,proFrame){
     var von={x:st.x,y:st.y,rot:st.rot,sc:st.sc},t0=null;cancelAnimationFrame(raf);
     function f(t){if(!t0)t0=t;var q=Math.min(1,(t-t0)/dur),e=ease(q);
@@ -1460,7 +1592,7 @@ wacks.forEach(function(w){w.addEventListener("animationend",function(){w.classLi
       if(q<1)raf=requestAnimationFrame(f);else if(fertig)fertig();}
     raf=requestAnimationFrame(f);
   }
-  var eOut=function(q){return 1-Math.pow(1-q,3);},eInOut=function(q){return q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2;},eLift=function(q){return 1-Math.pow(1-q,2.4);};
+  var eOut=function(q){return 1-Math.pow(1-q,3);},eInOut=function(q){return q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2;};
   function welle(P){
     if(ruhig)return;var g=document.getElementById(P.welle);if(!g)return;var ell=[].slice.call(g.children);
     ell.forEach(function(e,n){var t0=null;function f(t){if(!t0)t0=t;var q=Math.min(1,(t-t0-n*140)/700);if(q<0){requestAnimationFrame(f);return;}
@@ -1476,82 +1608,136 @@ wacks.forEach(function(w){w.addEventListener("animationend",function(){w.classLi
       if(q<1)requestAnimationFrame(f);else c.remove();}
     requestAnimationFrame(f);
   }
-  /* Weg ohne Abkuerzung durch andere Schaelchen: erst hoch, dann hinueber, dann hinunter */
-  var OBEN=44;
-  function reise(z,fertig,schnell){
-    var f=schnell?.7:1;
-    function runter(){tween(z,Math.round(240*f),eOut,fertig);}
-    function rueber(){var dx=Math.abs(z.x-st.x);tween({x:z.x,rot:z.rot*.5,sc:1},Math.round(Math.min(380,140+dx*1.4)*f),eInOut,runter);}
-    if(Math.abs(z.x-st.x)<=10){tween(z,Math.round(300*f),eOut,fertig);return;}
-    if(st.y>OBEN)tween({y:OBEN,rot:0,sc:1},Math.round(200*f),eOut,rueber);else rueber();
-  }
-  /* aus der Sauce heben, abtropfen, im Toepfchen abstellen */
-  function abschliessen(name){
-    var P=POT[name];busy=true;
-    tween({x:P.cx-4+(st.x-P.cx+4)*.35,y:P.sy-22,rot:P.lean*.4,sc:1},280,eLift,function(){tropf(P);home=name;
-      spaeter(function(){tween(heimPos(name),380,eInOut,function(){busy=false;zeichnen();});},330);});
-  }
-  function eintunken(name,direkt){
-    var P=POT[name];busy=true;
-    var z0={x:P.cx-4,y:P.sy-8,rot:P.lean*.6,sc:1},weiter=function(){davor=false;
-      var gewellt=false;
-      tween({y:P.sy+P.tief*.75},240,eInOut,function(){spaeter(function(){abschliessen(name);},140);},
-        function(){var t=st.y-P.sy;if(t>0&&!gewellt){gewellt=true;welle(P);}benetzen(P,t);});
-    };
-    if(direkt){davor=st.y>P.sy+2;tween(z0,davor?320:240,eInOut,weiter);}else reise(z0,weiter);
+  /* Eine Bahn durch Wegpunkte, die Geschwindigkeit bleibt an jedem Punkt stetig. Reihenfolge: senkrecht aus dem alten Becher,
+     im Bogen hinueber, senkrecht in die Sauce (tunken), herausheben, abtropfen, abstellen. Unter der Linie bewegt sie sich nur im Becher.
+     von = Becher, in dem sie gerade steckt (oder null) */
+  function herm(a,b,va,vb,d,q){var q2=q*q,q3=q2*q;return (2*q3-3*q2+1)*a+(q3-2*q2+q)*d*va+(3*q2-2*q3)*b+(q3-q2)*d*vb;}
+  function fahrt(name,tunken,von){
+    var P=POT[name],zx=P.cx-4,W=[],x=st.x,y=st.y,V=von&&von!==name?POT[von]:null,hinaus=false,iZ,gewellt=von===name,ende,dx,ax;
+    cancelAnimationFrame(raf);busy=true;
+    function pkt(px,py,rot,d,art,an){W.push({x:px,y:py,rot:rot,sc:1,d:Math.round(d),art:art,an:an});x=px;y=py;}
+    if(V&&y>V.sy-8){hinaus=true;pkt(x,V.sy-8,st.rot*.5,110+(y-V.sy+8)*2.2,"senk");}
+    if(von!==name){dx=zx-x;ax=Math.abs(dx);
+      if(ax>12){/* schon hoch in der Luft: nicht noch hoeher steigen; Dauer nach Weglaenge */
+        var hoch=(!hinaus&&y<P.sy-34)?y:Math.max(30,Math.min(y,P.sy-8)-26-ax*.12),l1=Math.sqrt(dx*dx*.25+(y-hoch)*(y-hoch)),l2=Math.sqrt(dx*dx*.25+(P.sy-8-hoch)*(P.sy-8-hoch));
+        pkt(x+dx*.5,hoch,dx>0?5:-5,120+l1*1.5,"quer");pkt(zx,P.sy-8,P.lean*.6,120+l2*1.5,"senk");}
+      else pkt(zx,P.sy-8,P.lean*.6,170+Math.abs(y-P.sy+8)*1.6,y>P.sy-8?"still":"senk");}
+    iZ=W.length;/* ab hier steckt sie im Ziel-Becher, sobald die Spitze an der Linie ist */
+    if(tunken){
+      if(von!==name)pkt(zx,P.sy+P.tief,P.lean*.6,230,"still");
+      else if(!(neu.f===P.fill&&neu.l>=LMIN)){var tz=Math.max(y-P.sy,P.tief*.6);pkt(x,P.sy+tz,P.lean*.6,150+(P.sy+tz-y)*3,"still");}
+      pkt(zx+(x-zx)*.35,P.sy-20,P.lean*.4,170+(y-P.sy+20)*2.1,"still",function(){tropf(P);home=name;ende.y=P.sy+ruhe(P);});
+      pkt(x,y,P.lean*.4,230,"still");
+    }
+    pkt(zx,P.sy+ruhe(P),P.lean,tunken?350:Math.max(260,150+Math.abs(P.sy+10-y)*2.4),"still");ende=W[W.length-1];
+    var Q=[{x:st.x,y:st.y,rot:st.rot,sc:st.sc,d:0,art:"still"}].concat(W),n=Q.length,i,idx=1,t0=null;
+    for(i=0;i<n;i++){var a=Q[i-1],b=Q[i],c=Q[i+1];b.vx=b.vy=b.vr=0;
+      if(b.art!=="still"&&a&&c){var T=b.d+c.d;b.vx=b.art==="senk"?0:(c.x-a.x)/T;b.vy=b.art==="quer"?0:(c.y-a.y)/T;b.vr=(c.rot-a.rot)/T;}}
+    lauf={topf:function(){if(hinaus&&idx===1&&st.y>V.sy-UEBER)return von;if(idx>iZ&&st.y>P.sy-UEBER)return name;return null;}};
+    function f(t){
+      if(t0===null)t0=t;
+      while(t-t0>=Q[idx].d){t0+=Q[idx].d;st.x=Q[idx].x;st.y=Q[idx].y;st.rot=Q[idx].rot;st.sc=1;if(Q[idx].an)Q[idx].an();idx++;
+        if(idx>=n){lauf=null;busy=false;fry.style.willChange="";zeichnen();return;}}
+      var b=Q[idx],a=Q[idx-1],q=Math.max(0,(t-t0)/b.d);
+      st.x=herm(a.x,b.x,a.vx,b.vx,b.d,q);st.y=herm(a.y,b.y,a.vy,b.vy,b.d,q);st.rot=herm(a.rot,b.rot,a.vr,b.vr,b.d,q);st.sc=herm(a.sc,b.sc,0,0,b.d,q);
+      if(tunken&&idx>iZ){var tf=st.y-P.sy;if(tf>0&&!gewellt){gewellt=true;welle(P);}benetzen(P,tf);}
+      zeichnen();raf=requestAnimationFrame(f);
+    }
+    raf=requestAnimationFrame(f);
   }
   function feldPt(x,y){var r=feld.getBoundingClientRect();return {x:(x-r.left)/k,y:(y-r.top)/k};}
+  function druck(e){var u0;e.preventDefault();if(drag)loslassen(null,true);/* altes Loslassen kam nie an (ausserhalb des Fensters): neu greifen */
+    u0=unter();stopAlles();greifen(e,u0);}
   fry.addEventListener("pointerdown",function(e){
     if(!e.isPrimary||(e.pointerType==="mouse"&&e.button!==0))return;/* 23.12 kein Warten auf «fertig»: sofort greifbar */
-    e.preventDefault();if(drag)loslassen(null,true);/* altes Loslassen kam nie an (ausserhalb des Fensters): neu greifen */
-    stopAlles();greifen(e);
+    druck(e);
   });
   /* Maus knapp neben der (gerade zurueckfahrenden) Pommes: trotzdem greifen, bis 8 px um das Staebchen */
   (feld.parentNode||feld).addEventListener("pointerdown",function(e){
     if(e.pointerType==="touch"||fry.contains(e.target)||!e.isPrimary||e.button!==0)return;
     var r=fry.getBoundingClientRect();if(e.clientX<r.left-8||e.clientX>r.right+8||e.clientY<r.top-8||e.clientY>r.bottom+8)return;
-    e.preventDefault();if(drag)loslassen(null,true);stopAlles();greifen(e);
+    druck(e);
   });
-  function greifen(e){
+  function greifen(e,u0){
     messen();try{fry.setPointerCapture(e.pointerId);}catch(x){}
     var p=feldPt(e.clientX,e.clientY),a=-st.rot*Math.PI/180,dx=(p.x-st.x)/st.sc,dy=(p.y-st.y)/st.sc,now=performance.now();
-    drin=unter();if(drin&&st.y<=POT[drin].sy)drin=null;
+    drin=u0&&st.y>POT[u0].sy-UEBER?u0:null;
     drag={id:e.pointerId,gx:dx*Math.cos(a)-dy*Math.sin(a),gy:dx*Math.sin(a)+dy*Math.cos(a),cx:e.clientX,cy:e.clientY,x0:e.clientX,y0:e.clientY,t0:now,lt:now,
-      weg:0,vx:0,vy:0,kx:0,ky:0,schweb:null,schwebT:0,py:null,heb:0,rand:null,raus:null,zuvor:drin};
+      weg:0,vx:0,vy:0,kx:0,ky:0,kvx:0,kvy:0,fvx:0,fvy:0,tvx:0,tvy:0,sa:0,atx:0,aty:0,afx:0,afy:0,sog:1,wt:999,halt:0,ltx:null,lty:0,rv:0,schweb:null,schwebT:0,py:null,heb:0,rand:null,raus:null};
     fry.classList.add("zieht");document.documentElement.classList.add("fry-zieht");fry.style.willChange="transform";
     var dip=document.querySelector(".dip-tipp");if(dip)dip.classList.add("weg");
     drag.ls=now;(function loop(){if(!drag)return;takt();raf=requestAnimationFrame(loop);})();
   }
   function takt(){var d=drag,t=performance.now(),dt=Math.min(40,Math.max(0,t-d.ls));d.ls=t;schritt(dt);zeichnen();}
+  /* Abstand zum Zeiger klingt weich ab (gedaempfte Feder), ohne Sprung in der Geschwindigkeit */
+  function feder(d,dt){/* Steife zieht weich an, Daempfung ist von Anfang an voll: kein Ruck beim Start, kein Nachlaufen */
+    var n=Math.max(1,Math.ceil(dt/4)),h=dt/n,i,w;
+    for(i=0;i<n;i++){d.wt+=h;w=.010+.013*Math.min(1,d.wt/100);w*=w;
+      d.kvx+=(-w*d.kx-.042*d.kvx)*h;d.kx+=d.kvx*h;d.kvy+=(-w*d.ky-.042*d.kvy)*h;d.ky+=d.kvy*h;}
+    if(Math.abs(d.kx)<.03&&Math.abs(d.kvx)<.002)d.kx=d.kvx=0;if(Math.abs(d.ky)<.03&&Math.abs(d.kvy)<.002)d.ky=d.kvy=0;}
+  /* 23.12 Tempo von Hand und Pommes ueber mindestens 10 ms gemessen: Zeiger-Ereignisse und Bilder wechseln sich ab, ein einzelner Schritt sagt nichts */
+  function tempo(d,fx,fy){d.afx+=fx;d.afy+=fy;if(d.sa<10)return;var q=1-Math.exp(-d.sa/12);
+    d.tvx+=(d.atx/d.sa-d.tvx)*q;d.tvy+=(d.aty/d.sa-d.tvy)*q;d.fvx+=(d.afx/d.sa-d.fvx)*q;d.fvy+=(d.afy/d.sa-d.fvy)*q;d.sa=d.atx=d.aty=d.afx=d.afy=0;}
+  /* weich an die Kante der Sauce heran, nie darueber */
+  function weich(P,x){var o=Math.max(0,st.y-P.sy)*Math.tan(st.rot*Math.PI/180),a=P.cx-P.w-o,b=P.cx+P.w-o,r=Math.min(6,(b-a)/2);
+    return x>b-r?b-r*Math.exp(-(x-b+r)/r):x<a+r?a+r*Math.exp((x-a-r)/r):x;}
   function schritt(dt){
-    var d=drag,p=feldPt(d.cx,d.cy),P,n,i;
+    var d=drag,p=feldPt(d.cx,d.cy),P,n,i,j,X,Y,im=drin||d.raus,xa=st.x,ya=st.y;
     d.vx*=Math.exp(-dt/110);d.vy*=Math.exp(-dt/110);
-    var zr=ruhig?0:(drin?POT[drin].lean*.5:Math.max(-12,Math.min(12,d.vx*7)));
+    var zr=ruhig?0:(im?POT[im].lean*.5:Math.max(-12,Math.min(12,d.vx*7)));
     st.rot+=(zr-st.rot)*(1-Math.exp(-dt/80));st.sc+=((ruhig?1:1.05)-st.sc)*(1-Math.exp(-dt/50));
     var a=st.rot*Math.PI/180,c=Math.cos(a),s=Math.sin(a);
-    var tx=p.x-st.sc*(d.gx*c-d.gy*s),ty=p.y-st.sc*(d.gx*s+d.gy*c);
+    var tx=p.x-st.sc*(d.gx*c-d.gy*s),ty=p.y-st.sc*(d.gx*s+d.gy*c),z0=drin||"";
+    d.sa+=dt;if(d.ltx!==null){d.atx+=tx-d.ltx;d.aty+=ty-d.lty;}
+    /* schnell vorbei = kein Sog; langsam heran = der Becher zieht die Spitze weich zur Mitte */
+    var eil=Math.max(0,Math.min(1,(Math.sqrt(d.tvx*d.tvx+d.tvy*d.tvy)-.1)/.3));d.sog+=(1-eil-d.sog)*(1-Math.exp(-dt/90));
     if(drin){P=POT[drin];
-      var raus=ty<P.sy-1||Math.abs(tx-P.cx)>P.w+16;
-      if(raus){d.kx=st.x-tx;d.ky=st.y-ty;if(st.y>P.sy-1)tropf(P);d.raus=drin;drin=null;d.schweb=null;}
-      else{d.ky*=Math.exp(-dt/70);d.kx*=Math.exp(-dt/70);st.x=Math.max(P.cx-P.w,Math.min(P.cx+P.w,tx))+d.kx;st.y=Math.min(ty+d.ky,P.sy+P.tief);benetzen(P,st.y-P.sy);}
+      if(ty<P.sy-UEBER&&st.y<=P.sy-UEBER)drin=null;/* nach oben heraus */
+      else if(Math.abs(tx-P.cx)>P.rx+11){if(st.y>P.sy-1)tropf(P);d.raus=drin;d.rv=0;drin=null;d.schweb=null;}/* zur Seite gezogen: erst senkrecht aus der Sauce */
+    }
+    if(d.raus){P=POT[d.raus];
+      if(Math.abs(tx-P.cx)<=P.rx+3&&ty>P.sy){drin=d.raus;d.raus=null;z0="";}/* Zeiger kam zurueck */
+      else{/* weich anfahren, oben wieder langsamer werden */
+        d.rv=Math.min(d.rv+.0065*dt,.15+Math.sqrt(Math.max(0,.012*(st.y-P.sy+UEBER))));st.y-=d.rv*dt;st.x=klemm(P,st.x);
+        if(st.y>P.sy-UEBER){tempo(d,st.x-xa,st.y-ya);d.py=ty;d.ltx=tx;d.lty=ty;return;}
+        d.raus=null;d.fvx=0;d.fvy=-d.rv;z0="r";}
     }
     if(!drin){
       var schweb=null;
-      for(i=0;i<NAMEN.length;i++){n=NAMEN[i];P=POT[n];var inX=Math.abs(tx-P.cx)<=P.rx+1,mx=Math.max(P.cx-P.w,Math.min(P.cx+P.w,tx));
+      for(i=0;i<NAMEN.length;i++){n=NAMEN[i];P=POT[n];var inX=Math.abs(tx-P.cx)<=P.rx+3;
         if(inX&&((ty<=P.sy&&ty>P.sy-45)||d.rand===n))schweb=n;
-        /* nur von oben hinein: senkrecht genug, oder kurz darueber verweilt (120 ms); seitlich vorbei zaehlt nie */
-        if(inX&&d.py!==null&&(d.py<=P.sy||d.rand===n)&&ty>P.sy&&(d.vy>Math.abs(d.vx)*.9||(d.schweb===n&&d.schwebT>=120))){drin=n;welle(P);d.kx=Math.abs(st.x-mx)<20?st.x-mx:0;d.ky=d.rand===n?st.y-ty:0;d.heb=0;d.rand=d.raus=null;
-          st.x=mx+d.kx;st.y=Math.min(ty+d.ky,P.sy+P.tief);benetzen(P,st.y-P.sy);break;}}
-      /* verweilen = fast still darueber */
+        /* von oben sofort hinein, auch schraeg; vom Becherrand her, sobald die Hand langsamer wird und die Pommes selbst am Rand steht; quer vorbei taucht nie */
+        if(inX&&d.py!==null&&ty>P.sy&&(d.py<=P.sy||(d.rand===n&&st.y<=P.sy-2&&Math.abs(st.x-P.cx)<=P.rx+10&&(Math.abs(d.vx)<.1||d.schwebT>=60)))){drin=n;welle(P);d.heb=0;d.rand=null;break;}}
       if(schweb&&schweb===d.schweb&&Math.abs(d.vx)<.06)d.schwebT+=dt;else if(schweb!==d.schweb||Math.abs(d.vx)>=.06){d.schweb=schweb;d.schwebT=0;}
-      if(!drin){var q=Math.exp(-dt/45);d.kx*=q;d.ky*=q;if(Math.abs(d.kx)<.05)d.kx=0;if(Math.abs(d.ky)<.05)d.ky=0;st.x=tx+d.kx;
-        var heb=0;d.rand=null;
-        for(i=0;i<NAMEN.length;i++){n=NAMEN[i];P=POT[n];var lim=P.sy-2;if(ty<=lim||ty>P.sy+(P.vorn?66:26))continue;
-          var g=Math.max(0,Math.min(1,(P.rx+34-Math.abs(tx-P.cx))/16)),h=(lim-ty)*g;if(h<heb){heb=h;d.rand=g>=1?n:null;}}
-        d.heb+=(heb-d.heb)*(1-Math.exp(-dt/35));st.y=ty+d.ky+d.heb;
-        if(d.raus&&(st.y<=POT[d.raus].sy||Math.abs(st.x-POT[d.raus].cx)>POT[d.raus].rx))d.raus=null;}
     }
-    d.py=ty;
+    var wechsel=(drin||"")!==z0;
+    if(drin){P=POT[drin];X=weich(P,tx);var bod=P.sy+P.tief;Y=ty<bod-8?ty:bod-8*Math.exp(-(ty-bod+8)/8);}
+    else{X=tx;var heb=0;d.rand=null;
+      for(i=0;i<NAMEN.length;i++){n=NAMEN[i];P=POT[n];var ab=Math.abs(tx-P.cx),lim=P.sy-6,unten=P.sy+(P.vorn?66:26),fr=1;
+        /* der hintere Becher greift nicht, solange die Spitze ueber der Oeffnung eines vorderen steht */
+        if(!P.vorn)for(j=0;j<NAMEN.length;j++){var K=POT[NAMEN[j]];if(K.vorn&&ty<=K.sy+4)fr*=Math.max(0,Math.min(1,(Math.abs(tx-K.cx)-K.rx+10)/10));}
+        /* Sog: knapp ueber einer Sauce rueckt die Spitze in die Mitte, sie kommt nur innerhalb der Sauce an die Linie */
+        if(ty>P.sy-32&&ty<=unten){var zg=Math.min(1,(ty-P.sy+32)/26)*Math.max(0,Math.min(1,(P.rx+20-ab)/16))*d.sog*fr;X+=(klemm(P,tx)-tx)*zg*zg*(3-2*zg);}
+        if(ty<=lim||ty>unten)continue;
+        var g=Math.max(0,Math.min(1,(P.rx+28-ab)/14))*fr,h=(lim-ty)*g;if(h<heb){heb=h;d.rand=g>=1?n:null;}}
+      if(wechsel)d.heb=heb;else d.heb+=(heb-d.heb)*(1-Math.exp(-dt/35));Y=ty+d.heb;}
+    if(wechsel){d.kx=st.x-X;d.ky=st.y-Y;d.wt=0;
+      if(z0==="r"){d.kvx=d.fvx;d.kvy=d.fvy;}/* nach dem Herausheben: sofort mit der Hand mit, die eigene Fahrt laeuft aus */
+      else{d.kvx=d.fvx-d.tvx;d.kvy=d.fvy-d.tvy;}}
+    if(z0!=="r")feder(d,dt);/* auch im Schritt des Wechsels weiterlaufen: kein stehendes Bild (nach dem Herausheben nicht: dort ist die Zeit schon verbraucht) */
+    var nx=X+d.kx,ny=Y+d.ky;
+    if(drin){P=POT[drin];ny=Math.min(ny,P.sy+P.tief);var y0=st.y;st.y=ny;var kx2=klemm(P,nx);st.y=y0;
+      /* noch nicht ueber der Sauce-Mitte: erst hinruecken, dann eintauchen */
+      var hoch=P.sy-6;/* unterwegs dorthin bleibt die Spitze ueber dem Rand eines vorderen Bechers, an dem sie vorbeikommt */
+      for(j=0;j<NAMEN.length;j++){var K2=POT[NAMEN[j]];if(K2!==P&&K2.vorn&&K2.sy<P.sy)hoch-=(P.sy-K2.sy)*Math.max(0,Math.min(1,(K2.rx+30-Math.abs(nx-K2.cx))/14));}
+      var da=Math.abs(nx-kx2)<=.6,war=Math.abs(st.x-klemm(P,st.x))<=.7;
+      if(war||(da&&y0<=P.sy-4)){nx=kx2;if(d.halt){d.halt=0;d.wt=Math.min(d.wt,24);}}/* ueber der Sauce: sanft eintauchen */
+      else{var gr=y0+(hoch-y0)*(1-Math.exp(-dt/45));d.halt=1;/* weich auf die Hoehe ueber dem Rand, kein Anschlag */
+        if(ny>gr||y0>hoch+.5){ny=gr;d.ky=ny-Y;d.kvy=0;}
+        if(y0>P.sy-4){var fz=Math.max(0,Math.min(1,(P.sy+4-y0)/8));nx=st.x+(nx-st.x)*fz;d.kx=nx-X;d.kvx*=fz;}}/* neben dem Becher: erst hoch, dann hinueber */
+      benetzen(P,ny-P.sy);}
+    tempo(d,nx-st.x,ny-st.y);
+    st.x=nx;st.y=ny;d.py=ty;d.ltx=tx;d.lty=ty;
   }
   fry.addEventListener("pointermove",function(e){
     var d=drag;if(!d||e.pointerId!==d.id)return;
@@ -1562,14 +1748,15 @@ wacks.forEach(function(w){w.addEventListener("animationend",function(){w.classLi
   });
   function loslassen(e,abbruch){
     var d=drag;if(!d||(e&&e.pointerId!==undefined&&e.pointerId!==d.id))return;
+    var war=drin||d.raus||null;
     drag=null;cancelAnimationFrame(raf);try{fry.releasePointerCapture(d.id);}catch(x){}
     fry.classList.remove("zieht");document.documentElement.classList.remove("fry-zieht");
-    var war=drin;drin=null;
+    drin=null;
     var tipp=!abbruch&&d.weg<8&&performance.now()-d.t0<350;
-    if(tipp){eintunken(FOLGE[home]);return;}/* kurz getippt oder geklickt: in die naechste Sauce */
-    if(!abbruch&&war&&st.y>POT[war].sy){abschliessen(war);return;}
-    var t=null;if(!abbruch)NAMEN.forEach(function(n){var P=POT[n];if(!t&&Math.abs(st.x-P.cx)<=P.rx&&st.y>P.sy-70&&st.y<=P.sy+(P.vorn?60:40))t=n;});
-    if(t)eintunken(t,true);else{busy=true;reise(heimPos(home),function(){busy=false;fry.style.willChange="";zeichnen();},true);}
+    if(tipp){fahrt(FOLGE[home],true,war);return;}/* kurz getippt oder geklickt: in die naechste Sauce */
+    if(!abbruch&&war&&st.y>POT[war].sy){fahrt(war,true,war);zeichnen();return;}/* in der Sauce losgelassen: herausheben, abtropfen, abstellen */
+    var t=null;if(!abbruch)NAMEN.forEach(function(n){var P=POT[n];if(!t&&Math.abs(st.x-P.cx)<=P.rx+14&&st.y>P.sy-95&&st.y<=P.sy+(P.vorn?60:40))t=n;});
+    if(t)fahrt(t,true,war);else fahrt(home,false,war);
     zeichnen();
   }
   fry.addEventListener("pointerup",function(e){loslassen(e,false);});
@@ -1578,12 +1765,12 @@ wacks.forEach(function(w){w.addEventListener("animationend",function(){w.classLi
   fry.addEventListener("touchstart",function(e){e.preventDefault();},{passive:false});
   fry.addEventListener("mousedown",function(e){e.preventDefault();});
   fry.addEventListener("contextmenu",function(e){e.preventDefault();});
-  fry.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&!drag){e.preventDefault();stopAlles();eintunken(FOLGE[home]);}});
+  fry.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&!drag){e.preventDefault();var u0=unter();stopAlles();fahrt(FOLGE[home],true,u0);}});
   window.addEventListener("blur",function(){if(drag)loslassen(null,false);});
   window.addEventListener("resize",function(){if(drag)loslassen(null,true);messen();zeichnen();});
   var h=heimPos(home);st.x=h.x;st.y=h.y;st.rot=h.rot;messen();zeichnen();
-  /* einmaliger Hinweis: die Pommes hebt sich kurz */
-  if(!ruhig&&"IntersectionObserver" in window){var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){io2.disconnect();spaeter(function(){if(drag||busy)return;var y0=st.y;tween({y:y0-6},300,eOut,function(){tween({y:y0},300,eInOut);});},2600);}},{threshold:.6});io2.observe(feld);}
+  /* einmaliger Hinweis: die Pommes hebt sich kurz (nur so weit, dass der Saucenrand unter der Linie bleibt) */
+  if(!ruhig&&"IntersectionObserver" in window){var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){io2.disconnect();spaeter(function(){if(drag||busy)return;var y0=st.y,hb=Math.max(2,Math.min(6,y0-POT[home].sy-Math.max(oben(neu.l),oben(alt.l))-4.5));tween({y:y0-hb},300,eInOut,function(){tween({y:y0},300,eInOut);});},2600);}},{threshold:.6});io2.observe(feld);}
 })();
 
 /* Telefon-Leiste: nur wenn der Anruf-Knopf oben und unten nicht sichtbar ist */
