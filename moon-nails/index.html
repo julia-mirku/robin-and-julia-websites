@@ -367,7 +367,7 @@ html.nb-off .top{top:0}
 .strip-wrap{position:relative}
 .strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:10px 2px 34px;margin-bottom:-24px;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
 .strip::-webkit-scrollbar{display:none}
-.strip figure{flex:0 0 calc((100% - 48px)/4);scroll-snap-align:start;position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:var(--puder);cursor:zoom-in}
+.strip figure{flex:0 0 calc((100% - 48px)/4);scroll-snap-align:start;position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:var(--puder);cursor:zoom-in}@media(pointer:coarse){.strip figure{scroll-snap-stop:always}}
 .strip figure img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
 .strip figcaption{position:absolute;left:12px;bottom:12px;font-family:"Josefin Sans";font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--papier);background:rgba(32,34,43,.55);backdrop-filter:blur(6px);padding:6px 10px;border-radius:99px}
 .arr{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:52px;height:52px;border-radius:50%;background:var(--papier);border:1px solid var(--linie);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px -16px rgba(32,34,43,.5);transition:background .2s,border-color .2s,opacity .2s}
@@ -397,7 +397,7 @@ html.nb-off .top{top:0}
 .score{display:flex;gap:28px;flex-wrap:wrap}
 .score div{font-family:"Josefin Sans";font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--tinte-2)}
 .score b{display:block;font-family:"Playfair Display";font-weight:400;font-size:38px;letter-spacing:0;color:var(--lack);line-height:1}
-@media (max-width:900px){.krit{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:10px;margin:0 -4vw;padding:2px 4vw 6px;touch-action:pan-x pan-y}.krit::-webkit-scrollbar{display:none}.kq{flex:0 0 84%;scroll-snap-align:center}.kq blockquote,.kq.big blockquote{font-size:18px}.score{gap:18px}.score b{font-size:30px}}
+@media (max-width:900px){.krit{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:10px;margin:0 -4vw;padding:2px 4vw 6px;touch-action:pan-x pan-y}.krit::-webkit-scrollbar{display:none}.kq{flex:0 0 84%;scroll-snap-align:center;scroll-snap-stop:always}.kq blockquote,.kq.big blockquote{font-size:18px}.score{gap:18px}.score b{font-size:30px}}
 
 /* ---------- Finale ---------- */
 .finale{position:relative;padding:clamp(70px,9svh,110px) 0 0;background:linear-gradient(180deg,var(--papier-2),var(--puder) 70%)}
@@ -876,7 +876,7 @@ html .hero.b .bgwall:after{background:linear-gradient(90deg,rgba(21,23,30,.93) 0
 .tm small{font:600 11px "Josefin Sans";letter-spacing:.2em;color:var(--gold);margin-top:4px}
 @media (hover:hover){.tm:hover{transform:translateY(-4px);border-color:var(--gold-2);box-shadow:0 0 0 6px rgba(225,229,241,.45)}.tm:hover img,.tm:hover .tm-ph{transform:scale(1.04)}}
 @media (max-width:1100px){.tm-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:600px){.tm-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:6px}.tm{flex:0 0 62%;scroll-snap-align:start}}
+@media (max-width:600px){.tm-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:6px}.tm{flex:0 0 62%;scroll-snap-align:start;scroll-snap-stop:always}}
 @media (pointer:coarse){.tm:active{border-color:var(--gold-2)}}
 /* Gutschein: Theaterticket */
 .gs-ticket{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 260px;background:var(--samt);color:var(--papier);border-radius:24px;overflow:hidden;box-shadow:0 0 0 1px rgba(180,188,209,.55),0 30px 60px -34px rgba(32,34,43,.8);transition:transform .35s var(--ease),box-shadow .35s}
