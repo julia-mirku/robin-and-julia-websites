@@ -16,7 +16,7 @@
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" as="font" type="font/woff2" href="fonts/federo-n400.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/alegreya-sans-n700.woff2" crossorigin>
-<link rel="preload" as="image" href="img/hero_m_v2.webp" media="(max-width:899px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" href="img/hero_m_v3.avif" media="(max-width:899px)" fetchpriority="high">
 <link rel="preload" as="image" href="img/hero_l_v2.webp" media="(min-width:900px)" fetchpriority="high">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HairSalon", "name": "Barbershop – The Gentleman’s Club Stuttgart", "telephone": "+4971188866447", "address": {"@type": "PostalAddress", "streetAddress": "Tübinger Str. 1", "postalCode": "70178", "addressLocality": "Stuttgart", "addressCountry": "DE"}, "openingHours": "Mo-Sa 10:00-20:00", "sameAs": ["https://www.instagram.com/pp_barbershop_/"]}</script>
 <script>(function(){var d=document.documentElement;try{if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("rv");}catch(e){}})();</script>
@@ -457,7 +457,7 @@ dialog h2:focus{outline:none}
 @media(min-width:600px) and (max-height:500px){dialog{width:min(760px,calc(100% - 32px));max-height:94svh;padding:18px 26px}dialog[open]{display:grid;grid-template-columns:1fr 1fr;gap:0 30px;align-items:start}dialog h2{grid-column:1/-1;font-size:28px}dialog p{margin:7px 0;font-size:16.5px;line-height:1.4}dialog .btn{grid-column:1/-1;justify-self:start;margin-top:4px}}
 /* Deckkraft des Messers steuert das Skript Bild fuer Bild */
 .schaum .messer{transition:none;opacity:0}
-</style>
+/* 23.12.: am Telefon laden die Texturen weiter unten erst nach dem Hauptfoto */@media(max-width:899px){.rv:not(.foto) :is(.wand,.feat,.wba,.wbb,.hlampe .im,.hours .boden,.contact .boden),.rv:not(.foto) .hlampe .im::after,.rv:not(.foto) .wand>section>.wrap::before{background-image:none!important;border-image-source:none!important}}</style>
 </head>
 <body id="top">
 <div class="prog" aria-hidden="true"><i></i></div>
@@ -472,7 +472,7 @@ dialog h2:focus{outline:none}
 
 <main>
   <section class="stage" aria-labelledby="h-start">
-    <picture><source media="(min-width:900px)" srcset="img/hero_l_v2.webp" width="2200" height="1310"><img class="stage-img" src="img/hero_m_v2.webp" alt="Spiegelbögen aus dunklem Holz, Barberstühle und Schachbrettboden im Barbershop" width="1000" height="1196" fetchpriority="high"></picture><script>(function(){var R=document.documentElement,m=document.querySelector(".stage-img"),F=document.fonts;function foto(){R.classList.add("foto")}function da(){R.classList.add("da")}var b=new Promise(function(o){if(m.complete)o();else{m.addEventListener("load",o);m.addEventListener("error",o)}}).then(foto);Promise.all([b,F&&F.load?F.load("700 19px \"Alegreya Sans\""):0,F&&F.load?F.load("40px Federo"):0]).then(da,da);setTimeout(da,1200)})()</script>
+    <picture><source media="(min-width:900px)" srcset="img/hero_l_v2.webp" width="2200" height="1310"><source type="image/avif" srcset="img/hero_m_v3.avif" width="1000" height="1196"><img class="stage-img" src="img/hero_m_v2.webp" alt="Spiegelbögen aus dunklem Holz, Barberstühle und Schachbrettboden im Barbershop" width="1000" height="1196" fetchpriority="high"></picture><script>(function(){var R=document.documentElement,m=document.querySelector(".stage-img"),F=document.fonts;function foto(){R.classList.add("foto")}function da(){R.classList.add("da")}var b=new Promise(function(o){if(m.complete)o();else{m.addEventListener("load",o);m.addEventListener("error",o)}}).then(foto);Promise.all([b,F&&F.load?F.load("700 19px \"Alegreya Sans\""):0,F&&F.load?F.load("40px Federo"):0]).then(da,da);setTimeout(da,1200)})()</script>
     <div class="wrap">
       <div class="tor"><div class="tor-in">
         <svg class="raz" viewBox="572 48 103 83" aria-hidden="true"><path d="M662.49,54h0a1,1,0,1,0,1,1,1,1,0,0,0-1-1Zm-17.37,34.4h0a1,1,0,0,0,0,1.94h0a1,1,0,0,0,0-1.94h0ZM624,112.9h0a1,1,0,1,0,1,1,1,1,0,0,0-1-1ZM658.32,80C652,88.77,640,103.19,632.72,110a58.32,58.32,0,0,1-4.81,4.09c1.1.9,2.12,1.73,3.22,2.71a9.67,9.67,0,0,1,3.41,8.7c-.42,3.24-1.18,3.1-1.74.32s-1.8-5.49-4-7.05a20.26,20.26,0,0,0-4.62-2.34c-1.8.89-2.88,1-3.43.76-1.43-.48-1.22-1.61-.29-3-3.79-3.1-10.32-10.22-16.62-18.28-7.7-9.85-29.09-39.62-29.09-39.62.69-1.08,4.07-3.7,5.87-4.62a8.63,8.63,0,0,1,2.48-1s8.95,9.94,15.51,18.9S612.77,90,612.85,92.41s-.63,5.42,1.64,8.41a56.08,56.08,0,0,0,7.38,8c.68.65,1.3,1.24,1.9,1.77.9-.9,1.82-1.77,2.59-2.56,3.16-3.25,11.73-14.4,17.37-23S656,63.37,657.54,57.56s2.55-6.6,5.75-6.82,6,1.27,7.84,5.17-6.44,15.21-12.8,24h0Z"/></svg>

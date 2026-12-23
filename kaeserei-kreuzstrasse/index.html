@@ -11,9 +11,12 @@
 <meta property="og:description" content="Käse aus der eigenen Käserei. Familie Jud, Chrüzstrasse 781, 9113 Degersheim.">
 <meta property="og:image" content="img/og.jpg">
 <link rel="icon" href="img/favicon.png">
+<link rel="preload" as="image" type="image/avif" href="img/bank_appenzeller_m2.avif" media="(max-aspect-ratio:3/4)" fetchpriority="high">
+<link rel="preload" as="image" href="img/bank_appenzeller_l.webp" media="not all and (max-aspect-ratio:3/4)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Rethink+Sans:wght@400;500;600;700;800&family=Grenze+Gotisch:wght@500;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<script>if(matchMedia("(max-aspect-ratio:3/4)").matches){document.documentElement.classList.add("warte");setTimeout(function(){document.documentElement.classList.remove("warte")},6000)}</script>
 <style>
 :root{
   --milk:#FBF5E8; --milk2:#F3E8CF; --rind:#7A4E25; --rind2:#4A2E16; --cellar:#1B1712; --cellar2:#2A231A;
@@ -631,7 +634,7 @@ body:before{position:absolute!important;inset:0!important;z-index:-1;background:
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
-<style id="jr-fuss-css">/* 06.12 Julia: Fusszeile mit Link zu uns statt Entwurf-Leiste */.jr-fuss a{color:inherit!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:2px!important;border:0!important;background:none!important;box-shadow:none!important}.jr-fuss a{white-space:nowrap}.jr-fuss a:hover{opacity:.75}.jr-fuss-z{display:block;width:100%;flex-basis:100%;text-align:center;font-size:13px;line-height:1.5;padding:10px 16px 12px}</style></head>
+<style id="jr-fuss-css">/* 06.12 Julia: Fusszeile mit Link zu uns statt Entwurf-Leiste */.jr-fuss a{color:inherit!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:2px!important;border:0!important;background:none!important;box-shadow:none!important}.jr-fuss a{white-space:nowrap}.jr-fuss a:hover{opacity:.75}.jr-fuss-z{display:block;width:100%;flex-basis:100%;text-align:center;font-size:13px;line-height:1.5;padding:10px 16px 12px}/* 23.12.: am Telefon lädt der Käsegrund erst nach dem Hauptfoto */.warte{--fon:none}.warte .weg.weg:before{background-image:none!important}.warte main img[loading=lazy]{display:none}</style></head>
 <body>
 <div id="entwurf" style="display:none!important" hidden></div>
 <script>(function(){var b=document.getElementById("entwurf");if(b)document.documentElement.style.setProperty("--bar",b.offsetHeight+"px")})();</script>
@@ -647,7 +650,7 @@ body:before{position:absolute!important;inset:0!important;z-index:-1;background:
 <main id="top">
 <!-- HERO: Bänkli vor der Käserei -->
 <section class="hero" id="hero">
-  <div class="ph"><picture><source media="(max-aspect-ratio:3/4)" srcset="img/bank_appenzeller_m.webp"><img src="img/bank_appenzeller_l.webp" alt="Drei Holzfiguren in Appenzeller Tracht auf der Bank vor der Käserei"></picture></div>
+  <div class="ph"><picture><source type="image/avif" media="(max-aspect-ratio:3/4)" srcset="img/bank_appenzeller_m2.avif"><source media="(max-aspect-ratio:3/4)" srcset="img/bank_appenzeller_m.webp"><img fetchpriority="high" src="img/bank_appenzeller_l.webp" alt="Drei Holzfiguren in Appenzeller Tracht auf der Bank vor der Käserei"></picture><script>(function(){var i=document.querySelector("#hero .ph img"),f=function(){document.documentElement.classList.remove("warte")};if(i.complete)f();else{i.addEventListener("load",f);i.addEventListener("error",f)}})()</script></div>
   <div class="shade"></div>
   <div class="figs" id="figs">
     <div class="chalk" id="chalk" aria-hidden="true"><span></span><span></span></div>
@@ -715,7 +718,7 @@ body:before{position:absolute!important;inset:0!important;z-index:-1;background:
 <!-- FONDUE -->
 <section class="fondue sec" id="fondue">
   <div class="wrap fgrid">
-    <div class="pot rv" id="pot"><div class="potimg"><img id="pimgF" class="on" src="img/fondue_1x1.webp" alt="Fondue im Caquelon"><img id="pimgR" src="img/raclette_1x1.webp" alt="Raclette"></div></div>
+    <div class="pot rv" id="pot"><div class="potimg"><img id="pimgF" class="on" loading="lazy" src="img/fondue_1x1.webp" alt="Fondue im Caquelon"><img id="pimgR" loading="lazy" src="img/raclette_1x1.webp" alt="Raclette"></div></div>
     <div class="calc rv">
       <span class="kick" id="calckick">Hausgemachte Mischung</span>
       <h2>Wie viel Käse für Ihre Runde?</h2>
@@ -738,7 +741,7 @@ body:before{position:absolute!important;inset:0!important;z-index:-1;background:
 <!-- FAMILIE -->
 <section class="familie sec fade-top" id="familie">
   <div class="wrap famgrid">
-    <div class="famimg"><img src="img/familie_stefan.webp" alt="Stefan Jud mit einem Magdenauer Klosterkäse" style="object-position:28% 30%"></div>
+    <div class="famimg"><img loading="lazy" src="img/familie_stefan.webp" alt="Stefan Jud mit einem Magdenauer Klosterkäse" style="object-position:28% 30%"></div>
     <div class="rv">
       <span class="kick">Familie Jud</span>
       <h2>Seit&nbsp;2006 in&nbsp;Familienhand</h2>
@@ -799,7 +802,7 @@ body:before{position:absolute!important;inset:0!important;z-index:-1;background:
 <!-- WEG -->
 <section class="weg" id="weg">
   <div class="ftex" aria-hidden="true"><i></i></div>
-  <picture><source media="(max-aspect-ratio:3/4)" srcset="img/huegel_m.webp"><img src="img/huegel_l.webp" alt="Hügel bei Degersheim am Morgen"></picture>
+  <picture><source media="(max-aspect-ratio:3/4)" srcset="img/huegel_m.webp"><img loading="lazy" src="img/huegel_l.webp" alt="Hügel bei Degersheim am Morgen"></picture>
   <div class="wrap">
     <span class="kick" style="color:var(--gold2)">Luftkurort Degersheim</span>
     <h2>Kommen Sie vorbei – probieren ist erlaubt</h2>
