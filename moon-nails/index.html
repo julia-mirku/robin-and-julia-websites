@@ -4868,6 +4868,12 @@ if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)*1.2||(t.scrollLeft-g.s)*d<8)return
 const P=punkte(t),i=rund(P,g.a),z=P[i+d];if(z===undefined)return;const n=++lauf,t0=performance.now();let v=t.scrollLeft,still=0;
 const weiter=()=>(rund(P,t.scrollLeft)-i)*d>0,hin=()=>{ziel={t,p:z,z:performance.now()};/* Moon: Einrasten waehrend der Fahrt aus, sonst holt der Browser die Karte zurueck */t.style.scrollSnapType='none';let fe=0;const fin=()=>{if(fe++)return;t.removeEventListener('scrollend',fin);t.style.scrollSnapType=''};t.addEventListener('scrollend',fin);setTimeout(fin,1100);t.scrollTo({left:z,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})};
 const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){if(!weiter())hin();return}still=h>1?0:still+1;if(still>7){if(!weiter())hin();return}if(performance.now()-t0<2500)requestAnimationFrame(sieh)};requestAnimationFrame(sieh)},o)})();</script>
+<script id="keinblau-js">/* keinblau: mehrfach geklickt wird nichts blau markiert, auch das Foto nicht. Gilt auch am Computer, darum vor der Abfrage auf Touch (Jack 24.12) */
+(function(){
+  if(document.getElementById('keinblau'))return;
+  var t=document.createElement('style');t.id='keinblau';t.textContent='img,svg,canvas,button,figure{-webkit-user-select:none;user-select:none}';document.head.appendChild(t);
+  document.addEventListener('mousedown',function(e){if(e.detail>1&&!(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]')))e.preventDefault()});
+})();</script>
 <script id="jr-tippen">/* tippen_21 (Grundlage tippen_v2): Berührung wirkt wie die Maus, Karten, Fotos und Knöpfe werden kurz grösser. Wischen löst nichts aus. v4 (23.12.2026): Wirkung erst, wenn der Finger 0,16 s ruht oder ohne Bewegung losgelassen wurde. */
 (function(){
   if(!(navigator.maxTouchPoints>0||'ontouchstart' in window))return;
