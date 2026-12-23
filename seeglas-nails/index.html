@@ -3007,6 +3007,7 @@ footer.foot .logo b{font-size:22px!important}footer.foot .jr-fuss a{border-botto
 }
 @media (max-width:389px){.mini{width:80px;right:12px}#segFin,#segFx,#segEx,#atelier .result,#atelier .set-go,#atelier .alle-preise{margin-right:88px}#atelier .set-go,#atelier .alle-preise{width:calc(100% - 88px);font-size:15px}}
 </style>
+<style id="maus-23-12">.palbtn{transition:background-color .2s,border-color .2s,color .2s}.palbtn:not([aria-expanded="true"]):hover{background-color:#DCEFEB;border-color:var(--gold);color:var(--gold)}</style>
 <script id="tippen-23-12">
 /* tippen_v2: Auf dem Handy wirkt eine Berührung wie das Überfahren mit der Maus. Scrollen löst nichts aus. */
 (function(){
@@ -3046,7 +3047,7 @@ footer.foot .logo b{font-size:22px!important}footer.foot .jr-fuss a{border-botto
 (function(){
   if(navigator.maxTouchPoints>0||'ontouchstart' in window){var st=document.createElement('style');st.textContent='*{-webkit-tap-highlight-color:transparent}.track{overflow-y:hidden!important}';document.head.appendChild(st)} /* kein blaues Blitzen; seitliche Streifen halten das Hochwischen nicht fest */
   if(!(navigator.maxTouchPoints>0||'ontouchstart' in window)||!Element.prototype.animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  var L=[["#segCol button,#segFb button,#segFt button","karte",1.22],[".seg button,.days button,.ptabs button,.chip,.fact,.car-btn,.drawer-x,.palbtn","karte",1.07],[".btn,.set-go,.sum-copy","karte",1.05],[".gal figure","karte",1.02],[".hero-photo,.studio-pics figure,.stage,.mini","karte",1.035],[".tcard","karte",1.02,".mono",1.12],[".ig-card","karte",1.03,".ig-ico",1.12],[".score","wackel",1.05],[".pcard .prow b","karte",1.06],[".prow","karte",1.03],[".quote,.pcard,.result,.ihrset","karte",1.03],[".logo","wackel",1.05],[".oval","wackel",1.04]],A={
+  var L=[[".top .btn","karte",1.1],["#segCol button,#segFb button,#segFt button","karte",1.22],[".seg button,.days button,.ptabs button,.chip,.fact,.car-btn,.drawer-x,.palbtn","karte",1.07],[".btn,.set-go,.sum-copy","karte",1.05],[".gal figure","karte",1.02],[".hero-photo,.studio-pics figure,.stage,.mini","karte",1.035],[".tcard","karte",1.02,".mono",1.12],[".ig-card","karte",1.03,".ig-ico",1.12],[".score","wackel",1.05],[".pcard .prow b","karte",1.06],[".prow","karte",1.03],[".quote,.pcard,.result,.ihrset","karte",1.03],[".logo","wackel",1.05],[".oval","wackel",1.04]],A={
     karte:function(g){return[{scale:1},{scale:g||1.03,offset:.25},{scale:g||1.03,offset:.65},{scale:1}]},
     wackel:function(g){g=g||1.06;return[{scale:1,rotate:'0deg'},{scale:g,rotate:'-3deg',offset:.2},{scale:g,rotate:'3deg',offset:.45},{scale:g,rotate:'-1.5deg',offset:.68},{scale:1,rotate:'0deg'}]}
   },lauf=[],x0,y0;
@@ -3071,6 +3072,8 @@ footer.foot .logo b{font-size:22px!important}footer.foot .jr-fuss a{border-botto
     if(p.contains(e.target)&&p.classList.contains('live')){r=p.getBoundingClientRect();p.style.setProperty('--sx',(x0-r.left)+'px');p.style.setProperty('--sy',(y0-r.top)+'px')}},{passive:true});
   addEventListener('touchmove',function(e){var f=e.touches[0];if(Math.abs(f.clientX-x0)+Math.abs(f.clientY-y0)>8){clearTimeout(t);weg()}},{passive:true});
 })();
+/* gruene Knoepfe: auf dem Handy deutlich heller mit sichtbarem Ring */
+(function(){if(!(navigator.maxTouchPoints>0||'ontouchstart' in window))return;var s=document.createElement('style');s.textContent='.btn-gold.jr-beruehrt{filter:brightness(1.22);box-shadow:0 0 0 5px rgba(125,189,180,.75),0 10px 28px rgba(47,127,121,.38)}';document.head.appendChild(s)})();
 </script>
 </body>
 </html>
