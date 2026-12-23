@@ -774,6 +774,7 @@ html body .abschnitt{padding:44px 0}
 .rdlg{border:2.5px solid var(--grill);border-radius:18px;background:var(--papier);color:var(--grill);padding:24px 24px 20px;width:min(92vw,480px);max-height:84vh;overflow:auto;box-shadow:0 8px 0 var(--grill)}
 .rdlg::backdrop{background:rgba(33,26,20,.62)}
 .rdlg h2{font-size:26px;line-height:1.1;margin:0 0 12px;color:var(--grill)}
+.rdlg h2:focus{outline:0}
 .rdlg p{margin:0 0 10px;font-size:15.5px;line-height:1.5;font-weight:500}
 .rdlg .rzu{margin-top:6px;border:2.5px solid var(--grill);background:var(--senf);color:var(--grill);border-radius:999px;padding:9px 20px;font:800 15px/1 Figtree,sans-serif;cursor:pointer;min-height:44px;box-shadow:0 4px 0 var(--grill)}
 .rdlg .rzu:hover{background:var(--senf-hell)}
@@ -1103,7 +1104,7 @@ html:not([data-v="2"]) .pommes p{text-wrap:balance}
     <button class="korb-zu" id="korbZu" type="button" aria-label="Schliessen">×</button>
   </div>
   <div class="korb-inhalt" id="korbInhalt">
-    <p class="korb-intro">Ihre Liste fürs Telefon: anrufen, vorlesen und alles frisch abholen.</p>
+    <p class="korb-intro">Ihre Liste fürs Telefon: anrufen, vorlesen und alles frisch&nbsp;abholen.</p>
     <ul class="korb-liste" id="korbListe"></ul>
     <p class="korb-leer" id="korbLeer">Noch nichts drin. Tippen Sie in der Karte auf <b>+</b>.</p>
     <p class="korb-preis">Preise und Abholzeit sagt Ihnen das&nbsp;Team&nbsp;am&nbsp;Telefon.</p>
@@ -1121,8 +1122,8 @@ html:not([data-v="2"]) .pommes p{text-wrap:balance}
   </div>
 </footer>
 
-<dialog class="rdlg" id="bhImp" aria-labelledby="bhImpT"><h2 id="bhImpT">Impressum</h2><p>Diese Vorschau ist ein Entwurf von Webstudio Mirku, info@webstudio-mirku.ch, und nicht die offizielle Website des Betriebs.</p><p>Gezeigter Betrieb: Burger House, Poststrasse 15, 9630 Wattwil. Inhaber: Maurizio Calvello. Telefon 071&nbsp;990&nbsp;04&nbsp;28.</p><p>Kundenstimmen: öffentliches Google-Profil des Betriebs. Bilder: Illustrationen, keine Fotos.</p><button class="rzu" type="button">Schliessen</button></dialog>
-<dialog class="rdlg" id="bhDat" aria-labelledby="bhDatT"><h2 id="bhDatT">Datenschutz</h2><p>Diese Vorschau ist ein Entwurf von Webstudio Mirku. Beim Aufruf speichert der Anbieter GitHub die IP-Adresse. Die Seite setzt keine Cookies.</p><p>Die Besuche zählt der Dienst Umami, ebenfalls ohne Cookies.</p><p>Die gewählte Farbe merkt sich Ihr Browser auf Ihrem Gerät. Die Abholliste bleibt auf dieser Seite. Klicks auf Gerichte zählt Umami mit.</p><p>Ein Klick auf die Telefonnummer oder auf Route öffnet Ihre Telefon-App oder Google Maps.</p><button class="rzu" type="button">Schliessen</button></dialog>
+<dialog class="rdlg" id="bhImp" aria-labelledby="bhImpT"><h2 id="bhImpT" tabindex="-1" autofocus>Impressum</h2><p>Diese Vorschau ist ein Entwurf von Webstudio Mirku, info@webstudio-mirku.ch, und nicht die offizielle Website des Betriebs.</p><p>Gezeigter Betrieb: Burger House, Poststrasse 15, 9630 Wattwil. Inhaber: Maurizio Calvello. Telefon 071&nbsp;990&nbsp;04&nbsp;28.</p><p>Kundenstimmen: öffentliches Google-Profil des Betriebs. Bilder: Illustrationen, keine&nbsp;Fotos.</p><button class="rzu" type="button">Schliessen</button></dialog>
+<dialog class="rdlg" id="bhDat" aria-labelledby="bhDatT"><h2 id="bhDatT" tabindex="-1" autofocus>Datenschutz</h2><p>Diese Vorschau ist ein Entwurf von Webstudio Mirku. Beim Aufruf speichert der Anbieter GitHub die IP-Adresse. Die Seite setzt keine Cookies.</p><p>Die Besuche zählt der Dienst Umami, ebenfalls ohne Cookies.</p><p>Die gewählte Farbe merkt sich Ihr Browser auf Ihrem Gerät. Die Abholliste bleibt auf dieser Seite. Klicks auf Gerichte zählt Umami mit.</p><p>Ein Klick auf die Telefonnummer oder auf Route öffnet Ihre Telefon-App oder Google&nbsp;Maps.</p><button class="rzu" type="button">Schliessen</button></dialog>
 <div class="leiste" id="leiste" aria-hidden="true">
   <a class="btn btn-call" href="tel:+41719900428" tabindex="-1">Anrufen</a>
   <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Burger+House+Poststrasse+15+9630+Wattwil" target="_blank" rel="noopener" tabindex="-1">Route</a>
@@ -1315,8 +1316,8 @@ function jetztZH(){
 }
 function min(s){var a=s.split(":");return a[0]*60+ +a[1];}
 /* 22.12 25.12., 26.12., 1.1. und 2.1.: keine Zeiten der Firma, also «Zeiten auf Anfrage»; 24.12. und 31.12. gewohnte Zeiten (Julia 19.12.) */
-var SOND={1225:1,1226:1,101:1,102:1};
-function sonder(plus){var p={};new Intl.DateTimeFormat("de-CH",{timeZone:"Europe/Zurich",day:"numeric",month:"numeric"}).formatToParts(new Date(Date.now()+plus*864e5)).forEach(function(x){p[x.type]=x.value;});return SOND[(+p.month)*100+(+p.day)]||null;}
+/* feiertage-2027: Feiertage Kanton St. Gallen und 02.01., Ostern berechnet */function feierTag(j,m,t){var a=j%19,b=j/100|0,c=j%100,h=(19*a+b-(b>>2)-((b-((b+8)/25|0)+1)/3|0)+15)%30,l=(32+2*(b%4)+2*(c>>2)-h-c%4)%7,q=h+l-7*((a+11*h+22*l)/451|0)+114,x=Math.round((Date.UTC(j,m-1,t)-Date.UTC(j,(q/31|0)-1,q%31+1))/864e5);return [101,102,801,1101,1225,1226].indexOf(m*100+t)>=0||[-2,0,1,39,49,50].indexOf(x)>=0}
+function sonder(plus){var p={};new Intl.DateTimeFormat("de-CH",{timeZone:"Europe/Zurich",day:"numeric",month:"numeric",year:"numeric"}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value;});var d=new Date(Date.UTC(+p.year,p.month-1,+p.day+plus));return feierTag(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate())?1:null;}
 function sonderTag(i){return sonder((i-jetztZH().t+7)%7);}
 var ul=document.getElementById("zeiten"),j=jetztZH();
 /* 22.12 Seite bleibt über Mitternacht offen: «heute», Liste und Karte wechseln mit */
