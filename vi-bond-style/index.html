@@ -908,7 +908,7 @@ html body .carw>#carPrev{left:0}html body .carw>#carNext{right:0}
 <style id="fuss-22-12">html body footer{padding:8px 0!important}@media(max-width:860px){html body footer{padding:14px 0!important}html body footer .wrap{row-gap:4px}html body footer .f-row .cr a{white-space:nowrap}}</style><style id="recht-22-12">/* 22.12: Impressum und Datenschutz im Fuss, Fenster in den Farben der Seite */
 footer .recht{display:flex;gap:4px 16px}footer .recht button{border:0;background:none;padding:0;margin:0;font:inherit;color:var(--tx);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;cursor:pointer;min-height:36px}footer .recht button:hover{opacity:.75}
 .rdlg{margin:auto;border:1px solid rgba(160,162,170,.35);border-radius:12px;background:var(--bg);color:var(--tx);padding:24px 24px 20px;width:min(92vw,480px);max-height:84vh;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.45)}.rdlg::backdrop{background:rgba(8,7,10,.7)}
-.rdlg h2{font:italic 400 28px/1.15 var(--serif);margin:0 0 12px}.rdlg p{margin:0 0 10px;font-size:15px;line-height:1.55;color:var(--tx)}
+.rdlg h2:focus{outline:0}html.halt body{overflow:hidden;padding-right:var(--sb)}html.halt :is(.top,.vw-bar,.mini,.note2,#vk,#vkf),html.halt body::before,html.halt body::after{margin-right:var(--sb)}.rdlg h2{font:italic 400 28px/1.15 var(--serif);margin:0 0 12px}.rdlg p{margin:0 0 10px;font-size:15px;line-height:1.55;color:var(--tx)}
 @media (max-width:860px){html body footer .f-row{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;column-gap:16px}html body footer .f-row>span:first-child,html body footer .f-row>.cr{flex-basis:100%}}
 @media (max-width:560px){footer .cr .sep2{display:block;height:0;overflow:hidden}}
 @media (max-width:405px){html[lang=ru] footer .cr .sep1{display:block;height:0;overflow:hidden}html[lang=ru] footer .cr .sep2{display:inline;height:auto;overflow:visible}}
@@ -4192,8 +4192,8 @@ if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);els
 :is(.other,.path,.fact,.course,.book,.look):hover::after{content:"";position:absolute;inset:0 0 -7px 0;z-index:-1;margin:0;padding:0;border:0;background:none;box-shadow:none;opacity:1;transform:none;pointer-events:auto}
 }
 </style>
-<dialog class="rdlg" id="imp" aria-labelledby="imp-t"><h2 id="imp-t"></h2><div class="rt"></div><button class="rzu" type="button"></button></dialog>
-<dialog class="rdlg" id="dat" aria-labelledby="dat-t"><h2 id="dat-t"></h2><div class="rt"></div><button class="rzu" type="button"></button></dialog>
+<dialog class="rdlg" id="imp" aria-labelledby="imp-t"><h2 id="imp-t" tabindex="-1" autofocus></h2><div class="rt"></div><button class="rzu" type="button"></button></dialog>
+<dialog class="rdlg" id="dat" aria-labelledby="dat-t"><h2 id="dat-t" tabindex="-1" autofocus></h2><div class="rt"></div><button class="rzu" type="button"></button></dialog>
 <script>/* 22.12 Impressum/Datenschutz: Texte in drei Sprachen, folgen der Sprachwahl */(function(){var D=document;
 var R={de:{nav:'Rechtliches',imp:'Impressum',dat:'Datenschutz',zu:'Schliessen',
  impT:['Diese Vorschau ist ein Entwurf von Webstudio Mirku, info@webstudio-mirku.ch, und nicht die offizielle Website von Vi Bond Style.','Gezeigt wird: Vi Bond Style, Viktoria Bondaleeva, Nail Artist in Zürich. Instagram @vi_bond_style.','Arbeiten, Porträt und Angaben: öffentliches Instagram-Profil @vi_bond_style. Die Fotos im Konfigurator sind Beispiele. Mit «KI» markierte Bilder sind Illustrationen.'],
@@ -4208,8 +4208,8 @@ function esc(t){var e=D.createElement('p');e.textContent=t;return e.outerHTML}
 function setzen(){var l=R[D.documentElement.lang]||R.de;var n=D.querySelector('footer .recht');if(n){n.setAttribute('aria-label',l.nav);n.children[0].textContent=l.imp;n.children[1].textContent=l.dat}
 [['imp',l.imp,l.impT],['dat',l.dat,l.datT]].forEach(function(a){var d=D.getElementById(a[0]);d.querySelector('h2').textContent=a[1];d.querySelector('.rt').innerHTML=a[2].map(esc).join('');d.querySelector('.rzu').textContent=l.zu})}
 setzen();new MutationObserver(setzen).observe(D.documentElement,{attributes:true,attributeFilter:['lang']});
-[].forEach.call(D.querySelectorAll('[data-auf]'),function(b){b.addEventListener('click',function(){var d=D.getElementById(b.getAttribute('data-auf'));if(d.showModal)d.showModal();else d.setAttribute('open','')})});
-[].forEach.call(D.querySelectorAll('.rdlg'),function(d){function zu(){if(d.close)d.close();else d.removeAttribute('open')}d.querySelector('.rzu').addEventListener('click',zu);d.addEventListener('click',function(e){if(e.target===d)zu()})})})();</script>
+[].forEach.call(D.querySelectorAll('[data-auf]'),function(b){b.addEventListener('click',function(){var d=D.getElementById(b.getAttribute('data-auf'));var H=D.documentElement;H.style.setProperty('--sb',Math.max(0,innerWidth-H.clientWidth)+'px');if(d.showModal){d.showModal();H.classList.add('halt')}else d.setAttribute('open','')})});
+[].forEach.call(D.querySelectorAll('.rdlg'),function(d){function zu(){if(d.close)d.close();else d.removeAttribute('open')}d.querySelector('.rzu').addEventListener('click',zu);d.addEventListener('close',function(){var H=D.documentElement,y=scrollY;H.classList.remove('halt');H.style.removeProperty('--sb');scrollTo({top:y,behavior:'instant'})});d.addEventListener('click',function(e){if(e.target===d)zu()})})})();</script>
 <style id="ru-umbruch-23-12">.rb-m,.rb-d{display:inline}@media (max-width:600px){.rb-m{display:block}html[lang=ru] [data-t=setLead]{text-wrap:wrap}}@media (min-width:861px){html[lang=ru] :is([data-t=expressQ],[data-t=past],[data-t=bookTx]){text-wrap:wrap}}@media (min-width:1101px){.rb-d{display:block}html[lang=ru] .h-stats li:nth-child(3) span{max-width:none;width:max-content}html[lang=ru] .h-stats li:nth-child(3) .nwd{white-space:nowrap}}</style>
 </body>
 </html>
