@@ -478,7 +478,9 @@ $('neu').onclick=frisch;
 masse();new ResizeObserver(masse).observe(te);
 new IntersectionObserver(function(e){sicht=e[0].isIntersecting;if(sicht&&(luft.length||fuehrung))los()}).observe(te);
 function hol(b,u,n){b.onerror=function(){if(n<3)setTimeout(function(){hol(b,u,n+1)},[1500,4000,10000][n])};b.src=u+(n?'?r='+n:'')}
-sp.onload=function(){toene();setTimeout(function(){if(!halten&&!zahl)zug(1,1500)},700)};schat=new Image();hol(schat,'img/spaene_schatten.webp',0);hol(sp,'img/spaene.webp',0);
+/* Kaese erst zeichnen, wenn Spaene und Teller fertig dekodiert sind, hoechstens 2,5 s warten */
+function dekod(b){return b&&b.decode?b.decode().catch(function(){}):Promise.resolve()}
+sp.onload=function(){Promise.race([Promise.all([sp,schat,te.querySelector('img')].map(dekod)),new Promise(function(j){setTimeout(j,2500)})]).then(function(){toene();setTimeout(function(){if(!halten&&!zahl)zug(1,1500)},700)})};schat=new Image();hol(schat,'img/spaene_schatten.webp',0);hol(sp,'img/spaene.webp',0);
 window.__reibe=function(){return{zahl:zahl,luft:luft.length,lauf:lauf,x:P.x/D,y:P.y/D}};
 })();
 </script>
