@@ -1271,7 +1271,7 @@ html:has(#sheet.open){overflow:hidden}
 
 <main>
 <section class="hero b" id="hero">
-  <div class="bgwall" aria-hidden="true"><img id="heroBg" src="img/hero_b3_weich.webp" alt=""></div>
+  <div class="bgwall" aria-hidden="true"><img id="heroBg" srcset="img/hero_b3_weich_1600.webp 1600w, img/hero_b3_weich.webp 3200w" sizes="(max-width:600px) 460px, 9999px" src="img/hero_b3_weich.webp" alt=""></div>
   <div class="spot" aria-hidden="true"></div>
   <div class="lackstrich" aria-hidden="true"></div>
   <div class="hero-grid">
@@ -1491,6 +1491,7 @@ html:has(#sheet.open){overflow:hidden}
         <cite><b>Kseniia Iatsenko</b> · Google</cite></figure>
       
     </div>
+    <p class="g-zeile"><a class="g-link" href="https://www.google.com/maps/search/?api=1&amp;query=GOLD+NAILS+BEAUTY+%26+SPA+Herzogstra%C3%9Fe+1+80803+M%C3%BCnchen" target="_blank" rel="noopener" data-en="View&nbsp;or&nbsp;review <span>on&nbsp;Google</span>">Auf&nbsp;Google&nbsp;ansehen <span>oder&nbsp;bewerten</span></a></p>
   </div>
 </section>
 
@@ -1527,7 +1528,7 @@ html:has(#sheet.open){overflow:hidden}
         </div>
         <div class="hero-cta" style="margin-top:18px"><a class="btn btn-ink" href="tel:+491771662689">0177 166 26 89</a><a class="btn btn-ghost" href="https://www.instagram.com/goldnailsmunich/" target="_blank" rel="noopener">Instagram</a><a class="btn btn-ghost" href="https://wa.me/491771662689?text=Guten%20Tag%2C%20ich%20h%C3%A4tte%20gerne%20einen%20Termin%20bei%20Gold%20Nails." target="_blank" rel="noopener">WhatsApp</a></div>
       </div>
-      <div class="fin-photo"><img loading="lazy" src="img/schild_gold_v1.webp" width="1600" height="1168" alt="GOLD NAILS Beauty &amp; Spa, Logo in Gold"></div>
+      <div class="fin-photo"><img loading="lazy" srcset="img/schild_gold_v1_1100.webp 1100w, img/schild_gold_v1.webp 1600w" sizes="(max-width:600px) 320px, 9999px" src="img/schild_gold_v1.webp" width="1600" height="1168" alt="GOLD NAILS Beauty &amp; Spa, Logo in Gold"></div>
     </div>
   </div>
   <footer class="foot">
@@ -1622,7 +1623,7 @@ $('.arr.l').onclick=()=>strip.scrollBy({left:-step(),behavior:'smooth'});$('.arr
 const upd=()=>{const i=Math.round(strip.scrollLeft/step());$$('#dots i').forEach((d,k)=>d.classList.toggle('on',k===i));$('.arr.l').disabled=strip.scrollLeft<4;$('.arr.r').disabled=strip.scrollLeft>strip.scrollWidth-strip.clientWidth-4};
 strip.addEventListener('scroll',upd,{passive:true});upd();addEventListener('resize',upd);
 /* Lightbox */
-const lb=$('#lb');fig.forEach(f=>{f.tabIndex=0;f.setAttribute('role','button');f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f.click()}})});fig.forEach(f=>f.addEventListener('click',()=>{$('#lbImg').src=f.querySelector('img').src;$('#lbCap').textContent=f.querySelector('figcaption').textContent;lb.classList.add('open')}));
+const lb=$('#lb');fig.forEach(f=>{f.tabIndex=0;f.setAttribute('role','button');f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f.click()}})});fig.forEach(f=>f.addEventListener('click',()=>{if(H.classList.contains('jr-handy'))return;$('#lbImg').src=f.querySelector('img').src;$('#lbCap').textContent=f.querySelector('figcaption').textContent;lb.classList.add('open')}));
 $('#lbClose').onclick=()=>lb.classList.remove('open');lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('open')});addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
 
 /* ---------- Sprache ---------- */
@@ -4670,7 +4671,7 @@ const f=()=>{const en=H.lang==='en';R.forEach(([e,d])=>{e.innerHTML=en?e.dataset
 #atelier .wandnote{margin:2px 0 10px;font-size:13.5px;line-height:1.4;color:var(--tinte-2)}
 #atelier .wandnote i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
 </style><script>(()=>{const lb=document.getElementById('lb'),im=document.getElementById('lbImg'),cap=document.getElementById('lbCap');
-if(lb&&im){document.querySelectorAll('.stagecard').forEach(c=>c.addEventListener('click',()=>{const g=c.querySelector('img');im.src=g.currentSrc||g.src;cap.textContent=c.querySelector('h3').textContent;lb.classList.add('solo','open')}));
+if(lb&&im){document.querySelectorAll('.stagecard').forEach(c=>c.addEventListener('click',()=>{if(document.documentElement.classList.contains('jr-handy'))return;const g=c.querySelector('img');im.src=g.currentSrc||g.src;cap.textContent=c.querySelector('h3').textContent;lb.classList.add('solo','open')}));
   new MutationObserver(()=>{if(!lb.classList.contains('open')&&lb.classList.contains('solo'))lb.classList.remove('solo')}).observe(lb,{attributes:true,attributeFilter:['class']});
   addEventListener('keydown',e=>{if(lb.classList.contains('solo')&&(e.key==='ArrowLeft'||e.key==='ArrowRight'))e.stopImmediatePropagation()},true);
   lb.addEventListener('touchend',e=>{if(lb.classList.contains('solo'))e.stopImmediatePropagation()},true)}
@@ -4880,14 +4881,16 @@ const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){h
     if(Math.abs(a-b)>2)st.animate([{height:a+'px'},{height:b+'px'}],{duration:420,easing:'cubic-bezier(.4,0,.2,1)'})});
 })();</script>
 <style id="zeilen-23-12">.z2{display:block;text-wrap:balance}#salons .sec-head .lead{text-wrap:balance}</style>
-<script id="jr-tippen">/* tippen_21 (Grundlage tippen_v2): Berührung wirkt wie die Maus, Karten, Fotos und Knöpfe werden kurz grösser. Wischen löst nichts aus. */
+<script id="jr-tippen">/* tippen_21 (Grundlage tippen_v2): Berührung wirkt wie die Maus, Karten, Fotos und Knöpfe werden kurz grösser. Wischen löst nichts aus. v4 (23.12.2026): Wirkung erst, wenn der Finger 0,16 s ruht oder ohne Bewegung losgelassen wurde. */
 (function(){
   if(!(navigator.maxTouchPoints>0||'ontouchstart' in window))return;
-  var EIN=window.JR_TIPP||{},K='jr-beruehrt',MIN=450,WEG=8,css='',basis=[],alt=null,roll=null,zeit=0,x0=0,y0=0,ab=null,ding=null,HAND=matchMedia('(hover:none)').matches||/Android|iPhone|iPad/.test(navigator.userAgent);
+  var EIN=window.JR_TIPP||{},K='jr-beruehrt',MIN=450,WEG=8,css='',basis=[],alt=null,roll=null,zeit=0,x0=0,y0=0,ab=null,ding=null,warte=null,ziel=null,farb=null,HAND=matchMedia('(hover:none)').matches||/Android|iPhone|iPad/.test(navigator.userAgent);
+  if(HAND)document.documentElement.classList.add('jr-handy');
   function regeln(liste){
     for(var i=0;i<liste.length;i++){var r=liste[i],v;
       if(r.selectorText){
         if(r.selectorText.indexOf(':hover')<0||!r.style||!r.style.cssText)continue;
+        if(HAND)['transform','translate','scale','rotate','animation'].forEach(function(q){if(r.style.getPropertyValue(q)){r.style.removeProperty(q);if(q==='transform')r.style.removeProperty('transition')}});
         var s=r.selectorText.split(/,(?![^(]*\))/).filter(function(t){return t.indexOf(':hover')>=0});
         s.forEach(function(t){t=t.slice(0,t.indexOf(':hover')).trim();if(t&&!/[>+~]$/.test(t)&&t.indexOf('::')<0&&t.split('(').length===t.split(')').length)basis.push(t)});
         css+=s.map(function(t){return t.replace(/:hover/g,'.'+K)}).join(',')+'{'+r.style.cssText+'}\n';
@@ -4901,7 +4904,7 @@ const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){h
     }
   }
   function bauen(){[].forEach.call(document.styleSheets,function(s){try{regeln(s.cssRules)}catch(e){}});
-    var t=document.createElement('style');t.textContent=css+(EIN.css||'');document.head.appendChild(t);
+    var t=document.createElement('style');t.textContent=css+(HAND?'.jr-farbe{filter:brightness(.92)}':'')+(EIN.css||'');document.head.appendChild(t);
     basis=basis.filter(function(q){try{document.querySelector(q);return 1}catch(e){return 0}})}
   /* so viel Platz ist wirklich da: nichts abschneiden, nichts überdecken */
   function faktor(e,f){
@@ -4925,7 +4928,14 @@ const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){h
   function streifen(t){for(var n=t;n&&n!==document.body;n=n.parentElement){var c=getComputedStyle(n);
     if(/auto|scroll/.test(c.overflowX)&&n.scrollWidth>n.clientWidth+2){var h=n.scrollHeight-n.clientHeight;
       if(c.overflowY==='auto'&&h<=6){n.style.overflowY='hidden';n.jrS=1}else if(n.jrS&&h>6){n.style.overflowY='';n.jrS=0}return n}}return null}
-  function gross(t){var w=waehle(t);if(!w||!w.e.animate)return;
+  function handy(t){var w=waehle(t);if(!w||!w.e.animate)return;var e=w.e,r=e.getBoundingClientRect(),bi=null,i,m;
+    if(e.matches('img'))bi=e;else for(i=e.querySelectorAll('img'),m=i.length-1;m>=0;m--){var q=i[m].getBoundingClientRect();if(q.width*q.height>r.width*r.height*.6&&getComputedStyle(i[m]).opacity>.5&&getComputedStyle(i[m]).visibility!=='hidden'){bi=i[m];break}}
+    if(bi){var b=bi.getBoundingClientRect(),n=bi.parentElement,im=0,g=getComputedStyle(bi).scale;if(b.width*b.height<9000||bi.getAnimations&&bi.getAnimations().some(function(a){return a.id==='jr'}))return;
+      for(;n&&n!==document.body;n=n.parentElement){var c=n.getBoundingClientRect();if(getComputedStyle(n).overflowX!=='visible'&&Math.abs(c.width-b.width)<b.width*.14){im=1;break}if(c.width>b.width*1.3)break}
+      var f=im?1.045:faktor(bi,1.03);if(f<1.01)return;g=g&&g!=='none'?parseFloat(g)||1:1;bi.style.willChange='transform';
+      var a=bi.animate({scale:[g,g*f,g]},{duration:760,easing:'ease-in-out'});a.id='jr';a.onfinish=a.oncancel=function(){bi.style.willChange=''};return}
+    if(r.width*r.height<60000){e.classList.add('jr-farbe');farb=e}}
+  function gross(t){if(HAND)return handy(t);var w=waehle(t);if(!w||!w.e.animate)return;
     var bi=w.e.matches('img')?w.e:w.e.querySelector('img'),f=faktor(w.e,w.f);
     if(f<1&&bi){ /* kein Platz: Foto im eigenen Rahmen heranholen, sonst sanft drücken */
       for(var n=bi.parentElement,br=bi.getBoundingClientRect();n&&n!==document.body&&(n===w.e||w.e.contains(n)||n.contains(w.e));n=n.parentElement){
@@ -4934,20 +4944,35 @@ const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){h
     var b=getComputedStyle(w.e).scale,z=b&&b!=='none'?parseFloat(b)||1:1;if(ding&&ding.e===w.e){ding.a.cancel()}
     ding={e:w.e,z:z,f:f,a:w.e.animate({scale:[String(z),String(z*f)]},{duration:180,easing:'ease-out',fill:'forwards'})}}
   function klein(d){if(!ding)return;var k=ding;ding=null;var j=getComputedStyle(k.e).scale;k.a.cancel();k.e.animate({scale:[j==='none'?'1':j,String(k.z)]},{duration:d,easing:'ease-out'})}
-  function weg(d){clearTimeout(ab);klein(d>0?d:400);if(alt){alt.forEach(function(e){e.classList.remove(K)});alt=null}}
-  function jetzt(){var a=alt,k=ding;clearTimeout(ab);ding=null;if(k)k.a.cancel();alt=null;if(!a)return;
+  function weg(d){clearTimeout(ab);clearTimeout(warte);ziel=null;if(farb){farb.classList.remove('jr-farbe');farb=null}klein(d>0?d:400);if(alt){alt.forEach(function(e){e.classList.remove(K)});alt=null}}
+  function jetzt(){if(farb){farb.classList.remove('jr-farbe');farb=null}var a=alt,k=ding;clearTimeout(ab);ding=null;if(k)k.a.cancel();alt=null;if(!a)return;
     a.forEach(function(e){e.jrT=[e.style.getPropertyValue('transition'),e.style.getPropertyPriority('transition')];e.style.setProperty('transition','none','important');e.classList.remove(K)});a[0]&&a[0].offsetWidth;
     requestAnimationFrame(function(){a.forEach(function(e){e.jrT[0]?e.style.setProperty('transition',e.jrT[0],e.jrT[1]):e.style.removeProperty('transition')})})}
   function an(e){weg();if(e.touches.length>1)return;
-    var p=e.touches[0],t=e.target;if(!t||t.nodeType!==1)return;x0=p.clientX;y0=p.clientY;zeit=Date.now();alt=[];roll=streifen(t);
+    var p=e.touches[0],t=e.target;if(!t||t.nodeType!==1)return;x0=p.clientX;y0=p.clientY;zeit=Date.now();ziel=[t,{clientX:x0,clientY:y0}];warte=setTimeout(zeigen,160)}
+  function zeigen(){clearTimeout(warte);if(alt||!ziel)return;var t=ziel[0],p=ziel[1];zeit=Date.now();alt=[];roll=streifen(t);
     for(var n=t;n&&n.nodeType===1&&n!==document.body;n=n.parentElement){n.classList.add(K);alt.push(n)}
     gross(t);if(EIN.an)try{EIN.an(t,p)}catch(f){}}
-  function los(){if(!alt)return;clearTimeout(ab);ab=setTimeout(weg,Math.max(120,MIN-(Date.now()-zeit)))}
+  function los(){zeigen();if(!alt)return;clearTimeout(ab);ab=setTimeout(weg,Math.max(120,MIN-(Date.now()-zeit)))}
   function start(){bauen();var o={passive:true,capture:true};
     addEventListener('touchstart',an,o);
-    addEventListener('touchmove',function(e){var p=e.touches[0];if(alt&&Math.abs(p.clientX-x0)+Math.abs(p.clientY-y0)>WEG)roll?jetzt():weg(150)},o);
+    addEventListener('touchmove',function(e){var p=e.touches[0];if(!alt&&!ziel)return;if(Math.abs(p.clientX-x0)+Math.abs(p.clientY-y0)>WEG){if(alt&&roll){ziel=null;jetzt()}else weg(150)}},o);
     addEventListener('touchend',los,o);addEventListener('touchcancel',function(){weg(150)},o)}
   if(document.readyState==='complete')start();else addEventListener('load',start);
 })();</script>
+<style id="handy-23-12">/* 23.12.2026: am Handy antwortet Text nur mit Farbe, nichts wandert */
+.jr-handy #resPrice span.pop,.jr-handy .akt.on{animation:jrBlende .3s ease-out}@keyframes jrBlende{from{opacity:.2}to{opacity:1}}.jr-handy .strip figure,.jr-handy .stagecard{cursor:default}.jr-handy .stagecard.on img{animation:none}</style>
+<style id="gold-ruhe-23-12">/* 23.12.2026: am Handy läuft der Glanz nur in dem Augenblick, in dem man ihn sieht, und nie beim Wischen */
+@media (max-width:900px){.lang:before,.top .btn-gold{animation:none}.fein .lang:before,.fein.top .btn-gold{animation:glanzeinmal 1.26s ease-in-out}.glanz .lang:before,.glanz .top .btn-gold{animation:glanzeinmal 1.1s .12s ease-in-out}#willk-gold.halt{animation-play-state:paused}}
+@media (max-width:900px) and (prefers-reduced-motion:reduce){.fein .lang:before,.fein.top .btn-gold{animation:none}}</style>
+<script id="gold-ruhe-23-12-js">(()=>{if(!matchMedia('(max-width:900px)').matches)return;
+const top=document.getElementById('top'),sh=document.getElementById('sheet'),w=()=>document.getElementById('willk-gold');let z=0,uhr=0,sicht=false,roll=false;
+const halt=()=>{const e=w();if(e)e.classList.toggle('halt',roll||!sicht)};
+addEventListener('scroll',()=>{z=performance.now();if(!roll){roll=true;halt()}clearTimeout(uhr);uhr=setTimeout(()=>{roll=false;halt()},200)},{passive:true});
+const b=w()&&w().closest('h2');if(b)new IntersectionObserver(es=>{sicht=es[es.length-1].isIntersecting;halt()}).observe(b);halt();
+const glanz=()=>{if(document.hidden||performance.now()-z<400)return;[top,sh].forEach(e=>{if(!e)return;e.classList.add('fein');setTimeout(()=>e.classList.remove('fein'),1300)})};
+setTimeout(()=>{glanz();setInterval(glanz,9000)},10240)})()</script>
+<style id="google-23-12">/* 23.12.2026: Bewertungen auf Google ansehen oder selbst schreiben */
+.g-zeile{margin:22px 0 0;text-align:center}.g-link{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:.3em;min-height:44px;font-size:16px;line-height:1.4;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}.g-link span{white-space:nowrap}@media (hover:hover){.g-link:hover{text-decoration-thickness:2px}}</style>
 </body>
 </html>
