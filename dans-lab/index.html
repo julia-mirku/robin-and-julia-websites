@@ -89,7 +89,7 @@ section{position:relative}
 .brot{padding:40px var(--rand) 60px;min-height:0;height:700px}
 .brett{width:min(43vw,620px)}
 .stueck img{transition:transform .5s cubic-bezier(.2,.7,.2,1);transform-origin:50% 90%;pointer-events:none}
-.stueck.an img{transform:translateY(-6px) scale(1.03)}
+.stueck.an img{transform:translateY(-6px) scale(1.03)}.becher{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.becher canvas{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;transition:transform .5s cubic-bezier(.2,.7,.2,1);transform-origin:50% 90%}.becher.an canvas{transform:translateY(-6px) scale(1.03)}
 .trink{padding:50px var(--rand) 60px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:70px;align-items:center;min-height:640px}
 .trinken{list-style:none;padding:0;margin-left:-12px;max-width:600px;display:flex;flex-wrap:wrap;gap:2px 6px;font-weight:800;font-size:clamp(24px,2.1vw,31px);letter-spacing:-.025em;line-height:1.1}
 .trinken li{white-space:nowrap;padding:9px 12px;border-radius:12px;transition:background-color .25s}
@@ -305,7 +305,7 @@ document.querySelectorAll('[data-auf]').forEach(function(b){var d=document.getEl
 mk.onclick=function(e){e.stopPropagation();zu(!k.classList.contains('offen'))};document.addEventListener('click',function(e){if(e.target.closest('.blatt a')||!e.target.closest('.kopf'))zu(false)});addEventListener('keydown',function(e){if(e.key==='Escape')zu(false)})})();
 </script>
 <script src="fluss2.js?v=4"></script>
-<script src="guss.js?w=2"></script>
+<script src="guss.js?v=3"></script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},body=document.body;
@@ -533,5 +533,6 @@ if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);els
   if(document.readyState==='complete')los();else addEventListener('load',los);
 })();
 </script>
+<script src="latte.js?v=1" defer></script>
 </body>
 </html>
