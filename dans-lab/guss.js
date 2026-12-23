@@ -27,8 +27,9 @@ window.Guss=function(box,opt){
   ' float r=max(f.r,smoothstep(0.,1.,(lauf-zeitig(uv+sw+st*.030)*1.25)/.085));',
   ' vec2 zug=st*.034*(1.-r)*(1.-r)+(zeiger-uv)*.10*(1.-r)*exp(-d*7.)*wellen;',
   ' vec2 ua=uv+sw+weg*innen,ub=uv+sw+(weg+zug)*innen;',
+  ' vec2 wi=(f.ba-.50196)*.12047*(1.-smoothstep(.62,.88,length(q)));ub+=wi;',
   ' vec3 K=texture2D(karte,ub).rgb;float bereich=texture2D(karte,ua).b;',
-  ' vec3 cl=texture2D(leer,ua).rgb,cf=texture2D(foto,ub).rgb;',
+  ' vec3 cl=texture2D(leer,ua).rgb,cf=(texture2D(foto,ub).rgb*2.+texture2D(foto,ub+wi*.28).rgb+texture2D(foto,ub-wi*.28).rgb)*.25;',
   ' float th=1.-r;float a=smoothstep(th*1.12-.10,th*1.12+.06,K.r+.02);a=mix(a,1.,smoothstep(.88,1.,r));a*=smoothstep(.0,.05,r);',
   ' vec3 rand=mix(cl*.93,cl,smoothstep(0.,.6,abs(a-.35)*2.));',
   ' vec3 cp=texture2D(foto,ua).rgb;vec3 c=mix(mix(cp,rand,smoothstep(0.,.9,bereich)),cf,a*smoothstep(0.,.5,max(bereich,r*r)));',
@@ -48,7 +49,7 @@ window.Guss=function(box,opt){
   ' vec2 sp=uv-zeiger;float lang=clamp(sp.x/.16,0.,1.);sch+=.8*strahl.z*step(zeiger.y-.02,y1)*step(0.,sp.x)*(1.-lang)*exp(-pow((sp.y-sp.x*.16)/(.007+.016*lang),2.))*innen;',
   ' c*=1.-vec3(.035,.055,.085)*sch*(1.-im);c=mix(c,sf,im);',
   ' gl_FragColor=vec4(clamp(c,0.,1.),1.)*max(1.-smoothstep(.90,.965,length(q)),im);}'].join('\n');
-  var U={},NX=112,NY=103,N=NX*NY,R=new Float32Array(N),S=new Float32Array(N),S2=new Float32Array(N),bytes=new Uint8Array(N*4),tex={},prog,TN=['foto','leer','karte','feld'];
+  var U={},NX=112,NY=103,N=NX*NY,R=new Float32Array(N),S=new Float32Array(N),S2=new Float32Array(N),bytes=new Uint8Array(N*4),DX=new Float32Array(N),DY=new Float32Array(N),strich=[],wo=null,ruhe=9,schmier=false,tex={},prog,TN=['foto','leer','karte','feld'];
   function auf(){
     function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o}
     prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);gl.useProgram(prog);
@@ -64,7 +65,7 @@ window.Guss=function(box,opt){
   function mass(){var w=box.offsetWidth,h=box.offsetHeight,d=Math.min(devicePixelRatio||1,2);if(!w||!h)return;
     var T=opt.tasse,ob=Math.max(0,Math.ceil(T.offsetTop-T.offsetHeight/2+box.offsetTop));cv.style.top=-ob+'px';cv.style.height=h+ob+'px';oben=ob/h+.03;
     cv.width=Math.round(w*d);cv.height=Math.round((h+ob)*d);gl.viewport(0,0,cv.width,cv.height);schnitt=[1,(h+ob)/h,0,-ob/h];weiter()}
-  function leeren(){sanft=1;zaeh=nach=stoss=0;ziel=false;lauf=dreh=dv=0;neig=.05;dick=1;tropf=0;R.fill(0);S.fill(0);g=0;fertig=false;giesst=false;selbst=false;kopfY=fussY=0;noch.classList.remove('da')}
+  function leeren(){sanft=1;zaeh=nach=stoss=0;ziel=false;lauf=dreh=dv=0;neig=.05;dick=1;tropf=0;R.fill(0);S.fill(0);DX.fill(0);DY.fill(0);strich=[];wo=null;schmier=false;g=0;fertig=false;giesst=false;selbst=false;kopfY=fussY=0;noch.classList.remove('da')}
   function zu(ev){var r=box.getBoundingClientRect();return[(ev.clientX-r.left)/r.width,(ev.clientY-r.top)/r.height]}
   function pfad(t){var p=m.p,n=p.length/2-1,u=Math.max(0,Math.min(1,t))*n,i=Math.min(n-1,u|0),k=u-i,j=i*2;return[(p[j]+(p[j+2]-p[j])*k)/1000,(p[j+1]+(p[j+3]-p[j+1])*k)/1000]}
   function klemm(x,y,r){var e=m.e,a=(x-e[0])/e[2],b=(y-e[1])/e[3],l=Math.hypot(a,b);return l>r?[e[0]+a/l*r*e[2],e[1]+b/l*r*e[3]]:[x,y]}
@@ -95,20 +96,29 @@ window.Guss=function(box,opt){
       S[i]*=aus;if(da&&q<.03)S[i]=Math.min(1,S[i]+dt*(eng<.001?17:9)*Math.exp(-q/eng));
     }
     for(i=NX+1;i<N-NX-1;i++)S2[i]=S[i]*.6+(S[i-1]+S[i+1]+S[i-NX]+S[i+NX])*.1;var h=S;S=S2;S2=h;
-    for(i=0;i<N;i++){var j=i*4;bytes[j]=R[i]*255+.5|0;bytes[j+1]=S[i]*255|0;bytes[j+3]=255}
+    if(schmier)ziehe(dt);
+    for(i=0;i<N;i++){var j=i*4;bytes[j]=R[i]*255+.5|0;bytes[j+1]=S[i]*255|0;bytes[j+2]=128.5+DX[i]*2116|0;bytes[j+3]=128.5+DY[i]*2116|0}
   }
+  /* fertiges Bild: der Finger verwischt die Milch ein wenig, danach laeuft sie weich in ihre Form zurueck */
+  function ziehe(dt){ruhe+=dt;var k=Math.exp(-dt*(.35+2.1*Math.min(1,ruhe/.9))),mx=0,i=0,x,y,s,n,a,b,f,l;
+    for(y=0;y<NY;y++)for(x=0;x<NX;x++,i++){a=DX[i];b=DY[i];
+      for(n=0;n<strich.length;n++){s=strich[n];f=(x+.5)/NX-s[0];l=((y+.5)/NY-s[1])*1.28;f=f*f+l*l;if(f<.022){f=Math.exp(-f/.0042)*.8;a-=s[2]*f;b-=s[3]*f}}
+      a*=k;b*=k;l=Math.hypot(a,b);if(l>.055){a*=.055/l;b*=.055/l;l=.055}DX[i]=a;DY[i]=b;if(l>mx)mx=l}
+    strich=[];if(mx<.0005&&ruhe>.3){DX.fill(0);DY.fill(0);schmier=false}}
+  function wisch(p){if(!fertig||!bereit||kopfY!==0||tropf===1||R[0]<1)return;var t=performance.now();if(wo&&t-wo[2]<160){var a=p[0]-wo[0],b=p[1]-wo[1],n=Math.min(6,Math.ceil(Math.hypot(a,b)/.03));
+      for(var i=1;i<=n;i++)strich.push([wo[0]+a*i/n,wo[1]+b*i/n,a/n,b/n]);if(n){ruhe=0;schmier=true;weiter()}}wo=[p[0],p[1],t]}
   function male(){
     gl.activeTexture(gl.TEXTURE3);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,NX,NY,0,gl.RGBA,gl.UNSIGNED_BYTE,bytes);
     gl.uniform4fv(U.schnitt,schnitt);gl.uniform4fv(U.ell,m.e);gl.uniform3fv(U.milch,m.milch);gl.uniform2f(U.zeiger,px,py);gl.uniform4f(U.strahl,fussY>0?weg(fussY):-9,weg(kopfY),kopfY>0?1:0,dick);gl.uniform1f(U.lauf,lauf);gl.uniform1f(U.dreh,dreh);gl.uniform1f(U.zeit,uhr%200);gl.uniform1f(U.wellen,welle);gl.uniform1f(U.neige,neig);
     gl.drawArrays(gl.TRIANGLES,0,3);
   }
-  function ruht(){return !giesst&&!nach&&!stoss&&kopfY===0&&welle<.01&&Math.abs(dreh)<.0006&&Math.abs(dv)<.004&&(!fertig||R[0]>=1&&tropf!==1)}
+  function ruht(){return !giesst&&!nach&&!stoss&&!schmier&&kopfY===0&&welle<.01&&Math.abs(dreh)<.0006&&Math.abs(dv)<.004&&(!fertig||R[0]>=1&&tropf!==1)}
   function start(auto){if(!bereit||fertig)return;clearTimeout(warte);if(giesst&&selbst!==!!auto)sanft=0;selbst=!!auto;if(!giesst){if(kopfY>0||welle>.1)nach=1;else beginn()}weiter()}
   function beginn(){nach=0;giesst=true;kopfY=fussY=0;if(g>0){sanft=0;dick=.5}if(selbst){var p=pfad(g);zx=p[0];zy=p[1]}px=zx;py=zy}
   function stop(){if(!giesst&&!nach)return;nach=0;giesst=false;clearTimeout(warte);if(!fertig)warte=setTimeout(function(){if(sicht)start(true)},1200);weiter()}
   function bildlauf(t){anim=0;if(!bereit||!sicht)return;var dt=Math.min(.04,(t-letzt)/1000||.016);letzt=t;uhr+=dt;schritt(dt);
     if(fertig){var min=1;for(var i=0;i<N;i+=37)if(R[i]<min)min=R[i];if(min>.97)noch.classList.add('da')}
-    var ende=ruht();if(ende&&fertig){for(i=0;i<N;i++){bytes[i*4]=255;bytes[i*4+1]=0}welle=dreh=dv=0}
+    var ende=ruht();if(ende&&fertig){for(i=0;i<N;i++){bytes[i*4]=255;bytes[i*4+1]=0;bytes[i*4+2]=bytes[i*4+3]=128}welle=dreh=dv=0}
     male();if(!ende)anim=requestAnimationFrame(bildlauf)}
   function weiter(){if(!anim&&bereit&&sicht){letzt=performance.now();anim=requestAnimationFrame(bildlauf)}}
   var D3=['-leer.webp','.webp','-karte.png'];
@@ -125,12 +135,12 @@ window.Guss=function(box,opt){
   box.addEventListener('pointermove',function(e){var p=zu(e),d=drin(p);
     if(e.pointerType==='mouse'){box.style.cursor=d?fertig?'pointer':'crosshair':'';if(!d){if(maus){maus=false;stop()}return}
       var k=klemm(p[0],p[1],.8);zx=k[0];zy=k[1];
-      if(fertig){if(bereit&&kopfY===0&&tropf!==1){ziel=true;welle=Math.min(.55,welle+.05);weiter()}return}
+      if(fertig){if(bereit&&kopfY===0&&tropf!==1){ziel=true;welle=Math.min(.55,welle+.05);weiter();wisch(p)}return}
       if(!giesst||selbst)start(false);maus=true}
     else if(finger===e.pointerId){var ex=Math.abs(e.clientX-von.x),ey=Math.abs(e.clientY-von.y);if(!von.quer&&ex+ey>8){if(ey>=ex)return ab(e);von.quer=true}
-      var f=klemm(p[0],p[1],.8);zx=f[0];zy=f[1];if(fertig)wellen(.05)}});
+      var f=klemm(p[0],p[1],.8);zx=f[0];zy=f[1];if(fertig){wellen(.03);wisch(p)}}});
   box.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'&&maus){maus=false;stop()}});
-  box.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'||!bereit)return;var p=zu(e);if(!drin(p))return;clearTimeout(hoch);finger=e.pointerId;von={x:e.clientX,y:e.clientY,t:performance.now(),lief:giesst||nach,quer:false};var f=klemm(p[0],p[1],.8);zx=f[0];zy=f[1];if(fertig)wellen(.5);else start(false)});
+  box.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'||!bereit)return;var p=zu(e);if(!drin(p))return;clearTimeout(hoch);finger=e.pointerId;von={x:e.clientX,y:e.clientY,t:performance.now(),lief:giesst||nach,quer:false};var f=klemm(p[0],p[1],.8);zx=f[0];zy=f[1];if(fertig){wo=[p[0],p[1],performance.now()];wellen(.3)}else start(false)});
   /* volle Tasse: die Oberfläche antwortet auf den Finger wie auf die Maus */
   function wellen(k){if(!bereit||kopfY!==0||tropf===1)return;ziel=true;welle=Math.min(.55,welle+k);if(k>.1)stoss=.14;weiter()}
   /* Wischen: die Milch giesst ruhig weiter, als wäre nichts gewesen */
