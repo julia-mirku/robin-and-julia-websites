@@ -613,4 +613,73 @@ footer{padding-top:8px;padding-bottom:8px}
 @media(max-width:620px){.zeile,footer .von{white-space:normal!important}}
 @media(min-width:701px){.mn{left:auto;width:400px;padding:88px 36px 30px;overflow-y:auto}.mn .kn{width:max-content;padding:0 26px}.mn::backdrop{background:#0d101299;-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style>
+<script id="jr-tippen">/* tippen_21 (Grundlage tippen_v2): Berührung wirkt wie die Maus, Karten, Fotos und Knöpfe werden kurz grösser. Wischen löst nichts aus. */
+(function(){
+  if(!(navigator.maxTouchPoints>0||'ontouchstart' in window))return;
+  var EIN=window.JR_TIPP||{},K='jr-beruehrt',MIN=450,WEG=8,css='',basis=[],alt=null,roll=null,zeit=0,x0=0,y0=0,ab=null,ding=null,HAND=matchMedia('(hover:none)').matches||/Android|iPhone|iPad/.test(navigator.userAgent);
+  function regeln(liste){
+    for(var i=0;i<liste.length;i++){var r=liste[i],v;
+      if(r.selectorText){
+        if(r.selectorText.indexOf(':hover')<0||!r.style||!r.style.cssText)continue;
+        var s=r.selectorText.split(/,(?![^(]*\))/).filter(function(t){return t.indexOf(':hover')>=0});
+        s.forEach(function(t){t=t.slice(0,t.indexOf(':hover')).trim();if(t&&!/[>+~]$/.test(t)&&t.indexOf('::')<0&&t.split('(').length===t.split(')').length)basis.push(t)});
+        css+=s.map(function(t){return t.replace(/:hover/g,'.'+K)}).join(',')+'{'+r.style.cssText+'}\n';
+        if(HAND)try{r.selectorText=r.selectorText.replace(/:hover/g,'.'+K)}catch(e){} /* sonst bleibt der Knopf nach dem Tippen hängen */
+      }else if(r.cssRules){
+        var m=r.media&&r.media.mediaText;
+        if(m&&/hover:\s*none|pointer:\s*coarse|reduced-motion:\s*reduce|print/.test(m))continue;
+        if(m&&/hover|pointer/.test(m))m=(m.match(/\((?:min|max)-(?:width|height)[^)]*\)|\((?:width|height)\s*[<>][^)]*\)/g)||[]).join(' and ');
+        v=css;css='';regeln(r.cssRules);css=v+(css&&m?'@media '+m+'{'+css+'}\n':css);
+      }
+    }
+  }
+  function bauen(){[].forEach.call(document.styleSheets,function(s){try{regeln(s.cssRules)}catch(e){}});
+    var t=document.createElement('style');t.textContent=css+(EIN.css||'');document.head.appendChild(t);
+    basis=basis.filter(function(q){try{document.querySelector(q);return 1}catch(e){return 0}})}
+  /* so viel Platz ist wirklich da: nichts abschneiden, nichts überdecken */
+  function faktor(e,f){
+    var r=e.getBoundingClientRect(),g={l:2,t:-1e6,r:innerWidth-2,b:1e6},nb=[],n=e,i=0;
+    for(;n&&n!==document.body;n=n.parentElement,i++){
+      if(n!==e){var c=getComputedStyle(n);if((c.overflowX+c.overflowY).replace(/visible/g,'')){var q=n.getBoundingClientRect();g.l=Math.max(g.l,q.left);g.r=Math.min(g.r,q.right);g.t=Math.max(g.t,q.top);g.b=Math.min(g.b,q.bottom)}}
+      if(i<3&&n.parentElement)[].forEach.call(n.parentElement.children,function(k){if(k===n)return;var q=k.getBoundingClientRect();
+        if(q.width>3&&q.height>3&&(q.right<=r.left+1||q.left>=r.right-1||q.bottom<=r.top+1||q.top>=r.bottom-1))nb.push(q)})}
+    for(;f>=1.02;f-=.005){var x=r.width*(f-1)/2,y=r.height*(f-1)/2,a={l:r.left-x,r:r.right+x,t:r.top-y,b:r.bottom+y};
+      if(a.l>=g.l-1&&a.r<=g.r+1&&a.t>=g.t-1&&a.b<=g.b+1&&!nb.some(function(q){return Math.min(a.r,q.right)-Math.max(a.l,q.left)>2&&Math.min(a.b,q.bottom)-Math.max(a.t,q.top)>2}))return f}
+    return .96}
+  function waehle(t){
+    if(EIN.nicht&&t.closest(EIN.nicht))return null;
+    var q=['button','a[href]','[role=button]','summary'].concat(basis,EIN.mehr||[]).join(','),e=t.closest(q),bild=0;
+    if(!e){if(t.closest('dialog,[role=dialog],.lb'))return null;e=t.closest('figure,img,picture');bild=1}
+    if(!e||e===document.body||getComputedStyle(e).display==='inline')return null;
+    var r=e.getBoundingClientRect();if(r.width>=innerWidth-6||r.height>innerHeight*.9)return null;
+    var knopf=!bild&&r.width*r.height<16000&&!e.querySelector('img');
+    return {e:e,f:EIN.dinge&&e.matches(EIN.dinge)?1.08:knopf?1.05:1.04}}
+  /* seitlich rollender Streifen: darf durch das Vergrössern nicht hochkant rollbar werden, sonst hält er die Seite fest */
+  function streifen(t){for(var n=t;n&&n!==document.body;n=n.parentElement){var c=getComputedStyle(n);
+    if(/auto|scroll/.test(c.overflowX)&&n.scrollWidth>n.clientWidth+2){var h=n.scrollHeight-n.clientHeight;
+      if(c.overflowY==='auto'&&h<=6){n.style.overflowY='hidden';n.jrS=1}else if(n.jrS&&h>6){n.style.overflowY='';n.jrS=0}return n}}return null}
+  function gross(t){var w=waehle(t);if(!w||!w.e.animate)return;
+    var bi=w.e.matches('img')?w.e:w.e.querySelector('img'),f=faktor(w.e,w.f);
+    if(f<1&&bi){ /* kein Platz: Foto im eigenen Rahmen heranholen, sonst sanft drücken */
+      for(var n=bi.parentElement,br=bi.getBoundingClientRect();n&&n!==document.body&&(n===w.e||w.e.contains(n)||n.contains(w.e));n=n.parentElement){
+        var q=n.getBoundingClientRect();if(getComputedStyle(n).overflowX!=='visible'&&Math.abs(q.width-br.width)<br.width*.12&&q.height<=br.height*1.12&&br.width*br.height>9000){w={e:bi,f:w.f};f=1.06;break}
+        if(n===w.e.parentElement)break}}
+    var b=getComputedStyle(w.e).scale,z=b&&b!=='none'?parseFloat(b)||1:1;if(ding&&ding.e===w.e){ding.a.cancel()}
+    ding={e:w.e,z:z,f:f,a:w.e.animate({scale:[String(z),String(z*f)]},{duration:180,easing:'ease-out',fill:'forwards'})}}
+  function klein(d){if(!ding)return;var k=ding;ding=null;var j=getComputedStyle(k.e).scale;k.a.cancel();k.e.animate({scale:[j==='none'?'1':j,String(k.z)]},{duration:d,easing:'ease-out'})}
+  function weg(d){clearTimeout(ab);klein(d>0?d:400);if(alt){alt.forEach(function(e){e.classList.remove(K)});alt=null}}
+  function jetzt(){var a=alt,k=ding;clearTimeout(ab);ding=null;if(k)k.a.cancel();alt=null;if(!a)return;
+    a.forEach(function(e){e.jrT=[e.style.getPropertyValue('transition'),e.style.getPropertyPriority('transition')];e.style.setProperty('transition','none','important');e.classList.remove(K)});a[0]&&a[0].offsetWidth;
+    requestAnimationFrame(function(){a.forEach(function(e){e.jrT[0]?e.style.setProperty('transition',e.jrT[0],e.jrT[1]):e.style.removeProperty('transition')})})}
+  function an(e){weg();if(e.touches.length>1)return;
+    var p=e.touches[0],t=e.target;if(!t||t.nodeType!==1)return;x0=p.clientX;y0=p.clientY;zeit=Date.now();alt=[];roll=streifen(t);
+    for(var n=t;n&&n.nodeType===1&&n!==document.body;n=n.parentElement){n.classList.add(K);alt.push(n)}
+    gross(t);if(EIN.an)try{EIN.an(t,p)}catch(f){}}
+  function los(){if(!alt)return;clearTimeout(ab);ab=setTimeout(weg,Math.max(120,MIN-(Date.now()-zeit)))}
+  function start(){bauen();var o={passive:true,capture:true};
+    addEventListener('touchstart',an,o);
+    addEventListener('touchmove',function(e){var p=e.touches[0];if(alt&&Math.abs(p.clientX-x0)+Math.abs(p.clientY-y0)>WEG)roll?jetzt():weg(150)},o);
+    addEventListener('touchend',los,o);addEventListener('touchcancel',function(){weg(150)},o)}
+  if(document.readyState==='complete')start();else addEventListener('load',start);
+})();</script>
 </body></html>
