@@ -95,8 +95,7 @@ h1{font-size:clamp(40px,min(5.1vw,12svh),92px);line-height:.99;margin-bottom:22p
 .wurf{position:absolute;left:calc(var(--R)*-1.5);bottom:calc(var(--R)*-.22);width:calc(var(--R)*3);height:calc(var(--R)*.42);background:radial-gradient(50% 50% at 50% 50%,#1b2321 0,#1b2321b8 22%,#1b23213d 52%,#1b232100 74%);opacity:.62;transform:translate(3%,0) scale(.62,.36)}
 .wurf.weit{opacity:.34;transform:translate(8%,-2%) scale(1,.8)}
 #fall{position:absolute;left:calc(var(--F)*-.5);bottom:calc(var(--R)*-.215);width:var(--F);height:var(--F);pointer-events:none}
-#griff{position:absolute;left:calc(var(--R)*-1.18);bottom:calc(var(--R)*-.12);width:calc(var(--R)*2.36);height:calc(var(--R)*2.42);border-radius:50% 50% 46% 46%;touch-action:pan-y;cursor:pointer}
-#griff.schert{cursor:none}
+#griff{position:absolute;left:calc(var(--R)*-1.18);bottom:calc(var(--R)*-.12);width:calc(var(--R)*2.36);height:calc(var(--R)*2.42);border-radius:50% 50% 46% 46%;touch-action:pan-y;-webkit-user-select:none;user-select:none}
 .maschine{position:absolute;left:0;top:0;width:calc(var(--R)*1.5);aspect-ratio:620/225;pointer-events:none;will-change:transform;transform-origin:5% 50%}
 .maschine img{position:absolute;inset:0;width:100%;height:100%}
 .maschine i{position:absolute;left:16%;right:-1%;bottom:4%;height:30%;background:radial-gradient(50% 50% at 50% 50%,#1b2321e6,#1b23217a 48%,#1b232100 74%);transition:opacity .25s}
@@ -462,16 +461,22 @@ var KOPF="#version 300 es\nprecision highp float;in vec2 q;out vec4 aus;\n"+
 var VS="#version 300 es\nin vec2 a;out vec2 q;void main(){q=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0,1);}";
 var FS={
 kugel:"uniform float phi,g,kahl,o,px,dreh,wo_;uniform sampler2D tA,tB,tM,sA,sB,tK,tZ;\n"+
+"#if FALL==3\nuniform float nr,wm;uniform sampler2D tS,tD;const vec3 U=vec3(0.,.98723,.15932);vec3 um(vec3 P,float b){float c=cos(b);return P*c+cross(U,P)*sin(b)+U*dot(U,P)*(1.-c);}vec2 ort(vec2 r){return vec2(r.x/2.7+.5,.55-r.y/2.7);}vec2 zelle(vec2 u,float i){return(clamp(u,.004,.996)+vec2(mod(i,4.),floor(i/4.)))/vec2(4.,2.);}\n"+
+/* Haare einer Ansicht: der Punkt wird mit seinem wirklichen Abstand von der Kugelmitte gesucht, damit Straehnen beim Drehen nicht rutschen */
+"vec4 haar(sampler2D t,float i,vec2 p){float b=(i-1.)*.2-dreh,q=1.08,e=dot(p,p);vec2 a=um(vec3(p,0.),b).xy,v=um(vec3(0.,0.,1.),b).xy;for(int n=0;n<4;n++){q=1.+.3*textureLod(tD,zelle(ort(a+v*sqrt(max(q*q-e,0.))),i),0.).r;}vec4 h=textureLod(t,ort(a+v*sqrt(max(q*q-e,0.))),max(0.,log2(float(textureSize(t,0).x)/px)));return vec4(lin(h.rgb),1.)*h.a;}\n"+
+/* Anteil der zweiten Ansicht: innen weich ueber die Mitte, am Rand frueh zu der Ansicht, die diese Stelle noch sieht. So gibt es keinen durchscheinenden Saum und keinen Sprung */
+"float anteil(vec3 P){float b=(nr-1.)*.2-dreh,z=min(um(P,b).z,um(P,b+.2).z);return mix(mix(ss(.02,.14,wm),ss(.86,.98,wm),ss(-.25,.25,P.x)),ss(.2,.8,wm),ss(0.,.10,z));}\n"+
+"vec3 grund(float i,vec3 P){vec3 r=um(P,(i-1.)*.2-dreh);return textureLod(tS,zelle(ort(r.xy*min(1.,.99/max(length(r.xy),.01))),i),0.).rgb;}\n#endif\n"+
 "#if FALL==0\nfloat weg(vec2 u,vec2 v,vec2 p,float r,float bart,float l){if(wo_!=1.)return wo_*.5;float m=0.;for(int i=0;i<9;i++)m=max(m,textureLod(tK,mix(u,v,float(i)/8.),l).r);if(bart<.5)for(int i=1;i<5;i++)m=max(m,textureLod(tK,v-vec2(0.,float(i)*.042),l).r);if(r>.93)for(int i=0;i<3;i++){vec2 e=p*(.93-float(i)*.05)/r;m=max(m,textureLod(tK,vec2(e.x/2.7+.5,.55-e.y/2.7),l).r);}return m;}\n"+
 "float wegs(vec2 u,vec2 v,float bart){if(wo_!=1.)return wo_*.5;float m=0.;for(int i=0;i<5;i++)m=max(m,textureLod(tK,mix(u,v,float(i)/4.),3.2).r);if(bart<.5)for(int i=1;i<3;i++)m=max(m,textureLod(tK,v-vec2(0.,float(i)*.084),3.2).r);return m;}\n#endif\n"+
 "void main(){vec2 p=vec2(q.x-.5,.55-q.y)*2.7;float r=length(p);if(r>1.24){aus=vec4(0);return;}float e1=2.7/px,a=clamp((1.-r)/e1+.5,0.,1.);float Z=sqrt(max(1.-r*r,1e-5));vec3 col=vec3(0);float A=a;vec2 k0=q;if(dreh!=0.){const vec3 U=vec3(0.,.98723,.15932);vec3 P=vec3(p,sqrt(max(1.17-r*r,0.)));float cd=cos(dreh),sd=-sin(dreh);vec3 v=P*cd+cross(U,P)*sd+U*dot(U,P)*(1.-cd);k0=vec2(v.x/2.7+.5,.55-v.y/2.7);}\n#if FALL==0\nfloat Ks=wo_!=1.?wo_*.5:textureLod(tK,k0,4.).r;vec4 hb=texture(tB,k0);const vec3 Y=vec3(.3,.6,.1);float l0=dot(textureLod(tB,k0,4.).rgb,Y),st=clamp((dot(hb.rgb,Y)-l0)/(l0*.55+.02),-1.,1.);vec2 z=vec2(texture(tM,vec2(k0.x,k0.y/3.)).r,texture(tM,vec2(k0.x,k0.y/3.+1./3.)).r);float t=texture(tM,vec2(k0.x,k0.y/3.+2./3.)).r;"+
 "float bart=ss(-.10,-.24,1.35-z.y*2.7),wo=mix(.70*length((p-vec2(-.06,1.12))*vec2(.80,1.))/1.75+.26*t,.24+.60*(-.42-p.y+.42*abs(p.x+.1))/.9+.05*t,bart),vorn=g*1.16-.05,rev=g>=1.?1.:ss(.035,-.035,wo+st*mix(.05,.022,bart)-vorn),revw=g>=1.?1.:ss(.12,-.10,wo-vorn);"+
-"vec3 s=mix(mix(texture(sA,k0).rgb,vec3(1,1,0),kahl),texture(sB,k0).rgb,revw*step(.001,g));if(a>0.&&wo_==1.&&g>0.&&kahl<1.)Ks=max(Ks,wegs(vec2(z.x,.05+z.y),k0,bart));s=mix(s,texture(sA,k0).rgb,ss(.18,.62,Ks)*(1.-kahl));\n#elif FALL==1\nvec3 s=vec3(1.,1.,0.);\n#else\nvec3 s=texture(sA,k0).rgb;\n#endif\n"+
+"vec3 s=mix(mix(texture(sA,k0).rgb,vec3(1,1,0),kahl),texture(sB,k0).rgb,revw*step(.001,g));if(a>0.&&wo_==1.&&g>0.&&kahl<1.)Ks=max(Ks,wegs(vec2(z.x,.05+z.y),k0,bart));s=mix(s,texture(sA,k0).rgb,ss(.18,.62,Ks)*(1.-kahl));\n#elif FALL==1\nvec3 s=vec3(1.,1.,0.);\n#elif FALL==3\nvec3 K=vec3(p/max(r,1.),r<1.?Z:0.);float w2=anteil(vec3(p,K.z));vec3 s=mix(grund(nr,K),grund(nr+1.,K),w2);\n#else\nvec3 s=texture(sA,k0).rgb;\n#endif\n"+
 "if(a>0.){float c=cos(phi),n=sin(phi);vec2 w=vec2(p.x*c+p.y*n,-p.x*n+p.y*c);c=cos(.16);n=sin(.16);float y2=w.y*c+Z*n,zz=-w.y*n+Z*c;c=cos(-.50+dreh);n=sin(-.50+dreh);float x2=w.x*c-zz*n,z2=w.x*n+zz*c;"+
 "col=mix(lin(vec3(.937,.902,.831)),lin(vec3(.490,.102,.176)),ss(.36+e1,.36-e1,abs(y2)));float rr=length(vec2(x2,y2)),d=ss(.335+e1,.335-e1,rr)*step(0.,z2);col=mix(col,lin(vec3(.965,.933,.878)),d);"+
 "float k=texture(tZ,vec2(x2,-y2)/.67+.5).r*d;col=mix(col,vec3(.0052,.0036,.0024),k);col=mix(col,lin(vec3(.11,.09,.078)),min(s.b*.8,.8));"+
 "vec3 N=vec3(p,Z);float nl=clamp(dot(N,L)*.82+.18,0.,1.),amb=.36+.20*p.y;col*=nl*s.r+amb*s.g;col+=studio(N,o)*fresnel(Z)*(1.-.75*clamp(s.b*1.4,0.,1.))*(.20+.80*s.g);col*=a;}"+
-"\n#if FALL!=1\nvec4 ha=texture(tA,k0);ha.a*=(1.-kahl)*step(r,1.22);col=mix(col,lin(ha.rgb),ha.a);A=A*(1.-ha.a)+ha.a;\n#endif\n#if FALL==0\n"+
+"\n#if FALL==3\nvec4 h=mix(haar(tA,nr,p),haar(tB,nr+1.,p),w2)*step(r,1.22);col=col*(1.-h.a)+h.rgb;A=A*(1.-h.a)+h.a;\n#elif FALL!=1\nvec4 ha=texture(tA,k0);ha.a*=(1.-kahl)*step(r,1.22);col=mix(col,lin(ha.rgb),ha.a);A=A*(1.-ha.a)+ha.a;\n#endif\n#if FALL==0\n"+
 "if(g>0.&&hb.a>.004){vec2 u=vec2(z.x+st*.012,.05+z.y);float m=weg(u,k0+vec2(st*.010,st*.004),p,r,bart,1.6);hb.a*=1.-ss(.46,.54,m+st*.26*ss(.02,.3,m)*ss(.98,.7,m));hb.a*=rev*step(r,1.22);}else hb.a=0.;col=mix(col,lin(hb.rgb),hb.a);A=A*(1.-hb.a)+hb.a;\n#endif\n"+
 "if(A<.003){aus=vec4(0);return;}aus=vec4(enc(col/A)*A,A);}",
 preis:KOPF+"uniform float dreh,o;uniform sampler2D tP;const vec3 U=vec3(0.,.990216,.139543);\n"+
@@ -495,7 +500,7 @@ bande:KOPF+"uniform vec2 S;uniform float R,C,x0,dx,nr,von,bis,K,d;\n"+
 "else{float sh=ss(-b-R*.42,-b+R*.12,inn(p-vec2(.38,.72)*R*.55));vec2 v=(q-vec2(.34,.45))*vec2(1.25,.7);float vl=.5+.5*sin((p.x+p.y*.6)*.021+1.7*sin(p.x*.0061));c=tu*fa*(1.22-.62*dot(v,v)+.035*vl)*(1.-.55*sh);}}"+
 "vec2 pc=vec2(S.x-R-K*.78,S.y*.5);float ds=length(p-pc);float rand=ss(K+4.4,K+3.4,ds);if(rand>0.){vec2 n=(p-pc)/max(ds,.001);float ring=ss(K-.8,K+.4,ds);vec3 me=mix(vec3(.030,.028,.028),vec3(.62,.63,.62),pow(max(dot(n,normalize(vec2(-.5,-.85))),0.),3.)*.8+.10*max(dot(n,normalize(vec2(.5,.85))),0.));float tief=ss(K,0.,ds);vec3 loch=mix(vec3(.030,.010,.013),vec3(.002),ss(-.35,.55,tief+dot(n,vec2(-.4,-.8))*.35*(ds/K)));c=mix(c,mix(loch,me,ring),rand);}"+
 "aus=vec4(enc(c)*al,al);}"};
-FS.kugelG=KOPF+"#define FALL 1\n"+FS.kugel;FS.kugelF=KOPF+"#define FALL 2\n"+FS.kugel;FS.kugel=KOPF+"#define FALL 0\n"+FS.kugel;
+FS.kugelG=KOPF+"#define FALL 1\n"+FS.kugel;FS.kugelF=KOPF+"#define FALL 2\n"+FS.kugel;FS.kugelD=KOPF+"#define FALL 3\n"+FS.kugel;FS.kugel=KOPF+"#define FALL 0\n"+FS.kugel;
 function werk(c){var gl=null,prog={},V;try{gl=c.getContext("webgl2",{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,stencil:false,preserveDrawingBuffer:false})}catch(e){}if(!gl)return null;
  V=gl.createShader(gl.VERTEX_SHADER);gl.shaderSource(V,VS);gl.compileShader(V);var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);gl.disable(gl.BLEND);gl.disable(gl.DEPTH_TEST);
  function hol(n){if(n in prog)return prog[n];var F=gl.createShader(gl.FRAGMENT_SHADER);gl.shaderSource(F,FS[n]);gl.compileShader(F);var p=gl.createProgram();gl.attachShader(p,V);gl.attachShader(p,F);gl.bindAttribLocation(p,0,"a");gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS)){if(W.console)console.warn(n,gl.getShaderInfoLog(F));return prog[n]=null}
@@ -553,7 +558,7 @@ nav.querySelectorAll("a").forEach(function(a){a.addEventListener("pointerenter",
 /* ---------- Erster Bildschirm: die Kugel ---------- */
 var held=(function(){
  var B=$("buehne"),wagen=$("wagen"),cv=$("kugel"),fall=$("fall"),griff=$("griff"),ma=$("maschine"),mi=ma.querySelector("img"),ms=ma.querySelector("i"),kn=$("fertig"),leg=D.querySelector(".legende");
- var R=190,F=513,Q=innerWidth,phi=0,g=0,kahl=1,o=0,oz=0,dr=0,drz=0,T=null,zust="warten",da=true,schmutz=true;
+ var R=190,F=513,Q=innerWidth,phi=0,g=0,kahl=1,o=0,dr=0,drz=0,dz=0,dv=0,T=null,zust="warten",da=true,schmutz=true;
  /* Schnittmaske: 256 x 256 im Bild der Kugel */
  var mk=D.createElement("canvas");mk.width=mk.height=256;var mc=mk.getContext("2d",{willReadFrequently:true}),tK=null,G=40,gitter=null,frei=null,summe=0,weg=0;
  var mst=0;/* Maske: 0 leer, 1 angeschnitten, 2 voll */
@@ -561,10 +566,12 @@ var held=(function(){
  function maskeHoch(){if(!GL||!tK)return;var gl=gross.gl;gl.activeTexture(gl.TEXTURE15);gl.bindTexture(gl.TEXTURE_2D,tK);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,mk);gl.generateMipmap(gl.TEXTURE_2D)}
  function uv(x,y){return[x/2.7+.5,.55-y/2.7]}/* Kugelmass (Radius 1, y hoch) -> Bild */
  function masse(){var a=griff.getBoundingClientRect();R=a.width/2.36;F=2.7*R;var p=Math.min(1250,Math.round(F*dpr));if(P!==p){P=p;cv.width=cv.height=p;fall.width=fall.height=Math.round(F*Math.min(dpr,2))}schmutz=true}
- var P=0,BEW=["maschine","roll","wuchs","hand","rest"];function bewegt(){return BEW.some(function(k){return laeuft.has(k)})||laeuft.has("licht")}
- function bild(){if(!GL||!T)return;var b=bewegt();if(b&&stufe>1&&mittel>30&&(halb^=1))return;var gr=b?Math.min(P,Math.round(F*STUFEN[stufe])):P;if(cv.width!==gr)cv.width=cv.height=gr;gross.male(kahl===1&&g===0?"kugelG":mst===2&&kahl===0?"kugelF":"kugel",gr,gr,{phi:phi,g:g,kahl:kahl,o:o,px:cv.width,dreh:dr,wo_:mst},{tA:T.A,tB:T.B,tM:T.M,sA:T.sA,sB:T.sB,tK:tK,tZ:T.Z});schmutz=false}
+ var P=0,BEW=["maschine","roll","wuchs","rest"];function bewegt(){return BEW.some(function(k){return laeuft.has(k)})||laeuft.has("dreh")}
+ function bild(){if(!GL||!T)return;var b=bewegt();if(b&&stufe>1&&mittel>30&&(halb^=1))return;var gr=b&&(stufe>1||BEW.some(function(k){return laeuft.has(k)}))?Math.min(P,Math.round(F*STUFEN[stufe])):P;if(cv.width!==gr)cv.width=cv.height=gr;if(mst===2&&kahl===0&&T.V&&(dr||!T.warm))kopfD(gr);if(!dr||!T.V)gross.male(kahl===1&&g===0?"kugelG":mst===2&&kahl===0?"kugelF":"kugel",gr,gr,{phi:phi,g:g,kahl:kahl,o:o,px:cv.width,wo_:mst},{tA:T.A,tB:T.B,tM:T.M,sA:T.sA,sB:T.sB,tK:tK,tZ:T.Z});schmutz=false}
+ /* gedreht: Haare aus den zwei naechsten Ansichten, Kugel, Ziffer und Licht genau gerechnet. Beim ersten Mal alle Ansichten einmal klein anfassen, damit spaeter nichts stockt */
+ function kopfD(n){function m(a,k){var f=klemm(a/.2+1,0,5.999),i=f|0;gross.male("kugelD",k,k,{phi:0,o:o,px:k,dreh:a,nr:i,wm:f-i},{tA:T.V[i],tB:T.V[i+1],tS:T.S,tD:T.D,tZ:T.Z})}if(!T.warm){T.warm=1;for(var i=0;i<6;i++)m((i-.5)*.2,8)}if(dr)m(dr,n)}
  /* Maschine: Spitze bei (x,y) im Kugelmass, w Grad */
- var klein=function(){return innerWidth<981},m={x:0,y:0,w:0},mz={x:0,y:0,w:0};
+ var klein=function(){return innerWidth<981},m={x:0,y:0,w:0};
  function ruheplatz(){return klein()?{x:.16,y:-1.19,w:-3}:{x:Math.min(1.25,(innerWidth-14-$("buehne").getBoundingClientRect().left)/(ma.offsetWidth/1.5)-1.38),y:-.64,w:3}}
  function setzM(){var h=ma.offsetHeight,wB=ma.offsetWidth;ma.style.transform="translate("+(m.x*R-wB*.05).toFixed(2)+"px,"+(-(m.y+1)*R-h*.5).toFixed(2)+"px) rotate("+m.w.toFixed(2)+"deg)"}
  function schatten(an){ms.style.opacity=an?1:0}
@@ -579,7 +586,6 @@ var held=(function(){
  function schneide(L,breit){mst=1;var r=breit||BR,p=uv(L[0].x,L[0].y),n=0,i,j,s;mc.strokeStyle="#fff";mc.lineCap=mc.lineJoin="round";mc.lineWidth=r*2/2.7*256;mc.beginPath();mc.moveTo(p[0]*256,p[1]*256);for(i=0;i<L.length;i++){p=uv(L[i].x,L[i].y);mc.lineTo(p[0]*256+.01,p[1]*256)}mc.stroke();maskeHoch();schmutz=true;
   if(!gitter)return;for(j=0;j<G;j++)for(i=0;i<G;i++){var k=j*G+i;if(!gitter[k]||frei[k])continue;var x=((i+.5)/G-.5)*2.7,y=(.55-(j+.5)/G)*2.7;for(s=0;s<Math.max(1,L.length-1);s++){var a=L[s],b=L[s+1]||a,X=b.x-a.x,Y=b.y-a.y,q=X*X+Y*Y,t=q?klemm(((x-a.x)*X+(y-a.y)*Y)/q,0,1):0;if(Math.hypot(x-a.x-X*t,y-a.y-Y*t)<r){frei[k]=1;weg++;if(n++%4===0)streu(x,y);break}}}
   if(n)los("haar",fallen)}
- function anteil(){return summe?weg/summe:0}
  /* Bahnen, die die Maschine selbst faehrt */
  var BAHN=[[[1.0,-.66],[1.06,-.12],[1.0,.40],[.78,.92]],[[.54,-1.02],[.64,-.42],[.61,.20],[.40,1.10]],[[.06,-1.12],[.14,-.52],[.13,.10],[.0,1.12]],[[-.42,-1.06],[-.40,-.46],[-.38,.14],[-.42,1.04]],[[-.90,-.76],[-.97,-.22],[-.93,.34],[-.74,.86]]];
  function kurve(P,t){var n=P.length-1,f=Math.min(n-1e-4,t*n),i=f|0,u=f-i,p0=P[Math.max(0,i-1)],p1=P[i],p2=P[i+1],p3=P[Math.min(n,i+2)];return[0,1].map(function(k){return .5*(2*p1[k]+(p2[k]-p0[k])*u+(2*p0[k]-5*p1[k]+4*p2[k]-p3[k])*u*u+(3*p1[k]-p0[k]-3*p2[k]+p3[k])*u*u*u)})}
@@ -588,42 +594,44 @@ var held=(function(){
  function fahre(L,T,danach){var i=0;(function naechste(){if(i>=L.length)return danach();var P=L[i++];flug({x:P[0][0],y:P[0][1],w:winkel(P[0][0],P[0][1])},i===1?.36:.20,function(){var t=0,v=null;los("maschine",function(dt){t=Math.min(1,t+dt/T);var e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,p=kurve(P,misch(t,e,.6));m.x=p[0];m.y=p[1];m.w+=(winkel(p[0],p[1])-m.w)*.2;setzM();var n={x:p[0],y:p[1]};if(v)schneide([v,n],.31);v=n;zeig();if(t>=1){naechste();return false}})})})()}
  function zeig(){los("kugel",function(){var b=bewegt();if(!b&&cv.width!==P)schmutz=true;if(schmutz&&da)bild();return b})}
  function heim(T){schatten(false);var z=ruheplatz();z.b=.10;flug(z,ruhe?.001:T||.8,function(){schatten(true)});zeig()}
- function voll(){mst=2;mc.fillStyle="#fff";mc.fillRect(0,0,256,256);maskeHoch();schmutz=true;zust="fertig";kn.textContent="Noch einmal";kn.classList.remove("wartet");plane()}
+ function voll(){mst=2;mc.fillStyle="#fff";mc.fillRect(0,0,256,256);maskeHoch();schmutz=true;zust="fertig";if(!ruhe)kn.classList.remove("wartet");plane()}
  function fertig(){if(zust==="fertig"||zust==="rest")return;zust="rest";/* was noch steht, faellt zuletzt; die Maschine geht in jedem Fall nach Hause */
-  hand=false;pfad=[];vorh=null;laeuft.delete("hand");griff.classList.remove("schert");
   var c={x:m.x,y:m.y},t=0;los("rest",function(dt){t=Math.min(1,t+dt/.4);schneide([c],.24+t*2);if(t>=1){voll();return false}});heim(.9)}
  function zeigEin(){if(da)bild()}
- /* Nach einer Weile Ruhe: Kugel verschwindet weich, rollt neu herein. Nie, solange jemand schneidet oder zeigt */
+ /* Nach einer Weile Ruhe: Kugel verschwindet weich, rollt neu herein. Nie, solange jemand zeigt oder dreht */
  var wieder=0,rollen=null;function plane(){clearTimeout(wieder);if(!ruhe&&GL)wieder=setTimeout(nochmal,22000)}
- function nochmal(){if(zust!=="fertig"||!T||!rollen)return;if(D.hidden||!da||W.scrollY>innerHeight*.3||griff.matches(":hover")||unten||laeuft.has("maschine")||D.querySelector("dialog[open]")){wieder=setTimeout(nochmal,4000);return}
-  zust="weg";kn.classList.add("wartet");ma.style.transition="";var t=0;los("blende",function(dt){t=Math.min(1,t+dt/.8);wagen.style.opacity=ma.style.opacity=(1-sanft(t)).toFixed(3);if(t>=1){wagen.style.visibility="hidden";kahl=1;g=0;o=oz=dr=drz=0;maskeLeer();setTimeout(rollen,600);return false}})}
- function wachse(T,danach){var t=0;zust="wuchs";drz=0;leuchte();maskeLeer();g=0;los("wuchs",function(dt){t=Math.min(1,t+dt/T);g=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;schmutz=true;if(t>=1){g=1;kahl=0;danach&&danach();return false}});zeig()}
- function alles(){if(zust==="lang"){zust="auto";hand=false;laeuft.delete("hand");griff.classList.remove("schert");schatten(false);if(ruhe){voll();bild();heim();return}fahre(BAHN,.40,fertig)}
-  else if(zust==="fertig"){kn.textContent="Fertig schneiden";if(ruhe){maskeLeer();g=1;kahl=0;zust="lang";bild();return}wachse(.95,function(){zust="lang"})}}
+ function nochmal(){if(zust!=="fertig"||!T||!rollen)return;if(D.hidden||!da||W.scrollY>innerHeight*.3||hier||finger||laeuft.has("dreh")||laeuft.has("maschine")||D.querySelector("dialog[open]")){wieder=setTimeout(nochmal,4000);return}
+  zust="weg";kn.classList.add("wartet");ma.style.transition="";var t=0;los("blende",function(dt){t=Math.min(1,t+dt/.8);wagen.style.opacity=ma.style.opacity=(1-sanft(t)).toFixed(3);if(t>=1){wagen.style.visibility="hidden";kahl=1;g=0;o=dr=drz=dz=dv=0;maskeLeer();setTimeout(rollen,600);return false}})}
+ function wachse(T,danach){var t=0;zust="wuchs";maskeLeer();g=0;los("wuchs",function(dt){t=Math.min(1,t+dt/T);g=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;schmutz=true;if(t>=1){g=1;kahl=0;danach&&danach();return false}});zeig()}
+ /* Noch einmal: die Kugel dreht sich erst nach vorn, dann wachsen die Haare und die Maschine rasiert von selbst */
+ function alles(){if(zust!=="fertig"||ruhe)return;zust="heim";clearTimeout(wieder);kn.classList.add("wartet");stell(0,function(){wachse(.95,function(){zust="auto";schatten(false);fahre(BAHN,.40,fertig)})})}
  kn.addEventListener("click",alles);
- /* Hand: die Maschine sitzt am Zeiger, geschnitten wird die ganze Linie zwischen den Ereignissen */
- var hand=false,vorh=null,unten=null,pfad=[],dock=0,von=null,darf=false;
- function punkte(e){var r=griff.getBoundingClientRect(),L=e.getCoalescedEvents?e.getCoalescedEvents():[];if(!L.length)L=[e];return[].map.call(L,function(c){return{x:(c.clientX-r.left)/r.width*2.36-1.18,y:1.30-(c.clientY-r.top)/r.height*2.42}})}
- function aufKugel(p){return Math.hypot(p.x/1.15,(p.y-.05)/1.2)<1}
- function zug(){if(!darf||!pfad.length)return;var L=vorh?[vorh].concat(pfad):pfad;if(L.length>1){schneide(L);vorh=L[L.length-1];pfad=[]}}
- function nimm(P,sofort){if(zust!=="lang"||!P.length)return;if(!hand){hand=true;schatten(false);griff.classList.add("schert");ma.style.transition="";vorh=null;pfad=[];dock=sofort||ruhe?1:0;von={x:m.x,y:m.y};laeuft.delete("maschine");los("hand",fuehre);zeig()}
-  pfad=pfad.concat(P);mz=P[P.length-1]}
- function fuehre(dt){if(!hand)return false;var ax=m.x;if(dock<1){dock=Math.min(1,dock+dt/.12);var e=sanft(dock);m.x=misch(von.x,mz.x,e);m.y=misch(von.y,mz.y,e)}else{m.x=mz.x;m.y=mz.y}
-  m.w+=(winkel(m.x,m.y)+klemm((m.x-ax)/dt*2.2,-12,12)-m.w)*(1-Math.pow(.0008,dt));setzM();if(dock>=1)zug();if(anteil()>.84){fertig();return false}}
- function lass(){if(!hand)return;zug();hand=false;pfad=[];vorh=null;griff.classList.remove("schert");laeuft.delete("hand");if(zust!=="lang")return;if(anteil()>.84)fertig();else heim(.7)}
- function maus(e){return e.pointerType!=="touch"}
- griff.addEventListener("pointerenter",function(e){if(maus(e)){darf=true;var P=punkte(e);if(aufKugel(P[P.length-1]))nimm(P)}});
- griff.addEventListener("pointerdown",function(e){unten={x:e.clientX,y:e.clientY,zog:false};if(!maus(e)){try{griff.setPointerCapture(e.pointerId)}catch(x){}darf=false;var P=punkte(e);if(aufKugel(P[0]))nimm(P,true)}});
- griff.addEventListener("pointermove",function(e){if(maus(e))darf=true;else{if(!unten)return;if(!unten.zog&&Math.hypot(e.clientX-unten.x,e.clientY-unten.y)>5)darf=unten.zog=true;if(zust==="fertig"&&unten.zog)return;}
-  if(unten&&Math.hypot(e.clientX-unten.x,e.clientY-unten.y)>5)unten.zog=true;var P=punkte(e);if(hand||aufKugel(P[P.length-1]))nimm(P)});
- griff.addEventListener("pointerup",function(e){var z=unten;unten=null;if(!maus(e)){drz=0;leuchte();if(z&&!z.zog){if(aufKugel(punkte(e)[0]))alles();else lass()}else lass()}else if(z&&!z.zog&&zust==="fertig"&&aufKugel(punkte(e)[0]))alles()});
- griff.addEventListener("pointercancel",function(){unten=null;darf=false;pfad=[];drz=0;leuchte();lass()});
- griff.addEventListener("pointerleave",function(e){if(maus(e)){if(hand)pfad=pfad.concat(punkte(e));lass()}});
- /* Licht und Kopf folgen der Maus: das Fenster im Lack wandert, der fertige Kopf dreht sich ein wenig mit */
- function leuchte(){if(ruhe||laeuft.has("licht"))return;los("licht",function(dt){var k=1-Math.exp(-dt*6.5);if(zust!=="fertig")drz=0;o+=(oz-o)*k;dr+=(drz-dr)*k;schmutz=true;if(Math.abs(oz-o)<.002&&Math.abs(drz-dr)<.0012){o=oz;dr=drz;return false}});zeig()}
-  cv.addEventListener("webglcontextlost",function(){T=null;ohneBild()});
+ /* Fertig rasiert: die Kugel dreht sich weich, mit derselben gedaempften Feder wie die kleinen Kugeln. Maus: sie folgt dem Zeiger und kommt danach nach vorn zurueck. Finger: waagrecht ziehen, nach dem Loslassen laeuft sie ruhig aus und bleibt stehen. Waehrend der Rasur passiert nichts */
+ var hier=false,finger=null,danach=null;
+ /* Winkel: 0 = wie nach der Rasur. Von -.2 bis 1, an den Enden weich */
+ function weich(x){return x<-.1?-.1-.1*Math.tanh((-.1-x)*10):x>.9?.9+.1*Math.tanh((x-.9)*10):x}
+ function hart(x){return x<-.1?-.1-.1*Math.atanh(Math.min(.98,(-.1-x)*10)):x>.9?.9+.1*Math.atanh(Math.min(.98,(x-.9)*10)):x}
+ function kann(){return zust==="fertig"&&!ruhe&&T&&T.V}
+ function dreht(dt){var w=finger?12:zust==="heim"?11:7,e=Math.exp(-w*dt),d,c;dz+=(drz-dz)*(1-Math.exp(-2*w*dt));d=dr-dz;c=dv+w*d;dr=dz+(d+c*dt)*e;dv=(dv-w*c*dt)*e;schmutz=true;if(Math.abs(drz-dr)<(zust==="heim"?.003:.0006)&&Math.abs(dv)<(zust==="heim"?.05:.003)){dr=dz=drz;dv=0;var f=danach;danach=null;if(f)f();return false}}
+ function stell(z,f){drz=z;danach=f||null;if(!laeuft.has("dreh")){if(dr===z&&!dv){danach=null;if(f)f();return}los("dreh",dreht);zeig()}}
+ function folge(e){if(!kann())return;var r=griff.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height*.54;stell(.4+.6*Math.tanh(x/(R+Math.abs(y)*.6)))}
+ function maus(e){return e.pointerType==="mouse"}
+ griff.addEventListener("pointermove",function(e){if(maus(e)){hier=true;folge(e);return}
+  var f=finger;if(!f||f.id!==e.pointerId||!kann())return;var x=e.clientX,y=e.clientY,t=e.timeStamp;
+  if(!f.zieht){if(Math.abs(x-f.x)<6||Math.abs(x-f.x)<Math.abs(y-f.y))return;f.zieht=true;f.x=f.l=x;f.t=t;f.a=hart(dr)}
+  var dt=Math.max(1,t-f.t);f.v+=((x-f.l)/R/dt*1e3-f.v)*(1-Math.exp(-dt/40));f.l=x;f.t=t;stell(weich(f.a+(x-f.x)/R))});
+ griff.addEventListener("mousedown",function(e){e.preventDefault()});/* beim Ziehen keinen Text markieren */
+ griff.addEventListener("pointerdown",function(e){if(maus(e)){if(e.button===0&&kann())try{griff.setPointerCapture(e.pointerId)}catch(x){}return}if(finger||!kann())return;finger={id:e.pointerId,x:e.clientX,y:e.clientY,v:0}});
+ function los_(e){var f=finger;if(maus(e)||!f||f.id!==e.pointerId)return;finger=null;if(!f.zieht||!kann())return;stell(weich(hart(drz)+(e.type==="pointerup"&&e.timeStamp-f.t<70?klemm(f.v,-3,3)*.09:0)));plane()}
+ griff.addEventListener("pointerup",los_);griff.addEventListener("pointercancel",los_);
+ griff.addEventListener("pointerleave",function(e){if(!maus(e))return;hier=false;if(kann()){stell(0);plane()}});
+ /* Sechs weitere Ansichten derselben Kugel, dazu Schatten und Haartiefe: kommen waehrend der ersten Rasur, eine nach der anderen */
+ var holt=false;function ansichten(){if(holt||ruhe)return;holt=true;var N=["s","t",2,0,3,4,5,6],X={},g=P>1040?"_g":"";
+  (function hole(i){if(!T)return;if(i===N.length){if(!gross.hol("kugelD"))return;T.S=X.s;T.D=X.t;T.V=[X[0],T.A,X[2],X[3],X[4],X[5],X[6]];if(mst===2)bild();return}
+   ladeT("drei/img/dreh_"+N[i]+(i>1?g:"")+".webp").then(function(b){requestAnimationFrame(function(){if(!T)return;X[N[i]]=gross.textur(b,{mip:i>1});if(b.close)b.close();setTimeout(function(){hole(i+1)},30)})},function(){})})(0)}
+ cv.addEventListener("webglcontextlost",function(){T=null;ohneBild()});
  sicht(cv,function(j){da=j;if(j&&schmutz)bild()});
- var br=0;addEventListener("resize",function(){if(innerWidth===br)return;br=innerWidth;masse();bild();if(!hand&&!laeuft.has("maschine")){var z=ruheplatz();m.x=z.x;m.y=z.y;m.w=z.w;setzM()}});
+ var br=0;addEventListener("resize",function(){if(innerWidth===br)return;br=innerWidth;masse();bild();if(!laeuft.has("maschine")){var z=ruheplatz();m.x=z.x;m.y=z.y;m.w=z.w;setzM()}});
  function ziffer(){var c=D.createElement("canvas");c.width=c.height=512;var x=c.getContext("2d");x.fillStyle="#000";x.fillRect(0,0,512,512);x.fillStyle="#fff";x.font="307px Abril,Georgia,serif";x.textAlign="center";x.textBaseline="alphabetic";var b=x.measureText("45");x.fillText("45",256+(b.actualBoundingBoxLeft-b.actualBoundingBoxRight)/2,256+(b.actualBoundingBoxAscent-b.actualBoundingBoxDescent)/2);return gross.textur(c,{mip:true})}
  function ohneBild(){D.documentElement.classList.add("ohne-gl");$("ruhig").src="drei/img/fertig.webp";kn.style.visibility="hidden";m=ruheplatz();setzM();griff.style.display="none"}
  function start(){br=innerWidth;masse();m=ruheplatz();setzM();if(!GL){ohneBild();return}
@@ -638,7 +646,7 @@ var held=(function(){
    (rollen=function(){var weit=innerWidth-griff.getBoundingClientRect().left+R*.4,TT=1.5,t=0;wagen.style.transform="translateX("+weit.toFixed(1)+"px)";wagen.style.opacity="";wagen.style.visibility="";
    los("roll",function(dt){t=Math.min(1,t+dt/TT);var x=weit*(1-t)*(1-t);wagen.style.transform="translateX("+x.toFixed(2)+"px)";phi=-x/R;schmutz=true;if(t>=1){phi=0;wagen.style.transform="";leg.style.opacity=1;zeigEin();haar.then(function(){setTimeout(function(){
      ma.style.transition="opacity .4s";ma.style.opacity=1;var z=ruheplatz();m.x=z.x+.9;m.y=z.y;m.w=z.w;setzM();
-     wachse(.95,function(){zust="auto";schatten(false);fahre(BAHN,.40,fertig)})},80)},ohneBild);return false}});zeig()})()})}
+     wachse(.95,function(){zust="auto";schatten(false);fahre(BAHN,.40,fertig);ansichten()})},80)},ohneBild);return false}});zeig()})()})}
  start();return{bild:function(){return zust}}})();
 
 /* ---------- Preise: acht Kugeln drehen sich wie Koepfe ---------- */
@@ -650,7 +658,7 @@ var held=(function(){
  function male(L){if(tot())return;L.forEach(function(k){k.u={dreh:klemm(k.a,-.6,.6),o:0};k.tx={tP:k.t}});zeichneAlle("preis",L);L.forEach(function(k){if(!k.sichtbar){k.sichtbar=true;k.cv.style.opacity=1;k.bild.style.opacity=0}k.neu=false})}
  function an(){if(sichtbar&&K.length&&!tot())los("preise",lauf)}
  glc.addEventListener("webglcontextlost",function(){laeuft.delete("preise");K.forEach(function(k){k.cv.style.opacity=0;k.bild.style.opacity=""})});
- var geladen=false,nah=false;function laden(){if(!nah||geladen||!sichtbar&&held.bild()!=="fertig"&&held.bild()!=="lang"){if(nah&&!geladen)setTimeout(laden,400);return}geladen=true;ul.querySelectorAll("[data-k]").forEach(function(s,i){var c=D.createElement("canvas");c.style.opacity=0;s.appendChild(c);var k={i:i,el:s,cv:c,bild:s.querySelector("img"),kl:!!s.closest(".klein-k"),a:RUH[i],z:RUH[i],v:0,neu:true};K.push(k)});platz();(function hole(i){var k=K[i];if(!k)return;ladeT("drei/img/p"+(i+1)+".webp").then(function(b){k.t=winzig.textur(b,{});k.neu=true;if(sichtbar)an();else requestAnimationFrame(function(){if(k.neu&&!sichtbar)male([k])})},function(){}).then(function(){setTimeout(function(){hole(i+1)},40)})})(0);
+ var geladen=false,nah=false;function laden(){if(!nah||geladen||!sichtbar&&held.bild()!=="fertig"){if(nah&&!geladen)setTimeout(laden,400);return}geladen=true;ul.querySelectorAll("[data-k]").forEach(function(s,i){var c=D.createElement("canvas");c.style.opacity=0;s.appendChild(c);var k={i:i,el:s,cv:c,bild:s.querySelector("img"),kl:!!s.closest(".klein-k"),a:RUH[i],z:RUH[i],v:0,neu:true};K.push(k)});platz();(function hole(i){var k=K[i];if(!k)return;ladeT("drei/img/p"+(i+1)+".webp").then(function(b){k.t=winzig.textur(b,{});k.neu=true;if(sichtbar)an();else requestAnimationFrame(function(){if(k.neu&&!sichtbar)male([k])})},function(){}).then(function(){setTimeout(function(){hole(i+1)},40)})})(0);
   addEventListener("resize",function(){platz();an()});
   if(grob)addEventListener("scroll",function(){if(sichtbar){K.forEach(function(k){k.y=k.yD-W.scrollY});an()}},{passive:true})}
  sicht(ul,function(j){nah=j;if(j)laden()},"700px");
