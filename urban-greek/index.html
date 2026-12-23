@@ -98,18 +98,26 @@ blockquote{transition:filter .4s,transform .3s,translate .4s cubic-bezier(.2,.8,
 figure img{transition:transform 1s cubic-bezier(.2,.7,.2,1),scale .5s cubic-bezier(.2,.7,.2,1)}
 .zeiten li{transition:background .3s,scale .4s cubic-bezier(.2,.8,.2,1)}
 .wege a,footer button{transform-origin:0 50%}
-.tp,.z.tp h3,.z.tp .daz,.js .z.tp .mob,figure.tp img{transition-duration:.18s!important}
-.wahl button.tp{scale:1.07;background-color:#fffaf0}.btn.tp,.theke button.tp,dialog button.tp{scale:1.045;filter:brightness(1.18)}
-.z.tp h3,.z.gew h3{scale:1.1}.z.tp .daz,.z.gew .daz{scale:1.12}.z.tp .mob,.z.gew .mob{scale:1.14}.js .z[data-foto] .mob{transform-origin:50% 50%}.z[data-foto].tp .mob,.z[data-foto].gew .mob{scale:1.09}
-.z[data-b].tp h3,.z[data-b].gew h3{scale:1.045}.z[data-b] p{transition:translate .4s cubic-bezier(.2,.8,.2,1)}.z[data-b].tp p,.z[data-b].gew p{translate:0 9px}
-.z:not([data-b]){border-radius:6px;transition:transform .35s cubic-bezier(.2,.8,.2,1),background-color .3s,box-shadow .3s}.z.tp:not([data-b]),.z.gew:not([data-b]){background-color:#f3e8d6;box-shadow:-10px 0 0 #f3e8d6,10px 0 0 #f3e8d6}
-section[id] .daz button.tp:not(.da){background:var(--p);scale:1.08}
-.reiter button.tp{opacity:1;scale:1.09}section[id] .pfeile button.tp:not(:disabled){scale:1.15}
-blockquote.tp{scale:1.035;translate:0 -4px;filter:drop-shadow(0 13px 12px #3b1f0877) brightness(1.04)}
-figure.tp img{scale:1.09}
-.zeiten li.tp{scale:1.035}.zeiten li.tp:not(.heute){background:#f3e8d6cc}
-.wege a.tp,header a.n.tp{scale:1.07;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}header a.tel.tp{scale:1.12}
-footer button.tp{scale:1.08}footer a.tp{text-decoration-thickness:3px}
+.jr-beruehrt,.z.jr-beruehrt h3,.z.jr-beruehrt .daz,.js .z.jr-beruehrt .mob,figure.jr-beruehrt img{transition-duration:.18s!important}
+.wahl button.jr-beruehrt{scale:1.07;background-color:#fffaf0}.btn.jr-beruehrt,.theke button.jr-beruehrt,dialog button.jr-beruehrt{scale:1.045;filter:brightness(1.18)}
+.z.jr-beruehrt h3,.z.gew h3{scale:1.1}.z.jr-beruehrt .daz,.z.gew .daz{scale:1.12}.z.jr-beruehrt .mob,.z.gew .mob{scale:1.14}.js .z[data-foto] .mob{transform-origin:50% 50%}.z[data-foto].jr-beruehrt .mob,.z[data-foto].gew .mob{scale:1.09}
+.z[data-b].jr-beruehrt h3,.z[data-b].gew h3{scale:1.045}.z[data-b] p{transition:translate .4s cubic-bezier(.2,.8,.2,1)}.z[data-b].jr-beruehrt p,.z[data-b].gew p{translate:0 9px}
+.z:not([data-b]){border-radius:6px;transition:transform .35s cubic-bezier(.2,.8,.2,1),background-color .3s,box-shadow .3s}.z.jr-beruehrt:not([data-b]),.z.gew:not([data-b]){background-color:#f3e8d6;box-shadow:-10px 0 0 #f3e8d6,10px 0 0 #f3e8d6}
+section[id] .daz button.jr-beruehrt:not(.da){background:var(--p);scale:1.08}
+.reiter button.jr-beruehrt{opacity:1;scale:1.09}section[id] .pfeile button.jr-beruehrt:not(:disabled){scale:1.09}
+blockquote.jr-beruehrt.jr-beruehrt{scale:1.035;translate:0 -1px;filter:drop-shadow(0 13px 12px #3b1f0877) brightness(1.04)}
+figure.jr-beruehrt img{scale:1.055}
+.zeiten li.jr-beruehrt{scale:1.035}.zeiten li.jr-beruehrt.jr-beruehrt:not(.heute){background:#f3e8d6cc}
+.wege a.jr-beruehrt,header a.n.jr-beruehrt{scale:1.07;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}header a.tel.jr-beruehrt{scale:1.12}
+footer button.jr-beruehrt{scale:1.08}footer a.jr-beruehrt{text-decoration-thickness:3px}
+/* Pitareihe und grosses Gericht (Tablet) antworten auch */
+.js .pitas.da img{transition:opacity .4s calc(var(--i)*90ms),transform .7s calc(var(--i)*90ms) cubic-bezier(.2,.8,.2,1),scale .4s cubic-bezier(.2,.8,.2,1),rotate .4s cubic-bezier(.2,.8,.2,1)}.js .pitas.da img.jr-beruehrt{scale:1.12;rotate:-4deg;z-index:1}
+.gericht img{transition:opacity .3s cubic-bezier(.45,.05,.35,1),scale .4s cubic-bezier(.2,.8,.2,1)}.gericht.jr-beruehrt img{scale:1.045}
+@media(min-width:961px){.z[data-b].jr-beruehrt h3,.z[data-b].gew h3{scale:1.09}.z[data-b].jr-beruehrt p,.z[data-b].gew p{translate:0 3px}}
+/* Speisekarte rueckt naeher an den ersten Block */
+#karte{padding-top:calc(clamp(56px,7vw,104px) - min(2.25vw,36px))}@media(max-width:640px){#karte{padding-top:28px}}
+/* Reiterleiste: rollt nur seitlich. Ohne das wird sie auch senkrecht rollbar und haelt den Finger fest; der Innenabstand gibt der Vergroesserung und dem Strich Platz */
+@media(max-width:640px){.reiter{overflow-y:hidden;padding-block:8px;margin-block:10px 6px}.reden{overflow-y:hidden}}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
@@ -288,15 +296,49 @@ function stand(){var n=teile(new Date()),h=plan(n.t),s="",auf=false,i;
   if(ist&&!v)r.insertAdjacentHTML("beforeend",'<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13C24 1 74 0 92 9C103 22 102 78 89 91C68 102 22 101 7 90C-2 74 -1 30 3 15C12 5 36 2 54 3"/></svg>');if(!ist&&v)v.remove()});
  $(".fest").hidden=n.t>"2027-01-02"}
 stand();setInterval(stand,30000);
-})()</script><script>/* Beruehrung wirkt wie die Maus, nur deutlicher: sofort beim Aufsetzen, mindestens 450 ms, weiches Ende. Ein Gericht bleibt nach dem Tippen gewaehlt, bis man ein anderes oder daneben tippt. Wischen (mehr als 8 px) hebt alles auf, nichts wird abgefangen */
-(function(){var S='.wahl button,.btn,.z,.daz button,.reiter button,.pfeile button,blockquote,figure,.zeiten li,.wege a,header a,footer a,footer button,.theke button,dialog button',MIN=450,o={passive:true,capture:true},an=[],uhr=0,seit=0,x=0,y=0,ziel=null,tipp=false,gew=null;
-function weg(){clearTimeout(uhr);an.forEach(function(e){e.classList.remove('tp')});an=[]}
+})()</script><script>/* Ein Gericht bleibt nach dem Tippen gewaehlt, bis man ein anderes oder daneben tippt. Wischen (mehr als 8 px) aendert nichts. Das Aufleuchten selbst macht tippen_v2 */
+(function(){var o={passive:true,capture:true},x=0,y=0,ziel=null,tipp=false,gew=null;
 function waehle(z){if(gew===z)return;if(gew)gew.classList.remove('gew');gew=z;if(z)z.classList.add('gew')}
-addEventListener('touchstart',function(e){weg();tipp=e.touches.length===1;if(!tipp)return;var p=e.touches[0];x=p.clientX;y=p.clientY;seit=performance.now();ziel=e.target.closest?e.target:e.target.parentElement;
-for(var n=ziel&&ziel.closest(S);n;n=n.parentElement&&n.parentElement.closest(S)){n.classList.add('tp');an.push(n)}},o);
-addEventListener('touchmove',function(e){var p=e.touches[0];if(tipp&&Math.hypot(p.clientX-x,p.clientY-y)>8){tipp=false;weg()}},o);
-addEventListener('touchcancel',function(){tipp=false;weg()},o);
-addEventListener('touchend',function(){if(!tipp)return;tipp=false;waehle(ziel&&ziel.closest('.z'));uhr=setTimeout(weg,Math.max(0,MIN-(performance.now()-seit)))},o)})();
+addEventListener('touchstart',function(e){tipp=e.touches.length===1;if(!tipp)return;var p=e.touches[0];x=p.clientX;y=p.clientY;ziel=e.target.closest?e.target:e.target.parentElement},o);
+addEventListener('touchmove',function(e){var p=e.touches[0];if(tipp&&Math.abs(p.clientX-x)+Math.abs(p.clientY-y)>8)tipp=false},o);
+addEventListener('touchcancel',function(){tipp=false},o);
+addEventListener('touchend',function(){if(!tipp)return;tipp=false;waehle(ziel&&ziel.closest('.z'))},o)})();
+</script>
+<script id="tippen-js">
+/* tippen_v2: Auf dem Handy wirkt eine Berührung wie das Überfahren mit der Maus. Scrollen löst nichts aus. */
+(function(){
+  if(!(navigator.maxTouchPoints>0||'ontouchstart' in window))return; /* auch Samsung mit S Pen und Tablets */
+  var K='jr-beruehrt',MIN=450,WEG=8,css='',alt=null,zeit=0,x0=0,y0=0,ab=null;
+  function regeln(liste){
+    for(var i=0;i<liste.length;i++){var r=liste[i];
+      if(r.selectorText){
+        if(r.selectorText.indexOf(':hover')<0||!r.style||!r.style.cssText)continue;
+        var s=r.selectorText.split(/,(?![^(]*\))/).filter(function(t){return t.indexOf(':hover')>=0}).map(function(t){return t.replace(/:hover/g,'.'+K)}).join(',');
+        css+=s+'{'+r.style.cssText+'}\n';
+      }else if(r.cssRules){
+        var m=r.media&&r.media.mediaText;
+        if(m&&/hover|pointer/.test(m)){ /* Maus-Block: nur die Breite weiter beachten */
+          var b=(m.match(/\((?:min|max)-(?:width|height)[^)]*\)|\((?:width|height)\s*[<>][^)]*\)/g)||[]).join(' and ');
+          if(b&&!matchMedia(b).matches)continue; if(/prefers-reduced-motion:\s*reduce/.test(m))continue;
+          regeln(r.cssRules);
+        }else if(m){var v=css;css='';regeln(r.cssRules);css=v+(css?'@media '+m+'{'+css+'}\n':'')}
+        else regeln(r.cssRules);
+      }
+    }
+  }
+  function bauen(){css='';[].forEach.call(document.styleSheets,function(s){try{regeln(s.cssRules)}catch(e){}});
+    var t=document.createElement('style');t.textContent=css;document.head.appendChild(t)}
+  function weg(){clearTimeout(ab);if(alt){alt.forEach(function(e){e.classList.remove(K)});alt=null}}
+  function an(e){if(e.touches.length>1)return weg();
+    weg();var p=e.touches[0];x0=p.clientX;y0=p.clientY;zeit=Date.now();alt=[];
+    for(var n=e.target;n&&n.nodeType===1&&n!==document.body;n=n.parentElement){n.classList.add(K);alt.push(n)}}
+  function los(){if(!alt)return;clearTimeout(ab);ab=setTimeout(weg,Math.max(120,MIN-(Date.now()-zeit)))}
+  function start(){bauen();var o={passive:true,capture:true};
+    addEventListener('touchstart',an,o);
+    addEventListener('touchmove',function(e){var p=e.touches[0];if(alt&&Math.abs(p.clientX-x0)+Math.abs(p.clientY-y0)>WEG)weg()},o);
+    addEventListener('touchend',los,o);addEventListener('touchcancel',weg,o)}
+  if(document.readyState==='complete')start();else addEventListener('load',start);
+})();
 </script>
 <script id="bild-nachladen-js">
 /* Bild-Nachladen 20.12.2026, v3 (v2 + Kurzschreibweise mit var(), genau ein Versuch je Fehler): Foto oder Hintergrund, das beim ersten Mal nicht kam (z. B. GitHub 503),
