@@ -141,7 +141,7 @@ select.an{box-shadow:inset 0 0 0 2px var(--petrol)}
 /* Karussell */
 .kar{position:relative}.kar .pf{box-shadow:0 2px 14px rgba(0,40,40,.13)}.kar .pf.l{left:-58px}.kar .pf.r{right:-58px}
 .spur{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.spur::-webkit-scrollbar{display:none}
-.spur>*{flex:0 0 calc((100% - 36px)/3);scroll-snap-align:start}
+.spur>*{flex:0 0 calc((100% - 36px)/3);scroll-snap-align:start;scroll-snap-stop:always}
 .dots{display:flex;justify-content:center;margin-top:14px}.dots i{background:var(--petrol);opacity:.28;box-shadow:none}.dots [aria-current=true] i{opacity:1;width:20px}
 .platz .spur>button{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:#dfe6e4}.platz img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .platz .spur span{position:absolute;left:12px;bottom:12px;background:#fff;color:var(--text);font-weight:600;font-size:15px;padding:5px 12px;border-radius:8px}
@@ -201,7 +201,7 @@ html:not(.maus) .auto:hover,.auto.hoch{box-shadow:0 14px 34px rgba(0,50,50,.14);
 .occ-g{display:block}.filter{position:fixed;inset:auto 0 0;z-index:60;border-radius:20px 20px 0 0;max-height:88dvh;overflow:auto;overscroll-behavior:contain;transform:translateY(102%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),visibility .35s;padding:16px 22px calc(18px + env(safe-area-inset-bottom))}.filter.auf{transform:none;visibility:visible}
 .f-k{display:flex;justify-content:space-between;align-items:center}.f-k .reset{margin-left:auto;margin-right:10px}.f-k .reset[hidden]{display:block;visibility:hidden}.f-k .zu{position:static;box-shadow:none;background:var(--grund)}.ring{width:min(300px,100%);margin:0 auto}.f-zeig{display:inline-flex!important;position:sticky;bottom:0}.filter .f-wa{display:none}
 .f-auf{display:inline-flex;min-height:44px;background:var(--petrol);color:#fff;padding:0 16px}
-.autos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -32px;padding:0 32px;scroll-padding:0 32px;gap:14px;align-items:stretch;overscroll-behavior-x:contain}.autos::-webkit-scrollbar{display:none}.auto{flex:0 0 min(310px,80vw);scroll-snap-align:start}.leer{flex:0 0 100%}.seiten{display:none}.stand{display:block}
+.autos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -32px;padding:0 32px;scroll-padding:0 32px;gap:14px;align-items:stretch;overscroll-behavior-x:contain}.autos::-webkit-scrollbar{display:none}.auto{flex:0 0 min(310px,80vw);scroll-snap-align:start;scroll-snap-stop:always}.leer{flex:0 0 100%}.seiten{display:none}.stand{display:block}
 .spur{margin:0 -32px;padding:0 32px;scroll-padding:0 32px;gap:14px}.spur>*{flex-basis:calc((100% - 14px)/2)}}
 .flor{position:fixed;inset:0;background:rgba(0,30,30,.6);z-index:55;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}.flor.auf{opacity:1;visibility:visible}
 @media(max-width:820px){.erg{flex-direction:row;align-items:center}.abl,.ein{grid-template-columns:1fr;gap:28px}.abl-r{min-height:0;height:0;padding-bottom:75%;order:-1}.ein-b{min-height:0;height:0;padding-bottom:62.5%;order:-1}.zeile{flex-direction:column;align-items:flex-start;gap:14px}
@@ -361,9 +361,9 @@ function feier(x){var y=x.getFullYear(),t=x.getMonth()+1+"."+x.getDate();if(["5.
 var a=y%19,b=Math.floor(y/100),c=y%100,g=Math.floor((8*b+13)/25),h=(19*a+b-Math.floor(b/4)-g+15)%30,l=(32+2*(b%4)+2*Math.floor(c/4)-h-c%4)%7,m=Math.floor((a+11*h+22*l)/451),q=h+l-7*m+114,o=new Date(y,Math.floor(q/31)-1,q%31+1);
 return [-2,1,39,50].some(function(k){var e=new Date(o);e.setDate(e.getDate()+k);return e.getMonth()+1+"."+e.getDate()===t})}
 
-function anf(x){var t=x.getMonth()+1+"."+x.getDate();return ["12.25","12.26","1.1","1.2"].indexOf(t)>=0}
+function anf(x){/* feiertage-2027 */var t=x.getMonth()+1+"."+x.getDate();return ["12.25","12.26","1.1","1.2"].indexOf(t)>=0||feier(x)}
 function plus(k){var x=new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Zurich"}));x.setHours(12,0,0,0);x.setDate(x.getDate()+k);return x}
-function zeit(k){var x=plus(k);return feier(x)?[]:Z[x.getDay()]}
+function zeit(k){return Z[plus(k).getDay()]}
 function status(){var n=jetzt(),d=n[0],m=n[1],t,o=false;if(anf(plus(0))){if(zeit(0).length&&m<zeit(0).slice(-1)[0][1])t="Heute Zeiten auf Anfrage"}else zeit(0).some(function(x){if(m>=x[0]&&m<x[1]){o=true;t="Geöffnet bis "+hm(x[1]);return true}if(m<x[0]){t="Geschlossen, öffnet um "+hm(x[0]);return true}});if(!t){var k=1;while(!zeit(k).length)k++;t="Geschlossen, "+(k===1?"morgen":TG[(d+k)%7])+(anf(plus(k))?" Zeiten auf Anfrage":" ab "+hm(Z[(d+k)%7][0][0]))}$$(".stat").forEach(function(e){e.classList.toggle("offen",o);$(".stx",e).textContent=t})}
 status();})()</script>
 </section>
@@ -591,9 +591,9 @@ function feier(x){var y=x.getFullYear(),t=x.getMonth()+1+"."+x.getDate();if(["5.
 var a=y%19,b=Math.floor(y/100),c=y%100,g=Math.floor((8*b+13)/25),h=(19*a+b-Math.floor(b/4)-g+15)%30,l=(32+2*(b%4)+2*Math.floor(c/4)-h-c%4)%7,m=Math.floor((a+11*h+22*l)/451),q=h+l-7*m+114,o=new Date(y,Math.floor(q/31)-1,q%31+1);
 return [-2,1,39,50].some(function(k){var e=new Date(o);e.setDate(e.getDate()+k);return e.getMonth()+1+"."+e.getDate()===t})}
 /* 2.1. (Berchtoldstag, im Kanton Zuerich kein gesetzlicher Feiertag): ohne Angabe des Betriebs Zeiten auf Anfrage. 24. und 31.12. normale Zeiten (Julia 19.12.) */
-function anf(x){var t=x.getMonth()+1+"."+x.getDate();return ["12.25","12.26","1.1","1.2"].indexOf(t)>=0}
+function anf(x){/* feiertage-2027 */var t=x.getMonth()+1+"."+x.getDate();return ["12.25","12.26","1.1","1.2"].indexOf(t)>=0||feier(x)}
 function plus(k){var x=new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Zurich"}));x.setHours(12,0,0,0);x.setDate(x.getDate()+k);return x}
-function zeit(k){var x=plus(k);return feier(x)?[]:Z[x.getDay()]}
+function zeit(k){return Z[plus(k).getDay()]}
 function status(){var n=jetzt(),d=n[0],m=n[1],t,o=false;if(anf(plus(0))){if(zeit(0).length&&m<zeit(0).slice(-1)[0][1])t="Heute Zeiten auf Anfrage"}else zeit(0).some(function(x){if(m>=x[0]&&m<x[1]){o=true;t="Geöffnet bis "+hm(x[1]);return true}if(m<x[0]){t="Geschlossen, öffnet um "+hm(x[0]);return true}});if(!t){var k=1;while(!zeit(k).length)k++;t="Geschlossen, "+(k===1?"morgen":TG[(d+k)%7])+(anf(plus(k))?" Zeiten auf Anfrage":" ab "+hm(Z[(d+k)%7][0][0]))}$$(".stat").forEach(function(e){e.classList.toggle("offen",o);$(".stx",e).textContent=t})}
 status();setInterval(status,60000);
 var tg=$("#tage"),hd=jetzt()[0];tg.innerHTML=[1,2,3,4,5,6,0].map(function(d){return '<button type="button" role="tab" data-d="'+d+'" aria-label="'+TG[d]+'"'+(d===hd?' class="heute"':'')+'>'+TG[d].slice(0,2)+'</button>'}).join("");
