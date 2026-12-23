@@ -23,7 +23,7 @@
 @font-face { font-family: 'Petrona'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(petrona-400-800-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Petrona'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(petrona-400-800-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 </style>
-<link rel="preload" as="image" href="img/h/h1.jpg">
+<link rel="preload" as="image" href="img/h/h1.jpg" imagesrcset="img/h/h1_1100.webp 1100w, img/h/h1.jpg 1500w" imagesizes="(max-width:600px) 320px, 9999px">
 <style>
 :root{
   --bg:#F6FAF9; --paper:#FFFFFF; --ink:#1F2B2A; --ink2:#5C6B69; --line:rgba(31,43,42,.12); --line2:rgba(31,43,42,.22);
@@ -570,7 +570,7 @@ html body .sws{grid-template-columns:repeat(6,minmax(0,1fr));max-width:470px}@me
       </div>
     </div>
     <div class="stage" id="stage" role="button" tabindex="0" aria-label="Foto gross ansehen">
-      <img id="sA" src="img/h/h1.jpg" data-src="h1" alt="Nude-Nägel mit Silber-Design, Arbeit aus dem Minh Nail Salon" width="1500" height="1680">
+      <img id="sA" srcset="img/h/h1_1100.webp 1100w, img/h/h1.jpg 1500w" sizes="(max-width:600px) 320px, 9999px" src="img/h/h1.jpg" data-src="h1" alt="Nude-Nägel mit Silber-Design, Arbeit aus dem Minh Nail Salon" width="1500" height="1680">
       <img id="sB" class="off" alt="">
       <span class="stage-cap"><img id="capSw" src="img/w/nude.jpg" alt="">Echte Arbeit aus dem Studio</span>
     </div>
@@ -670,7 +670,7 @@ html body .sws{grid-template-columns:repeat(6,minmax(0,1fr));max-width:470px}@me
   <div class="wrap v-grid">
     <div class="rv">
       <p class="kicker sc-kick">Google-Bewertungen</p>
-      <a class="score" href="https://www.google.com/maps/place/Minh+nailsalon+%2F+Gossau/@47.4164892,9.2543195,17z/data=!4m6!3m5!1s0x479ae1b55eec8a79:0x6523f2b16365e45!8m2!3d47.4164892!4d9.2543195" target="_blank" rel="noopener" aria-label="5,0 von 5 Sternen, Durchschnitt aus 215 Bewertungen. Auf Google ansehen"><span class="sc-row"><b class="sc-num">5,0</b><span class="sc-of">von 5</span></span><span class="sc-stars" aria-hidden="true"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></span><span class="sc-src">Durchschnitt aus <b>215&nbsp;Bewertungen</b><span class="sc-go">Auf Google ansehen&nbsp;→</span></span></a>
+      <a class="score" href="https://www.google.com/maps/place/Minh+nailsalon+%2F+Gossau/@47.4164892,9.2543195,17z/data=!4m6!3m5!1s0x479ae1b55eec8a79:0x6523f2b16365e45!8m2!3d47.4164892!4d9.2543195" target="_blank" rel="noopener" aria-label="5,0 von 5 Sternen, Durchschnitt aus 215 Bewertungen. Auf Google ansehen oder bewerten"><span class="sc-row"><b class="sc-num">5,0</b><span class="sc-of">von 5</span></span><span class="sc-stars" aria-hidden="true"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></span><span class="sc-src">Durchschnitt aus <b>215&nbsp;Bewertungen</b><span class="sc-go">Auf&nbsp;Google&nbsp;ansehen <span style="white-space:nowrap">oder&nbsp;bewerten</span>&nbsp;→</span></span></a>
       <p class="car-count" id="carCount">1 / 14</p>
       <div class="car-nav"><button type="button" class="car-btn" id="carPrev" aria-label="Vorherige Bewertung"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="car-btn" id="carNext" aria-label="Nächste Bewertung"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button></div>
     </div>
@@ -741,8 +741,11 @@ COLORS.forEach(c=>{
   b.innerHTML='<img src="img/w/'+c.k+'.jpg" alt="" width="160" height="200">';
   b.addEventListener('click',()=>choose(c.k));sws.appendChild(b);
 });
+/* 23.12.2026: Handy lädt die kleine Fassung, Computer dieselbe Datei wie bisher */
+const HB={h1:1500,h117:1080,h282:1072,g3:1086,g49:1080,h71:1055},GR='(max-width:600px) 320px, 9999px',klein=b=>HB[b]>1100?'img/h/'+b+'_1100.webp 1100w, img/h/'+b+'.jpg '+HB[b]+'w':'';
+const setz=(i,b)=>{const s=klein(b);if(s){i.sizes=GR;i.srcset=s}else i.removeAttribute('srcset');i.src='img/h/'+b+'.jpg'};
 const geladen=new Set(['h1']);
-function holFoto(c){if(geladen.has(c.img))return;geladen.add(c.img);const im=new Image();im.onerror=()=>geladen.delete(c.img);im.src='img/h/'+c.img+'.jpg'}
+function holFoto(c){if(geladen.has(c.img))return;geladen.add(c.img);const im=new Image();im.onerror=()=>geladen.delete(c.img);setz(im,c.img)}
 function nahLaden(){const i=COLORS.indexOf(cur),n=COLORS.length;[1,n-1].forEach(d=>holFoto(COLORS[(i+d)%n]))}
 ['pointerover','pointerdown','focusin'].forEach(a=>$('#farbe').addEventListener(a,e=>{const b=e.target.closest('.sw');if(b)holFoto(COLORS.find(c=>c.k===b.dataset.k));if(e.target.closest('#sws,#pkPrev,#pkNext,#stage')&&(a==='pointerdown'||e.pointerType!=='touch'))setTimeout(()=>COLORS.forEach(holFoto),120)}));
 const sA=$('#sA'),sB=$('#sB');let sTop=sA,fading=false,want=null;
@@ -760,7 +763,7 @@ function setStage(c){
   };
   nxt.alt=(c.k==='french'?'French-Nägel':'Nageldesign in '+c.n)+', Arbeit aus dem Minh Nail Salon';
   if(nxt.dataset.src===c.img&&nxt.complete&&nxt.naturalWidth){show();return}
-  nxt.dataset.src=c.img;nxt.onload=show;nxt.src='img/h/'+c.img+'.jpg';
+  nxt.dataset.src=c.img;nxt.onload=show;setz(nxt,c.img);
 }
 let picked=false;
 function choose(k){
@@ -794,7 +797,7 @@ renderMsg();
 
 /* lightbox */
 const lb=$('#lb');let lbAuf=0,lbVon=null;
-function openLB(src){const im=$('#lbImg');im.src='data:image/gif;base64,R0lGODlhAQABAAAAACw=';im.src=src;lbAuf=performance.now();lbVon=document.activeElement;lb.classList.add('open');document.documentElement.style.overflow='hidden';$('#lbX').focus({preventScroll:true})}
+function openLB(src){if(document.documentElement.classList.contains('jr-handy'))return;const im=$('#lbImg');im.src='data:image/gif;base64,R0lGODlhAQABAAAAACw=';im.src=src;lbAuf=performance.now();lbVon=document.activeElement;lb.classList.add('open');document.documentElement.style.overflow='hidden';$('#lbX').focus({preventScroll:true})}
 function closeLB(){if(!lb.classList.contains('open'))return;lb.classList.remove('open');document.documentElement.style.overflow='';if(lbVon&&lbVon!==document.body)lbVon.focus({preventScroll:true})}
 lb.addEventListener('click',e=>{if(e.target!==$('#lbImg')&&performance.now()-lbAuf>450)closeLB()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLB();if(e.key==='Tab'&&lb.classList.contains('open')){e.preventDefault();$('#lbX').focus()}});
@@ -804,9 +807,10 @@ keyOpen($('#vphoto'),()=>openLB('img/w/h2_hell.jpg'));
 
 /* Farbfächer 14.12: alle Farben auf einen Blick, der gewählte Streifen geht auf, nichts zum Blättern */
 const SHOTS=[['h296','Nude','#EEDDD2'],['h279','Pink','#F28AB8'],['h206','French','#F3D9DA'],['h0','Kirschrot','#B4223D'],['h116','Bordeaux','#6E0F1C'],['h75','Violett','#3C1F4D']];
+const GB=[1500,1264,0,1500,1264,1264]; /* h206 ist quer und braucht seine volle Breite */
 const fae=$('#faecher'),arb=$('#arbeiten');
 const faeSet=i=>{[...fae.children].forEach((d,j)=>{d.classList.toggle('auf',i===j);d.setAttribute('aria-expanded',i===j)});arb.style.setProperty('--tint',SHOTS[i][2])};
-SHOTS.forEach(([f,n],i)=>{const d=document.createElement('button');d.type='button';d.className='streif';d.setAttribute('aria-label',n);d.innerHTML='<img src="img/w/'+f+'_gal.webp" alt="'+n+', Arbeit aus dem Minh Nail Salon" loading="lazy" draggable="false"><span>'+n+'</span>';
+SHOTS.forEach(([f,n],i)=>{const d=document.createElement('button');d.type='button';d.className='streif';d.setAttribute('aria-label',n);d.innerHTML='<img '+(GB[i]?'srcset="img/w/'+f+'_gal_1100.webp 1100w, img/w/'+f+'_gal.webp '+GB[i]+'w" sizes="(max-width:600px) 320px, 9999px" ':'')+'src="img/w/'+f+'_gal.webp" alt="'+n+', Arbeit aus dem Minh Nail Salon" loading="lazy" draggable="false"><span>'+n+'</span>';
   d.addEventListener('click',()=>{if(d.classList.contains('auf')&&!d.dataset.frisch)openLB('img/w/'+f+'_gal.webp');else faeSet(i)});
   d.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&fae.classList.contains('ready')){faeSet(i)}});fae.appendChild(d)});
 faeSet(2);
@@ -1071,11 +1075,16 @@ function hin(x,y,ziel,tipp){for(const o of alle){const r=o.e.getBoundingClientRe
   const b=o.c.getBoundingClientRect(),px=Math.floor((x-b.left)/b.width*o.W),py=Math.floor((y-b.top)/b.height*o.H),v=px>=0&&py>=0&&px<o.W&&py<o.H?o.id[py*o.W+px]:0;
   if(!tipp&&v===o.zuletzt)return;o.zuletzt=v;if(!v||!frei(ziel))return;if(o.lauf.has(v))return;
   if(o.B[v].c===ton)ton=(ton+1)%F.length;o.B[v].c=ton;o.lauf.set(v,{ton,q:0,t:0});ton=(ton+1)%F.length;if(!raf)raf=requestAnimationFrame(lauf);return}}
-addEventListener('pointermove',e=>{if(e.pointerType!=='touch')hin(e.clientX,e.clientY,e.target)},{passive:true});
+/* 23.12.2026: am Handy (Finger, Stift) nur beim Antippen; beim Wischen wird nichts gerechnet */
+const HANDY=navigator.maxTouchPoints>0&&/Android|iPhone|iPad|Macintosh/.test(navigator.userAgent);
+if(HANDY){let p=null;addEventListener('touchstart',e=>{const f=e.touches[0];p=e.touches.length>1?null:[f.clientX,f.clientY]},{passive:true});
+ addEventListener('touchmove',e=>{const f=e.touches[0];if(p&&Math.abs(f.clientX-p[0])+Math.abs(f.clientY-p[1])>8)p=null},{passive:true});
+ addEventListener('touchend',e=>{if(!p)return;const [x,y]=p,z=e.target;p=null;for(const o of alle){const r=o.e.getBoundingClientRect();if(x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom&&frei(z)){(o.p||(o.p=bereit(o))).then(()=>hin(x,y,z,true));return}}},{passive:true})}
+else{addEventListener('pointermove',e=>{if(e.pointerType!=='touch')hin(e.clientX,e.clientY,e.target)},{passive:true});
 addEventListener('pointerdown',e=>hin(e.clientX,e.clientY,e.target,true),{passive:true});
-addEventListener('touchmove',e=>{const t=e.touches[0],z=document.elementFromPoint(t.clientX,t.clientY);if(z)hin(t.clientX,t.clientY,z)},{passive:true});
+addEventListener('touchmove',e=>{const t=e.touches[0],z=document.elementFromPoint(t.clientX,t.clientY);if(z)hin(t.clientX,t.clientY,z)},{passive:true})}
 let rollt=0;addEventListener('scroll',()=>rollt=performance.now(),{passive:true});const ruhe=o=>{if(performance.now()-rollt>700)(window.requestIdleCallback||setTimeout)(()=>bereit(o));else setTimeout(ruhe,400,o)};
-alle.forEach(o=>new MutationObserver((_,m)=>{m.disconnect();ruhe(o)}).observe(o.e,{attributes:true,attributeFilter:['data-fertig']}));
+if(!HANDY)alle.forEach(o=>new MutationObserver((_,m)=>{m.disconnect();ruhe(o)}).observe(o.e,{attributes:true,attributeFilter:['data-fertig']}));
 })();
 </script>
 <script>(()=>{if(!matchMedia('(pointer:coarse)').matches)return;
@@ -1226,14 +1235,16 @@ t.addEventListener('touchstart',e=>{if(e.touches.length!==1){x0=null;return}x0=e
 t.addEventListener('touchend',e=>{if(x0===null)return;const c=e.changedTouches[0],dx=c.clientX-x0,dy=c.clientY-y0;x0=null;
  if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)*1.2)return;const z=z0+(dx<0?1:-1);if(z<0||z>=t.children.length)return;ziel=z;zt=setTimeout(hin,140)},{passive:true});
 t.addEventListener('touchcancel',()=>{x0=null},{passive:true});t.addEventListener('scrollend',()=>{if(ziel>=0){clearTimeout(zt);hin()}});})();</script>
-<script id="jr-tippen">/* tippen_21 (Grundlage tippen_v2): Berührung wirkt wie die Maus, Karten, Fotos und Knöpfe werden kurz grösser. Wischen löst nichts aus. */
+<script id="jr-tippen">/* tippen_21 (Grundlage tippen_v2): Berührung wirkt wie die Maus, Karten, Fotos und Knöpfe werden kurz grösser. Wischen löst nichts aus. v4 (23.12.2026): Wirkung erst, wenn der Finger 0,16 s ruht oder ohne Bewegung losgelassen wurde. */
 (function(){
   if(!(navigator.maxTouchPoints>0||'ontouchstart' in window))return;
-  var EIN=window.JR_TIPP||{},K='jr-beruehrt',MIN=450,WEG=8,css='',basis=[],alt=null,roll=null,zeit=0,x0=0,y0=0,ab=null,ding=null,HAND=matchMedia('(hover:none)').matches||/Android|iPhone|iPad/.test(navigator.userAgent);
+  var EIN=window.JR_TIPP||{},K='jr-beruehrt',MIN=450,WEG=8,css='',basis=[],alt=null,roll=null,zeit=0,x0=0,y0=0,ab=null,ding=null,warte=null,ziel=null,farb=null,HAND=matchMedia('(hover:none)').matches||/Android|iPhone|iPad/.test(navigator.userAgent);
+  if(HAND)document.documentElement.classList.add('jr-handy');
   function regeln(liste){
     for(var i=0;i<liste.length;i++){var r=liste[i],v;
       if(r.selectorText){
         if(r.selectorText.indexOf(':hover')<0||!r.style||!r.style.cssText)continue;
+        if(HAND)['transform','translate','scale','rotate','animation'].forEach(function(q){if(r.style.getPropertyValue(q)){r.style.removeProperty(q);if(q==='transform')r.style.removeProperty('transition')}});
         var s=r.selectorText.split(/,(?![^(]*\))/).filter(function(t){return t.indexOf(':hover')>=0});
         s.forEach(function(t){t=t.slice(0,t.indexOf(':hover')).trim();if(t&&!/[>+~]$/.test(t)&&t.indexOf('::')<0&&t.split('(').length===t.split(')').length)basis.push(t)});
         css+=s.map(function(t){return t.replace(/:hover/g,'.'+K)}).join(',')+'{'+r.style.cssText+'}\n';
@@ -1247,7 +1258,7 @@ t.addEventListener('touchcancel',()=>{x0=null},{passive:true});t.addEventListene
     }
   }
   function bauen(){[].forEach.call(document.styleSheets,function(s){try{regeln(s.cssRules)}catch(e){}});
-    var t=document.createElement('style');t.textContent=css+(EIN.css||'');document.head.appendChild(t);
+    var t=document.createElement('style');t.textContent=css+(HAND?'.jr-farbe{filter:brightness(.92)}':'')+(EIN.css||'');document.head.appendChild(t);
     basis=basis.filter(function(q){try{document.querySelector(q);return 1}catch(e){return 0}})}
   /* so viel Platz ist wirklich da: nichts abschneiden, nichts überdecken */
   function faktor(e,f){
@@ -1271,7 +1282,14 @@ t.addEventListener('touchcancel',()=>{x0=null},{passive:true});t.addEventListene
   function streifen(t){for(var n=t;n&&n!==document.body;n=n.parentElement){var c=getComputedStyle(n);
     if(/auto|scroll/.test(c.overflowX)&&n.scrollWidth>n.clientWidth+2){var h=n.scrollHeight-n.clientHeight;
       if(c.overflowY==='auto'&&h<=6){n.style.overflowY='hidden';n.jrS=1}else if(n.jrS&&h>6){n.style.overflowY='';n.jrS=0}return n}}return null}
-  function gross(t){var w=waehle(t);if(!w||!w.e.animate)return;
+  function handy(t){var w=waehle(t);if(!w||!w.e.animate)return;var e=w.e,r=e.getBoundingClientRect(),bi=null,i,m;
+    if(e.matches('img'))bi=e;else for(i=e.querySelectorAll('img'),m=i.length-1;m>=0;m--){var q=i[m].getBoundingClientRect();if(q.width*q.height>r.width*r.height*.6&&getComputedStyle(i[m]).opacity>.5&&getComputedStyle(i[m]).visibility!=='hidden'){bi=i[m];break}}
+    if(bi){var b=bi.getBoundingClientRect(),n=bi.parentElement,im=0,g=getComputedStyle(bi).scale;if(b.width*b.height<9000||bi.getAnimations&&bi.getAnimations().some(function(a){return a.id==='jr'}))return;
+      for(;n&&n!==document.body;n=n.parentElement){var c=n.getBoundingClientRect();if(getComputedStyle(n).overflowX!=='visible'&&Math.abs(c.width-b.width)<b.width*.14){im=1;break}if(c.width>b.width*1.3)break}
+      var f=im?1.045:faktor(bi,1.03);if(f<1.01)return;g=g&&g!=='none'?parseFloat(g)||1:1;bi.style.willChange='transform';
+      var a=bi.animate({scale:[g,g*f,g]},{duration:760,easing:'ease-in-out'});a.id='jr';a.onfinish=a.oncancel=function(){bi.style.willChange=''};return}
+    if(r.width*r.height<60000){e.classList.add('jr-farbe');farb=e}}
+  function gross(t){if(HAND)return handy(t);var w=waehle(t);if(!w||!w.e.animate)return;
     var bi=w.e.matches('img')?w.e:w.e.querySelector('img'),f=faktor(w.e,w.f);
     if(f<1&&bi){ /* kein Platz: Foto im eigenen Rahmen heranholen, sonst sanft drücken */
       for(var n=bi.parentElement,br=bi.getBoundingClientRect();n&&n!==document.body&&(n===w.e||w.e.contains(n)||n.contains(w.e));n=n.parentElement){
@@ -1280,20 +1298,25 @@ t.addEventListener('touchcancel',()=>{x0=null},{passive:true});t.addEventListene
     var b=getComputedStyle(w.e).scale,z=b&&b!=='none'?parseFloat(b)||1:1;if(ding&&ding.e===w.e){ding.a.cancel()}
     ding={e:w.e,z:z,f:f,a:w.e.animate({scale:[String(z),String(z*f)]},{duration:180,easing:'ease-out',fill:'forwards'})}}
   function klein(d){if(!ding)return;var k=ding;ding=null;var j=getComputedStyle(k.e).scale;k.a.cancel();k.e.animate({scale:[j==='none'?'1':j,String(k.z)]},{duration:d,easing:'ease-out'})}
-  function weg(d){clearTimeout(ab);klein(d>0?d:400);if(alt){alt.forEach(function(e){e.classList.remove(K)});alt=null}}
-  function jetzt(){var a=alt,k=ding;clearTimeout(ab);ding=null;if(k)k.a.cancel();alt=null;if(!a)return;
+  function weg(d){clearTimeout(ab);clearTimeout(warte);ziel=null;if(farb){farb.classList.remove('jr-farbe');farb=null}klein(d>0?d:400);if(alt){alt.forEach(function(e){e.classList.remove(K)});alt=null}}
+  function jetzt(){if(farb){farb.classList.remove('jr-farbe');farb=null}var a=alt,k=ding;clearTimeout(ab);ding=null;if(k)k.a.cancel();alt=null;if(!a)return;
     a.forEach(function(e){e.jrT=[e.style.getPropertyValue('transition'),e.style.getPropertyPriority('transition')];e.style.setProperty('transition','none','important');e.classList.remove(K)});a[0]&&a[0].offsetWidth;
     requestAnimationFrame(function(){a.forEach(function(e){e.jrT[0]?e.style.setProperty('transition',e.jrT[0],e.jrT[1]):e.style.removeProperty('transition')})})}
   function an(e){weg();if(e.touches.length>1)return;
-    var p=e.touches[0],t=e.target;if(!t||t.nodeType!==1)return;x0=p.clientX;y0=p.clientY;zeit=Date.now();alt=[];roll=streifen(t);
+    var p=e.touches[0],t=e.target;if(!t||t.nodeType!==1)return;x0=p.clientX;y0=p.clientY;zeit=Date.now();ziel=[t,{clientX:x0,clientY:y0}];warte=setTimeout(zeigen,160)}
+  function zeigen(){clearTimeout(warte);if(alt||!ziel)return;var t=ziel[0],p=ziel[1];zeit=Date.now();alt=[];roll=streifen(t);
     for(var n=t;n&&n.nodeType===1&&n!==document.body;n=n.parentElement){n.classList.add(K);alt.push(n)}
     gross(t);if(EIN.an)try{EIN.an(t,p)}catch(f){}}
-  function los(){if(!alt)return;clearTimeout(ab);ab=setTimeout(weg,Math.max(120,MIN-(Date.now()-zeit)))}
+  function los(){zeigen();if(!alt)return;clearTimeout(ab);ab=setTimeout(weg,Math.max(120,MIN-(Date.now()-zeit)))}
   function start(){bauen();var o={passive:true,capture:true};
     addEventListener('touchstart',an,o);
-    addEventListener('touchmove',function(e){var p=e.touches[0];if(alt&&Math.abs(p.clientX-x0)+Math.abs(p.clientY-y0)>WEG)roll?jetzt():weg(150)},o);
+    addEventListener('touchmove',function(e){var p=e.touches[0];if(!alt&&!ziel)return;if(Math.abs(p.clientX-x0)+Math.abs(p.clientY-y0)>WEG){if(alt&&roll){ziel=null;jetzt()}else weg(150)}},o);
     addEventListener('touchend',los,o);addEventListener('touchcancel',function(){weg(150)},o)}
   if(document.readyState==='complete')start();else addEventListener('load',start);
 })();</script>
+<style id="handy-23-12">/* 23.12.2026: am Handy antwortet Text nur mit Farbe, nichts wandert */
+.jr-handy .btn:active,.jr-handy .pk:active,.jr-handy .ks-seg button:active{transform:none}.jr-handy .stage,.jr-handy .v-photo{cursor:default}</style>
+<style id="minh-23-12">/* 23.12.2026: Name steht am Handy bei jeder Bewertung unten an derselben Stelle */
+@media (max-width:900px){.slide{justify-content:flex-start}.slide cite{margin-top:auto}}</style>
 </body>
 </html>
