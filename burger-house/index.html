@@ -7,7 +7,7 @@
 <meta name="google" content="notranslate">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#8CC63F" id="themeFarbe">
-<script>(function(){var _f="gruen";try{_f=(/farbe=(senf|gruen)/.exec(location.search)||[])[1]||localStorage.getItem("bhFarbe3")||"gruen";}catch(e){}if(_f==="senf")document.documentElement.setAttribute("data-farbe","senf");})();</script>
+
 <script>document.documentElement.setAttribute("data-look","papier");</script>
 <title>Burger House, Wattwil</title>
 <meta name="description" content="Burger House, Poststrasse 15, 9630 Wattwil. Burger, Rösti-Burger und knusprige Pommes. Öffnungszeiten, Telefon 071 990 04 28, Route.">
@@ -903,7 +903,12 @@ html body .bau-knoepfe{margin-top:6px}
 }
 @media (min-width:1024px) and (min-height:501px){html body .zutaten{grid-template-columns:repeat(4,auto)}}
 @media (max-width:860px){html body .bau-raster{gap:12px}}
-@media (max-width:640px){html body .zutaten{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 10px}html body .bau-knoepfe .leer{margin-left:auto;margin-right:auto}}
+/* Tablet hochkant (Jack 23.12): auch hier zwei Reihen, 4 und 4 */
+@media (min-width:641px) and (max-width:860px) and (min-height:501px){html body .zutaten{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:8px}}
+@media (max-width:640px){html body .zutaten{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0 8px}html body .zutat{min-height:44px}html body .bau-knoepfe .leer{margin-left:auto;margin-right:auto}
+/* Burger, alle Knoepfe und die ganze Liste stehen zusammen ueber der Leiste «Anrufen / Route» */
+html body .bau-raster{gap:6px}html body #bauen .rv>p{margin-top:8px!important}}
+@media (max-width:600px){html body .bau-buehne{height:212px}}
 </style>
 </head>
 <body>
@@ -915,10 +920,6 @@ html body .bau-knoepfe{margin-top:6px}
       <svg class="marke-zeichen" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 18c0-8 7-13 16-13s16 5 16 13z" fill="#E08A33" stroke="#211A14" stroke-width="2.5" stroke-linejoin="round"/><rect x="3" y="20" width="34" height="6" rx="3" fill="#5A3220" stroke="#211A14" stroke-width="2.5"/><path d="M5 29h30v2a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z" fill="#E08A33" stroke="#211A14" stroke-width="2.5" stroke-linejoin="round"/></svg>
       <b>Burger House</b>
     </a>
-    <div class="farbwahl" role="group" aria-label="Farbe des Entwurfs" title="Für Sie in zwei Farben vorbereitet. Gefällt Ihnen der Entwurf, wählen wir gemeinsam die passende Farbe aus.">
-      <span class="fw-text">Zwei Farben zur Auswahl</span><span class="fw-kurz">2 Farben</span>
-      <div class="fw-punkte"><button type="button" class="fw-punkt an" data-farbe="gruen" aria-pressed="true" aria-label="Grün"></button><button type="button" class="fw-punkt" data-farbe="senf" aria-pressed="false" aria-label="Senfgelb"></button></div>
-    </div>
     <a class="kopf-tel" href="tel:+41719900428" aria-label="Anrufen: 071 990 04 28">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
       <span>071 990 04 28</span>
@@ -1008,7 +1009,7 @@ html body .bau-knoepfe{margin-top:6px}
       <p style="margin:14px 0 0;font-weight:500;color:var(--grau);max-width:30em">Tippen Sie auf eine Zutat, und sie kommt auf den Burger. Nochmals tippen, und sie kommt weg. Gefällt er Ihnen? Legen Sie ihn auf&nbsp;die&nbsp;Abholliste.</p>
       <div class="zutaten" id="zutaten"></div>
       <div class="bau-zeile">
-        <span class="bau-liste" id="bauListe">Ihr Burger: Brot · Käse · Rösti · Fleisch · Brot</span>
+        <span class="bau-liste" id="bauListe">Ihr Burger: Brot&nbsp;· Käse&nbsp;· Rösti&nbsp;· Fleisch&nbsp;· Brot</span>
       </div>
       <div class="bau-knoepfe">
         <button class="btn btn-call" type="button" id="bauRein"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 11h18l-1.6 16.2a2 2 0 0 1-2 1.8H10.6a2 2 0 0 1-2-1.8z" fill="currentColor"/><path d="M11.5 13V9.5a4.5 4.5 0 0 1 9 0V13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Auf die Abholliste</button>
@@ -1403,11 +1404,13 @@ function passen(){
   bb.style.transform=(y?"translateY("+y.toFixed(1)+"px) ":"")+"scale("+f.toFixed(3)+")";
   bu.style.setProperty("--bau-y",y.toFixed(1)+"px");bu.style.setProperty("--bau-f",f.toFixed(3));
 }
+function bauMitte(){/* 23.12 nur echte Schichten zwischen Deckel und Boden: Funke und Dampf am Burger zaehlen nicht mit */
+  return [].filter.call(bb.children,function(c){var a=c.dataset&&c.dataset.art;return c.classList.contains("schicht")&&a&&a!=="deckel"&&a!=="boden";});}
 function zeigen(){
   var namen=["Brot"];
-  [].slice.call(bb.children).slice(1,-1).forEach(function(c){if(c.dataset.weg)return;namen.push(c.dataset.extra==="fleisch"?"Extra Fleisch":ART[c.dataset.art].n);});
+  bauMitte().forEach(function(c){if(c.dataset.weg)return;namen.push(c.dataset.extra==="fleisch"?"Extra Fleisch":ART[c.dataset.art].n);});
   namen.push("Brot");
-  liste.textContent="Ihr Burger: "+namen.join(" · ");
+  liste.textContent="Ihr Burger: "+namen.join("\u00a0· ");
   [].forEach.call(zt.children,function(b){var drin=extra.indexOf(b.dataset.k)>-1;b.setAttribute("aria-pressed",drin?"true":"false");b.classList.toggle("drin",drin);});
   passen();
 }
@@ -1688,7 +1691,7 @@ wacks.forEach(function(w){w.addEventListener("animationend",function(){w.classLi
     iZ=W.length;/* ab hier steckt sie im Ziel-Becher, sobald die Spitze an der Linie ist */
     if(tunken){
       if(von!==name)pkt(zx,P.sy+P.tief,P.lean*.6,230,"still");
-      else if(!(neu.f===P.fill&&neu.l>=LMIN)){var tz=Math.max(y-P.sy,P.tief*.6);pkt(x,P.sy+tz,P.lean*.6,150+(P.sy+tz-y)*3,"still");}
+      else if(!(neu.f===P.fill&&neu.l>=Math.min(LMAX,P.tief-5.5)-1)){pkt(zx+(x-zx)*.5,P.sy+P.tief,P.lean*.6,150+Math.max(0,P.sy+P.tief-y)*3,"still");}
       pkt(zx+(x-zx)*.35,P.sy-20,P.lean*.4,170+(y-P.sy+20)*2.1,"still",function(){tropf(P);home=name;ende.y=P.sy+ruhe(P);});
       pkt(x,y,P.lean*.4,230,"still");
     }
@@ -1700,7 +1703,7 @@ wacks.forEach(function(w){w.addEventListener("animationend",function(){w.classLi
     lauf={topf:function(){if(hinaus&&idx===1&&st.y>V.sy-UEBER)return von;if(idx>iZ&&st.y>P.sy-UEBER)return name;return null;}};
     function f(t){
       if(t0===null)t0=t;
-      while(t-t0>=Q[idx].d){t0+=Q[idx].d;st.x=Q[idx].x;st.y=Q[idx].y;st.rot=Q[idx].rot;st.sc=1;if(Q[idx].an)Q[idx].an();idx++;
+      while(t-t0>=Q[idx].d){t0+=Q[idx].d;st.x=Q[idx].x;st.y=Q[idx].y;st.rot=Q[idx].rot;st.sc=1;if(tunken&&idx>iZ&&Q[idx].y>P.sy){if(!gewellt){gewellt=true;welle(P);}benetzen(P,Q[idx].y-P.sy);}/* 23.12 auch am Wegpunkt selbst: bei einem ausgelassenen Bild bleibt die Sauce sonst zu kurz */if(Q[idx].an)Q[idx].an();idx++;
         if(idx>=n){lauf=null;busy=false;fry.style.willChange="";zeichnen();return;}}
       var b=Q[idx],a=Q[idx-1],q=Math.max(0,(t-t0)/b.d);
       st.x=herm(a.x,b.x,a.vx,b.vx,b.d,q);st.y=herm(a.y,b.y,a.vy,b.vy,b.d,q);st.rot=herm(a.rot,b.rot,a.vr,b.vr,b.d,q);st.sc=herm(a.sc,b.sc,0,0,b.d,q);
@@ -1732,12 +1735,12 @@ wacks.forEach(function(w){w.addEventListener("animationend",function(){w.classLi
     var dip=document.querySelector(".dip-tipp");if(dip)dip.classList.add("weg");
     drag.ls=now;(function loop(){if(!drag)return;takt();raf=requestAnimationFrame(loop);})();
   }
-  function takt(){var d=drag,t=performance.now(),dt=Math.min(40,Math.max(0,t-d.ls));d.ls=t;schritt(dt);zeichnen();}
+  function takt(){var d=drag,t=performance.now(),dt=Math.min(40,Math.max(0,t-d.ls));d.ls=t;d.seit=(d.seit||0)+dt;d.neu=d.seit<450?1:Math.max(0,(650-d.seit)/200);schritt(dt);zeichnen();}
   /* Abstand zum Zeiger klingt weich ab (gedaempfte Feder), ohne Sprung in der Geschwindigkeit */
   function feder(d,dt){/* Steife zieht weich an, Daempfung ist von Anfang an voll: kein Ruck beim Start, kein Nachlaufen */
     var n=Math.max(1,Math.ceil(dt/4)),h=dt/n,i,w;
-    for(i=0;i<n;i++){d.wt+=h;w=.010+.013*Math.min(1,d.wt/100);w*=w;
-      d.kvx+=(-w*d.kx-.042*d.kvx)*h;d.kx+=d.kvx*h;d.kvy+=(-w*d.ky-.042*d.kvy)*h;d.ky+=d.kvy*h;}
+    var nf=d.neu||0,c=.042+.012*nf;for(i=0;i<n;i++){d.wt+=h;w=.010+.013*Math.min(1,d.wt/100);if(nf>0)w+=(.017+.012*Math.min(1,d.wt/45)-w)*nf;/* 23.12 kurz nach dem Greifen straffer: die Pommes ist gleich bei der Hand */w*=w;
+      d.kvx+=(-w*d.kx-c*d.kvx)*h;d.kx+=d.kvx*h;d.kvy+=(-w*d.ky-c*d.kvy)*h;d.ky+=d.kvy*h;}
     if(Math.abs(d.kx)<.03&&Math.abs(d.kvx)<.002)d.kx=d.kvx=0;if(Math.abs(d.ky)<.03&&Math.abs(d.kvy)<.002)d.ky=d.kvy=0;}
   /* 23.12 Tempo von Hand und Pommes ueber mindestens 10 ms gemessen: Zeiger-Ereignisse und Bilder wechseln sich ab, ein einzelner Schritt sagt nichts */
   function tempo(d,fx,fy){d.afx+=fx;d.afy+=fy;if(d.sa<10)return;var q=1-Math.exp(-d.sa/12);
@@ -1763,12 +1766,12 @@ wacks.forEach(function(w){w.addEventListener("animationend",function(){w.classLi
     var eil=Math.max(0,Math.min(1,(Math.sqrt(d.tvx*d.tvx+d.tvy*d.tvy)-.1)/.3));d.sog+=(1-eil-d.sog)*(1-Math.exp(-dt/90));
     if(drin){P=POT[drin];
       if(ty<P.sy-UEBER&&st.y<=P.sy-UEBER)drin=null;/* nach oben heraus */
-      else if(Math.abs(tx-P.cx)>P.rx+11){if(st.y>P.sy-1)tropf(P);d.raus=drin;d.rv=0;drin=null;d.schweb=null;}/* zur Seite gezogen: erst senkrecht aus der Sauce */
+      else if(Math.abs(tx-P.cx)>P.rx+11||(Math.abs(tx-P.cx)>P.w+4&&(tx-P.cx)*d.tvx>0&&Math.abs(d.tvx)>.1&&d.tvy<.06)){d.frueh=Math.abs(tx-P.cx)<=P.rx+11;/* 23.12 zuegig nach aussen gezogen: sofort herausheben, nicht erst hinter dem Becherrand */if(st.y>P.sy-1)tropf(P);d.raus=drin;d.rv=0;drin=null;d.schweb=null;}/* zur Seite gezogen: erst senkrecht aus der Sauce */
     }
     if(d.raus){P=POT[d.raus];
-      if(Math.abs(tx-P.cx)<=P.rx+3&&ty>P.sy){drin=d.raus;d.raus=null;z0="";}/* Zeiger kam zurueck */
+      if(Math.abs(tx-P.cx)<=(d.frueh?P.w-2:P.rx+3)&&ty>P.sy){drin=d.raus;d.raus=null;z0="";}/* Zeiger kam zurueck */
       else{/* weich anfahren, oben wieder langsamer werden */
-        d.rv=Math.min(d.rv+.0065*dt,.15+Math.sqrt(Math.max(0,.012*(st.y-P.sy+UEBER))));st.y-=d.rv*dt;st.x=klemm(P,st.x);
+        d.rv=Math.min(d.rv+.011*dt,.2+Math.sqrt(Math.max(0,.02*(st.y-P.sy+UEBER))));st.y-=d.rv*dt;st.x=klemm(P,st.x);
         if(st.y>P.sy-UEBER){tempo(d,st.x-xa,st.y-ya);d.py=ty;d.ltx=tx;d.lty=ty;return;}
         d.raus=null;d.fvx=0;d.fvy=-d.rv;z0="r";}
     }
@@ -1905,7 +1908,7 @@ function schluessel(name,sch){return name+"|"+(sch||[]).join(",");}
 function menge(key){var d=korb.filter(function(x){return x.key===key;})[0];return d?d.n:0;}
 function eins_weniger(key){for(var i=0;i<korb.length;i++){if(korb[i].key===key){korb[i].n--;if(korb[i].n<1)korb.splice(i,1);break;}}korbZeigen();if(!korb.length)korbKnopf.hidden=true;else stupsen();}
 /* Zähler und Minus dort, wo man hinzufügt */
-function bauSchichten(){var mitte=[].slice.call(bb.children).slice(1,-1).filter(function(c){return !c.dataset.weg;});return ["deckel"].concat(mitte.map(function(c){return c.dataset.art;})).concat(["boden"]);}
+function bauSchichten(){var mitte=bauMitte().filter(function(c){return !c.dataset.weg;});return ["deckel"].concat(mitte.map(function(c){return c.dataset.art;})).concat(["boden"]);}
 function abgleichen(){
   [].forEach.call(document.querySelectorAll(".gericht .plus"),function(b){
     var n=menge(schluessel(b.dataset.name,b.dataset.schichten.split(","))),mi=b.parentNode.querySelector(".minus"),g=b.closest(".gericht");
@@ -1942,7 +1945,7 @@ function fliegen(quelle,inhalt,fertig){
   an.onfinish=function(){f.remove();fertig();stupsen();};
 }
 document.getElementById("bauRein").addEventListener("click",function(){
-  var mitte=[].slice.call(bb.children).slice(1,-1).filter(function(c){return !c.dataset.weg;});
+  var mitte=bauMitte().filter(function(c){return !c.dataset.weg;});
   var sch=["deckel"].concat(mitte.map(function(c){return c.dataset.art;})).concat(["boden"]);
   var namen=mitte.map(function(c){return c.dataset.extra==="fleisch"?"Extra Fleisch":ART[c.dataset.art].n;});
   fliegen(bb,stapel(sch,"k-stapel"),function(){rein({name:"Ihr Burger",sub:namen.join(" · "),schichten:sch});});
@@ -2024,8 +2027,7 @@ korbZeigen();
     if(meta)meta.setAttribute("content",f==="senf"?"#F4B731":"#8CC63F");
     if(weich)try{localStorage.setItem("bhFarbe3",f);}catch(e){}
   }
-  var f0="gruen";try{f0=localStorage.getItem("bhFarbe3")||"gruen";}catch(e){}
-  var q=/farbe=(senf|gruen)/.exec(location.search);if(q)f0=q[1];
+  var f0="gruen";/* 23.12 live: nur die gruene Fassung, ohne Umschalter */
   setze(f0,false);
   pk.forEach(function(b){b.addEventListener("click",function(){setze(b.dataset.farbe,true);});});
 })();
@@ -2212,7 +2214,7 @@ html body .zutat.drin:not(#zz)::after{visibility:visible}
 html body .bau-zeile .bau-liste:not(#zz){flex:1 1 100%;min-height:var(--blh,auto)}
 </style>
 <script>/* Höhe der Liste = Höhe mit allen Zutaten, damit nichts wächst */
-(function(){var l=document.getElementById("bauListe");if(!l)return;function f(){var t=l.innerHTML;l.style.minHeight="0";l.textContent="Ihr Burger: Brot · Rösti · Käse · Speck · Salat · Tomate · Zwiebeln · Gurken · Fleisch · Extra Fleisch · Käse · Speck · Brot";var h=l.offsetHeight;l.innerHTML=t;l.style.minHeight=h+"px"}f();addEventListener("resize",f);addEventListener("load",f);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f)})();</script>
+(function(){var l=document.getElementById("bauListe");if(!l)return;function f(){var t=l.innerHTML;l.style.minHeight="0";l.textContent="Ihr Burger: Brot\u00a0· Rösti\u00a0· Käse\u00a0· Speck\u00a0· Salat\u00a0· Tomate\u00a0· Zwiebeln\u00a0· Gurken\u00a0· Fleisch\u00a0· Extra Fleisch\u00a0· Käse\u00a0· Speck\u00a0· Brot";var h=l.offsetHeight;l.innerHTML=t;l.style.minHeight=h+"px"}f();addEventListener("resize",f);addEventListener("load",f);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f)})();</script>
 <script id="bild-nachladen-js">
 /* Bild-Nachladen 20.12.2026, v3 (v2 + Kurzschreibweise mit var(), genau ein Versuch je Fehler): Foto oder Hintergrund, das beim ersten Mal nicht kam (z. B. GitHub 503),
    wird bis zu 3 Mal neu geholt (nach 1,5 / 4 / 10 s, Adresse mit ?r=N) und noch einmal, wenn das Netz zurueckkommt.
@@ -2350,5 +2352,49 @@ const P=punkte(t),i=rund(P,g.a),z=P[i+d];if(z===undefined)return;const n=++lauf,
 const weiter=()=>(rund(P,t.scrollLeft)-i)*d>0,hin=()=>{ziel={t,p:z,z:performance.now()};t.scrollTo({left:z,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})};
 const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){if(!weiter())hin();return}still=h>1?0:still+1;if(still>7){if(!weiter())hin();return}if(performance.now()-t0<2500)requestAnimationFrame(sieh)};requestAnimationFrame(sieh)},o)})();</script>
 <script>/* 23.12 alles steht: Inhalt zeigen (Schriften hoechstens 0,3 s abwarten) */(function(){var f=window.__bhDa||function(){};try{Promise.all(window.__bhSchrift||[]).then(f,f);}catch(e){f();}setTimeout(f,300);})();</script>
+<style id="tippen-23-12">/* 23.12 Telefon und Tablet: eigene Antwort auf die Beruehrung statt des blauen Aufblitzens */html{-webkit-tap-highlight-color:transparent}
+/* Dinge ohne eigene Maus-Antwort im ersten Look (Note, Zeit, Stichwort): beim Beruehren ein wenig groesser, weich zurueck. Nur mit der Klasse des Tipp-Skripts, am Rechner aendert sich nichts */
+.note .zahl{transition:color .2s ease,text-shadow .2s ease,scale .4s ease}.chips span{transition:background-color .2s ease,color .2s ease,scale .4s ease}.zeiten .zz span{transition:border-color .2s ease,box-shadow .2s ease,background-color .2s ease,scale .4s ease}
+.note.jr-beruehrt .zahl{scale:1.07;transition-duration:.18s}.chips span.jr-beruehrt{scale:1.07;transition-duration:.18s}.zeiten .zz span.jr-beruehrt{scale:1.07;transition-duration:.18s}</style>
+<script id="tippen-v3-23-12">
+/* tippen_v3 (wie v2, dazu: nach dem Tippen bleibt :hover nicht kleben, auch beim Samsung mit S Pen): Auf dem Handy wirkt eine Berührung wie das Überfahren mit der Maus. Scrollen löst nichts aus. */
+(function(){
+  if(!(navigator.maxTouchPoints>0||'ontouchstart' in window))return; /* auch Samsung mit S Pen und Tablets */
+  var K='jr-beruehrt',F='jr-finger',H=document.documentElement,MIN=450,WEG=8,css='',alt=null,zeit=0,x0=0,y0=0,ab=null;
+  function regeln(liste){
+    for(var i=0;i<liste.length;i++){var r=liste[i];
+      if(r.selectorText){
+        if(r.selectorText.indexOf(':hover')<0||!r.style||!r.style.cssText)continue;
+        var s=r.selectorText.split(/,(?![^(]*\))/).filter(function(t){return t.indexOf(':hover')>=0}).map(function(t){return t.replace(/:hover/g,'.'+K)}).join(',');
+        css+=s+'{'+r.style.cssText+'}\n';
+        if(r.selectorText.indexOf(F)<0)try{r.selectorText=r.selectorText.replace(/:hover/g,':hover:where(html:not(.'+F+') *)')}catch(e){} /* gilt nur, solange kein Finger im Spiel ist */
+      }else if(r.cssRules){
+        var m=r.media&&r.media.mediaText;
+        if(m&&/hover|pointer/.test(m)){ /* Maus-Block: nur die Breite weiter beachten */
+          var b=(m.match(/\((?:min|max)-(?:width|height)[^)]*\)|\((?:width|height)\s*[<>][^)]*\)/g)||[]).join(' and ');
+          if(b&&!matchMedia(b).matches)continue; if(/prefers-reduced-motion:\s*reduce/.test(m))continue;
+          regeln(r.cssRules);
+        }else if(m){var v=css;css='';regeln(r.cssRules);css=v+(css?'@media '+m+'{'+css+'}\n':'')}
+        else regeln(r.cssRules);
+      }
+    }
+  }
+  function bauen(){css='';[].forEach.call(document.styleSheets,function(s){try{regeln(s.cssRules)}catch(e){}});
+    var t=document.createElement('style');t.textContent=css;document.head.appendChild(t)}
+  function weg(){clearTimeout(ab);if(alt){alt.forEach(function(e){e.classList.remove(K)});alt=null}}
+  function an(e){if(e.touches.length>1)return weg();
+    weg();H.classList.add(F);var p=e.touches[0];x0=p.clientX;y0=p.clientY;zeit=Date.now();alt=[];
+    for(var n=e.target;n&&n.nodeType===1&&n!==document.body;n=n.parentElement){n.classList.add(K);alt.push(n)}}
+  function los(){if(!alt)return;clearTimeout(ab);ab=setTimeout(weg,Math.max(120,MIN-(Date.now()-zeit)))}
+  function start(){bauen();var o={passive:true,capture:true};
+    addEventListener('touchstart',an,o);
+    addEventListener('touchmove',function(e){var p=e.touches[0];if(alt&&Math.abs(p.clientX-x0)+Math.abs(p.clientY-y0)>WEG)weg()},o);
+    addEventListener('touchend',los,o);addEventListener('touchcancel',weg,o);
+    addEventListener('pointermove',function(e){if(e.pointerType==='mouse'&&Date.now()-zeit>1200)H.classList.remove(F)},o)} /* echte Maus: wieder wie am Computer */
+  if(document.readyState==='complete')start();else addEventListener('load',start);
+})();
+</script>
+<script>/* 23.12 zu tippen_v3: nach dem Blaettern haelt «rollt» die Speisekarten still (gedacht fuer die Maus) – beim Beruehren gilt das nicht, die Karte antwortet sofort */
+(function(){if(!(navigator.maxTouchPoints>0||"ontouchstart" in window))return;addEventListener("touchstart",function(){document.documentElement.classList.remove("rollt");},{passive:true,capture:true});})();</script>
 </body>
 </html>
