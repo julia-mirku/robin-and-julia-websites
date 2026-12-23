@@ -34,7 +34,8 @@ html.farbwechsel *,html.farbwechsel *::before,html.farbwechsel *::after{transiti
 :is(.band,.tal) :focus-visible{outline-color:var(--senf)}.serviette :focus-visible{outline-color:var(--grill)}/* 22.12 Tastatur-Rahmen: Grün auf Grün und auf Weiss war nicht zu sehen */
 .korb-form input:focus-visible,.korb-form select:focus-visible,.korb-form textarea:focus-visible{outline:none}
 svg:focus,g:focus{outline:none}
-.rv:not(.live) :is(.btn,.plus,.zutat,.dazu-btn,.leer,.wk-btn,.sv-pfeil),.rv.gericht:not(.live){pointer-events:none}
+.rv:not(.live):not(.da) :is(.btn,.plus,.zutat,.dazu-btn,.leer,.wk-btn,.sv-pfeil),.rv.gericht:not(.live):not(.da){pointer-events:none}
+@media not all and (any-pointer:coarse){.rv:not(.live) :is(.btn,.plus,.zutat,.dazu-btn,.leer,.wk-btn,.sv-pfeil),.rv.gericht:not(.live){pointer-events:none}}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--weiss);color:var(--text);font:400 17px/1.55 Figtree,system-ui,sans-serif;overflow-x:hidden}
 img,svg{display:block;max-width:100%}
@@ -1231,7 +1232,7 @@ else{
 hb.addEventListener("click",function(){if(mausMQ&&mausMQ.matches)return;if(hb.classList.contains("bereit")){hb.classList.toggle("offen");hinweis.classList.remove("an");}});
 
 /* ---- Mini-Burger in der Karte ---- */
-[].forEach.call(document.querySelectorAll(".gericht"),function(g){g.addEventListener("click",function(){if(g.classList.contains("live")&&!window.matchMedia("(hover: hover)").matches)g.classList.toggle("offen");});});
+[].forEach.call(document.querySelectorAll(".gericht"),function(g){g.addEventListener("click",function(){if(!window.matchMedia("(hover: hover)").matches)g.classList.toggle("offen");});});
 [].forEach.call(document.querySelectorAll(".mini"),function(m){m.dataset.schichten.split(",").forEach(function(k){m.appendChild(schicht(k));});dicht(m);});
 
 /* ---- Bau dein Burger ---- */
@@ -1835,7 +1836,7 @@ korbZeigen();
 (function(){
   var k=document.getElementById("wegKarte");if(!k)return;
   var lauf=document.getElementById("wkLaeufer"),info=document.getElementById("wkInfo");
-  var W={1:{p:document.getElementById("weg1"),t:"<b>480 m</b> · ca. 6 Min. zu Fuss vom Bahnhof Wattwil"},2:{p:document.getElementById("weg2"),t:"<b>650 m</b> · ca. 9 Min. zu Fuss von der Kantonsschule Wattwil"}};
+  var W={1:{p:document.getElementById("weg1"),t:""},2:{p:document.getElementById("weg2"),t:""}};
   var raf=null,gestartet=false;
   var hz=document.getElementById("wkHeute");if(hz){var jj=jetztZH();hz.textContent=TAGE[jj.t]+": "+ZEIT[jj.t].map(function(z){return z[0]+"–"+z[1];}).join(" und ")+" Uhr";}
   function zeige(n){
