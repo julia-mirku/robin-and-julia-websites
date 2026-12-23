@@ -536,11 +536,7 @@ html.nb-off .top{top:0}
 .strip figure:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.34) 46%,transparent 60%);transform:translateX(-120%);pointer-events:none}
 @media (hover:hover){.live .strip figure:hover:after{transform:translateX(120%);transition:transform .9s var(--ease)}}
 @media (max-width:700px){.strip figure{transform:scale(.92)}.strip figure.f{transform:none}}
-/* 6 Tipp-Glanz + Knöpfe */
-.splash{position:fixed;z-index:96;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;pointer-events:none;border:2px solid var(--pick-hi);animation:splash .55s ease-out forwards}
-.splash:after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--pick);animation:splashd .55s ease-out forwards}
-@keyframes splash{from{transform:scale(.2);opacity:1}to{transform:scale(1.5);opacity:0}}
-@keyframes splashd{from{transform:scale(1.4)}to{transform:scale(0)}}
+/* 6 Knöpfe */
 .btn{position:relative;overflow:hidden}
 .btn:after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);transform:translateX(-160%) skewX(-18deg);pointer-events:none}
 @media (hover:hover){.btn:hover:after{transform:translateX(320%) skewX(-18deg);transition:transform .75s var(--ease)}}
@@ -1660,8 +1656,6 @@ const wandChipNo=()=>{const s=$('#wandChipNo');if(!s)return;const f=!!picked&&!w
 /* Set-Studio am Telefon: Knopf bleibt unter dem Finger, auch wenn die Karte darueber waechst */
 {const at=$('#atelier');let b=null,y0=0;const halt=()=>{if(!b||!b.isConnected)return;const d=b.getBoundingClientRect().top-y0;if(Math.abs(d)>1&&Math.abs(d)<240)scrollBy({top:d,behavior:'instant'})};
  at&&at.addEventListener('click',e=>{b=null;if(innerWidth>900||!e.isTrusted)return;const k=e.target.closest('.ctrl button');if(!k||k.offsetParent===null)return;b=k;y0=k.getBoundingClientRect().top;setTimeout(halt,0);requestAnimationFrame(()=>{halt();b=null})},true)}
-/* 6 Tipp-Glanz */
-addEventListener('pointerdown',e=>{if(!hero.classList.contains('live')||e.button>0)return;if(e.target.closest('input,.regal-in'))return;const s=document.createElement('span');s.className='splash';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);setTimeout(()=>s.parentNode&&s.parentNode.removeChild(s),600)},{passive:true});
 /* 5 Lackband läuft mit der Galerie */
 {const st=$('#strip');if(st){const up=()=>{const max=st.scrollWidth-st.clientWidth||1;st.parentNode.style.setProperty('--rp',(st.scrollLeft/max*100)+'%');
   if(matchMedia('(max-width:700px)').matches){const c=st.getBoundingClientRect();let best=null,bd=1e9;$$('#strip figure').forEach(f=>{const r=f.getBoundingClientRect();const d=Math.abs(r.left+r.width/2-(c.left+c.width/2));f.classList.remove('f');if(d<bd){bd=d;best=f}});best&&best.classList.add('f')}};
