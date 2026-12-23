@@ -11,7 +11,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700;800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/hero_gt3rs.jpg" media="(min-width: 861px)" fetchpriority="high">
-<link rel="preload" as="image" href="img/hero_gt3rs_m.jpg" media="(max-width: 860px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" href="img/hero_gt3rs_m2.avif" media="(max-width:560px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero_gt3rs.jpg" imagesrcset="img/hero_gt3rs_m.jpg 1200w, img/hero_gt3rs.jpg 2400w" imagesizes="100vw" media="(min-width:561px) and (max-width:860px)" fetchpriority="high">
 <style>
 :root{
   --nacht:#0F1012; --anthrazit:#1C1E21; --stahl:#2A2D31; --stahl2:#3A3D42;
@@ -712,7 +713,7 @@ html body #bewertungen .haken{row-gap:22px}
   <div class="tor-rahmen">
     <div class="tor" id="tor">
       <div class="dias">
-        <img class="dia an" id="hero-img" src="img/hero_gt3rs.jpg" srcset="img/hero_gt3rs_m.jpg 1200w, img/hero_gt3rs.jpg 2400w" sizes="(min-width:861px) 90vw, 100vw" fetchpriority="high" decoding="async" alt="Gelber Porsche 911 GT3 RS vor dem orangen Eingang der Garage Bergerspeed" width="2400" height="1800" style="--op:50% 64%;--opm:50% 64%">
+        <picture><source type="image/avif" media="(max-width:560px)" srcset="img/hero_gt3rs_m2.avif"><img class="dia an" id="hero-img" src="img/hero_gt3rs.jpg" srcset="img/hero_gt3rs_m.jpg 1200w, img/hero_gt3rs.jpg 2400w" sizes="(min-width:861px) 90vw, 100vw" fetchpriority="high" decoding="async" alt="Gelber Porsche 911 GT3 RS vor dem orangen Eingang der Garage Bergerspeed" width="2400" height="1800" style="--op:50% 64%;--opm:50% 64%"></picture>
       </div>
     </div>
     <div class="tor-leiste">
@@ -1169,7 +1170,8 @@ if(window.matchMedia('(hover:hover)').matches){
   heroEl.addEventListener('mouseenter',function(){ diaPause=true; clearTimeout(diaT); });
   heroEl.addEventListener('mouseleave',function(){ diaPause=false; diaPlan(); });
 }
-diaStart();
+/* 23.12.: die übrigen Autos erst laden, wenn das erste da ist */
+if(himg.complete) diaStart(); else { himg.addEventListener("load",diaStart,{once:true}); himg.addEventListener("error",diaStart,{once:true}); }
 /* Wischen quer über das Foto (Telefon) */
 var wx=0, wy=0, wAn=false;
 tor.addEventListener('touchstart',function(e){ var t=e.touches[0]; wx=t.clientX; wy=t.clientY; wAn=e.touches.length===1; },{passive:true});
