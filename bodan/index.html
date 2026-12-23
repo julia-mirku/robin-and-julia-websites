@@ -75,6 +75,9 @@ body{position:relative}
 .kopf{position:fixed;inset:0 0 auto;z-index:40;height:calc(var(--hh) + env(safe-area-inset-top));padding:env(safe-area-inset-top) 16px 0;display:flex;align-items:center;gap:12px;color:var(--creme);transition:background-color .35s,color .35s,box-shadow .35s}
 .kopf.hell{background:rgba(172,184,195,.55);-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1);color:var(--tinte);box-shadow:0 1px 0 rgba(42,33,28,.08)}
 .kopf.dunkel{color:var(--tinte)}
+/* 23.12: auf dem ersten Bild dunkle Schrift wie im Titel, sobald das Bild heranfährt wieder hell mit weichem Schatten */
+@media (min-width:900px) and (min-height:521px){.kopf:not(.hell) nav a,.kopf:not(.hell) .tel{text-shadow:0 1px 2px rgba(16,20,24,.6),0 0 10px rgba(16,20,24,.45)}
+.kopf.vorn:not(.hell) nav a,.kopf.vorn:not(.hell) .tel{color:var(--tinte);text-shadow:0 0 14px rgba(240,234,224,.9),0 0 4px rgba(240,234,224,.8)}}
 .logo{display:block;width:112px;height:34px;background:currentColor;-webkit-mask:url(img/bodan_logo.svg) left center/contain no-repeat;mask:url(img/bodan_logo.svg) left center/contain no-repeat;flex:none}
 .kopf nav{display:none;margin-left:auto;gap:2px}
 .kopf nav a{padding:9px 12px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px;transition:background-color .2s,color .2s}
@@ -95,7 +98,8 @@ body{position:relative}
 .buehne .bild{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .schleier{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(24,30,36,.42) 0,rgba(24,30,36,0) 16%,rgba(24,30,36,0) 50%,rgba(24,30,36,.74) 84%,rgba(24,30,36,.92) 100%);opacity:0;z-index:1}
 .nachher{position:absolute;left:20px;right:20px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:2;opacity:0;transform:translateY(16px);pointer-events:none}
-.nachher .kick{color:var(--gold-l);text-shadow:0 1px 10px rgba(16,20,24,.7),0 0 2px rgba(16,20,24,.6)}
+.nachher .kick{color:var(--creme);text-shadow:0 1px 2px rgba(16,20,24,.85),0 0 8px rgba(16,20,24,.6),0 0 16px rgba(16,20,24,.5)}
+@media (max-width:399px){.nachher .kick{letter-spacing:.15em}}
 .nachher h1{font:400 clamp(46px,12vw,104px)/.95 var(--serif);margin:0 0 14px;letter-spacing:-.01em;text-shadow:0 2px 30px rgba(0,0,0,.35)}
 .nachher p{margin:0 0 22px;max-width:34ch;font-size:17px;color:rgba(247,241,231,.92)}
 .nachher .reihe{display:flex;flex-wrap:wrap;gap:10px}
@@ -140,7 +144,7 @@ body{position:relative}
 .stunde img{width:100%;height:100%;object-fit:cover}
 .stunde::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,18,12,0) 45%,rgba(28,18,12,.78) 100%)}
 .stunde div{position:absolute;left:14px;right:14px;bottom:12px;z-index:1;color:var(--creme)}
-.stunde small{display:block;font:600 11px/1 var(--text);letter-spacing:.18em;color:var(--gold-l);margin-bottom:6px}
+.stunde small{display:block;font:600 11px/1 var(--text);letter-spacing:.18em;color:var(--creme);text-shadow:0 1px 2px rgba(16,20,24,.85),0 0 8px rgba(16,20,24,.6);margin-bottom:6px}
 .stunde b{display:block;font:400 26px/1.05 var(--serif)}
 .stunde p{margin:6px 0 0;font-size:14px;line-height:1.4;color:rgba(247,241,231,.88)}
 @media (hover:hover){html:not(.maus) .stunde:hover,.stunde.hoch{transform:translateY(-4px);box-shadow:0 22px 44px rgba(60,45,35,.24)}}
@@ -744,6 +748,7 @@ klebe.appendChild($('tGemeinsam').content.cloneNode(true));
 var ag=D.createElement('div');ag.className='ausgang';ag.setAttribute('aria-hidden','true');
 var sz=klebe.querySelector('.szene'),et=klebe.querySelector('.eintritt'),vh=klebe.querySelector('.vorhang'),sl=klebe.querySelector('.schleier'),na=klebe.querySelector('.nachher'),fz=klebe.querySelector('.fusszeile'),hw=klebe.querySelector('.hinweis');
 klebe.insertBefore(ag,na);
+var bi=sz.querySelector('img');bi.addEventListener('load',function(){render(p)});
 sl.style.transition='none';hw.style.transition='opacity .3s ease';
 /* Texte nur ganz oder gar nicht: Zustand per Schwelle, Ein-/Ausblenden über Zeit (Julia: kein halbdurchsichtiger Titel beim Anhalten) */
 na.style.transition='opacity .45s ease,visibility .45s';na.style.transform='none';et.style.transition='opacity .4s ease';if(vh)vh.style.transition='opacity .4s ease';fz.style.transition='opacity .35s ease,visibility .35s';
@@ -764,7 +769,7 @@ function render(q){
   var sc=1+(mob?0.32:0.55)*z+0.05*x;
   sz.style.transform='translate3d(0,'+(-4*x).toFixed(3)+'%,0) scale('+sc.toFixed(4)+')';
   var vorne=q<0.12;et.style.opacity=vorne?'1':'0';if(vh)vh.style.opacity=vorne?'1':'0';
-  hw.style.opacity=q<0.04?'1':'0';
+  hw.style.opacity=q<0.04?'1':'0';kopf.classList.toggle('vorn',q<0.04&&bi.complete&&bi.naturalWidth>0);
   sl.style.opacity=cl((q-0.12)/0.33).toFixed(3);
   var r=na.getBoundingClientRect(),kh=kopf.offsetHeight,frei=r.top>kh+40;
   var da=q>=0.32&&frei;na.style.opacity=da?'1':'0';na.style.pointerEvents=da?'auto':'none';na.style.visibility=da?'visible':'hidden';
