@@ -3007,5 +3007,69 @@ footer.foot .logo b{font-size:22px!important}footer.foot .jr-fuss a{border-botto
 }
 @media (max-width:389px){.mini{width:80px;right:12px}#segFin,#segFx,#segEx,#atelier .result,#atelier .set-go,#atelier .alle-preise{margin-right:88px}#atelier .set-go,#atelier .alle-preise{width:calc(100% - 88px);font-size:15px}}
 </style>
+<script id="tippen-23-12">
+/* tippen_v2: Auf dem Handy wirkt eine Berührung wie das Überfahren mit der Maus. Scrollen löst nichts aus. */
+(function(){
+  if(!(navigator.maxTouchPoints>0||'ontouchstart' in window))return; /* auch Samsung mit S Pen und Tablets */
+  var K='tipp',MIN=450,WEG=8,css='',alt=null,zeit=0,x0=0,y0=0,ab=null;
+  function regeln(liste){
+    for(var i=0;i<liste.length;i++){var r=liste[i];
+      if(r.selectorText){
+        if(r.selectorText.indexOf(':hover')<0||!r.style||!r.style.cssText)continue;
+        var s=r.selectorText.split(/,(?![^(]*\))/).filter(function(t){return t.indexOf(':hover')>=0}).map(function(t){return t.replace(/:hover/g,'.'+K)}).join(',');
+        css+=s+'{'+r.style.cssText+'}\n';
+      }else if(r.cssRules){
+        var m=r.media&&r.media.mediaText;
+        if(m&&/hover|pointer/.test(m)){ /* Maus-Block: nur die Breite weiter beachten */
+          var b=(m.match(/\((?:min|max)-(?:width|height)[^)]*\)|\((?:width|height)\s*[<>][^)]*\)/g)||[]).join(' and ');
+          if(b&&!matchMedia(b).matches)continue; if(/prefers-reduced-motion:\s*reduce/.test(m))continue;
+          regeln(r.cssRules);
+        }else if(m){var v=css;css='';regeln(r.cssRules);css=v+(css?'@media '+m+'{'+css+'}\n':'')}
+        else regeln(r.cssRules);
+      }
+    }
+  }
+  function bauen(){css='';[].forEach.call(document.styleSheets,function(s){try{regeln(s.cssRules)}catch(e){}});
+    var t=document.createElement('style');t.textContent=css;document.head.appendChild(t)}
+  function weg(){clearTimeout(ab);if(alt){alt.forEach(function(e){e.classList.remove(K)});alt=null}}
+  function an(e){if(e.touches.length>1)return weg();
+    weg();var p=e.touches[0];x0=p.clientX;y0=p.clientY;zeit=Date.now();alt=[];
+    for(var n=e.target;n&&n.nodeType===1&&n!==document.body;n=n.parentElement){n.classList.add(K);alt.push(n)}}
+  function los(){if(!alt)return;clearTimeout(ab);ab=setTimeout(weg,Math.max(120,MIN-(Date.now()-zeit)))}
+  function start(){bauen();var o={passive:true,capture:true};
+    addEventListener('touchstart',an,o);
+    addEventListener('touchmove',function(e){var p=e.touches[0];if(alt&&Math.abs(p.clientX-x0)+Math.abs(p.clientY-y0)>WEG)weg()},o);
+    addEventListener('touchend',los,o);addEventListener('touchcancel',weg,o)}
+  if(document.readyState==='complete')start();else addEventListener('load',start);
+})();
+/* Beruehren, zweiter Teil: Karten, Bilder und Knoepfe werden kurz groesser oder wackeln. Scrollen bricht ab. */
+(function(){
+  if(!(navigator.maxTouchPoints>0||'ontouchstart' in window)||!Element.prototype.animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var L=[["#segCol button,#segFb button,#segFt button","karte",1.22],[".seg button,.days button,.ptabs button,.chip,.fact,.car-btn,.drawer-x,.palbtn","karte",1.07],[".btn,.set-go,.sum-copy","karte",1.05],[".hero-photo,.gal figure,.studio-pics figure,.stage,.mini","karte",1.035],[".tcard","karte",1.03,".mono",1.12],[".ig-card","karte",1.03,".ig-ico",1.12],[".score","wackel",1.05],[".pcard .prow b","karte",1.06],[".prow","karte",1.03],[".quote,.pcard,.result,.ihrset","karte",1.03],[".logo","wackel",1.05],[".oval","wackel",1.04]],A={
+    karte:function(g){return[{scale:1},{scale:g||1.03,offset:.25},{scale:g||1.03,offset:.65},{scale:1}]},
+    wackel:function(g){g=g||1.06;return[{scale:1,rotate:'0deg'},{scale:g,rotate:'-3deg',offset:.2},{scale:g,rotate:'3deg',offset:.45},{scale:g,rotate:'-1.5deg',offset:.68},{scale:1,rotate:'0deg'}]}
+  },lauf=[],x0,y0;
+  function los(e,art,g){lauf.push(e.animate(A[art](g),{duration:680,easing:'ease-in-out'}))}
+  function halt(){lauf.forEach(function(a){if(a.playState==='running'){var t=a.effect.target,s=getComputedStyle(t),v={scale:s.scale==='none'?1:s.scale,rotate:s.rotate==='none'?'0deg':s.rotate};a.cancel();t.animate([v,{scale:1,rotate:'0deg'}],{duration:140,easing:'ease-out'})}});lauf=[]}
+  var o={passive:true,capture:true};
+  addEventListener('touchstart',function(e){if(e.touches.length>1)return halt();halt();x0=e.touches[0].clientX;y0=e.touches[0].clientY;
+    for(var n=e.target;n&&n.nodeType===1&&n!==document.body;n=n.parentElement)for(var i=0;i<L.length;i++)if(n.matches(L[i][0])){
+      if(n.disabled)return;
+      los(n,L[i][1],L[i][2]);if(L[i][3])[].forEach.call(n.querySelectorAll(L[i][3]),function(k){los(k,'wackel',L[i][4])});return}},o);
+  addEventListener('touchmove',function(e){var p=e.touches[0];if(lauf.length&&Math.abs(p.clientX-x0)+Math.abs(p.clientY-y0)>8)halt()},o);
+  addEventListener('touchcancel',halt,o);
+})();
+/* Bewegungen, die sonst der Maus folgen: Schein im ersten Bild und Licht im Schaufenster */
+(function(){
+  if(!(navigator.maxTouchPoints>0||'ontouchstart' in window))return;
+  var h=document.querySelector('.hero'),a=document.querySelector('.glow-bg .a1'),p=document.querySelector('#pane'),x0,y0,t;
+  function weg(){a.style.translate='0px 0px'}
+  a.style.transition='translate .5s ease-out';
+  addEventListener('touchstart',function(e){var f=e.touches[0],r;x0=f.clientX;y0=f.clientY;
+    if(h.contains(e.target)&&e.touches.length===1){r=h.getBoundingClientRect();clearTimeout(t);a.style.translate=((x0-r.left-r.width*.75)*.3)+'px '+((y0-r.top-r.height*.35)*.2)+'px';t=setTimeout(weg,700)}
+    if(p.contains(e.target)&&p.classList.contains('live')){r=p.getBoundingClientRect();p.style.setProperty('--sx',(x0-r.left)+'px');p.style.setProperty('--sy',(y0-r.top)+'px')}},{passive:true});
+  addEventListener('touchmove',function(e){var f=e.touches[0];if(Math.abs(f.clientX-x0)+Math.abs(f.clientY-y0)>8){clearTimeout(t);weg()}},{passive:true});
+})();
+</script>
 </body>
 </html>
