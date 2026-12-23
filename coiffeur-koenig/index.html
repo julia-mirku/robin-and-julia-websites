@@ -40,7 +40,7 @@ h1,h2{font:400 62px/1.02 Rozha,RozhaE,serif;letter-spacing:-.012em;text-wrap:bal
 .links{align-self:center}.held .offen{display:none}.bild{height:100%;container-type:size;display:flex;align-items:center;justify-content:flex-end}.halt{position:relative;width:min(100cqw,148.148cqh)}
 .marke-gross{display:block;width:100%;filter:drop-shadow(0 2px 2px #0f1a4a40) drop-shadow(0 14px 20px #0f1a4a38)}
 .s1{font:800 30px SofiaC,SofiaE,sans-serif;letter-spacing:.12em}.s2{font:600 17px SofiaC,SofiaE,sans-serif;letter-spacing:.015em}.wert{font:400 58px Rozha,RozhaE,serif}
-.saal.warte{opacity:0}.saal{transition:opacity .25s;position:absolute;left:3%;top:4.444%;width:94%;height:79.63%;object-fit:cover}.drauf{position:absolute;inset:0;width:100%;height:100%}
+.saal.warte{opacity:0}.saal{position:absolute;left:3%;top:4.444%;width:94%;height:79.63%;object-fit:cover}.drauf{position:absolute;inset:0;width:100%;height:100%}
 .stempel{position:absolute;left:-146px;top:-12px;width:170px;color:#131c5c;mix-blend-mode:multiply;opacity:.88;pointer-events:none;transform:rotate(-9deg)}
 .erst span{display:block}.erst i{font-style:normal;white-space:nowrap}@media(min-width:409px) and (max-width:940px),(min-width:1181px){.erst span{white-space:nowrap}}@media(max-width:408px),(min-width:941px) and (max-width:1180px){.erst i{display:block}}
 .stempel text{font-family:SofiaC,SofiaE,sans-serif;fill:currentColor;text-anchor:middle}
@@ -185,6 +185,14 @@ footer span i{font-style:normal}@media(max-width:940px){footer span{line-height:
 /* Auf Gelb nachgezogen: gewählte Zeile und Punkt bei «geschlossen» */
 .zeile{background-image:linear-gradient(#d4a845,#d4a845)}.offen::before{background:#8a5200}
 @media(max-width:380px){.preise{--s:66vw}}
+
+/* Glas: ein einziger ruhiger Papierton, keine Streifen, kein heller Rand */
+.blick{display:none}.kglas{background:#fbf5e6}.kglas::after{box-shadow:inset 0 0 0 1px #0b0906}
+/* Zeile unter der Maus sofort hell, die gewählte bleibt satt */
+.zeile.ueber{background-color:#d4a84573}
+/* Zurück aus der Nähe zügig, damit die Schere nicht vor dem Bild da ist */
+#szene{transition:transform .35s cubic-bezier(.4,0,.2,1)}.nah #szene{transition:transform .8s cubic-bezier(.4,0,.2,1)}
+@media(prefers-reduced-motion:reduce){#szene,.nah #szene{transition:none}}
 </style><script>/* eingebettete Schriften sofort bereit */document.fonts&&document.fonts.forEach(f=>{if(/Rozha$|Hanken$|SofiaC$/.test(f.family.replace(/["']/g,"")))f.load().catch(()=>{})})</script><script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script><script defer src="/shared/umami-events.js"></script>
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -228,7 +236,7 @@ zeiten()}</script><p class="offen" id="st3">Dienstag bis Samstag offen</p><scrip
  <text id="st1" x="112" y="60" style="font-size:18px;font-weight:800">OFFEN</text><text id="st2" x="112" y="80" style="font-size:17px;font-weight:700">DI 09:00</text></svg></div></div>
 </section>
 <section class="w preise" id="preise">
- <div class="buehne"><div class="rahmen" id="rahmen"><div class="holz"><i class="l"></i><i class="re2"></i><i class="o"></i><i class="u"></i><div class="kglas" id="kglas"><span class="blick" aria-hidden="true"></span><div id="szene"><img class="mann" onload="this.classList.add(&quot;da&quot;)" src="img/koenig_vorher_v5k.webp" srcset="img/koenig_vorher_v5k.webp 760w, img/koenig_vorher_v4.webp 1000w" sizes="(min-width:1181px) 354px, (min-width:941px) 313px, (min-width:641px) 272px, 224px" width="1000" height="1250" alt="Gezeichneter König im Spiegel, mit langem Haar und Bart"><canvas id="nachher" aria-hidden="true"></canvas><canvas id="schnitt" aria-hidden="true"></canvas><img class="mund" src="img/koenig_mund_v4.webp" width="219" height="151" alt="" aria-hidden="true"></div></div></div>
+ <div class="buehne"><div class="rahmen" id="rahmen"><div class="holz"><i class="l"></i><i class="re2"></i><i class="o"></i><i class="u"></i><div class="kglas" id="kglas"><div id="szene"><img class="mann" onload="this.classList.add(&quot;da&quot;)" src="img/koenig_vorher_v5k.webp" srcset="img/koenig_vorher_v5k.webp 760w, img/koenig_vorher_v4.webp 1000w" sizes="(min-width:1181px) 354px, (min-width:941px) 313px, (min-width:641px) 272px, 224px" width="1000" height="1250" alt="Gezeichneter König im Spiegel, mit langem Haar und Bart"><canvas id="nachher" aria-hidden="true"></canvas><canvas id="schnitt" aria-hidden="true"></canvas><img class="mund" src="img/koenig_mund_v4.webp" width="219" height="151" alt="" aria-hidden="true"></div></div></div>
   <div class="haken"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="13" r="12" fill="#17140f"/><circle cx="56.500" cy="9.500" r="3.800" fill="#5b5346"/><path d="M60 20V88Q60 108 78 108Q95 108 95 101" fill="none" stroke="#17140f" stroke-width="8" stroke-linecap="round"/><path d="M57.500 27V88Q57.500 102 68 108" fill="none" stroke="#5b5346" stroke-width="1.600" stroke-linecap="round"/><circle cx="95" cy="101" r="5.800" fill="#17140f"/><circle cx="93.500" cy="99.500" r="2" fill="#7a705e"/></svg></div><img id="krone" src="img/krone5.webp" width="608" height="276" alt="Die Krone des Königs hängt am Haken">
   <div class="ablage" aria-hidden="true"><svg class="kammi" viewBox="0 0 150 26" aria-hidden="true"><path d="M3 8Q3 1 10 1H140Q147 1 147 8V25H143V10H7V25H3Z" fill="#17140f"/><path d="M11 9V25M15 9V25M19 9V25M23 9V25M27 9V25M31 9V25M35 9V25M39 9V25M43 9V25M47 9V25M51 9V25M55 9V25M59 9V25M63 9V25M67 9V25M71 9V25M75 9V25M80 9V25M86 9V25M92 9V25M98 9V25M104 9V25M110 9V25M116 9V25M122 9V25M128 9V25M134 9V25M140 9V25" stroke="#17140f" stroke-width="2"/><path d="M9 3.500H141" stroke="#5b5346" stroke-width="1"/></svg><svg class="messer" viewBox="0 0 110 30" aria-hidden="true"><path d="M2 9Q2 6 6 6H50L58 11V23H8Q3 23 2 19Z" fill="#c9c4b8"/><path d="M4 19Q5 22 8 22H57" stroke="#fffbf0" stroke-width="1.500" fill="none"/><path d="M2 9Q2 6 6 6H50" stroke="#8f8a80" stroke-width="2" fill="none"/><path d="M55 17Q80 12 106 22Q109 26 105 27Q78 22 57 24Z" fill="#17140f"/><circle cx="58" cy="18" r="2.200" fill="#d4a845"/></svg><svg class="schere" viewBox="0 0 124 40" aria-hidden="true"><g class="k1"><path d="M70 21 4 9Q2 11 6 14L66 26Z" fill="#8f8a80"/><path d="M66 22 88 30" stroke="#17140f" stroke-width="5" stroke-linecap="round"/><ellipse cx="100" cy="31" rx="12" ry="7" fill="none" stroke="#17140f" stroke-width="4.500"/></g><g class="k2"><path d="M70 18 5 27Q3 29 8 30L68 24Z" fill="#c9c4b8"/><path d="M70 18 5 27" stroke="#fffbf0" stroke-width="1"/><path d="M66 21 88 13" stroke="#17140f" stroke-width="5" stroke-linecap="round"/><ellipse cx="100" cy="10.500" rx="12" ry="7" fill="none" stroke="#17140f" stroke-width="4.500"/></g><circle cx="66" cy="21.500" r="2.200" fill="#17140f"/></svg></div><canvas id="fall" aria-hidden="true"></canvas></div></div>
  <div class="re"><h2>Auch ein König muss zum Coiffeur</h2><p>Wählen Sie eine Leistung für ihn.<span class="satz">Im Spiegel sehen Sie, was sich ändert.</span></p>
@@ -306,7 +314,11 @@ const grund=s=>s.h?s.b?'alles':'haar':s.b?'bart':'vorher',ohne=(s,k)=>Object.fro
 let CW=1000,CH=1250;const bild={vorher:mann},QU={"haar": "img/koenig_haar_v4.webp", "bart": "img/koenig_bart_v4.webp", "alles": "img/koenig_alles_v4.webp", "brauenLang": "img/koenig_brauenLang_v4.webp", "brauenKurz": "img/koenig_brauenKurz_v4.webp"};
 const da=i=>i&&i.naturalWidth>0,LAD={},flach={},frei=()=>new Promise(r=>window.requestIdleCallback?requestIdleCallback(r,{timeout:600}):setTimeout(r,30));
 // Jede Zeichnung einzeln: gewartet wird nur auf die, die gerade gebraucht wird
-const lad=k=>LAD[k]||(LAD[k]=(async()=>{const i=k=='vorher'?mann:bild[k]=new Image();if(i!=mann){i.fetchPriority='low';i.src=/v5k/.test(mann.currentSrc)&&!/brauen/.test(k)?QU[k].replace('_v4','_v5k'):QU[k]}await i.decode().catch(()=>{});return i})());
+const lad=k=>LAD[k]||(LAD[k]=(async()=>{if(k=='vorher'){await mann.decode().catch(()=>{});return mann}
+ const q=/v5k/.test(mann.currentSrc)&&!/brauen/.test(k)?QU[k].replace('_v4','_v5k'):QU[k];
+ // bricht das Laden ab, noch bis zu dreimal holen; klappt es nicht, versucht es die nächste Wahl von vorn
+ for(let n=0;n<4;n++){if(n)await new Promise(r=>setTimeout(r,[0,300,900,2000][n]));const i=new Image();i.fetchPriority='low';i.src=q+(n?'?n='+n+Date.now():'');await i.decode().catch(()=>{});if(da(i))return bild[k]=i}
+ delete LAD[k]})());
 const leinw=()=>{const c=document.createElement('canvas');c.width=CW;c.height=CH;return c};
 const ob=oben.getContext('2d'),un=unten.getContext('2d');
 // Zeichenfläche genau so fein wie der Bildschirm: die Tuschelinien bleiben glatt
@@ -343,7 +355,7 @@ let tupf=[],rate=.1;
 const schneide=(x,y,R)=>{ob.globalCompositeOperation='destination-out';const g=ob.createRadialGradient(x*CW,y*CH,R*CW*.72,x*CW,y*CH,R*CW);g.addColorStop(0,'#000');g.addColorStop(1,'#0000');ob.fillStyle=g;ob.fillRect((x-R)*CW,y*CH-R*CW,2*R*CW,2*R*CW);
  const rest=[];for(const p of tupf){if(Math.hypot(p[0]-x,(p[1]-y)*1.25)<R*.85){if(Math.random()<rate)los(p[0],p[1])}else rest.push(p)}tupf=rest};
 // ---- Werkzeug liegt auf der Ablage und kommt an die Stelle
-const werk=(t,x,y,dreh)=>{const w=WERK[t];if(!w)return;const f=w._f||(w._f=(()=>{w.style.transform='none';const a=w.getBoundingClientRect(),g=kglas.getBoundingClientRect();return{x:a.left-g.left,y:a.top-g.top,w:a.width,h:a.height}})());
+const werk=(t,x,y,dreh)=>{const w=WERK[t];if(!w)return;const f=w._f||(w._f=(()=>{const T=getComputedStyle(w).transform,U=w.style.transition;w.style.transition='none';w.style.transform='none';const a=w.getBoundingClientRect(),g=kglas.getBoundingClientRect();w.style.transform=T;w.getBoundingClientRect();w.style.transition=U;return{x:a.left-g.left,y:a.top-g.top,w:a.width,h:a.height}})());
  const sp=t=='h'?.1:.12;w.style.transform='translate('+(x*GW-f.x-f.w*sp)+'px,'+(y*GH-f.y-f.h*.5)+'px) rotate('+dreh+'deg)'};
 const nimm=t=>{const w=WERK[t];if(w){w._f=null;w.classList.add('faehrt');w.style.transition='transform .3s cubic-bezier(.3,.1,.3,1)'}},ab=()=>Object.values(WERK).forEach(w=>{if(w){w.classList.remove('faehrt');w.style.transition='transform .45s cubic-bezier(.4,0,.2,1)';w.style.transform=''}});
 const warte=ms=>new Promise(r=>setTimeout(r,ms)),bahnp=(P,q)=>{const n=P.length-1,i=Math.min(n-1,q*n|0),f=q*n-i,a=P[i],b=P[i+1];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,Math.atan2((b[1]-a[1])*1.25,b[0]-a[0])*57.3]};
@@ -351,8 +363,8 @@ const lauf=(ms,f,g)=>new Promise(r=>{const t0=performance.now(),z=t=>{if(g!=gang
 // Aktuelles Bild einfrieren: so gibt es beim schnellen Umschalten keinen Sprung
 const frier=()=>{const c=leinw(),g=c.getContext('2d');if(rahmen.classList.contains('an')){g.drawImage(unten,0,0);g.globalAlpha=+(oben.style.opacity||1);g.drawImage(oben,0,0)}else male(g,sicht);return c};
 const lege=(c,s)=>{ob.globalCompositeOperation='source-over';ob.globalAlpha=1;ob.clearRect(0,0,CW,CH);ob.drawImage(c,0,0);oben.style.opacity=1;male(un,s);rahmen.classList.add('an');sicht=s};
-const rest=g=>lauf(260,q=>{oben.style.opacity=1-q},g);
-const blende=async(s,g,ms=260)=>{lege(frier(),s);return lauf(ms,q=>{oben.style.opacity=1-q},g)};
+const rest=g=>lauf(300,q=>{oben.style.opacity=1-q},g);
+const blende=async(s,g,ms=300)=>{lege(frier(),s);return lauf(ms,q=>{oben.style.opacity=1-q},g)};
 const teil=async(t,s,g,ab0=0)=>{if(ab0==0){const von=sicht;lege(frier(),s);tupf=probe(von,s);rate=Math.min(.5,26/(tupf.length||1))}
  const W=WEG[t],R=W.r;if(t!='e'){nimm(t);const p=bahnp(W.p,ab0);werk(t,p[0],p[1],W.d);await warte(300);if(g!=gang)return;WERK[t].style.transition='none'}
  let vor=ab0;const N=(W.neben||[]).slice();const ok=await lauf(W.ms*(1-ab0),q=>{const z=ab0+(1-ab0)*q;while(N.length&&N[0][0]<=z){const m=N.shift();schneide(m[1],m[2],m[3])}for(let i=vor;i<z;i+=.02){const p=bahnp(W.p,i);schneide(p[0],p[1],R)}vor=z;const p=bahnp(W.p,z);schneide(p[0],p[1],R);if(t!='e')werk(t,p[0],p[1],W.d+Math.sin(z*40)*4)},g);
@@ -365,36 +377,42 @@ let auf=false,ka=null;const kroneAuf=an=>{if(an==auf)return;auf=an;clearTimeout(
 const noetig=k=>[...new Set([grund(sicht),grund(stand),grund(ohne(stand,k)),grund({...stand,...TEIL[k]}),...(k=='alles'?['haar','alles']:[]),...(k=='brauen'||stand.e||sicht.e?['brauenLang','brauenKurz']:[])])];
 // Nach dem Laden in freien Momenten alles vorbereiten, Schritt für Schritt
 const vorbereiten=async()=>{await lad('vorher');for(const k of['haar','alles','bart','brauenLang','brauenKurz'])lad(k);if(ruhig)return;await frei();if(!rahmen.classList.contains('an')){fein();mass();rahmen.classList.add('warm')}
- for(const k of['vorher','haar','alles','bart']){await lad(k);await frei();ebne(k)}await lad('brauenLang');await lad('brauenKurz');
+ for(const k of['vorher','haar','alles','bart']){await lad(k);await frei();ebne(k)}await lad('brauenLang');await lad('brauenKurz');if(!Object.keys(QU).every(k=>da(bild[k])))return;
  const v={},h={h:1},b={b:1},a={h:1,b:1},e={e:1};for(const z of[v,h,a,b,e]){await frei();pix(z)}for(const[x,y]of[[v,h],[h,a],[v,b],[b,a],[v,e]]){await frei();const id=diff,q=punkt;probe(x,y);if(id){diff=id;punkt=q}}rahmen.dataset.bereit=1};
-const waehl=async(k,hand)=>{const g=++gang;ab();rahmen.classList.remove('nah');zug=null;if(!(k==gew&&!hand))druck(k);await Promise.all(noetig(k).map(lad));if(g!=gang)return;neuFein();mass();
+const waehl=async(k,hand)=>{const g=++gang;ab();rahmen.classList.remove('nah');zug=null;if(!(k==gew&&!hand))druck(k);await Promise.all(noetig(k).map(lad));if(g!=gang)return;if(!noetig(k).every(n=>da(bild[n]))){druck(gew);return}neuFein();mass();
  if(k==gew&&!hand&&Object.keys(TEIL[k]).every(t=>stand[t])){stand=ohne(stand,k);gew='';druck('');kroneAuf(false);fege();if(ruhig){sicht=stand;male(un,stand);oben.style.opacity=0;rahmen.classList.add('an')}else blende(stand,g,450);return} // noch einmal gedrückt: dieser Teil geht zurück
  const vor=ohne(stand,k),neu={...stand,...TEIL[k]};gew=k;druck(k);stand=neu;if(k!='alles')kroneAuf(false);
  if(ruhig){sicht=stand;male(un,stand);oben.style.opacity=0;rahmen.classList.add('an');kroneAuf(k=='alles');return}
  if(k=='brauen'){rahmen.classList.add('nah')}
  let s={...stand};const T=Object.keys(TEIL[k]).filter(t=>!sicht[t]);const tun=T.length?T:(k=='alles'&&!auf?[]:Object.keys(TEIL[k]));tun.forEach(t=>delete s[t]);
- if(!gleich(s,sicht)){await blende(s,g);if(g!=gang)return}
+ const halb=rahmen.classList.contains('an')&&+oben.style.opacity>0&&!(glatt&&tun.length);glatt=false;if(halb||!gleich(s,sicht)){await blende(s,g);if(g!=gang)return}
  if(k=='brauen'){await warte(650);if(g!=gang)return}
  for(const t of tun){s={...s,[t]:1};await teil(t,s,g);if(g!=gang)return}
  if(k=='brauen'){await warte(900);if(g==gang)rahmen.classList.remove('nah')}
  if(k=='alles'){await warte(120);if(g==gang)kroneAuf(true)}};
-// Darüberfahren genügt: bleibt die Maus kurz auf einer Zeile stehen, wird geschnitten. Klick und Finger gehen weiterhin.
-// Es zählt nur, wenn die Maus sich selbst bewegt hat und seit 300 ms nicht gescrollt wurde. Pro Besuch einer Zeile höchstens einmal.
-let gescrollt=-1e9,mx=null,my=0,besuch='',uhrS=0,nr=0,seit=0,sx=0,sy=0;
-const halteUhr=()=>{nr++;clearTimeout(uhrS);uhrS=0},rollt=()=>{gescrollt=performance.now();mx=null;halteUhr()};
+// Darüberfahren genügt: hält die Maus auf einer Zeile an oder wird sie langsam, beginnt nach knapp 90 ms der Schnitt. Rasches Streichen ändert nichts.
+// Scrollen zählt nie: danach 100 ms Ruhe, und erst wenn sich die Maus wieder um einige Pixel bewegt hat.
+const LANGSAM=.2; // Pixel je Millisekunde
+let gescrollt=-1e9,mausX=null,mausY=0,ruheX=0,ruheY=0,bewegt=false,besuch='',vorig=null,uhrS=0,nr=0,spur=[],glatt=false;
+const halteUhr=()=>{nr++;clearTimeout(uhrS);uhrS=0},hell=b=>$$('.zeile').forEach(z=>z.classList.toggle('ueber',z==b));
+const rollt=()=>{gescrollt=performance.now();bewegt=false;ruheX=mausX;ruheY=mausY;halteUhr();hell(null)};
 addEventListener('scroll',rollt,{passive:true,capture:true});addEventListener('wheel',rollt,{passive:true});
+addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;const x=e.clientX,y=e.clientY,t=e.timeStamp;
+ if(mausX===null||performance.now()-gescrollt<100){ruheX=x;ruheY=y}else if(!bewegt&&Math.hypot(x-ruheX,y-ruheY)>=4)bewegt=true;mausX=x;mausY=y;
+ spur.push([t,x,y]);while(spur.length>2&&t-spur[0][0]>60)spur.shift()},{passive:true,capture:true});
+// Tempo über die letzten 60 ms, nach den Zeitstempeln der Maus: ein kurz hängender Rechner täuscht keinen Halt vor
+const tempo=()=>{const a=spur[0],b=spur[spur.length-1];return Math.hypot(b[1]-a[1],b[2]-a[2])/Math.min(60,Math.max(1,b[0]-a[0]))};
+// Neue Zeile, bevor die vorige überhaupt geschnitten hat: die vorige zählt nicht, das Bild geht weich vom jetzigen Stand weiter
+const schweb=k=>{const t=performance.now();let zurueck=false;
+ if(vorig&&t-vorig.t<250){stand=vorig.stand;sicht=vorig.sicht;gew=vorig.gew;zurueck=glatt=true}
+ vorig={t,stand,sicht,gew};if(gew!=k){waehl(k);return}if(!zurueck)return;
+ const g=++gang;ab();rahmen.classList.remove('nah');druck(k);if(k=='alles')kroneAuf(true);if(ruhig){male(un,stand);oben.style.opacity=0}else blende(stand,g)};
 $$('.zeile').forEach(b=>{const k=b.dataset.k;
- b.addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||e.buttons||besuch==k)return;const t=performance.now();
-  if(t-gescrollt<300)return;if(mx===null){mx=e.clientX;my=e.clientY;return}
-  if(!uhrS&&Math.hypot(e.clientX-mx,e.clientY-my)<4)return;
-  if(uhrS&&(Math.hypot(e.clientX-sx,e.clientY-sy)<4||t-seit>280))return; // steht fast still: die Uhr läuft weiter
-  if(!uhrS)seit=t;halteUhr();sx=e.clientX;sy=e.clientY;const n=nr;
-  // zuletzt noch ein Bild abwarten: hängt der Rechner kurz, kommen verspätete Mausbewegungen zuerst an die Reihe
-  uhrS=setTimeout(()=>requestAnimationFrame(()=>{if(n==nr)uhrS=setTimeout(()=>{if(n!=nr)return;halteUhr();besuch=k;if(gew!=k)waehl(k)},20)}),90)});
- b.addEventListener('pointerleave',()=>{halteUhr();besuch='';b.geklickt=false});
+ b.addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||e.buttons||!bewegt)return;if(!b.classList.contains('ueber'))hell(b);if(besuch==k||uhrS&&tempo()<=LANGSAM)return;
+  halteUhr();const n=nr;uhrS=setTimeout(()=>requestAnimationFrame(()=>{if(n==nr)uhrS=setTimeout(()=>{if(n!=nr)return;halteUhr();besuch=k;schweb(k)},0)}),tempo()>.5?150:75)}); // bricht die Bewegung mitten im Schwung ab, etwas länger warten: das ist meist ein Aussetzer, kein Halt
+ b.addEventListener('pointerleave',()=>{halteUhr();besuch='';b.geklickt=false;b.classList.remove('ueber')});
  // Der erste Klick nach dem Darüberfahren macht nichts rückgängig
- b.addEventListener('click',e=>{const schon=besuch==k&&e.detail>0&&!b.geklickt;halteUhr();if(e.pointerType!='touch'&&e.detail>0){besuch=k;b.geklickt=true}if(!schon)waehl(k)})});
-addEventListener('pointermove',e=>{if(e.pointerType=='mouse'&&!e.target.closest('.zeile')&&performance.now()-gescrollt>=300){mx=-99;my=-99}},{passive:true});
+ b.addEventListener('click',e=>{const schon=besuch==k&&e.detail>0&&!b.geklickt;halteUhr();if(e.pointerType!='touch'&&e.detail>0){besuch=k;b.geklickt=true}if(!schon){vorig=null;waehl(k)}})});
 vorbereiten();
 // ---- Selber schneiden: mit Maus oder Finger darüberziehen, die Seite scrollt trotzdem
 const ort=e=>{const r=kglas.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]},ZONE=(u,v)=>v>.56&&v<.95&&u>.13&&u<.66?'bart':v>.03&&v<.75&&u>.62&&u<.95||v>.03&&v<.27&&u>.2&&u<.95?'haar':'';
