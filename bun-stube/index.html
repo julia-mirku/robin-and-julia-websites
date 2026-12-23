@@ -1228,9 +1228,17 @@ var tuete=pm.querySelector(".tuete"),wacks=[].slice.call(tuete.querySelectorAll(
 var STABX=[58,78,100,120,140,160,90,130],letzter=-1;
 function hebe(k){var w=wacks[k];if(!w)return;w.classList.remove("hoch");void w.getBoundingClientRect();w.classList.add("hoch");}
 function stabBei(e){var r=tuete.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*220,best=-1,bd=99;STABX.forEach(function(sx,k){var d=Math.abs(sx-x);if(d<bd){bd=d;best=k;}});return bd<14?best:-1;}
-tuete.addEventListener("pointermove",function(e){if(!pm.classList.contains("fertig")||ruhig)return;var k=stabBei(e);if(k>-1&&k!==letzter){letzter=k;hebe(k);}});
+/* 23.12 Erstes Zeigen zaehlt immer: kein Warten auf «fertig» mehr. Steigt das Staebchen gerade noch hoch, huepft es gleich danach;
+   auch wenn die Maus schon dort steht und der Block darunter hereinrollt */
+var oben=[],mx=-1,my=-1,tipp=-1;
+function steigt(k){return !oben[k]&&!pm.classList.contains("fertig");}
+function zeigt(e){if(ruhig)return;var k=stabBei(e);if(k>-1&&k!==letzter){letzter=k;if(!steigt(k))hebe(k);}}
+tuete.addEventListener("pointermove",zeigt);tuete.addEventListener("pointerenter",zeigt);
+document.addEventListener("pointermove",function(e){if(e.pointerType==="mouse"){mx=e.clientX;my=e.clientY;}},{passive:true});
+wacks.forEach(function(w,k){var s=w.closest(".stab");if(s)s.addEventListener("animationend",function(e){if(e.target!==s||oben[k])return;oben[k]=true;
+  var da=mx>=0&&tuete.contains(document.elementFromPoint(mx,my))&&stabBei({clientX:mx})===k;if(da)letzter=k;if(da||tipp===k)hebe(k);if(tipp===k)tipp=-1;});});
 tuete.addEventListener("pointerleave",function(){letzter=-1;});
-tuete.addEventListener("pointerdown",function(e){if(e.pointerType==="mouse")return;if(!pm.classList.contains("fertig")||ruhig)return;var k=stabBei(e);if(k>-1)hebe(k);});
+tuete.addEventListener("pointerdown",function(e){if(e.pointerType==="mouse"||ruhig)return;var k=stabBei(e);if(k>-1){if(steigt(k))tipp=k;else hebe(k);}});
 wacks.forEach(function(w){w.addEventListener("animationend",function(){w.classList.remove("hoch");});});
 /* Pommes in Saucen ziehen und tunken. 22.12 neu: Griffpunkt bleibt unter Zeiger/Finger, keine unsichtbaren Waende,
    Finger greift sofort, Druck unterbricht jede Animation, Sauce nur beim Eintauchen von oben (nie im Vorbeiziehen) */
@@ -1318,7 +1326,7 @@ wacks.forEach(function(w){w.addEventListener("animationend",function(){w.classLi
   }
   function feldPt(x,y){var r=feld.getBoundingClientRect();return {x:(x-r.left)/k,y:(y-r.top)/k};}
   fry.addEventListener("pointerdown",function(e){
-    if(!e.isPrimary||(e.pointerType==="mouse"&&e.button!==0)||!pm.classList.contains("fertig"))return;
+    if(!e.isPrimary||(e.pointerType==="mouse"&&e.button!==0))return;/* 23.12 kein Warten auf «fertig»: sofort greifbar */
     e.preventDefault();if(drag)loslassen(null,true);/* altes Loslassen kam nie an (ausserhalb des Fensters): neu greifen */
     stopAlles();greifen(e);
   });
@@ -1380,7 +1388,7 @@ wacks.forEach(function(w){w.addEventListener("animationend",function(){w.classLi
   fry.addEventListener("pointerup",function(e){loslassen(e,false);});
   fry.addEventListener("pointercancel",function(e){loslassen(e,true);});
   fry.addEventListener("lostpointercapture",function(e){if(drag)loslassen(e,false);});
-  fry.addEventListener("touchstart",function(e){if(pm.classList.contains("fertig"))e.preventDefault();},{passive:false});
+  fry.addEventListener("touchstart",function(e){e.preventDefault();},{passive:false});
   fry.addEventListener("mousedown",function(e){e.preventDefault();});
   fry.addEventListener("contextmenu",function(e){e.preventDefault();});
   fry.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&!drag){e.preventDefault();stopAlles();eintunken(FOLGE[home]);}});
