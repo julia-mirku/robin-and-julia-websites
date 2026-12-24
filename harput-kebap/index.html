@@ -667,7 +667,7 @@ addEventListener('scroll',()=>{ const y=scrollY;
   else if(y<lastY-4) setTop('nobar');
   else if(hst==='full') setTop('nobar');
   lastY=y; },{passive:true});
-$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href'); const t=id==='#start'?document.body:$(id); if(!t)return; e.preventDefault();
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href'); const t=id==='#start'?document.body:$(id); if(!t)return; e.preventDefault(); if(location.hash!==id)history.pushState(null,'',id); /* Zurueck bleibt auf der Seite */
   const y=id==='#start'?0:t.getBoundingClientRect().top+scrollY-70; window.scrollTo({top:y,behavior:'smooth'});}));
 
 /* ---------- Einblenden ---------- */
@@ -1153,7 +1153,7 @@ const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){i
 /* keinblau: mehrfach geklickt wird nichts blau markiert, auch das Foto nicht. Gilt auch am Computer, darum vor der Abfrage auf Touch (Jack 24.12) */
 (function(){
   if(document.getElementById('keinblau'))return;
-  var t=document.createElement('style');t.id='keinblau';t.textContent='img,svg,canvas,button,figure{-webkit-user-select:none;user-select:none}p svg,li svg,address svg{-webkit-user-select:auto;user-select:auto}figure p,figure blockquote,figcaption{-webkit-user-select:auto;user-select:auto}';document.head.appendChild(t);
+  var t=document.createElement('style');t.id='keinblau';t.textContent='img,svg,canvas,button,figure{-webkit-user-select:none;user-select:none}p svg,li svg,address svg{-webkit-user-select:auto;user-select:auto}figure p,figure blockquote,figcaption{-webkit-user-select:text;user-select:text}';document.head.appendChild(t);
   document.addEventListener('mousedown',function(e){if(e.detail>1&&!(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]')))e.preventDefault()});
 })();
 (function(){
