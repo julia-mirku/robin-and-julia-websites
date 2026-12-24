@@ -312,7 +312,7 @@ footer .soc{margin-left:auto;display:flex;gap:22px}
 @media (max-width:900px) and (max-height:500px) and (orientation:landscape){.st-grid{grid-template-columns:1fr 1fr;grid-template-areas:"t d" "s d";column-gap:24px}.st-text{align-self:end}.deck{height:clamp(200px,calc(100dvh - 140px),360px)}.st-side{align-self:start}}
 
 /* gate: nothing reacts while its entrance runs */
-.top.gate:not(.ready),.hero.gate:not(.ready){pointer-events:none}
+/* 24.12.2026: Kopf und Farbkarte nehmen Tippen sofort an, der Einzug endet dann */
 @media not all and (any-pointer:coarse){.rv:not(.ready){pointer-events:none}}
 
 /* responsive */
@@ -898,12 +898,16 @@ addEventListener('resize',reveal);
 const rvTimer=setInterval(()=>{reveal();if(!pend.length)clearInterval(rvTimer)},400);
 
 /* hero entrance */
+let einzugZu=false;
 async function intro(){
-  const anim=(el,kf,o)=>el.animate(kf,{fill:'forwards',easing:'cubic-bezier(.22,.8,.24,1)',...o});
+  const alle=[],anim=(el,kf,o)=>{if(einzugZu)return;const a=el.animate(kf,{fill:'forwards',easing:'cubic-bezier(.22,.8,.24,1)',...o});alle.push([a,el]);return a};
+  const zu=()=>{if(einzugZu)return;einzugZu=true;['pointerdown','click','keydown'].forEach(n=>removeEventListener(n,frueh,true));alle.forEach(([a,e])=>{a.cancel();e.style.opacity='1';e.style.transform='none'});
+    [$('#stage'),...$$('.sw'),...$$('.hero h1 .w')].forEach(e=>{e.style.opacity='1';e.style.transform='none'});$('#farbe').classList.add('ready');topEl.classList.add('ready');document.querySelector('footer').classList.add('ready')};
+  const frueh=e=>{if(e.target.closest&&e.target.closest('#farbe,#top'))zu()};['pointerdown','click','keydown'].forEach(n=>addEventListener(n,frueh,true));
   const foto=new Promise(r=>{if(sA.complete&&sA.naturalWidth)r();else{sA.addEventListener('load',r,{once:true});setTimeout(r,3000)}}).then(()=>sA.decode?sA.decode().catch(()=>{}):0).then(()=>anim($('#stage'),[{opacity:0,transform:'scale(.98)'},{opacity:1,transform:'none'}],{duration:1000}));
   $$('.hero h1 .w').forEach((w,i)=>anim(w,[{opacity:0,transform:'translateY(28px)'},{opacity:1,transform:'none'}],{duration:850,delay:i*110}));
   const start=performance.now();$$('.sw').forEach((t,i)=>{const im=t.querySelector('img');Promise.race([im?im.decode().catch(()=>{}):0,wait(1500)]).then(()=>{if(!t.style.opacity)anim(t,[{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:600,delay:Math.max(0,200+i*50-(performance.now()-start))})})});
-  await wait(520+COLORS.length*50+1350);
+  await wait(520+COLORS.length*50+1350);if(einzugZu){foto.then(nahLaden);return}['pointerdown','click','keydown'].forEach(n=>removeEventListener(n,frueh,true));
   $$('.sw').forEach(t=>{t.getAnimations().forEach(a=>a.cancel());t.style.opacity='1';t.style.transform='none'});
   $('#farbe').classList.add('ready');topEl.classList.add('ready');document.querySelector('footer').classList.add('ready');
   foto.then(nahLaden);
