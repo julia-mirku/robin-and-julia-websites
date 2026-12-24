@@ -969,6 +969,7 @@ footer{padding-bottom:60px!important}
 @media (hover:hover){.jr-note:hover{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}}
 .jr-google{display:flex;width:max-content;max-width:100%;margin-top:12px}
 </style>
+<style id="jr-platz">.theke .mini .stp:not(.hat){width:calc(var(--h)*2 + 18px)}</style>
 </head>
 <body>
 <header class="top">
@@ -1688,16 +1689,16 @@ if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);els
 })();
 </script>
 <script id="jr-tippen">window.JR_TIPP={css:'.heroA .adr a.jr-beruehrt{color:#8a4f0c!important;border-color:#8a4f0c!important}.chip.jr-beruehrt:not(.sel){background:#F3BE26!important}'};
-/* tippen_22 (Regeln wie tippen_v4): Die Berührung wirkt erst, wenn der Finger 0,16 s ruht oder ohne Bewegung losgelassen wurde. Beim Scrollen ändert sich nichts. Text antwortet nur mit Farbe, ein Foto wird einmal ruhig grösser. */
+/* tippen_22 (Regeln wie tippen_v4): Die Berührung wirkt erst, wenn der Finger 0,2 s ruht oder ohne Bewegung losgelassen wurde. Beim Scrollen ändert sich nichts. Text antwortet nur mit Farbe, ein Foto wird einmal ruhig grösser. */
 /* keinblau: mehrfach geklickt wird nichts blau markiert, auch das Foto nicht. Gilt auch am Computer, darum vor der Abfrage auf Touch (Jack 24.12) */
 (function(){
   if(document.getElementById('keinblau'))return;
-  var t=document.createElement('style');t.id='keinblau';t.textContent='img,svg,canvas,button,figure{-webkit-user-select:none;user-select:none}';document.head.appendChild(t);
+  var t=document.createElement('style');t.id='keinblau';t.textContent='img,svg,canvas,button,figure{-webkit-user-select:none;user-select:none}p svg,li svg,address svg{-webkit-user-select:auto;user-select:auto}figure p,figure blockquote,figcaption{-webkit-user-select:text;user-select:text}';document.head.appendChild(t);
   document.addEventListener('mousedown',function(e){if(e.detail>1&&!(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]')))e.preventDefault()});
 })();
 (function(){
   if(!(navigator.maxTouchPoints>0||'ontouchstart' in window))return;
-  var EIN=window.JR_TIPP||{},K='jr-beruehrt',F='jr-finger',H=document.documentElement,WARTEN=160,MIN=450,WEG=8,css='',alt=null,ziel=null,leiste=false,rollt=0,sy=0,zeit=0,x0=0,y0=0,ab=null,warte=null,ding=null;
+  var EIN=window.JR_TIPP||{},K='jr-beruehrt',F='jr-finger',H=document.documentElement,WARTEN=200,MIN=450,WEG=8,css='',alt=null,ziel=null,leiste=false,rollt=0,sy=0,zeit=0,x0=0,y0=0,ab=null,warte=null,ding=null;
   var BEWEGT=/^(transform|scale|translate|rotate|animation|transition|margin|padding|width|height|min-|max-|inset|top$|left$|right$|bottom$|letter-spacing|font|will-change|z-index|position|content|display)/;
   function regeln(liste){
     for(var i=0;i<liste.length;i++){var r=liste[i],v;
@@ -1724,16 +1725,20 @@ if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);els
     for(var n=b.parentElement,i=0;n&&n!==document.body&&i<4;n=n.parentElement,i++){var q=n.getBoundingClientRect(),c=getComputedStyle(n);
       if((c.overflowX!=='visible'||c.clipPath!=='none')&&q.width<=br.width*1.12&&q.height<=br.height*1.12)return b}
     return null}
-  /* Aendert sich an der Farbe wirklich etwas? Einmal mit und einmal ohne Klasse messen, Uebergaenge laufen danach normal */
-  function blick(l){return l.map(function(e){var c=getComputedStyle(e);return[c.color,c.backgroundColor,c.backgroundImage,c.backgroundSize,c.borderColor,c.boxShadow,c.filter,c.opacity,c.textDecorationColor,c.textDecorationLine,c.textDecorationThickness,c.fill,c.stroke,c.strokeOpacity].join()}).join('|')}
+  /* Sieht man die Farbe deutlich? Flaeche oder Schrift muss sich klar aendern, sonst wird zusaetzlich kurz abgedunkelt */
+  function zahl(c){var m=/^rgba?\(([^)]+)\)$/.exec(c);if(!m)return[0,0,0,0];m=m[1].split(/[ ,\/]+/).map(parseFloat);var a=m.length>3?m[3]:1;return[m[0]*a,m[1]*a,m[2]*a,a*128]}
+  function weit(a,b){a=zahl(a);b=zahl(b);return Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])+Math.abs(a[2]-b[2])+Math.abs(a[3]-b[3])}
+  function farben(l){return l.map(function(e){var c=getComputedStyle(e);return[c.backgroundColor,c.color,c.filter]})}
+  function deutlich(l,a,b){var g=l[0].getBoundingClientRect(),f=g.width*g.height;return l.some(function(e,i){var r=e.getBoundingClientRect(),t=[].some.call(e.childNodes,function(n){return n.nodeType===3&&n.data.trim().length>2});
+    return r.width*r.height>f*.3&&(weit(a[i][0],b[i][0])>70||(t&&weit(a[i][1],b[i][1])>110)||a[i][2]!==b[i][2])})}
   function klasse(an){alt.forEach(function(e){e.classList[an?'add':'remove'](K)})}
   function zeigen(){clearTimeout(warte);if(alt||!ziel)return;if(Math.abs(scrollY-sy)>2){ziel=null;return}var t=ziel;ziel=null;zeit=Date.now();alt=[];
     for(var n=t;n&&n.nodeType===1&&n!==document.body;n=n.parentElement)alt.push(n);
     if(EIN.nicht&&t.closest(EIN.nicht)){alt=null;return}
     var e=t.closest('button,a[href],[role=button],summary,label'),o=e||t.closest('figure,picture,img,video,article,li,blockquote,tr');
     if(o&&o.closest('dialog,[role=dialog],.lb')&&!e)o=null;
-    if(o){var blass=getComputedStyle(o).opacity,b=foto(o),l=[o].concat([].slice.call(o.querySelectorAll('*'),0,14)),ue=l.map(function(q){return q.style.transition}),v0,v1;
-      l.forEach(function(q){q.style.transition='none'});v0=blick(l);klasse(1);v1=blick(l);klasse(0);blick(l);l.forEach(function(q,i){q.style.transition=ue[i]});var bunt=v0!==v1;
+    if(o){var blass=getComputedStyle(o).opacity,b=foto(o),l=[o].concat([].slice.call(o.querySelectorAll('*'),0,14)),ue=l.map(function(q){return q.style.transition}),f0,f1;
+      l.forEach(function(q){q.style.transition='none'});f0=farben(l);klasse(1);f1=farben(l);klasse(0);farben(l);l.forEach(function(q,i){q.style.transition=ue[i]});var bunt=deutlich(l,f0,f1);
       if(b&&b.animate){b.style.willChange='transform';ding={e:b,p:'scale',von:'1',a:b.animate({scale:['1','1.05']},{duration:320,easing:'ease-out',fill:'forwards'})}}
       else if(!bunt&&o.animate&&o.getBoundingClientRect().height<innerHeight*.9){var v=blass;ding={e:o,p:'opacity',von:v,a:o.animate({opacity:[v,String(v*.72)]},{duration:140,easing:'ease-out',fill:'forwards'})}}}
     klasse(1);
@@ -1749,7 +1754,8 @@ if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);els
     addEventListener('touchmove',function(e){var p=e.touches[0];if((alt||ziel)&&Math.abs(p.clientX-x0)+Math.abs(p.clientY-y0)>WEG)weg()},o);
     addEventListener('scroll',function(e){if(e.target!==document)return;rollt=Date.now();if(ziel&&!alt&&Math.abs(scrollY-sy)>2){clearTimeout(warte);ziel=null}},o);
     addEventListener('touchend',los,o);addEventListener('touchcancel',weg,o);
-    addEventListener('pointermove',function(e){if(e.pointerType==='mouse'&&Date.now()-zeit>1200)H.classList.remove(F)},o)}
+    addEventListener('pointermove',function(e){if(e.pointerType==='mouse'){if(Date.now()-zeit>1200)H.classList.remove(F);return}
+      if(ziel&&!alt&&Math.max(Math.abs(e.clientX-x0),Math.abs(e.clientY-y0))>3)clearTimeout(warte)},o)} /* sehr langsames Blättern: Chrome schickt die ersten 15 Punkte kein touchmove, pointermove schon. ziel bleibt, damit kurzes Tippen antwortet (Holly 24.12) */
   if(document.readyState==='complete')start();else addEventListener('load',start);
 })();</script>
 </body>
