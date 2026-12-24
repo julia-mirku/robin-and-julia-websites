@@ -484,7 +484,7 @@ addEventListener("scroll",function(){if(!tk)tk=requestAnimationFrame(sc)},{passi
 kopf.addEventListener("focusin",function(){kopf.classList.remove("weg")});
 function menu(an){nav.classList.toggle("auf",an);bu.setAttribute("aria-expanded",an);bu.setAttribute("aria-label",an?"Menü schliessen":"Menü öffnen")}
 bu.onclick=function(){menu(!nav.classList.contains("auf"))};
-document.addEventListener("click",function(e){if(!e.target.closest(".kopf"))menu(false);var l=e.target.closest('a[href^="#"]');if(l&&l.getAttribute("href")==="#top"){e.preventDefault();menu(false);kopf.classList.remove("weg");still=Date.now()+900;scrollTo({top:0,behavior:ruhig?"auto":"smooth"})}else if(l){menu(false);kopf.classList.add("weg");still=Date.now()+900}});
+document.addEventListener("click",function(e){if(!e.target.closest(".kopf"))menu(false);var l=e.target.closest('a[href^="#"]');if(l&&l.getAttribute("href")==="#top"){e.preventDefault();if(scrollY>4&&location.hash!=="#top")history.pushState(null,"","#top");menu(false);kopf.classList.remove("weg");still=Date.now()+900;scrollTo({top:0,behavior:ruhig?"auto":"smooth"})}else if(l){menu(false);kopf.classList.add("weg");still=Date.now()+900}});
 
 /* Einblenden */
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting||e.boundingClientRect.bottom<0){e.target.classList.add("da");io.unobserve(e.target)}})},{rootMargin:"0px 0px -5% 0px"});
@@ -828,6 +828,7 @@ const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){i
       a.z.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,composed:true,view:window,detail:1,clientX:a.x,clientY:a.y}))},150)},{passive:true,capture:true});
 })();
 </script>
+<style id="jr-telefon-24-12">/* Telefon: Bewertungen seitlich, eine nach der anderen, alle gleich hoch; Fusszeile drei Zeilen */@media(max-width:600px){.haken{display:flex;align-items:stretch;gap:14px;margin:0 -20px;padding:4px 20px 34px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none}.haken::-webkit-scrollbar{display:none}.anh{flex:0 0 90%;scroll-snap-align:start;scroll-snap-stop:always}.js .anh:nth-child(n+2){opacity:1;animation:none}.fuss .w>span:first-child{display:none}}</style>
 <script id="jr-tippen">window.JR_TIPP={css:'html{-webkit-tap-highlight-color:transparent}.h-leiste{transition:background .2s}.h-leiste.jr-beruehrt{background:#17686a!important}.navi g[role=button] circle.o{transition:stroke .2s,stroke-width .2s}.navi g[role=button].jr-beruehrt{filter:brightness(1.35)}.navi g[role=button].jr-beruehrt circle.o{stroke:#fff!important;stroke-width:6px!important}'};
 /* tippen_22 (Regeln wie tippen_v4): Die Berührung wirkt erst, wenn der Finger 0,16 s ruht oder ohne Bewegung losgelassen wurde. Beim Scrollen ändert sich nichts. Text antwortet nur mit Farbe, ein Foto wird einmal ruhig grösser. */
 /* keinblau: mehrfach geklickt wird nichts blau markiert, auch das Foto nicht. Gilt auch am Computer, darum vor der Abfrage auf Touch (Jack 24.12) */
