@@ -970,6 +970,24 @@ footer{padding-bottom:60px!important}
 .jr-google{display:flex;width:max-content;max-width:100%;margin-top:12px}
 </style>
 <style id="jr-platz">.theke .mini .stp:not(.hat){width:calc(var(--h)*2 + 18px)}</style>
+<style id="handy-24-12">/* 24.12.2026, nur Telefon: kleine Schrift auf 14, Zeilenhöhen bleiben; Fusszeile ohne Leerraum darunter */
+@media (max-width:600px){
+body .pill,body .cafe .pl span,body .catbild .lab{font-size:14px;line-height:20px}
+body .tage h2 small{font-size:14px;line-height:15px}
+body .tag span,body .ort .o{font-size:14px!important;line-height:19px}body .ort .o{letter-spacing:.06em}
+body .kat small{font-size:14px!important;line-height:15px}
+body .badge{font-size:14px!important;line-height:19px}
+body .karte .nt{font-size:14px!important;line-height:17.5px}
+body .cafe .ort2,body .kk .o,body .planer .q{font-size:14px;line-height:19px;letter-spacing:.1em}
+body .cafe .zit small{font-size:14px;line-height:19px}
+body .zitat .w{font-size:14px;line-height:20px}
+}
+@media (min-width:351px) and (max-width:600px){body .kick{font-size:14px;line-height:20px;letter-spacing:.11em}}
+@media (min-width:375px) and (max-width:600px){body .mini .gf{font-size:14px!important;line-height:17px}}
+@media (min-width:384px) and (max-width:600px){body .adr{font-size:14px!important;line-height:21px;column-gap:6px}}</style>
+<style id="fuss-24-12">/* 24.12.2026: Links zu uns in der Fusszeile, am Telefon höchstens drei Zeilen */
+html body footer :is(.jr-a,.jr-b,.jr-fuss) a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;white-space:nowrap;transition:color .2s}@media (hover:hover){html body footer :is(.jr-b,.jr-fuss) a:hover{color:var(--kruste);opacity:1}}
+@media (max-width:600px){html body footer :is(.jr-a,.jr-b,.jr-n,.jr-fuss){display:block;margin:0;padding:0;line-height:40px;white-space:nowrap}html body footer :is(.jr-a,.jr-b,.jr-fuss) a{display:inline-block;padding:0;line-height:40px}html body footer .jr-t{display:none}html body footer .wrap{column-gap:10px;row-gap:0;font-size:13.5px}html body footer img{order:0;height:24px}html body footer .wrap>span:first-of-type{flex:0 0 auto}html body footer .wrap>span:last-child{display:contents!important}html body footer .jr-n,html body footer .wrap>span:first-of-type{line-height:30px}html body footer button{padding:0;line-height:40px}html body footer .wrap>span:first-of-type,html body footer img{order:-2}html body footer .wrap>span:last-child>.jr-n{order:-1}html body footer button{order:1}html body footer .jr-b{order:2}html body footer .wrap .jr-fuss{order:3;flex:1 0 100%}html body footer{padding-bottom:14px!important}}@media (max-width:379px){html body footer .wrap{font-size:13px}}@media (max-width:365px){html body footer .wrap{font-size:12.5px;column-gap:8px}}</style>
 </head>
 <body>
 <header class="top">
@@ -1165,7 +1183,7 @@ const s=status();document.querySelector('[data-heute]').innerHTML=`<span class="
   </div>
 </section>
 </main>
-<footer><div class="wrap"><img decoding="async" src="img/logo_v2.webp" width="480" height="247" alt=""><span>Bäckerei Konditorei Orex GmbH</span><button type="button" data-dlg="impressum">Impressum</button><button type="button" data-dlg="datenschutz">Datenschutz</button><span style="display:inline-flex;column-gap:inherit;white-space:nowrap"><span class="jr-fuss">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></span><span>nur zur Ansicht</span></span></div></footer>
+<footer><div class="wrap"><img decoding="async" src="img/logo_v2.webp" width="480" height="247" alt=""><span>Bäckerei Konditorei Orex GmbH</span><button type="button" data-dlg="impressum">Impressum</button><button type="button" data-dlg="datenschutz">Datenschutz</button><span style="display:inline-flex;column-gap:inherit;white-space:nowrap"><span class="jr-fuss">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></span><span class="jr-n">nur zur Ansicht</span><span class="jr-b"><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></span></span></div></footer>
 
 <dialog id="impressum"><h2>Impressum</h2><p>Bäckerei Konditorei Orex GmbH<br>Baumkirchner Str. 12<br>81673 München</p><p>Vertreten durch die Geschäftsführer:<br>Lufti Krasniqi und Sultan Ljikaj</p><p>Telefon: +49 162 3962484<br>E-Mail: orexbalkanbrot@gmail.com</p><p>Registergericht: Amtsgericht München<br>Registernummer: HRB 263533</p><button class="btn hell" type="button" data-dzu>Schließen</button></dialog>
 <dialog id="datenschutz"><h2>Datenschutz</h2><p>Dieser Entwurf setzt keine Cookies. Beim Aufruf erhält GitHub Pages (USA) als Hoster Ihre IP-Adresse. Besuche, Klicks, Scrolltiefe und Verweildauer werden mit Umami gezählt, ohne Cookies. Ihre Auswahl in der Tüte wird nur in Ihrem Browser gespeichert.</p><p>Die endgültige Erklärung folgt vor der&nbsp;Veröffentlichung.</p><button class="btn hell" type="button" data-dzu>Schließen</button></dialog>
