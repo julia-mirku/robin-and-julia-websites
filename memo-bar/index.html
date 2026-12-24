@@ -652,7 +652,7 @@ html.st-js[data-stil="3"] .tafel.st-auf:not(.st-da),html.st-js[data-stil="3"] .f
     <div class="kick"><span>Vom Spiess ins <span class="nb">Taschenbrot</span></span></div>
     <h1>MEMO<small>Café Bar</small></h1>
     <p class="slogan"><span>Knusprig getoastet.</span> <em>Grosszügig gefüllt.</em></p>
-    <p class="lead">Döner Kebap und Falafel im Taschenbrot, mehr braucht es nicht. Die Saucen stehen auf dem Tisch, so nimmt sich jeder, so viel er mag. <span id="jedentag">Jeden Tag bis&nbsp;<b>23:00</b>.</span></p>
+    <p class="lead">Döner Kebap und Falafel im Taschenbrot, mehr braucht es nicht. Die Saucen stehen auf dem Tisch, so nimmt sich jeder, <span class="sv">so viel er mag.</span> <span id="jedentag">Jeden Tag bis&nbsp;<b>23:00</b>.</span></p>
     <div class="knoepfe">
       <a class="btn btn-rot" href="tel:+41444313500"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Anrufen</a>
       <a class="btn btn-hell" href="https://www.google.com/maps/dir/?api=1&amp;destination=Memo+Bar%2C+Badenerstrasse+676%2C+8048+Z%C3%BCrich" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Route</a>
@@ -1409,6 +1409,27 @@ const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){i
 .note-gross .zahl .stern{font-style:normal;color:#E8B04A}
 </style>
 <style id="anfrage-22-12">@media(max-width:430px){html body .tag small.anf{font-size:11px;padding:0 3px}}</style>
+<style id="handy-24-12">/* 24.12. nur Telefon */
+@media (max-width:600px){
+/* Tage in zwei Reihen (4 + 3) */
+html body .tage:not(#zz){grid-template-columns:repeat(12,minmax(0,1fr));gap:7px}
+html body .tage .tag{grid-column:span 3}html body .tage .tag:nth-child(n+5){grid-column:span 4}
+html body .tage .tag b{font-size:15px}
+html body .tage .tag small:not(#zz){display:block;width:auto;padding:0;font-size:14px;line-height:1.2;white-space:nowrap}
+/* Leisten */
+html body .karte-grid .slat span{font-size:13px;letter-spacing:0}
+html body .hero .knoepfe .btn:last-child{grid-column:1/-1}
+}
+@media (min-width:405px) and (max-width:600px){html body .karte-grid .slat span{font-size:14px}}
+@media (min-width:600.02px){.sv{white-space:nowrap}}
+/* Fußzeile: jeder Link 40 px hoch, ohne Überlappung */
+@media (max-width:600px){html body footer.fuss2 .wrap{padding-top:18px;row-gap:8px}
+html body footer.fuss2 .fuss-links a{display:block;padding:18px 0 4px;margin:-18px 0 -4px}
+html body footer.fuss2 .jr-fuss{line-height:34px}
+html body footer.fuss2 .jr-fuss a{position:relative}
+html body footer.fuss2 .jr-fuss a::after{content:"";position:absolute;left:0;right:0;top:calc(50% - 20px);height:40px}
+html body footer.fuss2 .jr-fuss a:last-child::after{top:calc(50% - 14px)}}
+</style>
 <script id="jr-tippen">window.JR_TIPP={css:'.zelle.jr-beruehrt image{transform:scale(1.09)!important;filter:brightness(1.22) saturate(1.1)!important}.zelle.jr-beruehrt .kante{stroke-opacity:1!important}'};
 /* tippen_22 (Regeln wie tippen_v4): Die Berührung wirkt erst, wenn der Finger 0,16 s ruht oder ohne Bewegung losgelassen wurde. Beim Scrollen ändert sich nichts. Text antwortet nur mit Farbe, ein Foto wird einmal ruhig grösser. */
 /* keinblau: mehrfach geklickt wird nichts blau markiert, auch das Foto nicht. Gilt auch am Computer, darum vor der Abfrage auf Touch (Jack 24.12) */
