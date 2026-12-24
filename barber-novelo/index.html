@@ -91,6 +91,8 @@ h2{font-size:clamp(40px,5.4vw,76px);text-wrap:balance}
 .kar{position:relative}
 .bahn{display:flex;gap:var(--g);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;--g:20px}
 .bahn::-webkit-scrollbar{display:none}
+/* solange die Fotos noch fehlen, nicht einrasten: Safari merkt sich sonst ein falsches Foto als Start */
+html.frueh .bahn{scroll-snap-type:none}
 .bahn>*{flex:0 0 calc((100% - (var(--n) - 1)*var(--g))/var(--n));scroll-snap-align:start;scroll-snap-stop:always}
 .bahn:focus-visible{outline-offset:6px}
 .pf{position:absolute;top:calc(50% - 16px);width:48px;height:48px;margin-top:-24px;display:grid;place-items:center;--c:10px;clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c));background:var(--hell);transition:background .25s,color .25s,opacity .25s}
