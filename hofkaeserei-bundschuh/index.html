@@ -861,6 +861,33 @@ html body .days .day.frei:not(#zz){padding-left:4px;padding-right:4px}
 </style>
 <style id="jr-schrift">html.ohneschrift .hdr .wrap{visibility:hidden}</style><script>(()=>{const h=document.documentElement,f=()=>h.classList.remove("ohneschrift");h.classList.add("ohneschrift");Promise.all([document.fonts.load('400 16px "Abril Fatface"'),document.fonts.load('500 16px "Grenze Gotisch"'),document.fonts.load('400 16px "Rethink Sans"')]).then(f,f);setTimeout(f,1500)})()</script>
 <style id="jr-tagwahl">html body .days .day.sel.jr-beruehrt{filter:brightness(1.35)!important}</style>
+<style id="handy-24-12">/* 24.12. nur Telefon */
+@media (max-width:600px){
+/* Tage in zwei Reihen (4 + 3), Zeiten ganz und lesbar */
+html body .days:not(#zz){grid-template-columns:repeat(12,minmax(0,1fr))!important;gap:7px!important}
+html body .days .day:not(#zz){grid-column:span 3;padding:10px 2px 9px!important;justify-content:center;min-height:56px;font-size:15px}
+html body .days .day:nth-child(n+5):not(#zz){grid-column:span 4}
+html body .days .day small:not(#zz),html body .days .day small span:not(#zz){font-size:14px!important;line-height:1.25!important;letter-spacing:-.01em;white-space:nowrap!important}
+html body .days .day .today:not(#zz):not(#zy){font-size:13px!important;letter-spacing:.02em!important;margin:0 0 2px;line-height:1.1}
+/* Namen an der Käseskala */
+html body .stop span:not(#zz){font-size:14px}
+/* Fußzeile in drei Zeilen, jeder Link 40 px hoch */
+html body footer{padding:8px 0 calc(8px + env(safe-area-inset-bottom));font-size:13px}
+html body footer .wrap{display:flex;flex-wrap:wrap;gap:0 12px;justify-content:space-between;line-height:40px}
+html body footer .wrap :is(a,button){display:inline-block;padding:0;margin:0;font-size:inherit;line-height:40px;min-height:40px}
+html body footer :is(.fa,.jr-fuss){display:contents}
+html body footer .fp{display:none}
+html body footer .fo{order:1;flex:0 0 auto}html body footer .wrap>a{order:2}html body footer .fw{order:3;flex:1 0 100%}html body footer .jr-fuss>a{order:4}html body footer .recht{order:5;display:flex;gap:12px}
+html body .hz{white-space:nowrap}
+html body .rail .card:first-child q{margin-right:-12px}
+}
+@media (min-width:405px) and (max-width:600px){html body footer{font-size:14px}html body footer .recht{gap:16px}}
+@media (max-width:374px){html body footer .wrap{width:calc(100% - 24px);column-gap:8px}html body footer .recht{gap:8px}}
+@media (max-width:559.98px){html body footer .fn{display:none}}
+/* Status: der zweite Satz steht auf eigener Zeile, wenn er daneben nicht ganz passt */
+@media (max-width:600px){html body .js-status2{flex-wrap:wrap;row-gap:2px}html body .js-status2 small{flex:0 1 auto;max-width:100%}}
+@media (min-width:385px) and (max-width:600px){html body .ptxt h2,html body .medal p{text-wrap:balance}}
+</style>
 </head>
 <body>
 
@@ -903,7 +930,7 @@ html body .days .day.frei:not(#zz){padding-left:4px;padding-right:4px}
     
   </div>
   <div class="wrap pgrid">
-    <div class="ptxt rv"><span class="kick">Reifezeit</span><h2 data-nonb>Guter Bergkäse braucht Zeit</h2><p>Bei uns reift er neun oder achtzehn Monate.<br>Je länger er liegt, desto kräftiger wird er.</p></div>
+    <div class="ptxt rv"><span class="kick">Reifezeit</span><h2 data-nonb>Guter Bergkäse braucht Zeit</h2><p>Bei uns reift er neun <span class="hz">oder achtzehn Monate.</span><br>Je länger er liegt, desto kräftiger wird er.</p></div>
     <div class="medals">
       <div class="medal rv"><div class="disc b"><div class="in"><small>Bergkäse</small><b>9</b><small>Monate</small></div></div><h3>Der junge</h3><p>Noch geschmeidig und mild-würzig</p></div>
       <div class="medal rv"><div class="disc b"><div class="in"><small>Bergkäse</small><b>18</b><small>Monate</small></div></div><h3>Der lange gereifte</h3><p>Fester, kräftiger und lange am Gaumen</p></div>
@@ -1035,12 +1062,12 @@ html body .days .day.frei:not(#zz){padding-left:4px;padding-right:4px}
   <div class="wrap">
     <span class="kick" style="color:var(--gold2)">s’Käslädle</span>
     <h2>Kommen Sie vorbei</h2>
-    <p>Unser Käslädle ist samstags von 8 bis 13 Uhr offen.<br>Wir freuen uns auf Ihren Besuch.</p>
+    <p>Unser Käslädle ist samstags <span class="hz">von 8 bis 13 Uhr offen.</span><br>Wir freuen uns auf Ihren Besuch.</p>
     <div class="ctas" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px"><a class="btn btn-gold" href="tel:+4979031448">Anrufen</a><a class="btn btn-line" href="https://www.google.com/maps/dir/?api=1&amp;destination=49.111309,9.572031" target="_blank" rel="noopener">Route planen</a></div>
   </div>
 </section>
 </main>
-<footer><div class="wrap"><span>Hofkäserei Bundschuh · Katja Bundschuh · Dürrnast 17 · 74535 Mainhardt</span><a href="tel:+4979031448">07903 1448</a><span class="jr-fuss">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · nur zur Ansicht · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></span><span class="recht"><button type="button" data-dlg="impressum">Impressum</button><button type="button" data-dlg="datenschutz">Datenschutz</button></span></div></footer>
+<footer><div class="wrap"><span class="fa"><span class="fn">Hofkäserei Bundschuh · Katja Bundschuh</span><span class="fp"> · </span><span class="fo">Dürrnast 17 · 74535 Mainhardt</span></span><a href="tel:+4979031448">07903 1448</a><span class="jr-fuss"><span class="fw">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · nur zur Ansicht</span><span class="fp"> · </span><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></span><span class="recht"><button type="button" data-dlg="impressum">Impressum</button><button type="button" data-dlg="datenschutz">Datenschutz</button></span></div></footer>
 <div class="kswitch kfloat" role="group" aria-label="Farbwelt: hell oder dunkel"><span class="kslab">Beide Farbwelten zum Ansehen</span><button type="button" data-k="h" aria-pressed="true">Hell</button><button type="button" data-k="d" aria-pressed="false">Dunkel</button></div>
 <dialog id="impressum" aria-labelledby="d1"><h2 id="d1">Impressum</h2><p>Hofkäserei Bundschuh<br>Katja Bundschuh<br>Dürrnast 17<br>74535 Mainhardt</p><p>Telefon: 07903 1448<br><span class="nw">E-Mail: kk.bundschuh@t-online.de</span></p><button class="btn btn-dark" type="button" data-zu>Schließen</button></dialog><dialog id="datenschutz" aria-labelledby="d2"><h2 id="d2">Datenschutz</h2><p>Verantwortlich: Hofkäserei Bundschuh, Katja Bundschuh, Dürrnast 17, 74535 Mainhardt, 07903&nbsp;1448.</p><p>Diese Website setzt keine Cookies. Beim Aufruf verarbeitet der Hoster technisch nötige Daten wie die IP-Adresse. Besuche, Klicks, Scrolltiefe und Verweildauer werden mit Umami gezählt, ohne Cookies.</p><button class="btn btn-dark" type="button" data-zu>Schließen</button></dialog>
 <script>document.querySelectorAll("[data-dlg]").forEach(function(b){b.onclick=function(){document.getElementById(b.dataset.dlg).showModal()}});document.querySelectorAll("dialog").forEach(function(d){d.onclick=function(e){var r=d.getBoundingClientRect(),aus=e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom;if((e.target===d&&aus&&e.detail<2)||e.target.hasAttribute("data-zu"))d.close()}})</script>
