@@ -757,7 +757,7 @@ html.st-js[data-stil="3"] .tafel.st-auf:not(.st-da),html.st-js[data-stil="3"] .f
   <div class="wrap zeiten-grid">
     <div class="auftritt">
       <div class="kick">Öffnungszeiten</div>
-      <h2 style="margin-top:10px">Jeden Tag offen, <em>von früh bis spät</em></h2>
+      <div class="offenzeile"><h2 id="jedentag2" style="margin-top:10px">Jeden Tag offen, <em>von früh bis spät</em></h2><h2 id="festzeile" hidden>Wir freuen&nbsp;uns <em>auf Ihren Besuch</em></h2></div>
       <div class="tage" id="tage" role="tablist" aria-label="Wochentage"></div>
       <div class="tagkarte" id="tagkarte"><div class="t"></div><div class="z"></div><div class="s"></div></div>
     </div>
@@ -978,7 +978,9 @@ function tagZeig(i){gewaehlt=i;$$('.tag',tage).forEach(function(b,j){b.classList
   var s=$('.s',karte); if(i===jetzt.w){var st=ft?{offen:false,txt:'Auskunft zu den Zeiten: 044 431 35 00'}:status(); s.textContent=st.txt; s.classList.toggle('offen',st.offen)} else {s.textContent=ft?'Auskunft zu den Zeiten: 044 431 35 00':'Durchgehend offen'; s.classList.remove('offen')}}
 tagZeig(jetzt.w);
 /* Feiertag: der Satz «Jeden Tag bis 23:00» verschwindet, sein Platz bleibt */
-function jedenTag(){$('#jedentag').style.visibility=feier()?'hidden':''}
+/* 24.12. bis 2.1. und an Feiertagen: auch «Jeden Tag offen» weicht, die Hoehe bleibt */
+function festzeit(){var p=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Zurich',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),o={}; p.forEach(function(x){o[x.type]=+x.value}); return !!feier()||(o.month===12&&o.day>=24)||(o.month===1&&o.day<=2)}
+function jedenTag(){var f=festzeit(); $('#jedentag').style.visibility=$('#jedentag2').style.visibility=f?'hidden':''; $('#festzeile').hidden=!f}
 jedenTag();
 function tagNeu(){jedenTag();var alt=jetzt.w, i=gewaehlt; jetzt=zh(); $$('.tag small',tage).forEach(function(k,j){k.textContent=klein(j);k.className=feier(abstand(j))?'anf':''}); if(i===alt||i===jetzt.w) tagZeig(i===alt?jetzt.w:i); $('#heute').textContent=feier()?feier()+', Zeiten auf Anfrage':'Heute 08:00 bis '+bis(TAGE[jetzt.w][2])}
 $('#heute').textContent=feier()?feier()+', Zeiten auf Anfrage':'Heute 08:00 bis '+bis(TAGE[jetzt.w][2]);
@@ -1051,6 +1053,7 @@ html[data-stil="1"] .tafel,html[data-stil="1"] .fragen,html[data-stil="1"] .rv,h
 @media (hover:hover){html[data-stil="1"] .fragen:hover,html[data-stil="1"] .tagkarte:hover,html[data-stil="1"] .rv:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 2px 3px rgba(0,0,0,.5),0 24px 36px -14px rgba(0,0,0,.9)}}
 .flocken{position:absolute;z-index:-1;pointer-events:none;display:block;max-width:none}
 .flocken.oben-auf{z-index:5}
+.flocken.flug{z-index:1}
 html[data-stil="1"] main > .abschnitt .kick{color:#dcb083}
 </style>
 <style id="julia-16-12-abend">
@@ -1116,12 +1119,20 @@ Feld.prototype.masse=function(){
   var w=this.wrap, s=this.sec; this.ox=w.offsetLeft; this.oy=w.offsetTop-s.offsetTop;
   if(w.offsetParent===s) this.oy=w.offsetTop;
   this.W=document.documentElement.clientWidth; this.H=s.offsetHeight; this.pw=w.offsetWidth; this.ph=w.offsetHeight;
-  this.U=this.U||0; var flug=this.U>0, zu=flug?s:w; if(this.c.parentNode!==zu) zu.appendChild(this.c); if(flug) s.style.position='relative'; this.c.style.left=(flug?0:-this.ox)+'px'; this.c.style.top=(flug?0:-this.oy)-this.U+'px'; this.c.style.width=this.W+'px'; this.c.style.height=this.H+this.U+'px';
+  this.U=this.U||0; this.c.style.left=-this.ox+'px'; this.c.style.top=-this.oy+'px'; this.c.style.width=this.W+'px'; this.c.style.height=this.H+'px'; this.himmel();
   if(!this.ohneH) this.hindernisse(); this.leinwand();
 };
 Feld.prototype.leinwand=function(){
-  var d=Math.min(2,window.devicePixelRatio||1,Math.sqrt(5.5e6/(this.W*(this.H+this.U)))), w=Math.round(this.W*d), h=Math.round((this.H+this.U)*d);
+  var d=Math.min(2,window.devicePixelRatio||1,Math.sqrt(5.5e6/(this.W*this.H))), w=Math.round(this.W*d), h=Math.round(this.H*d);
   if(this.c.width!==w||this.c.height!==h){this.c.width=w;this.c.height=h} this.d=d;
+};
+/* 24.12: der Flug durch das erste Bild liegt ueber dem Foto, aber unter Text und Knoepfen; hinter den durchscheinenden Knoepfen und der Telefonnummer ist er ausgespart */
+Feld.prototype.himmel=function(){
+  var o=this.o, he=document.getElementById('hero'); if(!this.U){if(o&&o.parentNode) o.parentNode.removeChild(o); return}
+  if(!o){o=this.o=document.createElement('canvas'); o.className='flocken flug'; o.setAttribute('aria-hidden','true'); this.ox2=o.getContext('2d')} if(o.parentNode!==he) he.appendChild(o);
+  var hb=he.getBoundingClientRect(), t=this.sec.getBoundingClientRect().top-hb.top-this.U, d=Math.min(2,window.devicePixelRatio||1,Math.sqrt(5.5e6/(this.W*this.U)));
+  o.style.left='0'; o.style.top=t+'px'; o.style.width=this.W+'px'; o.style.height=this.U+'px'; o.width=Math.round(this.W*d); o.height=Math.round(this.U*d); this.od=d;
+  this.aus=[].map.call(he.querySelectorAll('.btn,.offen-pill,.fakten a[href^="tel:"]'),function(e){var q=e.getBoundingClientRect(), p=e.closest('.fakten')?5:0; return [q.left-hb.left-p,q.top-hb.top-t-p,q.width+2*p,q.height+2*p,p]}).filter(function(q){return q[2]>0});
 };
 /* Alles, worauf keine Flocke liegen darf: jede Textzeile, jede Karte, jedes Bild, jeder Knopf */
 Feld.prototype.hindernisse=function(){
@@ -1227,7 +1238,7 @@ Feld.prototype.schritt=function(dt){
   }
   if(this.U&&!this.f.some(function(f){return f.vomKebab})){this.U=0;this.masse()}
   if(this.streut>0) this.streut-=dt;
-  this.c.classList.toggle('oben-auf',this.streut>0||this.U>0||this.f.some(function(f){return f.weg}));
+  this.c.classList.toggle('oben-auf',this.streut>0||this.f.some(function(f){return f.weg}));
   this.an=an; this.malen();
 };
 /* zwischen zwei Hindernissen eingeklemmt: naechsten freien Platz suchen */
@@ -1236,10 +1247,15 @@ Feld.prototype.retten=function(f){
   f.s=0; return false;
 };
 Feld.prototype.malen=function(){
-  if(!this.d||!schatten) return; var x=this.x,d=this.d,f,i,g2,c,s; x.setTransform(1,0,0,1,0,0); x.clearRect(0,0,this.c.width,this.c.height); x.imageSmoothingQuality='high';
+  if(!this.d||!schatten) return; this.zeichnen(this.x,this.c,this.d,0);
+  if(this.U&&this.o){var o=this.ox2,d=this.od; this.zeichnen(o,this.o,d,this.U); o.setTransform(d,0,0,d,0,0); o.globalCompositeOperation='destination-out';
+    this.aus.forEach(function(q){var r=q[3]/2; o.shadowColor='#000'; o.shadowBlur=q[4]*d; o.beginPath(); o.arc(q[0]+r,q[1]+r,r,Math.PI/2,Math.PI*1.5); o.arc(q[0]+q[2]-r,q[1]+r,r,-Math.PI/2,Math.PI/2); o.closePath(); o.fill()}); o.shadowBlur=0; o.globalCompositeOperation='source-over'}
+};
+Feld.prototype.zeichnen=function(x,lw,d,U){
+  var f,i,g2,c,s; x.setTransform(1,0,0,1,0,0); x.clearRect(0,0,lw.width,lw.height); x.imageSmoothingQuality='high';
   for(var p=0;p<2;p++) for(i=0;i<this.f.length;i++){f=this.f[i]; if(!f.s||(f.t>0&&f.ziel)) continue;
     g2=f.s*3*(1+Math.min(f.z,300)*.0011); c=Math.cos(f.a)*d; s=Math.sin(f.a)*d;
-    if(p===0){if(f.vomKebab&&f.z>90) continue; x.globalAlpha=.8/(1+f.z*.02); x.setTransform(c,s,-s,c,(f.x+1+f.s*.1+f.z*.16)*d,(f.y+this.U+1.6+f.s*.2+f.z*.1)*d)} else {x.globalAlpha=f.vomKebab?Math.min(1,(f.z0-f.z)/10+.15):1; x.setTransform(c,s,-s,c,f.x*d,(f.y+this.U-f.z)*d)}
+    if(p===0){if(f.vomKebab&&f.z>90) continue; x.globalAlpha=.8/(1+f.z*.02); x.setTransform(c,s,-s,c,(f.x+1+f.s*.1+f.z*.16)*d,(f.y+U+1.6+f.s*.2+f.z*.1)*d)} else {x.globalAlpha=f.vomKebab?Math.min(1,(f.z0-f.z)/10+.15):1; x.setTransform(c,s,-s,c,f.x*d,(f.y+U-f.z)*d)}
     x.drawImage(p?bild:schatten,(f.n%8)*KACHEL,(f.n>>3)*KACHEL,KACHEL,KACHEL,-g2/2,-g2/2,g2,g2)}
   x.globalAlpha=1;
 };
@@ -1409,6 +1425,7 @@ const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){i
 .note-gross .zahl .stern{font-style:normal;color:#E8B04A}
 </style>
 <style id="anfrage-22-12">@media(max-width:430px){html body .tag small.anf{font-size:11px;padding:0 3px}}</style>
+<style id="festzeile-24-12">.offenzeile{position:relative}#festzeile{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);margin:0}#festzeile[hidden]{display:none}</style>
 <style id="handy-24-12">/* 24.12. nur Telefon */
 @media (max-width:600px){
 /* Tage in zwei Reihen (4 + 3) */
