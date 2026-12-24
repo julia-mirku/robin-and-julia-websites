@@ -985,6 +985,15 @@ html .fuss .logo.tipp img,html .fuss .logo.tipp .blick,html .schild .logo.tipp i
  if(document.readyState==="complete")start();else addEventListener("load",start);
 })();
 </script>
+<style id="fuss-tipp-24-12">
+/* Verweise im Fuss unter dem Finger: heller Grund und rote Schrift, wie die hellen Knoepfe. Nur Farbe, nichts waechst, nichts rueckt; der Grund beruehrt die Nachbarn nicht */
+@media(any-pointer:coarse){
+.fuss .recht button,.fuss a{position:relative;z-index:0;transition:color .3s,text-decoration-color .3s}
+.fuss .recht button::before,.fuss a::before{content:"";position:absolute;z-index:-1;left:-3px;right:-3px;top:calc(50% + 1px);height:1.66em;transform:translateY(-50%);border-radius:5px;background:#f0e6d6;opacity:0;transition:opacity .3s;pointer-events:none}
+html .fuss .recht button.tipp,html .fuss a.tipp{color:#5b1424;text-decoration-color:#5b1424;transition-duration:.12s}
+html .fuss .recht button.tipp::before,html .fuss a.tipp::before{opacity:1;transition-duration:.12s}
+}
+</style>
 <style id="keinblau">img,svg,canvas,button,figure{-webkit-user-select:none;user-select:none}</style>
 <script>/* mehrfach geklickt: nichts wird blau markiert, auch das Foto nicht */
 document.addEventListener('mousedown',function(e){if(e.detail>1&&!(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]')))e.preventDefault()});</script>
