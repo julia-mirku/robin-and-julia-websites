@@ -848,6 +848,28 @@ footer{padding:16px 0 calc(16px + env(safe-area-inset-bottom))}footer .wrap{gap:
 .jr-gwrap .jr-google{margin-top:4px}
 </style>
 <style id="jr-tagwahl">html body .days .day.sel.jr-beruehrt{filter:brightness(1.35)!important}</style>
+<style id="handy-24-12">/* 24.12. nur Telefon */
+@media (max-width:600px){
+/* Tage in zwei Reihen (4 + 3), Zeiten ganz und lesbar */
+html body .days:not(#zz){grid-template-columns:repeat(12,minmax(0,1fr))!important;gap:7px!important}
+html body .days .day:not(#zz){grid-column:span 3;padding:10px 2px 9px!important;justify-content:center;min-height:56px;font-size:15px}
+html body .days .day:nth-child(n+5):not(#zz){grid-column:span 4}
+html body .days .day small:not(#zz),html body .days .day small span:not(#zz){font-size:14px!important;line-height:1.25!important;letter-spacing:-.01em;white-space:nowrap!important}
+html body .days .day .today:not(#zz):not(#zy){font-size:13px!important;letter-spacing:.02em!important;margin:0 0 2px;line-height:1.1}
+/* Namen an der Käseskala */
+html body .stop span:not(#zz){font-size:14px}
+/* Fußzeile in drei Zeilen, jeder Link 40 px hoch */
+html body footer{padding:8px 0 calc(8px + env(safe-area-inset-bottom));font-size:13px}
+html body footer .wrap{display:flex;flex-wrap:wrap;gap:0 12px;justify-content:space-between;line-height:40px}
+html body footer .wrap :is(a,button){display:inline-block;padding:0;margin:0;font-size:inherit;line-height:40px;min-height:40px}
+html body footer :is(.fa,.jr-fuss){display:contents}
+html body footer .fp{display:none}
+html body footer .fo{order:1;flex:0 0 auto}html body footer .wrap>a{order:2}html body footer .fw{order:3;flex:1 0 100%}html body footer .jr-fuss>a{order:4}html body footer .recht{order:5;display:flex;gap:12px}
+}
+@media (min-width:405px) and (max-width:600px){html body footer{font-size:14px}html body footer .recht{gap:16px}}
+@media (max-width:374px){html body footer .wrap{width:calc(100% - 24px);column-gap:8px}html body footer .recht{gap:8px}}
+@media (max-width:559.98px){html body footer .fn{display:none}}
+</style>
 </head>
 <body>
 
