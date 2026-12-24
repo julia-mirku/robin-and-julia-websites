@@ -1682,7 +1682,8 @@ if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)*1.2||(t.scrollLeft-g.s)*d<8)return
 const P=punkte(t),i=rund(P,g.a),z=P[i+d];if(z===undefined)return;const n=++lauf,t0=performance.now();let v=t.scrollLeft,still=0;
 const weiter=()=>(rund(P,t.scrollLeft)-i)*d>0,hin=()=>{ziel={t,p:z,z:performance.now()};t.scrollTo({left:z,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})};
 const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){if(!weiter())hin();return}still=h>1?0:still+1;if(still>7){if(!weiter())hin();return}if(performance.now()-t0<2500)requestAnimationFrame(sieh)};requestAnimationFrame(sieh)},o)})();</script>
-<script id="jr-tippen">/* tippen_22 (Regeln wie tippen_v4): Die Berührung wirkt erst, wenn der Finger 0,2 s ruht oder ohne Bewegung losgelassen wurde. Beim Scrollen ändert sich nichts. Text antwortet nur mit Farbe, ein Foto wird einmal ruhig grösser. */
+<script id="jr-tippen">window.JR_TIPP={farbe:'.mehr2',css:'.mehr2.jr-farbe{color:#147C80!important}'};
+/* tippen_22 (Regeln wie tippen_v4): Die Berührung wirkt erst, wenn der Finger 0,2 s ruht oder ohne Bewegung losgelassen wurde. Beim Scrollen ändert sich nichts. Text antwortet nur mit Farbe, ein Foto wird einmal ruhig grösser. */
 /* keinblau: mehrfach geklickt wird nichts blau markiert, auch das Foto nicht. Gilt auch am Computer, darum vor der Abfrage auf Touch (Jack 24.12) */
 (function(){
   if(document.getElementById('keinblau'))return;
@@ -1736,19 +1737,25 @@ const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){i
       else if(!bunt&&o.animate&&o.getBoundingClientRect().height<innerHeight*.9){var v=blass;ding={e:o,p:'opacity',von:v,a:o.animate({opacity:[v,String(v*.72)]},{duration:140,easing:'ease-out',fill:'forwards'})}}}
     klasse(1);
     if(EIN.an)try{EIN.an(t,{clientX:x0,clientY:y0})}catch(f){}}
-  function weg(){clearTimeout(ab);clearTimeout(warte);ziel=null;
+  /* Knopf in einer Leiste mit scroll-snap: nur die Farbe des Knopfs wechselt (Klasse jr-farbe), nichts bewegt sich, darum schon beim Halten */
+  var fk=null,fw=null,fa=null,fz=0,fr=0,fl=null;
+  function farbeAn(){clearTimeout(fw);if(!fk||fk.classList.contains('jr-farbe'))return;if(Math.abs(scrollY-sy)>2){fk=null;return}fz=Date.now();fk.classList.add('jr-farbe')}
+  function farbeWeg(){clearTimeout(fw);clearTimeout(fa);fa=null;if(fk)fk.classList.remove('jr-farbe');fk=null}
+  function weg(){farbeWeg();clearTimeout(ab);clearTimeout(warte);ziel=null;
     if(ding){var k=ding,j=getComputedStyle(k.e)[k.p];ding=null;k.a.cancel();var f={};f[k.p]=[j==='none'?'1':j,k.von];var z=k.e.animate(f,{duration:300,easing:'ease-out'});if(k.p==='scale')z.onfinish=function(){if(!ding||ding.e!==k.e)k.e.style.willChange=''}}
     if(alt){alt.forEach(function(e){e.classList.remove(K)});alt=null}}
   function an(e){weg();if(e.touches.length>1||!e.target||e.target.nodeType!==1)return;H.classList.add(F);if(Date.now()-rollt<90)return;sy=scrollY; /* der Finger hält eine noch rollende Seite an: nichts zeigen */var p=e.touches[0];x0=p.clientX;y0=p.clientY;zeit=Date.now();ziel=e.target;
-    leiste=imBand(ziel);if(!leiste)warte=setTimeout(zeigen,WARTEN)} /* in einer Leiste mit scroll-snap erst nach dem Loslassen, sonst springt sie zurück */
-  function los(){zeigen();if(!alt)return;clearTimeout(ab);ab=setTimeout(weg,Math.max(120,MIN-(Date.now()-zeit)))}
+    leiste=imBand(ziel);if(!leiste)warte=setTimeout(zeigen,WARTEN);
+    else if(EIN.farbe){fk=ziel.closest('button,a[href],[role=button]');if(fk&&!fk.matches(EIN.farbe))fk=null;if(fk){ziel=null;fz=zeit;if(fl&&fl.contains(fk)&&zeit-fr<90)fk=null;else fw=setTimeout(farbeAn,WARTEN)}}} /* in einer Leiste mit scroll-snap erst nach dem Loslassen, sonst springt sie zurück */
+  function los(){if(fk){farbeAn();clearTimeout(fa);fa=setTimeout(farbeWeg,Math.max(120,MIN-(Date.now()-fz)));return}zeigen();if(!alt)return;clearTimeout(ab);ab=setTimeout(weg,Math.max(120,MIN-(Date.now()-zeit)))}
   function start(){bauen();var o={passive:true,capture:true};
     addEventListener('touchstart',an,o);
-    addEventListener('touchmove',function(e){var p=e.touches[0];if((alt||ziel)&&Math.abs(p.clientX-x0)+Math.abs(p.clientY-y0)>WEG)weg()},o);
-    addEventListener('scroll',function(e){if(e.target!==document)return;rollt=Date.now();if(ziel&&!alt&&Math.abs(scrollY-sy)>2){clearTimeout(warte);ziel=null}},o);
+    addEventListener('touchmove',function(e){var p=e.touches[0];if((alt||ziel||fk)&&Math.abs(p.clientX-x0)+Math.abs(p.clientY-y0)>WEG)weg()},o);
+    addEventListener('scroll',function(e){if(e.target!==document){fl=e.target;fr=Date.now();if(fk&&!fa&&fl.contains(fk))farbeWeg();return}rollt=Date.now();if(fk&&!fa&&Math.abs(scrollY-sy)>2)farbeWeg();if(ziel&&!alt&&Math.abs(scrollY-sy)>2){clearTimeout(warte);ziel=null}},o);
     addEventListener('touchend',los,o);addEventListener('touchcancel',weg,o);
     addEventListener('pointermove',function(e){if(e.pointerType==='mouse'){if(Date.now()-zeit>1200)H.classList.remove(F);return}
-      if(ziel&&!alt&&Math.max(Math.abs(e.clientX-x0),Math.abs(e.clientY-y0))>3)clearTimeout(warte)},o)} /* sehr langsames Blättern: Chrome schickt die ersten 15 Punkte kein touchmove, pointermove schon. ziel bleibt, damit kurzes Tippen antwortet (Holly 24.12) */
+      if(ziel&&!alt&&Math.max(Math.abs(e.clientX-x0),Math.abs(e.clientY-y0))>3)clearTimeout(warte);
+      if(fk&&!fa&&Math.max(Math.abs(e.clientX-x0),Math.abs(e.clientY-y0))>3)clearTimeout(fw)},o)} /* sehr langsames Blättern: Chrome schickt die ersten 15 Punkte kein touchmove, pointermove schon. ziel bleibt, damit kurzes Tippen antwortet (Holly 24.12) */
   if(document.readyState==='complete')start();else addEventListener('load',start);
 })();</script>
 </body>
