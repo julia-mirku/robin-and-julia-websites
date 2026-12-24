@@ -965,7 +965,7 @@ html body .bau-raster{gap:6px}html body #bauen .rv>p{margin-top:8px!important}}
   <div class="wrap">
     <div class="note rv">
       <div class="zahl">4,8</div>
-      <div><div class="st" aria-label="4,8 von 5 Sternen">★★★★★</div><small>505 Bewertungen auf&nbsp;Google</small></div>
+      <div><div class="st" aria-label="4,8 von 5 Sternen">★★★★★</div><small>505 Bewertungen auf&nbsp;Google</small><a class="gl" href="https://www.google.com/maps/search/?api=1&amp;query=Burger+House+Poststrasse+15+9630+Wattwil" target="_blank" rel="noopener"><span>Auf Google ansehen</span> <span>oder bewerten</span></a></div>
     </div>
     <div class="lob">
 <!-- IDEE 4: Gästestimmen als Servietten (echte Zitate, wörtlich: Google Maps / Restaurant Guru, 21.11.2026) — zum Entfernen diesen Block löschen -->
@@ -1609,9 +1609,10 @@ wacks.forEach(function(w){w.addEventListener("animationend",function(){w.classLi
     return teil===1?oben:teil===2?"M"+R+" "+f(1.7)+um.replace("Z","L"+L+" "+f(2.2)):oben+um;}
   function glanzD(l){if(l<14)return "M0 0";var y=wy(l),h=Math.min(15,l*.38);return "M4.4 "+(y+7).toFixed(1)+"V"+(y+7+h).toFixed(1);}/* 23.12 ein einziger Glanz */
   /* Spitze so halten, dass die Pommes an der Eintauchlinie in der Sauce bleibt (Neigung eingerechnet) */
-  function klemm(P,x){var o=Math.max(0,st.y-P.sy)*Math.tan(st.rot*Math.PI/180);return Math.max(P.cx-P.w-o,Math.min(P.cx+P.w-o,x));}
+  var wzP=null,wz=0;/* 24.12 so viel weiter als P.w darf die Spitze gerade hinaus: nur waehrend sie zum Rand hin steigt (siehe schritt), sonst 0 */
+  function klemm(P,x){var o=Math.max(0,st.y-P.sy)*Math.tan(st.rot*Math.PI/180),W=P.w+(P===wzP?wz:0);return Math.max(P.cx-W-o,Math.min(P.cx+W-o,x));}
   function unter(){/* in welchem Becher steckt die Pommes gerade (hinter der vorderen Wand) */
-    if(drag)return drin||drag.raus||null;if(lauf)return lauf.topf();
+    if(drag)return drin||drag.raus||drag.ueb||null;if(lauf)return lauf.topf();
     for(var i=0;i<NAMEN.length;i++){var P=POT[NAMEN[i]];if(Math.abs(st.x-P.cx)<=P.rx&&st.y>P.sy-UEBER)return NAMEN[i];}return null;}
   /* 23.12 Eintauchlinie als Bogen: die Sauce bekommt vorn eine kleine Mulde um die Pommes, davor liegt ein schmaler heller Wulst */
   var KURZ={ketchup:"K",mayo:"M",bbq:"B"},GLANZ={"#C8261A":"#F07A64","#FBF1C9":"#FFFFFF","#6B2B14":"#A3502C"},NSV="http://www.w3.org/2000/svg",fadenEl=null,fadenP=null;
@@ -1743,7 +1744,7 @@ wacks.forEach(function(w){w.addEventListener("animationend",function(){w.classLi
     var p=feldPt(e.clientX,e.clientY),a=-st.rot*Math.PI/180,dx=(p.x-st.x)/st.sc,dy=(p.y-st.y)/st.sc,now=performance.now();
     drin=u0&&st.y>POT[u0].sy-UEBER?u0:null;
     drag={id:e.pointerId,gx:dx*Math.cos(a)-dy*Math.sin(a),gy:dx*Math.sin(a)+dy*Math.cos(a),cx:e.clientX,cy:e.clientY,x0:e.clientX,y0:e.clientY,t0:now,lt:now,
-      weg:0,vx:0,vy:0,kx:0,ky:0,kvx:0,kvy:0,fvx:0,fvy:0,tvx:0,tvy:0,sa:0,atx:0,aty:0,afx:0,afy:0,sog:1,wt:999,halt:0,dk:null,ltx:null,lty:0,rv:0,schweb:null,schwebT:0,py:null,heb:0,rand:null,raus:null};
+      weg:0,vx:0,vy:0,kx:0,ky:0,kvx:0,kvy:0,fvx:0,fvy:0,tvx:0,tvy:0,sa:0,atx:0,aty:0,afx:0,afy:0,sog:1,wt:999,halt:0,dk:null,ltx:null,lty:0,rv:0,schweb:null,schwebT:0,py:null,heb:0,rand:null,raus:null,innen:0,ruh:0,rt:0,rz:0,rax:null,ray:0,rox:0,roy:0,rgeht:1,rbed:0,wzl:0,nass:0,aus:null,ueb:null,nach:null,hs:0,hp:null,hg:0};
     fry.classList.add("zieht");document.documentElement.classList.add("fry-zieht");fry.style.willChange="transform";drag.ry=e&&e.pointerType==="mouse"?window.pageYOffset:null;
     var dip=document.querySelector(".dip-tipp");if(dip)dip.classList.add("weg");
     drag.ls=now;(function loop(){if(!drag)return;takt();raf=requestAnimationFrame(loop);})();
@@ -1762,10 +1763,13 @@ wacks.forEach(function(w){w.addEventListener("animationend",function(){w.classLi
      Die Pommes haengt nie vor einem Becher; faehrt die Hand tiefer, bleibt sie auf dieser Hoehe und geht seitlich weiter mit */
   function decke(x){var i,P,dd,w,su=0,a=0;for(i=0;i<NAMEN.length;i++){P=POT[NAMEN[i]];dd=Math.max(0,Math.abs(x-P.cx)-(P.vorn?P.rx:P.rx-8))+4;w=1/(dd*dd);su+=w;a+=w*(P.sy-6);}return a/su;}
   /* wo wurde losgelassen: der Becher, ueber dem oder neben dem der Punkt steht (der naechste gewinnt) */
+  /* 24.12 Huelle: so hoch muss die Spitze an der Stelle x schon stehen, damit sie den naechsten Becherrand in Fahrtrichtung (ri) mit hoechstens
+     2 Einheiten Hoehe je Einheit Weg erreicht; 5 Einheiten unter der Decke sind unterwegs erlaubt (wie bisher beim Seitwaertsfahren) */
+  function huelle(x,ri){var j,h=1e9;for(j=0;j<=16;j+=2)h=Math.min(h,decke(x+ri*j)+5+2*j);return h;}
   function wo(x,y){var i,P,ab,t=null,bd=1e9;for(i=0;i<NAMEN.length;i++){P=POT[NAMEN[i]];ab=Math.abs(x-P.cx)-P.rx;if(ab<=24&&y>P.sy-110&&y<=P.sy+(P.vorn?70:44)&&ab<bd){bd=ab;t=NAMEN[i];}}return t;}
   function handPt(d){var p=feldPt(d.cx,d.cy),a=st.rot*Math.PI/180,c=Math.cos(a),s2=Math.sin(a);return {px:p.x,py:p.y,x:p.x-st.sc*(d.gx*c-d.gy*s2),y:p.y-st.sc*(d.gx*s2+d.gy*c)};}
   /* weich an die Kante der Sauce heran, nie darueber */
-  function weich(P,x){var o=Math.max(0,st.y-P.sy)*Math.tan(st.rot*Math.PI/180),a=P.cx-P.w-o,b=P.cx+P.w-o,r=Math.min(6,(b-a)/2);
+  function weich(P,x){var o=Math.max(0,st.y-P.sy)*Math.tan(st.rot*Math.PI/180),W=P.w+(P===wzP?wz:0),a=P.cx-W-o,b=P.cx+W-o,r=Math.min(6,(b-a)/2);
     return x>b-r?b-r*Math.exp(-(x-b+r)/r):x<a+r?a+r*Math.exp((x-a-r)/r):x;}
   function schritt(dt){
     var d=drag,p=feldPt(d.cx,d.cy),P,n,i,j,X,Y,im=drin||d.raus,xa=st.x,ya=st.y;
@@ -1773,12 +1777,54 @@ wacks.forEach(function(w){w.addEventListener("animationend",function(){w.classLi
     var zr=ruhig?0:(im?POT[im].lean*.5:Math.max(-12,Math.min(12,d.vx*7)));
     st.rot+=(zr-st.rot)*(1-Math.exp(-dt/80));st.sc+=((ruhig?1:1.05)-st.sc)*(1-Math.exp(-dt/50));
     var a=st.rot*Math.PI/180,c=Math.cos(a),s=Math.sin(a);
+    /* 24.12 Ruhe der Hand auf dem Weg zum Becherrand: steht die Hand wirklich, gleitet die eingetauchte Pommes in 0,3 s ganz in die Sauce zurueck
+       (sonst stand ihre Sauce auf dem weissen Becherrand). Die Hand steht, wenn sie sich 0,3 s lang nicht weiter als 3 px vom Fleck bewegt hat:
+       ein Anker haengt an ihr wie an einer 3 px langen Schnur, Zittern bewegt ihn nicht, jedes Weiterziehen (auch ganz langsames) schon.
+       d.ruh (0..1) waechst nur in Ruhe und nur auf dem Weg zum Rand (d.rbed); es faellt allein mit dem Weg, den die Hand den Anker weiter nach aussen
+       zieht (1 je 4 Einheiten): die Pommes laeuft dann mit der Hand hinaus, vom ersten Bild an, nie von selbst, ohne Sprung. Hebt die Hand sie nur an,
+       bleibt sie seitlich, wo sie ist (kein Rutschen zur Seite); zurueck in der Mitte der Sauce oder ausserhalb zaehlt jeder Weg.
+       Solange d.ruh>0, zaehlt fuer die Pommes anteilig der Anker statt der Hand: zittert die Hand, steht die Pommes still.
+       Ohne Halt ist d.ruh 0 und nichts ist anders als zuvor. */
+    var rr=3/k;if(d.rax===null){d.rax=p.x;d.ray=p.y;}
+    var rax=p.x-d.rax,ray=p.y-d.ray,raL=Math.sqrt(rax*rax+ray*ray),rmx=0,rmy=0;
+    if(raL>rr+1e-6){rmx=rax*(1-rr/raL);rmy=ray*(1-rr/raL);d.rax+=rmx;d.ray+=rmy;d.rt=0;d.rgeht=1;}
+    else{d.rt+=dt;if(d.rgeht&&d.rt>=300){d.rgeht=0;d.rz=0;/* der Anker rueckt unter die Hand, ohne dass sich fuer die Pommes etwas aendert */
+      d.rox-=d.ruh*(p.x-d.rax);d.roy-=d.ruh*(p.y-d.ray);d.rax=p.x;d.ray=p.y;var ro=Math.sqrt(d.rox*d.rox+d.roy*d.roy);if(ro>rr){d.rox*=rr/ro;d.roy*=rr/ro;}}}
+    if(!d.rgeht){if(d.rbed&&d.ruh<1){d.rz+=dt;var re=Math.min(1,d.rz/300);re=re*re*(3-2*re);if(re>d.ruh)d.ruh=re;}}
+    else if(d.ruh>0){var ru0=d.ruh,rsg=(drin&&d.ltx!==null&&d.ltx<POT[drin].cx)?-1:1;
+      d.ruh=Math.max(0,d.ruh-(d.rbed?Math.max(0,rsg*rmx):Math.sqrt(rmx*rmx+rmy*rmy))/4);d.rox*=d.ruh/ru0;d.roy*=d.ruh/ru0;}
+    if(d.ruh>0)p={x:p.x-d.ruh*(p.x-d.rax)+d.rox,y:p.y-d.ruh*(p.y-d.ray)+d.roy};
     var tx=p.x-st.sc*(d.gx*c-d.gy*s),ty=p.y-st.sc*(d.gx*s+d.gy*c),z0=drin||"";
     d.sa+=dt;if(d.ltx!==null){d.atx+=tx-d.ltx;d.aty+=ty-d.lty;}
     /* schnell vorbei = kein Sog; langsam heran = der Becher zieht die Spitze weich zur Mitte */
     var eil=Math.max(0,Math.min(1,(Math.sqrt(d.tvx*d.tvx+d.tvy*d.tvy)-.1)/.3));d.sog+=(1-eil-d.sog)*(1-Math.exp(-dt/90));
+    wzP=null;wz=0;var fz=0,yz=0,wzv=d.wzl;d.wzl=0;d.rbed=0;
     if(drin){P=POT[drin];
-      if(ty<P.sy-UEBER&&st.y<=P.sy-UEBER)drin=null;/* nach oben heraus */
+      /* 24.12 Julia «vorn arbeitet sie schlecht, dann normal»: zur Seite heraus blieb die Pommes an der Kante stehen, hob sich allein und holte die Hand
+         erst danach ein (bis 100 px Rueckstand; beim ersten Griff nach dem Laden am meisten, dort steht sie tiefer).
+         Jetzt entscheidet allein der Ort der Hand, nie ihr Tempo: in der Mitte der Sauce (so weit die Spitze bisher gehen durfte, P.w) aendert sich nichts.
+         Auf den naechsten 18 Einheiten Handweg zum Becherrand steigt die Spitze stetig bis auf die Hoehe, die dahinter gilt, und geht dabei 12 Einheiten
+         mit hinaus (sie bleibt am Ende 6 Einheiten hinter der Hand, dafuer steigt sie ruhiger: Jack 24.12 «потрать запас на подъём»);
+         am Ende dieses Weges ist sie frei und folgt der Hand ohne Halt. Ruehren und Herausziehen brauchen so keine Unterscheidung.
+         Gilt, sobald die Hand einmal ueber der Mitte war (nach jedem Greifen der stehenden Pommes); am aeussersten Becherrand eingetaucht bleibt es wie bisher */
+      var aa=Math.abs(tx-P.cx);
+      if(!d.innen&&aa<=P.w&&Math.abs(st.x-klemm(P,st.x))<=.7){d.innen=1;d.nass=0;}
+      if(ty<P.sy-UEBER&&st.y<=P.sy-UEBER){drin=null;d.innen=0;}/* nach oben heraus */
+      else if(d.innen){
+        var sg=tx<P.cx?-1:1,xg=P.cx+sg*(P.w+12),dz=huelle(xg,sg),qf=Math.max(0,Math.min(1,(aa-P.w)/18)),hoeher=dz<P.sy-3,
+            s1=hoeher?Math.max(0,Math.min(1,(dz-huelle(xg+sg*6,sg))/9)):0;/* geht es hinter dem Weg weiter hinauf (hoeherer Rand), laeuft der Aufstieg durch; sonst klingt er aus */
+        fz=qf*(.25+qf*((2.5-s1)+qf*(s1-1.75)));if(st.y>P.sy+2)d.nass=1;
+        yz=Math.min(P.sy-3,ty<dz-8?ty:dz-8*Math.exp(-(ty-dz+8)/8));/* bis dorthin steigt sie: die Hoehe, die an dieser Stelle ausserhalb der Sauce gilt (Rand der Becher) */
+        if(qf>=1){/* Ende des Weges: Spitze ueber der Linie, weiter mit der Hand; ihr Abstand zur Hand bleibt, wie er war (kein Zurueckbleiben, kein Sprung) */
+          if(d.nass)tropf(P);if(st.y>yz)st.y=yz;
+          d.nach=d.ltx!==null?st.x-d.ltx:null;d.ueb=drin;d.aus=drin;d.hp=hoeher?drin:null;d.hs=sg;d.hg=dz;drin=null;d.innen=0;d.seit=0;d.schweb=null;fz=0;}
+        else{wzP=P;/* solange die Spitze noch unter der Linie steht, geht sie hoechstens 7 hinaus: die Sauce an der Pommes beruehrt den Becherrand, steht aber nie darauf (auch nicht, wenn die Hand tief und nah am Rand ruht) */
+          wz=Math.min(7+5*Math.max(0,Math.min(1,(P.sy-1.5-st.y)/1.5)),Math.max(0,12*qf*Math.sqrt(qf),Math.min(12,Math.abs(st.x+Math.max(0,st.y-P.sy)*Math.tan(st.rot*Math.PI/180)-P.cx)-P.w+.3)));
+          /* ruht die Hand (d.ruh 1), geht die Spitze nur 1,5 hinaus: die Sauce an der Pommes endet dann am Saucenrand, eine Einheit davor. Je Schritt hoechstens 0,6 enger (weich) */
+          d.rbed=qf>0?1:0;
+          if(d.ruh>0){var wn=wz;wz=wn-(wn-Math.min(1.5,wn))*d.ruh;if(wz<Math.min(wzv,wn)-.6)wz=Math.min(wzv,wn)-.6;}
+          d.wzl=wz;}
+      }
       else if(Math.abs(tx-P.cx)>P.rx+11||(Math.abs(tx-P.cx)>P.w+4&&(tx-P.cx)*d.tvx>0&&Math.abs(d.tvx)>.1&&d.tvy<.06)){d.frueh=Math.abs(tx-P.cx)<=P.rx+11;/* 23.12 zuegig nach aussen gezogen: sofort herausheben, nicht erst hinter dem Becherrand */if(st.y>P.sy-1)tropf(P);d.raus=drin;d.rv=0;drin=null;d.schweb=null;}/* zur Seite gezogen: erst senkrecht aus der Sauce */
     }
     if(d.raus){P=POT[d.raus];
@@ -1790,32 +1836,37 @@ wacks.forEach(function(w){w.addEventListener("animationend",function(){w.classLi
     }
     if(!drin){
       var schweb=null;
-      for(i=0;i<NAMEN.length;i++){n=NAMEN[i];P=POT[n];var inX=Math.abs(tx-P.cx)<=P.rx+3;
+      if(d.aus&&(Math.abs(tx-POT[d.aus].cx)>POT[d.aus].rx+20||ty<POT[d.aus].sy-UEBER-4))d.aus=null;
+      for(i=0;i<NAMEN.length;i++){n=NAMEN[i];P=POT[n];var inX=Math.abs(tx-P.cx)<=(d.aus===n?P.w:P.rx+3);
         if(inX&&((ty<=P.sy&&ty>P.sy-45)||d.rand===n))schweb=n;
         /* von oben sofort hinein, auch schraeg; vom Becherrand her, sobald die Hand langsamer wird und die Pommes selbst am Rand steht; quer vorbei taucht nie */
-        if(inX&&d.py!==null&&ty>P.sy&&(d.py<=P.sy||(d.rand===n&&st.y<=P.sy-2&&Math.abs(st.x-P.cx)<=P.rx+10&&(Math.abs(d.vx)<.1||d.schwebT>=60)))){drin=n;welle(P);d.heb=0;d.rand=null;break;}}
+        if(inX&&d.py!==null&&ty>P.sy&&(d.py<=P.sy||(d.rand===n&&(d.aus!==n||Math.abs(tx-P.cx)<=Math.max(P.w-6,P.w*.5))&&st.y<=P.sy-2&&Math.abs(st.x-P.cx)<=P.rx+10&&(Math.abs(d.vx)<.1||d.schwebT>=60)))){drin=n;welle(P);d.heb=0;d.rand=null;d.innen=0;d.aus=null;d.ueb=null;d.hp=null;break;}}
       if(schweb&&schweb===d.schweb&&Math.abs(d.vx)<.06)d.schwebT+=dt;else if(schweb!==d.schweb||Math.abs(d.vx)>=.06){d.schweb=schweb;d.schwebT=0;}
     }
     var wechsel=(drin||"")!==z0;
-    if(drin){P=POT[drin];X=weich(P,tx);var bod=P.sy+P.tief;Y=ty<bod-8?ty:bod-8*Math.exp(-(ty-bod+8)/8);}
+    if(drin){P=POT[drin];X=weich(P,tx);var bod=P.sy+P.tief;Y=ty<bod-8?ty:bod-8*Math.exp(-(ty-bod+8)/8);if(fz>0&&Y>yz)Y-=fz*(Y-yz);}
     else{X=tx;var hg=0;d.rand=null;
       for(i=0;i<NAMEN.length;i++){n=NAMEN[i];P=POT[n];var ab=Math.abs(tx-P.cx),lim=P.sy-6,unten=P.sy+(P.vorn?66:26),fr=1;
         /* der hintere Becher greift nicht, solange die Spitze ueber der Oeffnung eines vorderen steht */
         if(!P.vorn)for(j=0;j<NAMEN.length;j++){var K=POT[NAMEN[j]];if(K.vorn&&ty<=K.sy+4)fr*=Math.max(0,Math.min(1,(Math.abs(tx-K.cx)-K.rx+10)/10));}
         /* Sog: knapp ueber einer Sauce rueckt die Spitze in die Mitte, sie kommt nur innerhalb der Sauce an die Linie */
-        if(ty>P.sy-32&&ty<=unten){var zg=Math.min(1,(ty-P.sy+32)/26)*Math.max(0,Math.min(1,(P.rx+20-ab)/16))*d.sog*fr;X+=(klemm(P,tx)-tx)*zg*zg*(3-2*zg);}
+        if(d.aus!==n&&ty>P.sy-32&&ty<=unten){var zg=Math.min(1,(ty-P.sy+32)/26)*Math.max(0,Math.min(1,(P.rx+20-ab)/16))*d.sog*fr;X+=(klemm(P,tx)-tx)*zg*zg*(3-2*zg);}
         if(ty<=lim||ty>unten)continue;
         var g=Math.max(0,Math.min(1,(P.rx+28-ab)/14))*fr,h=(lim-ty)*g;if(g>=1&&h<hg){hg=h;d.rand=n;}}
       /* Decke gilt immer (auch weit unter den Bechern); beim Seitwaertsfahren aendert sie sich weich, die Pommes steigt im Bogen ueber den Rand */
       /* vorausschauen: wohin die Hand in den naechsten 90 ms kommt, dort gilt die Decke schon jetzt (die Pommes ist oben, bevor sie den Becher erreicht) */
       var C=Math.min(decke(tx),decke(tx+d.tvx*45),decke(tx+d.tvx*90));if(wechsel||d.dk===null)d.dk=C;else d.dk+=(C-d.dk)*(1-Math.exp(-dt/(C<d.dk?28:60)));
       Y=ty<d.dk-8?ty:d.dk-8*Math.exp(-(ty-d.dk+8)/8);}
-    if(wechsel){d.kx=st.x-X;d.ky=st.y-Y;d.wt=0;
+    if(wechsel){d.kx=d.nach!==null?d.nach:st.x-X;d.nach=null;d.ky=st.y-Y;d.wt=0;
       if(z0==="r"){d.kvx=d.fvx;d.kvy=d.fvy;}/* nach dem Herausheben: sofort mit der Hand mit, die eigene Fahrt laeuft aus */
       else{d.kvx=d.fvx-d.tvx;d.kvy=d.fvy-d.tvy;}}
     if(z0!=="r")feder(d,dt);/* auch im Schritt des Wechsels weiterlaufen: kein stehendes Bild (nach dem Herausheben nicht: dort ist die Zeit schon verbraucht) */
     var nx=X+d.kx,ny=Y+d.ky;
     /* 23.12 die Decke gilt auch fuer die Pommes selbst (Feder, Rueckweg aus einem Becher): erst ueber den Rand steigen, dann seitlich weiter */
+    /* 24.12 hinter dem Weg zur Seite, wenn dort ein hoeherer Becherrand kommt: die Hoehe folgt weiter allein dem Ort (Huelle), nicht der Feder */
+    if(!drin&&d.hp){var PH=POT[d.hp];
+      if(Math.abs(nx-PH.cx)>PH.rx+26||(tx-PH.cx)*d.hs<PH.w)d.hp=null;
+      else{var hu=Math.min(huelle(nx,d.hs),d.hg);ny=ty<hu-8?ty:hu-8*Math.exp(-(ty-hu+8)/8);d.ky=ny-Y;d.kvy=0;}}
     if(!drin){var F=decke(nx),yb=st.y,l2,lo=0,hi=1,it,mf;
       if(ny>F){l2=yb>F?yb+(F-yb)*(1-Math.exp(-dt/22)):F;if(ny>l2){ny=l2;d.ky=ny-Y;d.kvy=0;}}
       if(ny>F+5){for(it=0;it<7;it++){mf=(lo+hi)/2;if(decke(st.x+(nx-st.x)*mf)+5>=ny)lo=mf;else hi=mf;}
@@ -1832,6 +1883,7 @@ wacks.forEach(function(w){w.addEventListener("animationend",function(){w.classLi
       benetzen(P,ny-P.sy);}
     tempo(d,nx-st.x,ny-st.y);
     st.x=nx;st.y=ny;d.py=ty;d.ltx=tx;d.lty=ty;
+    if(d.ueb&&(drin||st.y<=POT[d.ueb].sy-UEBER||st.y>POT[d.ueb].sy-.5||Math.abs(st.x-POT[d.ueb].cx)>POT[d.ueb].rx))d.ueb=null;
   }
   fry.addEventListener("pointermove",function(e){
     var d=drag;if(!d||e.pointerId!==d.id)return;
@@ -1842,14 +1894,14 @@ wacks.forEach(function(w){w.addEventListener("animationend",function(){w.classLi
   });
   function loslassen(e,abbruch){
     var d=drag;if(!d||(e&&e.pointerId!==undefined&&e.pointerId!==d.id))return;
-    var war=drin||d.raus||null,h=handPt(d);
-    drag=null;cancelAnimationFrame(raf);try{fry.releasePointerCapture(d.id);}catch(x){}
+    var war=drin||d.raus||d.ueb||null,h=handPt(d),sk=drin&&st.y>POT[drin].sy?drin:(d.ueb||null),steckt=sk&&Math.abs(h.x-POT[sk].cx)<=POT[sk].rx+3?sk:null;
+    drag=null;wzP=null;wz=0;cancelAnimationFrame(raf);try{fry.releasePointerCapture(d.id);}catch(x){}
     fry.classList.remove("zieht");document.documentElement.classList.remove("fry-zieht");
     drin=null;
     if(!abbruch&&d.weg<8){fahrt(FOLGE[home],true,war);return;}/* getippt oder geklickt, ohne zu ziehen: in die naechste Sauce */
     /* 23.12 der Ort des Loslassens entscheidet, nicht die Dauer: Spitze unter der Hand, der Finger selbst oder die sichtbare Spitze
        ueber oder neben einem Becher = dort tunken (auch nach schnellem Schwung, wenn die Pommes noch unterwegs ist). Nur weit weg von allen: zurueck */
-    var t=abbruch?null:(wo(h.x,Math.min(h.y,decke(h.x)))||wo(h.px,h.py)||wo(st.x,st.y));
+    var t=abbruch?null:(steckt||wo(h.x,Math.min(h.y,decke(h.x)))||wo(h.px,h.py)||wo(st.x,st.y));
     if(t)fahrt(t,true,war,true);else fahrt(home,false,war);
     zeichnen();
   }
@@ -2365,15 +2417,29 @@ const P=punkte(t),i=rund(P,g.a),z=P[i+d];if(z===undefined)return;const n=++lauf,
 const weiter=()=>(rund(P,t.scrollLeft)-i)*d>0,hin=()=>{ziel={t,p:z,z:performance.now()};t.scrollTo({left:z,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})};
 const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){if(!weiter())hin();return}still=h>1?0:still+1;if(still>7){if(!weiter())hin();return}if(performance.now()-t0<2500)requestAnimationFrame(sieh)};requestAnimationFrame(sieh)},o)})();</script>
 <script>/* 23.12 alles steht: Inhalt zeigen (Schriften hoechstens 0,3 s abwarten) */(function(){var f=window.__bhDa||function(){};try{Promise.all(window.__bhSchrift||[]).then(f,f);}catch(e){f();}setTimeout(f,300);})();</script>
+<style id="google-24-12">/* 24.12 Verweis auf Google bei den Bewertungen: antwortet mit Farbe, waechst nicht; Tippflaeche 44 hoch */
+.note .gl{display:inline-block;padding:12px 0;margin:-2px 0 -8px;font-size:15.5px;font-weight:700;line-height:1.3;color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--senf);transition:color .2s ease,text-decoration-color .2s ease}
+.note .gl span{white-space:nowrap}
+.note .gl:hover{color:var(--senf-hell);text-decoration-color:currentColor}
+[data-look="papier"] .note .gl{text-decoration-color:#C4700F}
+[data-look="papier"] .note .gl:hover{color:#C4700F;text-decoration-color:currentColor}
+</style>
 <style id="tippen-23-12">/* 23.12 Telefon und Tablet: eigene Antwort auf die Beruehrung statt des blauen Aufblitzens */html{-webkit-tap-highlight-color:transparent}
-/* Dinge ohne eigene Maus-Antwort im ersten Look (Note, Zeit, Stichwort): beim Beruehren ein wenig groesser, weich zurueck. Nur mit der Klasse des Tipp-Skripts, am Rechner aendert sich nichts */
-.note .zahl{transition:color .2s ease,text-shadow .2s ease,scale .4s ease}.chips span{transition:background-color .2s ease,color .2s ease,scale .4s ease}.zeiten .zz span{transition:border-color .2s ease,box-shadow .2s ease,background-color .2s ease,scale .4s ease}
-.note.jr-beruehrt .zahl{scale:1.07;transition-duration:.18s}.chips span.jr-beruehrt{scale:1.07;transition-duration:.18s}.zeiten .zz span.jr-beruehrt{scale:1.07;transition-duration:.18s}</style>
+/* Antwort auf die Beruehrung nur mit den Klassen des Tipp-Skripts, am Rechner aendert sich nichts */
+/* 24.12 Julia (Samsung): Text waechst beim Beruehren nicht, er antwortet mit Farbe. Stichwort und Uhrzeit haben ihre Farbe schon von der Maus (das Tipp-Skript uebernimmt sie);
+   die Note hat im ersten Look keine, sie bekommt beim Beruehren die Farbe der Sterne */
+html[data-look="papier"].jr-finger body .note.jr-beruehrt .zahl{color:#C4700F}</style>
 <script id="tippen-v4-23-12">
 /* tippen_v4: Listen und Bilder zucken beim Scrollen nicht mehr. Die Wirkung beginnt erst, wenn der Finger 0,16 s ruht oder ohne Bewegung losgelassen wurde. (wie v3 und v2, dazu: nach dem Tippen bleibt :hover nicht kleben, auch beim Samsung mit S Pen): Auf dem Handy wirkt eine Berührung wie das Überfahren mit der Maus. Scrollen löst nichts aus. */
+/* keinblau: mehrfach geklickt wird nichts blau markiert, auch das Foto nicht. Gilt auch am Computer, darum vor der Abfrage auf Touch (Jack 24.12) */
+(function(){
+  if(document.getElementById('keinblau'))return;
+  var t=document.createElement('style');t.id='keinblau';t.textContent='img,svg,canvas,button,figure{-webkit-user-select:none;user-select:none}';document.head.appendChild(t);
+  document.addEventListener('mousedown',function(e){if(e.detail>1&&!(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]')))e.preventDefault()});
+})();
 (function(){
   if(!(navigator.maxTouchPoints>0||'ontouchstart' in window))return; /* auch Samsung mit S Pen und Tablets */
-  var K='jr-beruehrt',F='jr-finger',H=document.documentElement,MIN=450,WEG=8,css='',alt=null,zeit=0,x0=0,y0=0,ab=null,warte=null,ziel=null,WARTEN=160;
+  var K='jr-beruehrt',F='jr-finger',H=document.documentElement,MIN=450,WEG=8,css='',alt=null,zeit=0,x0=0,y0=0,ab=null,warte=null,ziel=null,rollt=0,sy=0,WARTEN=160;
   function regeln(liste){
     for(var i=0;i<liste.length;i++){var r=liste[i];
       if(r.selectorText){
@@ -2396,15 +2462,17 @@ const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){i
     var t=document.createElement('style');t.textContent=css;document.head.appendChild(t)}
   function weg(){clearTimeout(ab);clearTimeout(warte);ziel=null;if(alt){alt.forEach(function(e){e.classList.remove(K)});alt=null}}
   function an(e){if(e.touches.length>1)return weg();
-    weg();H.classList.add(F);var p=e.touches[0];x0=p.clientX;y0=p.clientY;zeit=Date.now();ziel=e.target;warte=setTimeout(zeigen,WARTEN)}
-  function zeigen(){clearTimeout(warte);if(alt||!ziel)return;for(var q=ziel;q&&q.nodeType===1&&q!==document.body;q=q.parentElement)if(q.scrollWidth>q.clientWidth+8&&/^(x|both|inline)/.test(getComputedStyle(q).scrollSnapType)){ziel=null;return} /* Karten in einer Leiste mit scroll-snap bekommen nichts, sonst springt sie zurueck (Holly 23.12) */zeit=Date.now();alt=[];
+    weg();H.classList.add(F);if(Date.now()-rollt<90)return;sy=scrollY; /* der Finger hält eine noch rollende Seite an: nichts zeigen (24.12.) */var p=e.touches[0];x0=p.clientX;y0=p.clientY;zeit=Date.now();ziel=e.target;warte=setTimeout(zeigen,WARTEN)}
+  function zeigen(){clearTimeout(warte);if(alt||!ziel)return;if(Math.abs(scrollY-sy)>2){ziel=null;return}for(var q=ziel;q&&q.nodeType===1&&q!==document.body;q=q.parentElement)if(q.scrollWidth>q.clientWidth+8&&/^(x|both|inline)/.test(getComputedStyle(q).scrollSnapType)){ziel=null;return} /* Karten in einer Leiste mit scroll-snap bekommen nichts, sonst springt sie zurueck (Holly 23.12) */zeit=Date.now();alt=[];
     for(var n=ziel;n&&n.nodeType===1&&n!==document.body;n=n.parentElement){n.classList.add(K);alt.push(n)}}
   function los(){zeigen();if(!alt)return;clearTimeout(ab);ab=setTimeout(weg,Math.max(120,MIN-(Date.now()-zeit)))}
   function start(){bauen();var o={passive:true,capture:true};
     addEventListener('touchstart',an,o);
     addEventListener('touchmove',function(e){var p=e.touches[0];if((alt||ziel)&&Math.abs(p.clientX-x0)+Math.abs(p.clientY-y0)>WEG)weg()},o);
+    addEventListener('scroll',function(e){if(e.target!==document)return;rollt=Date.now();if(ziel&&!alt&&Math.abs(scrollY-sy)>2){clearTimeout(warte);ziel=null}},o);
     addEventListener('touchend',los,o);addEventListener('touchcancel',weg,o);
-    addEventListener('pointermove',function(e){if(e.pointerType==='mouse'&&Date.now()-zeit>1200)H.classList.remove(F)},o)} /* echte Maus: wieder wie am Computer */
+    addEventListener('pointermove',function(e){if(e.pointerType==='mouse'){if(Date.now()-zeit>1200)H.classList.remove(F);return}
+      if(ziel&&!alt&&Math.max(Math.abs(e.clientX-x0),Math.abs(e.clientY-y0))>3)clearTimeout(warte)},o)} /* sehr langsames Blättern: Chrome schickt die ersten 15 Punkte kein touchmove, pointermove schon. ziel bleibt, damit kurzes Tippen antwortet (BA Barber 24.12) */ /* echte Maus: wieder wie am Computer */
   if(document.readyState==='complete')start();else addEventListener('load',start);
 })();
 </script>
@@ -2414,7 +2482,8 @@ const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){i
 /* Baukasten: er oeffnet sich, sobald die Maus ueber der Buehne ist (die Buehne aendert ihre Groesse nicht, der Burger schon) */
 @media (hover:hover){html body .bau-buehne:hover .burger.bereit .schicht:not(:first-child){margin-top:3px}html body .bau-buehne:hover .burger.bereit .etikett{opacity:1;--schild:1}}
 html body .bau-buehne .burger.bereit.offen .etikett{--schild:1}
-html body .bau-buehne.bau-eilt .burger,html body .bau-buehne.bau-eilt .teller{{transition:none}}
+@media (max-width:374px){html body .held .burger.bereit.offen .schicht:not(:first-child),html body .held .burger.bereit.jr-beruehrt .schicht:not(:first-child){margin-top:-1px}}
+@media (max-width:374px) and (hover:hover){html body .held .burger.bereit:hover .schicht:not(:first-child){margin-top:-1px}}
 /* Schliessen: zuerst verschwinden die Schilder (schnell), eine Zehntelsekunde spaeter ruecken die Schichten zusammen. So liegt auch beim Schliessen keines auf dem Nachbarn */
 html body .held .burger .schicht,html body .bau-buehne .burger .schicht{transition-delay:.1s}
 html body .held .burger.bereit.offen .schicht,html body .bau-buehne .burger.bereit.offen .schicht,html body .held .burger.bereit.jr-beruehrt .schicht,html body .bau-buehne .burger.bereit.jr-beruehrt .schicht,html body .bau-buehne.jr-beruehrt .burger.bereit .schicht{transition-delay:0s}
