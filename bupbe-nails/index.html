@@ -280,6 +280,14 @@ body{background:radial-gradient(calc(36vw + 160px) 430px at 16% 50%,rgba(255,198
 .ort img{object-position:50% 45%}
 @media (max-width:900px){.ort{min-height:340px}.ort img{object-position:50% 38%}}
 </style>
+<style id="jr-google">
+.jr-google{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-size:16px;font-weight:600;line-height:1.3;white-space:nowrap;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px;text-decoration-color:var(--rose2);transition:color .2s}
+@media (hover:hover){.jr-google:hover{color:var(--pf2)}}
+.jr-note{color:inherit;text-decoration:none}
+@media (hover:hover){.jr-note:hover{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}}
+.zahl .jr-google{grid-column:1/-1;color:var(--pf);white-space:normal;display:block;padding:11px 0;line-height:22px}
+</style>
+<script id="jr-ruhe">/* waehrend gescrollt wird, ruht die Grafik, danach laeuft sie weiter */window.jrRoll=-1e4;addEventListener("scroll",function(){jrRoll=performance.now()},{passive:true})</script>
 </head>
 <body>
 <header class="top" id="top"><div class="wrap">
@@ -301,7 +309,7 @@ if(Math.abs(p-o.p)<.02)return;o.p=p;var n=Math.floor(p),f=p-n;x.globalCompositeO
 var gl=0;function fertig(){if(!L.d||!L.d.every(function(o){return o.da}))return;if(!gl){gl=new Image();gl.onload=function(){gl.da=1;fertig();lauf()};gl.src="kopf_glatt.webp";return}if(gl.da&&!t.classList.contains("kl-an")){L.d.forEach(function(o){o.mal(0)});t.classList.add("kl-an")}}
 function satz(){return gr.matches?"d":kl.matches?"k":""}
 function darf(s){return bereit&&s&&h.length&&(s==="k"||t.classList.contains("kl-an"))&&!t.classList.contains("ruht")}
-var vor=0;function takt(n){bild=0;var s=satz();if(!darf(s)){vor=0;return}var dt=vor?Math.min(.05,(n-vor)/1000):0;vor=n;L[s].forEach(function(o){if(o.da)o.mal(dt)});bild=requestAnimationFrame(takt)}
+var vor=0;function takt(n){bild=0;if(performance.now()-jrRoll<140){vor=0;bild=requestAnimationFrame(takt);return}var s=satz();if(!darf(s)){vor=0;return}var dt=vor?Math.min(.05,(n-vor)/1000):0;vor=n;L[s].forEach(function(o){if(o.da)o.mal(dt)});bild=requestAnimationFrame(takt)}
 function lauf(){var s=satz();if(!s||!h.length)return;if(!L[s]){var w=t.querySelector(".kl-"+s);L[s]=T[s].map(function(a){return tropfen(a,w)})}if(!bild&&darf(s))bild=requestAnimationFrame(takt)}
 function an(){if(h.length)return;z("kl-t kl-k");z("kl-t kl-d");z("kl-g","<i></i><i></i>");t.classList.add("lebt");lauf()}
 function aus(){h.forEach(function(d){d.remove()});h=[];L.d=L.k=null;t.classList.remove("lebt","kl-an")}
@@ -375,7 +383,7 @@ $("#jetzt").textContent=tx;$("#pkt").classList.toggle("aus",!offen)}uhr()})()</s
   <div class="kopf r"><h2>Das sagen <em>die Gäste</em></h2></div>
   <div class="bew r">
     <div class="zahl"><span class="gross">4,9</span><span class="sterne" aria-hidden="true">★★★★★</span><p><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=BUPBE+NAILS+%26+BEAUTY+Zweierstrasse+119+8003+Z%C3%BCrich" target="_blank" rel="noopener">183&nbsp;auf&nbsp;Google</a></p>
-      <p class="tw"><b>4,9</b> auf&nbsp;Treatwell <span class="nw">aus 243 Bewertungen</span></p><div class="balken" aria-label="Bewertungen auf Treatwell, Höchstwert 5"><div>Ambiente<b>4,9</b><i style="--v:98%"></i></div><div>Sauberkeit<b>4,9</b><i style="--v:97.600%"></i></div><div>Service<b>4,9</b><i style="--v:97.400%"></i></div></div></div>
+      <p class="tw"><b>4,9</b> auf&nbsp;Treatwell <span class="nw">aus 243 Bewertungen</span></p><div class="balken" aria-label="Bewertungen auf Treatwell, Höchstwert 5"><div>Ambiente<b>4,9</b><i style="--v:98%"></i></div><div>Sauberkeit<b>4,9</b><i style="--v:97.600%"></i></div><div>Service<b>4,9</b><i style="--v:97.400%"></i></div></div><a class="jr-google" href="https://www.google.com/maps/search/?api=1&amp;query=BUPBE+NAILS+%26+BEAUTY+Zweierstrasse+119+8003+Z%C3%BCrich" target="_blank" rel="noopener">Auf Google ansehen <span style="white-space:nowrap">oder bewerten</span></a></div>
     <div class="karussell" id="kar"><div class="spur" id="spur"><blockquote class="quote"><span class="st" aria-label="5 von 5 Sternen">★★★★★</span><p>«Ich war heute zum ersten Mal bei Bupbe Nails &amp; Beauty und bin wirklich begeistert. Schon beim Reinkommen wurde ich von Rachel sehr herzlich empfangen und habe mich sofort wohlgefühlt.<br>Die Pediküre bei Michel war einfach top! Er arbeitet extrem sorgfältig und präzise. Man merkt sofort, dass er sich Zeit nimmt und sauber arbeitet. Ich habe in anderen Salons leider schon erlebt, dass viel zu grob gearbeitet wurde oder man danach sogar Schmerzen hatte. Hier war alles genau das Gegenteil. Die Behandlung war total entspannend und gleichzeitig sehr professionell.<br>Meine Füsse sehen wunderschön aus und ich bin mit dem Ergebnis mehr als zufrieden. Vielen Dank an Rachel und Michel für die tolle Erfahrung. Ich komme auf jeden&nbsp;Fall&nbsp;wieder.»</p><footer>Lani Miller · Google</footer></blockquote><blockquote class="quote"><span class="st" aria-label="5 von 5 Sternen">★★★★★</span><p>«Sehr schöner und stilvoller Salon mit toller Atmosphäre. Rachel hat meine Shellac-Maniküre perfekt gemacht - sehr präzise und professionell. Auch der Service war super, sogar mit Kaffee. Bin sehr zufrieden und komme&nbsp;gerne&nbsp;wieder!»</p><footer>Valeria Callozzo Peo · Google</footer></blockquote><blockquote class="quote"><span class="st" aria-label="5 von 5 Sternen">★★★★★</span><p>«Ich bin sehr zufrieden mit meinen Nägeln. Das sind wirklich die schönsten Nägel, die ich je hatte! Insgesamt herrscht im Nagelstudio eine sehr angenehme Atmosphäre. Die Nägel sind genau so geworden, wie ich sie mir vorgestellt habe. Ich bin rundum zufrieden und kann das Nagelstudio nur&nbsp;weiterempfehlen!»</p><footer>Teodora Stokic · Google</footer></blockquote><blockquote class="quote"><span class="st" aria-label="5 von 5 Sternen">★★★★★</span><p>«Vielen Dank für die schönen Nägel! Ich habe mich in dem Studio sehr wohl gefühlt, es ist gemütlich aber gleichzeitig mega clean und ordentlich! Die Besitzer sind total lieb, man fühlt sich direkt wohl! Ich komme&nbsp;definitiv&nbsp;wieder.»</p><footer>lea wagner · Google</footer></blockquote><blockquote class="quote"><span class="st" aria-label="5 von 5 Sternen">★★★★★</span><p>«Ich habe hier eine Pedicure machen lassen und bin rundum begeistert! Das Personal ist unglaublich freundlich – man fühlt sich sofort wohl. Die Farbauswahl ist riesig – für jeden Geschmack ist etwas dabei. Der Salon ist gepflegt, der Service von Anfang bis Ende war einfach toll. Ich komme&nbsp;definitiv&nbsp;wieder»</p><footer>Annina G · Google</footer></blockquote><blockquote class="quote"><span class="st" aria-label="5 von 5 Sternen">★★★★★</span><p>«Ich bin wirklich begeistert! ❤️ Es freut mich sehr, einen so tollen, familiengeführten Salon zu unterstützen. Es ist heutzutage nicht selbstverständlich, dass ein Ehepaar gemeinsam so viel Herzblut und Leidenschaft in sein Geschäft steckt. Beide sind unglaublich freundlich und geben sich wirklich Mühe, das perfekte Ergebnis zu erzielen und ihre Kunden glücklich zu machen. Man fühlt sich sofort wohl und merkt, dass ihnen ihre Arbeit und die Zufriedenheit ihrer Kunden wirklich am Herzen liegen. Das Ergebnis ist wunderschön und der Service einfach top! Ich komme sehr gerne wieder und kann den Salon von Herzen weiterempfehlen.&nbsp;💅🏼❤️»</p><footer>Louisa Pfiffner · Google</footer></blockquote><blockquote class="quote"><span class="st" aria-label="5 von 5 Sternen">★★★★★</span><p>«Mein erster Termin bei Bupbe Nails war super! Ich bin total zufrieden und glücklich mit dem Resultat. Genau das, was ich mir gewünscht habe; dünne verlängerte Nägel für einen natürlichen Look. Das Team ist mega nett, geduldig, sorgfältig und nimmt sich Zeit für Beratung &amp; Entscheidungsänderungen.<br>Ich werde regelmässig vorbeikommen&nbsp;:)»</p><footer>Anja Guggenbühl · Google</footer></blockquote><blockquote class="quote"><span class="st" aria-label="5 von 5 Sternen">★★★★★</span><p>«Ich bin absolut begeistert! Ich war für eine Maniküre, Pediküre und Acrylnägel da und das Ergebnis hat meine Erwartungen übertroffen. Es wurde sehr sauber, präzise und hygienisch gearbeitet. Meine Nägel sehen wunderschön aus und genauso, wie ich sie mir vorgestellt habe.<br>Auch die Pediküre war sehr gründlich und entspannend. Das Team ist unglaublich freundlich, nimmt sich Zeit und geht auf alle Wünsche ein. Man fühlt sich vom ersten Moment an wohl und bestens aufgehoben.<br>Wer Wert auf Qualität, Professionalität und ein perfektes Ergebnis legt, ist hier genau richtig. Ich werde definitiv wiederkommen und kann das Nagelstudio von Herzen&nbsp;weiterempfehlen!&nbsp;💅✨»</p><footer>jenny zaugg · Google</footer></blockquote><blockquote class="quote"><span class="st" aria-label="5 von 5 Sternen">★★★★★</span><p>«Ein sehr gemütlicher und sauberer Salon. Ich habe mich vom ersten Moment an wohlgefühlt. Die Mitarbeiterin, die mich behandelt hat, war unglaublich freundlich, herzlich und professionell. Der Service war ausgezeichnet und ich bin mit dem Ergebnis sehr zufrieden. Ich kann den Salon nur weiterempfehlen und komme definitiv wieder.&nbsp;Vielen&nbsp;Dank!»</p><footer>Karla Fernández · Google</footer></blockquote><blockquote class="quote"><span class="st" aria-label="5 von 5 Sternen">★★★★★</span><p>«Ich hatte heute eine Pediküre mit Acryl und Farbe und bin wirklich begeistert! Man hat sofort gemerkt, dass hier sauber, professionell und mit viel Sorgfalt gearbeitet wird. Es war überhaupt nicht dieses „schnell schnell, nächster Kunde“-Gefühl, sondern sie haben sich richtig Zeit genommen und sehr genau gearbeitet.<br>Besonders positiv fand ich die Hygiene: Die Instrumente waren steril und ich habe sogar gesehen, dass frische, verpackte Zangen benutzt wurden. Auch das Wasser, das Peeling und allgemein die ganze Behandlung waren top und sehr sauber.<br>Wunderschönes Ergebnis, ich komme&nbsp;definitiv&nbsp;wieder!»</p><footer>Susan Iezzi · Google</footer></blockquote></div><button type="button" class="pf l" aria-label="Vorherige Bewertung"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pf re" aria-label="Nächste Bewertung"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="punkte"></div></div>
   </div>
 </div></section>
@@ -448,8 +456,8 @@ function gleich(){var e=$(".erg"),m=0;e.style.minHeight="";if(innerWidth<=900){[
 /* Preise */
 var la=$("#preise"),fl=$("#flor"),pz;
 function sperr_(el,j){[].forEach.call(B.children,function(c){if(c!==el&&c!==fl&&!/SCRIPT|STYLE/.test(c.tagName))c.inert=j})}
-function pauf(e){if(e)e.preventDefault();pz=document.activeElement;sperr_(la,true);la.classList.add("auf");fl.classList.add("auf");la.setAttribute("aria-hidden","false");B.classList.add("zu");setTimeout(function(){$("#pzu").focus({preventScroll:true})},60)}
-function pzu(){if(!la.classList.contains("auf"))return;sperr_(la,false);la.classList.remove("auf");fl.classList.remove("auf");la.setAttribute("aria-hidden","true");B.classList.remove("zu");if(pz&&pz.focus)pz.focus({preventScroll:true})}
+function pauf(e){if(e)e.preventDefault();if(!(history.state&&history.state.preise))history.pushState({preise:1},"","#preise");pz=document.activeElement;sperr_(la,true);la.classList.add("auf");fl.classList.add("auf");la.setAttribute("aria-hidden","false");B.classList.add("zu");setTimeout(function(){$("#pzu").focus({preventScroll:true})},60)}
+addEventListener("popstate",function(e){if(!(e.state&&e.state.preise))pzu();else if(!la.classList.contains("auf"))pauf()});function pzu(){if(!la.classList.contains("auf"))return;if(history.state&&history.state.preise)history.back();sperr_(la,false);la.classList.remove("auf");fl.classList.remove("auf");la.setAttribute("aria-hidden","true");B.classList.remove("zu");if(pz&&pz.focus)pz.focus({preventScroll:true})}
 $$(".pauf").forEach(function(a){a.addEventListener("click",pauf)});$("#pzu").addEventListener("click",pzu);fl.addEventListener("click",pzu);
 addEventListener("keydown",function(e){if(e.key==="Escape"){if(lb.classList.contains("auf"))lbz();else pzu()}});
 var pk=$$(".pcard"),rt=$("#reiter");pk.forEach(function(c,i){var b=document.createElement("button");b.type="button";b.setAttribute("role","tab");b.textContent=$("h3",c).textContent;b.addEventListener("click",function(){pz_(i)});rt.appendChild(b)});
@@ -678,7 +686,7 @@ function ziehen(b,x,y,dx,dy){var W=b.gw,H=b.gh,cx=b.w/(W-1),cy=b.h/(H-1),r=b.w>7
  b.feld=b.faul=true}
 var DAUER=1900;
 var tz=0,tr_=0;
-function schritt(t){lauf=0;var weiter=false;tr_+=tz&&t-tz<200?Math.min(64,t-tz):16.7;tz=t;var tn=Math.floor(tr_/16.6);tr_-=tn*16.6;becken.forEach(function(b){if(!b.gl)return;
+function schritt(t){lauf=0;if(performance.now()-jrRoll<140){tz=0;lauf=requestAnimationFrame(schritt);return}var weiter=false;tr_+=tz&&t-tz<200?Math.min(64,t-tz):16.7;tz=t;var tn=Math.floor(tr_/16.6);tr_-=tn*16.6;becken.forEach(function(b){if(!b.gl)return;
  if(!nah(b)){if(b.t0){b.t0=0;b.R=0;b.leer=0;b.alt=b.neu;b.f.fill(0);b.feld=b.faul=true}if(b.twach){b.tr.fill(0);b.tc.fill(0);b.tv.fill(0);b.twach=false;b.faul=true}b.L=b.Lz.slice();return}
  if(b.t0){messen(b);var k=Math.min(1,(t-b.t0)/DAUER);k=Math.max(0,k);var e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;b.R=1+e*(Math.hypot(Math.max(b.O[0],b.w-b.O[0]),Math.max(b.O[1],b.h-b.O[1]))+110);b.faul=true;weiter=true;
   if(k>=1){b.t0=0;b.R=0;b.leer=0;b.alt=b.neu;b.f.fill(0);b.feld=true}}
@@ -808,7 +816,7 @@ function schrittF(o,t){var N=t.nx,M=t.ny,z=N+1,d=t.u,k=0,i,j,e,mx=o.w*PAD*.28,my
  for(j=0;j<=M;j++)for(i=0;i<=N;i++)for(e=0;e<2;e++,k++){var u=((i?d[k-2]:d[k])+(i<N?d[k+2]:d[k])+(j?d[k-z*2]:d[k])+(j<M?d[k+z*2]:d[k]))/4-d[k];t.s[k]=u*.22-d[k]*.016}
  for(k=0;k<d.length;k++){t.v[k]=(t.v[k]+t.s[k])*.86;d[k]+=t.v[k]}
  for(k=0;k<t.n;k++){var q=Math.min(mx,my*1.4,t.lim[k]*o.w*.45+1),l=Math.hypot(d[k*2],d[k*2+1]);if(l>q){d[k*2]*=q/l;d[k*2+1]*=q/l}}}
-function lauf(t){raf=0;rest+=lt?Math.min(64,t-lt):16.7;lt=t;var n=Math.floor(rest/16.6),weiter=false;rest-=n*16.6;
+function lauf(t){raf=0;if(performance.now()-jrRoll<140){lt=0;raf=requestAnimationFrame(lauf);return}rest+=lt?Math.min(64,t-lt):16.7;lt=t;var n=Math.floor(rest/16.6),weiter=false;rest-=n*16.6;
  alle.forEach(function(o){if(!o.wach)return;o.wach=false;o.T.forEach(function(t){if(!t.wach)return;var s,k,m=0;for(s=0;s<n;s++)t.gross?schrittF(o,t):schrittT(o,t);
    if(t.gross)for(k=0;k<t.u.length;k++)m=Math.max(m,Math.abs(t.u[k]),Math.abs(t.v[k])*4);else{var g=t.r*o.w;m=Math.max(Math.abs(t.c[0]),Math.abs(t.c[1]),Math.abs(t.cv[0])*4,Math.abs(t.cv[1])*4,Math.hypot(t.c[2],t.c[3])*g,Math.hypot(t.cv[2],t.cv[3])*4*g)}
    if(m<.06){if(t.gross){t.u.fill(0);t.v.fill(0)}else{t.c.fill(0);t.cv.fill(0)}t.wach=false}else o.wach=true});
@@ -948,73 +956,73 @@ if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)*1.2||(t.scrollLeft-g.s)*d<8)return
 const P=punkte(t),i=rund(P,g.a),z=P[i+d];if(z===undefined)return;const n=++lauf,t0=performance.now();let v=t.scrollLeft,still=0;
 const weiter=()=>(rund(P,t.scrollLeft)-i)*d>0,hin=()=>{ziel={t,p:z,z:performance.now()};t.scrollTo({left:z,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})};
 const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){if(!weiter())hin();return}still=h>1?0:still+1;if(still>7){if(!weiter())hin();return}if(performance.now()-t0<2500)requestAnimationFrame(sieh)};requestAnimationFrame(sieh)},o)})();</script>
-<script id="jr-tippen">/* tippen_21 (Grundlage tippen_v2): Berührung wirkt wie die Maus, Karten, Fotos und Knöpfe werden kurz grösser. Wischen löst nichts aus. */
+<script id="jr-tippen">/* tippen_22 (Regeln wie tippen_v4): Die Berührung wirkt erst, wenn der Finger 0,2 s ruht oder ohne Bewegung losgelassen wurde. Beim Scrollen ändert sich nichts. Text antwortet nur mit Farbe, ein Foto wird einmal ruhig grösser. */
+/* keinblau: mehrfach geklickt wird nichts blau markiert, auch das Foto nicht. Gilt auch am Computer, darum vor der Abfrage auf Touch (Jack 24.12) */
+(function(){
+  if(document.getElementById('keinblau'))return;
+  var t=document.createElement('style');t.id='keinblau';t.textContent='img,svg,canvas,button,figure{-webkit-user-select:none;user-select:none}p svg,li svg,address svg{-webkit-user-select:auto;user-select:auto}figure p,figure blockquote,figcaption{-webkit-user-select:text;user-select:text}';document.head.appendChild(t);
+  document.addEventListener('mousedown',function(e){if(e.detail>1&&!(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]')))e.preventDefault()});
+})();
 (function(){
   if(!(navigator.maxTouchPoints>0||'ontouchstart' in window))return;
-  var EIN=window.JR_TIPP||{},K='jr-beruehrt',MIN=450,WEG=8,css='',basis=[],alt=null,roll=null,zeit=0,x0=0,y0=0,ab=null,ding=null,HAND=matchMedia('(hover:none)').matches||/Android|iPhone|iPad/.test(navigator.userAgent);
+  var EIN=window.JR_TIPP||{},K='jr-beruehrt',F='jr-finger',H=document.documentElement,WARTEN=200,MIN=450,WEG=8,css='',alt=null,ziel=null,leiste=false,rollt=0,sy=0,zeit=0,x0=0,y0=0,ab=null,warte=null,ding=null;
+  var BEWEGT=/^(transform|scale|translate|rotate|animation|transition|margin|padding|width|height|min-|max-|inset|top$|left$|right$|bottom$|letter-spacing|font|will-change|z-index|position|content|display)/;
   function regeln(liste){
     for(var i=0;i<liste.length;i++){var r=liste[i],v;
       if(r.selectorText){
-        if(r.selectorText.indexOf(':hover')<0||!r.style||!r.style.cssText)continue;
-        var s=r.selectorText.split(/,(?![^(]*\))/).filter(function(t){return t.indexOf(':hover')>=0});
-        s.forEach(function(t){t=t.slice(0,t.indexOf(':hover')).trim();if(t&&!/[>+~]$/.test(t)&&t.indexOf('::')<0&&t.split('(').length===t.split(')').length)basis.push(t)});
-        css+=s.map(function(t){return t.replace(/:hover/g,'.'+K)}).join(',')+'{'+r.style.cssText+'}\n';
-        if(HAND)try{r.selectorText=r.selectorText.replace(/:hover/g,'.'+K)}catch(e){} /* sonst bleibt der Knopf nach dem Tippen hängen */
+        if(!r.style||!r.style.cssText)continue;
+        if(r.selectorText.indexOf(':active')>=0&&/(^|;)\s*(transform|scale|translate|rotate)\s*:/.test(r.style.cssText)&&r.selectorText.indexOf(F)<0)try{r.selectorText=r.selectorText.replace(/:active/g,':active:where(html:not(.'+F+') *)')}catch(e){} /* kein Schrumpfen beim Drücken mit dem Finger */
+        if(r.selectorText.indexOf(':hover')<0)continue;
+        var s=r.selectorText.split(/,(?![^(]*\))/).filter(function(t){return t.indexOf(':hover')>=0}),d='';
+        r.style.cssText.split(/;(?![^(]*\))/).forEach(function(p){var n=p.split(':')[0].trim();if(!n||BEWEGT.test(n))return;d+=p.trim()+';'});
+        if(d)css+=s.map(function(t){return t.replace(/:hover/g,'.'+K)}).join(',')+'{'+d+'}\n';
+        if(r.selectorText.indexOf(F)<0)try{r.selectorText=r.selectorText.replace(/:hover/g,':hover:where(html:not(.'+F+') *)')}catch(e){} /* mit dem Finger bleibt :hover nicht hängen, auch beim Samsung mit S Pen */
       }else if(r.cssRules){
         var m=r.media&&r.media.mediaText;
         if(m&&/hover:\s*none|pointer:\s*coarse|reduced-motion:\s*reduce|print/.test(m))continue;
         if(m&&/hover|pointer/.test(m))m=(m.match(/\((?:min|max)-(?:width|height)[^)]*\)|\((?:width|height)\s*[<>][^)]*\)/g)||[]).join(' and ');
         v=css;css='';regeln(r.cssRules);css=v+(css&&m?'@media '+m+'{'+css+'}\n':css);
-      }
-    }
-  }
+      }}}
   function bauen(){[].forEach.call(document.styleSheets,function(s){try{regeln(s.cssRules)}catch(e){}});
-    var t=document.createElement('style');t.textContent=css+(EIN.css||'');document.head.appendChild(t);
-    basis=basis.filter(function(q){try{document.querySelector(q);return 1}catch(e){return 0}})}
-  /* so viel Platz ist wirklich da: nichts abschneiden, nichts überdecken */
-  function faktor(e,f){
-    var r=e.getBoundingClientRect(),g={l:2,t:-1e6,r:innerWidth-2,b:1e6},nb=[],n=e,i=0;
-    for(;n&&n!==document.body;n=n.parentElement,i++){
-      if(n!==e){var c=getComputedStyle(n);if((c.overflowX+c.overflowY).replace(/visible/g,'')){var q=n.getBoundingClientRect();g.l=Math.max(g.l,q.left);g.r=Math.min(g.r,q.right);g.t=Math.max(g.t,q.top);g.b=Math.min(g.b,q.bottom)}}
-      if(i<3&&n.parentElement)[].forEach.call(n.parentElement.children,function(k){if(k===n)return;var q=k.getBoundingClientRect();
-        if(q.width>3&&q.height>3&&(q.right<=r.left+1||q.left>=r.right-1||q.bottom<=r.top+1||q.top>=r.bottom-1))nb.push(q)})}
-    for(;f>=1.02;f-=.005){var x=r.width*(f-1)/2,y=r.height*(f-1)/2,a={l:r.left-x,r:r.right+x,t:r.top-y,b:r.bottom+y};
-      if(a.l>=g.l-1&&a.r<=g.r+1&&a.t>=g.t-1&&a.b<=g.b+1&&!nb.some(function(q){return Math.min(a.r,q.right)-Math.max(a.l,q.left)>2&&Math.min(a.b,q.bottom)-Math.max(a.t,q.top)>2}))return f}
-    return .96}
-  function waehle(t){
-    if(EIN.nicht&&t.closest(EIN.nicht))return null;
-    var q=['button','a[href]','[role=button]','summary'].concat(basis,EIN.mehr||[]).join(','),e=t.closest(q),bild=0;
-    if(!e){if(t.closest('dialog,[role=dialog],.lb'))return null;e=t.closest('figure,img,picture');bild=1}
-    if(!e||e===document.body||getComputedStyle(e).display==='inline')return null;
-    var r=e.getBoundingClientRect();if(r.width>=innerWidth-6||r.height>innerHeight*.9)return null;
-    var knopf=!bild&&r.width*r.height<16000&&!e.querySelector('img');
-    return {e:e,f:EIN.dinge&&e.matches(EIN.dinge)?1.08:knopf?1.05:1.04}}
-  /* seitlich rollender Streifen: darf durch das Vergrössern nicht hochkant rollbar werden, sonst hält er die Seite fest */
-  function streifen(t){for(var n=t;n&&n!==document.body;n=n.parentElement){var c=getComputedStyle(n);
-    if(/auto|scroll/.test(c.overflowX)&&n.scrollWidth>n.clientWidth+2){var h=n.scrollHeight-n.clientHeight;
-      if(c.overflowY==='auto'&&h<=6){n.style.overflowY='hidden';n.jrS=1}else if(n.jrS&&h>6){n.style.overflowY='';n.jrS=0}return n}}return null}
-  function gross(t){var w=waehle(t);if(!w||!w.e.animate)return;
-    var bi=w.e.matches('img')?w.e:w.e.querySelector('img'),f=faktor(w.e,w.f);
-    if(f<1&&bi){ /* kein Platz: Foto im eigenen Rahmen heranholen, sonst sanft drücken */
-      for(var n=bi.parentElement,br=bi.getBoundingClientRect();n&&n!==document.body&&(n===w.e||w.e.contains(n)||n.contains(w.e));n=n.parentElement){
-        var q=n.getBoundingClientRect();if(getComputedStyle(n).overflowX!=='visible'&&Math.abs(q.width-br.width)<br.width*.12&&q.height<=br.height*1.12&&br.width*br.height>9000){w={e:bi,f:w.f};f=1.06;break}
-        if(n===w.e.parentElement)break}}
-    var b=getComputedStyle(w.e).scale,z=b&&b!=='none'?parseFloat(b)||1:1;if(ding&&ding.e===w.e){ding.a.cancel()}
-    ding={e:w.e,z:z,f:f,a:w.e.animate({scale:[String(z),String(z*f)]},{duration:180,easing:'ease-out',fill:'forwards'})}}
-  function klein(d){if(!ding)return;var k=ding;ding=null;var j=getComputedStyle(k.e).scale;k.a.cancel();k.e.animate({scale:[j==='none'?'1':j,String(k.z)]},{duration:d,easing:'ease-out'})}
-  function weg(d){clearTimeout(ab);klein(d>0?d:400);if(alt){alt.forEach(function(e){e.classList.remove(K)});alt=null}}
-  function jetzt(){var a=alt,k=ding;clearTimeout(ab);ding=null;if(k)k.a.cancel();alt=null;if(!a)return;
-    a.forEach(function(e){e.jrT=[e.style.getPropertyValue('transition'),e.style.getPropertyPriority('transition')];e.style.setProperty('transition','none','important');e.classList.remove(K)});a[0]&&a[0].offsetWidth;
-    requestAnimationFrame(function(){a.forEach(function(e){e.jrT[0]?e.style.setProperty('transition',e.jrT[0],e.jrT[1]):e.style.removeProperty('transition')})})}
-  function an(e){weg();if(e.touches.length>1)return;
-    var p=e.touches[0],t=e.target;if(!t||t.nodeType!==1)return;x0=p.clientX;y0=p.clientY;zeit=Date.now();alt=[];roll=streifen(t);
-    for(var n=t;n&&n.nodeType===1&&n!==document.body;n=n.parentElement){n.classList.add(K);alt.push(n)}
-    gross(t);if(EIN.an)try{EIN.an(t,p)}catch(f){}}
-  function los(){if(!alt)return;clearTimeout(ab);ab=setTimeout(weg,Math.max(120,MIN-(Date.now()-zeit)))}
+    var t=document.createElement('style');t.textContent=css+(EIN.css||'');document.head.appendChild(t)}
+  function imBand(e){for(var q=e;q&&q.nodeType===1&&q!==document.body;q=q.parentElement)if(q.scrollWidth>q.clientWidth+8&&/^(x|both|inline)/.test(getComputedStyle(q).scrollSnapType))return true;return false}
+  /* Foto: nur im eigenen Rahmen grösser, der Rahmen und der Text daneben bleiben stehen */
+  function foto(e){
+    var b=e.matches('img,video')?e:e.querySelector('img,video');if(!b)return null;var br=b.getBoundingClientRect();if(br.width<60||br.height<60)return null;
+    for(var n=b.parentElement,i=0;n&&n!==document.body&&i<4;n=n.parentElement,i++){var q=n.getBoundingClientRect(),c=getComputedStyle(n);
+      if((c.overflowX!=='visible'||c.clipPath!=='none')&&q.width<=br.width*1.12&&q.height<=br.height*1.12)return b}
+    return null}
+  /* Sieht man die Farbe deutlich? Flaeche oder Schrift muss sich klar aendern, sonst wird zusaetzlich kurz abgedunkelt */
+  function zahl(c){var m=/^rgba?\(([^)]+)\)$/.exec(c);if(!m)return[0,0,0,0];m=m[1].split(/[ ,\/]+/).map(parseFloat);var a=m.length>3?m[3]:1;return[m[0]*a,m[1]*a,m[2]*a,a*128]}
+  function weit(a,b){a=zahl(a);b=zahl(b);return Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])+Math.abs(a[2]-b[2])+Math.abs(a[3]-b[3])}
+  function farben(l){return l.map(function(e){var c=getComputedStyle(e);return[c.backgroundColor,c.color,c.filter]})}
+  function deutlich(l,a,b){var g=l[0].getBoundingClientRect(),f=g.width*g.height;return l.some(function(e,i){var r=e.getBoundingClientRect(),t=[].some.call(e.childNodes,function(n){return n.nodeType===3&&n.data.trim().length>2});
+    return r.width*r.height>f*.3&&(weit(a[i][0],b[i][0])>70||(t&&weit(a[i][1],b[i][1])>110)||a[i][2]!==b[i][2])})}
+  function klasse(an){alt.forEach(function(e){e.classList[an?'add':'remove'](K)})}
+  function zeigen(){clearTimeout(warte);if(alt||!ziel)return;if(Math.abs(scrollY-sy)>2){ziel=null;return}var t=ziel;ziel=null;zeit=Date.now();alt=[];
+    for(var n=t;n&&n.nodeType===1&&n!==document.body;n=n.parentElement)alt.push(n);
+    if(EIN.nicht&&t.closest(EIN.nicht)){alt=null;return}
+    var e=t.closest('button,a[href],[role=button],summary,label'),o=e||t.closest('figure,picture,img,video,article,li,blockquote,tr');
+    if(o&&o.closest('dialog,[role=dialog],.lb')&&!e)o=null;
+    if(o){var blass=getComputedStyle(o).opacity,b=foto(o),l=[o].concat([].slice.call(o.querySelectorAll('*'),0,14)),ue=l.map(function(q){return q.style.transition}),f0,f1;
+      l.forEach(function(q){q.style.transition='none'});f0=farben(l);klasse(1);f1=farben(l);klasse(0);farben(l);l.forEach(function(q,i){q.style.transition=ue[i]});var bunt=deutlich(l,f0,f1);
+      if(b&&b.animate){b.style.willChange='transform';ding={e:b,p:'scale',von:'1',a:b.animate({scale:['1','1.05']},{duration:320,easing:'ease-out',fill:'forwards'})}}
+      else if(!bunt&&o.animate&&o.getBoundingClientRect().height<innerHeight*.9){var v=blass;ding={e:o,p:'opacity',von:v,a:o.animate({opacity:[v,String(v*.72)]},{duration:140,easing:'ease-out',fill:'forwards'})}}}
+    klasse(1);
+    if(EIN.an)try{EIN.an(t,{clientX:x0,clientY:y0})}catch(f){}}
+  function weg(){clearTimeout(ab);clearTimeout(warte);ziel=null;
+    if(ding){var k=ding,j=getComputedStyle(k.e)[k.p];ding=null;k.a.cancel();var f={};f[k.p]=[j==='none'?'1':j,k.von];var z=k.e.animate(f,{duration:300,easing:'ease-out'});if(k.p==='scale')z.onfinish=function(){if(!ding||ding.e!==k.e)k.e.style.willChange=''}}
+    if(alt){alt.forEach(function(e){e.classList.remove(K)});alt=null}}
+  function an(e){weg();if(e.touches.length>1||!e.target||e.target.nodeType!==1)return;H.classList.add(F);if(Date.now()-rollt<90)return;sy=scrollY; /* der Finger hält eine noch rollende Seite an: nichts zeigen */var p=e.touches[0];x0=p.clientX;y0=p.clientY;zeit=Date.now();ziel=e.target;
+    leiste=imBand(ziel);if(!leiste)warte=setTimeout(zeigen,WARTEN)} /* in einer Leiste mit scroll-snap erst nach dem Loslassen, sonst springt sie zurück */
+  function los(){zeigen();if(!alt)return;clearTimeout(ab);ab=setTimeout(weg,Math.max(120,MIN-(Date.now()-zeit)))}
   function start(){bauen();var o={passive:true,capture:true};
     addEventListener('touchstart',an,o);
-    addEventListener('touchmove',function(e){var p=e.touches[0];if(alt&&Math.abs(p.clientX-x0)+Math.abs(p.clientY-y0)>WEG)roll?jetzt():weg(150)},o);
-    addEventListener('touchend',los,o);addEventListener('touchcancel',function(){weg(150)},o)}
+    addEventListener('touchmove',function(e){var p=e.touches[0];if((alt||ziel)&&Math.abs(p.clientX-x0)+Math.abs(p.clientY-y0)>WEG)weg()},o);
+    addEventListener('scroll',function(e){if(e.target!==document)return;rollt=Date.now();if(ziel&&!alt&&Math.abs(scrollY-sy)>2){clearTimeout(warte);ziel=null}},o);
+    addEventListener('touchend',los,o);addEventListener('touchcancel',weg,o);
+    addEventListener('pointermove',function(e){if(e.pointerType==='mouse'){if(Date.now()-zeit>1200)H.classList.remove(F);return}
+      if(ziel&&!alt&&Math.max(Math.abs(e.clientX-x0),Math.abs(e.clientY-y0))>3)clearTimeout(warte)},o)} /* sehr langsames Blättern: Chrome schickt die ersten 15 Punkte kein touchmove, pointermove schon. ziel bleibt, damit kurzes Tippen antwortet (Holly 24.12) */
   if(document.readyState==='complete')start();else addEventListener('load',start);
 })();</script>
 </body>
