@@ -1706,7 +1706,7 @@ addEventListener("online",function(){/* Netz wieder da: alles Kaputte noch einma
 if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);else start();
 })();
 </script>
-<script id="jr-tippen">window.JR_TIPP={farbe:'.plus',css:'.mini .plus.jr-farbe{background-color:#F3BE26!important;color:#1E150D!important}.karte .plus.jr-farbe{background-color:#261B12!important;color:#F3BE26!important}.heroA .adr a.jr-beruehrt{color:#8a4f0c!important;border-color:#8a4f0c!important}.chip.jr-beruehrt:not(.sel){background:#F3BE26!important}'};
+<script id="jr-tippen">window.JR_TIPP={farbe:'.plus,.minus,.paketfab,.paket .zu,.menge button',immer:'.paketfab,.paket .zu,.menge button',neu:function(e){return e.dataset.m?document.querySelector('#liste [data-m="'+e.dataset.m+'"]'):e.dataset.pl?document.querySelector('#liste [data-pl="'+e.dataset.pl+'"]'):null},css:':is(.paketfab,.paket .zu,.menge button).jr-farbe{background-color:#F3BE26!important;color:#1E150D!important}.mini .minus.jr-farbe{background-color:#F3BE26!important;color:#1E150D!important}.karte .minus.jr-farbe{background-color:#261B12!important;color:#F3BE26!important}.mini .plus.jr-farbe{background-color:#F3BE26!important;color:#1E150D!important}.karte .plus.jr-farbe{background-color:#261B12!important;color:#F3BE26!important}.heroA .adr a.jr-beruehrt{color:#8a4f0c!important;border-color:#8a4f0c!important}.chip.jr-beruehrt:not(.sel){background:#F3BE26!important}'};
 /* tippen_22 (Regeln wie tippen_v4): Die Berührung wirkt erst, wenn der Finger 0,2 s ruht oder ohne Bewegung losgelassen wurde. Beim Scrollen ändert sich nichts. Text antwortet nur mit Farbe, ein Foto wird einmal ruhig grösser. */
 /* keinblau: mehrfach geklickt wird nichts blau markiert, auch das Foto nicht. Gilt auch am Computer, darum vor der Abfrage auf Touch (Jack 24.12) */
 (function(){
@@ -1769,9 +1769,11 @@ if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);els
     if(ding){var k=ding,j=getComputedStyle(k.e)[k.p];ding=null;k.a.cancel();var f={};f[k.p]=[j==='none'?'1':j,k.von];var z=k.e.animate(f,{duration:300,easing:'ease-out'});if(k.p==='scale')z.onfinish=function(){if(!ding||ding.e!==k.e)k.e.style.willChange=''}}
     if(alt){alt.forEach(function(e){e.classList.remove(K)});alt=null}}
   function an(e){weg();if(e.touches.length>1||!e.target||e.target.nodeType!==1)return;H.classList.add(F);if(Date.now()-rollt<90)return;sy=scrollY; /* der Finger hält eine noch rollende Seite an: nichts zeigen */var p=e.touches[0];x0=p.clientX;y0=p.clientY;zeit=Date.now();ziel=e.target;
-    leiste=imBand(ziel);if(!leiste)warte=setTimeout(zeigen,WARTEN);
+    leiste=imBand(ziel);if(!leiste&&!(EIN.immer&&ziel.closest(EIN.immer)))warte=setTimeout(zeigen,WARTEN);
     else if(EIN.farbe){fk=ziel.closest('button,a[href],[role=button]');if(fk&&!fk.matches(EIN.farbe))fk=null;if(fk){ziel=null;fz=zeit;if(fl&&fl.contains(fk)&&zeit-fr<90)fk=null;else fw=setTimeout(farbeAn,WARTEN)}}} /* in einer Leiste mit scroll-snap erst nach dem Loslassen, sonst springt sie zurück */
   function los(){if(fk){farbeAn();clearTimeout(fa);fa=setTimeout(farbeWeg,Math.max(120,MIN-(Date.now()-fz)));return}zeigen();if(!alt)return;clearTimeout(ab);ab=setTimeout(weg,Math.max(120,MIN-(Date.now()-zeit)))}
+  /* die Liste in der Tüte wird beim Klick neu gebaut: die Farbe geht auf den neuen Knopf über */
+  if(EIN.neu)addEventListener('click',function(){if(fk&&!fk.isConnected){var n=fk.classList.contains('jr-farbe')&&EIN.neu(fk);fk=n||null;if(n)n.classList.add('jr-farbe')}});
   function start(){bauen();var o={passive:true,capture:true};
     addEventListener('touchstart',an,o);
     addEventListener('touchmove',function(e){var p=e.touches[0];if((alt||ziel||fk)&&Math.abs(p.clientX-x0)+Math.abs(p.clientY-y0)>WEG)weg()},o);
