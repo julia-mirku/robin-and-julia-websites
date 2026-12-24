@@ -64,7 +64,7 @@ body{position:relative}
 .knopf svg{width:17px;height:17px;flex:none}
 .knopf.gold{background:var(--gold);border-color:var(--gold);color:#fff}
 @media (hover:hover){.knopf:hover{box-shadow:0 0 0 5px rgba(227,179,162,.22),0 8px 24px rgba(110,50,36,.3);border-color:var(--gold-l)}.knopf.gold:hover{background:#823c2c}}
-.knopf:active{transform:scale(.97)}
+@media (hover:hover){html:not(.jr-finger) .knopf:active{transform:scale(.97)}}
 
 /* Plashka «Entwurf» */
 .mk-hinweis{position:fixed;left:0;right:0;top:0;z-index:45;display:flex;align-items:center;justify-content:center;padding:7px 16px;padding-top:calc(7px + env(safe-area-inset-top));text-align:center;font:500 12.5px/1.35 var(--text);letter-spacing:.02em;color:rgba(247,241,231,.92);background:#26303a;border-bottom:1px solid rgba(227,179,162,.4);transition:transform .5s cubic-bezier(.22,.61,.36,1)}
@@ -851,7 +851,7 @@ brett.addEventListener('click',function(e){var b=e.target.closest('.rt');if(b)ge
 brett.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'||e.key==='ArrowDown'?1:e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:0;if(!d)return;e.preventDefault();var n=(+D.activeElement.dataset.i+d+KARTE.length)%KARTE.length;geh(n);brett.children[n].focus()});
 (function(){var x0,y0,t0;zimmer.addEventListener('touchstart',function(e){var t=e.touches[0];x0=t.clientX;y0=t.clientY;t0=Date.now()},{passive:true});
 zimmer.addEventListener('touchend',function(e){if(x0==null)return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6&&Date.now()-t0<700)geh(aktiv+(dx<0?1:-1))},{passive:true})})();
-zimmer.addEventListener('click',function(e){var gb=e.target.closest('.weiter button');if(gb){geh(+gb.dataset.geh,1);return}var pb=e.target.closest('.seiten button');if(pb){zeig(aktiv,+pb.dataset.pg);return}var p=e.target.closest('.pos');if(!p)return;[].forEach.call(zimmer.querySelectorAll('.pos.tap'),function(x){if(x!==p)x.classList.remove('tap')});p.classList.toggle('tap')});
+zimmer.addEventListener('click',function(e){var gb=e.target.closest('.weiter button');if(gb){geh(+gb.dataset.geh,1);return}var pb=e.target.closest('.seiten button');if(pb){zeig(aktiv,+pb.dataset.pg);return}var p=e.target.closest('.pos');if(!p||D.documentElement.classList.contains('jr-finger'))return;[].forEach.call(zimmer.querySelectorAll('.pos.tap'),function(x){if(x!==p)x.classList.remove('tap')});p.classList.toggle('tap')});
 zeig(1);
 
 /* ================= Lounge: Lichter im Bild ================= */
@@ -1076,6 +1076,123 @@ if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)*1.2||(t.scrollLeft-g.s)*d<8)return
 const P=punkte(t),i=rund(P,g.a),z=P[i+d];if(z===undefined)return;const n=++lauf,t0=performance.now();let v=t.scrollLeft,still=0;
 const weiter=()=>(rund(P,t.scrollLeft)-i)*d>0,hin=()=>{ziel={t,p:z,z:performance.now()};t.scrollTo({left:z,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})};
 const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){if(!weiter())hin();return}still=h>1?0:still+1;if(still>7){if(!weiter())hin();return}if(performance.now()-t0<2500)requestAnimationFrame(sieh)};requestAnimationFrame(sieh)},o)})();</script>
-<script id="karten-hover-js">/* 22.12: Karten zittern nicht mehr, wenn die Maus am unteren Rand steht */(function(){if(!window.matchMedia||!matchMedia("(hover:hover) and (pointer:fine)").matches)return;var S=".stunde,.fk,.pk-vorn,.pk-hinten",akt=null,lx=-1,ly=-1,q=0;document.documentElement.classList.add("maus");function aus(){if(akt){akt.classList.remove("hoch");akt=null}}function pruef(x,y,el){if(akt){var r=akt.getBoundingClientRect();if(x>=r.left&&x<r.right&&y>=r.top&&y<r.bottom+5)return;aus()}var a=el&&el.closest?el.closest(S):null;if(a){akt=a;a.classList.add("hoch")}}document.addEventListener("mousemove",function(e){lx=e.clientX;ly=e.clientY;pruef(lx,ly,e.target)},{passive:true});addEventListener("scroll",function(){if(lx<0||q)return;q=requestAnimationFrame(function(){q=0;pruef(lx,ly,document.elementFromPoint(lx,ly))})},{passive:true});document.addEventListener("mouseleave",function(){lx=-1;aus()});addEventListener("blur",aus)})();</script>
+<script id="karten-hover-js">/* 22.12: Karten zittern nicht mehr, wenn die Maus am unteren Rand steht */(function(){if(!window.matchMedia||!matchMedia("(hover:hover) and (pointer:fine)").matches)return;var S=".stunde,.fk,.pk-vorn,.pk-hinten",akt=null,lx=-1,ly=-1,q=0;document.documentElement.classList.add("maus");function aus(){if(akt){akt.classList.remove("hoch");akt=null}}function pruef(x,y,el){if(document.documentElement.classList.contains("jr-finger")){aus();return}if(akt){var r=akt.getBoundingClientRect();if(x>=r.left&&x<r.right&&y>=r.top&&y<r.bottom+5)return;aus()}var a=el&&el.closest?el.closest(S):null;if(a){akt=a;a.classList.add("hoch")}}document.addEventListener("mousemove",function(e){lx=e.clientX;ly=e.clientY;pruef(lx,ly,e.target)},{passive:true});addEventListener("scroll",function(){if(lx<0||q)return;q=requestAnimationFrame(function(){q=0;pruef(lx,ly,document.elementFromPoint(lx,ly))})},{passive:true});document.addEventListener("mouseleave",function(){lx=-1;aus()});addEventListener("blur",aus)})();</script>
+<style id="jr-antwort">/* 24.12 Antwort auf Maus und Finger, Farben von Bodan. Finger: nur Farbe, nichts wächst oder rückt */
+.zimmer figure img,.fbild img,.fk figure img,.pk-vorn img{transition:transform .6s ease}
+.logo,.fusszeile a,.ph-adr,.pk-hinten .h,.tipp,.punkte button,footer .wrap>span,footer .recht button,.jr-fuss a,.rzu,.lb button,.weiter button,.zeiten b,.zeiten span,.bar-liste b,.bar-liste span{transition:color .2s,background-color .2s,border-color .2s,box-shadow .2s}
+.punkte button{transition:width .3s,background-color .3s}
+.pk,.pk-vorn,.pk-hinten,.fk{transition:transform .35s ease,box-shadow .35s ease,background-color .2s}
+@media (hover:hover){
+.kopf a.logo:hover{background-color:var(--gold-l)}.kopf.hell a.logo:hover{background-color:var(--gold)}
+.fusszeile a:hover{color:var(--gold-l);border-color:var(--gold-l)}
+.zimmer figure:not(.schild):hover img,.fbild:hover img,.fk figure:hover img{transform:scale(1.04)}
+.ph-adr:hover,.pk-hinten .h:hover{color:#a04a35}
+.tipp:hover{background-color:rgba(227,179,162,.5)}
+.punkte button:hover{background-color:#a04a35}
+footer .wrap>span:hover,footer .recht button:hover,.s-besuch .klein:hover{color:var(--gold-l);opacity:1}
+footer .logo:hover{background-color:var(--gold-l)}
+.jr-fuss a:hover{color:var(--gold-l)!important;opacity:1!important}
+.rdlg .rzu:hover,.lb button:hover{background-color:var(--gold-l);border-color:var(--gold-l);color:var(--tinte)}
+}
+html .knopf.jr-beruehrt,html .knopf.gold.jr-beruehrt.jr-beruehrt,.kopf nav a.jr-beruehrt,.rt.jr-beruehrt:not([aria-selected="true"]),.weiter button.jr-beruehrt.jr-beruehrt,.seiten button.jr-beruehrt:not([aria-pressed="true"]),.tage button.jr-beruehrt:not([aria-pressed="true"]),.pfeil.jr-beruehrt{background-color:var(--gold-l);border-color:var(--gold-l);color:var(--tinte);text-shadow:none}
+.rt.jr-beruehrt[aria-selected="true"],.seiten button.jr-beruehrt[aria-pressed="true"],.tage button.jr-beruehrt[aria-pressed="true"]{background-color:#a04a35;border-color:#a04a35;color:#fff}
+.rt.jr-beruehrt:not([aria-selected="true"]) .zahl{color:var(--tinte)}
+.punkt.jr-beruehrt{box-shadow:0 0 0 7px rgba(244,198,110,.5);filter:saturate(1.6)}
+.zeiten li.jr-beruehrt{filter:brightness(1)}.zeiten li.jr-beruehrt b,.zeiten li.jr-beruehrt span{color:#a04a35}
+.bar-liste li.jr-beruehrt{filter:brightness(1)}.bar-liste li.jr-beruehrt b,.bar-liste li.jr-beruehrt span{color:var(--gold-l)}
+.weg li.jr-beruehrt:not(:has(figure.jr-beruehrt)){background-color:rgba(227,179,162,.2);border-color:var(--gold-l)}
+.pk.jr-beruehrt,.fk.jr-beruehrt:not(:has(a.jr-beruehrt,figure.jr-beruehrt)),.pk-vorn.jr-beruehrt,.pk-hinten.jr-beruehrt:not(:has(a.jr-beruehrt,button.jr-beruehrt)){background-color:#ecccbd}
+.tipp.jr-beruehrt{background-color:rgba(227,179,162,.55)}
+.ph-adr a.jr-beruehrt{color:#a04a35;border-color:#a04a35}
+</style>
+<style id="jr-telefon-24-12">/* Telefon und Tablet: Text nie auf dem Bild ohne ruhigen Grund, kleine Schrift ab 13 */
+@media (max-width:899px){
+.nachher{left:10px;right:10px;padding:18px 16px 18px;border-radius:10px;background:rgba(24,31,38,.86);max-width:560px}
+.nachher h1{font-size:clamp(32px,11vw,64px);text-shadow:none}
+.nachher .kick{text-shadow:none;letter-spacing:.1em}
+.nachher p:not(.kick){margin-bottom:18px;color:var(--creme)}
+.stunde{display:flex;flex-direction:column;aspect-ratio:auto;background:var(--creme) var(--papier)}
+.stunde img{height:auto;aspect-ratio:1/1;flex:none}
+.stunde::after{content:none}
+.stunde div{position:static;padding:12px 13px 14px;color:var(--tinte)}
+.stunde small{color:var(--bronze);text-shadow:none;letter-spacing:.12em}
+.stunde p{color:#4f443b}
+.kick,.hinweis,.stunde small,.zimmer .nr,.pos em.gt,.zimmer figure .beispiel,.pos .pr.s,.tipp cite,.fk blockquote cite,.rt .zahl,.pk-vorn figcaption{font-size:13px}
+.pos em.gt{letter-spacing:.03em;text-transform:none}
+.pk-vorn figcaption{letter-spacing:.12em}
+.stunde.jr-beruehrt{background-color:#ecccbd}
+}
+@media (max-height:520px) and (orientation:landscape) and (max-width:899px){.nachher{padding:12px 14px;right:auto}}
+</style>
+<script id="jr-tippen">window.JR_TIPP={nicht:'.szene,.vorhang,.schleier,.wandfoto,.raumbild>img'};
+/* tippen_22 (Regeln wie tippen_v4): Die Berührung wirkt erst, wenn der Finger 0,2 s ruht oder ohne Bewegung losgelassen wurde. Beim Scrollen ändert sich nichts. Text antwortet nur mit Farbe, ein Foto wird einmal ruhig grösser. */
+/* keinblau: mehrfach geklickt wird nichts blau markiert, auch das Foto nicht. Gilt auch am Computer, darum vor der Abfrage auf Touch (Jack 24.12) */
+(function(){
+  if(document.getElementById('keinblau'))return;
+  var t=document.createElement('style');t.id='keinblau';t.textContent='img,svg,canvas,button,figure{-webkit-user-select:none;user-select:none}p svg,li svg,address svg{-webkit-user-select:auto;user-select:auto}figure p,figure blockquote,figcaption{-webkit-user-select:text;user-select:text}';document.head.appendChild(t);
+  document.addEventListener('mousedown',function(e){if(e.detail>1&&!(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]')))e.preventDefault()});
+})();
+(function(){
+  if(!(navigator.maxTouchPoints>0||'ontouchstart' in window))return;
+  var EIN=window.JR_TIPP||{},K='jr-beruehrt',F='jr-finger',H=document.documentElement,WARTEN=200,MIN=450,WEG=8,css='',alt=null,ziel=null,leiste=false,rollt=0,sy=0,zeit=0,x0=0,y0=0,ab=null,warte=null,ding=null;
+  var BEWEGT=/^(transform|scale|translate|rotate|animation|transition|margin|padding|width|height|min-|max-|inset|top$|left$|right$|bottom$|letter-spacing|font|will-change|z-index|position|content|display)/;
+  function regeln(liste){
+    for(var i=0;i<liste.length;i++){var r=liste[i],v;
+      if(r.selectorText){
+        if(!r.style||!r.style.cssText)continue;
+        if(r.selectorText.indexOf(':active')>=0&&/(^|;)\s*(transform|scale|translate|rotate)\s*:/.test(r.style.cssText)&&r.selectorText.indexOf(F)<0)try{r.selectorText=r.selectorText.replace(/:active/g,':active:where(html:not(.'+F+') *)')}catch(e){} /* kein Schrumpfen beim Drücken mit dem Finger */
+        if(r.selectorText.indexOf(':hover')<0)continue;
+        var s=r.selectorText.split(/,(?![^(]*\))/).filter(function(t){return t.indexOf(':hover')>=0}),d='';
+        r.style.cssText.split(/;(?![^(]*\))/).forEach(function(p){var n=p.split(':')[0].trim();if(!n||BEWEGT.test(n))return;d+=p.trim()+';'});
+        if(d)css+=s.map(function(t){return t.replace(/:hover/g,'.'+K)}).join(',')+'{'+d+'}\n';
+        if(r.selectorText.indexOf(F)<0)try{r.selectorText=r.selectorText.replace(/:hover/g,':hover:where(html:not(.'+F+') *)')}catch(e){} /* mit dem Finger bleibt :hover nicht hängen, auch beim Samsung mit S Pen */
+      }else if(r.cssRules){
+        var m=r.media&&r.media.mediaText;
+        if(m&&/hover:\s*none|pointer:\s*coarse|reduced-motion:\s*reduce|print/.test(m))continue;
+        if(m&&/hover|pointer/.test(m))m=(m.match(/\((?:min|max)-(?:width|height)[^)]*\)|\((?:width|height)\s*[<>][^)]*\)/g)||[]).join(' and ');
+        v=css;css='';regeln(r.cssRules);css=v+(css&&m?'@media '+m+'{'+css+'}\n':css);
+      }}}
+  function bauen(){[].forEach.call(document.styleSheets,function(s){try{regeln(s.cssRules)}catch(e){}});
+    var t=document.createElement('style');t.textContent=css+(EIN.css||'');document.head.appendChild(t)}
+  function imBand(e){for(var q=e;q&&q.nodeType===1&&q!==document.body;q=q.parentElement)if(q.scrollWidth>q.clientWidth+8&&/^(x|both|inline)/.test(getComputedStyle(q).scrollSnapType))return true;return false}
+  /* Foto: nur im eigenen Rahmen grösser, der Rahmen und der Text daneben bleiben stehen */
+  function foto(e){
+    var b=e.matches('img,video')?e:e.querySelector('img,video');if(!b)return null;var br=b.getBoundingClientRect();if(br.width<60||br.height<60)return null;
+    for(var n=b.parentElement,i=0;n&&n!==document.body&&i<4;n=n.parentElement,i++){var q=n.getBoundingClientRect(),c=getComputedStyle(n);
+      if((c.overflowX!=='visible'||c.clipPath!=='none')&&q.width<=br.width*1.12&&q.height<=br.height*1.12)return b}
+    return null}
+  /* Sieht man die Farbe deutlich? Flaeche oder Schrift muss sich klar aendern, sonst wird zusaetzlich kurz abgedunkelt */
+  function zahl(c){var m=/^rgba?\(([^)]+)\)$/.exec(c);if(!m)return[0,0,0,0];m=m[1].split(/[ ,\/]+/).map(parseFloat);var a=m.length>3?m[3]:1;return[m[0]*a,m[1]*a,m[2]*a,a*128]}
+  function weit(a,b){a=zahl(a);b=zahl(b);return Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])+Math.abs(a[2]-b[2])+Math.abs(a[3]-b[3])}
+  function farben(l){return l.map(function(e){var c=getComputedStyle(e);return[c.backgroundColor,c.color,c.filter]})}
+  function deutlich(l,a,b){var g=l[0].getBoundingClientRect(),f=g.width*g.height;return l.some(function(e,i){var r=e.getBoundingClientRect(),t=[].some.call(e.childNodes,function(n){return n.nodeType===3&&n.data.trim().length>2});
+    return r.width*r.height>f*.3&&(weit(a[i][0],b[i][0])>70||(t&&weit(a[i][1],b[i][1])>110)||a[i][2]!==b[i][2])})}
+  function klasse(an){alt.forEach(function(e){e.classList[an?'add':'remove'](K)})}
+  function zeigen(){clearTimeout(warte);if(alt||!ziel)return;if(Math.abs(scrollY-sy)>2){ziel=null;return}var t=ziel;ziel=null;zeit=Date.now();alt=[];
+    for(var n=t;n&&n.nodeType===1&&n!==document.body;n=n.parentElement)alt.push(n);
+    if(EIN.nicht&&t.closest(EIN.nicht)){alt=null;return}
+    var e=t.closest('button,a[href],[role=button],summary,label'),o=e||t.closest('figure,picture,img,video,article,li,blockquote,tr');
+    if(o&&o.closest('dialog,[role=dialog],.lb')&&!e)o=null;
+    if(o){var blass=getComputedStyle(o).opacity,b=foto(o),l=[o].concat([].slice.call(o.querySelectorAll('*'),0,14)),ue=l.map(function(q){return q.style.transition}),f0,f1;
+      l.forEach(function(q){q.style.transition='none'});f0=farben(l);klasse(1);f1=farben(l);klasse(0);farben(l);l.forEach(function(q,i){q.style.transition=ue[i]});var bunt=deutlich(l,f0,f1);
+      if(b&&b.animate){b.style.willChange='transform';ding={e:b,p:'scale',von:'1',a:b.animate({scale:['1','1.05']},{duration:320,easing:'ease-out',fill:'forwards'})}}
+      else if(!bunt&&o.animate&&o.getBoundingClientRect().height<innerHeight*.9){var v=blass;ding={e:o,p:'opacity',von:v,a:o.animate({opacity:[v,String(v*.72)]},{duration:140,easing:'ease-out',fill:'forwards'})}}}
+    klasse(1);
+    if(EIN.an)try{EIN.an(t,{clientX:x0,clientY:y0})}catch(f){}}
+  function weg(){clearTimeout(ab);clearTimeout(warte);ziel=null;
+    if(ding){var k=ding,j=getComputedStyle(k.e)[k.p];ding=null;k.a.cancel();var f={};f[k.p]=[j==='none'?'1':j,k.von];var z=k.e.animate(f,{duration:300,easing:'ease-out'});if(k.p==='scale')z.onfinish=function(){if(!ding||ding.e!==k.e)k.e.style.willChange=''}}
+    if(alt){alt.forEach(function(e){e.classList.remove(K)});alt=null}}
+  function an(e){weg();if(e.touches.length>1||!e.target||e.target.nodeType!==1)return;H.classList.add(F);if(Date.now()-rollt<90)return;sy=scrollY; /* der Finger hält eine noch rollende Seite an: nichts zeigen */var p=e.touches[0];x0=p.clientX;y0=p.clientY;zeit=Date.now();ziel=e.target;
+    leiste=imBand(ziel);if(!leiste)warte=setTimeout(zeigen,WARTEN)} /* in einer Leiste mit scroll-snap erst nach dem Loslassen, sonst springt sie zurück */
+  function los(){zeigen();if(!alt)return;clearTimeout(ab);ab=setTimeout(weg,Math.max(120,MIN-(Date.now()-zeit)))}
+  function start(){bauen();var o={passive:true,capture:true};
+    addEventListener('touchstart',an,o);
+    addEventListener('touchmove',function(e){var p=e.touches[0];if((alt||ziel)&&Math.abs(p.clientX-x0)+Math.abs(p.clientY-y0)>WEG)weg()},o);
+    addEventListener('scroll',function(e){if(e.target!==document)return;rollt=Date.now();if(ziel&&!alt&&Math.abs(scrollY-sy)>2){clearTimeout(warte);ziel=null}},o);
+    addEventListener('touchend',los,o);addEventListener('touchcancel',weg,o);
+    addEventListener('pointermove',function(e){if(e.pointerType==='mouse'){if(Date.now()-zeit>1200)H.classList.remove(F);return}
+      if(ziel&&!alt&&Math.max(Math.abs(e.clientX-x0),Math.abs(e.clientY-y0))>3)clearTimeout(warte)},o)} /* sehr langsames Blättern: Chrome schickt die ersten 15 Punkte kein touchmove, pointermove schon. ziel bleibt, damit kurzes Tippen antwortet (Holly 24.12) */
+  if(document.readyState==='complete')start();else addEventListener('load',start);
+})();</script>
 </body>
 </html>
