@@ -985,5 +985,8 @@ html .fuss .logo.tipp img,html .fuss .logo.tipp .blick,html .schild .logo.tipp i
  if(document.readyState==="complete")start();else addEventListener("load",start);
 })();
 </script>
+<style id="keinblau">img,svg,canvas,button,figure{-webkit-user-select:none;user-select:none}</style>
+<script>/* mehrfach geklickt: nichts wird blau markiert, auch das Foto nicht */
+document.addEventListener('mousedown',function(e){if(e.detail>1&&!(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]')))e.preventDefault()});</script>
 </body>
 </html>
