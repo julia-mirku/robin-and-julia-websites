@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script id="jr-frueh">/* 24.12: zuerst das Hauptbild, alles weiter unten danach */document.documentElement.classList.add("frueh");window.jrDa=()=>{const c=document.documentElement.classList;if(c.contains("frueh")){c.remove("frueh");dispatchEvent(new Event("jrda"))}};window.jrNach=()=>new Promise(r=>document.documentElement.classList.contains("frueh")?addEventListener("jrda",r,{once:true}):r());window.jrG=(i,h)=>{const f=()=>{i.classList.add("da");h&&jrDa()};i.decode?i.decode().then(f,f):f()};setTimeout(jrDa,4000)</script>
 <script id="jr-textur">/* Texturen ganz laden, dann einsetzen */(()=>{const c=document.documentElement.classList;c.add("ohnetx");const z=()=>c.remove("ohnetx");jrNach().then(()=>Promise.all(["img/wand.webp"].map(u=>{const i=new Image;(window.jrHalt=window.jrHalt||[]).push(i);i.src=u;return i.decode()})).then(z,z));setTimeout(z,7000)})()</script><style id="jr-textur-css">html.ohnetx{--jrt0:none;}html:not(.ohnetx){--jrt0:url(img/wand.webp);}</style>
-<style id="jr-frueh-css">html.frueh .start~*,html.frueh .start~*::before,html.frueh .start~*::after,html.frueh .start~* *,html.frueh .start~* *::before,html.frueh .start~* *::after,html.frueh main~*,html.frueh main~*::before,html.frueh main~*::after,html.frueh main~* *,html.frueh main~* *::before,html.frueh main~* *::after{background-image:none!important;-webkit-mask-image:none!important;mask-image:none!important}html.frueh .start~* img,html.frueh main~* img{display:none!important}.jr-g{opacity:0;transition:opacity .35s}.jr-g.da{opacity:1}</style>
+<style id="jr-frueh-css">.jr-note i{font-style:normal}@media(max-width:700px){.jr-note{white-space:nowrap}.jr-note i{font-size:min(1em,4.85vw)}}html.frueh .start~*,html.frueh .start~*::before,html.frueh .start~*::after,html.frueh .start~* *,html.frueh .start~* *::before,html.frueh .start~* *::after,html.frueh main~*,html.frueh main~*::before,html.frueh main~*::after,html.frueh main~* *,html.frueh main~* *::before,html.frueh main~* *::after{background-image:none!important;-webkit-mask-image:none!important;mask-image:none!important}html.frueh .start~* img,html.frueh main~* img{display:none!important}.jr-g{opacity:0;transition:opacity .35s}.jr-g.da{opacity:1}</style>
 
 <meta name="google" content="notranslate">
 <meta name="robots" content="noindex,nofollow">
@@ -409,7 +409,7 @@ dialog:not(#menue){width:min(620px,calc(100vw - 32px));padding:20px 28px 18px}di
       <div class="cta"><a class="btn n" href="https://salonkee.ch/salon/barber-novelo?lang=de" target="_blank" rel="noopener">Termin buchen</a><a class="btn w" href="#preise">Preise</a></div>
     </div>
     <div class="start-r">
-      <a class="info" href="#stimmen"><b>5,0 ★★★★★</b><span>47 Bewertungen auf&nbsp;Google</span></a>
+      <a class="info" href="#stimmen"><b class="jr-note">5,0 <i>★★★★★</i></b><span>47 Bewertungen auf&nbsp;Google</span></a>
       <a class="info" href="#kontakt" id="jetzt"><b>Öffnungszeiten</b><span>Montag bis Samstag</span></a>
     </div>
   </div>
@@ -702,7 +702,7 @@ const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){i
 /* keinblau: mehrfach geklickt wird nichts blau markiert, auch das Foto nicht. Gilt auch am Computer, darum vor der Abfrage auf Touch (Jack 24.12) */
 (function(){
   if(document.getElementById('keinblau'))return;
-  var t=document.createElement('style');t.id='keinblau';t.textContent='img,svg,canvas,button,figure{-webkit-user-select:none;user-select:none}';document.head.appendChild(t);
+  var t=document.createElement('style');t.id='keinblau';t.textContent='img,svg,canvas,button,figure{-webkit-user-select:none;user-select:none}p svg,li svg,address svg{-webkit-user-select:auto;user-select:auto}';document.head.appendChild(t);
   document.addEventListener('mousedown',function(e){if(e.detail>1&&!(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]')))e.preventDefault()});
 })();
 (function(){
@@ -734,16 +734,20 @@ const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){i
     for(var n=b.parentElement,i=0;n&&n!==document.body&&i<4;n=n.parentElement,i++){var q=n.getBoundingClientRect(),c=getComputedStyle(n);
       if((c.overflowX!=='visible'||c.clipPath!=='none')&&q.width<=br.width*1.12&&q.height<=br.height*1.12)return b}
     return null}
-  /* Aendert sich an der Farbe wirklich etwas? Einmal mit und einmal ohne Klasse messen, Uebergaenge laufen danach normal */
-  function blick(l){return l.map(function(e){var c=getComputedStyle(e);return[c.color,c.backgroundColor,c.backgroundImage,c.backgroundSize,c.borderColor,c.boxShadow,c.filter,c.opacity,c.textDecorationColor,c.textDecorationLine,c.textDecorationThickness,c.fill,c.stroke,c.strokeOpacity].join()}).join('|')}
+  /* Sieht man die Farbe deutlich? Flaeche oder Schrift muss sich klar aendern, sonst wird zusaetzlich kurz abgedunkelt */
+  function zahl(c){var m=/^rgba?\(([^)]+)\)$/.exec(c);if(!m)return[0,0,0,0];m=m[1].split(/[ ,\/]+/).map(parseFloat);var a=m.length>3?m[3]:1;return[m[0]*a,m[1]*a,m[2]*a,a*128]}
+  function weit(a,b){a=zahl(a);b=zahl(b);return Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])+Math.abs(a[2]-b[2])+Math.abs(a[3]-b[3])}
+  function farben(l){return l.map(function(e){var c=getComputedStyle(e);return[c.backgroundColor,c.color,c.filter]})}
+  function deutlich(l,a,b){var g=l[0].getBoundingClientRect(),f=g.width*g.height;return l.some(function(e,i){var r=e.getBoundingClientRect(),t=[].some.call(e.childNodes,function(n){return n.nodeType===3&&n.data.trim().length>2});
+    return r.width*r.height>f*.3&&(weit(a[i][0],b[i][0])>70||(t&&weit(a[i][1],b[i][1])>110)||a[i][2]!==b[i][2])})}
   function klasse(an){alt.forEach(function(e){e.classList[an?'add':'remove'](K)})}
   function zeigen(){clearTimeout(warte);if(alt||!ziel)return;if(Math.abs(scrollY-sy)>2){ziel=null;return}var t=ziel;ziel=null;zeit=Date.now();alt=[];
     for(var n=t;n&&n.nodeType===1&&n!==document.body;n=n.parentElement)alt.push(n);
     if(EIN.nicht&&t.closest(EIN.nicht)){alt=null;return}
     var e=t.closest('button,a[href],[role=button],summary,label'),o=e||t.closest('figure,picture,img,video,article,li,blockquote,tr');
     if(o&&o.closest('dialog,[role=dialog],.lb')&&!e)o=null;
-    if(o){var blass=getComputedStyle(o).opacity,b=foto(o),l=[o].concat([].slice.call(o.querySelectorAll('*'),0,14)),ue=l.map(function(q){return q.style.transition}),v0,v1;
-      l.forEach(function(q){q.style.transition='none'});v0=blick(l);klasse(1);v1=blick(l);klasse(0);blick(l);l.forEach(function(q,i){q.style.transition=ue[i]});var bunt=v0!==v1;
+    if(o){var blass=getComputedStyle(o).opacity,b=foto(o),l=[o].concat([].slice.call(o.querySelectorAll('*'),0,14)),ue=l.map(function(q){return q.style.transition}),f0,f1;
+      l.forEach(function(q){q.style.transition='none'});f0=farben(l);klasse(1);f1=farben(l);klasse(0);farben(l);l.forEach(function(q,i){q.style.transition=ue[i]});var bunt=deutlich(l,f0,f1);
       if(b&&b.animate){b.style.willChange='transform';ding={e:b,p:'scale',von:'1',a:b.animate({scale:['1','1.05']},{duration:320,easing:'ease-out',fill:'forwards'})}}
       else if(!bunt&&o.animate&&o.getBoundingClientRect().height<innerHeight*.9){var v=blass;ding={e:o,p:'opacity',von:v,a:o.animate({opacity:[v,String(v*.72)]},{duration:140,easing:'ease-out',fill:'forwards'})}}}
     klasse(1);
@@ -759,7 +763,8 @@ const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){i
     addEventListener('touchmove',function(e){var p=e.touches[0];if((alt||ziel)&&Math.abs(p.clientX-x0)+Math.abs(p.clientY-y0)>WEG)weg()},o);
     addEventListener('scroll',function(e){if(e.target!==document)return;rollt=Date.now();if(ziel&&!alt&&Math.abs(scrollY-sy)>2){clearTimeout(warte);ziel=null}},o);
     addEventListener('touchend',los,o);addEventListener('touchcancel',weg,o);
-    addEventListener('pointermove',function(e){if(e.pointerType==='mouse'&&Date.now()-zeit>1200)H.classList.remove(F)},o)}
+    addEventListener('pointermove',function(e){if(e.pointerType==='mouse'){if(Date.now()-zeit>1200)H.classList.remove(F);return}
+      if(ziel&&!alt&&Math.max(Math.abs(e.clientX-x0),Math.abs(e.clientY-y0))>3)clearTimeout(warte)},o)} /* sehr langsames Blättern: Chrome schickt die ersten 15 Punkte kein touchmove, pointermove schon. ziel bleibt, damit kurzes Tippen antwortet (Holly 24.12) */
   if(document.readyState==='complete')start();else addEventListener('load',start);
 })();</script>
 </body>
