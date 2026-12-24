@@ -65,7 +65,7 @@ h2{font-size:clamp(34px,6vw,60px)}
   .note.live:hover .zahl{color:var(--senf-hell);text-shadow:0 0 18px rgba(var(--senf-hell-rgb),.35)}
   .lob blockquote.live:hover{border-color:rgba(var(--senf-rgb),.6);background:rgba(var(--senf-rgb),.05)}
 }
-.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--grill)}
+.btn:active:where(html:not(.jr-finger) *){transform:translateY(4px);box-shadow:0 1px 0 var(--grill)}
 
 /* ---------- Kopf ---------- */
 .kopf{background:var(--senf);border-bottom:2.5px solid var(--grill)}
@@ -193,7 +193,7 @@ h2{font-size:clamp(34px,6vw,60px)}
 .zutat{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px 0 10px;border:2px solid var(--grill);border-radius:999px;background:var(--weiss);font:700 16px/1 Figtree,sans-serif;color:var(--grill);cursor:pointer;transition:transform .15s ease,background-color .15s ease}
 .zutat i{width:22px;height:22px;border-radius:50%;border:2px solid var(--grill);flex:none}
 @media (hover:hover){.zutat:hover:not(:disabled){background:var(--senf-hell);transform:translateY(-2px)}}
-.zutat:active:not(:disabled){transform:translateY(2px)}
+.zutat:active:not(:disabled):where(html:not(.jr-finger) *){transform:translateY(2px)}
 .zutat:disabled{opacity:.45;cursor:not-allowed}
 .zutat.drin{background:var(--senf);box-shadow:inset 0 0 0 1px var(--grill)}
 .zutat.drin::after{content:"×";font-weight:800;font-size:18px;margin-left:2px;line-height:1}
@@ -308,11 +308,11 @@ h2.mit-umlaut{padding-top:.36em}
 .g-text{padding-right:36px}
 .gericht .plus{position:absolute;right:14px;bottom:14px;margin:0}
 @media (hover:hover){.plus:hover{background:var(--senf-hell);box-shadow:0 0 0 5px rgba(var(--senf-hell-rgb),.45);transform:scale(1.06)}}
-.plus:active{transform:scale(.92)}
+.plus:active:where(html:not(.jr-finger) *){transform:scale(.92)}
 .dazu{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .dazu-btn{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--grill);background:var(--weiss);font:800 15.5px/1 Figtree,sans-serif;color:var(--grill);cursor:pointer;transition:background-color .2s ease,box-shadow .2s ease,transform .15s ease}
 @media (hover:hover){.dazu-btn:hover{background:var(--senf-blass);box-shadow:0 0 0 5px rgba(var(--senf-hell-rgb),.4)}}
-.dazu-btn:active{transform:translateY(2px)}
+.dazu-btn:active:where(html:not(.jr-finger) *){transform:translateY(2px)}
 .tuete-knopf{position:fixed;right:18px;top:76px;z-index:30;width:64px;height:64px;border-radius:50%;border:2.5px solid var(--grill);background:var(--senf);color:var(--grill);box-shadow:0 5px 0 var(--grill);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease}
 .tuete-knopf svg{width:30px;height:30px}
 .tuete-knopf .zahl{position:absolute;top:-6px;right:-6px;min-width:26px;height:26px;padding:0 6px;border-radius:13px;background:var(--ketchup);color:#fff;border:2px solid var(--grill);font:800 14px/22px Figtree,sans-serif;text-align:center}
@@ -781,6 +781,21 @@ html body .abschnitt{padding:44px 0}
 .rdlg .rzu{margin-top:6px;border:2.5px solid var(--grill);background:var(--senf);color:var(--grill);border-radius:999px;padding:9px 20px;font:800 15px/1 Figtree,sans-serif;cursor:pointer;min-height:44px;box-shadow:0 4px 0 var(--grill)}
 .rdlg .rzu:hover{background:var(--senf-hell)}
 @media (max-width:640px){.zeiten-karte .zeiten .zz{min-width:0}.zeiten-karte .zeiten .zz span{max-width:100%;white-space:normal!important}}
+</style>
+<style id="fuss-tablet-24-12">/* 24.12: zwischen 761 und 1099 breit (Tablet hochkant, kleines Fenster) passte die Fusszeile nicht in eine Zeile: Impressum und Datenschutz lagen ausserhalb des Bildschirms. Dort jetzt der Aufbau vom Telefon */
+@media (min-width:761px) and (max-width:1099px){
+.fuss{font-size:14px}
+.fuss .wrap{flex-wrap:wrap;flex-direction:column;align-items:flex-start;gap:6px 24px}
+.fuss .wrap>div{white-space:normal}
+.fuss small{font-size:13px}
+.jr-fuss small{display:inline;margin:0}
+.jr-fuss small::before{content:"\A";white-space:pre}
+.fuss .recht{font-size:13px}
+.fuss .recht button{padding:10px 2px;margin:-10px 0 -10px 10px}
+}
+</style>
+<style id="tal-wahl-24-12">/* 24.12: am Telefon stand «Jetzt» allein in einer zweiten Reihe. Bis 400 breit etwas schmalere Knoepfe, alle fuenf in einer Reihe */
+@media (max-width:400px){.tal-wahl{gap:5px}.tal-wahl .tal-btn{padding:0 9px}}
 </style>
 <style id="v2-22-12">
 /* Umschalter 1 / 2 (nur Entwurf) */
@@ -2428,7 +2443,13 @@ const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){i
 /* Antwort auf die Beruehrung nur mit den Klassen des Tipp-Skripts, am Rechner aendert sich nichts */
 /* 24.12 Julia (Samsung): Text waechst beim Beruehren nicht, er antwortet mit Farbe. Stichwort und Uhrzeit haben ihre Farbe schon von der Maus (das Tipp-Skript uebernimmt sie);
    die Note hat im ersten Look keine, sie bekommt beim Beruehren die Farbe der Sterne */
-html[data-look="papier"].jr-finger body .note.jr-beruehrt .zahl{color:#C4700F}</style>
+html[data-look="papier"].jr-finger body .note.jr-beruehrt .zahl{color:#C4700F}html.jr-finger body .btn.jr-beruehrt,html.jr-finger body .zutat.jr-beruehrt,html.jr-finger body .plus.jr-beruehrt,html.jr-finger body .gericht.live.jr-beruehrt{transform:none}
+html.jr-finger body .gericht.live.jr-beruehrt{box-shadow:none}
+html.jr-finger body .btn.jr-beruehrt{box-shadow:0 5px 0 var(--grill),0 0 0 5px rgba(var(--senf-hell-rgb),.45)}
+html.jr-finger body .info .btn.jr-beruehrt{box-shadow:0 5px 0 #000,0 0 0 5px rgba(var(--senf-hell-rgb),.35)}
+html.jr-finger body .tal-knoepfe .btn.jr-beruehrt{box-shadow:0 4px 0 #000,0 0 0 5px rgba(var(--senf-hell-rgb),.35)}
+html.jr-finger body .leiste .btn.jr-beruehrt{box-shadow:0 0 0 5px rgba(var(--senf-hell-rgb),.45)}
+</style>
 <script id="tippen-v4-23-12">
 /* tippen_v4: Listen und Bilder zucken beim Scrollen nicht mehr. Die Wirkung beginnt erst, wenn der Finger 0,16 s ruht oder ohne Bewegung losgelassen wurde. (wie v3 und v2, dazu: nach dem Tippen bleibt :hover nicht kleben, auch beim Samsung mit S Pen): Auf dem Handy wirkt eine Berührung wie das Überfahren mit der Maus. Scrollen löst nichts aus. */
 /* keinblau: mehrfach geklickt wird nichts blau markiert, auch das Foto nicht. Gilt auch am Computer, darum vor der Abfrage auf Touch (Jack 24.12) */
