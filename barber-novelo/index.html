@@ -377,6 +377,9 @@ dialog:not(#menue){width:min(620px,calc(100vw - 32px));padding:20px 28px 18px}di
 .jr-gwrap .jr-google{display:flex;width:max-content;margin-top:8px}
 </style>
 <style id="jr-schrift">html.ohneschrift .start-in,html.ohneschrift .top .wrap{visibility:hidden}</style><script>(()=>{const h=document.documentElement,f=()=>h.classList.remove("ohneschrift");h.classList.add("ohneschrift");Promise.all([document.fonts.load('800 60px "Big Shoulders"'),document.fonts.load('400 17px "Hanken Grotesk"')]).then(f,f);setTimeout(f,1500)})()</script>
+<style id="fuss-24-12">/* 24.12.2026: Links zu uns in der Fusszeile, am Telefon höchstens drei Zeilen */
+html body footer :is(.jr-a,.jr-b,.jr-fuss) a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;white-space:nowrap;transition:color .2s}
+@media (max-width:600px){html body footer :is(.jr-a,.jr-b,.jr-n,.jr-fuss){display:block;margin:0;padding:0;line-height:40px;white-space:nowrap}html body footer :is(.jr-a,.jr-b,.jr-fuss) a{display:inline-block;padding:0;line-height:40px}html body footer .jr-t{display:none}html body footer.fuss{gap:0 20px}html body footer.fuss>button{min-height:40px;padding:0}}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -498,7 +501,7 @@ dialog:not(#menue){width:min(620px,calc(100vw - 32px));padding:20px 28px 18px}di
       <p class="wa">Termine ausserhalb der Öffnungszeiten per WhatsApp&nbsp;anfragen</p>
     </div>
   </div>
-  <footer class="fuss"><button type="button" data-dlg="impressum">Impressum</button><button type="button" data-dlg="datenschutz">Datenschutz</button><span>Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></span><span>nur zur Ansicht</span></footer>
+  <footer class="fuss"><button type="button" data-dlg="impressum">Impressum</button><button type="button" data-dlg="datenschutz">Datenschutz</button><span class="jr-a">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></span><span class="jr-n">nur zur Ansicht</span><span class="jr-b"><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></span></footer>
 </div></section>
 </main>
 
@@ -539,6 +542,8 @@ $$("[data-kar]").forEach(function(k){
   p.className="pkt";k.appendChild(p);punkte();
   b.addEventListener("scroll",function(){clearTimeout(t);t=setTimeout(function(){ziel=b.scrollLeft+b.clientWidth>=b.scrollWidth-4?letzte():Math.round(b.scrollLeft/schritt());zeig();/* nach schnellem Hin und Her genau an die Kante */if(klick){klick=0;var s=Math.min(ziel*schritt(),b.scrollWidth-b.clientWidth);if(Math.abs(b.scrollLeft-s)>1)b.scrollTo({left:s,behavior:"auto"})}},90)},{passive:true});
   var br=innerWidth;addEventListener("resize",function(){if(innerWidth!==br){br=innerWidth;punkte()}});
+  /* 24.12.2026: die Bilder kommen erst nach dem Hauptbild, danach die Punkte neu zählen */
+  if("ResizeObserver" in window)new ResizeObserver(function(){if(p.children.length!==letzte()+1)punkte()}).observe(b);
 });
 
 /* Preis zusammenstellen: Beträge aus der Online-Buchung */
