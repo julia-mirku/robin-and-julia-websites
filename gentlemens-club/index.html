@@ -601,7 +601,7 @@ dialog h2:focus{outline:none}
         </div>
       </div>
     </div>
-    <footer class="foot"><button type="button" data-dlg="impressum">Impressum</button><button type="button" data-dlg="datenschutz">Datenschutz</button><span class="jr-fuss">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> <span class="nz"><span class="pk">· </span>nur&nbsp;zur&nbsp;Ansicht</span></span></footer>
+    <footer class="foot"><button type="button" data-dlg="impressum">Impressum</button><button type="button" data-dlg="datenschutz">Datenschutz</button><span class="jr-fuss">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> <span class="nz"><span class="pk">· </span>nur&nbsp;zur&nbsp;Ansicht</span> <span class="bes"><span class="bp">· </span><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></span></span></footer>
   </section>
 </main>
 
@@ -615,7 +615,7 @@ dialog h2:focus{outline:none}
   $$('a[href^="#"]').forEach(function(a){a.addEventListener("click",function(e){
     var id=a.getAttribute("href").slice(1),z=document.getElementById(id);if(!z)return;e.preventDefault();still=Date.now()+2600;head.classList.remove("weg");
     var y=id==="top"?0:($("h2",z)||z).getBoundingClientRect().top+scrollY-head.offsetHeight-22;
-    if(location.hash!=="#"+id)history.pushState(null,"","#"+id); scrollTo({top:Math.max(0,y),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});});}); addEventListener("popstate",function(){still=Date.now()+600;head.classList.remove("weg")});
+    if(id!=="top")z.style.scrollMarginTop=Math.round(z.getBoundingClientRect().top+scrollY-Math.max(0,y))+"px"; /* Zurueck landet genau an derselben Stelle */ if(location.hash!=="#"+id)history.pushState(null,"","#"+id); scrollTo({top:Math.max(0,y),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});});}); addEventListener("popstate",function(){still=Date.now()+600;head.classList.remove("weg")});
   /* Kopf geht beim Lesen weg und kommt beim Hochscrollen zurueck */
   var ly=scrollY,bar=$(".prog i"),tk=0;
   function sc(){tk=0;var y=scrollY,m=R.scrollHeight-innerHeight;bar.style.setProperty("--p",m>0?Math.min(1,y/m):0);
@@ -997,6 +997,7 @@ if("IntersectionObserver" in window&&!ruhig){
 /* Letzte Korrekturen, 22.12.2026: die Zone fuer die Maus bleibt unten liegen */
 @media(hover:hover){.quotes li:hover::after{content:"";position:absolute;z-index:-1;margin:0;padding:0;border:0;background:none;box-shadow:none;opacity:1;transform:none;pointer-events:auto;inset:100% 0 auto 0;height:5px}}
 </style>
+<style id="jr-telefon-24-12">.jr-fuss .bes{white-space:nowrap}@media(max-width:779px){.foot .jr-fuss .bes{flex-basis:100%;text-align:center}.foot .jr-fuss .bp{display:none}}@media(min-width:780px) and (max-width:899px){.foot{column-gap:16px;padding-inline:18px}}@media(max-width:599px){.foot .jr-fuss .bes{margin-top:4px}}@media(max-width:899px){.foot .jr-fuss a{position:relative}.foot .jr-fuss a::before{content:"";position:absolute;left:-6px;right:-6px;top:-3px;bottom:-8px}}</style>
 <script id="jr-tippen">/* tippen_22 (Regeln wie tippen_v4): Die Berührung wirkt erst, wenn der Finger 0,2 s ruht oder ohne Bewegung losgelassen wurde. Beim Scrollen ändert sich nichts. Text antwortet nur mit Farbe, ein Foto wird einmal ruhig grösser. */
 /* keinblau: mehrfach geklickt wird nichts blau markiert, auch das Foto nicht. Gilt auch am Computer, darum vor der Abfrage auf Touch (Jack 24.12) */
 (function(){
