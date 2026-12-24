@@ -1149,6 +1149,11 @@ if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)*1.2||(t.scrollLeft-g.s)*d<8)return
 const P=punkte(t),i=rund(P,g.a),z=P[i+d];if(z===undefined)return;const n=++lauf,t0=performance.now();let v=t.scrollLeft,still=0;
 const weiter=()=>(rund(P,t.scrollLeft)-i)*d>0,hin=()=>{ziel={t,p:z,z:performance.now()};t.scrollTo({left:z,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})};
 const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){if(!weiter())hin();return}still=h>1?0:still+1;if(still>7){if(!weiter())hin();return}if(performance.now()-t0<2500)requestAnimationFrame(sieh)};requestAnimationFrame(sieh)},o)})();</script>
+<style id="jr-telefon-24-12">main section[id]{scroll-margin-top:70px}
+@media(max-width:640px){body>footer .fuss-r>span:first-child{display:none}body>footer .jr-fuss-z .jr-t:first-of-type{display:inline;height:auto;overflow:visible}body>footer{margin-bottom:92px}
+.praise,.logo small,.head .logo small{font-size:13px}.praise{letter-spacing:.06em}.logo small,.head .logo small{letter-spacing:.03em}
+html .fab.text-da:not(#zz){opacity:0!important;pointer-events:none!important;transform:translateY(12px)!important}}</style>
+<script id="jr-anruf">/* Runder Anrufknopf: verschwindet, solange unter ihm Text liegt; ganz unten hat er eigenen Platz */(function(){var f=document.querySelector(".fab"),T=document.querySelectorAll("#bilder figcaption,#gaeste,#zeiten,body>footer"),da=new Set,o=null,b=0;if(!f||!T.length||!window.IntersectionObserver)return;function an(){if(innerWidth===b&&o)return;b=innerWidth;if(o)o.disconnect();da.clear();o=new IntersectionObserver(function(es){es.forEach(function(e){da[e.isIntersecting?"add":"delete"](e.target)});f.classList.toggle("text-da",da.size>0)},{rootMargin:"-"+(innerHeight-86)+"px 0px 0px 0px"});T.forEach(function(t){o.observe(t)})}an();addEventListener("resize",an)})()</script>
 <script id="jr-tippen">/* tippen_22 (Regeln wie tippen_v4): Die Berührung wirkt erst, wenn der Finger 0,2 s ruht oder ohne Bewegung losgelassen wurde. Beim Scrollen ändert sich nichts. Text antwortet nur mit Farbe, ein Foto wird einmal ruhig grösser. */
 /* keinblau: mehrfach geklickt wird nichts blau markiert, auch das Foto nicht. Gilt auch am Computer, darum vor der Abfrage auf Touch (Jack 24.12) */
 (function(){
