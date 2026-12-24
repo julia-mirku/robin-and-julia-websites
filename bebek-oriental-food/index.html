@@ -1225,7 +1225,7 @@ Es schmeckt sehr lecker und man fühlt sich einfach wohl&nbsp;hier.&nbsp;[…]</
       e3:"Opening hours",h2c:"Monday to Saturday",subc:"<span class=\"bs2\">Closed on Mondays from 14.00 to 17.00.</span> Open all day from Tuesday to Saturday, on Saturdays from 11.00. <span class=\"bs2\">Open until 23.30 on Fridays and Saturdays.</span> <span class=\"bs2\">Closed on Sundays.</span>",
       hint:"Pick a day to see its hours",hnote:"Hours may differ on public holidays",
       gloss:"What guests often mention:",
-      cnt:"reviews on Google",glink:"See or write a review on Google",p1:"döner shop",p2:"ingredients",p3:"perfect",p4:"hospitality",
+      cnt:"reviews on Google",glink:"View or review on Google",p1:"döner shop",p2:"ingredients",p3:"perfect",p4:"hospitality",
       src:"How often guests mention these words in Google reviews, as of December 2026.",
       e5:"How to find us",h2d:"Inside, outside or under the leaves",walk:"Tables inside and outside",
       kBar:"For pick-up",kTitle:"Order for pick-up",kTotal:"Total",kNote:"You order by phone, the list stays here for you to read out.",kCall:"Call and order",kCopy:"Copy list",kCopied:"List copied ✓",kClear:"Clear list",copy:"Copy address",copied:"Address copied ✓", todayIs:"Today ",karteAria:"Open directions to Bebek Oriental Food",
@@ -1671,16 +1671,16 @@ if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)*1.2||(t.scrollLeft-g.s)*d<8)return
 const P=punkte(t),i=rund(P,g.a),z=P[i+d];if(z===undefined)return;const n=++lauf,t0=performance.now();let v=t.scrollLeft,still=0;
 const weiter=()=>(rund(P,t.scrollLeft)-i)*d>0,hin=()=>{ziel={t,p:z,z:performance.now()};t.scrollTo({left:z,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})};
 const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){if(!weiter())hin();return}still=h>1?0:still+1;if(still>7){if(!weiter())hin();return}if(performance.now()-t0<2500)requestAnimationFrame(sieh)};requestAnimationFrame(sieh)},o)})();</script>
-<script id="jr-tippen">/* tippen_22 (Regeln wie tippen_v4): Die Berührung wirkt erst, wenn der Finger 0,16 s ruht oder ohne Bewegung losgelassen wurde. Beim Scrollen ändert sich nichts. Text antwortet nur mit Farbe, ein Foto wird einmal ruhig grösser. */
+<script id="jr-tippen">/* tippen_22 (Regeln wie tippen_v4): Die Berührung wirkt erst, wenn der Finger 0,2 s ruht oder ohne Bewegung losgelassen wurde. Beim Scrollen ändert sich nichts. Text antwortet nur mit Farbe, ein Foto wird einmal ruhig grösser. */
 /* keinblau: mehrfach geklickt wird nichts blau markiert, auch das Foto nicht. Gilt auch am Computer, darum vor der Abfrage auf Touch (Jack 24.12) */
 (function(){
   if(document.getElementById('keinblau'))return;
-  var t=document.createElement('style');t.id='keinblau';t.textContent='img,svg,canvas,button,figure{-webkit-user-select:none;user-select:none}p svg,li svg,address svg{-webkit-user-select:auto;user-select:auto}';document.head.appendChild(t);
+  var t=document.createElement('style');t.id='keinblau';t.textContent='img,svg,canvas,button,figure{-webkit-user-select:none;user-select:none}p svg,li svg,address svg{-webkit-user-select:auto;user-select:auto}figure p,figure blockquote,figcaption{-webkit-user-select:auto;user-select:auto}';document.head.appendChild(t);
   document.addEventListener('mousedown',function(e){if(e.detail>1&&!(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]')))e.preventDefault()});
 })();
 (function(){
   if(!(navigator.maxTouchPoints>0||'ontouchstart' in window))return;
-  var EIN=window.JR_TIPP||{},K='jr-beruehrt',F='jr-finger',H=document.documentElement,WARTEN=160,MIN=450,WEG=8,css='',alt=null,ziel=null,leiste=false,rollt=0,sy=0,zeit=0,x0=0,y0=0,ab=null,warte=null,ding=null;
+  var EIN=window.JR_TIPP||{},K='jr-beruehrt',F='jr-finger',H=document.documentElement,WARTEN=200,MIN=450,WEG=8,css='',alt=null,ziel=null,leiste=false,rollt=0,sy=0,zeit=0,x0=0,y0=0,ab=null,warte=null,ding=null;
   var BEWEGT=/^(transform|scale|translate|rotate|animation|transition|margin|padding|width|height|min-|max-|inset|top$|left$|right$|bottom$|letter-spacing|font|will-change|z-index|position|content|display)/;
   function regeln(liste){
     for(var i=0;i<liste.length;i++){var r=liste[i],v;
@@ -1736,7 +1736,8 @@ const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){i
     addEventListener('touchmove',function(e){var p=e.touches[0];if((alt||ziel)&&Math.abs(p.clientX-x0)+Math.abs(p.clientY-y0)>WEG)weg()},o);
     addEventListener('scroll',function(e){if(e.target!==document)return;rollt=Date.now();if(ziel&&!alt&&Math.abs(scrollY-sy)>2){clearTimeout(warte);ziel=null}},o);
     addEventListener('touchend',los,o);addEventListener('touchcancel',weg,o);
-    addEventListener('pointermove',function(e){if(e.pointerType==='mouse'&&Date.now()-zeit>1200)H.classList.remove(F)},o)}
+    addEventListener('pointermove',function(e){if(e.pointerType==='mouse'){if(Date.now()-zeit>1200)H.classList.remove(F);return}
+      if(ziel&&!alt&&Math.max(Math.abs(e.clientX-x0),Math.abs(e.clientY-y0))>3)clearTimeout(warte)},o)} /* sehr langsames Blättern: Chrome schickt die ersten 15 Punkte kein touchmove, pointermove schon. ziel bleibt, damit kurzes Tippen antwortet (Holly 24.12) */
   if(document.readyState==='complete')start();else addEventListener('load',start);
 })();</script>
 </body>
