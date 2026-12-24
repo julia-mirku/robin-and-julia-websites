@@ -934,26 +934,14 @@ const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){i
 html .brueder blockquote.tipp::before,html .woche tr.tipp th::before,html .woche tr.tipp td::before,html #feiertag.tipp::before{opacity:.92;transition-duration:.14s}
 </style>
 <style id="tippen-23-12">
-/* Beruehren am Handy und Tablet: dieselben Bewegungen wie mit der Maus, unter dem Finger etwas kraeftiger. Die Klasse setzt das Skript am Ende der Seite */
+/* Beruehren am Handy und Tablet: Text, Knoepfe und Karten antworten nur mit Farbe (siehe farbe-24-12), hier bleiben Foto im Rahmen und Kugeln. Die Klasse setzt das Skript am Ende der Seite */
 @media(prefers-reduced-motion:no-preference){
-html .knopf.tipp{transform:translateY(-2px) scale(1.05)}
-html .salon .reihe .spielen.tipp{transform:translateY(-2px) scale(1.07)}
-html .kopf .insta.tipp svg{transform:rotate(-12deg) scale(1.28)}
-html .preise li a.tipp .stand span{transform:scale(1.09);transform-origin:50% 95%;transition-duration:.25s}
-html .preise li.klein-k a.tipp .stand span{transform:scale(.9);transform-origin:50% 95.7%}
-html .daumen button.tipp{transform:translateY(-3px) scale(1.07);z-index:2;transition-duration:.22s}
 html .brueder li.tipp img{transform:scale(1.12);transition-duration:.4s}
-/* Karte waechst ueber ihren Rand: verschiebt man sie selbst, springt die wischbare Reihe zurueck */
-html .stimmen figure.tipp{transform:none;box-shadow:0 0 0 5px #efe6d4,0 20px 26px -10px #1b232199}
-.stimmen figure.tipp>*{transform:scale(1.025)}
-html .fuss .logo.tipp img,html .fuss .logo.tipp .blick,html .schild .logo.tipp img,html .schild .logo.tipp .blick{transform:rotate(-3deg) scale(1.06)}
 @media(any-pointer:coarse){.schild .logo img,.schild .logo .blick{transition:transform .45s var(--fall)}
 .gross,.fenster{transition:transform .4s var(--fall)}.leicht{transition:opacity .35s,visibility .35s,text-decoration-color .2s,transform .3s var(--fall)}
 .kugelwagen{transition:scale .4s var(--fall)}.queueball canvas{transition:scale .25s var(--fall)}
 /* Platz, damit die Karte beim Anheben oben nicht abgeschnitten wird; die Seite verschiebt sich dadurch nicht */
 .stimmen{padding-top:9px;margin-top:-9px}.stimmen figure{transition:transform .35s var(--fall),box-shadow .3s var(--fall)}.stimmen figure>*{transition:transform .3s var(--fall)}}
-.gross.tipp,.fenster.tipp{transform:scale(1.02)}
-.leicht.tipp{transform:scale(1.08)}
 .kugelwagen.tipp{scale:1.035}
 .queueball.tipp canvas{scale:1.2}
 }
@@ -1001,6 +989,52 @@ html .fuss .logo.tipp img,html .fuss .logo.tipp .blick,html .schild .logo.tipp i
 .fuss .recht button::before,.fuss a::before{content:"";position:absolute;z-index:-1;left:-3px;right:-3px;top:calc(50% + 1px);height:1.66em;transform:translateY(-50%);border-radius:5px;background:#f0e6d6;opacity:0;transition:opacity .3s;pointer-events:none}
 html .fuss .recht button.tipp,html .fuss a.tipp{color:#5b1424;text-decoration-color:#5b1424;transition-duration:.12s}
 html .fuss .recht button.tipp::before,html .fuss a.tipp::before{opacity:1;transition-duration:.12s}
+}
+</style>
+<style id="fuss3-24-12">
+/* Handy: Fuss in drei Zeilen, das Logo klein neben der ersten. Unter 360 px bleibt es bei vier, sonst waere die Schrift zu klein */
+@media(min-width:360px) and (max-width:760px){
+html .fuss .zeile{grid-template-columns:auto minmax(0,1fr) auto;gap:0 10px;--fs:min(calc((100vw - 60px)/23.8),15.5px)}
+html .fuss .firma,html .fuss .von>span:first-child,html .fuss .von>a,html .fuss .recht button{font-size:var(--fs)}
+html .fuss .firma{grid-column:1/3;grid-row:1;line-height:32px;margin:0}
+html .fuss .logo{grid-column:3;grid-row:1;width:46px;height:35.4px;margin:0;align-self:center}
+html .fuss .von>span:first-child{grid-column:1/-1;grid-row:2;line-height:32px;margin:0}
+html .fuss .von>a{grid-column:1;grid-row:3;line-height:34px}
+html .fuss .recht{grid-column:2/4;grid-row:3;justify-self:start;gap:10px;line-height:34px}
+html .fuss .recht button::after{inset:0 -5px -12px}
+}
+/* Handy: der Instagram-Name reicht nicht mehr bis an den Rand */
+@media(max-width:430px){
+.unten{grid-template-columns:minmax(0,1fr) max-content;column-gap:12px}
+html .unten .links{min-width:0;margin-right:16px}html .unten .links a{font-size:16px}
+}
+@media(max-width:374px){html .unten .links{margin-right:12px}html .unten .links a{font-size:15px}}
+</style>
+<style id="farbe-24-12">
+/* Unter dem Finger: nur Farbe. Nichts waechst, nichts rueckt (Samsung: jedes Wachsen sah nach Zittern aus) */
+html .knopf.tipp,html .salon .reihe .spielen.tipp,html .daumen button.tipp,html .stimmen figure.tipp,html .gross.tipp,html .fenster.tipp,html .loch.auf.tipp,html .loch.auf.tipp span,html .kopf .insta.tipp svg,html .fuss .logo.tipp img,html .fuss .logo.tipp .blick,html .schild.tipp .logo img,html .schild.tipp .logo .blick,html.finger .knopf:active,html.finger .daumen button:active,html.finger .preise li a:active .stand span{transform:none}
+html.finger .preise li.klein-k a:active .stand span{transform:scale(.82)}
+html.finger .leicht:active{opacity:1}
+html .knopf.tipp{background:#430c19;color:#fff;box-shadow:inset 0 0 0 2px #f1e8d8,0 2px 4px #1b232133}
+html .knopf.hell.tipp,html .salon .reihe .spielen.tipp{background:#fffaf0;color:#7d1a2d;box-shadow:inset 0 0 0 2px #7d1a2d,0 2px 4px #1b232126}
+/* oben auf Rot saehe ein roter Rand aus, als wuerde der Knopf kleiner */
+html .kopf .knopf.hell.tipp{box-shadow:none}
+html .schild.tipp .logo,html .fuss .logo.tipp{filter:drop-shadow(0 0 5px var(--schein)) drop-shadow(0 0 9px var(--schein))}
+/* der Bildschirm im Foto, nur solange das Foto ganz zu sehen ist */
+#kamera:not([style*="scale("]) ~ #tv.tipp::before,#kamera[style*="scale(1.0000)"] ~ #tv.tipp::before{content:"";position:absolute;inset:0;background:#f1e8d880;clip-path:polygon(2.8% 2.1%,98% 1.9%,92.6% 98.2%,.8% 97.5%);pointer-events:none}
+html .kopf .insta.tipp{background:#f1e8d8;color:#7d1a2d;border-radius:8px}
+html .daumen button.tipp{box-shadow:none}html .daumen button.tipp::after{background:#f1e8d859;box-shadow:inset 0 0 0 4px var(--rot)}
+html .stimmen figure.tipp{background:#fffaf0;box-shadow:inset 0 0 0 2px #7d1a2d,0 14px 24px -18px #1b2321b3}
+html .loch.auf.tipp span{color:#f0c9a0}
+html .reihe button:not(.spielen).tipp{background:#fffaf0;color:#7d1a2d;box-shadow:inset 0 0 0 2px var(--rot)}
+@media(any-pointer:coarse){
+.knopf{transition:transform .28s var(--fall),background-color .2s,box-shadow .28s,color .2s}.kopf .insta{transition:background-color .2s,color .2s}.stimmen figure{transition:background-color .25s,box-shadow .25s}.reihe button:not(.spielen){transition:box-shadow .22s,background-color .22s,color .22s}.daumen button::after{transition:box-shadow .25s,background-color .25s}
+.leicht,.preise li a{position:relative;z-index:0}
+.leicht::before,.preise li a::before{content:"";position:absolute;z-index:-1;inset:3px -9px;border-radius:8px;background:#f1e8d8;opacity:0;transition:opacity .25s;pointer-events:none}
+.preise li a::before{inset:0 -8px}
+.leicht.tipp::before{opacity:1}.preise li a.tipp::before{opacity:.75}.leicht.tipp{color:#5b1424;text-decoration-color:#5b1424}
+.gross::after,.fenster::after{content:"";position:absolute;inset:0;border-radius:8px;box-shadow:inset 0 0 0 4px var(--rot);opacity:0;transition:opacity .22s;pointer-events:none}
+.gross.tipp::after,.fenster.tipp::after{opacity:1}
 }
 </style>
 <style id="keinblau">img,svg,canvas,button,figure{-webkit-user-select:none;user-select:none}</style>
