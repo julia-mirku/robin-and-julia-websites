@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <script id="farbwelt-merken">try{if(localStorage.getItem("kleine-hofkaeserei-farbwelt")==="h")document.documentElement.classList.add("kh")}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script id="jr-frueh">/* 24.12: zuerst das Hauptbild, alles weiter unten danach */document.documentElement.classList.add("frueh");window.jrDa=()=>{const c=document.documentElement.classList;if(c.contains("frueh")){c.remove("frueh");dispatchEvent(new Event("jrda"))}};window.jrNach=()=>new Promise(r=>document.documentElement.classList.contains("frueh")?addEventListener("jrda",r,{once:true}):r());window.jrG=(i,h)=>{const f=()=>{i.classList.add("da");h&&jrDa()};i.decode?i.decode().then(f,f):f()};setTimeout(jrDa,4000)</script>
+<script id="jr-spaet">(()=>{const c=document.documentElement.classList;c.add("ohnebg");const z=()=>c.remove("ohnebg");jrNach().then(()=>Promise.all([document.documentElement.classList.contains("kh")?"img/fon_c_band_l.webp":"img/fon_rinde_dunkel_l.webp"].map(u=>{const i=new Image;(window.jrHalt=window.jrHalt||[]).push(i);i.src=u;return i.decode()})).then(z,z));setTimeout(z,7000)})()</script><style id="jr-spaet-css"></style>
+<style id="jr-frueh-css">html.frueh .hero~*,html.frueh .hero~*::before,html.frueh .hero~*::after,html.frueh .hero~* *,html.frueh .hero~* *::before,html.frueh .hero~* *::after,html.frueh main~*,html.frueh main~*::before,html.frueh main~*::after,html.frueh main~* *,html.frueh main~* *::before,html.frueh main~* *::after{background-image:none!important;-webkit-mask-image:none!important;mask-image:none!important}html.frueh .hero~* img,html.frueh main~* img{display:none!important}.jr-g{opacity:0;transition:opacity .35s}.jr-g.da{opacity:1}html.frueh body:before,html.ohnebg body:before,html.ohnebg .hero .ftex i{background:none!important}.hero .h-line:not(#zz){opacity:1!important;transform:none!important;transition:none!important}html.sl .hero .h-line:not(#zz){visibility:hidden}</style>
+
 <meta name="google" content="notranslate">
 <meta name="robots" content="noindex,nofollow">
 <title>Kleine Hofkäserei · Käse vom Hof</title>
@@ -13,37 +17,38 @@
 <meta property="og:image" content="img/og.jpg">
 <link rel="icon" href="img/favicon.png">
 <!-- 22.12. Start ruhig: Schriften und Kopfbild zuerst laden, dann den ersten Bildschirm auf einmal zeigen -->
-<link rel="preload" href="abril-fatface-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/logo.webp" fetchpriority="high"><link rel="preload" href="abril-fatface-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="grenze-gotisch-500-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="rethink-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style id="schriften">
-@font-face { font-family: 'Abril Fatface'; font-style: normal; font-weight: 400; font-display: swap; src: url(abril-fatface-400-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Abril Fatface'; font-style: normal; font-weight: 400; font-display: block; src: url(abril-fatface-400-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Abril Fatface'; font-style: normal; font-weight: 400; font-display: block; src: url(abril-fatface-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'Caveat'; font-style: normal; font-weight: 600; font-display: swap; src: url(caveat-600-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-@font-face { font-family: 'Caveat'; font-style: normal; font-weight: 600; font-display: swap; src: url(caveat-600-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'Grenze Gotisch'; font-style: normal; font-weight: 500; font-display: swap; src: url(grenze-gotisch-500-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Caveat'; font-style: normal; font-weight: 600; font-display: block; src: url(caveat-600-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Caveat'; font-style: normal; font-weight: 600; font-display: block; src: url(caveat-600-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Grenze Gotisch'; font-style: normal; font-weight: 500; font-display: block; src: url(grenze-gotisch-500-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Grenze Gotisch'; font-style: normal; font-weight: 500; font-display: block; src: url(grenze-gotisch-500-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'Grenze Gotisch'; font-style: normal; font-weight: 700; font-display: swap; src: url(grenze-gotisch-500-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Grenze Gotisch'; font-style: normal; font-weight: 700; font-display: block; src: url(grenze-gotisch-500-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Grenze Gotisch'; font-style: normal; font-weight: 700; font-display: block; src: url(grenze-gotisch-500-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'Rethink Sans'; font-style: normal; font-weight: 400; font-display: swap; src: url(rethink-sans-400-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Rethink Sans'; font-style: normal; font-weight: 400; font-display: block; src: url(rethink-sans-400-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Rethink Sans'; font-style: normal; font-weight: 400; font-display: block; src: url(rethink-sans-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'Rethink Sans'; font-style: normal; font-weight: 500; font-display: swap; src: url(rethink-sans-400-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Rethink Sans'; font-style: normal; font-weight: 500; font-display: block; src: url(rethink-sans-400-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Rethink Sans'; font-style: normal; font-weight: 500; font-display: block; src: url(rethink-sans-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'Rethink Sans'; font-style: normal; font-weight: 600; font-display: swap; src: url(rethink-sans-400-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Rethink Sans'; font-style: normal; font-weight: 600; font-display: block; src: url(rethink-sans-400-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Rethink Sans'; font-style: normal; font-weight: 600; font-display: block; src: url(rethink-sans-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'Rethink Sans'; font-style: normal; font-weight: 700; font-display: swap; src: url(rethink-sans-400-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Rethink Sans'; font-style: normal; font-weight: 700; font-display: block; src: url(rethink-sans-400-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Rethink Sans'; font-style: normal; font-weight: 700; font-display: block; src: url(rethink-sans-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'Rethink Sans'; font-style: normal; font-weight: 800; font-display: swap; src: url(rethink-sans-400-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Rethink Sans'; font-style: normal; font-weight: 800; font-display: block; src: url(rethink-sans-400-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Rethink Sans'; font-style: normal; font-weight: 800; font-display: block; src: url(rethink-sans-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 </style>
-<style id="start-ruhig">html.sl .hdr .wrap,html.sl .hero .ph,html.sl .hero .shade,html.sl .hero .krinde,html.sl .kswitch:not(#zz){visibility:hidden}html.sl .hero .h-line:not(#zz){opacity:0;transform:translateY(26px);transition:none}</style>
+<style id="start-ruhig">html.sl .hdr .wrap,html.sl .kswitch:not(#zz),html.sl .hero .krinde,html.frueh .hero .krinde{visibility:hidden}</style>
 <script>(function(){var H=document.documentElement;if(!document.fonts||!document.fonts.load||!window.Promise)return;H.classList.add('sl');var fertig=function(){H.classList.remove('sl')};
-var b=new Image();b.fetchPriority='high';b.src='img/'+(H.classList.contains('kh')?'keller_beige_hero3_':'keller_anschnitt_hero_')+(matchMedia('(max-aspect-ratio:3/4)').matches?'m':'l')+'.webp';
-var bild=b.decode?b.decode().catch(function(){}):0,da=new Promise(function(r){document.readyState==='loading'?document.addEventListener('DOMContentLoaded',r):r()});
-var lg=new Image();lg.src='img/logo.webp';Promise.all([bild,da,lg.decode?lg.decode().catch(function(){}):0].concat(['400 16px "Abril Fatface"','500 16px "Grenze Gotisch"','700 16px "Grenze Gotisch"','400 16px "Rethink Sans"','600 16px "Rethink Sans"','700 16px "Rethink Sans"'].map(function(f){return document.fonts.load(f).catch(function(){})}))).then(function(){var l=document.querySelector('.brand img');return l&&!l.complete?new Promise(function(r){l.onload=l.onerror=r}):0}).then(function(){requestAnimationFrame(function(){requestAnimationFrame(fertig)})});
+(function(){var k=H.classList.contains('kh')?'keller_beige_hero3_':'keller_anschnitt_hero_',m=matchMedia('(max-aspect-ratio:3/4)').matches?'m':'l',l=document.createElement('link');l.rel='preload';l.as='image';l.type='image/avif';l.fetchPriority='high';l.href='img/'+k+m+'.avif';document.head.appendChild(l);
+jrNach().then(function(){setTimeout(function(){document.querySelectorAll('.hero .ph img').forEach(function(i){i.loading='eager'})},1500)})})();
+var da=new Promise(function(r){document.readyState==='loading'?document.addEventListener('DOMContentLoaded',r):r()});
+Promise.all([da].concat(['400 16px "Abril Fatface"','500 16px "Grenze Gotisch"','700 16px "Grenze Gotisch"','400 16px "Rethink Sans"','600 16px "Rethink Sans"','700 16px "Rethink Sans"'].map(function(f){return document.fonts.load(f).catch(function(){})}))).then(function(){requestAnimationFrame(function(){requestAnimationFrame(fertig)})});
 setTimeout(fertig,800)})()</script>
 <script id="fon-vorab">/* 22.12. Hintergrund und Bilder von Block 2 sind fertig, bevor jemand scrollt */(function(){var h=document.documentElement.classList.contains('kh'),L=h?['fon_c_band_l','hero_uebergang3_'+(matchMedia('(max-aspect-ratio:3/4)').matches?'m':'l')]:['fon_rinde_dunkel_l'];
-window.__fonVorab=L.concat('rund_kraeuter2','rund_nackerter2').map(function(u){var i=new Image();i.src='img/'+u+'.webp';if(i.decode)i.decode().catch(function(){});return i})})()</script>
+jrNach().then(function(){window.__fonVorab=L.concat('rund_kraeuter2','rund_nackerter2').map(function(u){var i=new Image();i.src='img/'+u+'.webp';if(i.decode)i.decode().catch(function(){});return i})})})()</script>
 <style>
 :root{
   --milk:#FBF5E8; --milk2:#F3E8CF; --rind:#7A4E25; --rind2:#4A2E16; --cellar:#1B1712; --cellar2:#2A231A;
@@ -842,12 +847,13 @@ footer{padding:16px 0 calc(16px + env(safe-area-inset-bottom))}footer .wrap{gap:
 @media (hover:hover){.jr-note:hover{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}}
 .jr-gwrap .jr-google{margin-top:4px}
 </style>
+<style id="jr-tagwahl">html body .days .day.sel.jr-beruehrt{filter:brightness(1.35)!important}</style>
 </head>
 <body>
 
 <header class="hdr" id="hdr">
   <div class="wrap">
-    <a class="brand mitlogo" href="#top"><img src="img/logo.webp" alt="" width="220" height="208"><span class="bt"><b>Kleine Hofkäserei</b><span>Familie Gaßner</span></span></a>
+    <a class="brand mitlogo" href="#top"><img onload="jrG(this)" onerror="jrG(this)" class="jr-g" src="img/logo.webp" alt="" width="220" height="208"><span class="bt"><b>Kleine Hofkäserei</b><span>Familie Gaßner</span></span></a>
     <nav class="nav"><a href="#kaese">Unser Käse</a><a href="#laden">Hofladen</a><a href="#brotzeit">Brotzeit</a><a href="#familie">Vom Hof</a><a href="#stimmen">Stimmen</a></nav>
     <a class="btn btn-gold" href="tel:+4981249685" aria-label="Anrufen 08124 9685"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span class="t">08124 9685</span></a>
   </div>
@@ -856,7 +862,7 @@ footer{padding:16px 0 calc(16px + env(safe-area-inset-bottom))}footer .wrap{gap:
 <main id="top">
 
 <section class="hero" id="hero">
-  <div class="ph"><picture class="ph-dunkel"><source media="(max-aspect-ratio:3/4)" srcset="img/keller_anschnitt_hero_m.webp"><img src="img/keller_anschnitt_hero_l.webp" alt="Käsekeller mit einem angeschnittenen Laib"></picture><picture class="ph-hell"><source media="(max-aspect-ratio:3/4)" srcset="img/keller_beige_hero3_m.webp"><img src="img/keller_beige_hero3_l.webp" alt="Heller Käsekeller mit einem angeschnittenen Laib"></picture></div>
+  <div class="ph"><picture class="ph-dunkel"><source media="(max-aspect-ratio:3/4)" type="image/avif" srcset="img/keller_anschnitt_hero_m.avif"><source media="(max-aspect-ratio:3/4)" srcset="img/keller_anschnitt_hero_m.webp"><source media="not all and (max-aspect-ratio:3/4)" type="image/avif" srcset="img/keller_anschnitt_hero_l.avif"><img class="jr-g" loading="lazy" onload="jrG(this,1)" onerror="jrG(this,1)" src="img/keller_anschnitt_hero_l.webp" alt="Käsekeller mit einem angeschnittenen Laib"></picture><picture class="ph-hell"><source media="(max-aspect-ratio:3/4)" type="image/avif" srcset="img/keller_beige_hero3_m.avif"><source media="(max-aspect-ratio:3/4)" srcset="img/keller_beige_hero3_m.webp"><source media="not all and (max-aspect-ratio:3/4)" type="image/avif" srcset="img/keller_beige_hero3_l.avif"><img class="jr-g" loading="lazy" onload="jrG(this,1)" onerror="jrG(this,1)" src="img/keller_beige_hero3_l.webp" alt="Heller Käsekeller mit einem angeschnittenen Laib"></picture></div>
   <div class="krinde krinde-l" aria-hidden="true"></div><div class="krinde krinde-r" aria-hidden="true"></div>
   
   <div class="shade"></div>
@@ -1393,10 +1399,16 @@ if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)*1.2||(t.scrollLeft-g.s)*d<8)return
 const P=punkte(t),i=rund(P,g.a),z=P[i+d];if(z===undefined)return;const n=++lauf,t0=performance.now();let v=t.scrollLeft,still=0;
 const weiter=()=>(rund(P,t.scrollLeft)-i)*d>0,hin=()=>{ziel={t,p:z,z:performance.now()};t.scrollTo({left:z,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})};
 const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){if(!weiter())hin();return}still=h>1?0:still+1;if(still>7){if(!weiter())hin();return}if(performance.now()-t0<2500)requestAnimationFrame(sieh)};requestAnimationFrame(sieh)},o)})();</script>
-<script id="jr-tippen">/* tippen_22 (Regeln wie tippen_v4): Die Berührung wirkt erst, wenn der Finger 0,16 s ruht oder ohne Bewegung losgelassen wurde. Beim Scrollen ändert sich nichts. Text antwortet nur mit Farbe, ein Foto wird einmal ruhig grösser. */
+<script id="jr-tippen">/* tippen_22 (Regeln wie tippen_v4): Die Berührung wirkt erst, wenn der Finger 0,2 s ruht oder ohne Bewegung losgelassen wurde. Beim Scrollen ändert sich nichts. Text antwortet nur mit Farbe, ein Foto wird einmal ruhig grösser. */
+/* keinblau: mehrfach geklickt wird nichts blau markiert, auch das Foto nicht. Gilt auch am Computer, darum vor der Abfrage auf Touch (Jack 24.12) */
+(function(){
+  if(document.getElementById('keinblau'))return;
+  var t=document.createElement('style');t.id='keinblau';t.textContent='img,svg,canvas,button,figure{-webkit-user-select:none;user-select:none}p svg,li svg,address svg{-webkit-user-select:auto;user-select:auto}figure p,figure blockquote,figcaption{-webkit-user-select:auto;user-select:auto}';document.head.appendChild(t);
+  document.addEventListener('mousedown',function(e){if(e.detail>1&&!(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]')))e.preventDefault()});
+})();
 (function(){
   if(!(navigator.maxTouchPoints>0||'ontouchstart' in window))return;
-  var EIN=window.JR_TIPP||{},K='jr-beruehrt',F='jr-finger',H=document.documentElement,WARTEN=160,MIN=450,WEG=8,css='',alt=null,ziel=null,leiste=false,zeit=0,x0=0,y0=0,ab=null,warte=null,ding=null;
+  var EIN=window.JR_TIPP||{},K='jr-beruehrt',F='jr-finger',H=document.documentElement,WARTEN=200,MIN=450,WEG=8,css='',alt=null,ziel=null,leiste=false,rollt=0,sy=0,zeit=0,x0=0,y0=0,ab=null,warte=null,ding=null;
   var BEWEGT=/^(transform|scale|translate|rotate|animation|transition|margin|padding|width|height|min-|max-|inset|top$|left$|right$|bottom$|letter-spacing|font|will-change|z-index|position|content|display)/;
   function regeln(liste){
     for(var i=0;i<liste.length;i++){var r=liste[i],v;
@@ -1423,16 +1435,20 @@ const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){i
     for(var n=b.parentElement,i=0;n&&n!==document.body&&i<4;n=n.parentElement,i++){var q=n.getBoundingClientRect(),c=getComputedStyle(n);
       if((c.overflowX!=='visible'||c.clipPath!=='none')&&q.width<=br.width*1.12&&q.height<=br.height*1.12)return b}
     return null}
-  /* Aendert sich an der Farbe wirklich etwas? Einmal mit und einmal ohne Klasse messen, Uebergaenge laufen danach normal */
-  function blick(l){return l.map(function(e){var c=getComputedStyle(e);return[c.color,c.backgroundColor,c.backgroundImage,c.backgroundSize,c.borderColor,c.boxShadow,c.filter,c.opacity,c.textDecorationColor,c.textDecorationLine,c.textDecorationThickness,c.fill,c.stroke,c.strokeOpacity].join()}).join('|')}
+  /* Sieht man die Farbe deutlich? Flaeche oder Schrift muss sich klar aendern, sonst wird zusaetzlich kurz abgedunkelt */
+  function zahl(c){var m=/^rgba?\(([^)]+)\)$/.exec(c);if(!m)return[0,0,0,0];m=m[1].split(/[ ,\/]+/).map(parseFloat);var a=m.length>3?m[3]:1;return[m[0]*a,m[1]*a,m[2]*a,a*128]}
+  function weit(a,b){a=zahl(a);b=zahl(b);return Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])+Math.abs(a[2]-b[2])+Math.abs(a[3]-b[3])}
+  function farben(l){return l.map(function(e){var c=getComputedStyle(e);return[c.backgroundColor,c.color,c.filter]})}
+  function deutlich(l,a,b){var g=l[0].getBoundingClientRect(),f=g.width*g.height;return l.some(function(e,i){var r=e.getBoundingClientRect(),t=[].some.call(e.childNodes,function(n){return n.nodeType===3&&n.data.trim().length>2});
+    return r.width*r.height>f*.3&&(weit(a[i][0],b[i][0])>70||(t&&weit(a[i][1],b[i][1])>110)||a[i][2]!==b[i][2])})}
   function klasse(an){alt.forEach(function(e){e.classList[an?'add':'remove'](K)})}
-  function zeigen(){clearTimeout(warte);if(alt||!ziel)return;var t=ziel;ziel=null;zeit=Date.now();alt=[];
+  function zeigen(){clearTimeout(warte);if(alt||!ziel)return;if(Math.abs(scrollY-sy)>2){ziel=null;return}var t=ziel;ziel=null;zeit=Date.now();alt=[];
     for(var n=t;n&&n.nodeType===1&&n!==document.body;n=n.parentElement)alt.push(n);
     if(EIN.nicht&&t.closest(EIN.nicht)){alt=null;return}
     var e=t.closest('button,a[href],[role=button],summary,label'),o=e||t.closest('figure,picture,img,video,article,li,blockquote,tr');
     if(o&&o.closest('dialog,[role=dialog],.lb')&&!e)o=null;
-    if(o){var blass=getComputedStyle(o).opacity,b=foto(o),l=[o].concat([].slice.call(o.querySelectorAll('*'),0,14)),ue=l.map(function(q){return q.style.transition}),v0,v1;
-      l.forEach(function(q){q.style.transition='none'});v0=blick(l);klasse(1);v1=blick(l);klasse(0);blick(l);l.forEach(function(q,i){q.style.transition=ue[i]});var bunt=v0!==v1;
+    if(o){var blass=getComputedStyle(o).opacity,b=foto(o),l=[o].concat([].slice.call(o.querySelectorAll('*'),0,14)),ue=l.map(function(q){return q.style.transition}),f0,f1;
+      l.forEach(function(q){q.style.transition='none'});f0=farben(l);klasse(1);f1=farben(l);klasse(0);farben(l);l.forEach(function(q,i){q.style.transition=ue[i]});var bunt=deutlich(l,f0,f1);
       if(b&&b.animate){b.style.willChange='transform';ding={e:b,p:'scale',von:'1',a:b.animate({scale:['1','1.05']},{duration:320,easing:'ease-out',fill:'forwards'})}}
       else if(!bunt&&o.animate&&o.getBoundingClientRect().height<innerHeight*.9){var v=blass;ding={e:o,p:'opacity',von:v,a:o.animate({opacity:[v,String(v*.72)]},{duration:140,easing:'ease-out',fill:'forwards'})}}}
     klasse(1);
@@ -1440,14 +1456,16 @@ const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){i
   function weg(){clearTimeout(ab);clearTimeout(warte);ziel=null;
     if(ding){var k=ding,j=getComputedStyle(k.e)[k.p];ding=null;k.a.cancel();var f={};f[k.p]=[j==='none'?'1':j,k.von];var z=k.e.animate(f,{duration:300,easing:'ease-out'});if(k.p==='scale')z.onfinish=function(){if(!ding||ding.e!==k.e)k.e.style.willChange=''}}
     if(alt){alt.forEach(function(e){e.classList.remove(K)});alt=null}}
-  function an(e){weg();if(e.touches.length>1||!e.target||e.target.nodeType!==1)return;H.classList.add(F);var p=e.touches[0];x0=p.clientX;y0=p.clientY;zeit=Date.now();ziel=e.target;
+  function an(e){weg();if(e.touches.length>1||!e.target||e.target.nodeType!==1)return;H.classList.add(F);if(Date.now()-rollt<90)return;sy=scrollY; /* der Finger hält eine noch rollende Seite an: nichts zeigen */var p=e.touches[0];x0=p.clientX;y0=p.clientY;zeit=Date.now();ziel=e.target;
     leiste=imBand(ziel);if(!leiste)warte=setTimeout(zeigen,WARTEN)} /* in einer Leiste mit scroll-snap erst nach dem Loslassen, sonst springt sie zurück */
   function los(){zeigen();if(!alt)return;clearTimeout(ab);ab=setTimeout(weg,Math.max(120,MIN-(Date.now()-zeit)))}
   function start(){bauen();var o={passive:true,capture:true};
     addEventListener('touchstart',an,o);
     addEventListener('touchmove',function(e){var p=e.touches[0];if((alt||ziel)&&Math.abs(p.clientX-x0)+Math.abs(p.clientY-y0)>WEG)weg()},o);
+    addEventListener('scroll',function(e){if(e.target!==document)return;rollt=Date.now();if(ziel&&!alt&&Math.abs(scrollY-sy)>2){clearTimeout(warte);ziel=null}},o);
     addEventListener('touchend',los,o);addEventListener('touchcancel',weg,o);
-    addEventListener('pointermove',function(e){if(e.pointerType==='mouse'&&Date.now()-zeit>1200)H.classList.remove(F)},o)}
+    addEventListener('pointermove',function(e){if(e.pointerType==='mouse'){if(Date.now()-zeit>1200)H.classList.remove(F);return}
+      if(ziel&&!alt&&Math.max(Math.abs(e.clientX-x0),Math.abs(e.clientY-y0))>3)clearTimeout(warte)},o)} /* sehr langsames Blättern: Chrome schickt die ersten 15 Punkte kein touchmove, pointermove schon. ziel bleibt, damit kurzes Tippen antwortet (Holly 24.12) */
   if(document.readyState==='complete')start();else addEventListener('load',start);
 })();</script>
 </body>
