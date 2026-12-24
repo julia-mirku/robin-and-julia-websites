@@ -3,11 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script id="jr-frueh">/* 24.12: zuerst das Hauptbild, alles weiter unten danach */document.documentElement.classList.add("frueh");window.jrDa=()=>{const c=document.documentElement.classList;if(c.contains("frueh")){c.remove("frueh");dispatchEvent(new Event("jrda"))}};window.jrNach=()=>new Promise(r=>document.documentElement.classList.contains("frueh")?addEventListener("jrda",r,{once:true}):r());window.jrG=(i,h)=>{const f=()=>{i.classList.add("da");h&&jrDa()};i.decode?i.decode().then(f,f):f()};setTimeout(jrDa,4000)</script>
+<style id="jr-frueh-css">html.frueh .hero~*,html.frueh .hero~*::before,html.frueh .hero~*::after,html.frueh .hero~* *,html.frueh .hero~* *::before,html.frueh .hero~* *::after{background-image:none!important;-webkit-mask-image:none!important;mask-image:none!important}html.frueh .hero~* img{display:none!important}.jr-g{opacity:0;transition:opacity .35s}.jr-g.da{opacity:1}html.frueh body::after{background-image:none!important}.offen-pill.vor{visibility:hidden}</style>
+
 <meta name="google" content="notranslate">
 <meta name="robots" content="noindex">
 <title>Memo Bar · Döner und Falafel in Zürich</title>
 <meta name="description" content="Döner Kebap und Falafel im getoasteten Taschenbrot. Memo Bar, Badenerstrasse 676, 8048 Zürich. Täglich von 08:00 bis 23:00.">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="unbounded-500-latin.woff2">
+<link rel="preload" as="image" media="(max-width:860px)" type="image/avif" imagesrcset="img/hero-hoch-600.avif 600w, img/hero-hoch-864.avif 864w" imagesizes="100vw" fetchpriority="high"><link rel="preload" as="image" media="(min-width:860.1px)" type="image/avif" imagesrcset="img/hero-quer-1280.avif 1280w, img/hero-quer-1920.avif 1920w" imagesizes="100vw" fetchpriority="high"><link rel="preload" as="font" type="font/woff2" crossorigin href="unbounded-500-latin.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="funnel-sans-400-latin.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="spectral-500-i-latin.woff2">
 <meta property="og:title" content="Memo Bar · Zürich"><meta property="og:image" content="https://webstudio-mirku.ch/memo-bar/img/og.jpg">
@@ -34,8 +37,8 @@
 @font-face { font-family: 'Unbounded'; font-style: normal; font-weight: 800; font-display: block; src: url(unbounded-500-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Unbounded'; font-style: normal; font-weight: 800; font-display: block; src: url(unbounded-500-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 </style>
-<link rel="preload" as="image" href="img/hero-quer-1920.webp" imagesrcset="img/hero-quer-1280.webp 1280w, img/hero-quer-1920.webp 1920w" media="(min-width: 861px)">
-<link rel="preload" as="image" href="img/hero-hoch-864.webp" imagesrcset="img/hero-hoch-600.webp 600w, img/hero-hoch-864.webp 864w" media="(max-width: 860px)">
+
+
 <style>
 :root{
   --wand:#2b2d30; --wand2:#25272a; --leder:#141414; --eiche:#B8895A; --eiche2:#9c7146; --licht:#F4F1EA;
@@ -626,7 +629,7 @@ html.st-js[data-stil="3"] .tafel.st-auf:not(.st-da),html.st-js[data-stil="3"] .f
   <header class="kopf">
     <div class="wrap">
       <a class="marke" href="#top" aria-label="Memo, nach oben"><b>MEMO</b><span>Café Bar</span></a>
-      <span class="offen-pill neu" id="offenKopf" aria-live="polite"></span>
+      <span class="offen-pill neu vor" id="offenKopf" aria-live="polite">Geschlossen · öffnet um 08:00</span>
       <nav class="nav" aria-label="Hauptnavigation">
         <a href="#karte">Speisekarte</a><a href="#wahl">Ihr Döner</a><a href="#raum">Fotos</a><a href="#zeiten">Öffnungszeiten</a>
       </nav>
@@ -639,13 +642,13 @@ html.st-js[data-stil="3"] .tafel.st-auf:not(.st-da),html.st-js[data-stil="3"] .f
 <section class="hero" id="hero">
   <div class="hero-bild" aria-hidden="false">
     <picture>
-      <source media="(max-width: 860px)" srcset="img/hero-hoch-600.webp 600w, img/hero-hoch-864.webp 864w" sizes="100vw">
-      <img src="img/hero-quer-1920.webp" srcset="img/hero-quer-1280.webp 1280w, img/hero-quer-1920.webp 1920w" sizes="100vw" alt="Döner Kebap im Taschenbrot auf einem Teller bei Memo" width="1920" height="1080" fetchpriority="high" id="heroimg">
+      <source media="(max-width: 860px)" type="image/avif" srcset="img/hero-hoch-600.avif 600w, img/hero-hoch-864.avif 864w" sizes="100vw"><source media="(min-width: 860.1px)" type="image/avif" srcset="img/hero-quer-1280.avif 1280w, img/hero-quer-1920.avif 1920w" sizes="100vw"><source media="(max-width: 860px)" srcset="img/hero-hoch-600.webp 600w, img/hero-hoch-864.webp 864w" sizes="100vw">
+      <img src="img/hero-quer-1920.webp" srcset="img/hero-quer-1280.webp 1280w, img/hero-quer-1920.webp 1920w" sizes="100vw" alt="Döner Kebap im Taschenbrot auf einem Teller bei Memo" width="1920" height="1080" fetchpriority="high" id="heroimg" onload="jrDa()" onerror="jrDa()">
     </picture>
     <svg class="gitter" id="gitter" viewBox="0 0 1040 1300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><polygon class="c" points="646,1002 795,1017 817,1145 610,1237 564,1134" /><polygon class="c" points="834,270 1040,271 1040,535 803,552 746,473" /><polygon class="c" points="183,998 313,875 425,922 432,1106 358,1155" /><polygon class="c" points="0,940 174,999 118,1300 0,1300" /><polygon class="c" points="803,552 1040,535 1040,880 910,888 736,720" /><polygon class="c" points="203,258 320,235 344,250 373,440 211,502 121,417" /><polygon class="c" points="211,502 373,440 480,510 476,630 288,730 193,675" /><polygon class="c" points="288,730 476,630 608,753 563,875 425,922 313,875" /><polygon class="c" points="795,1017 910,888 1040,880 1040,1300 960,1300 817,1145" /><polygon class="c" points="610,1237 817,1145 960,1300 602,1300" /><polygon class="c" points="0,105 0,0 294,0 320,235 203,258" /><polygon class="c" points="529,0 767,0 753,189 582,253 517,207" /><polygon class="c" points="0,420 121,417 211,502 193,675 0,726" /><polygon class="c" points="358,1155 432,1106 564,1134 610,1237 602,1300 318,1300" /><polygon class="c" points="480,510 597,432 746,473 803,552 736,720 608,753 476,630" /><polygon class="c" points="344,250 517,207 582,253 597,432 480,510 373,440" /><polygon class="c" points="0,105 203,258 121,417 0,420" /><polygon class="c" points="582,253 753,189 834,270 746,473 597,432" /><polygon class="c" points="294,0 529,0 517,207 344,250 320,235" /><polygon class="c" points="767,0 1040,0 1040,271 834,270 753,189" /><polygon class="c" points="174,999 183,998 358,1155 318,1300 118,1300" /><polygon class="c" points="425,922 563,875 646,1002 564,1134 432,1106" /><polygon class="c" points="563,875 608,753 736,720 910,888 795,1017 646,1002" /><polygon class="c" points="0,726 193,675 288,730 313,875 183,998 174,999 0,940" /></svg>
   </div>
   <div class="wrap hero-text">
-    <span class="offen-pill offen-hero neu" id="offenHero" aria-live="polite"></span>
+    <span class="offen-pill offen-hero neu vor" id="offenHero" aria-live="polite">Geschlossen · öffnet um 08:00</span>
     <div class="kick"><span>Vom Spiess ins <span class="nb">Taschenbrot</span></span></div>
     <h1>MEMO<small>Café Bar</small></h1>
     <p class="slogan"><span>Knusprig getoastet.</span> <em>Grosszügig gefüllt.</em></p>
@@ -998,7 +1001,7 @@ function offenText(){var ft=feier(); if(ft) return {offen:false,t:ft+' · Zeiten
   if(n.m<60 && gestern[2]===25) rest=60-n.m; else if(n.m>=480 && n.m<heute[2]*60) rest=heute[2]*60-n.m;
   if(rest<0) return {offen:false,t:feierMorgen()&&zh().m>=480?'Jetzt geschlossen':'Geschlossen · öffnet um 08:00'};
   return {offen:true,t:'Jetzt offen · '+(rest>=60?'bis '+bis(heute[2]):'noch '+rest+' Min.')}}
-function offenMal(){var o=offenText();['#offenKopf','#offenHero'].forEach(function(sel){var e=$(sel);if(!e)return;e.textContent=o.t;e.classList.toggle('zu',!o.offen)})}
+function offenMal(){var o=offenText();['#offenKopf','#offenHero'].forEach(function(sel){var e=$(sel);if(!e)return;e.textContent=o.t;e.classList.remove('vor');e.classList.toggle('zu',!o.offen)})}
 offenMal(); setInterval(function(){offenMal();tagNeu()},60000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden){offenMal();tagNeu()}});
 
@@ -1114,7 +1117,7 @@ Feld.prototype.masse=function(){
   if(w.offsetParent===s) this.oy=w.offsetTop;
   this.W=document.documentElement.clientWidth; this.H=s.offsetHeight; this.pw=w.offsetWidth; this.ph=w.offsetHeight;
   this.U=this.U||0; var flug=this.U>0, zu=flug?s:w; if(this.c.parentNode!==zu) zu.appendChild(this.c); if(flug) s.style.position='relative'; this.c.style.left=(flug?0:-this.ox)+'px'; this.c.style.top=(flug?0:-this.oy)-this.U+'px'; this.c.style.width=this.W+'px'; this.c.style.height=this.H+this.U+'px';
-  this.hindernisse(); this.leinwand();
+  if(!this.ohneH) this.hindernisse(); this.leinwand();
 };
 Feld.prototype.leinwand=function(){
   var d=Math.min(2,window.devicePixelRatio||1,Math.sqrt(5.5e6/(this.W*(this.H+this.U)))), w=Math.round(this.W*d), h=Math.round((this.H+this.U)*d);
@@ -1154,12 +1157,14 @@ Feld.prototype.fallen=function(f,warte,h){
 };
 /* 16.12: das Gewuerz faellt sichtbar aus dem Kebab im ersten Bild auf den Schiefer */
 var NAHT={g:[.452,.655,.665,.598],k:[.40,.735,.66,.705]};
+Feld.prototype.lage=function(){return [innerWidth,this.ox,this.oy,this.pw,this.ph].map(Math.round).join()};
+Feld.prototype.vorrechnen=function(){if(this.da||this.f.length) return; this.masse(); this.haufen(false); this.vorrat=this.f; this.f=[]; this.vorKey=this.lage(); this.vorB=innerWidth; this.vorH=document.documentElement.scrollHeight};
 Feld.prototype.ausKebab=function(){
   var im=document.getElementById('heroimg'), tel=innerWidth<=860, n=tel?NAHT.k:NAHT.g, b=im.getBoundingClientRect(), s=this.sec.getBoundingClientRect(), self=this;
     if(!im.naturalWidth){this.haufen(true);this.los();return}
   var iw=im.offsetWidth, ih=im.offsetHeight, m=b.width/iw, k=Math.max(iw/im.naturalWidth,ih/im.naturalHeight), bw=im.naturalWidth*k, bh=im.naturalHeight*k, op=getComputedStyle(im).objectPosition.split(' ').map(parseFloat);
   function ort(u,v){return [b.left+m*((iw-bw)*op[0]/100+u*bw)-s.left, b.top+m*((ih-bh)*op[1]/100+v*bh)-s.top]}
-  this.U=Math.ceil(-ort(0,.45)[1])+20; this.haufen(false); this.masse();
+  this.U=Math.ceil(-ort(0,.45)[1])+20; if(this.vorrat&&this.vorKey===this.lage()){this.f=this.vorrat} else this.haufen(false); this.vorrat=null; this.ohneH=true; this.masse(); this.ohneH=false;
   var dauer=tel?3.1:2.7, N=this.f.length;
   this.f.forEach(function(f,i){
     var q=Math.pow(z(),.85), p, v; p=ort(n[0]+(n[2]-n[0])*q, n[1]+(n[3]-n[1])*q-(z()<.35?z()*.075:z()*.018)+.006);
@@ -1256,8 +1261,8 @@ function start(){
     if(document.fonts&&document.fonts.ready) document.fonts.ready.then(nach);
     if(f.sec.id==='karte'&&!ruhig.matches){
       var los=function(){ if(f.da) return; var r=f.sec.getBoundingClientRect(), tel=innerWidth<=860; if(tel?scrollY<110:r.top>innerHeight-150) return;
-        removeEventListener('scroll',los); f.masse(); f.da=true; if(document.getElementById('hero').getBoundingClientRect().bottom<80){f.haufen(true);f.los()} else f.ausKebab() };
-      addEventListener('scroll',los,{passive:true}); setTimeout(los,900);
+        removeEventListener('scroll',los); if(!(f.vorrat&&f.vorB===innerWidth&&f.vorH===document.documentElement.scrollHeight)) f.masse(); f.da=true; if(document.getElementById('hero').getBoundingClientRect().bottom<80){f.haufen(true);f.los()} else f.ausKebab() };
+      addEventListener('scroll',los,{passive:true}); setTimeout(los,900); jrNach().then(function(){setTimeout(function(){(window.requestIdleCallback||setTimeout)(function(){f.vorrechnen()})},350)});
     } else new IntersectionObserver(function(es,o){es.forEach(function(e){if(!e.isIntersecting||f.da) return; o.disconnect(); setTimeout(function(){f.masse(); f.da=true; f.haufen(true); f.los()},ruhig.matches?0:750)})},{rootMargin:'0px 0px -22% 0px'}).observe(f.sec);
     /* Zeiger: nur zuhoeren, nichts festhalten */
     var px,py,pt=0;
@@ -1406,9 +1411,15 @@ const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){i
 <style id="anfrage-22-12">@media(max-width:430px){html body .tag small.anf{font-size:11px;padding:0 3px}}</style>
 <script id="jr-tippen">window.JR_TIPP={css:'.zelle.jr-beruehrt image{transform:scale(1.09)!important;filter:brightness(1.22) saturate(1.1)!important}.zelle.jr-beruehrt .kante{stroke-opacity:1!important}'};
 /* tippen_22 (Regeln wie tippen_v4): Die Berührung wirkt erst, wenn der Finger 0,16 s ruht oder ohne Bewegung losgelassen wurde. Beim Scrollen ändert sich nichts. Text antwortet nur mit Farbe, ein Foto wird einmal ruhig grösser. */
+/* keinblau: mehrfach geklickt wird nichts blau markiert, auch das Foto nicht. Gilt auch am Computer, darum vor der Abfrage auf Touch (Jack 24.12) */
+(function(){
+  if(document.getElementById('keinblau'))return;
+  var t=document.createElement('style');t.id='keinblau';t.textContent='img,svg,canvas,button,figure{-webkit-user-select:none;user-select:none}p svg,li svg,address svg{-webkit-user-select:auto;user-select:auto}';document.head.appendChild(t);
+  document.addEventListener('mousedown',function(e){if(e.detail>1&&!(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]')))e.preventDefault()});
+})();
 (function(){
   if(!(navigator.maxTouchPoints>0||'ontouchstart' in window))return;
-  var EIN=window.JR_TIPP||{},K='jr-beruehrt',F='jr-finger',H=document.documentElement,WARTEN=160,MIN=450,WEG=8,css='',alt=null,ziel=null,leiste=false,zeit=0,x0=0,y0=0,ab=null,warte=null,ding=null;
+  var EIN=window.JR_TIPP||{},K='jr-beruehrt',F='jr-finger',H=document.documentElement,WARTEN=160,MIN=450,WEG=8,css='',alt=null,ziel=null,leiste=false,rollt=0,sy=0,zeit=0,x0=0,y0=0,ab=null,warte=null,ding=null;
   var BEWEGT=/^(transform|scale|translate|rotate|animation|transition|margin|padding|width|height|min-|max-|inset|top$|left$|right$|bottom$|letter-spacing|font|will-change|z-index|position|content|display)/;
   function regeln(liste){
     for(var i=0;i<liste.length;i++){var r=liste[i],v;
@@ -1435,16 +1446,20 @@ const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){i
     for(var n=b.parentElement,i=0;n&&n!==document.body&&i<4;n=n.parentElement,i++){var q=n.getBoundingClientRect(),c=getComputedStyle(n);
       if((c.overflowX!=='visible'||c.clipPath!=='none')&&q.width<=br.width*1.12&&q.height<=br.height*1.12)return b}
     return null}
-  /* Aendert sich an der Farbe wirklich etwas? Einmal mit und einmal ohne Klasse messen, Uebergaenge laufen danach normal */
-  function blick(l){return l.map(function(e){var c=getComputedStyle(e);return[c.color,c.backgroundColor,c.backgroundImage,c.backgroundSize,c.borderColor,c.boxShadow,c.filter,c.opacity,c.textDecorationColor,c.textDecorationLine,c.textDecorationThickness,c.fill,c.stroke,c.strokeOpacity].join()}).join('|')}
+  /* Sieht man die Farbe deutlich? Flaeche oder Schrift muss sich klar aendern, sonst wird zusaetzlich kurz abgedunkelt */
+  function zahl(c){var m=/^rgba?\(([^)]+)\)$/.exec(c);if(!m)return[0,0,0,0];m=m[1].split(/[ ,\/]+/).map(parseFloat);var a=m.length>3?m[3]:1;return[m[0]*a,m[1]*a,m[2]*a,a*128]}
+  function weit(a,b){a=zahl(a);b=zahl(b);return Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])+Math.abs(a[2]-b[2])+Math.abs(a[3]-b[3])}
+  function farben(l){return l.map(function(e){var c=getComputedStyle(e);return[c.backgroundColor,c.color,c.filter]})}
+  function deutlich(l,a,b){var g=l[0].getBoundingClientRect(),f=g.width*g.height;return l.some(function(e,i){var r=e.getBoundingClientRect(),t=[].some.call(e.childNodes,function(n){return n.nodeType===3&&n.data.trim().length>2});
+    return r.width*r.height>f*.3&&(weit(a[i][0],b[i][0])>70||(t&&weit(a[i][1],b[i][1])>110)||a[i][2]!==b[i][2])})}
   function klasse(an){alt.forEach(function(e){e.classList[an?'add':'remove'](K)})}
-  function zeigen(){clearTimeout(warte);if(alt||!ziel)return;var t=ziel;ziel=null;zeit=Date.now();alt=[];
+  function zeigen(){clearTimeout(warte);if(alt||!ziel)return;if(Math.abs(scrollY-sy)>2){ziel=null;return}var t=ziel;ziel=null;zeit=Date.now();alt=[];
     for(var n=t;n&&n.nodeType===1&&n!==document.body;n=n.parentElement)alt.push(n);
     if(EIN.nicht&&t.closest(EIN.nicht)){alt=null;return}
     var e=t.closest('button,a[href],[role=button],summary,label'),o=e||t.closest('figure,picture,img,video,article,li,blockquote,tr');
     if(o&&o.closest('dialog,[role=dialog],.lb')&&!e)o=null;
-    if(o){var blass=getComputedStyle(o).opacity,b=foto(o),l=[o].concat([].slice.call(o.querySelectorAll('*'),0,14)),ue=l.map(function(q){return q.style.transition}),v0,v1;
-      l.forEach(function(q){q.style.transition='none'});v0=blick(l);klasse(1);v1=blick(l);klasse(0);blick(l);l.forEach(function(q,i){q.style.transition=ue[i]});var bunt=v0!==v1;
+    if(o){var blass=getComputedStyle(o).opacity,b=foto(o),l=[o].concat([].slice.call(o.querySelectorAll('*'),0,14)),ue=l.map(function(q){return q.style.transition}),f0,f1;
+      l.forEach(function(q){q.style.transition='none'});f0=farben(l);klasse(1);f1=farben(l);klasse(0);farben(l);l.forEach(function(q,i){q.style.transition=ue[i]});var bunt=deutlich(l,f0,f1);
       if(b&&b.animate){b.style.willChange='transform';ding={e:b,p:'scale',von:'1',a:b.animate({scale:['1','1.05']},{duration:320,easing:'ease-out',fill:'forwards'})}}
       else if(!bunt&&o.animate&&o.getBoundingClientRect().height<innerHeight*.9){var v=blass;ding={e:o,p:'opacity',von:v,a:o.animate({opacity:[v,String(v*.72)]},{duration:140,easing:'ease-out',fill:'forwards'})}}}
     klasse(1);
@@ -1452,14 +1467,16 @@ const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){i
   function weg(){clearTimeout(ab);clearTimeout(warte);ziel=null;
     if(ding){var k=ding,j=getComputedStyle(k.e)[k.p];ding=null;k.a.cancel();var f={};f[k.p]=[j==='none'?'1':j,k.von];var z=k.e.animate(f,{duration:300,easing:'ease-out'});if(k.p==='scale')z.onfinish=function(){if(!ding||ding.e!==k.e)k.e.style.willChange=''}}
     if(alt){alt.forEach(function(e){e.classList.remove(K)});alt=null}}
-  function an(e){weg();if(e.touches.length>1||!e.target||e.target.nodeType!==1)return;H.classList.add(F);var p=e.touches[0];x0=p.clientX;y0=p.clientY;zeit=Date.now();ziel=e.target;
+  function an(e){weg();if(e.touches.length>1||!e.target||e.target.nodeType!==1)return;H.classList.add(F);if(Date.now()-rollt<90)return;sy=scrollY; /* der Finger hält eine noch rollende Seite an: nichts zeigen */var p=e.touches[0];x0=p.clientX;y0=p.clientY;zeit=Date.now();ziel=e.target;
     leiste=imBand(ziel);if(!leiste)warte=setTimeout(zeigen,WARTEN)} /* in einer Leiste mit scroll-snap erst nach dem Loslassen, sonst springt sie zurück */
   function los(){zeigen();if(!alt)return;clearTimeout(ab);ab=setTimeout(weg,Math.max(120,MIN-(Date.now()-zeit)))}
   function start(){bauen();var o={passive:true,capture:true};
     addEventListener('touchstart',an,o);
     addEventListener('touchmove',function(e){var p=e.touches[0];if((alt||ziel)&&Math.abs(p.clientX-x0)+Math.abs(p.clientY-y0)>WEG)weg()},o);
+    addEventListener('scroll',function(e){if(e.target!==document)return;rollt=Date.now();if(ziel&&!alt&&Math.abs(scrollY-sy)>2){clearTimeout(warte);ziel=null}},o);
     addEventListener('touchend',los,o);addEventListener('touchcancel',weg,o);
-    addEventListener('pointermove',function(e){if(e.pointerType==='mouse'&&Date.now()-zeit>1200)H.classList.remove(F)},o)}
+    addEventListener('pointermove',function(e){if(e.pointerType==='mouse'){if(Date.now()-zeit>1200)H.classList.remove(F);return}
+      if(ziel&&!alt&&Math.max(Math.abs(e.clientX-x0),Math.abs(e.clientY-y0))>3)clearTimeout(warte)},o)} /* sehr langsames Blättern: Chrome schickt die ersten 15 Punkte kein touchmove, pointermove schon. ziel bleibt, damit kurzes Tippen antwortet (Holly 24.12) */
   if(document.readyState==='complete')start();else addEventListener('load',start);
 })();</script>
 </body>
