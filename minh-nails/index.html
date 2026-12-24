@@ -952,8 +952,9 @@ function update(){
   $('#ksCapT').textContent=label();
   if(k===curKey)return;curKey=k;
   const src=k;
-  const neu=back;neu.onload=()=>{if(curKey!==k||neu!==back||!neu.getAttribute('src').includes(k))return;$('#ksMiniImg').src=src;back.classList.add('on');front.classList.remove('on');back.alt='Beispielbild Nagelset: '+label();back.removeAttribute('aria-hidden');front.setAttribute('aria-hidden','true');[front,back]=[back,front]};
+  const neu=back;neu.onload=()=>{if(curKey!==k||neu!==back||!neu.getAttribute('src').includes(k))return;$('#ksMiniImg').src=src;back.classList.add('on');front.classList.remove('on');back.alt='Beispielbild Nagelset: '+label();back.removeAttribute('aria-hidden');front.setAttribute('aria-hidden','true');[front,back].forEach(i=>i.classList.remove('wartet'));[front,back]=[back,front]};
   back.removeAttribute('data-nachladen');back.src=src;
+  clearInterval(window.__ksW);clearTimeout(window.__ksD);[front,back].forEach(i=>i.classList.remove('wartet'));{const alt=front,da=()=>curKey!==k||front===neu;window.__ksD=setTimeout(()=>{if(!da())alt.classList.add('wartet')},600);let v=0;window.__ksW=setInterval(()=>{if(da()||v>60){clearInterval(window.__ksW);return}if(neu.complete&&!neu.naturalWidth&&+(neu.getAttribute('data-nachladen')||0)>=3){v++;neu.src=src+'?r=w'+v}},4000)}
   
 }
 /* kleine Vorschau am Telefon, wenn das grosse Bild aus dem Blick ist (wie Aura) */
@@ -1340,6 +1341,7 @@ const lauf=(e,k,v,n)=>{if(!e.animate)return;auf.push([e.animate({[k]:[v,n]},{dur
 const aus=()=>{ziel=null;const x=auf;auf=[];x.forEach(([a,e,k,v])=>{const j=getComputedStyle(e)[k];a.cancel();e.animate({[k]:[j,getComputedStyle(e)[k]]},{duration:260,easing:'ease-out'})})};
 const wahl=(t,maus)=>{{const v=t&&t.nodeType===1&&t.closest('svg');if(v)t=v.parentElement&&v.parentElement.closest('.mob-addr,.logo')}if(!t||t.nodeType!==1||t.closest('svg,canvas,input,textarea,select,dialog,.lb,[role=dialog]'))return null;
  if(t.tagName==='IMG'||!t.textContent.trim()){const i=t.tagName==='IMG'?t:t.querySelector(':scope>img');return i&&i.matches(maus?'.ks-ph':'.col-ph img,.streif img')?i:null}
+ {const u=t.closest('.streif.auf>span');if(u)return u}
  const k=t.closest('button,a,label,summary,[role=button]');if(k&&!k.matches('.mob-addr,.logo')&&!t.closest('figcaption'))return maus&&k.matches('button.on')?k:null;
  const b=t.closest('h1,h2,h3,h4,h5,h6,p,blockquote,cite,figcaption,small,dt,dd');if(b)return b;
  let n=t;while(n.parentElement&&/^inline$/.test(getComputedStyle(n).display)&&n.parentElement!==D.body&&n.parentElement.textContent.trim().length<160)n=n.parentElement;
@@ -1357,5 +1359,17 @@ addEventListener('touchend',()=>{zeig();clearTimeout(ab);ab=setTimeout(aus,Math.
 /* Maus */
 addEventListener('pointerover',e=>{if(e.pointerType==='mouse'&&Date.now()-seit>1200&&!D.documentElement.classList.contains('jr-handy'))an(wahl(e.target,true))},o);
 D.documentElement.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')aus()})})()</script>
+<style id="ks-wartet-24-12">html body .ks-ph.on.wartet{opacity:.3;transition:opacity .4s ease}</style>
+<style id="telefon-24-12">/* 24.12.2026: Telefon, kleine Schrift lesbar (14, Versalien mindestens 12) */
+@media (max-width:600px){
+html body .kicker,html body .ks-ctrl h3,html body .follow>span{font-size:14px;letter-spacing:.12em}
+html body .logo span{font-size:12px;letter-spacing:.14em}
+html body .mob-addr,html body .stars,html body .stage-cap,html body .svc-list span,html body .sc-go,html body .car-count,html body .hours span{font-size:14px}
+html body .day{font-size:15px;padding:0;height:44px}
+html body #set .head .satz{display:inline}html body #set .head p{text-wrap:wrap}
+html body .pk::after{inset:-9px}
+html body footer .wrap,html body footer .wrap span,html body footer .wrap a,html body footer .jr-fuss{font-size:14px}
+}
+@media (max-width:374px){html body footer .wrap,html body footer .wrap span,html body footer .wrap a,html body footer .jr-fuss{font-size:13px}}</style>
 </body>
 </html>
