@@ -1214,7 +1214,7 @@ html #salons .infocard,html #programm .akt-stage,html #kritiken .kq{background-c
 <style id="moon-heroh-22-12">@media (min-width:901px) and (max-height:859px){.hero.b{display:flex;flex-direction:column;min-height:100svh;padding-bottom:22px!important}.hero.b .hero-grid{flex:1 1 auto;min-height:0}.hero.b .regal{position:relative;left:auto;bottom:auto;transform:none;align-self:center;margin:18px auto 0;flex:none}}</style>
 <style id="erste-sekunden-24-12">/* 24.12.2026 */
 .hero.b .bgwall img{transition:transform 3s var(--ease),opacity .5s}html .hero.b .bgwall img.wartet{opacity:0!important}
-.hero.open .rise.d1{transition-delay:0s}.hero.open .rise.d2{transition-delay:.04s}.hero.open .rise.d3{transition-delay:.08s}.hero.open .rise.d4{transition-delay:.16s}</style>
+.hero.open .rise.d1{transition-delay:0s}.hero.open .rise.d2{transition-delay:.04s}.hero.open .rise.d3{transition-delay:.08s}.hero.open .rise.d4{transition-delay:.16s}.hero .ticket{transition-delay:.04s}</style>
 </head>
 <body>
 <header class="top" id="top">
@@ -4673,11 +4673,11 @@ const LT=new Float32Array(1061*3),PW=new Float32Array(1101);
 {const s=[[0,176,184,211],[.25,193,199,218],[.5,217,217,222],[.74,241,235,214],[.93,255,250,230],[1.05,255,254,247]];
  for(let i=0;i<=1060;i++){const t=Math.min(1.05,i/1000);let k=0;while(k<4&&t>s[k+1][0])k++;const a=s[k],b=s[k+1],q=(t-a[0])/(b[0]-a[0]);for(let j=0;j<3;j++)LT[i*3+j]=a[j+1]+(b[j+1]-a[j+1])*q}
  for(let i=0;i<=1100;i++)PW[i]=Math.pow(Math.min(1,i/1000),.62)}
-function laden(im){const c=document.createElement('canvas');c.width=K*3;c.height=K;const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';for(let i=0;i<3;i++)x.drawImage(im,i*im.naturalWidth/3,0,im.naturalWidth/3,im.naturalHeight,i*K,0,K,K);const bild=x.getImageData(0,0,K*3,K),d=bild.data,n=K*K,R=(K/2)*(1-3/900);if(M.map(m=>glAn(m,bild)).every(Boolean)){da=true;return}
+const pause=()=>new Promise(g=>{let f=0;const h=()=>{if(!f){f=1;g()}};requestAnimationFrame(()=>setTimeout(h,0));setTimeout(h,120)});async function laden(im){const nw=im.naturalWidth/3,nh=im.naturalHeight,bild=new ImageData(K*3,K),d=bild.data,n=K*K,R=(K/2)*(1-3/900),ST=120;let q=im;try{const a=await fetch(im.src,{cache:'force-cache'});if(a.ok)q=await createImageBitmap(await a.blob())}catch(e){}const c=document.createElement('canvas');c.width=K;c.height=K;const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';for(let i=0;i<3;i++){await pause();x.clearRect(0,0,K,K);x.drawImage(q,i*nw,0,nw,nh,0,0,K,K);for(let y=0;y<K;y+=ST){await pause();const h=Math.min(ST,K-y),s=x.getImageData(0,y,K,h).data;for(let r=0;r<h;r++)d.set(s.subarray(r*K*4,(r+1)*K*4),((y+r)*K*3+i*K)*4)}}if(q.close)q.close();let alle=true;for(const m of M){await pause();if(!glAn(m,bild))alle=false}if(alle){da=true;return}
  gx=new Float32Array(n);gy=new Float32Array(n);mm=new Float32Array(n);X=new Float32Array(n);Y=new Float32Array(n);Z=new Float32Array(n);A=new Float32Array(n);D=new Float32Array(n);
  const e=v=>{v=(v-128)/127;return Math.abs(v)<.012?0:2.5*v*Math.abs(v)};
- for(let y=0;y<K;y++)for(let i=0;i<K;i++){const p=y*K+i,q=(y*K*3+i)*4,u=(i+.5-K/2)/R,v=-(y+.5-K/2)/R,r=u*u+v*v;
-  X[p]=u;Y[p]=v;Z[p]=Math.sqrt(Math.max(1e-5,1-r));A[p]=Math.max(0,Math.min(1,(1-Math.sqrt(r))*R+.5));gx[p]=e(d[q]);gy[p]=e(d[q+K*4]);mm[p]=d[q+K*8]/255*1.3-.3;D[p]=gx[p]*u+gy[p]*v}
+ for(let y=0;y<K;y++){if(!(y%60))await pause();for(let i=0;i<K;i++){const p=y*K+i,q=(y*K*3+i)*4,u=(i+.5-K/2)/R,v=-(y+.5-K/2)/R,r=u*u+v*v;
+  X[p]=u;Y[p]=v;Z[p]=Math.sqrt(Math.max(1e-5,1-r));A[p]=Math.max(0,Math.min(1,(1-Math.sqrt(r))*R+.5));gx[p]=e(d[q]);gy[p]=e(d[q+K*4]);mm[p]=d[q+K*8]/255*1.3-.3;D[p]=gx[p]*u+gy[p]*v}}
  da=true}
 const FS=`precision highp float;uniform sampler2D T;uniform vec3 L;uniform vec2 Q;uniform float S;const float K=${K}.;
 float e(float v){v=(v*255.-128.)/127.;return abs(v)<.012?0.:2.5*v*abs(v);}
@@ -4739,7 +4739,7 @@ const ohneMaus=matchMedia('(hover:none)');
 function blatt(){if(mx!==null){zeigen(mx,my,false);return}if(!ohneMaus.matches)return;
  for(const m of M){if(!m.sicht||m.hand)continue;const r=m.el.getBoundingClientRect(),p=Math.max(-1,Math.min(1,((r.top+r.height/2)/innerHeight-.45)*2));m.za=Math.max(4,m.r[0]+p*34);m.zt=m.r[1]+p*22}los()}
 addEventListener('scroll',blatt,{passive:true});
-const im=new Image();im.onload=()=>{let f=0;const ok=()=>{if(f)return;f=1;laden(im);
+const im=new Image();im.onload=()=>{let f=0;const ok=async()=>{if(f)return;f=1;await laden(im);
  const io=new IntersectionObserver(es=>{es.forEach(e=>{const m=M.find(q=>q.el===e.target);m.sicht=e.isIntersecting;if(!m.sicht){m.hand=false;if(mx===null){m.za=m.r[0];m.zt=m.r[1]}}});blatt();los()},{rootMargin:'120px 0px'});
  /* jeder Mond ist schon gemalt, bevor er ins Bild kommt */
  M.forEach((m,i)=>setTimeout(()=>{if(m.neu){malen(m,m.S);m.neu=false}},i*60));M.forEach(m=>io.observe(m.el))};im.decode?(im.decode().then(ok,ok),setTimeout(ok,2500)):ok()};
@@ -4884,7 +4884,7 @@ const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){i
 <script id="jr-tippen">/* tippen_21 (Grundlage tippen_v2): Berührung wirkt wie die Maus, Karten, Fotos und Knöpfe werden kurz grösser. Wischen löst nichts aus. v4 (23.12.2026): Wirkung erst, wenn der Finger 0,16 s ruht oder ohne Bewegung losgelassen wurde. */
 (function(){
   if(!(navigator.maxTouchPoints>0||'ontouchstart' in window))return;
-  var EIN=window.JR_TIPP||{},K='jr-beruehrt',MIN=450,WEG=8,css='',basis=[],alt=null,roll=null,zeit=0,x0=0,y0=0,ab=null,ding=null,warte=null,rollt=0,sy=0,ziel=null,farb=null,HAND=matchMedia('(hover:none)').matches||/Android|iPhone|iPad/.test(navigator.userAgent);
+  var EIN=window.JR_TIPP||{},K='jr-beruehrt',MIN=450,WEG=8,css='',basis=[],alt=null,roll=null,zeit=0,x0=0,y0=0,ab=null,ding=null,warte=null,rollt=0,sy=0,ziel=null,farb=null,HAND=matchMedia('(hover:none)').matches||/Android|iPhone|iPad/.test(navigator.userAgent)||!/Windows|CrOS/.test(navigator.userAgent);
   if(HAND)document.documentElement.classList.add('jr-handy');
   function regeln(liste){
     for(var i=0;i<liste.length;i++){var r=liste[i],v;
@@ -4935,7 +4935,7 @@ const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){i
       var f=im?1.045:faktor(bi,1.03);if(f<1.01)return;g=g&&g!=='none'?parseFloat(g)||1:1;bi.style.willChange='transform';
       var a=bi.animate({scale:[g,g*f,g]},{duration:760,easing:'ease-in-out'});a.id='jr';a.onfinish=a.oncancel=function(){bi.style.willChange=''};return}
     if(r.width*r.height<60000){e.classList.add('jr-farbe');farb=e}}
-  function gross(t){if(HAND)return handy(t);var w=waehle(t);if(!w||!w.e.animate)return;
+  function gross(t){return handy(t);var w=waehle(t);if(!w||!w.e.animate)return;
     var bi=w.e.matches('img')?w.e:w.e.querySelector('img'),f=faktor(w.e,w.f);
     if(f<1&&bi){ /* kein Platz: Foto im eigenen Rahmen heranholen, sonst sanft drücken */
       for(var n=bi.parentElement,br=bi.getBoundingClientRect();n&&n!==document.body&&(n===w.e||w.e.contains(n)||n.contains(w.e));n=n.parentElement){
@@ -4949,7 +4949,7 @@ const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){i
     a.forEach(function(e){e.jrT=[e.style.getPropertyValue('transition'),e.style.getPropertyPriority('transition')];e.style.setProperty('transition','none','important');e.classList.remove(K)});a[0]&&a[0].offsetWidth;
     requestAnimationFrame(function(){a.forEach(function(e){e.jrT[0]?e.style.setProperty('transition',e.jrT[0],e.jrT[1]):e.style.removeProperty('transition')})})}
   function an(e){weg();if(e.touches.length>1||Date.now()-rollt<90)return;sy=scrollY;
-    var p=e.touches[0],t=e.target;if(!t||t.nodeType!==1)return;x0=p.clientX;y0=p.clientY;zeit=Date.now();ziel=[t,{clientX:x0,clientY:y0}];warte=setTimeout(function(){requestAnimationFrame(function(){warte=setTimeout(zeigen,0)})},160)}
+    var p=e.touches[0],t=e.target;if(!t||t.nodeType!==1)return;x0=p.clientX;y0=p.clientY;zeit=Date.now();ziel=[t,{clientX:x0,clientY:y0}];warte=setTimeout(function(){requestAnimationFrame(function(){if(ziel&&!ziel.n)warte=setTimeout(zeigen,0)})},190)}
   function zeigen(){clearTimeout(warte);if(alt||!ziel)return;if(Math.abs(scrollY-sy)>2){ziel=null;return}for(var q=ziel[0];q&&q.nodeType===1&&q!==document.body;q=q.parentElement)if(q.scrollWidth>q.clientWidth+8&&/^(x|both|inline)/.test(getComputedStyle(q).scrollSnapType)){ziel=null;return} /* Karten in einer Leiste mit scroll-snap bekommen nichts, sonst springt sie zurueck (Holly 23.12) */var t=ziel[0],p=ziel[1];zeit=Date.now();alt=[];roll=streifen(t);
     for(var n=t;n&&n.nodeType===1&&n!==document.body;n=n.parentElement){n.classList.add(K);alt.push(n)}
     gross(t);if(EIN.an)try{EIN.an(t,p)}catch(f){}}
@@ -4958,7 +4958,7 @@ const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){i
     addEventListener('touchstart',an,o);
     addEventListener('touchmove',function(e){var p=e.touches[0];if(!alt&&!ziel)return;if(Math.abs(p.clientX-x0)+Math.abs(p.clientY-y0)>WEG){if(alt&&roll){ziel=null;jetzt()}else weg(150)}},o);
     addEventListener('scroll',function(e){if(e.target!==document)return;rollt=Date.now();if(ziel&&!alt&&Math.abs(scrollY-sy)>2){clearTimeout(warte);ziel=null}},o);
-    addEventListener('touchend',los,o);addEventListener('touchcancel',function(){weg(150)},o)}
+    addEventListener('pointermove',function(e){if(e.pointerType!=='mouse'&&ziel&&!alt&&Math.max(Math.abs(e.clientX-x0),Math.abs(e.clientY-y0))>3){ziel.n=1;clearTimeout(warte)}},o);addEventListener('touchend',los,o);addEventListener('touchcancel',function(){weg(150)},o)}
   if(document.readyState==='complete')start();else addEventListener('load',start);
 })();</script>
 <style id="handy-23-12">/* 23.12.2026: am Handy antwortet Text nur mit Farbe, nichts wandert */
@@ -4971,5 +4971,33 @@ const halt=()=>{if(!k||performance.now()>bis||!k.isConnected||!k.offsetParent)re
 a.addEventListener('click',e=>{if(!document.documentElement.classList.contains('jr-handy'))return;const b=e.target.closest('#segLen button,#segForm button,#segFin button,#colCtrl button,#segEx button');k=b;if(!b)return;y=b.getBoundingClientRect().top;bis=performance.now()+700},true);
 ['touchstart','wheel'].forEach(n=>addEventListener(n,()=>{k=null},{passive:true}));
 const r=new ResizeObserver(halt);[a,...['stageCap','resName','resEx','segCol','colName'].map(i=>document.getElementById(i))].forEach(e=>e&&r.observe(e))})()</script>
+<script id="antwort-24-12-js">/* 24.12.2026: Text, Bewertungen, Adresse und Bildunterschriften antworten auf Finger und Maus mit Farbe. Nur Farbe, nichts wächst oder wandert, auch nicht in Leisten. Beim Blättern bleibt alles still. */
+(()=>{const HELL=[180,188,209],DUNKEL=[104,114,142],WEISS=[255,255,255],D=document;
+const zahl=s=>{const m=(s.match(/[\d.]+/g)||[]).map(Number);return m.length<3?null:/^color\(srgb/.test(s)?[m[0]*255,m[1]*255,m[2]*255,m[3]]:m},L=c=>(c[0]*.299+c[1]*.587+c[2]*.114)/255,nah=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])<60;
+const grund=e=>{for(let n=e;n;n=n.parentElement){const c=zahl(getComputedStyle(n).backgroundColor);if(c&&(c[3]===undefined||c[3]>.5))return L(c)}return 1};
+let auf=[],ziel=null;
+const farbe=e=>{const s=getComputedStyle(e),c=zahl(s.color);if(!c)return;if(s.webkitTextFillColor!==s.color&&/, 0\)|transparent/.test(s.webkitTextFillColor)){lauf(e,'opacity',s.opacity,String(s.opacity*.68));return}
+ let g=grund(e);if(Math.abs(g-L(c))<.25)g=L(c)>.5?0:1;const [a,b]=g<.45?[HELL,WEISS]:[DUNKEL,[39,40,42]],z=nah(c,a)?b:a;lauf(e,'color',s.color,`rgb(${z})`)};
+const lauf=(e,k,v,n)=>{if(!e.animate)return;auf.push([e.animate({[k]:[v,n]},{duration:160,easing:'ease-out',fill:'forwards'}),e,k,v])};
+const aus=()=>{ziel=null;const x=auf;auf=[];x.forEach(([a,e,k,v])=>{const j=getComputedStyle(e)[k];a.cancel();e.animate({[k]:[j,getComputedStyle(e)[k]]},{duration:260,easing:'ease-out'})})};
+const wahl=(t,maus)=>{{const v=t&&t.nodeType===1&&t.closest('svg');if(v)t=v.parentElement&&v.parentElement.closest('.loge,.ticket .b,.mark')}if(!t||t.nodeType!==1||t.closest('svg,canvas,input,textarea,select,dialog,.lb,[role=dialog]'))return null;
+ if(t.tagName==='IMG'||!t.textContent.trim()){const i=t.tagName==='IMG'?t:t.querySelector(':scope>img');return i&&i.matches(maus?'.none':'.strip img,.lg-row img')?i:null}
+ const k=t.closest('button,a,label,summary,[role=button]');if(k&&!k.matches('.loge,.ticket .b,.mark')&&!t.closest('figcaption'))return maus&&k.matches('button.on')?k:null;
+ const b=t.closest('h1,h2,h3,h4,h5,h6,p,blockquote,cite,figcaption,small,dt,dd');if(b)return b;
+ let n=t;while(n.parentElement&&/^inline$/.test(getComputedStyle(n).display)&&n.parentElement!==D.body&&n.parentElement.textContent.trim().length<160)n=n.parentElement;
+ return [...n.childNodes].some(c=>c.nodeType===3&&c.textContent.trim())||n!==t?n:null};
+const an=e=>{if(e===ziel)return;aus();ziel=e;if(!e)return;if(e.matches('img,button')){const f=getComputedStyle(e).filter;lauf(e,'filter',f==='none'?'brightness(1)':f,(f==='none'?'':f+' ')+'brightness('+(e.matches('img')?1.1:1.18)+')');return}
+ const c=getComputedStyle(e).color,l=[...e.querySelectorAll('*')].filter(k=>!k.closest('svg')&&(getComputedStyle(k).color!==c||getComputedStyle(k).webkitTextFillColor!==getComputedStyle(k).color)).slice(0,40);farbe(e);l.forEach(farbe)};
+/* Finger: erst wenn er 0,2 s ruht oder ohne Weg losgelassen wurde */
+let rollt=0,x=0,y=0,sy=0,w=0,ab=0,t=null,seit=0;const o={passive:true,capture:true},still=()=>{clearTimeout(w);clearTimeout(ab);t=null;aus()};
+const zeig=()=>{clearTimeout(w);if(!t)return;if(Math.abs(scrollY-sy)>2){t=null;return}const z=wahl(t,false);t=null;seit=Date.now();an(z)};
+addEventListener('touchstart',e=>{still();if(e.touches.length>1||Date.now()-rollt<90)return;const p=e.touches[0];x=p.clientX;y=p.clientY;sy=scrollY;t=e.target;w=setTimeout(zeig,200)},o);
+addEventListener('touchmove',e=>{const p=e.touches[0];if((t||ziel)&&Math.abs(p.clientX-x)+Math.abs(p.clientY-y)>8)still()},o);
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'&&t&&Math.max(Math.abs(e.clientX-x),Math.abs(e.clientY-y))>3)clearTimeout(w)},o);/* sehr langsames Blättern */
+addEventListener('scroll',()=>{rollt=Date.now();if(t){clearTimeout(w);t=null}},o);
+addEventListener('touchend',()=>{zeig();clearTimeout(ab);ab=setTimeout(aus,Math.max(120,450-(Date.now()-seit)))},o);addEventListener('touchcancel',still,o);
+/* Maus */
+addEventListener('pointerover',e=>{if(e.pointerType==='mouse'&&Date.now()-seit>1200&&!D.documentElement.classList.contains('jr-handy'))an(wahl(e.target,true))},o);
+D.documentElement.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')aus()})})()</script>
 </body>
 </html>
