@@ -2843,7 +2843,7 @@ function setzSet(){const go=$('#setGo');go.setAttribute('aria-disabled',st.len?'
   b.querySelector('img').src=$('#miniImg').src;const n=$('#resName').textContent.replace('Neues Set · ',''),z=n.match(/ · (\d+) Min\.$/);
   b.querySelector('b').textContent=z?n.slice(0,z.index):n;b.querySelector('em').textContent=$('#resPrice').textContent.replace('CHF','CHF ')+(z?' · '+z[1]+' Min.':'')}
 $('#setGo').addEventListener('click',e=>{if(!st.len){e.preventDefault();return}gebucht=true;setzSet();
-  if(matchMedia('(max-width:900px)').matches){e.preventDefault();$('#ihrSet').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}});
+  if(matchMedia('(max-width:900px)').matches){e.preventDefault();history.pushState({set:1},'');$('#ihrSet').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}});
 /* Mini-Vorschau auf dem Telefon, wenn das grosse Bild aus dem Blick ist */
 let stageVis=true,setVis=false;
 /* 23.12.2026: die kleine Hand weicht Farbkreisen, Knöpfen und Hinweisen und geht, sobald der nächste Abschnitt kommt */
@@ -2888,10 +2888,15 @@ const revCar=carousel($('#carousel'));carousel($('#galCar'));
 
 /* ---------- Preise: Schublade ---------- */
 const drawer=$('#preise'),dbg=$('#drawerBg');
-function openPrices(e){if(e)e.preventDefault();drawer.classList.add('open');dbg.classList.add('open');drawer.setAttribute('aria-hidden','false');document.body.classList.add('lb-open')}
+/* 24.12.2026: «Zurück» schliesst die Preise und bleibt auf der Seite */
+if(history.state&&history.state.preise)history.replaceState(null,'');
+function openPrices(e){if(e)e.preventDefault();if(!(history.state&&history.state.preise))history.pushState({preise:1},'');zeigPrices()}
+function zeigPrices(){drawer.classList.add('open');dbg.classList.add('open');drawer.setAttribute('aria-hidden','false');document.body.classList.add('lb-open')}
 function closePrices(){drawer.classList.remove('open');dbg.classList.remove('open');drawer.setAttribute('aria-hidden','true');document.body.classList.remove('lb-open')}
+function zuPrices(){if(!drawer.classList.contains('open'))return;closePrices();if(history.state&&history.state.preise)history.back()}
+addEventListener('popstate',e=>{if(e.state&&e.state.preise)zeigPrices();else if(drawer.classList.contains('open'))closePrices()});
 $$('a[href="#preise"],.openPrices').forEach(a=>a.addEventListener('click',openPrices));
-$('#drawerX').addEventListener('click',closePrices);dbg.addEventListener('click',closePrices);addEventListener('keydown',e=>{if(e.key==='Escape')closePrices()});
+$('#drawerX').addEventListener('click',zuPrices);dbg.addEventListener('click',zuPrices);addEventListener('keydown',e=>{if(e.key==='Escape')zuPrices()});
 /* ---------- Preise: Tabs ---------- */
 (()=>{const cards=[...document.querySelectorAll('#pcols .pcard')],tb=$('#ptabs');
   cards.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=c.querySelector('h3').textContent;b.addEventListener('click',()=>show(i));tb.appendChild(b)});
