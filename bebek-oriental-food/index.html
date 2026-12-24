@@ -911,6 +911,17 @@ html.neu .chip:hover::after,.bau .wahl button:hover::after,.tb:not(:disabled):ho
 .jr-note{color:inherit;text-decoration:none}
 @media (hover:hover){.jr-note:hover{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}}
 </style>
+<style id="handy-24-12">/* 24.12.2026, nur Telefon: Plakette bündig unter dem Namen, Fusszeile in drei Zeilen */
+@media (max-width:600px){
+.rb .nm:has(>.badge){display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px}.rb .nm>.badge{margin-left:0}
+html body footer .fine .wrap{padding-left:10px;padding-right:10px;gap:4px 10px}
+html body footer .fine .fcol{white-space:nowrap}html body footer .fine .recht-l{gap:10px}
+html body footer .fine .draft,html body footer .fine .draft>.l{display:contents!important}
+html[lang="de"] body footer .fine .draft>.l[data-l="en"],html[lang="en"] body footer .fine .draft>.l[data-l="de"]{display:none!important}
+html[lang="de"] .daycard .pstat .l[data-l="en"],html[lang="en"] .daycard .pstat .l[data-l="de"]{display:none}
+footer .fine .fz-b{order:1;white-space:nowrap;overflow:hidden;text-indent:-6px}footer .fine .fz-a{order:2;flex:1 1 100%;text-align:center}
+}
+@media (max-width:411px){html body footer .fine .fcol{font-size:13px}footer .fine .fz-a{font-size:12px;letter-spacing:-.01em}}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -1183,7 +1194,7 @@ Es schmeckt sehr lecker und man fühlt sich einfach wohl&nbsp;hier.&nbsp;[…]</
     <div class="fcol">Flawilerstrasse 4 · 9242&nbsp;Oberuzwil</div>
     <div class="fcol"><a href="tel:+41719501169">071 950 11 69</a></div>
     <div class="fcol"><span class="recht-l"><button type="button" data-recht="imp"><span class="l" data-l="de" lang="de">Impressum</span><span class="l" data-l="en" lang="en">Legal notice</span></button><button type="button" data-recht="dat"><span class="l" data-l="de" lang="de">Datenschutz</span><span class="l" data-l="en" lang="en">Privacy</span></button></span></div>
-    <div class="draft jr-fuss" data-i18n="draft">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a> · nur&nbsp;zur&nbsp;Ansicht</div>
+    <div class="draft jr-fuss" data-i18n="draft"><span class="fz-a">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></span><span class="fz-b"> · nur&nbsp;zur&nbsp;Ansicht</span></div>
   </div></div>
 </footer>
 
@@ -1207,7 +1218,7 @@ Es schmeckt sehr lecker und man fühlt sich einfach wohl&nbsp;hier.&nbsp;[…]</
       src:"So oft nennen Gäste diese Wörter in Google-Bewertungen, Stand Dezember 2026.",
       e5:"So finden Sie uns",h2d:"Drinnen, draussen oder unter Blättern",walk:"Tische drinnen und draussen",
       kBar:"Zum Abholen",kTitle:"Bestellung zum Abholen",kTotal:"Total",kNote:"Bestellt wird am Telefon, die Liste bleibt hier stehen, zum Vorlesen.",kCall:"Anrufen und bestellen",kCopy:"Liste kopieren",kCopied:"Liste kopiert ✓",kClear:"Liste leeren",copy:"Adresse kopieren",copied:"Adresse kopiert ✓", todayIs:"Heute ",karteAria:"Route zu Bebek Oriental Food öffnen",
-      bye:"Bis bald bei Bebek!",draft:"Website von <a href=\"https://webstudio-mirku.ch/\" target=\"_blank\" rel=\"noopener\">Julia &amp; Robin Mirku</a> · <a href=\"https://webstudio-mirku.ch/\" target=\"_blank\" rel=\"noopener\">Besuchen Sie unsere Website</a> · nur&nbsp;zur&nbsp;Ansicht",
+      bye:"Bis bald bei Bebek!",draft:"<span class=\"fz-a\">Website von <a href=\"https://webstudio-mirku.ch/\" target=\"_blank\" rel=\"noopener\">Julia &amp; Robin Mirku</a> · <a href=\"https://webstudio-mirku.ch/\" target=\"_blank\" rel=\"noopener\">Besuchen Sie unsere Website</a></span><span class=\"fz-b\"> · nur&nbsp;zur&nbsp;Ansicht</span>",
       days:["Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag"],daysS:["Mo","Di","Mi","Do","Fr","Sa","So"],
       today:"heute",open:"Offen",closed:"Geschlossen",until:" · bis ",again:" · wieder ab ",tom:" · morgen ab ",opens:" · ab ",
       openUntil:"Jetzt offen · bis ",closedAgain:"Geschlossen · wieder ab ",closedTom:"Geschlossen · morgen ab ",opensAt:"Öffnet heute um ",
@@ -1229,7 +1240,7 @@ Es schmeckt sehr lecker und man fühlt sich einfach wohl&nbsp;hier.&nbsp;[…]</
       src:"How often guests mention these words in Google reviews, as of December 2026.",
       e5:"How to find us",h2d:"Inside, outside or under the leaves",walk:"Tables inside and outside",
       kBar:"For pick-up",kTitle:"Order for pick-up",kTotal:"Total",kNote:"You order by phone, the list stays here for you to read out.",kCall:"Call and order",kCopy:"Copy list",kCopied:"List copied ✓",kClear:"Clear list",copy:"Copy address",copied:"Address copied ✓", todayIs:"Today ",karteAria:"Open directions to Bebek Oriental Food",
-      bye:"See you soon at Bebek!",draft:"Website by <a href=\"https://webstudio-mirku.ch/\" target=\"_blank\" rel=\"noopener\">Julia &amp; Robin Mirku</a> · <a href=\"https://webstudio-mirku.ch/\" target=\"_blank\" rel=\"noopener\">Visit our website</a> · for&nbsp;preview&nbsp;only",
+      bye:"See you soon at Bebek!",draft:"<span class=\"fz-a\">Website by <a href=\"https://webstudio-mirku.ch/\" target=\"_blank\" rel=\"noopener\">Julia &amp; Robin Mirku</a> · <a href=\"https://webstudio-mirku.ch/\" target=\"_blank\" rel=\"noopener\">Visit our website</a></span><span class=\"fz-b\"> · for&nbsp;preview&nbsp;only</span>",
       days:["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],daysS:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
       today:"today",open:"Open",closed:"Closed",until:" · until ",again:" · back at ",tom:" · tomorrow from ",opens:" · from ",
       openUntil:"Open now · until ",closedAgain:"Closed · back at ",closedTom:"Closed · opens tomorrow at ",opensAt:"Opens today at ",
