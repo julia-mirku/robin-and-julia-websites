@@ -782,6 +782,15 @@ html body .abschnitt{padding:44px 0}
 .rdlg .rzu:hover{background:var(--senf-hell)}
 @media (max-width:640px){.zeiten-karte .zeiten .zz{min-width:0}.zeiten-karte .zeiten .zz span{max-width:100%;white-space:normal!important}}
 </style>
+<style id="tal-luft-24-12">/* 24.12 Jack: am Telefon (bis 640 breit) lagen die Tageszeit-Knoepfe direkt auf der gruenen Fusszeile, weil «.wrap{padding:0 16px}» der Leiste den Abstand unten nahm. Wieder 16 wie am Computer */
+@media (max-width:640px){html body .tal-leiste{padding-bottom:16px}}
+</style>
+<style id="punkt-24-12">/* 24.12 Jack: der Farbpunkt wuchs beim Beruehren um 2,6 px. Mit dem Finger antwortet er jetzt mit einem hellen Ring innen, die Groesse bleibt. Mit der Maus wie bisher */
+html.jr-finger body .fw-punkt.jr-beruehrt:not(.an){transform:none;box-shadow:inset 0 0 0 3px rgba(255,253,248,.92)}
+</style>
+<style id="satz-24-12">/* 24.12, Regel vom 05.12: am Telefon beginnt ein neuer Satz nicht mit ein, zwei Woertern am Zeilenende. Gaestestimmen (.sz): jeder Satz ist ein Stueck; passt er ganz in den Rest der Zeile, bleibt er dort, sonst beginnt er eine neue Zeile. Absaetze (.sa): die ersten drei Woerter eines Satzes bleiben zusammen. Ab 481 breit unveraendert */
+@media (max-width:480px){.sz{display:inline-block;max-width:100%}.sa{white-space:nowrap}}
+</style>
 <style id="fuss-tablet-24-12">/* 24.12: zwischen 761 und 1099 breit (Tablet hochkant, kleines Fenster) passte die Fusszeile nicht in eine Zeile: Impressum und Datenschutz lagen ausserhalb des Bildschirms. Dort jetzt der Aufbau vom Telefon */
 @media (min-width:761px) and (max-width:1099px){
 .fuss{font-size:14px}
@@ -796,6 +805,9 @@ html body .abschnitt{padding:44px 0}
 </style>
 <style id="tal-wahl-24-12">/* 24.12: am Telefon stand «Jetzt» allein in einer zweiten Reihe. Bis 400 breit etwas schmalere Knoepfe, alle fuenf in einer Reihe */
 @media (max-width:400px){.tal-wahl{gap:5px}.tal-wahl .tal-btn{padding:0 9px}}
+</style>
+<style id="tal-wahl-schmal-24-12">/* 24.12: bis 374 breit (z. B. 360) noch etwas schmaler, damit auch dort alle fuenf in einer Reihe stehen */
+@media (max-width:374px){.tal-wahl{gap:4px}.tal-wahl .tal-btn{padding:0 7px}}
 </style>
 <style id="v2-22-12">
 /* Umschalter 1 / 2 (nur Entwurf) */
@@ -985,7 +997,7 @@ html body .bau-raster{gap:6px}html body #bauen .rv>p{margin-top:8px!important}}
     <div class="lob">
 <!-- IDEE 4: Gästestimmen als Servietten (echte Zitate, wörtlich: Google Maps / Restaurant Guru, 21.11.2026) — zum Entfernen diesen Block löschen -->
       <div class="servietten-rahmen rv">
-        <div class="servietten" id="servietten" tabindex="0" aria-label="Gästestimmen, zum Blättern wischen"><figure class="serviette" style="--dreh:1.6deg"><blockquote>«Wow, die Burger sind sehr gut! Frisch zubereitet, auf individuelle Wünsche wird&nbsp;eingegangen.»</blockquote><figcaption>Martin B. · Google</figcaption></figure><!-- 28.11 echte 5★-Google-Rezensionen im Originaltext (DE/EN, gekürzt mit …); Regel 22.11 beachtet --><figure class="serviette" style="--dreh:-1.2deg"><blockquote>«Unschlagbares Preisleistungsverhältnis. Sehr nette Männer! Vielen Dank fürs leckere Essen <span class=zus>und die&nbsp;Freundlichkeit»</span></blockquote><figcaption>M G · Google</figcaption></figure><figure class="serviette" style="--dreh:2deg"><blockquote lang="en" data-de="«Das sind ECHTE Burger, kein Fast-Food-Kram. Absolut köstlich. … Die Preise sind auch sehr fair! Sehr zu&nbsp;empfehlen!»">«These are REAL burgers, none of that fast food stuff. Absolutely delicious. … Prices are very reasonable as well! Highly&nbsp;recommend!»</blockquote><figcaption>Liza Leone · Google · <button class="sv-uebersetzen" type="button" aria-pressed="false">Übersetzen</button></figcaption></figure><figure class="serviette" style="--dreh:1.2deg"><blockquote lang="en" data-de="«Einfach unglaublich, der Service ist immer nett, ich komme regelmässig <span class=zus>hierher, einfach&nbsp;super»</span>">«Simply incredible, service is always nice, I come here <span class=zus>regularly, simply&nbsp;great»</span></blockquote><figcaption>Matej Chese · Google · <button class="sv-uebersetzen" type="button" aria-pressed="false">Übersetzen</button></figcaption></figure><figure class="serviette" style="--dreh:-1.6deg"><blockquote>«Richtig guter Burger. …&nbsp;Ich werde sicher einmal im <span class=zus>Monat hier&nbsp;essen!»</span></blockquote><figcaption>Oguzhan Sahin · Google</figcaption></figure></div>
+        <div class="servietten" id="servietten" tabindex="0" aria-label="Gästestimmen, zum Blättern wischen"><figure class="serviette" style="--dreh:1.6deg"><blockquote><span class=sz>«Wow, die Burger sind sehr gut!</span> <span class=sz>Frisch zubereitet, auf individuelle Wünsche wird&nbsp;eingegangen.»</span></blockquote><figcaption>Martin B. · Google</figcaption></figure><!-- 28.11 echte 5★-Google-Rezensionen im Originaltext (DE/EN, gekürzt mit …); Regel 22.11 beachtet --><figure class="serviette" style="--dreh:-1.2deg"><blockquote><span class=sz>«Unschlagbares Preisleistungsverhältnis.</span> <span class=sz>Sehr nette Männer!</span> <span class=sz>Vielen Dank fürs leckere Essen <span class=zus>und die&nbsp;Freundlichkeit»</span></span></blockquote><figcaption>M G · Google</figcaption></figure><figure class="serviette" style="--dreh:2deg"><blockquote lang="en" data-de="<span class=sz>«Das sind ECHTE Burger, kein Fast-Food-Kram.</span> <span class=sz>Absolut köstlich.</span> <span class=sz>… Die Preise sind auch sehr fair!</span> <span class=sz>Sehr zu&nbsp;empfehlen!»</span>"><span class=sz>«These are REAL burgers, none of that fast food stuff.</span> <span class=sz>Absolutely delicious.</span> <span class=sz>… Prices are very reasonable as well!</span> <span class=sz>Highly&nbsp;recommend!»</span></blockquote><figcaption>Liza Leone · Google · <button class="sv-uebersetzen" type="button" aria-pressed="false">Übersetzen</button></figcaption></figure><figure class="serviette" style="--dreh:1.2deg"><blockquote lang="en" data-de="«Einfach unglaublich, der Service ist immer nett, ich komme regelmässig <span class=zus>hierher, einfach&nbsp;super»</span>">«Simply incredible, service is always nice, I come here <span class=zus>regularly, simply&nbsp;great»</span></blockquote><figcaption>Matej Chese · Google · <button class="sv-uebersetzen" type="button" aria-pressed="false">Übersetzen</button></figcaption></figure><figure class="serviette" style="--dreh:-1.6deg"><blockquote><span class=sz>«Richtig guter Burger.</span> <span class=sz>…&nbsp;Ich werde sicher einmal im <span class=zus>Monat hier&nbsp;essen!»</span></span></blockquote><figcaption>Oguzhan Sahin · Google</figcaption></figure></div>
         <div class="sv-pfeile"><button type="button" class="sv-pfeil" data-r="-1" aria-label="Zurück">‹</button><button type="button" class="sv-pfeil" data-r="1" aria-label="Weiter">›</button></div>
       </div>
 <!-- /IDEE 4 -->
@@ -1021,7 +1033,7 @@ html body .bau-raster{gap:6px}html body #bauen .rv>p{margin-top:8px!important}}
     <div class="rv">
       <div class="kicker" style="color:#C93523">Zum Ausprobieren</div>
       <h2 id="bauTitel">Bauen&nbsp;Sie Ihren&nbsp;Burger</h2>
-      <p style="margin:14px 0 0;font-weight:500;color:var(--grau);max-width:30em">Tippen Sie auf eine Zutat, und sie kommt auf den Burger. Nochmals tippen, und sie kommt weg. Gefällt er Ihnen? Legen Sie ihn auf&nbsp;die&nbsp;Abholliste.</p>
+      <p style="margin:14px 0 0;font-weight:500;color:var(--grau);max-width:30em">Tippen Sie auf eine Zutat, und sie kommt auf den Burger. <span class=sa>Nochmals tippen, und</span> sie kommt weg. <span class=sa>Gefällt er Ihnen?</span> <span class=sa>Legen Sie ihn</span> auf&nbsp;die&nbsp;Abholliste.</p>
       <div class="zutaten" id="zutaten"></div>
       <div class="bau-zeile">
         <span class="bau-liste" id="bauListe">Ihr Burger: Brot&nbsp;· Käse&nbsp;· Rösti&nbsp;· Fleisch&nbsp;· Brot</span>
@@ -1052,7 +1064,7 @@ html body .bau-raster{gap:6px}html body #bauen .rv>p{margin-top:8px!important}}
     </svg>
     <div class="rv">
       <h2 id="pommesTitel">Knusprige Pommes</h2>
-      <p>In den Google-Bewertungen steht es immer wieder: Die Pommes sind knusprig. Dazu ein Burger, zum Zmittag oder zum&nbsp;Znacht.</p>
+      <p>In den Google-Bewertungen steht es immer wieder: Die Pommes sind knusprig. <span class=sa>Dazu ein Burger,</span> zum Zmittag oder zum&nbsp;Znacht.</p>
       <div class="dazu">
         <span class="dazu-gruppe"><button class="dazu-btn" type="button" data-art="pommes">+ Pommes</button><button class="dazu-minus" type="button" hidden data-art="pommes" aria-label="Pommes: eins weniger">−</button></span>
         <span class="dazu-gruppe"><button class="dazu-btn" type="button" data-art="ketchup">+ Ketchup</button><button class="dazu-minus" type="button" hidden data-art="ketchup" aria-label="Ketchup: eins weniger">−</button></span>
@@ -1285,7 +1297,7 @@ html body .bau-raster{gap:6px}html body #bauen .rv>p{margin-top:8px!important}}
   box.insertBefore(pm.querySelector(".tuete"),box.firstChild);
   box.insertAdjacentHTML("afterbegin",$("#unterlageV2").innerHTML);
   $("#bauTitel").innerHTML="Ihr&nbsp;Burger, Ihre&nbsp;Zutaten";
-  $("#bauTitel").nextElementSibling.innerHTML="Ein Tipp auf eine Zutat legt sie auf den Burger, ein zweiter nimmt sie wieder weg. Ihr Burger kommt danach auf&nbsp;Wunsch auf&nbsp;die&nbsp;Abholliste.";
+  $("#bauTitel").nextElementSibling.innerHTML="Ein Tipp auf eine Zutat legt sie auf den Burger, ein zweiter nimmt sie wieder weg. <span class=sa>Ihr Burger kommt</span> danach auf&nbsp;Wunsch auf&nbsp;die&nbsp;Abholliste.";
 })();
 </script>
 <script>
