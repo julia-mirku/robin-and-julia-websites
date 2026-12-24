@@ -1038,7 +1038,7 @@ const s=status();document.querySelector('[data-heute]').innerHTML=`<span class="
 
 <section class="tage" id="zeiten">
   <div class="wrap">
-    <h2>Jeden Tag geöffnet<small>Auch am Wochenende und&nbsp;abends</small></h2>
+    <h2>Jeden Tag geöffnet<small>Auch am Wochenende und&nbsp;abends</small></h2><script>/* 24.12. bis 1.1. und 6.1.: neutrale Überschrift ohne Unterzeile (ihr Platz bleibt), weil an Feiertagen «Zeiten auf Anfrage» gilt; danach von selbst wieder wie vorher */(window.orexTitel=()=>{const n=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Berlin',hourCycle:'h23'})),k=(n.getMonth()+1)*100+n.getDate(),h=document.querySelector('#zeiten h2'),t=h.firstChild,f=k>=1224||k===101||k===106,x=f?'Öffnungszeiten':'Jeden Tag geöffnet';if(t.data!==x)t.data=x;h.querySelector('small').style.visibility=f?'hidden':''})()</script>
     <div class="woche" id="woche"></div>
     <div class="zeiten" id="zeiten2"></div>
     <div class="bthint" id="bthint"></div>
@@ -1269,7 +1269,7 @@ function zeit(){const s=status();const tn=tagNr();if(tn!==tag0){if(wahl===today)
   $('#rest').textContent=s.r;
   $('#kstat').textContent=s.fest?'Heute Zeiten auf Anfrage':s.open?'Jetzt geöffnet':'Täglich ab 6 Uhr';
   $('#kstd').innerHTML=[1,2,3,4,5,6,0].map(d=>`<li class="${d===today?'jetzt':''}"><span>${TL[d]}</span><span>${fest((d-today+7)%7)?'auf Anfrage':'6.00–22.00 Uhr'}</span></li>`).join('')}
-zeit();setInterval(()=>{zeit();if(abhol<1&&jetzt().m>=schluss())render()},30000);
+zeit();setInterval(()=>{zeit();orexTitel();if(abhol<1&&jetzt().m>=schluss())render()},30000);
 
 /* Tüte */
 let abhol=jetzt().m<ZU-30?0:1;
