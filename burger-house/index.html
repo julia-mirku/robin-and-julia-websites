@@ -782,6 +782,15 @@ html body .abschnitt{padding:44px 0}
 .rdlg .rzu:hover{background:var(--senf-hell)}
 @media (max-width:640px){.zeiten-karte .zeiten .zz{min-width:0}.zeiten-karte .zeiten .zz span{max-width:100%;white-space:normal!important}}
 </style>
+<style id="zaehler-24-12">/* 24.12: Zaehler der Beilagen kompakt aussen an der Ecke des Knopfs, deckt das Wort nicht, waechst nach rechts; die Null bleibt sichtbar (Julia 14.12.) */
+html body .dazu-btn[data-n]::after{box-sizing:border-box;min-width:22px;height:22px;padding:0 4px;line-height:18px;left:calc(100% - 12px);right:auto;top:-10px}
+</style>
+<style id="fuss-tuete-24-12">/* 24.12 Jack: mit der Tuete unten links bekommt der Fuss am Telefon mehr Platz nach unten (vorher 84), die letzte Zeile bleibt frei */
+@media (max-width:640px){html body:has(.tuete-knopf:not([hidden])) .fuss{padding-bottom:calc(112px + env(safe-area-inset-bottom))}}
+</style>
+<style id="farbe-24-12">/* 24.12 Jack: «Übersetzen» und «Original» antworten dem Finger mit derselben Farbe wie der Maus. Groesse und Lage bleiben */
+.sv-uebersetzen.jr-farbe{background:var(--senf-blass);color:var(--grill)}
+</style>
 <style id="tal-luft-24-12">/* 24.12 Jack: am Telefon (bis 640 breit) lagen die Tageszeit-Knoepfe direkt auf der gruenen Fusszeile, weil «.wrap{padding:0 16px}» der Leiste den Abstand unten nahm. Wieder 16 wie am Computer */
 @media (max-width:640px){html body .tal-leiste{padding-bottom:16px}}
 </style>
@@ -2185,7 +2194,7 @@ korbZeigen();
   }
   var VOR={morgen:["morgen",false,"Morgens: noch zu. Mittags ab 11:00 offen, sonntags ab 17:00"],tag:["tag",true,"Mittags: offen von 11:00 bis 13:30 (Montag bis Freitag), samstags ab 11:00"],abend:["abend",true,"Abends: offen ab 17:00, montags abends zu"],nacht:["nacht",false,"Nachts: freitags und samstags bis 23:00 offen, sonst früher zu"]};
   var modus="jetzt";
-  function zeigeModus(m){if(m==="jetzt")jetzt();else{var v=VOR[m],a=sonder(0);tal.dataset.zeit=v[0];tal.classList.toggle("offen",v[1]&&!a);txt.textContent=a?v[2].split(":")[0]+": Zeiten auf Anfrage":v[2];}}
+  function zeigeModus(m){if(m==="jetzt")jetzt();else{var v=VOR[m],a=sonder(0),s=v[2];/* 24.12: «Nacht» richtet sich nach dem naechsten Freitag und Samstag der Liste. Beide mit «Zeiten auf Anfrage»: auch hier. Nur einer: vom offenen Tag schreiben */if(m==="nacht"&&!a){var fr=sonderTag(4),sa=sonderTag(5);if(fr&&sa)a=1;else if(fr)s="Nachts: am Samstag bis 23:00 offen";else if(sa)s="Nachts: am Freitag bis 23:00 offen";}tal.dataset.zeit=v[0];tal.classList.toggle("offen",v[1]&&!a);txt.textContent=a?v[2].split(":")[0]+": Zeiten auf Anfrage":s;}}
   var mausTal=window.matchMedia&&window.matchMedia("(hover: hover)"),vorTimer=null,vorschau=false;
   btns.forEach(function(b){
     b.addEventListener("click",function(){
@@ -2473,6 +2482,11 @@ html.jr-finger body .leiste .btn.jr-beruehrt{box-shadow:0 0 0 5px rgba(var(--sen
 (function(){
   if(!(navigator.maxTouchPoints>0||'ontouchstart' in window))return; /* auch Samsung mit S Pen und Tablets */
   var K='jr-beruehrt',F='jr-finger',H=document.documentElement,MIN=450,WEG=8,css='',alt=null,zeit=0,x0=0,y0=0,ab=null,warte=null,ziel=null,rollt=0,sy=0,WARTEN=160;
+  /* jr-farbe (24.12., wie tippen_22): Knopf in einer Leiste mit scroll-snap. Nur die Farbe des Knopfs wechselt, nichts bewegt sich, darum schon beim Halten. Wischen zeigt nichts */
+  var FARBE='.sv-uebersetzen',fk=null,fw=null,fa=null,fz=0,fr=0,fl=null;
+  function imBand(e){for(var q=e;q&&q.nodeType===1&&q!==document.body;q=q.parentElement)if(q.scrollWidth>q.clientWidth+8&&/^(x|both|inline)/.test(getComputedStyle(q).scrollSnapType))return true;return false}
+  function farbeAn(){clearTimeout(fw);if(!fk||fk.classList.contains('jr-farbe'))return;if(Math.abs(scrollY-sy)>2){fk=null;return}fz=Date.now();fk.classList.add('jr-farbe')}
+  function farbeWeg(){clearTimeout(fw);clearTimeout(fa);fa=null;if(fk)fk.classList.remove('jr-farbe');fk=null}
   function regeln(liste){
     for(var i=0;i<liste.length;i++){var r=liste[i];
       if(r.selectorText){
@@ -2493,18 +2507,22 @@ html.jr-finger body .leiste .btn.jr-beruehrt{box-shadow:0 0 0 5px rgba(var(--sen
   }
   function bauen(){css='';[].forEach.call(document.styleSheets,function(s){try{regeln(s.cssRules)}catch(e){}});
     var t=document.createElement('style');t.textContent=css;document.head.appendChild(t)}
-  function weg(){clearTimeout(ab);clearTimeout(warte);ziel=null;if(alt){alt.forEach(function(e){e.classList.remove(K)});alt=null}}
+  function weg(){farbeWeg();clearTimeout(ab);clearTimeout(warte);ziel=null;if(alt){alt.forEach(function(e){e.classList.remove(K)});alt=null}}
   function an(e){if(e.touches.length>1)return weg();
-    weg();H.classList.add(F);if(Date.now()-rollt<90)return;sy=scrollY; /* der Finger hält eine noch rollende Seite an: nichts zeigen (24.12.) */var p=e.touches[0];x0=p.clientX;y0=p.clientY;zeit=Date.now();ziel=e.target;warte=setTimeout(zeigen,WARTEN)}
+    weg();H.classList.add(F);if(Date.now()-rollt<90)return;sy=scrollY; /* der Finger hält eine noch rollende Seite an: nichts zeigen (24.12.) */var p=e.touches[0];x0=p.clientX;y0=p.clientY;zeit=Date.now();ziel=e.target;
+    fk=ziel&&ziel.closest?ziel.closest('button,a[href],[role=button]'):null;if(fk&&!(fk.matches(FARBE)&&imBand(fk)))fk=null;
+    if(fk){ziel=null;fz=zeit;if(fl&&fl.contains(fk)&&zeit-fr<90)fk=null;else fw=setTimeout(farbeAn,WARTEN);return} /* die Leiste rollt noch: nichts zeigen */
+    warte=setTimeout(zeigen,WARTEN)}
   function zeigen(){clearTimeout(warte);if(alt||!ziel)return;if(Math.abs(scrollY-sy)>2){ziel=null;return}for(var q=ziel;q&&q.nodeType===1&&q!==document.body;q=q.parentElement)if(q.scrollWidth>q.clientWidth+8&&/^(x|both|inline)/.test(getComputedStyle(q).scrollSnapType)){ziel=null;return} /* Karten in einer Leiste mit scroll-snap bekommen nichts, sonst springt sie zurueck (Holly 23.12) */zeit=Date.now();alt=[];
     for(var n=ziel;n&&n.nodeType===1&&n!==document.body;n=n.parentElement){n.classList.add(K);alt.push(n)}}
-  function los(){zeigen();if(!alt)return;clearTimeout(ab);ab=setTimeout(weg,Math.max(120,MIN-(Date.now()-zeit)))}
+  function los(){if(fk){farbeAn();clearTimeout(fa);fa=setTimeout(farbeWeg,Math.max(120,MIN-(Date.now()-fz)));return}zeigen();if(!alt)return;clearTimeout(ab);ab=setTimeout(weg,Math.max(120,MIN-(Date.now()-zeit)))}
   function start(){bauen();var o={passive:true,capture:true};
     addEventListener('touchstart',an,o);
-    addEventListener('touchmove',function(e){var p=e.touches[0];if((alt||ziel)&&Math.abs(p.clientX-x0)+Math.abs(p.clientY-y0)>WEG)weg()},o);
-    addEventListener('scroll',function(e){if(e.target!==document)return;rollt=Date.now();if(ziel&&!alt&&Math.abs(scrollY-sy)>2){clearTimeout(warte);ziel=null}},o);
+    addEventListener('touchmove',function(e){var p=e.touches[0];if((alt||ziel||fk)&&Math.abs(p.clientX-x0)+Math.abs(p.clientY-y0)>WEG)weg()},o);
+    addEventListener('scroll',function(e){if(e.target!==document){fl=e.target;fr=Date.now();if(fk&&!fa&&fl.contains&&fl.contains(fk))farbeWeg();return}rollt=Date.now();if(fk&&!fa&&Math.abs(scrollY-sy)>2)farbeWeg();if(ziel&&!alt&&Math.abs(scrollY-sy)>2){clearTimeout(warte);ziel=null}},o);
     addEventListener('touchend',los,o);addEventListener('touchcancel',weg,o);
     addEventListener('pointermove',function(e){if(e.pointerType==='mouse'){if(Date.now()-zeit>1200)H.classList.remove(F);return}
+      if(fk&&!fa&&Math.max(Math.abs(e.clientX-x0),Math.abs(e.clientY-y0))>3)clearTimeout(fw);
       if(ziel&&!alt&&Math.max(Math.abs(e.clientX-x0),Math.abs(e.clientY-y0))>3)clearTimeout(warte)},o)} /* sehr langsames Blättern: Chrome schickt die ersten 15 Punkte kein touchmove, pointermove schon. ziel bleibt, damit kurzes Tippen antwortet (BA Barber 24.12) */ /* echte Maus: wieder wie am Computer */
   if(document.readyState==='complete')start();else addEventListener('load',start);
 })();
