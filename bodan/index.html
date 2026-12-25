@@ -499,14 +499,14 @@ footer .logo{width:86px;height:26px;color:var(--creme)}
 </style>
 <style id="jr-link-css">[data-jr]{cursor:pointer;pointer-events:auto!important}.jr-link{color:inherit;font:inherit;text-decoration:none;cursor:pointer}.jr-link:hover,.jr-link:focus-visible{text-decoration:underline;text-underline-offset:2px}</style><script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
-<style id="jr-fuss-css">/* 06.12 Julia: Fusszeile mit Link zu uns statt Entwurf-Leiste */.jr-fuss a{color:inherit!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:2px!important;border:0!important;background:none!important;box-shadow:none!important}.jr-fuss a{white-space:nowrap}.jr-fuss a:hover{opacity:.75}.jr-fuss-z{display:block;width:100%;flex-basis:100%;text-align:center;font-size:13px;line-height:1.5;padding:10px 16px 12px}</style><style id="recht-22-12">/* 22.12: Impressum und Datenschutz wie auf den Nachbarseiten */
+<style id="jr-fuss-css">.jr-fuss a{color:inherit!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:2px!important;border:0!important;background:none!important;box-shadow:none!important}.jr-fuss a{white-space:nowrap}.jr-fuss a:hover{opacity:.75}.jr-fuss-z{display:block;width:100%;flex-basis:100%;text-align:center;font-size:13px;line-height:1.5;padding:10px 16px 12px}</style><style id="recht-22-12">/* 22.12: Impressum und Datenschutz wie auf den Nachbarseiten */
 footer .recht{display:flex;gap:4px 16px}footer .recht button{border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;cursor:pointer}footer .recht button:hover{opacity:.75}
 @media (pointer:coarse){footer .recht button{padding:6px 0}}
 .rdlg{border:0;border-radius:10px;background:var(--creme);color:var(--tinte);padding:24px 24px 20px;width:min(92vw,480px);max-height:84vh;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.35)}.rdlg::backdrop{background:rgba(12,10,9,.7)}
 .rdlg h2{font:400 28px/1.15 var(--serif);margin:0 0 12px}.rdlg p{margin:0 0 10px;font-size:15.5px;line-height:1.5}
 .rdlg .rzu{margin-top:6px;border:1px solid var(--tinte);background:none;color:var(--tinte);border-radius:999px;padding:9px 18px;font:inherit;font-size:15px;cursor:pointer;min-height:42px}
 </style>
-<style id="fuss-schmal-22-12">/* 22.12 Julia: Fusszeile schmaler; Computer bleibt einzeilig wie bisher */
+<style id="fuss-schmal-22-12">
 @media (max-width:1099px){footer{padding:16px 0 calc(16px + env(safe-area-inset-bottom))}footer .wrap{row-gap:6px}}
 </style>
 </head>
@@ -750,7 +750,7 @@ var sz=klebe.querySelector('.szene'),et=klebe.querySelector('.eintritt'),vh=kleb
 klebe.insertBefore(ag,na);
 var bi=sz.querySelector('img');bi.addEventListener('load',function(){render(p)});
 sl.style.transition='none';hw.style.transition='opacity .3s ease';
-/* Texte nur ganz oder gar nicht: Zustand per Schwelle, Ein-/Ausblenden über Zeit (Julia: kein halbdurchsichtiger Titel beim Anhalten) */
+
 na.style.transition='opacity .45s ease,visibility .45s';na.style.transform='none';et.style.transition='opacity .4s ease';if(vh)vh.style.transition='opacity .4s ease';fz.style.transition='opacity .35s ease,visibility .35s';
 function cl(x){return x<0?0:x>1?1:x}
 function eo(t){return 1-Math.pow(1-t,3)}
@@ -1126,7 +1126,7 @@ html .knopf.jr-beruehrt,html .knopf.gold.jr-beruehrt.jr-beruehrt,.kopf nav a.jr-
 </style>
 <script id="jr-tippen">window.JR_TIPP={nicht:'.szene,.vorhang,.schleier,.wandfoto,.raumbild>img'};
 /* tippen_22 (Regeln wie tippen_v4): Die Berührung wirkt erst, wenn der Finger 0,2 s ruht oder ohne Bewegung losgelassen wurde. Beim Scrollen ändert sich nichts. Text antwortet nur mit Farbe, ein Foto wird einmal ruhig grösser. */
-/* keinblau: mehrfach geklickt wird nichts blau markiert, auch das Foto nicht. Gilt auch am Computer, darum vor der Abfrage auf Touch (Jack 24.12) */
+
 (function(){
   if(document.getElementById('keinblau'))return;
   var t=document.createElement('style');t.id='keinblau';t.textContent='img,svg,canvas,button,figure{-webkit-user-select:none;user-select:none}p svg,li svg,address svg{-webkit-user-select:auto;user-select:auto}figure p,figure blockquote,figcaption{-webkit-user-select:text;user-select:text}';document.head.appendChild(t);
@@ -1191,7 +1191,7 @@ html .knopf.jr-beruehrt,html .knopf.gold.jr-beruehrt.jr-beruehrt,.kopf nav a.jr-
     addEventListener('scroll',function(e){if(e.target!==document)return;rollt=Date.now();if(ziel&&!alt&&Math.abs(scrollY-sy)>2){clearTimeout(warte);ziel=null}},o);
     addEventListener('touchend',los,o);addEventListener('touchcancel',weg,o);
     addEventListener('pointermove',function(e){if(e.pointerType==='mouse'){if(Date.now()-zeit>1200)H.classList.remove(F);return}
-      if(ziel&&!alt&&Math.max(Math.abs(e.clientX-x0),Math.abs(e.clientY-y0))>3)clearTimeout(warte)},o)} /* sehr langsames Blättern: Chrome schickt die ersten 15 Punkte kein touchmove, pointermove schon. ziel bleibt, damit kurzes Tippen antwortet (Holly 24.12) */
+      if(ziel&&!alt&&Math.max(Math.abs(e.clientX-x0),Math.abs(e.clientY-y0))>3)clearTimeout(warte)},o)} 
   if(document.readyState==='complete')start();else addEventListener('load',start);
 })();</script>
 </body>
