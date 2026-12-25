@@ -438,7 +438,7 @@ background:linear-gradient(to bottom left,#0000 calc(50% - .7px),rgba(22,9,2,.8)
 .paket .btn:focus-visible{outline-color:#fdf0d8}
 @media(hover:hover) and (pointer:fine){.paket{user-select:none;-webkit-user-select:none}}
 
-/* Holly 16.12: Telefon, Block 1 und 2 auf demselben Putz ohne Naht; Luft vor Kontakt halbiert */
+
 @media(max-width:899px){.stage{background:var(--decke) url(img/putz_dunkel.webp) 50% 100%/560px auto}}
 @media(min-width:761px){section.contact{padding-top:28px}}
 @media(max-width:760px){section.contact{padding-top:12px}}
@@ -999,7 +999,7 @@ if("IntersectionObserver" in window&&!ruhig){
 </style>
 <style id="jr-telefon-24-12">.jr-fuss .bes{white-space:nowrap}@media(max-width:779px){.foot .jr-fuss .bes{flex-basis:100%;text-align:center}.foot .jr-fuss .bp{display:none}}@media(min-width:780px) and (max-width:899px){.foot{column-gap:16px;padding-inline:18px}}@media(max-width:599px){.foot .jr-fuss .bes{margin-top:4px}}@media(max-width:899px){.foot .jr-fuss a{position:relative}.foot .jr-fuss a::before{content:"";position:absolute;left:-6px;right:-6px;top:-3px;bottom:-8px}}</style>
 <script id="jr-tippen">/* tippen_22 (Regeln wie tippen_v4): Die Berührung wirkt erst, wenn der Finger 0,2 s ruht oder ohne Bewegung losgelassen wurde. Beim Scrollen ändert sich nichts. Text antwortet nur mit Farbe, ein Foto wird einmal ruhig grösser. */
-/* keinblau: mehrfach geklickt wird nichts blau markiert, auch das Foto nicht. Gilt auch am Computer, darum vor der Abfrage auf Touch (Jack 24.12) */
+
 (function(){
   if(document.getElementById('keinblau'))return;
   var t=document.createElement('style');t.id='keinblau';t.textContent='img,svg,canvas,button,figure{-webkit-user-select:none;user-select:none}p svg,li svg,address svg{-webkit-user-select:auto;user-select:auto}figure p,figure blockquote,figcaption{-webkit-user-select:auto;user-select:auto}';document.head.appendChild(t);
@@ -1064,7 +1064,7 @@ if("IntersectionObserver" in window&&!ruhig){
     addEventListener('scroll',function(e){if(e.target!==document)return;rollt=Date.now();if(ziel&&!alt&&Math.abs(scrollY-sy)>2){clearTimeout(warte);ziel=null}},o);
     addEventListener('touchend',los,o);addEventListener('touchcancel',weg,o);
     addEventListener('pointermove',function(e){if(e.pointerType==='mouse'){if(Date.now()-zeit>1200)H.classList.remove(F);return}
-      if(ziel&&!alt&&Math.max(Math.abs(e.clientX-x0),Math.abs(e.clientY-y0))>3)clearTimeout(warte)},o)} /* sehr langsames Blättern: Chrome schickt die ersten 15 Punkte kein touchmove, pointermove schon. ziel bleibt, damit kurzes Tippen antwortet (Holly 24.12) */
+      if(ziel&&!alt&&Math.max(Math.abs(e.clientX-x0),Math.abs(e.clientY-y0))>3)clearTimeout(warte)},o)} 
   if(document.readyState==='complete')start();else addEventListener('load',start);
 })();</script>
 </body>
