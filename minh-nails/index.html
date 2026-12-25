@@ -454,7 +454,7 @@ footer .legal h3{font-family:var(--sans);color:var(--ink);font-size:16px;font-we
 @media (max-width:760px){html body #set{padding-top:28px;padding-bottom:28px}}
 </style>
 <style id="jr-link-css">[data-jr]{cursor:pointer;pointer-events:auto!important}.jr-link{color:inherit;font:inherit;text-decoration:none;cursor:pointer}.jr-link:hover,.jr-link:focus-visible{text-decoration:underline;text-underline-offset:2px}</style>
-<style id="jr-fuss-css">/* 06.12 Julia: Fusszeile mit Link zu uns statt Entwurf-Leiste */.jr-fuss a{color:inherit!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:2px!important;border:0!important;background:none!important;box-shadow:none!important}.jr-fuss a{white-space:nowrap}.jr-fuss a:hover{opacity:.75}.jr-fuss-z{display:block;width:100%;flex-basis:100%;text-align:center;font-size:13px;line-height:1.5;padding:10px 16px 12px}</style><style id="faktur1-12-12">/* Julia 12.12: Faktur 1 (Putz von My Beauty Home) im Mintton dieser Seite, ganze Seite, ohne Kanten zwischen den Blöcken */
+<style id="jr-fuss-css">.jr-fuss a{color:inherit!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:2px!important;border:0!important;background:none!important;box-shadow:none!important}.jr-fuss a{white-space:nowrap}.jr-fuss a:hover{opacity:.75}.jr-fuss-z{display:block;width:100%;flex-basis:100%;text-align:center;font-size:13px;line-height:1.5;padding:10px 16px 12px}</style><style id="faktur1-12-12">
 body{background-color:#EEF6F4;background-image:url(img/bg_putz_minh.webp);background-size:640px 640px}
 .top{background:#EEF6F4 url(img/bg_putz_minh.webp) 0 0/640px 640px;-webkit-backdrop-filter:none;backdrop-filter:none}
 .svc{background:radial-gradient(50% 45% at 0% 40%,rgba(159,211,204,.30),transparent 70%),radial-gradient(45% 40% at 100% 62%,rgba(205,232,226,.45),transparent 70%)}
@@ -1229,7 +1229,7 @@ html body .ks-side .ks-res{margin-top:4px;padding:14px 0 0;gap:12px}}
 @media (max-width:900px){html body .ks-mini{width:92px;height:72px;aspect-ratio:auto}html body .ks-mini img{position:absolute;max-width:none;width:148%;height:auto;left:-28px;top:-21px;object-fit:fill}}
 @media (min-width:901px) and (max-height:500px){html body .ks-mini{display:block;width:92px;height:72px;aspect-ratio:auto}html body .ks-mini img{position:absolute;max-width:none;width:148%;height:auto;left:-28px;top:-21px;object-fit:fill}}
 </style>
-<style id="minh-fuss-22-12">/* 22.12 Julia: Fusszeile schmaler */
+<style id="minh-fuss-22-12">
 html body footer{padding:14px 0 16px}
 footer .wrap.fz{gap:6px 24px}
 footer .fz .jr-fuss-z{width:auto;flex-basis:auto;margin-left:auto;padding:0;text-align:right;line-height:1.5}
@@ -1244,7 +1244,7 @@ t.addEventListener('touchstart',e=>{if(e.touches.length!==1){x0=null;return}x0=e
 t.addEventListener('touchend',e=>{if(x0===null)return;const c=e.changedTouches[0],dx=c.clientX-x0,dy=c.clientY-y0;x0=null;
  if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)*1.2)return;const z=z0+(dx<0?1:-1);if(z<0||z>=t.children.length)return;ziel=z;zt=setTimeout(hin,140)},{passive:true});
 t.addEventListener('touchcancel',()=>{x0=null},{passive:true});t.addEventListener('scrollend',()=>{if(ziel>=0){clearTimeout(zt);hin()}});})();</script>
-<script id="keinblau-js">/* keinblau: mehrfach geklickt wird nichts blau markiert, auch das Foto nicht. Gilt auch am Computer, darum vor der Abfrage auf Touch (Jack 24.12) */
+<script id="keinblau-js">
 (function(){
   if(document.getElementById('keinblau'))return;
   var t=document.createElement('style');t.id='keinblau';t.textContent='img,svg,canvas,button,figure{-webkit-user-select:none;user-select:none}';document.head.appendChild(t);
@@ -1319,7 +1319,7 @@ t.addEventListener('touchcancel',()=>{x0=null},{passive:true});t.addEventListene
     requestAnimationFrame(function(){a.forEach(function(e){e.jrT[0]?e.style.setProperty('transition',e.jrT[0],e.jrT[1]):e.style.removeProperty('transition')})})}
   function an(e){weg();if(e.touches.length>1||Date.now()-rollt<90)return;sy=scrollY;
     var p=e.touches[0],t=e.target;if(!t||t.nodeType!==1)return;x0=p.clientX;y0=p.clientY;zeit=Date.now();ziel=[t,{clientX:x0,clientY:y0}];warte=setTimeout(function(){requestAnimationFrame(function(){if(ziel&&!ziel.n)warte=setTimeout(zeigen,0)})},190)}
-  function zeigen(){clearTimeout(warte);if(alt||!ziel)return;if(Math.abs(scrollY-sy)>2){ziel=null;return}for(var q=ziel[0];q&&q.nodeType===1&&q!==document.body;q=q.parentElement)if(q.scrollWidth>q.clientWidth+8&&/^(x|both|inline)/.test(getComputedStyle(q).scrollSnapType)){ziel=null;return} /* Karten in einer Leiste mit scroll-snap bekommen nichts, sonst springt sie zurueck (Holly 23.12) */var t=ziel[0],p=ziel[1];zeit=Date.now();alt=[];roll=streifen(t);
+  function zeigen(){clearTimeout(warte);if(alt||!ziel)return;if(Math.abs(scrollY-sy)>2){ziel=null;return}for(var q=ziel[0];q&&q.nodeType===1&&q!==document.body;q=q.parentElement)if(q.scrollWidth>q.clientWidth+8&&/^(x|both|inline)/.test(getComputedStyle(q).scrollSnapType)){ziel=null;return} var t=ziel[0],p=ziel[1];zeit=Date.now();alt=[];roll=streifen(t);
     for(var n=t;n&&n.nodeType===1&&n!==document.body;n=n.parentElement){n.classList.add(K);alt.push(n)}
     gross(t);if(EIN.an)try{EIN.an(t,p)}catch(f){}}
   function los(){zeigen();if(!alt)return;clearTimeout(ab);ab=setTimeout(weg,Math.max(120,MIN-(Date.now()-zeit)))}
