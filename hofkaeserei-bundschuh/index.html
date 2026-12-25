@@ -632,7 +632,7 @@ body:before{position:absolute!important;inset:0!important;z-index:-1;background:
 .days{margin-top:24px}
 @media (max-width:700px){.day .today{top:-12px;font-size:8px;letter-spacing:.06em;padding:2px 5px}.days{margin-top:20px!important}}
 @media (max-width:440px){.medal h3{font-size:16.5px!important;line-height:1.2}}
-/* Tablet mit Touch wie Telefon (Julia 23.11): Stimmen ohne Pfeile, Wischen + Punkte */
+
 @media (hover:none) and (pointer:coarse) and (max-width:1100px){.arr{display:none!important}.rail-wrap{padding:0!important}.dots{display:flex!important}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.h-line{opacity:1;transform:none}}
 .famimg{position:relative}.famimg .fcap{position:absolute;left:12px;bottom:10px;font-size:11.5px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7)}
@@ -707,7 +707,7 @@ html:not(.kh) .krinde{display:block}
 
 @media (max-width:653.98px){.entwurf{font-size:12px!important;line-height:1.3!important;padding:7px 8px!important;min-height:0!important}}
 </style>
-<style id="jr-fuss-css">/* 06.12 Julia: Fusszeile mit Link zu uns statt Entwurf-Leiste */.jr-fuss a{color:inherit!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:2px!important;border:0!important;background:none!important;box-shadow:none!important}.jr-fuss a{white-space:nowrap}.jr-fuss a:hover{opacity:.75}.jr-fuss-z{display:block;width:100%;flex-basis:100%;text-align:center;font-size:13px;line-height:1.5;padding:10px 16px 12px}</style><style>@media(min-width:1001px){.hero h1{font-size:clamp(44px,4.7vw,76px)!important}}.famgrid>*,.calc,.calc>*,.ktxt,.contact-row{min-width:0}main{overflow-x:clip}@media(max-width:340px){.famgrid{grid-template-columns:minmax(0,1fr)!important}.hofs .plank{grid-template-columns:88px minmax(0,1fr)!important}.hofs .plank .yr{font-size:19px!important}.contact-row .btn{max-width:100%}}.hofs .plank{grid-template-columns:150px 1fr}.hofs .plank .yr{font-size:30px}@media(max-width:700px){.hofs .plank{grid-template-columns:104px 1fr}.hofs .plank .yr{font-size:22px}}
+<style id="jr-fuss-css">.jr-fuss a{color:inherit!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:2px!important;border:0!important;background:none!important;box-shadow:none!important}.jr-fuss a{white-space:nowrap}.jr-fuss a:hover{opacity:.75}.jr-fuss-z{display:block;width:100%;flex-basis:100%;text-align:center;font-size:13px;line-height:1.5;padding:10px 16px 12px}</style><style>@media(min-width:1001px){.hero h1{font-size:clamp(44px,4.7vw,76px)!important}}.famgrid>*,.calc,.calc>*,.ktxt,.contact-row{min-width:0}main{overflow-x:clip}@media(max-width:340px){.famgrid{grid-template-columns:minmax(0,1fr)!important}.hofs .plank{grid-template-columns:88px minmax(0,1fr)!important}.hofs .plank .yr{font-size:19px!important}.contact-row .btn{max-width:100%}}.hofs .plank{grid-template-columns:150px 1fr}.hofs .plank .yr{font-size:30px}@media(max-width:700px){.hofs .plank{grid-template-columns:104px 1fr}.hofs .plank .yr{font-size:22px}}
 .recht{display:inline-flex;gap:16px}.recht button{background:none;border:0;padding:6px 0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.recht button:hover{color:var(--gold2)}
 dialog{border:0;border-radius:22px;padding:28px;max-width:min(520px,90vw);background:var(--milk);color:var(--ink);margin:auto}dialog::backdrop{background:rgba(20,16,11,.6)}dialog h2{font-size:30px;margin:0 0 12px}</style><script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
@@ -815,7 +815,7 @@ dialog .nw{white-space:nowrap}
  #kaese .head,#kaese .scale{grid-column:1/-1}#kaese .kpic{max-height:none!important}#kaese .ktxt{order:2;margin-top:0}}
 @media (orientation:landscape) and (max-height:500px){html.kh .hero h1{text-shadow:0 0 6px #fbf5e8,0 0 14px #fbf5e8,0 0 24px #fbf5e8}}
 </style>
-<style id="jr-weg-css">/* 16.12 Julia: nichts schwebt ueber dem Text */
+<style id="jr-weg-css">
 html:not(.jr-oben) body .kswitch.kfloat.kfloat:not(#zz){display:none!important}
 </style>
 <style id="maus-zone-22-12">
@@ -1412,7 +1412,7 @@ const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){i
 (function(){var L=[].slice.call(document.querySelectorAll('#kpic>img'));function eins(){var i=L.shift();if(!i)return;i.loading='eager';var w=function(){setTimeout(eins,60)};(i.decode?i.decode():Promise.resolve()).then(w,w)}
 function los(){setTimeout(eins,200)}if(document.readyState==='complete')los();else addEventListener('load',los)})();</script>
 <script id="jr-tippen">/* tippen_22 (Regeln wie tippen_v4): Die Berührung wirkt erst, wenn der Finger 0,2 s ruht oder ohne Bewegung losgelassen wurde. Beim Scrollen ändert sich nichts. Text antwortet nur mit Farbe, ein Foto wird einmal ruhig grösser. */
-/* keinblau: mehrfach geklickt wird nichts blau markiert, auch das Foto nicht. Gilt auch am Computer, darum vor der Abfrage auf Touch (Jack 24.12) */
+
 (function(){
   if(document.getElementById('keinblau'))return;
   var t=document.createElement('style');t.id='keinblau';t.textContent='img,svg,canvas,button,figure{-webkit-user-select:none;user-select:none}p svg,li svg,address svg{-webkit-user-select:auto;user-select:auto}figure p,figure blockquote,figcaption{-webkit-user-select:auto;user-select:auto}';document.head.appendChild(t);
@@ -1477,7 +1477,7 @@ function los(){setTimeout(eins,200)}if(document.readyState==='complete')los();el
     addEventListener('scroll',function(e){if(e.target!==document)return;rollt=Date.now();if(ziel&&!alt&&Math.abs(scrollY-sy)>2){clearTimeout(warte);ziel=null}},o);
     addEventListener('touchend',los,o);addEventListener('touchcancel',weg,o);
     addEventListener('pointermove',function(e){if(e.pointerType==='mouse'){if(Date.now()-zeit>1200)H.classList.remove(F);return}
-      if(ziel&&!alt&&Math.max(Math.abs(e.clientX-x0),Math.abs(e.clientY-y0))>3)clearTimeout(warte)},o)} /* sehr langsames Blättern: Chrome schickt die ersten 15 Punkte kein touchmove, pointermove schon. ziel bleibt, damit kurzes Tippen antwortet (Holly 24.12) */
+      if(ziel&&!alt&&Math.max(Math.abs(e.clientX-x0),Math.abs(e.clientY-y0))>3)clearTimeout(warte)},o)} 
   if(document.readyState==='complete')start();else addEventListener('load',start);
 })();</script>
 </body>
