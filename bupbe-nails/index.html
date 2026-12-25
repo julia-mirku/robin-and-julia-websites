@@ -235,7 +235,7 @@ dialog{width:min(560px,calc(100% - 32px));max-height:86vh;border:0;border-radius
 <link rel="preload" as="image" href="kopf_klein.webp" media="(max-width:560px)">
 <link rel="preload" as="image" href="kopf_kurz.webp" media="(min-width:561px)">
 <style id="kopf-lack">
-/* 21.12: Kopfzeile aus Lack (Julia: Variante A) */
+
 .top{background:linear-gradient(#e2aea5,#e2aea5) 0 0/100% 58px no-repeat}.top.fest{box-shadow:none}.top.weg{transform:translateY(calc(-100% - 90px))}
 /* unten der Lack mit kurzen Nasen, darueber derselbe mit langen Tropfen */
 .top::before,.top::after{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:200px;pointer-events:none;background:url(kopf_kurz.webp) 0 0/max(2600px,100vw) auto no-repeat}
@@ -422,7 +422,7 @@ $("#jetzt").textContent=tx;$("#pkt").classList.toggle("aus",!offen)}uhr()})()</s
 <script>
 (function(){"use strict";
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))},R=document.documentElement,B=document.body;
-/* Kopfzeile: bleibt bis zur «Auswahl» mit den Beispielen stehen (Julia, 23.12), danach runter weg, rauf wieder da */
+
 var top_=$("#top"),bei=$("#ton"),ly=scrollY,still=0,tk=0;
 function sc(){tk=0;var y=scrollY;top_.classList.toggle("fest",y>60);if(Date.now()>still&&Math.abs(y-ly)>6){top_.classList.toggle("weg",y>ly&&bei.getBoundingClientRect().top<130);ly=y}else if(Date.now()<=still)ly=y}
 addEventListener("scroll",function(){if(!tk)tk=requestAnimationFrame(sc)},{passive:true});sc();
@@ -504,8 +504,7 @@ $$("dialog").forEach(function(g){g.addEventListener("close",function(){B.classLi
 </script>
 <style>.rab .ab2{display:block;margin:0;font-size:20px;font-weight:600;color:var(--pf)}</style>
 <style id="ideen-auto">
-/* 15.12: Lacktropfen und nasser Lack. Das flüssige Silber der Nägel vom ersten Bild liegt auf der Seite, dazu Nude und Rosenholz.
-   Grund: blasse Rillen vom body, durchgehend bis unten (Julia 21.12.). */
+
 .unten{position:relative;z-index:1;isolation:isolate;overflow-x:clip}
 .fuss{position:relative;z-index:0}
 .lack{position:absolute;z-index:-1;max-width:none;height:auto;pointer-events:none;user-select:none}
@@ -957,7 +956,7 @@ const P=punkte(t),i=rund(P,g.a),z=P[i+d];if(z===undefined)return;const n=++lauf,
 const weiter=()=>(rund(P,t.scrollLeft)-i)*d>0,hin=()=>{ziel={t,p:z,z:performance.now()};t.scrollTo({left:z,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})};
 const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){if(!weiter())hin();return}still=h>1?0:still+1;if(still>7){if(!weiter())hin();return}if(performance.now()-t0<2500)requestAnimationFrame(sieh)};requestAnimationFrame(sieh)},o)})();</script>
 <script id="jr-tippen">/* tippen_22 (Regeln wie tippen_v4): Die Berührung wirkt erst, wenn der Finger 0,2 s ruht oder ohne Bewegung losgelassen wurde. Beim Scrollen ändert sich nichts. Text antwortet nur mit Farbe, ein Foto wird einmal ruhig grösser. */
-/* keinblau: mehrfach geklickt wird nichts blau markiert, auch das Foto nicht. Gilt auch am Computer, darum vor der Abfrage auf Touch (Jack 24.12) */
+
 (function(){
   if(document.getElementById('keinblau'))return;
   var t=document.createElement('style');t.id='keinblau';t.textContent='img,svg,canvas,button,figure{-webkit-user-select:none;user-select:none}p svg,li svg,address svg{-webkit-user-select:auto;user-select:auto}figure p,figure blockquote,figcaption{-webkit-user-select:text;user-select:text}';document.head.appendChild(t);
@@ -1022,7 +1021,7 @@ const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){i
     addEventListener('scroll',function(e){if(e.target!==document)return;rollt=Date.now();if(ziel&&!alt&&Math.abs(scrollY-sy)>2){clearTimeout(warte);ziel=null}},o);
     addEventListener('touchend',los,o);addEventListener('touchcancel',weg,o);
     addEventListener('pointermove',function(e){if(e.pointerType==='mouse'){if(Date.now()-zeit>1200)H.classList.remove(F);return}
-      if(ziel&&!alt&&Math.max(Math.abs(e.clientX-x0),Math.abs(e.clientY-y0))>3)clearTimeout(warte)},o)} /* sehr langsames Blättern: Chrome schickt die ersten 15 Punkte kein touchmove, pointermove schon. ziel bleibt, damit kurzes Tippen antwortet (Holly 24.12) */
+      if(ziel&&!alt&&Math.max(Math.abs(e.clientX-x0),Math.abs(e.clientY-y0))>3)clearTimeout(warte)},o)} 
   if(document.readyState==='complete')start();else addEventListener('load',start);
 })();</script>
 </body>
