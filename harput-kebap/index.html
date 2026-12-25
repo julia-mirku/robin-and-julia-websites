@@ -1155,7 +1155,7 @@ const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){i
 html .fab.text-da:not(#zz){opacity:0!important;pointer-events:none!important;transform:translateY(12px)!important}}</style>
 <script id="jr-anruf">/* Runder Anrufknopf: verschwindet, solange unter ihm Text liegt; ganz unten hat er eigenen Platz */(function(){var f=document.querySelector(".fab"),T=document.querySelectorAll("#bilder figcaption,#gaeste,#zeiten,body>footer"),da=new Set,o=null,b=0;if(!f||!T.length||!window.IntersectionObserver)return;function an(){if(innerWidth===b&&o)return;b=innerWidth;if(o)o.disconnect();da.clear();o=new IntersectionObserver(function(es){es.forEach(function(e){da[e.isIntersecting?"add":"delete"](e.target)});f.classList.toggle("text-da",da.size>0)},{rootMargin:"-"+(innerHeight-86)+"px 0px 0px 0px"});T.forEach(function(t){o.observe(t)})}an();addEventListener("resize",an)})()</script>
 <script id="jr-tippen">/* tippen_22 (Regeln wie tippen_v4): Die Berührung wirkt erst, wenn der Finger 0,2 s ruht oder ohne Bewegung losgelassen wurde. Beim Scrollen ändert sich nichts. Text antwortet nur mit Farbe, ein Foto wird einmal ruhig grösser. */
-/* keinblau: mehrfach geklickt wird nichts blau markiert, auch das Foto nicht. Gilt auch am Computer, darum vor der Abfrage auf Touch (Jack 24.12) */
+
 (function(){
   if(document.getElementById('keinblau'))return;
   var t=document.createElement('style');t.id='keinblau';t.textContent='img,svg,canvas,button,figure{-webkit-user-select:none;user-select:none}p svg,li svg,address svg{-webkit-user-select:auto;user-select:auto}figure p,figure blockquote,figcaption{-webkit-user-select:text;user-select:text}';document.head.appendChild(t);
@@ -1220,7 +1220,7 @@ html .fab.text-da:not(#zz){opacity:0!important;pointer-events:none!important;tra
     addEventListener('scroll',function(e){if(e.target!==document)return;rollt=Date.now();if(ziel&&!alt&&Math.abs(scrollY-sy)>2){clearTimeout(warte);ziel=null}},o);
     addEventListener('touchend',los,o);addEventListener('touchcancel',weg,o);
     addEventListener('pointermove',function(e){if(e.pointerType==='mouse'){if(Date.now()-zeit>1200)H.classList.remove(F);return}
-      if(ziel&&!alt&&Math.max(Math.abs(e.clientX-x0),Math.abs(e.clientY-y0))>3)clearTimeout(warte)},o)} /* sehr langsames Blättern: Chrome schickt die ersten 15 Punkte kein touchmove, pointermove schon. ziel bleibt, damit kurzes Tippen antwortet (Holly 24.12) */
+      if(ziel&&!alt&&Math.max(Math.abs(e.clientX-x0),Math.abs(e.clientY-y0))>3)clearTimeout(warte)},o)} 
   if(document.readyState==='complete')start();else addEventListener('load',start);
 })();</script>
 </body>
