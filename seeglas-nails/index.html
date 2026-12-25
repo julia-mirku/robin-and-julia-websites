@@ -316,12 +316,12 @@ section{position:relative;scroll-margin-top:70px}
 .car-btn{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:#fff;display:grid;place-items:center;transition:background .2s,border-color .2s,box-shadow .2s,opacity .2s}
 .car-btn svg{width:20px;height:20px}
 .car-btn:disabled{opacity:.35;cursor:default}
-/* 18f (Julia 24.11): Pfeile links und rechts der Leiste, mittig zur Höhe – nicht darunter */
+
 .carousel .car-btn{position:absolute;top:calc(50% - 17px);transform:translateY(-50%);z-index:3;box-shadow:0 6px 18px rgba(60,40,20,.13)}
 .carousel .car-btn.prev{left:-68px}.carousel .car-btn.next{right:-68px}
 .carousel .car-nav{min-height:9px}
 @media (max-width:1319px){.carousel{padding-inline:62px}.carousel .car-btn.prev{left:0}.carousel .car-btn.next{right:0}}
-/* Telefon (auch quer): keine Pfeile, nur Wischen und Punkte (Julia 24.11) */
+
 @media (max-width:620px),(pointer:coarse) and (max-height:500px){.carousel{padding-inline:0}.carousel .car-btn{display:none}}
 .dots{display:flex;gap:8px}
 .dots button{width:9px;height:9px;border-radius:9px;background:var(--line);transition:width .35s var(--ease),background .35s}
@@ -441,7 +441,7 @@ body.lb-open{overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 
-/* Abstände zwischen den Blöcken (Julia 24.11): höchstens ~120 px Computer, ~90 px Telefon */
+
 :root{--sy:clamp(34px,4vw,54px)}
 .sec,#atelier.sec{padding:var(--sy) 0}
 #bewertungen.sec{padding:var(--sy) 0!important}
@@ -450,12 +450,12 @@ body.lb-open{overflow:hidden}
 /* erster Bildschirm ist zentriert und hat unten schon Luft */
 @media (min-width:901px){.hero{padding-bottom:14px;min-height:min(100svh,800px)}}
 
-/* Holly 24.11: Kopfzeile beim Scrollen dicht, über allen Ebenen; darunter weicher Auslauf statt harter Kante */
+
 .top{z-index:60}
 .top.scrolled{background:var(--pearl);backdrop-filter:none;-webkit-backdrop-filter:none}
 .top.scrolled::after{content:"";position:absolute;left:0;right:0;top:100%;height:16px;background:linear-gradient(var(--pearl),transparent);pointer-events:none}
 </style>
-<style id="jr-fuss-css">/* 06.12 Julia: Fusszeile mit Link zu uns statt Entwurf-Leiste */.jr-fuss a{color:inherit!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:2px!important;border:0!important;background:none!important;box-shadow:none!important}.jr-fuss a{white-space:nowrap}.jr-fuss a:hover{opacity:.75}.jr-fuss-z{display:block;width:100%;flex-basis:100%;text-align:center;font-size:13px;line-height:1.5;padding:10px 16px 12px}</style><script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
+<style id="jr-fuss-css">.jr-fuss a{color:inherit!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:2px!important;border:0!important;background:none!important;box-shadow:none!important}.jr-fuss a{white-space:nowrap}.jr-fuss a:hover{opacity:.75}.jr-fuss-z{display:block;width:100%;flex-basis:100%;text-align:center;font-size:13px;line-height:1.5;padding:10px 16px 12px}</style><script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
 <style data-frueh="24-12" id="konstruktor-23-12">
 /* Hinweis zu Strass und Charms: der Platz kommt aus dem Innenabstand, nichts verschiebt sich */
@@ -2973,7 +2973,7 @@ addEventListener("scroll",f,{passive:true});addEventListener("resize",f);addEven
 .lb:not(.open){visibility:hidden;transition:opacity .3s,visibility 0s .3s}
 </style>
 <style id="fuss-schmal-22-12">
-/* Julia 22.12.: Fusszeile schmaler, moeglichst in einer Zeile */
+
 footer.foot{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 22px;font-size:13px;line-height:1.5;text-align:center;padding-top:14px!important;padding-left:max(24px,calc((100% - 1390px)/2))!important;padding-right:max(24px,calc((100% - 1390px)/2))!important}
 footer.foot .wrap{display:contents!important}
 footer.foot p,footer.foot span,footer.foot div{text-wrap:balance}
@@ -3001,7 +3001,7 @@ footer.foot .logo b{font-size:22px!important}footer.foot .jr-fuss a{border-botto
 <style id="maus-23-12">.palbtn{transition:background-color .2s,border-color .2s,color .2s}.palbtn:not([aria-expanded="true"]):hover{background-color:#DCEFEB;border-color:var(--gold);color:var(--gold)}#atelier .set-go[aria-disabled="true"]{pointer-events:auto;cursor:default;transition:opacity .2s,box-shadow .2s}#atelier .set-go[aria-disabled="true"]:hover{opacity:.72;box-shadow:0 0 0 5px rgba(125,189,180,.6)}</style>
 <script id="tippen-23-12">
 /* tippen_v4: Listen und Bilder zucken beim Scrollen nicht mehr. Die Wirkung beginnt erst, wenn der Finger 0,16 s ruht oder ohne Bewegung losgelassen wurde. (wie v3 und v2, dazu: nach dem Tippen bleibt :hover nicht kleben, auch beim Samsung mit S Pen): Auf dem Handy wirkt eine Berührung wie das Überfahren mit der Maus. Scrollen löst nichts aus. */
-/* keinblau: mehrfach geklickt wird nichts blau markiert, auch das Foto nicht. Gilt auch am Computer, darum vor der Abfrage auf Touch (Jack 24.12) */
+
 (function(){
   if(document.getElementById('keinblau'))return;
   var t=document.createElement('style');t.id='keinblau';t.textContent='img,svg,canvas,button,figure{-webkit-user-select:none;user-select:none}';document.head.appendChild(t);
@@ -3035,7 +3035,7 @@ footer.foot .logo b{font-size:22px!important}footer.foot .jr-fuss a{border-botto
   function weg(){clearTimeout(ab);clearTimeout(warte);ziel=null;if(alt){alt.forEach(function(e){e.classList.remove(K)});alt=null}}
   function an(e){if(e.touches.length>1)return weg();
     weg();H.classList.add(F);if(Date.now()-rollt<90)return;sy=scrollY; /* der Finger hält eine noch rollende Seite an: nichts zeigen (24.12.) */var p=e.touches[0];x0=p.clientX;y0=p.clientY;zeit=Date.now();ziel=e.target;warte=setTimeout(zeigen,WARTEN)}
-  function zeigen(){clearTimeout(warte);if(alt||!ziel)return;if(Math.abs(scrollY-sy)>2){ziel=null;return}for(var q=ziel;q&&q.nodeType===1&&q!==document.body;q=q.parentElement)if(q.scrollWidth>q.clientWidth+8&&/^(x|both|inline)/.test(getComputedStyle(q).scrollSnapType)){ziel=null;return} /* Karten in einer Leiste mit scroll-snap bekommen nichts, sonst springt sie zurueck (Holly 23.12) */zeit=Date.now();alt=[];
+  function zeigen(){clearTimeout(warte);if(alt||!ziel)return;if(Math.abs(scrollY-sy)>2){ziel=null;return}for(var q=ziel;q&&q.nodeType===1&&q!==document.body;q=q.parentElement)if(q.scrollWidth>q.clientWidth+8&&/^(x|both|inline)/.test(getComputedStyle(q).scrollSnapType)){ziel=null;return} zeit=Date.now();alt=[];
     for(var n=ziel;n&&n.nodeType===1&&n!==document.body;n=n.parentElement){n.classList.add(K);alt.push(n)}}
   function los(){zeigen();if(!alt)return;clearTimeout(ab);ab=setTimeout(weg,Math.max(120,MIN-(Date.now()-zeit)))}
   function start(){bauen();var o={passive:true,capture:true};
