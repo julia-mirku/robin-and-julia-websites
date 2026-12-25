@@ -256,7 +256,7 @@ main{position:relative}
 .leder .l-loch{background:radial-gradient(circle at 50% 50%,rgba(0,12,12,.85) 1.5px,rgba(0,12,12,0) 2.1px) 0 0/14px 14px,radial-gradient(circle at 50% 50%,rgba(0,12,12,.85) 1.5px,rgba(0,12,12,0) 2.1px) 7px 7px/14px 14px,radial-gradient(circle at 50% 58%,rgba(150,205,198,.3) 1.9px,rgba(150,205,198,0) 2.5px) 0 0/14px 14px,radial-gradient(circle at 50% 58%,rgba(150,205,198,.3) 1.9px,rgba(150,205,198,0) 2.5px) 7px 7px/14px 14px}
 .leder-an .dunkel,.leder-an .brett{background:none}
 .leder-an .brett::before{display:none}
-/* 15.12 Julia: der erste Block liegt auch auf Leder */
+
 .hero{background:var(--petrol) var(--jrt0) 50% 0/400px}
 .leder-an .hero{background:none}
 .kopf{background:var(--petrol) var(--jrt0) 50% 0/400px}
@@ -296,7 +296,7 @@ main{position:relative}
 @media(max-width:600px){#kontakt .kk:not(.navi){padding:20px}}
 /* Antippen auf der Karte ohne Browserrahmen, Tastatur behält ihn */
 .navi g[role=button]:focus:not(:focus-visible){outline:none}
-/* Pfeile im Inserat stehen unten am Foto, nicht auf dem Auto (Julia: wie am ersten Foto) */
+
 #detail .d-gr .pf{top:auto;bottom:12px;margin-top:0}
 /* Karten unten alle gleich breit */
 @media(min-width:1181px){.k3{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -324,7 +324,7 @@ main{position:relative}
 </style>
 <style id="titelbild-vorschau">
 .erst .auto img,.erst .abl-r img{display:none}
-/* erst Leder (Julia 16.12.), dann oeffnet der Vorhang; ist das Foto noch nicht da, liegt es dort unscharf */
+
 
 @media(max-width:820px){.hero:not(.bild-da) .buehne{background-position:50% 50%}}
 </style>
@@ -606,7 +606,7 @@ function jetzt(){var d=new Date(new Date().toLocaleString("en-US",{timeZone:"Eur
 function feier(x){var y=x.getFullYear(),t=x.getMonth()+1+"."+x.getDate();if(["5.1","8.1"].indexOf(t)>=0)return true;
 var a=y%19,b=Math.floor(y/100),c=y%100,g=Math.floor((8*b+13)/25),h=(19*a+b-Math.floor(b/4)-g+15)%30,l=(32+2*(b%4)+2*Math.floor(c/4)-h-c%4)%7,m=Math.floor((a+11*h+22*l)/451),q=h+l-7*m+114,o=new Date(y,Math.floor(q/31)-1,q%31+1);
 return [-2,1,39,50].some(function(k){var e=new Date(o);e.setDate(e.getDate()+k);return e.getMonth()+1+"."+e.getDate()===t})}
-/* 2.1. (Berchtoldstag, im Kanton Zuerich kein gesetzlicher Feiertag): ohne Angabe des Betriebs Zeiten auf Anfrage. 24. und 31.12. normale Zeiten (Julia 19.12.) */
+
 function anf(x){/* feiertage-2027 */var t=x.getMonth()+1+"."+x.getDate();return ["12.25","12.26","1.1","1.2"].indexOf(t)>=0||feier(x)}
 function plus(k){var x=new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Zurich"}));x.setHours(12,0,0,0);x.setDate(x.getDate()+k);return x}
 function zeit(k){return Z[plus(k).getDay()]}
@@ -831,7 +831,7 @@ const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){i
 <style id="jr-telefon-24-12">/* Telefon: Bewertungen seitlich, eine nach der anderen, alle gleich hoch; Fusszeile drei Zeilen */@media(max-width:600px){.haken{display:flex;align-items:stretch;gap:14px;margin:0 -20px;padding:4px 20px 34px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none}.haken::-webkit-scrollbar{display:none}.anh{flex:0 0 90%;scroll-snap-align:start;scroll-snap-stop:always}.js .anh:nth-child(n+2){opacity:1;animation:none}.fuss .w>span:first-child{display:none}}</style>
 <script id="jr-tippen">window.JR_TIPP={farbe:'.auto h3 button,.platz .spur>button',css:'.auto{transition:box-shadow .25s,transform .25s,background-color .2s}.auto:has(h3 button.jr-farbe){background-color:#c9e0dd!important}.platz .spur>button.jr-farbe::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 3px #ffffff,inset 0 0 0 5px #0b4646;pointer-events:none}html{-webkit-tap-highlight-color:transparent}.h-leiste{transition:background .2s}.h-leiste.jr-beruehrt{background:#17686a!important}.navi g[role=button] circle.o{transition:stroke .2s,stroke-width .2s}.navi g[role=button].jr-beruehrt{filter:brightness(1.35)}.navi g[role=button].jr-beruehrt circle.o{stroke:#fff!important;stroke-width:6px!important}'};
 /* tippen_22 (Regeln wie tippen_v4): Die Berührung wirkt erst, wenn der Finger 0,16 s ruht oder ohne Bewegung losgelassen wurde. Beim Scrollen ändert sich nichts. Text antwortet nur mit Farbe, ein Foto wird einmal ruhig grösser. */
-/* keinblau: mehrfach geklickt wird nichts blau markiert, auch das Foto nicht. Gilt auch am Computer, darum vor der Abfrage auf Touch (Jack 24.12) */
+
 (function(){
   if(document.getElementById('keinblau'))return;
   var t=document.createElement('style');t.id='keinblau';t.textContent='img,svg,canvas,button,figure{-webkit-user-select:none;user-select:none}p svg,li svg,address svg{-webkit-user-select:auto;user-select:auto}';document.head.appendChild(t);
@@ -902,7 +902,7 @@ const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){i
     addEventListener('touchend',los,o);addEventListener('touchcancel',weg,o);
     addEventListener('pointermove',function(e){if(e.pointerType==='mouse'){if(Date.now()-zeit>1200)H.classList.remove(F);return}
       if(fk&&!fa&&Math.max(Math.abs(e.clientX-x0),Math.abs(e.clientY-y0))>3)clearTimeout(fw);
-      if(ziel&&!alt&&Math.max(Math.abs(e.clientX-x0),Math.abs(e.clientY-y0))>3)clearTimeout(warte)},o)} /* sehr langsames Blättern: Chrome schickt die ersten 15 Punkte kein touchmove, pointermove schon. ziel bleibt, damit kurzes Tippen antwortet (Holly 24.12) */
+      if(ziel&&!alt&&Math.max(Math.abs(e.clientX-x0),Math.abs(e.clientY-y0))>3)clearTimeout(warte)},o)} 
   if(document.readyState==='complete')start();else addEventListener('load',start);
 })();</script>
 </body>
