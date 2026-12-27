@@ -10,6 +10,10 @@
 <link rel="icon" href="img/logo.png">
 <link rel="preload" as="image" href="img/wohnzimmer.jpg">
 <script>document.documentElement.classList.add('js')</script>
+<script>/* en, ru, uk: Text erst zeigen, wenn Sprache und Schrift bereit sind. Deutsch bleibt unberührt */
+(function(){var h=document.documentElement,l=new URLSearchParams(location.search).get('lang');if(!/^(en|ru|uk)$/.test(l))return;
+h.lang=l==='en'?'en-GB':l;h.setAttribute('data-warte','');window.__zeig=function(){h.removeAttribute('data-warte')};setTimeout(window.__zeig,2500);
+if(l!=='en')['manrope','playfair-display','playfair-display-italic'].forEach(function(n){var k=document.createElement('link');k.rel='preload';k.as='font';k.type='font/woff2';k.crossOrigin='';k.href='fonts/'+n+'-cyrillic.woff2';document.head.appendChild(k)})})()</script>
 <link rel="preload" as="font" type="font/woff2" href="fonts/manrope-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/playfair-display-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/playfair-display-italic-latin.woff2" crossorigin>
@@ -639,6 +643,9 @@ footer .grev,footer .fkurz{display:none}
 }
 @media (max-width:640px){.hero>img,.drape{height:28svh;min-height:200px}}
 @media (max-width:389px){html[lang=uk] .hero>img,html[lang=uk] .drape{height:26svh}}
+</style>
+<style id="sprache-27-12">
+html[data-warte] header nav,html[data-warte] header .langs,html[data-warte] .hero .wrap,html[data-warte] .hero-tag,html[data-warte] main>section:not(.hero),html[data-warte] footer{visibility:hidden}
 </style>
 </head>
 <body>
@@ -1398,5 +1405,9 @@ document.querySelectorAll('#swatches>.sw').forEach(function(b){var h=document.cr
       if(fk&&!fa&&Math.max(Math.abs(e.clientX-x0),Math.abs(e.clientY-y0))>3)clearTimeout(fw)},o)}
   if(document.readyState==='complete')start();else addEventListener('load',start);
 })();</script>
+<script>/* zeigt den Text, sobald Schrift und Umbruch fertig sind */
+(function(){if(!window.__zeig)return;/* fonts.ready wartet in Safari auf alle Bilder, darum hier selbst umbrechen (data-lang stösst fix4 an) */
+var z=function(){try{fitGlue();sbAll();fitResult()}catch(e){}document.documentElement.setAttribute('data-lang',document.documentElement.lang);setTimeout(window.__zeig,130)};if(!document.fonts){z();return}
+var t=document.documentElement.lang==='en-GB'?'A':'\u0416';Promise.all(['400 16px Manrope','600 16px Manrope','500 30px "Playfair Display"','italic 400 30px "Playfair Display"'].map(function(f){return document.fonts.load(f,t)})).then(z,z)})()</script>
 </body>
 </html>
