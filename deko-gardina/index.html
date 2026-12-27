@@ -672,6 +672,19 @@ html body .hero-card p{order:2;margin-bottom:0}
 .proj-cta{padding-left:20px;padding-right:20px;gap:16px}
 }
 @media (max-width:359px){html[lang=de] footer .jrc{white-space:normal;text-align:center;line-height:36px}html[lang=de] footer .jrc a{min-height:36px}}
+/* Computer, en/ru/uk: Fotohöhe steht ab dem ersten Bild fest (--z Zeilen der Überschrift, --h ihre Schriftgrösse) */
+@media (min-width:981px){
+html .hero{--z:3;--h:clamp(32px,3.7vw,50px)}
+html:is([lang=en-GB],[lang=ru],[lang=uk]) .hero{min-height:max(calc(100svh - 106px),calc(430.65px + var(--z)*1.15*var(--h)))}
+html[lang=de] .hero h1 em{line-height:0} /* Kursiv der Ersatzschrift soll die Zeile nicht dehnen */
+html[data-warte] .hero .wrap{position:absolute;left:0;right:0;bottom:0}
+}
+@media (min-width:1222px){html[lang=en-GB] .hero{--z:4}}
+@supports (font:-apple-system-body){@media (min-width:1218px){html[lang=en-GB] .hero{--z:4}}}
+@media (min-width:1337px){html[lang=ru] .hero{--z:4}}
+@media (min-width:1042px){html[lang=uk] .hero{--z:4}}
+@media (min-width:1236px){html[lang=uk] .hero{--z:5}}
+@media (min-width:981px) and (min-height:761px){html[lang=ru] .hero{--z:3;--h:46px}html[lang=uk] .hero{--z:5;--h:46px}}
 </style>
 </head>
 <body>
