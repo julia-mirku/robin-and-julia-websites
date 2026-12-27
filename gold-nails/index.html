@@ -1246,6 +1246,15 @@ html:has(#sheet.open){overflow:hidden}
 <style id="erste-sekunden-24-12">/* 24.12.2026 */
 .hero.b .bgwall img{transition:transform 3s var(--ease),opacity .5s}html .hero.b .bgwall img.wartet{opacity:0!important}
 .hero.open .rise.d1{transition-delay:0s}.hero.open .rise.d2{transition-delay:.04s}.hero.open .rise.d3{transition-delay:.08s}.hero.open .rise.d4{transition-delay:.16s}.hero .ticket{transition-delay:.04s}</style>
+<style id="vorhang-telefon-27-12">/* Vorhang am Telefon: fertige Ebenen, bewegt werden nur transform und opacity */
+html.sv .akt-stage .vh .bn,html.sv .akt-stage .vh .bt,html.sv .akt-stage .vh .bs{position:absolute;left:0;top:0;transform-origin:0 0}
+html.sv .akt-stage .vh .bn{overflow:hidden}
+html.sv .akt-stage .vh .bt{width:100%;height:100%;background:#131A46 url(img/vorhang_samt_blau.webp) repeat-x}
+html.sv .akt-stage .vh .bs{width:100%;height:100%;opacity:0;background:linear-gradient(90deg,rgba(4,7,26,.62) 0,rgba(4,7,26,.18) 22%,rgba(212,217,248,.16) 48%,rgba(4,7,26,.22) 74%,rgba(4,7,26,.66) 100%)}
+.akt-stage.vh-nah .bn,.akt-stage.vh-nah .bt{will-change:transform}
+.akt-stage.vh-nah .bs{will-change:opacity}
+.akt-stage.vh-nah .cord{will-change:transform,opacity}
+</style>
 </head>
 <body>
 
@@ -1692,6 +1701,51 @@ const passt=(a,b,v)=>fern(a,b)<=({rot:28,schwarz:17}[v]||22);
 
 /* ===== Vorhang beim Scrollen (html.sv) ===== */
 if(H.classList.contains('sv')){(()=>{const stg=$('#aktStage');if(!stg)return;const L=stg.querySelector('.vh.l'),R=stg.querySelector('.vh.r');
+  /* Telefon: dieselben Bahnen als fertige Ebenen. Der schräge Saum entsteht aus transform (Rahmen gekippt, Stoff zurückgekippt), nichts wird neu gemalt */
+  if(stg.animate&&(innerWidth<700||(innerHeight<500&&matchMedia('(pointer:coarse)').matches))){
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){stg.classList.add('vh-off');window.__svAkt=fn=>fn();return}
+    const AUF=1760,ZU=400,G=.045,P=[L,R];let n=0,W=0,hh=0,bw=0,br=0,cur=0,lauf=null,offen=false,nr=0;
+    const kub=q=>q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2,hub=(u,e)=>e*(.10+.86*Math.pow(u,1.35)),eng=v=>Math.max(0,Math.min(1,v));
+    /* Weg über die Zeit: sanft an, gleichmässig, lange weich aus */
+    const WEG=(()=>{const a=[0];let c=0,i=0;while(1-c>.0008&&i<400){const d=1-c;c+=Math.min(.012,d*.075)*Math.min(1,(++i)/9);a.push(c)}a.push(1);return a})();
+    const weg=t=>{const x=eng(t)*(WEG.length-1),i=Math.min(WEG.length-2,Math.floor(x));return WEG[i]+(WEG[i+1]-WEG[i])*(x-i)};
+    const sanft=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+    function bau(h){W=stg.clientWidth*.51;hh=h;br=innerWidth;n=innerWidth<700?11:16;bw=W/n;
+      P.forEach(p=>{p.innerHTML='';for(let i=0;i<n;i++){const a=document.createElement('span'),b=document.createElement('span'),s=document.createElement('span');a.className='bn';b.className='bt';s.className='bs';
+          a.style.width=(bw+1.5)+'px';a.style.height=hh+'px';a.style.transform='translateX('+(i*bw)+'px)';b.style.backgroundSize='auto '+hh+'px';b.style.backgroundPosition=(-i*bw)+'px 0';b.appendChild(s);a.appendChild(b);p.appendChild(a)}
+        const c=document.createElement('span');c.className='cord';c.innerHTML='<i></i>';c.style.top=(hh*.56)+'px';c.style.width=(W*G*1.05)+'px';p.appendChild(c)})}
+    function bild(c,H){const ex=eng((c-.86)/.14),EX=-(W*G+26)*(ex*ex*(3-2*ex)),E=[],o=[];let x=EX;
+      for(let i=0;i<n;i++){const dl=.26*(1-i/(n-1));E.push(kub(eng((c-dl)/(1-dl))))}
+      for(let i=0;i<n;i++){const e=E[i],sc=1-(1-G)*e,l=hh-H*(1-hub(Math.max(0,(i-.5)/(n-1)),i?(E[i-1]+e)/2:e)),r=hh-H*(1-hub(Math.min(1,(i+.5)/(n-1)),i<n-1?(E[i+1]+e)/2:e)),w=(Math.atan2(l-r,bw+1.5)*180/Math.PI).toFixed(3);
+        o.push(['translate('+x.toFixed(2)+'px,0px) scaleX('+sc.toFixed(4)+') translateY('+(-l).toFixed(2)+'px) skewY('+w+'deg)','skewY('+(-w).toFixed(3)+'deg) translateY('+l.toFixed(2)+'px)',Math.min(1,e*1.25).toFixed(3)]);x+=bw*sc}
+      const eo=eng((c-.45)/.4);o.push(['translateX('+EX.toFixed(2)+'px) scaleX('+(.3+.7*eo).toFixed(3)+')',eo.toFixed(3)]);return o}
+    function stand(){if(!lauf)return cur;const t=eng((lauf.a.currentTime||0)/lauf.d);return lauf.von+(lauf.bis-lauf.von)*lauf.f(t)}
+    /* der Saum hängt an der Höhe der Karte, auch während sie sich ändert (h0 nach h1 in 420 ms) */
+    const bez=x=>{let a=0,b=1,m=0;x=eng(x);for(let i=0;i<18;i++){m=(a+b)/2;const v=1-m;3*v*v*m*.4+3*v*m*m*.2+m*m*m<x?a=m:b=m}return 3*(1-m)*m*m+m*m*m};
+    function fahr(bis,d,f,da,h0,h1){const von=stand(),m=++nr,K=Math.max(16,Math.round(d/36)),B=[];for(let k=0;k<=K;k++)B.push(bild(von+(bis-von)*f(k/K),h0===h1?h1:h0+(h1-h0)*bez((k/K*d+(h1>h0?50:-20))/420)));
+      const alt=lauf?lauf.alle:[],o={duration:d,fill:'both',easing:'linear'},alle=[];
+      P.forEach(p=>{for(let i=0;i<n;i++){const a=p.children[i],b=a.firstChild;
+          alle.push(a.animate(B.map(z=>({transform:z[i][0]})),o),b.animate(B.map(z=>({transform:z[i][1]})),o),b.firstChild.animate(B.map(z=>({opacity:z[i][2]})),o))}
+        alle.push(p.children[n].animate(B.map(z=>({transform:z[n][0],opacity:z[n][1]})),o))});
+      alt.forEach(a=>a.cancel());lauf={a:alle[0],alle,d,f,von,bis};
+      alle[0].onfinish=()=>{if(m!==nr)return;cur=bis;if(da)da()}}
+    const nah=()=>stg.classList.add('vh-nah'),zwei=fn=>requestAnimationFrame(()=>requestAnimationFrame(fn));
+    const auf=(h0,h1)=>fahr(1,AUF,weg,()=>{stg.classList.add('vh-off');stg.classList.remove('vh-nah');lauf.alle.forEach(a=>a.cancel());lauf=null},h0,h1);
+    /* alles anlegen, solange der Vorhang noch steht, zwei Bilder später fährt er los */
+    const los=(h0,h1)=>{auf(h0,h1);const l=lauf,k=stg.getAnimations();k.forEach(a=>{a.pause();a.currentTime=0});l.alle.forEach(a=>a.pause());zwei(()=>{k.forEach(a=>a.play());if(lauf===l)l.alle.forEach(a=>a.play())})};
+    /* erst losfahren, wenn Stoff und Fotos dahinter fertig entpackt sind, höchstens 1,5 s warten */
+    let da=null;const bereit=()=>da||(da=Promise.race([Promise.all([(()=>{const b=new Image();b.src='img/vorhang_samt_blau.webp';return b.decode().catch(()=>{})})(),...[...stg.querySelectorAll('.akt.on img')].map(b=>{b.loading='eager';return b.decode().catch(()=>{})})]),new Promise(r=>setTimeout(r,1500))]));
+    const ziel=()=>{const r=stg.getBoundingClientRect(),v=innerHeight,a=v*.9,b=Math.max(v/2-r.height/2,v*.22);return eng((a-r.top)/Math.max(1,a-Math.max(b,-r.height)))};
+    const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();if(!offen){if(Math.abs(stg.clientHeight-hh)>1)bau(stg.clientHeight);nah()}bereit()}},{rootMargin:'120% 0px'});
+    const schau=()=>{if(offen||ziel()<=.12)return;offen=true;removeEventListener('scroll',schau);nah();if(Math.abs(stg.clientHeight-hh)>1)bau(stg.clientHeight);bereit().then(()=>los(hh,hh))};
+    bau(stg.clientHeight);io.observe(stg);addEventListener('scroll',schau,{passive:true});schau();
+    /* nur bei neuer Breite neu bauen, nicht wenn die Adressleiste ein- oder ausfährt */
+    addEventListener('resize',()=>{if(innerWidth===br)return;const c=stand();if(lauf){nr++;lauf.alle.forEach(a=>a.cancel());lauf=null}bau(stg.clientHeight);if(offen){cur=1;stg.classList.add('vh-off');stg.classList.remove('vh-nah')}else{cur=0;schau()}});
+    /* Aktwechsel: kurz zu, Inhalt tauschen, wieder auf */
+    window.__svAkt=fn=>{offen=true;nah();stg.classList.remove('vh-off');fahr(0,ZU,sanft,null,stg.clientHeight,stg.clientHeight);
+      setTimeout(()=>{const h0=stg.clientHeight;fn();let h=stg.clientHeight;stg.getAnimations().forEach(a=>{const k=a.effect.getKeyframes().map(x=>parseFloat(x.height)).filter(x=>x>0);if(k.length)h=k[k.length-1]});
+        if(h>hh+1){nr++;lauf.alle.forEach(a=>a.cancel());lauf=null;cur=0;bau(h)}los(h0,h)},430)};
+    return}
   const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let cur=rm?1:0,tgt=cur,force=null,raf=0;
   const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
   function target(){const r=stg.getBoundingClientRect(),vh=innerHeight;const a=vh*.9,b=Math.max(vh/2-r.height/2,vh*.22);const p=(a-r.top)/Math.max(1,a-Math.max(b,-r.height));return Math.max(0,Math.min(1,p))}
