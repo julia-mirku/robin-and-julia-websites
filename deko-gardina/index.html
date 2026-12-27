@@ -647,6 +647,31 @@ footer .grev,footer .fkurz{display:none}
 <style id="sprache-27-12">
 html[data-warte] header nav,html[data-warte] header .langs,html[data-warte] .hero .wrap,html[data-warte] .hero-tag,html[data-warte] main>section:not(.hero),html[data-warte] footer{visibility:hidden}
 </style>
+<style id="foto-ganz-27-12">/* Telefon und Tablet: das Foto ist ganz zu sehen, die Vorhänge öffnen sich darüber, der Text steht darunter und deckt nichts zu */
+@media (max-width:980px){
+html body .hero{min-height:0;max-height:none;flex-direction:column;align-items:stretch;background:transparent}
+html body .hero>img,html body .hero .drape,html[lang=uk] body .hero>img,html[lang=uk] body .hero .drape{height:min(75vw,calc(100svh - 104px));min-height:0;bottom:auto}
+html body .hero>img{position:relative;inset:auto}
+html body .hero .wrap{margin-top:14px;padding-top:0}
+}
+@media (min-width:641px) and (max-width:980px){
+html body .hero .wrap{margin-top:20px;padding-bottom:8px}
+html body .hero-card{max-width:none;background:var(--paper)}
+}
+/* Telefon hochkant: Knöpfe direkt unter der Überschrift, damit sie ohne Blättern zu sehen sind */
+@media (max-width:640px) and (orientation:portrait){
+html body .hero-card{display:flex;flex-direction:column;padding-top:18px}
+html body .hero h1{margin-bottom:16px}
+html body .hero-card .btns{order:1;margin-bottom:18px}
+html body .hero-card p{order:2;margin-bottom:0}
+}
+/* schmales Tablet: Stoffnamen und Anfrage-Leiste bleiben in der Seitenbreite */
+@media (min-width:641px) and (max-width:700px){
+.sw-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sw b{white-space:normal}
+.proj-cta{padding-left:20px;padding-right:20px;gap:16px}
+}
+</style>
 </head>
 <body>
 
