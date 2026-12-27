@@ -205,19 +205,20 @@ nav.main a:hover::after{transform:scaleX(1)}
 /* Stoffe: Block nimmt den Stoff an, auf den man zeigt */
 .fabrics{position:relative;isolation:isolate}
 .fab-bg{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+/* zwei feste Lagen: eine zeigt den Stoff, die andere blendet den nächsten ein */
 .fab-bg i{position:absolute;inset:0;opacity:0;transition:opacity .6s ease}
-.fab-bg i::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.11) 0,rgba(255,255,255,.13) 64px,rgba(0,0,0,.05) 118px,rgba(255,255,255,.07) 160px,rgba(0,0,0,.11) 214px)}
+.fabrics.act .fab-bg i{will-change:opacity}
+.fabrics.flink :is(.sw,.tick,h2,.lead,.kick){transition:none}
+.fab-bg i[class^=f-]::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.11) 0,rgba(255,255,255,.13) 64px,rgba(0,0,0,.05) 118px,rgba(255,255,255,.07) 160px,rgba(0,0,0,.11) 214px)}
 .f-leinen{background:repeating-linear-gradient(0deg,rgba(120,98,70,.2) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,rgba(120,98,70,.18) 0 1px,transparent 1px 3px),#D9CBB4}
 .f-voile{background:repeating-linear-gradient(90deg,rgba(255,255,255,.7) 0 26px,rgba(255,255,255,.35) 26px 44px,rgba(255,255,255,.6) 44px 70px),#E2E7E2}
-.f-voile::after{opacity:.45}
+.fab-bg .f-voile::after{opacity:.45}
 .f-samt{background:#2A3843}
 .f-samt::after{background:repeating-linear-gradient(90deg,rgba(0,0,0,.28) 0,rgba(255,255,255,.12) 70px,rgba(0,0,0,.12) 125px,rgba(255,255,255,.06) 165px,rgba(0,0,0,.28) 220px)!important}
 .f-baumwolle{background:repeating-linear-gradient(45deg,rgba(0,0,0,.05) 0 2px,transparent 2px 5px),#ECE5D8}
 .f-blackout{background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 2px,transparent 2px 6px),#3E3B38}
 .f-outdoor{background:repeating-linear-gradient(0deg,rgba(0,0,0,.06) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 1px,transparent 1px 3px),#F2EEE6}
-.fabrics[data-f=leinen] .f-leinen,.fabrics[data-f=voile] .f-voile,.fabrics[data-f=samt] .f-samt,.fabrics[data-f=baumwolle] .f-baumwolle,.fabrics[data-f=blackout] .f-blackout,.fabrics[data-f=outdoor] .f-outdoor{opacity:.72}
 .fabrics.full .fab-bg i{transition:opacity .45s ease}
-.fabrics.full[data-f=leinen] .f-leinen,.fabrics.full[data-f=voile] .f-voile,.fabrics.full[data-f=samt] .f-samt,.fabrics.full[data-f=baumwolle] .f-baumwolle,.fabrics.full[data-f=blackout] .f-blackout,.fabrics.full[data-f=outdoor] .f-outdoor{opacity:1}
 .fabrics h2,.fabrics .lead,.fabrics .kick{transition:color .45s}
 .fabrics.dk h2,.fabrics.dk .lead{color:#F1F3F4}
 .fabrics.dk .kick{color:#C9D6DC}
@@ -772,7 +773,7 @@ html[data-warte] .hero .wrap{position:absolute;left:0;right:0;bottom:0}
 </section>
 
 <section class="fabrics" id="stoffe">
-  <div class="fab-bg" aria-hidden="true"><i class="f-leinen"></i><i class="f-voile"></i><i class="f-samt"></i><i class="f-baumwolle"></i><i class="f-blackout"></i><i class="f-outdoor"></i></div>
+  <div class="fab-bg" aria-hidden="true"><i></i><i></i></div>
   <div class="wrap">
     <div class="kick" data-t="k5">Olena bringt Muster mit</div>
     <h2 data-t="st_h">Stoff wählt man im eigenen Licht, nicht im Katalog</h2>
@@ -1197,10 +1198,41 @@ document.querySelectorAll('.sw').forEach(b=>b.addEventListener('click',()=>{
   renderKit(); showF(s,b.classList.contains('on'));
 }));
 const fsec=document.getElementById('stoffe'),fgrid=document.getElementById('swatches');
+/* Hintergrund: immer nur ein Übergang. Kommt schon die nächste Wahl, läuft er rasch zu Ende, danach folgt nur die letzte */
+const STOFFE=['leinen','voile','samt','baumwolle','blackout','outdoor'],lagen=document.querySelectorAll('.fab-bg i');
+let vorn=0,ziel={s:'',full:false},wartet=null,laeuft=false,eilig=false,wunsch='',tWahl=0,tBild=0,uhr;
 function showF(s,full){
-  fsec.dataset.f=s||''; fsec.classList.toggle('act',!!s); fsec.classList.toggle('full',!!(s&&full));
-  fsec.classList.toggle('dk',s==='samt'||s==='blackout');
+  const z={s:s||'',full:!!(s&&full)},t=performance.now();
+  if(z.s!==wunsch){eilig=t-tWahl<220;if(t-tWahl<500)fsec.classList.add('flink');wunsch=z.s;tWahl=t}
+  if(laeuft&&z.s!==ziel.s){
+    wartet=z;
+    lagen.forEach(l=>l.getAnimations&&l.getAnimations().forEach(a=>a.updatePlaybackRate(6)));
+    return;
+  }
+  wartet=null; blende(z);
 }
+function blende(z){
+  if(z.s===ziel.s&&z.full===ziel.full)return;
+  if(z.s&&z.s!==ziel.s){vorn=1-vorn;lagen[vorn].className='f-'+z.s;lagen[vorn].style.zIndex=STOFFE.indexOf(z.s)}
+  ziel=z; laeuft=true; tBild=performance.now();
+  fsec.classList.toggle('act',!!z.s); fsec.classList.toggle('full',z.full);
+  fsec.classList.toggle('dk',z.s==='samt'||z.s==='blackout');
+  lagen[vorn].style.opacity=z.s?(z.full?1:.72):0; lagen[1-vorn].style.opacity=0;
+  clearTimeout(uhr); uhr=setTimeout(fertig,900);
+}
+function fertig(){
+  clearTimeout(uhr);
+  lagen.forEach((l,i)=>{if(i!==vorn||!ziel.s)l.className=''});
+  /* sehr schnelle Folge: kurz auf eine Pause warten, höchstens 450 ms je Bild */
+  const t=performance.now(),p=eilig?Math.min(tWahl+200-t,tBild+450-t):0;
+  if(p>0)uhr=setTimeout(weiter,p);else weiter();
+}
+function weiter(){
+  const z=wartet; wartet=null; laeuft=false;
+  if(!z)fsec.classList.remove('flink');
+  if(z)blende(z);
+}
+lagen.forEach((l,i)=>l.addEventListener('transitionend',e=>{if(i===vorn&&laeuft&&e.target===l&&e.propertyName==='opacity')fertig()}));
 fgrid.addEventListener('pointerover',e=>{const b=e.target.closest('.sw'); if(b&&e.pointerType==='mouse')showF(b.dataset.s,b.classList.contains('on'))});
 fgrid.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')showF('')});
 fgrid.addEventListener('focusin',e=>{const b=e.target.closest('.sw'); if(b)showF(b.dataset.s,b.classList.contains('on'))});
@@ -1375,7 +1407,7 @@ document.querySelectorAll('#swatches>.sw').forEach(function(b){var h=document.cr
       a.z.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,composed:true,view:window,detail:1,clientX:a.x,clientY:a.y}))},150)},{passive:true,capture:true});
 })();
 </script>
-<script id="jr-tippen">window.JR_TIPP={css:"html{-webkit-tap-highlight-color:transparent}.result.jr-beruehrt{background:#F3E9DF}.who span.jr-beruehrt,.who b.jr-beruehrt,.hero h1.jr-beruehrt,.who-p.jr-beruehrt{color:var(--pop-d)!important}"};
+<script id="jr-tippen">window.JR_TIPP={nicht:".flink .sw",css:"html{-webkit-tap-highlight-color:transparent}.result.jr-beruehrt{background:#F3E9DF}.who span.jr-beruehrt,.who b.jr-beruehrt,.hero h1.jr-beruehrt,.who-p.jr-beruehrt{color:var(--pop-d)!important}"};
 /* wie jr-farbe (mt-autowerkstatt_tipp2): Beruehrung antwortet nur mit Farbe, ein Foto waechst nur in seinem Rahmen, beim Scrollen geschieht nichts */
 
 (function(){
