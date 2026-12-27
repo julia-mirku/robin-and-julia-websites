@@ -671,6 +671,7 @@ html body .hero-card p{order:2;margin-bottom:0}
 .sw b{white-space:normal}
 .proj-cta{padding-left:20px;padding-right:20px;gap:16px}
 }
+@media (max-width:359px){html[lang=de] footer .jrc{white-space:normal;text-align:center;line-height:36px}html[lang=de] footer .jrc a{min-height:36px}}
 </style>
 </head>
 <body>
@@ -1234,8 +1235,15 @@ let start="de"; const qp=new URLSearchParams(location.search).get('lang');
 if(qp&&(qp==="de"||T[qp]))start=qp;
 setLang(start);
 const hero=document.querySelector('.hero');
-const img=hero.querySelector('img'); const go=()=>hero.classList.add('open');
-img.complete?setTimeout(go,120):img.addEventListener('load',go); setTimeout(go,800);
+const img=hero.querySelector('img'), drapes=hero.querySelectorAll('.drape');
+/* Vorhänge: erst geschlossen zeichnen, dann öffnen, auch wenn alles schon im Zwischenspeicher liegt */
+let offen=false;
+const go=()=>{if(offen)return;offen=true;requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>hero.classList.add('open'),120)))};
+const bereit=()=>img.decode?img.decode().then(go,go):go();
+img.complete?bereit():img.addEventListener('load',bereit); setTimeout(go,800);
+/* «Zurück» im Browser: wieder geschlossen beginnen */
+addEventListener('pagehide',e=>{if(!e.persisted)return;drapes.forEach(d=>d.style.transition='none');hero.classList.remove('open');offen=false});
+addEventListener('pageshow',e=>{if(!e.persisted)return;hero.offsetWidth;drapes.forEach(d=>d.style.transition='');go()});
 </script>
 <script id="fix4-09-12">
 /* fix4-09-12: Zeilenumbrüche – Wörter mit Bindestrich, Zahl+Einheit, E-Mail nicht trennen (nur wenn es passt); neuer Satz in Überschriften nicht im Zeilenende */
