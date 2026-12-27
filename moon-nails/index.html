@@ -1150,7 +1150,7 @@ html #salons .infocard,html #programm .akt-stage,html #kritiken .kq{background-c
 @media(max-width:350px){.gs-cta .btn{padding:0 14px;letter-spacing:1.2px;max-width:100%}}
 </style><script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
-<style id="julia-16-12">
+<style id="mond-16-12">
 /* Ein Mond fuer die ganze Seite: bei «Bis zum naechsten Termin». Maus oder Finger drehen sein Licht. */
 #kontakt .fin-mond{position:relative;z-index:0}
 #kontakt .fin-mond+.fin-adr,#kontakt .fin-adr{position:relative;z-index:1}
@@ -1215,6 +1215,17 @@ html #salons .infocard,html #programm .akt-stage,html #kritiken .kq{background-c
 <style id="erste-sekunden-24-12">/* 24.12.2026 */
 .hero.b .bgwall img{transition:transform 3s var(--ease),opacity .5s}html .hero.b .bgwall img.wartet{opacity:0!important}
 .hero.open .rise.d1{transition-delay:0s}.hero.open .rise.d2{transition-delay:.04s}.hero.open .rise.d3{transition-delay:.08s}.hero.open .rise.d4{transition-delay:.16s}.hero .ticket{transition-delay:.04s}</style>
+<style id="mond-telefon-27-12">/* Mond vor den Preisen am Telefon: fertige Ebenen, bewegt werden nur transform und opacity */
+.nacht.leicht>*{position:absolute}
+.nacht.leicht .nl-n{left:0;top:0;width:var(--w);height:var(--lh);background:
+ radial-gradient(circle,#fff 0 1px,transparent 1.6px) 0 0/173px 131px,radial-gradient(circle,rgba(255,241,190,.95) 0 1.3px,transparent 2px) 61px 47px/241px 187px,radial-gradient(circle,rgba(200,210,240,.8) 0 .8px,transparent 1.4px) 23px 83px/97px 113px,
+ radial-gradient(calc(var(--w)*.7) calc(var(--h)*.9) at 50% calc(var(--h)/2),#343C58 0,#1D2130 62%,#151821 100%)}
+.nacht.leicht .nl-l{left:0;top:0;width:var(--w);height:var(--lh);transform-origin:50% calc(var(--h)/2);-webkit-mask-image:radial-gradient(circle at 50% calc(var(--h)/2),transparent calc(var(--r) - .5px),#000 var(--r));mask-image:radial-gradient(circle at 50% calc(var(--h)/2),transparent calc(var(--r) - .5px),#000 var(--r))}
+.nacht.leicht .nl-l .nl-n{position:absolute;transform-origin:50% calc(var(--h)/2)}
+.nacht.leicht .nacht-m,.nacht.leicht .nacht-r{top:calc(var(--h)/2)}
+.nah .nl-n,.nah .nl-l,.nah .nacht-r{will-change:transform,opacity}
+.jr-handy .mw:before{will-change:opacity}
+</style>
 </head>
 <body>
 <header class="top" id="top">
@@ -1675,6 +1686,47 @@ if(H.classList.contains('sv')){(()=>{const stg=$('#aktStage');if(!stg)return;con
   const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let cur=rm?1:0,tgt=cur,force=null,raf=0;
   const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
   function target(){const r=stg.getBoundingClientRect(),vh=innerHeight;const a=vh*.9,b=Math.max(vh/2-r.height/2,vh*.22);const p=(a-r.top)/Math.max(1,a-Math.max(b,-r.height));return Math.max(0,Math.min(1,p))}
+  /* Telefon: derselbe Mond aus fertigen Ebenen. Das Loch in der Nacht wächst als Ganzes, der Himmel darin wird zurückgerechnet und steht still */
+  if(stg.animate&&(innerWidth<700||(innerHeight<500&&matchMedia('(pointer:coarse)').matches))){
+    if(rm){stg.classList.add('vh-off');window.__svAkt=fn=>fn();return}
+    const AUF=1960,ZU=400,RZ=4,eng=v=>Math.max(0,Math.min(1,v)),kub=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+    const na=document.createElement('span');na.className='nacht leicht';na.innerHTML='<span class="nl-n"></span><span class="nl-l"><span class="nl-n"></span></span>'+'<span class="nacht-r"></span>'.repeat(RZ)+'<span class="nacht-m"></span>';stg.appendChild(na);
+    const T=[...na.children],voll=T[0],loch=T[1],him=loch.firstChild,ringe=T.slice(2,2+RZ),mond=T[2+RZ];
+    let w=0,h=0,lh=0,br=0,R0=0,RM=0,RB=[],cur=0,lauf=null,offen=false,nr=0;
+    /* Weg über die Zeit: sanft an, gleichmässig, lange weich aus */
+    const WEG=(()=>{const a=[0];let c=0,i=0;while(1-c>.0008&&i<500){const d=1-c;c+=Math.min(.0095,d*.075)*Math.min(1,(++i)/9);a.push(c)}a.push(1);return a})();
+    const weg=t=>{const x=eng(t)*(WEG.length-1),i=Math.min(WEG.length-2,Math.floor(x));return WEG[i]+(WEG[i+1]-WEG[i])*(x-i)},sanft=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+    function bau(H,LH){w=na.getBoundingClientRect().width||stg.clientWidth;h=H;lh=Math.max(H,LH||0);br=innerWidth;R0=Math.min(w,h)*.27;RM=Math.hypot(w,h)/2+30;
+      for(const [k,v] of [['--w',w],['--h',h],['--lh',lh],['--r',R0-1.2]])na.style.setProperty(k,v+'px');
+      mond.style.width=mond.style.height=2*R0+'px';mond.style.margin=-R0+'px 0 0 '+-R0+'px';mond.style.opacity='0';
+      const q=Math.log(RM/R0)/RZ;RB=ringe.map((e,i)=>{const r=R0*Math.exp(q*(i+.5));e.style.width=e.style.height=2*r+'px';e.style.margin=-r+'px 0 0 '+-r+'px';e.style.opacity='0';return{r,a:R0*Math.exp(q*i),b:R0*Math.exp(q*(i+1))}})}
+    function bild(c){const a=kub(eng(c/.34)),b=kub(eng((c-.3)/.7)),R=R0+(RM-R0)*b,s=R/R0,/* das Loch bleibt knapp kleiner als der Mond, solange er es deckt, danach liegt sein Rand unter der goldenen Linie; der Himmel nie kleiner als die Karte */q=eng(b/.3),l=(R-1.2*(1-q)+Math.min(1.6,(s-1)*.9)*q)/(R0-1.2),ro=eng(b*12)*(1-eng((b-.75)/.25)),o=[];
+      o.push({transform:'none',opacity:b>0?0:1},{transform:'scale('+l.toFixed(5)+')',opacity:1},{transform:'scale('+(1/l).toFixed(6)+')',opacity:1});
+      RB.forEach((x,i)=>{const an=i?eng(Math.log(R/x.a)/.09+.5):1,aus=i<RZ-1?1-eng(Math.log(R/x.b)/.09-.5):1;o.push({transform:'scale('+(R/x.r).toFixed(4)+')',opacity:(ro*an*aus).toFixed(3)})});
+      o.push({transform:'translateY('+((1-a)*h*.42).toFixed(1)+'px) scale('+s.toFixed(4)+')',opacity:(eng(a*1.6)*(1-eng(b/.3))).toFixed(3)});return o}
+    function stand(){if(!lauf)return cur;return lauf.von+(lauf.bis-lauf.von)*lauf.f(eng((lauf.alle[0].currentTime||0)/lauf.d))}
+    function fahr(bis,d,f,da){const von=stand(),m=++nr,K=Math.max(24,Math.round(d/24)),B=[];for(let k=0;k<=K;k++)B.push(bild(von+(bis-von)*f(k/K)));
+      const alt=lauf?lauf.alle:[],o={duration:d,fill:'both',easing:'linear'},Z=[voll,loch,him,...ringe,mond];
+      const alle=Z.map((e,i)=>{let F=B.map((z,k)=>({...z[i],offset:k/K}));
+        /* der volle Himmel verschwindet in einem Schritt, sobald das Loch hinter dem Mond bereitsteht */
+        if(!i)F=F.flatMap((z,k)=>k&&F[k-1].opacity!==z.opacity?[{...F[k-1],offset:z.offset},z]:[z]);return e.animate(F,o)});
+      alt.forEach(a=>a.cancel());lauf={alle,d,f,von,bis};alle[0].onfinish=()=>{if(m!==nr)return;cur=bis;if(da)da()}}
+    const nah=()=>stg.classList.add('nah'),zwei=fn=>requestAnimationFrame(()=>requestAnimationFrame(fn));
+    const auf=()=>{fahr(1,AUF,weg,()=>{stg.classList.add('vh-off');stg.classList.remove('nah');lauf.alle.forEach(a=>a.cancel());lauf=null});
+      /* alles anlegen, solange die Nacht noch steht, zwei Bilder später geht der Mond auf */
+      const l=lauf;l.alle.forEach(a=>a.pause());zwei(()=>{if(lauf===l)l.alle.forEach(a=>a.play())})};
+    let da=null;const bereit=()=>da||(da=Promise.race([(()=>{const b=new Image();b.src='img/mond_14-12.webp';return b.decode().catch(()=>{})})(),new Promise(r=>setTimeout(r,1500))]));
+    const ziel=()=>{const r=stg.getBoundingClientRect(),v=innerHeight,a=v*.9,b=Math.max(v/2-r.height/2,v*.22);return eng((a-r.top)/Math.max(1,a-Math.max(b,-r.height)))},frisch=()=>{if(Math.abs(stg.clientHeight-h)>1||Math.abs(na.getBoundingClientRect().width-w)>.1)bau(stg.clientHeight)};
+    const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();if(!offen){frisch();nah()}bereit()}},{rootMargin:'120% 0px'});
+    const schau=()=>{if(offen||ziel()<=.12)return;offen=true;removeEventListener('scroll',schau);nah();frisch();bereit().then(auf)};
+    bau(stg.clientHeight);io.observe(stg);addEventListener('scroll',schau,{passive:true});schau();
+    /* nur bei neuer Breite neu bauen, nicht wenn die Adressleiste ein- oder ausfährt */
+    addEventListener('resize',()=>{if(innerWidth===br)return;nr++;if(lauf){lauf.alle.forEach(a=>a.cancel());lauf=null}bau(stg.clientHeight);if(offen){cur=1;stg.classList.add('vh-off');stg.classList.remove('nah')}else{cur=0;schau()}});
+    /* Aktwechsel: kurz zu, Inhalt tauschen, wieder auf */
+    window.__svAkt=fn=>{offen=true;nah();if(!lauf)frisch();stg.classList.remove('vh-off');fahr(0,ZU,sanft);
+      setTimeout(()=>{const h0=stg.clientHeight;fn();let h1=stg.clientHeight;stg.getAnimations().forEach(a=>{const k=a.effect.getKeyframes().map(x=>parseFloat(x.height)).filter(x=>x>0);if(k.length)h1=k[k.length-1]});
+        nr++;lauf.alle.forEach(a=>a.cancel());lauf=null;cur=0;bau(h1,h0);bereit().then(auf)},430)};
+    return}
   /* 14.12 Mond statt Vorhang: der Mond geht auf und öffnet sich über der Preisliste */
   const na=document.createElement('span');na.className='nacht';na.innerHTML='<span class="nacht-h"></span><span class="nacht-r"></span><span class="nacht-m"></span>';stg.appendChild(na);
   const [nh,nr,nm]=na.children;let N=0,W=0,Hh=0,R0=0,RM=0;const kl=x=>Math.max(0,Math.min(1,x));
@@ -4713,8 +4765,8 @@ const RUHE={sichel:[106,18,.36],halb:[84,14,.36],drei:[52,20,.36],voll:[20,40,.5
 const M=[...document.querySelectorAll('.mw')].map(el=>{const r=RUHE[el.dataset.mond];return{el,c:el.firstElementChild,a:r[0],t:r[1],za:r[0],zt:r[1],r,ms:r[2],S:K,hand:false,sicht:false,neu:true}});
 let raf=0;const los=()=>{if(!raf&&da)raf=requestAnimationFrame(schritt)};
 /* Feder mit voller Daempfung, nach Zeit statt nach Bildern: kein Ruck beim Start, kein Ueberschwingen */
-const FED=6;let letzt=0;
-let mal30=0;function schritt(jetzt){raf=0;if(document.documentElement.classList.contains('jr-handy')){if(jetzt-mal30<30){los();return}mal30=jetzt}const dt=letzt?Math.min(.05,Math.max(.001,(jetzt-letzt)/1000)):1/60;let w=false;
+let letzt=0;
+let mal30=0;function schritt(jetzt){raf=0;const HY=document.documentElement.classList.contains('jr-handy'),FED=HY?7.5:6;if(HY&&!M.every(m=>m.gl)){if(jetzt-mal30<30){los();return}mal30=jetzt}const dt=letzt?Math.min(.05,Math.max(.001,(jetzt-letzt)/1000)):1/60;let w=false;
  for(const m of M){if(!m.sicht)continue;/* als Vektor, damit das Licht den kurzen Weg nimmt */
   const zx=m.za*Math.cos(m.zt*G),zy=m.za*Math.sin(m.zt*G);
   if(m.px===undefined){m.px=m.a*Math.cos(m.t*G);m.py=m.a*Math.sin(m.t*G);m.vx=m.vy=0}
