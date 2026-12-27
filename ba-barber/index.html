@@ -87,6 +87,30 @@ html.jr-finger .treff.jr-beruehrt~.glut,html.jr-finger .schildgold.jr-beruehrt i
 /* was sich unter dem Finger bewegt, liegt schon vorher auf einer eigenen Ebene, sonst zittert es auf manchen Handys */
 @media (any-pointer:coarse){.glas img,.ding{will-change:transform}}
 </style>
+<style id="tassenregal">
+/* Tasse und Pflanze: immer dasselbe Bild, in Teile geschnitten. Hinten die Blaetter in drei Gruppen, davor Brett, Topf und Untertasse, zuletzt die Tasse */
+.r3 .dbox{width:104.82%;margin:0 0 -13.93% -3.93%}
+.r3 .dbox img{position:absolute;left:0;top:0;width:100%;height:100%;margin:0}
+.r3 .dbox .rest{position:relative;height:auto;clip-path:polygon(0% 100%,0% 50%,18.74% 50%,19.93% 46%,21.47% 44.5%,22.83% 44.07%,24.19% 43.67%,25.55% 43.53%,26.75% 43.8%,27.6% 43.9%,28.45% 43.87%,28.65% 44.17%,30.66% 44.17%,31.35% 44.4%,41.57% 44.4%,42.25% 44.17%,43.88% 44.17%,44.09% 43.83%,46.34% 43.9%,48.21% 44.27%,49.4% 44.83%,50.43% 45.83%,51.28% 48.67%,53.15% 50%,58.77% 50%,60.82% 46.67%,60.14% 33.33%,60.14% 22.2%,61.98% 22.2%,62.69% 22.07%,65.42% 22.17%,68.48% 22.33%,71.55% 22.4%,75.64% 22.33%,78.71% 22.1%,80.07% 22.07%,80.78% 22.2%,82.96% 22.2%,82.96% 36.67%,81.43% 50%,100% 50%,100% 100%)}
+/* was man zwischen den Blaettern sieht, wenn sie sich neigen: Schatten und Erde im Topf */
+.erde{position:absolute;left:63.54%;top:20.50%;width:16.01%;height:2.67%;border-radius:46% 46% 30% 30%/70% 70% 30% 30%;background:#0f170e}
+.r3 .rest,.r3 .blatt,.r3 .tasse{will-change:transform;backface-visibility:hidden}
+.r3 .tasse{clip-path:polygon(26.41% 21.33%,44.29% 21.33%,44.63% 25.67%,46.34% 25.67%,48.55% 27%,49.74% 30.33%,49.74% 34.67%,49.06% 38.33%,47.53% 41.33%,46.34% 42.67%,45.14% 43.67%,44.29% 44%,44.05% 44.13%,43.78% 44.8%,43.58% 46%,43.1% 47.33%,42.08% 48.2%,40.89% 48.73%,38.84% 49.23%,35.95% 49.43%,33.39% 49.3%,31.18% 48.9%,29.9% 48.33%,29.34% 47.33%,29.13% 46%,28.93% 44.87%,28.74% 44.1%,28.5% 43.83%,28.21% 43.47%,27.87% 42.17%,26.41% 36%);transform-origin:35.95% 49.00%}
+.r3 .bl{clip-path:polygon(67.46% 0%,67.46% 6.67%,68.14% 8%,68.74% 10.33%,68.91% 12.33%,68.14% 12.33%,67.38% 13.17%,66.95% 14.33%,67.21% 16%,67.8% 17.67%,68.57% 19.33%,68.4% 20.67%,68.4% 22%,68.65% 23.13%,66.44% 23%,64.05% 22.7%,62.69% 22.4%,61.98% 22.2%,58.94% 22.2%,58.94% 9.33%,60.65% 3.33%,63.37% 0%);transform-origin:68.65% 23.00%}
+.r3 .bm{clip-path:polygon(67.46% 0%,67.46% 6.67%,67.8% 8.67%,68.23% 10.33%,68.31% 11.17%,67.63% 10.77%,66.78% 11.5%,66.27% 12.83%,66.27% 14.33%,66.52% 16%,67.12% 17.83%,67.89% 19.43%,67.68% 20.67%,67.68% 22%,67.97% 23.13%,72.74% 23.2%,72.74% 22.17%,73.25% 21.67%,74.28% 20.67%,74.96% 19.5%,75.26% 18%,75.13% 16.5%,74.75% 15.6%,75.04% 14.33%,75.55% 12.67%,75.89% 10.83%,76.12% 9%,76.35% 8.17%,76.58% 0%);transform-origin:71.55% 24.00%}
+.r3 .br{clip-path:polygon(76.58% 0%,76.35% 8.17%,76.12% 9%,75.55% 10%,75.13% 12%,74.62% 14%,74.24% 15.67%,74.53% 16.67%,74.7% 18%,74.41% 19.17%,73.76% 20.17%,72.74% 21%,72.23% 22%,72.23% 23.17%,75.64% 23.07%,78.71% 22.8%,79.73% 22.57%,80.78% 22.2%,83.99% 22.2%,83.99% 11.33%,82.45% 5.33%,79.73% 0%);transform-origin:74.45% 23.00%}
+.dampf{position:absolute;pointer-events:none;left:23.17%;top:-30.33%;width:25.55%;height:59.33%}
+.zt,.zp{position:absolute;pointer-events:auto;left:17.04%;top:12.00%;width:37.82%;height:40.67%}.zp{left:54.86%;top:0.00%;width:32.03%;height:52.00%}
+/* Brett: der Finger darf auch das Licht darunter treffen. Das zweite Licht liegt fertig da und wird nur ein- und ausgeblendet */
+.brett{position:absolute;left:0;right:0;top:0;bottom:-20px;pointer-events:auto}.r3 .brett{bottom:-44px}
+.regal b{position:absolute;left:1%;right:1%;top:100%;height:132px;margin-top:-1px;opacity:0;will-change:opacity;transition:opacity 1.9s cubic-bezier(.4,0,.4,1);background:linear-gradient(rgba(255,255,255,.96),rgba(246,249,255,.7) 4%,rgba(238,243,255,.5) 12%,rgba(232,239,255,.32) 27%,rgba(228,236,255,.17) 48%,rgba(226,234,255,.06) 74%,rgba(226,234,255,0));-webkit-mask-image:radial-gradient(ellipse 50% 100% at 50% 0,#000 58%,transparent);mask-image:radial-gradient(ellipse 50% 100% at 50% 0,#000 58%,transparent)}
+.regal.hell b{opacity:1;transition-duration:.5s}
+/* das Licht beginnt ueberall genau an der Unterkante des Brettes */
+.r1 i,.r1 b{margin-top:calc(.89% - 1px)}
+@media (max-width:699px){.r3{margin:22px auto 46px}}
+/* am Rechner haengt es neben dem Titel: dessen Zeile liegt sonst darueber und faengt die Maus ab */
+@media (min-width:1280px){.r3{z-index:2}}
+</style>
 </head>
 <body>
 <a class="sprung" href="#preise">Zu den Preisen</a>
@@ -296,7 +320,7 @@ neu();
       <div class="gruppe g2" role="group" aria-labelledby="g2"><h3 id="g2">Gesicht</h3><label class="wahl fach"><input type="checkbox" name="termin" value="Gesichtsreinigung" data-chf="20"><span class="ding" aria-hidden="true"><img class="d-handtuch" src="licht/img/ding_handtuch.webp" alt="" loading="lazy" decoding="async"></span><span class="tasche" aria-hidden="true"></span><span class="n">Gesichtsreinigung<small>mit Dampf und&nbsp;Creme</small></span><span class="p">20.–</span></label><label class="wahl fach"><input type="checkbox" name="termin" value="Augenbrauen" data-chf="10"><span class="ding" aria-hidden="true"><img class="d-faden" src="licht/img/ding_faden.webp" alt="" loading="lazy" decoding="async"></span><span class="tasche" aria-hidden="true"></span><span class="n">Augenbrauen<small>mit Faden</small></span><span class="p">10.–</span></label><label class="wahl fach"><input type="checkbox" name="termin" value="Nasen- und Ohrenhaare" data-chf="10"><span class="ding" aria-hidden="true"><img class="d-dose" src="licht/img/ding_dose.webp" alt="" loading="lazy" decoding="async"></span><span class="tasche" aria-hidden="true"></span><span class="n">Nasen- und Ohrenhaare<small>mit Wachs</small></span><span class="p">10.–</span></label></div></div>
     <div class="schnitte" role="radiogroup" aria-labelledby="g4"><h3 id="g4">Welcher Schnitt?</h3><div><label><input type="radio" name="schnitt" value="Classic Cut"><span>Classic Cut</span></label><label><input type="radio" name="schnitt" value="Low Fade"><span>Low Fade</span></label><label><input type="radio" name="schnitt" value="Mid Fade"><span>Mid Fade</span></label><label><input type="radio" name="schnitt" value="High Fade"><span>High Fade</span></label><label><input type="radio" name="schnitt" value="Taper"><span>Taper</span></label><label><input type="radio" name="schnitt" value="Crew Cut"><span>Crew Cut</span></label><label><input type="radio" name="schnitt" value="Textured Crop"><span>Textured Crop</span></label><label><input type="radio" name="schnitt" value="Side Part"><span>Side Part</span></label><label><input type="radio" name="schnitt" value="Mullet"><span>Mullet</span></label><label><input type="radio" name="schnitt" value="Pompadour"><span>Pompadour</span></label><label><input type="radio" name="schnitt" value="Buzz Cut"><span>Buzz Cut</span></label><label><input type="radio" name="schnitt" value="Grauer Look"><span>Grauer Look</span></label></div></div>
     <div class="gruppe g3" role="group" aria-labelledby="g3"><h3 id="g3">Für daheim</h3><label class="wahl"><input type="checkbox" name="heim" value="Wax" data-chf="15"><svg viewBox="0 0 30 27" aria-hidden="true"><path d="M8 1.2h14l7 12.3-7 12.3H8L1 13.5z"/></svg><span class="n">Wax</span><i aria-hidden="true"></i><span class="p">15.–</span></label><label class="wahl"><input type="checkbox" name="heim" value="Bartöl" data-chf="15"><svg viewBox="0 0 30 27" aria-hidden="true"><path d="M8 1.2h14l7 12.3-7 12.3H8L1 13.5z"/></svg><span class="n">Bartöl</span><i aria-hidden="true"></i><span class="p">15.–</span></label></div>
-    <div class="regal r1" aria-hidden="true"><span class="dbox"><img src="licht/img/leer_regal2.webp" alt="" width="1083" height="349" loading="lazy" decoding="async"><span class="dg" data-art="w" data-g="0.02" style="left:5.91%;top:1.433%;width:22.253%;height:51.576%"><img src="licht/img/st_a_tuch.webp" alt="" width="241" height="180" loading=lazy decoding="sync" style="transform-origin:50% 100%"></span><span class="dg" data-art="k" data-g="1.9" style="left:29.271%;top:0.573%;width:7.664%;height:50.43%"><img src="licht/img/st_a_pinsel.webp" alt="" width="83" height="176" loading=lazy decoding="sync" style="transform-origin:50% 98%"></span><span class="dg" data-art="k" data-g="1.1" style="left:37.027%;top:26.074%;width:13.204%;height:25.215%"><img src="licht/img/st_a_schale.webp" alt="" width="143" height="88" loading=lazy decoding="sync" style="transform-origin:50% 98%"></span><span class="dg" data-art="h" data-g="1.3" style="left:51.801%;top:34.957%;width:19.852%;height:15.759%"><img src="licht/img/st_a_messer.webp" alt="" width="215" height="55" loading=lazy decoding="sync" style="transform-origin:12% 94%"></span><span class="dg" data-art="h" data-g="1.5" style="left:74.608%;top:28.94%;width:19.852%;height:22.063%"><img src="licht/img/st_a_schere.webp" alt="" width="215" height="77" loading=lazy decoding="sync" style="transform-origin:3% 96%"></span></span><i></i></div>
+    <div class="regal r1" aria-hidden="true"><span class="brett"></span><span class="dbox"><img src="licht/img/leer_regal2.webp" alt="" width="1083" height="349" loading="lazy" decoding="async"><span class="dg" data-art="w" data-g="0.02" style="left:5.91%;top:1.433%;width:22.253%;height:51.576%"><img src="licht/img/st_a_tuch.webp" alt="" width="241" height="180" loading=lazy decoding="sync" style="transform-origin:50% 100%"></span><span class="dg" data-art="k" data-g="1.9" style="left:29.271%;top:0.573%;width:7.664%;height:50.43%"><img src="licht/img/st_a_pinsel.webp" alt="" width="83" height="176" loading=lazy decoding="sync" style="transform-origin:50% 98%"></span><span class="dg" data-art="k" data-g="1.1" style="left:37.027%;top:26.074%;width:13.204%;height:25.215%"><img src="licht/img/st_a_schale.webp" alt="" width="143" height="88" loading=lazy decoding="sync" style="transform-origin:50% 98%"></span><span class="dg" data-art="h" data-g="1.3" style="left:51.801%;top:34.957%;width:19.852%;height:15.759%"><img src="licht/img/st_a_messer.webp" alt="" width="215" height="55" loading=lazy decoding="sync" style="transform-origin:12% 94%"></span><span class="dg" data-art="h" data-g="1.5" style="left:74.608%;top:28.94%;width:19.852%;height:22.063%"><img src="licht/img/st_a_schere.webp" alt="" width="215" height="77" loading=lazy decoding="sync" style="transform-origin:3% 96%"></span></span><i></i><b></b></div>
     <div class="summe"><div class="lampe"><canvas id="preislampe" aria-hidden="true"></canvas><div class="dinge" aria-hidden="true"></div><p class="betrag leer" aria-live="polite" aria-atomic="true"><span class="wahltext">Wählen Sie Ihre Leistungen</span><small>CHF</small><b id="betrag">0</b></p></div>
       <p class="liste" id="liste" aria-live="polite">Mehrere sind möglich</p><a class="knopf" id="anfrage" href="https://wa.me/41786796747?text=Gr%C3%BCezi%2C%20ich%20m%C3%B6chte%20gerne%20einen%20Termin." target="_blank" rel="noopener">Termin per WhatsApp</a></div>
   </form>
@@ -318,7 +342,7 @@ neu();
 
 <section class="bilder" id="bilder" aria-labelledby="h-bilder">
   <canvas class="abglanz" data-lage="rechts" aria-hidden="true"></canvas>
-  <div class="regal r2" aria-hidden="true"><span class="dbox"><img src="licht/img/leer_regal1.webp" alt="" width="738" height="341" loading="lazy" decoding="async"><span class="dg" data-art="k" data-g="2" style="left:12.602%;top:0.293%;width:11.789%;height:63.343%"><img src="licht/img/st_b_masch.webp" alt="" width="87" height="216" loading=lazy decoding="sync" style="transform-origin:50% 98%"></span><span class="dg" data-art="k" data-g="2.6" style="left:34.824%;top:6.158%;width:15.718%;height:56.891%"><img src="licht/img/st_b_glas.webp" alt="" width="116" height="194" loading=lazy decoding="sync" style="transform-origin:62% 98%"></span><span class="dg" data-art="k" data-g="2.4" style="left:59.079%;top:27.566%;width:14.092%;height:35.484%"><img src="licht/img/st_b_dosen.webp" alt="" width="104" height="121" loading=lazy decoding="sync" style="transform-origin:44% 98%"></span><span class="dg" data-art="k" data-g="3.6" style="left:83.469%;top:22.287%;width:6.098%;height:40.762%"><img src="licht/img/st_b_flasche.webp" alt="" width="45" height="139" loading=lazy decoding="sync" style="transform-origin:50% 98%"></span></span><i></i></div>
+  <div class="regal r2" aria-hidden="true"><span class="brett"></span><span class="dbox"><img src="licht/img/leer_regal1.webp" alt="" width="738" height="341" loading="lazy" decoding="async"><span class="dg" data-art="k" data-g="2" style="left:12.602%;top:0.293%;width:11.789%;height:63.343%"><img src="licht/img/st_b_masch.webp" alt="" width="87" height="216" loading=lazy decoding="sync" style="transform-origin:50% 98%"></span><span class="dg" data-art="k" data-g="2.6" style="left:34.824%;top:6.158%;width:15.718%;height:56.891%"><img src="licht/img/st_b_glas.webp" alt="" width="116" height="194" loading=lazy decoding="sync" style="transform-origin:62% 98%"></span><span class="dg" data-art="k" data-g="2.4" style="left:59.079%;top:27.566%;width:14.092%;height:35.484%"><img src="licht/img/st_b_dosen.webp" alt="" width="104" height="121" loading=lazy decoding="sync" style="transform-origin:44% 98%"></span><span class="dg" data-art="k" data-g="3.6" style="left:83.469%;top:22.287%;width:6.098%;height:40.762%"><img src="licht/img/st_b_flasche.webp" alt="" width="45" height="139" loading=lazy decoding="sync" style="transform-origin:50% 98%"></span></span><i></i><b></b></div>
   <div class="s-kopf"><h2 id="h-bilder">Aus dem Studio</h2></div>
   <div class="wand"><figure class="bild gross"><div class="glas"><img src="licht/img/salon.webp" alt="Das Studio mit Wabendecke, Barberstühlen und Spiegeln" width="1180" height="1552" loading="lazy" decoding="async"></div></figure><figure class="bild"><div class="glas"><img src="licht/img/rasur.webp" alt="Rasur mit Messer und Schaum" width="900" height="1200" loading="lazy" decoding="async"></div></figure><figure class="bild"><div class="glas"><img src="licht/img/sessel.webp" alt="Barberstuhl vor Spiegel und Regalen" width="900" height="1182" loading="lazy" decoding="async"></div></figure><figure class="bild"><div class="glas"><img src="licht/img/polster.webp" alt="Gepolsterter Barberstuhl am Schaufenster" width="1200" height="1040" loading="lazy" decoding="async"></div></figure><figure class="bild empfang"><div class="glas"><img src="licht/img/empfang.webp" alt="Empfang mit Regal, Getränken und Logo" width="900" height="1200" loading="lazy" decoding="async"></div></figure></div>
   <div class="wand koepfe"><figure class="bild"><div class="glas"><img src="licht/img/spiegel1.webp" alt="Haarschnitt mit weichem Übergang in den Nacken" width="1180" height="1270" loading="lazy" decoding="async"></div></figure><figure class="bild"><div class="glas"><img src="licht/img/spiegel2.webp" alt="Strukturiertes Haar mit Fade" width="1180" height="1269" loading="lazy" decoding="async"></div></figure><figure class="bild"><div class="glas"><img src="licht/img/spiegel3.webp" alt="Dunkles Haar mit hohem Fade" width="1180" height="1269" loading="lazy" decoding="async"></div></figure></div>
@@ -326,7 +350,7 @@ neu();
 
 <section class="kontakt" id="kontakt" aria-labelledby="h-kontakt">
   <canvas class="abglanz" data-lage="ecke" aria-hidden="true"></canvas>
-  <div class="regal r3" aria-hidden="true"><img src="licht/img/regal3.webp" alt="" width="587" height="300" loading="lazy" decoding="async"><i></i></div>
+  <div class="regal r3" aria-hidden="true"><span class="brett"></span><span class="dbox"><span class="erde"></span><img class="blatt bl" data-g="5.8" data-v="0.05" src="licht/img/regal3.webp" alt="" width="587" height="300" loading="lazy" decoding="sync"><img class="blatt br" data-g="7.6" data-v="0.11" src="licht/img/regal3.webp" alt="" width="587" height="300" loading="lazy" decoding="sync"><img class="blatt bm" data-g="6.6" data-v="0" src="licht/img/regal3.webp" alt="" width="587" height="300" loading="lazy" decoding="sync"><img class="rest" src="licht/img/regal3.webp" alt="" width="587" height="300" loading="lazy" decoding="sync"><img class="tasse" src="licht/img/regal3.webp" alt="" width="587" height="300" loading="lazy" decoding="sync"><span class="zt"></span><span class="zp"></span></span><i></i><b></b></div>
   <figure class="bild haus"><div class="glas"><img src="licht/img/haus.webp" alt="Schaufenster und Eingang von BA Barber Studio in Gossau" width="1100" height="1100" loading="lazy" decoding="async"></div></figure>
   <div class="k-text">
     <div class="offen" id="offen"><span class="schildgold"><img class="schild" src="licht/img/schild_gold.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><i></i></span><div><h2 id="h-kontakt">Kontakt</h2><p id="stand">Mit oder ohne Termin</p></div></div>
@@ -355,26 +379,69 @@ neu();
 <script>document.addEventListener('mousedown',function(e){if(e.detail>1&&!(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]')))e.preventDefault()});</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8057e608-4b9d-40e3-acbd-c367a3ee7251" data-domains="webstudio-mirku.ch"></script>
 <script defer src="/shared/umami-events.js"></script>
-<script id="regalantwort">(function(){
+<script id="regalantwort">
+(function(){
 var ruhig=matchMedia("(prefers-reduced-motion:reduce)").matches,liegt=false,x0=0,y0=0,weit=0,o={passive:true,capture:true};
 /* Beim Blaettern bewegt sich kein Ding, auch nicht, wenn der Finger ganz langsam losfaehrt: solange er aufliegt, zaehlt nur ein ruhiger Finger. Beim Tippen sofort */
 addEventListener("pointerdown",function(e){if(e.pointerType==="mouse"||!e.isPrimary)return;liegt=true;x0=e.clientX;y0=e.clientY;weit=0},o);
 ["pointermove","pointerrawupdate"].forEach(function(a){addEventListener(a,function(e){if(liegt&&e.isPrimary)weit=Math.max(weit,Math.abs(e.clientX-x0)+Math.abs(e.clientY-y0))},o)});
 ["pointerup","touchend","touchcancel"].forEach(function(a){addEventListener(a,function(){liegt=false},o)});
-if(!ruhig&&Element.prototype.animate)[].forEach.call(document.querySelectorAll(".dg"),function(d){var i=d.querySelector("img"),art=d.dataset.art,g=+d.dataset.g,lauf=null,drin=false;
-  function los(seite,finger){if(lauf)return;var k=[],n=36,t,s,a;
-    for(var j=0;j<=n;j++){t=j/n;
-      if(art==="k"){s=finger?Math.pow(Math.sin(Math.PI*Math.pow(t,.8)),2)*1.25:Math.sin(t*Math.PI*3)*Math.pow(1-t,1.6)*1.45;a="rotate("+(g*s*seite).toFixed(3)+"deg)"}
-      else{s=Math.pow(Math.sin(Math.PI*Math.pow(t,.8)),2);a=art==="h"?"rotate("+((parseFloat(i.style.transformOrigin)>50?1:-1)*g*s).toFixed(3)+"deg)":"scale("+(1+g*.5*s).toFixed(4)+","+(1-g*s).toFixed(4)+")"}
-      k.push({transform:a})}
-    lauf=i.animate(k,{duration:art==="k"&&!finger?1300:950,easing:"linear"});lauf.onfinish=lauf.oncancel=function(){lauf=null}}
-  /* Maus: sofort. Stift: nur, wenn er kurz ueber dem Ding stehen bleibt und nicht gerade blaettert */
+/* Alles auf den Regalen hoert gleich zu. Maus: sofort, und sie sagt, wann sie wieder geht. Stift: nur, wenn er kurz ueber dem Ding stehen bleibt und nicht gerade blaettert. Finger: getippt oder ruhig aufgelegt */
+function hoert(d,los,ende){var drin=false;
   d.addEventListener("pointerenter",function(e){if(e.pointerType==="touch")return;var r=d.getBoundingClientRect(),s=e.clientX<r.left+r.width/2?1:-1,y=scrollY;
-    if(e.pointerType==="mouse"){los(s);return}
+    if(e.pointerType==="mouse"){los(s,false,true);return}
     drin=true;setTimeout(function(){if(drin&&!liegt&&Math.abs(scrollY-y)<3)los(s)},160)});
-  d.addEventListener("pointerleave",function(){drin=false});
+  d.addEventListener("pointerleave",function(e){drin=false;if(ende&&e.pointerType==="mouse")ende()});
   new MutationObserver(function(){function ja(){if(d.classList.contains("jr-beruehrt")&&(!liegt||weit<4))los(1,true)}if(liegt)setTimeout(ja,140);else ja()}).observe(d,{attributes:true,attributeFilter:["class"]});
-});
+}
+/* ein ruhiger Zug hin und zurueck (Finger) oder ein ausklingendes Wippen (Maus). f macht aus der Auslenkung die Stellung */
+function zug(t){return Math.pow(Math.sin(Math.PI*Math.pow(t,.8)),2)}
+function wipp(t){return Math.sin(t*Math.PI*3)*Math.pow(1-t,1.6)}
+function bewege(i,dauer,f){for(var k=[],n=36,j=0;j<=n;j++)k.push({transform:f(j/n)});return i.animate(k,{duration:dauer,easing:"linear"})}
+if(!ruhig&&Element.prototype.animate){
+  [].forEach.call(document.querySelectorAll(".dg"),function(d){var i=d.querySelector("img"),art=d.dataset.art,g=+d.dataset.g,lauf=null;if(!i)return;
+    hoert(d,function(seite,finger){if(lauf)return;
+      lauf=bewege(i,art==="k"&&!finger?1300:950,function(t){var s=art==="k"&&!finger?wipp(t)*1.45:zug(t);if(art==="k")return"rotate("+(g*s*(finger?1.25:1)*seite).toFixed(3)+"deg)";
+        return art==="h"?"rotate("+((parseFloat(i.style.transformOrigin)>50?1:-1)*g*s).toFixed(3)+"deg)":"scale("+(1+g*.5*s).toFixed(4)+","+(1-g*s).toFixed(4)+")"});
+      lauf.onfinish=lauf.oncancel=function(){lauf=null}})});
+  tassenregal(document.querySelector(".r3 .dbox"))}
+
+/* Tasse und Pflanze */
+function tassenregal(k){if(!k)return;var tasse=k.querySelector(".tasse"),blaetter=[].slice.call(k.querySelectorAll(".blatt")),dampf=null,t=null,b=null;
+  /* die Tasse kippt um die Kante ihres Fusses, darum hebt sie sich dabei ein wenig */
+  hoert(k.querySelector(".zt"),function(seite,finger,maus){dampf=dampf||Dampf(k);dampf(maus);if(t)return;
+    t=bewege(tasse,finger?1100:1500,function(z){var a=(finger?zug(z)*3.4:wipp(z)*4)*seite;return"translateY("+(-10.6*Math.abs(Math.sin(a*Math.PI/180))).toFixed(3)+"%) rotate("+a.toFixed(3)+"deg)"});
+    t.onfinish=t.oncancel=function(){t=null}},function(){if(dampf)dampf(false,true)});
+  /* die Blaetter neigen sich gemeinsam, die aeusseren kommen einen Hauch spaeter nach */
+  hoert(k.querySelector(".zp"),function(seite,finger){if(b)return;blaetter.forEach(function(i){var w=+i.dataset.g,v=+i.dataset.v;
+    b=bewege(i,finger?1500:1900,function(z){z=Math.max(0,Math.min(1,(z-v)/(1-.12)));var a=(finger?zug(z):Math.sin(z*Math.PI*2.6)*Math.pow(1-z,1.7)*1.45)*w*seite;return"rotate("+(a*.5).toFixed(3)+"deg) skewX("+(-a*.55).toFixed(3)+"deg)"})});
+    b.onfinish=b.oncancel=function(){b=null}})}
+
+/* Dampf ueber dem Kaffee: drei feine Faeden steigen auf, kraeuseln sich und loesen sich auf. Gerechnet wird nur, solange etwas davon zu sehen ist.
+   Ein Schritt ist 1/60 Sekunde, Laengen in Bildpunkten der Vorlage */
+function Dampf(k){
+  var B=150,H=178,c=document.createElement("canvas"),x=c.getContext("2d"),q=document.createElement("canvas"),y=q.getContext("2d"),v,p=[],n=0,quelle=0,ab=0,bis=0,alt=0,rest=0,laeuft=false;
+  c.width=B;c.height=H;c.className="dampf";q.width=q.height=48;
+  v=y.createRadialGradient(24,24,0,24,24,24);for(var i=0;i<=10;i++)v.addColorStop(i/10,"rgba(246,248,255,"+(Math.exp(-4.2*i*i/100)*(1-i/10)).toFixed(3)+")");
+  y.fillStyle=v;y.fillRect(0,0,48,48);k.appendChild(c);
+  function schritt(){var t=n/60,an=n<bis;n++;quelle+=((an?1:0)-quelle)*(an?.09:.045);
+    if(n%2&&quelle>.02)for(var f=0;f<3;f++)p.push({x:75+[-18,2,20][f]+Math.sin(t*1.3+f*2.1)*4,y:H-13,a:0,l:(f===1?158:134)+Math.sin(t*2.3+f*1.7)*14,s:quelle*(.74+.26*Math.sin(t*(2.1+f*.5)+f*2.6)),f:f});
+    for(var j=p.length-1;j>=0;j--){var z=p[j],h=(H-13-z.y)/(H-13);if(++z.a>z.l){p.splice(j,1);continue}
+      z.y-=.84+.3*h;
+      z.x+=(.05+.74*h)*(Math.sin(z.y*.052+t*1.15+z.f*.55)+.62*Math.sin(z.y*.093-t*1.7+z.f*1.4+1.2))-(z.x-75)*.006*(1-h)}}
+  function mal(){x.clearRect(0,0,B,H);for(var j=0;j<p.length;j++){var z=p[j],a=z.a/z.l,r=4.4+16*Math.pow(a,.85),d=z.s*Math.min(1,a*8)*Math.pow(1-a,1.4);
+      x.globalAlpha=d*.25;x.drawImage(q,z.x-r,z.y-r,2*r,2*r);r*=2.1;x.globalAlpha=d*.05;x.drawImage(q,z.x-r,z.y-r,2*r,2*r)}}
+  function bild(j){rest+=Math.min(60,j-alt);alt=j;for(var m=0;rest>=16.6&&m<5;m++){rest-=16.667;schritt()}if(m)mal();
+    if(p.length||n<bis)requestAnimationFrame(bild);else{laeuft=false;x.clearRect(0,0,B,H)}}
+  /* Finger: ein Hauch von 1,3 Sekunden. Maus: solange sie auf der Tasse steht, hoechstens 20 Sekunden */
+  return function(maus,ende){if(ende){bis=Math.min(bis,Math.max(n,ab+78));return}ab=n;bis=n+(maus?1200:78);if(!laeuft){laeuft=true;alt=performance.now();rest=0;quelle=0;requestAnimationFrame(bild)}}}
+
+/* Brett oder Licht beruehrt: das Licht darunter wird weich heller, bleibt kurz und geht langsam zurueck. Wer keine Bewegung wuenscht, bekommt nur dieses Licht, dafuer ueberall auf dem Regal */
+[].forEach.call(document.querySelectorAll(".regal"),function(r){var z=0,b=r.querySelector(".brett");if(!b)return;
+  function an(seite,finger,maus){clearTimeout(z);r.classList.add("hell");if(!maus)z=setTimeout(aus,1100)}
+  function aus(){r.classList.remove("hell")}
+  [b].concat(ruhig?[].slice.call(r.querySelectorAll(".dg,.zt,.zp")):[]).forEach(function(e){hoert(e,an,function(){clearTimeout(z);z=setTimeout(aus,60)})})});
+
 /* ein kurzer Tipp auf Spiegel oder Logo: das Gold ist nach 0,4 s da, bleibt kurz und erlischt langsam, wie unter der Maus */
 [].forEach.call(document.querySelectorAll(".treff,.stuhl .dg.oben,.schildgold"),function(e){var z=0,ziel=e.closest(".stuhl")?e.closest(".stuhl").querySelector(".treff"):e;
   e.addEventListener("click",function(x){if(x.pointerType==="mouse")return;ziel.classList.add("glueht");clearTimeout(z);z=setTimeout(function(){ziel.classList.remove("glueht")},1000)})});
