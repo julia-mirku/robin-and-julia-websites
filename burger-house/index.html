@@ -782,6 +782,12 @@ html body .abschnitt{padding:44px 0}
 .rdlg .rzu:hover{background:var(--senf-hell)}
 @media (max-width:640px){.zeiten-karte .zeiten .zz{min-width:0}.zeiten-karte .zeiten .zz span{max-width:100%;white-space:normal!important}}
 </style>
+<style id="anfrage-zeile-27-12">/* Zeitenliste, 361 bis 640 px: «Zeiten auf Anfrage» bleibt in einer Zeile. Reicht der Platz nicht, wird die Spalte der Tage schmaler und die Pille rueckt nach links; sonst steht alles wie bisher */
+@media (min-width:361px) and (max-width:640px){
+html body .zeiten-karte .zeiten li:has(.zz .anfr){grid-template-columns:minmax(0,6.4em) max-content!important}
+html body .zeiten-karte .zeiten .zz .anfr{white-space:nowrap!important;max-width:none}
+}
+</style>
 <style id="zaehler-24-12">
 html body .dazu-btn[data-n]::after{box-sizing:border-box;min-width:22px;height:22px;padding:0 4px;line-height:18px;left:calc(100% - 12px);right:auto;top:-10px}
 </style>
@@ -1533,7 +1539,7 @@ function tagWechsel(){
   [].forEach.call(ul.children,function(li,i){li.classList.toggle("heute",i===j.t);li.querySelector(".zz").innerHTML=zeitenHtml(i);});
   waehle(gewaehlt===alt?j.t:gewaehlt);
 }
-function zeitenHtml(i){return sonderTag(i)?"<span>Zeiten auf Anfrage</span>":ZEIT[i].map(function(z){return "<span>"+z[0]+" – "+z[1]+"</span>";}).join("");}
+function zeitenHtml(i){return sonderTag(i)?"<span class=\"anfr\">Zeiten auf Anfrage</span>":ZEIT[i].map(function(z){return "<span>"+z[0]+" – "+z[1]+"</span>";}).join("");}
 var tagWahl=document.getElementById("tagWahl");
 function waehle(i){
   gewaehlt=i;
@@ -2574,6 +2580,13 @@ html body .bau-buehne .burger .schicht{transition-property:margin-top;transition
 @media (min-width:1101px){html:not(.jr-finger) body .bau-buehne .burger.bereit.offen .etikett{transition:opacity .3s ease .6s,transform .3s ease .6s}}
 @media (hover:hover) and (min-width:1101px){html:not(.jr-finger) body .bau-buehne:hover .burger.bereit .etikett{transition:opacity .3s ease .6s,transform .3s ease .6s}}
 @media (prefers-reduced-motion:reduce){html body .bau-buehne .burger,html body .bau-buehne .teller,html body .bau-buehne .burger .schicht{transition:none}}
+</style>
+<style id="schilder-tablet-27-12">/* Baukasten, 641 bis 860 px breit und ab 501 px hoch (Tablet hochkant, eine Spalte): neben dem Burger ist Platz. Die Schilder stehen seitlich mit Strich wie am grossen Bildschirm, abwechselnd rechts und links, und decken keine Schicht. Groesse der Schrift und Zeitpunkt wie bisher; Abstand und Strich bleiben gleich lang, auch wenn der Burger kleiner wird */
+@media (min-width:641px) and (max-width:860px) and (min-height:501px){
+html body .bau-buehne .burger .schicht .etikett{left:calc(100% + 14px/var(--bau-f,1));right:auto;transform-origin:0 50%}
+html body .bau-buehne .burger .schicht:nth-child(even) .etikett{left:auto;right:calc(100% + 14px/var(--bau-f,1));transform-origin:100% 50%}
+html body .bau-buehne .burger .schicht .etikett::before{display:block;width:calc(12px/var(--bau-f,1))}
+}
 </style>
 </body>
 </html>
