@@ -1975,7 +1975,7 @@ wacks.forEach(function(w){w.addEventListener("animationend",function(){w.classLi
   });
   function loslassen(e,abbruch){
     var d=drag;if(!d||(e&&e.pointerId!==undefined&&e.pointerId!==d.id))return;
-    var war=d.hin?null:(drin||d.raus||d.ueb||null),h=handPt(d),sk=d.hin?null:(drin&&st.y>POT[drin].sy?drin:(d.ueb||null)),steckt=sk&&Math.abs(h.x-POT[sk].cx)<=POT[sk].rx+3?sk:null;
+    var war=d.hin?null:(drin||d.raus||d.ueb||null),h=handPt(d),sk=d.hin?null:(drin&&st.y>POT[drin].sy?drin:(d.ueb||null)),steckt=sk&&Math.abs(h.x-POT[sk].cx)<=POT[sk].rx+3?sk:null;if(!steckt&&drin)steckt=drin;/* ein Becher hat die Spitze schon: sie steht in seiner Sauce, sinkt gerade hinein oder steigt gerade ueber seinen Rand. Sie bleibt in DIESEM Becher, wo auch immer die Hand ist: Loslassen endet dort, wo auch Halten endet */
     drag=null;wzP=null;wz=0;cancelAnimationFrame(raf);try{fry.releasePointerCapture(d.id);}catch(x){}
     fry.classList.remove("zieht");document.documentElement.classList.remove("fry-zieht");
     drin=null;
