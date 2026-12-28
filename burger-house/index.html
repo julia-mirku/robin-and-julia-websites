@@ -1654,7 +1654,7 @@ wacks.forEach(function(w){w.addEventListener("animationend",function(){w.classLi
   var wzP=null,wz=0;/* 24.12 so viel weiter als P.w darf die Spitze gerade hinaus: nur waehrend sie zum Rand hin steigt (siehe schritt), sonst 0 */
   function klemm(P,x){var o=Math.max(0,st.y-P.sy)*Math.tan(st.rot*Math.PI/180),W=P.w+(P===wzP?wz:0);return Math.max(P.cx-W-o,Math.min(P.cx+W-o,x));}
   function unter(){/* in welchem Becher steckt die Pommes gerade (hinter der vorderen Wand) */
-    if(drag)return drag.hin?null:(drin||drag.raus||drag.ueb||null);if(lauf)return lauf.topf();
+    if(drag)return drin||drag.raus||drag.ueb||null;if(lauf)return lauf.topf();
     for(var i=0;i<NAMEN.length;i++){var P=POT[NAMEN[i]];if(Math.abs(st.x-P.cx)<=P.rx&&st.y>P.sy-UEBER)return NAMEN[i];}return null;}
   /* 23.12 Eintauchlinie als Bogen: die Sauce bekommt vorn eine kleine Mulde um die Pommes, davor liegt ein schmaler heller Wulst */
   var KURZ={ketchup:"K",mayo:"M",bbq:"B"},GLANZ={"#C8261A":"#F07A64","#FBF1C9":"#FFFFFF","#6B2B14":"#A3502C"},NSV="http://www.w3.org/2000/svg",fadenEl=null,fadenP=null;
@@ -1786,7 +1786,7 @@ wacks.forEach(function(w){w.addEventListener("animationend",function(){w.classLi
     var p=feldPt(e.clientX,e.clientY),a=-st.rot*Math.PI/180,dx=(p.x-st.x)/st.sc,dy=(p.y-st.y)/st.sc,now=performance.now();
     drin=u0&&st.y>POT[u0].sy-UEBER?u0:null;
     drag={id:e.pointerId,gx:dx*Math.cos(a)-dy*Math.sin(a),gy:dx*Math.sin(a)+dy*Math.cos(a),cx:e.clientX,cy:e.clientY,x0:e.clientX,y0:e.clientY,t0:now,lt:now,
-      weg:0,vx:0,vy:0,kx:0,ky:0,kvx:0,kvy:0,fvx:0,fvy:0,tvx:0,tvy:0,pvx:0,pvy:0,apx:0,apy:0,lpx:null,lpy:0,sa:0,atx:0,aty:0,afx:0,afy:0,sog:1,wt:999,halt:0,dk:null,ltx:null,lty:0,rv:0,schweb:null,schwebT:0,py:null,heb:0,rand:null,raus:null,innen:0,io:0,ipx:0,ob:null,tb:0,tb0:0,tby:0,tsv:0,sink:0,ein:null,vob:0,nah:0,anf:0,tief:0,tun:0,tab:0,tav:0,tut:0,tug:0,hin:0,hv:0,ruh:0,rux:0,ruy:0,rqt:0,rt:0,rs:0,rl:0,rz:0,rax:null,ray:0,rox:0,roy:0,rgeht:1,rbed:0,wzl:0,nass:0,aus:null,ueb:null,nach:null,hs:0,hp:null,hg:0};
+      weg:0,vx:0,vy:0,kx:0,ky:0,kvx:0,kvy:0,fvx:0,fvy:0,tvx:0,tvy:0,sa:0,atx:0,aty:0,afx:0,afy:0,sog:1,wt:999,halt:0,dk:null,ltx:null,lty:0,rv:0,schweb:null,schwebT:0,py:null,heb:0,rand:null,raus:null,innen:0,ruh:0,rt:0,rz:0,rax:null,ray:0,rox:0,roy:0,rgeht:1,rbed:0,wzl:0,nass:0,aus:null,ueb:null,nach:null,hs:0,hp:null,hg:0};
     fry.classList.add("zieht");document.documentElement.classList.add("fry-zieht");fry.style.willChange="transform";drag.ry=e&&e.pointerType==="mouse"?window.pageYOffset:null;
     var dip=document.querySelector(".dip-tipp");if(dip)dip.classList.add("weg");
     drag.ls=now;(function loop(){if(!drag)return;takt();raf=requestAnimationFrame(loop);})();
@@ -1795,12 +1795,12 @@ wacks.forEach(function(w){w.addEventListener("animationend",function(){w.classLi
   /* Abstand zum Zeiger klingt weich ab (gedaempfte Feder), ohne Sprung in der Geschwindigkeit */
   function feder(d,dt){/* Steife zieht weich an, Daempfung ist von Anfang an voll: kein Ruck beim Start, kein Nachlaufen */
     var n=Math.max(1,Math.ceil(dt/4)),h=dt/n,i,w;
-    var n0=d.neu||0,weit=!drin||d.anf,nf,c;for(i=0;i<n;i++){d.wt+=h;nf=weit?Math.max(n0,Math.min(1,Math.max(0,(Math.sqrt(d.kx*d.kx+d.ky*d.ky)-8)/20))):n0;/* 27.12 weit hinter der Hand: straffer, je weiter, desto mehr */c=.042+.012*nf;w=.010+.013*Math.min(1,d.wt/100);if(nf>0)w+=(.017+.012*Math.min(1,d.wt/45)-w)*nf;/* 23.12 kurz nach dem Greifen straffer: die Pommes ist gleich bei der Hand */w*=w;
+    var nf=d.neu||0,c=.042+.012*nf;for(i=0;i<n;i++){d.wt+=h;w=.010+.013*Math.min(1,d.wt/100);if(nf>0)w+=(.017+.012*Math.min(1,d.wt/45)-w)*nf;/* 23.12 kurz nach dem Greifen straffer: die Pommes ist gleich bei der Hand */w*=w;
       d.kvx+=(-w*d.kx-c*d.kvx)*h;d.kx+=d.kvx*h;d.kvy+=(-w*d.ky-c*d.kvy)*h;d.ky+=d.kvy*h;}
     if(Math.abs(d.kx)<.03&&Math.abs(d.kvx)<.002)d.kx=d.kvx=0;if(Math.abs(d.ky)<.03&&Math.abs(d.kvy)<.002)d.ky=d.kvy=0;}
   /* 23.12 Tempo von Hand und Pommes ueber mindestens 10 ms gemessen: Zeiger-Ereignisse und Bilder wechseln sich ab, ein einzelner Schritt sagt nichts */
   function tempo(d,fx,fy){d.afx+=fx;d.afy+=fy;if(d.sa<10)return;var q=1-Math.exp(-d.sa/12);
-    d.tvx+=(d.atx/d.sa-d.tvx)*q;d.tvy+=(d.aty/d.sa-d.tvy)*q;d.fvx+=(d.afx/d.sa-d.fvx)*q;d.fvy+=(d.afy/d.sa-d.fvy)*q;d.pvx+=(d.apx/d.sa-d.pvx)*q;d.pvy+=(d.apy/d.sa-d.pvy)*q;d.sa=d.atx=d.aty=d.afx=d.afy=d.apx=d.apy=0;}
+    d.tvx+=(d.atx/d.sa-d.tvx)*q;d.tvy+=(d.aty/d.sa-d.tvy)*q;d.fvx+=(d.afx/d.sa-d.fvx)*q;d.fvy+=(d.afy/d.sa-d.fvy)*q;d.sa=d.atx=d.aty=d.afx=d.afy=0;}
   /* 23.12 Decke: so tief darf die Spitze ausserhalb der Sauce hoechstens stehen = Rand des naechsten Bechers, zwischen den Bechern weich ueberblendet.
      Die Pommes haengt nie vor einem Becher; faehrt die Hand tiefer, bleibt sie auf dieser Hoehe und geht seitlich weiter mit */
   function decke(x){var i,P,dd,w,su=0,a=0;for(i=0;i<NAMEN.length;i++){P=POT[NAMEN[i]];dd=Math.max(0,Math.abs(x-P.cx)-(P.vorn?P.rx:P.rx-8))+4;w=1/(dd*dd);su+=w;a+=w*(P.sy-6);}return a/su;}
@@ -1808,13 +1808,6 @@ wacks.forEach(function(w){w.addEventListener("animationend",function(){w.classLi
   /* 24.12 Huelle: so hoch muss die Spitze an der Stelle x schon stehen, damit sie den naechsten Becherrand in Fahrtrichtung (ri) mit hoechstens
      2 Einheiten Hoehe je Einheit Weg erreicht; 5 Einheiten unter der Decke sind unterwegs erlaubt (wie bisher beim Seitwaertsfahren) */
   function huelle(x,ri){var j,h=1e9;for(j=0;j<=16;j+=2)h=Math.min(h,decke(x+ri*j)+5+2*j);return h;}
-  function zone(P){return (P.rx+(P.vorn?9:7))*1.3;}
-  /* 27.12 die Hand ist vorn am hinteren Becher vorbei: tiefer als sein Boden oder schon im Fangbereich eines vorderen Bechers */
-  function vorbei(P,x,y,vy,vx){var j,K;if(y>P.sy+P.tief+4)return true;for(j=0;j<NAMEN.length;j++){K=POT[NAMEN[j]];if(K.vorn&&Math.abs(x-K.cx)<=K.rx+9&&(y>fang(K,x)||(vy>.05&&y>vrand(P,x)+10&&(K.cx-x)*(vx||0)>-.02*Math.abs(K.cx-x))))return true;}return false;}
-  /* 27.12 Fanglinie: der hintere Rand der Oeffnung als Bogen, seitlich daneben wie zuvor 6 ueber der Sauce. Kommt die Spitze ueber diese Linie in die Oeffnung, taucht sie ein */
-  function fang(P,x){var ro=P.rx+(P.vorn?9:7),q=(x-P.cx)/ro;return Math.min(P.sy-6,P.sy-.26*ro*Math.sqrt(Math.max(0,1-q*q)));}
-  /* der vordere Rand der Oeffnung */
-  function vrand(P,x){var ro=P.rx+(P.vorn?9:7),q=(x-P.cx)/ro;return P.sy-1+.26*ro*Math.sqrt(Math.max(0,1-q*q));}
   function wo(x,y){var i,P,ab,t=null,bd=1e9;for(i=0;i<NAMEN.length;i++){P=POT[NAMEN[i]];ab=Math.abs(x-P.cx)-P.rx;if(ab<=24&&y>P.sy-110&&y<=P.sy+(P.vorn?70:44)&&ab<bd){bd=ab;t=NAMEN[i];}}return t;}
   function handPt(d){var p=feldPt(d.cx,d.cy),a=st.rot*Math.PI/180,c=Math.cos(a),s2=Math.sin(a);return {px:p.x,py:p.y,x:p.x-st.sc*(d.gx*c-d.gy*s2),y:p.y-st.sc*(d.gx*s2+d.gy*c)};}
   /* weich an die Kante der Sauce heran, nie darueber */
@@ -1836,67 +1829,42 @@ wacks.forEach(function(w){w.addEventListener("animationend",function(){w.classLi
        Ohne Halt ist d.ruh 0 und nichts ist anders als zuvor. */
     var rr=3/k;if(d.rax===null){d.rax=p.x;d.ray=p.y;}
     var rax=p.x-d.rax,ray=p.y-d.ray,raL=Math.sqrt(rax*rax+ray*ray),rmx=0,rmy=0;
-    if(raL>rr+1e-6){rmx=rax*(1-rr/raL);rmy=ray*(1-rr/raL);d.rax+=rmx;d.ray+=rmy;d.rt=0;d.rgeht=1;d.rs=Math.max(0,Math.min(260,d.rs+dt)-Math.sqrt(rmx*rmx+rmy*rmy)*k*75);}
-    else{d.rt+=dt;d.rs=Math.min(260,d.rs+dt);/* hoechstens 260 ms: zieht die Hand nach einer langen Pause weiter, gilt sie nach wenigen px nicht mehr als ruhend */if(d.rgeht&&d.rt>=300){d.rgeht=0;d.rz=0;/* der Anker rueckt unter die Hand, ohne dass sich fuer die Pommes etwas aendert */
-      d.rux=p.x;d.ruy=p.y;d.rqt=0;d.rox-=d.ruh*(p.x-d.rax);d.roy-=d.ruh*(p.y-d.ray);d.rax=p.x;d.ray=p.y;var ro=Math.sqrt(d.rox*d.rox+d.roy*d.roy);if(ro>rr){d.rox*=rr/ro;d.roy*=rr/ro;}}
-      else if(!d.rgeht&&d.ruh>0){/* in Ruhe: steht die Hand eine Weile ganz still (0,3 s nicht weiter als 0,5 px von ihrer eigenen Mitte, z. B. nach einem Rutschen des Fingers), rueckt der Anker unter sie; die Pommes bleibt dabei stehen. Solange die Hand zittert, bleibt der Anker, wo er ist */
-        var rf=1-Math.exp(-dt/100);d.rux+=(p.x-d.rux)*rf;d.ruy+=(p.y-d.ruy)*rf;
-        var hx=p.x-d.rux,hy=p.y-d.ruy;
-        if((hx*hx+hy*hy)*k*k>.25)d.rqt=0;else d.rqt+=dt;
-        if(d.rqt>=300){var mx=d.rux-d.rax,my=d.ruy-d.ray;
-          if((mx*mx+my*my)*k*k>.0025){var rb2=rr,rt2=1,rj,ox2,oy2;
-            for(rj=0;rj<6;rj++){ox2=d.rox-d.ruh*mx*rt2;oy2=d.roy-d.ruh*my*rt2;if(ox2*ox2+oy2*oy2<=rb2*rb2+1e-9)break;rt2*=.5;}
-            if(rj<6){d.rax+=mx*rt2;d.ray+=my*rt2;d.rox-=d.ruh*mx*rt2;d.roy-=d.ruh*my*rt2;}}}}}
+    if(raL>rr+1e-6){rmx=rax*(1-rr/raL);rmy=ray*(1-rr/raL);d.rax+=rmx;d.ray+=rmy;d.rt=0;d.rgeht=1;}
+    else{d.rt+=dt;if(d.rgeht&&d.rt>=300){d.rgeht=0;d.rz=0;/* der Anker rueckt unter die Hand, ohne dass sich fuer die Pommes etwas aendert */
+      d.rox-=d.ruh*(p.x-d.rax);d.roy-=d.ruh*(p.y-d.ray);d.rax=p.x;d.ray=p.y;var ro=Math.sqrt(d.rox*d.rox+d.roy*d.roy);if(ro>rr){d.rox*=rr/ro;d.roy*=rr/ro;}}}
     if(!d.rgeht){if(d.rbed&&d.ruh<1){d.rz+=dt;var re=Math.min(1,d.rz/300);re=re*re*(3-2*re);if(re>d.ruh)d.ruh=re;}}
     else if(d.ruh>0){var ru0=d.ruh,rsg=(drin&&d.ltx!==null&&d.ltx<POT[drin].cx)?-1:1;
       d.ruh=Math.max(0,d.ruh-(d.rbed?Math.max(0,rsg*rmx):Math.sqrt(rmx*rmx+rmy*rmy))/4);d.rox*=d.ruh/ru0;d.roy*=d.ruh/ru0;}
-    /* 27.12 Ruhe-Uhr d.rs: so lange steht die Hand schon. Zittern (winzige Zuege am Anker) zieht nur wenig ab, echtes Weiterziehen setzt sie auf 0.
-       d.rl (0..1) waechst nach 0,2 s Ruhe in 0,25 s und faellt wie d.ruh allein mit dem Weg der Hand (1 je 4 Einheiten; auf dem Weg zum Rand zaehlt nur der Weg nach aussen), also ohne Sprung.
-       Damit bleibt die Spitze am oder im Becher nie ueber der Sauce stehen, wenn die Hand ruht (weiter unten: Einsinken, frei nach oben, Anheben und Weg zum Rand klingen ab) */
-    if(d.rs>=200)d.rl=Math.min(1,d.rl+dt/250);
-    if(d.rl>0&&(rmx||rmy)){var rsl=(drin&&d.ltx!==null&&d.ltx<POT[drin].cx)?-1:1;d.rl=Math.max(0,d.rl-(d.rbed?Math.max(0,rsl*rmx):Math.sqrt(rmx*rmx+rmy*rmy))/4);}
     if(d.ruh>0)p={x:p.x-d.ruh*(p.x-d.rax)+d.rox,y:p.y-d.ruh*(p.y-d.ray)+d.roy};
     var tx=p.x-st.sc*(d.gx*c-d.gy*s),ty=p.y-st.sc*(d.gx*s+d.gy*c),z0=drin||"";
-    d.sa+=dt;if(d.ltx!==null){d.atx+=tx-d.ltx;d.aty+=ty-d.lty;}if(d.lpx!==null){d.apx+=p.x-d.lpx;d.apy+=p.y-d.lpy;}d.lpx=p.x;d.lpy=p.y;/* 27.12 Weg der Hand selbst, ohne die Neigung der Pommes */
+    d.sa+=dt;if(d.ltx!==null){d.atx+=tx-d.ltx;d.aty+=ty-d.lty;}
     /* schnell vorbei = kein Sog; langsam heran = der Becher zieht die Spitze weich zur Mitte */
     var eil=Math.max(0,Math.min(1,(Math.sqrt(d.tvx*d.tvx+d.tvy*d.tvy)-.1)/.3));d.sog+=(1-eil-d.sog)*(1-Math.exp(-dt/90));
     wzP=null;wz=0;var fz=0,yz=0,wzv=d.wzl;d.wzl=0;d.rbed=0;
     if(drin){P=POT[drin];
       
       var aa=Math.abs(tx-P.cx);
-      if(!d.innen&&!d.anf&&!d.hin&&Math.abs(st.x-klemm(P,st.x))<=.7&&(aa<=P.w||(st.y>P.sy&&aa<=zone(P)+2))){d.innen=1;d.nass=0;d.io=Math.max(0,aa-P.w);d.ipx=(tx<P.cx?-1:1)*p.x;}/* 24.12 auch am Rand eingetaucht: der Weg hinaus beginnt dann beim Zeiger (d.io, d.ipx) */
-      /* 27.12 hinterer Becher und die Hand geht vorn an ihm vorbei: er haelt die Pommes nicht. Eingetaucht hebt sie sich erst senkrecht aus der Sauce, dann ist sie frei bei der Hand */
-      if(!P.vorn&&vorbei(P,tx,ty,d.tvy,d.pvx)){d.tb=d.tb0=0;d.innen=0;d.aus=drin;
-        if(d.hin||st.y<=P.sy-2){drin=null;d.hin=0;}
-        else{d.frueh=0;if(st.y>P.sy-1)tropf(P);d.raus=drin;d.rv=0;drin=null;d.schweb=null;}}
-      else if(ty<P.sy-UEBER&&((!d.sink&&!d.tun&&ty+d.tb<P.sy-UEBER&&st.y<=P.sy-UEBER)||(d.rs>=200&&st.y<=P.sy+1.5&&ty<fang(P,tx)-3))){d.ob=drin;drin=null;d.innen=0;d.tb=d.tb0=0;d.hin=0;}/* nach oben heraus; 27.12 auch, wenn die Hand dort oben ruht und die Spitze noch ueber der Sauce im Becher steht: frei zur Hand */
+      if(!d.innen&&aa<=P.w&&Math.abs(st.x-klemm(P,st.x))<=.7){d.innen=1;d.nass=0;}
+      if(ty<P.sy-UEBER&&st.y<=P.sy-UEBER){drin=null;d.innen=0;}/* nach oben heraus */
       else if(d.innen){
-        var sg=tx<P.cx?-1:1,qr=0;
-        if(d.io>0){if(aa<=P.w)d.io=0;/* Hand kam ueber die Mitte: ab jetzt der gewohnte Weg */
-          else{if(sg*p.x<d.ipx){d.ipx=sg*p.x;d.io=aa-P.w;}/* weiter herein: der Beginn rueckt mit */
-            qr=Math.max(0,Math.min(1,(sg*p.x-d.ipx-Math.min(2.25,3/k))/Math.max(5,17-d.io)));qr=(qr<.3?qr*qr/.6:qr-.15)/.85;}}/* 3 px Spiel wie beim Ruhen (Zittern der Hand hebt nichts), dann weich anlaufend */
-        var xg=P.cx+sg*(P.w+12),dz=huelle(xg,sg),qf=d.io>0?qr:Math.max(0,Math.min(1,(aa-P.w)/18)),hoeher=dz<P.sy-3,
+        var sg=tx<P.cx?-1:1,xg=P.cx+sg*(P.w+12),dz=huelle(xg,sg),qf=Math.max(0,Math.min(1,(aa-P.w)/18)),hoeher=dz<P.sy-3,
             s1=hoeher?Math.max(0,Math.min(1,(dz-huelle(xg+sg*6,sg))/9)):0;/* geht es hinter dem Weg weiter hinauf (hoeherer Rand), laeuft der Aufstieg durch; sonst klingt er aus */
-        if(qf>=1&&d.rs>=80&&aa<=zone(P)+2)qf=.999;/* die Hand ruht oder schleicht neben dem Rand: der Weg endet erst, wenn sie zuegig weiterzieht oder den Bereich des Bechers verlaesst */
         fz=qf*(.25+qf*((2.5-s1)+qf*(s1-1.75)));if(st.y>P.sy+2)d.nass=1;
         yz=Math.min(P.sy-3,ty<dz-8?ty:dz-8*Math.exp(-(ty-dz+8)/8));/* bis dorthin steigt sie: die Hoehe, die an dieser Stelle ausserhalb der Sauce gilt (Rand der Becher) */
         if(qf>=1){/* Ende des Weges: Spitze ueber der Linie, weiter mit der Hand; ihr Abstand zur Hand bleibt, wie er war (kein Zurueckbleiben, kein Sprung) */
           if(d.nass)tropf(P);if(st.y>yz)st.y=yz;
           d.nach=d.ltx!==null?st.x-d.ltx:null;d.ueb=drin;d.aus=drin;d.hp=hoeher?drin:null;d.hs=sg;d.hg=dz;drin=null;d.innen=0;d.seit=0;d.schweb=null;fz=0;}
         else{wzP=P;/* solange die Spitze noch unter der Linie steht, geht sie hoechstens 7 hinaus: die Sauce an der Pommes beruehrt den Becherrand, steht aber nie darauf (auch nicht, wenn die Hand tief und nah am Rand ruht) */
-          wz=Math.min(7+5*Math.max(0,Math.min(1,(P.sy-1.5-st.y)/1.5)),Math.max(0,12*qf*Math.sqrt(qf),Math.min(12,Math.abs(st.x+Math.max(0,st.y-P.sy)*Math.tan(st.rot*Math.PI/180)-P.cx)-P.w+(d.io>0?0:.3))));
-          if(d.io>0&&qf<=0)wz=Math.max(0,wzv-.6);/* am Rand eingetaucht und der Zeiger steht noch dort: Spitze bleibt in der Mitte der Sauce wie bisher */
+          wz=Math.min(7+5*Math.max(0,Math.min(1,(P.sy-1.5-st.y)/1.5)),Math.max(0,12*qf*Math.sqrt(qf),Math.min(12,Math.abs(st.x+Math.max(0,st.y-P.sy)*Math.tan(st.rot*Math.PI/180)-P.cx)-P.w+.3)));
           /* ruht die Hand (d.ruh 1), geht die Spitze nur 1,5 hinaus: die Sauce an der Pommes endet dann am Saucenrand, eine Einheit davor. Je Schritt hoechstens 0,6 enger (weich) */
           d.rbed=qf>0?1:0;
-          var ruw=Math.max(d.ruh,d.rl);if(ruw>0){var wn=wz;wz=wn-(wn-Math.min(1.5,wn))*ruw;if(wz<Math.min(wzv,wn)-.6)wz=Math.min(wzv,wn)-.6;}
+          if(d.ruh>0){var wn=wz;wz=wn-(wn-Math.min(1.5,wn))*d.ruh;if(wz<Math.min(wzv,wn)-.6)wz=Math.min(wzv,wn)-.6;}
           d.wzl=wz;}
       }
-      else if(d.tun){}/* 27.12 das Tunken steht noch aus: erst eintauchen */
-      else if((Math.abs(tx-P.cx)>zone(P)+2||(Math.abs(tx-P.cx)>P.w+4&&(tx-P.cx)*d.pvx>0&&Math.abs(d.pvx)>.1&&d.pvy<.06&&(Math.abs(d.pvx)>.25||Math.abs(tx-P.cx)>P.rx-2)))&&(d.hin||st.y<=P.sy-2)){d.aus=drin;drin=null;d.hin=0;d.tb=d.tb0=0;}/* 24.12 noch nicht eingetaucht und die Hand geht weg: einfach frei, zur Hand */
-      else if(Math.abs(tx-P.cx)>zone(P)+2||(Math.abs(tx-P.cx)>P.w+4&&(tx-P.cx)*d.pvx>0&&Math.abs(d.pvx)>.1&&d.pvy<.06)){d.tb=d.tb0=0;d.frueh=Math.abs(tx-P.cx)<=P.rx+11;/* 23.12 zuegig nach aussen gezogen: sofort herausheben, nicht erst hinter dem Becherrand */if(st.y>P.sy-1)tropf(P);d.raus=drin;d.rv=0;drin=null;d.schweb=null;}/* zur Seite gezogen: erst senkrecht aus der Sauce */
+      else if(Math.abs(tx-P.cx)>P.rx+11||(Math.abs(tx-P.cx)>P.w+4&&(tx-P.cx)*d.tvx>0&&Math.abs(d.tvx)>.1&&d.tvy<.06)){d.frueh=Math.abs(tx-P.cx)<=P.rx+11;/* 23.12 zuegig nach aussen gezogen: sofort herausheben, nicht erst hinter dem Becherrand */if(st.y>P.sy-1)tropf(P);d.raus=drin;d.rv=0;drin=null;d.schweb=null;}/* zur Seite gezogen: erst senkrecht aus der Sauce */
     }
     if(d.raus){P=POT[d.raus];
-      if(Math.abs(tx-P.cx)<=(d.frueh?P.w-2:P.rx+3)&&ty>P.sy&&(P.vorn||!vorbei(P,tx,ty,d.tvy,d.pvx))){drin=d.raus;d.raus=null;z0="";}/* Zeiger kam zurueck */
+      if(Math.abs(tx-P.cx)<=(d.frueh?P.w-2:P.rx+3)&&ty>P.sy){drin=d.raus;d.raus=null;z0="";}/* Zeiger kam zurueck */
       else{/* weich anfahren, oben wieder langsamer werden */
         d.rv=Math.min(d.rv+.011*dt,.2+Math.sqrt(Math.max(0,.02*(st.y-P.sy+UEBER))));st.y-=d.rv*dt;st.x=klemm(P,st.x);
         if(st.y>P.sy-UEBER){tempo(d,st.x-xa,st.y-ya);d.py=ty;d.ltx=tx;d.lty=ty;return;}
@@ -1904,64 +1872,51 @@ wacks.forEach(function(w){w.addEventListener("animationend",function(){w.classLi
     }
     if(!drin){
       var schweb=null;
-      if(d.aus&&(Math.abs(tx-POT[d.aus].cx)>zone(POT[d.aus])+2||ty<POT[d.aus].sy-UEBER-4||d.rs>=200))d.aus=null;/* 27.12 auch, sobald die Hand ruht: sonst blieb die Pommes ueber der Sauce des eben verlassenen Bechers stehen, ohne einzutauchen */
-      if(d.ob&&ty<Math.min(POT[d.ob].sy-13,fang(POT[d.ob],tx)-3))d.ob=null;
-      /* 24.12 der Rand haelt die Pommes nie.
-         Kommt die Hand auf den Becher oder dicht neben seinen Rand (zone), gleitet die Spitze von selbst in die Sauce und taucht ein:
-         sofort, wenn die Hand von oben ueber die Fanglinie (Randhoehe) kommt; von der Seite oder von unten, sobald sie seitlich langsam wird.
-         Ueberall sonst ist die Pommes frei bei der Hand, auch vor dem Becher. Zwischen zwei Bechern gewinnt der naehere; wer gefangen hat, behaelt sie */
-      var best=null,steht=d.rs>=80,lahm=Math.abs(d.tvx)<.08||steht,still=d.tvx*d.tvx+d.tvy*d.tvy<.0025||steht,flott=d.tvx*d.tvx+d.tvy*d.tvy>.0625,ok,K,sch,vo;/* 27.12 steht: die Hand ruht seit 80 ms (Zittern zaehlt nicht als Bewegung); flott: sie zieht schnell durch */
-      for(i=0;i<NAMEN.length&&!best;i++){n=NAMEN[i];P=POT[n];var ab=Math.abs(tx-P.cx),obn=d.ob===n&&d.rs<200,cl=obn?P.sy:fang(P,tx);/* obn: aus diesem Becher eben herausgehoben und die Hand ist noch unterwegs */
-        if(ab>zone(P)||ty<=cl||ty>P.sy+(P.vorn?66:26)||d.py===null){if(d.ein===n)d.ein=null;continue;}
-        ok=d.py<=(obn||d.ltx===null?cl:fang(P,d.ltx));/* von oben ueber die Fanglinie: der Punkt davor lag noch darueber */
-        if(P.vorn){for(j=0;j<NAMEN.length;j++){K=POT[NAMEN[j]];if(K!==P&&K.vorn&&Math.abs(tx-K.cx)-K.rx<ab-P.rx)ab=1e9;}/* der andere vordere Becher ist naeher */
-          if(ab>1e8)continue;if(!ok)ok=lahm&&(d.aus!==n||ab<=Math.max(P.w-6,P.w*.5));}
-        else{/* hinterer Becher: neben seinem Rand (ueber den vorderen Bechern) nur, wenn die Hand dort stehen bleibt; nie, wo schon die Oeffnung eines vorderen beginnt */
-          sch=false;for(j=0;j<NAMEN.length;j++){K=POT[NAMEN[j]];if(K.vorn&&Math.abs(tx-K.cx)<=K.rx)sch=true;}/* 27.12 unter dieser Stelle liegt schon die Sauce eines vorderen Bechers */
-          if(ok&&ab<=P.rx+3)d.ein=n;/* die Hand kam von oben in seine Oeffnung; das gilt, bis sie ihn wieder verlaesst */
-          vo=d.ein===n&&ab<=P.rx+3&&(ty<=vrand(P,tx)+3||d.tvy<=.05);
-          if(ab>P.rx+3)ok=still&&ty<=P.sy+14&&d.aus!==n;
-          else if(vo)ok=!sch||!flott;/* in der Mitte sofort; am Rand ueber einem vorderen Becher, sobald die Hand dort nicht schnell durchzieht */
-          else ok=!d.ein&&lahm&&!flott&&d.aus!==n;
-          if(ok&&!vo)for(j=0;j<NAMEN.length;j++){K=POT[NAMEN[j]];if(K.vorn&&Math.abs(tx-K.cx)<K.rx+9&&ty>fang(K,tx)-8)ok=false;}}
-        if(ok)best=n;}
-      if(best){drin=best;d.ein=null;P=POT[best];welle(P);d.heb=0;d.rand=null;d.innen=0;d.aus=null;d.ueb=null;d.hp=null;d.tby=ty;d.tb0=d.tb=0;d.tsv=0;d.sink=d.ob===best&&d.rs<200?0:1;d.vob=st.y>P.sy-4?0:1;d.nah=0;d.anf=d.vob;d.tief=0;d.tun=0;d.tab=0;d.tav=0;d.tut=0;d.tug=0;/* 27.12 kein Sprung des Ziels beim Fang: die Spitze sinkt von der Hand aus weich in die Sauce */d.ob=null;d.hin=st.y>P.sy-4?1:0;d.hv=0;}
+      if(d.aus&&(Math.abs(tx-POT[d.aus].cx)>POT[d.aus].rx+20||ty<POT[d.aus].sy-UEBER-4))d.aus=null;
+      for(i=0;i<NAMEN.length;i++){n=NAMEN[i];P=POT[n];var inX=Math.abs(tx-P.cx)<=(d.aus===n?P.w:P.rx+3);
+        if(inX&&((ty<=P.sy&&ty>P.sy-45)||d.rand===n))schweb=n;
+        /* von oben sofort hinein, auch schraeg; vom Becherrand her, sobald die Hand langsamer wird und die Pommes selbst am Rand steht; quer vorbei taucht nie */
+        if(inX&&d.py!==null&&ty>P.sy&&(d.py<=P.sy||(d.rand===n&&(d.aus!==n||Math.abs(tx-P.cx)<=Math.max(P.w-6,P.w*.5))&&st.y<=P.sy-2&&Math.abs(st.x-P.cx)<=P.rx+10&&(Math.abs(d.vx)<.1||d.schwebT>=60)))){drin=n;welle(P);d.heb=0;d.rand=null;d.innen=0;d.aus=null;d.ueb=null;d.hp=null;break;}}
+      if(schweb&&schweb===d.schweb&&Math.abs(d.vx)<.06)d.schwebT+=dt;else if(schweb!==d.schweb||Math.abs(d.vx)>=.06){d.schweb=schweb;d.schwebT=0;}
     }
     var wechsel=(drin||"")!==z0;
-    if(drin){P=POT[drin];X=weich(P,tx);var bod=P.sy+P.tief,tyb=ty;
-      /* 27.12 ruht die Hand im Becher und stuende die Spitze dabei ueber der Sauce, sinkt sie weich ein, so tief wie beim Fang von oben. Zieht die Hand weiter, gilt der gewohnte Weg: tiefer geht die Spitze mit, beim Anheben kommt sie mit heraus */
-      var offen=ty>=Math.min(P.sy-UEBER,fang(P,tx))-3;/* die Hand ist in der Oeffnung */
-      if(d.anf&&st.y>=P.sy+2){d.anf=0;if(d.tun){d.tun=0;d.tab=offen?0:1;}}/* eingetaucht */
-      if(d.anf&&!d.hin&&ty>=P.sy-1)d.tief=1;/* die Hand kam bis zur Saucenlinie */
-      if(d.anf&&!d.tun&&d.tief&&(d.tvy<-.05||(d.lty!==null&&ty<d.lty-3))){d.tun=1;d.tut=0;d.tug=0;d.tav=0;d.ky-=Math.max(0,P.sy+6-ty)-d.tb;}/* 27.12 die Hand hat bis zur Sauce getunkt und hebt schon wieder, die Spitze ist noch unterwegs: sie taucht in jedem Fall ein (ohne Sprung: die Feder nimmt den Unterschied auf). Zieht die Hand weiter nach unten durch, gilt das nicht */
-      if(d.tun){d.tug+=dt;if(offen)d.tut=0;else d.tut+=dt;if(d.tut>400||d.tug>700){d.tun=0;d.anf=0;d.tab=offen?0:1;}}/* Grenze: laenger wartet sie nicht */
-      if(d.tun){d.tby=ty;d.tb0=d.tb=Math.max(0,P.sy+6-ty);d.tsv=0;d.sink=0;}
-      else if(d.tab){if(offen)d.tab=0;else{var ya=d.tby+d.tb;/* Hoehe des Ziels im Bild davor */d.tav=Math.min(d.tav+.006*dt,Math.max(0,ya-ty)/45+.02);ya-=d.tav*dt;d.tby=ty;d.tb0=d.tb=Math.max(0,ya-ty);if(d.tb<=0)d.tab=0;}}/* die Hand ist schon oben: die Spitze hebt sich weich heraus, erst langsam, dann zuegig, zum Schluss wieder langsam. Die Hoehe zaehlt, nicht der Abstand zur Hand: zieht die Hand dabei noch weiter, gibt es keinen Ruck */
-      else if((d.sink||d.rs>=200)&&offen){var zs=P.sy+6-ty,ta=d.tb0>0?(ty>=d.tby?Math.min(d.tb0,Math.max(0,zs)):d.tb0*Math.max(0,1-Math.max(0,d.tby-ty-3/k)/10)):0;
-        if(zs>ta+.01){d.tsv=Math.min(d.tsv+(d.sink?.007:.004)*dt,(zs-ta)/(d.sink?55:70)+.01);ta=Math.min(zs,ta+d.tsv*dt);d.tby=ty;d.tb0=d.tb=ta;}else{d.tsv=0;d.sink=0;}}
-      else{d.tsv=0;if(ty<Math.min(P.sy-UEBER,fang(P,tx))-3)d.sink=0;}/* die Hand ist ueber der Oeffnung: das Einsinken endet, sie hebt die Pommes heraus */
-      if(d.tb0>0){if(ty>=d.tby){d.tby=ty;d.tb0=d.tb=Math.min(d.tb0,Math.max(0,P.sy+6-ty));}else d.tb=d.tb0*Math.max(0,1-Math.max(0,d.tby-ty-3/k)/10);/* 27.12 3 px Spiel: Zittern hebt die Spitze nicht an */tyb=ty+d.tb;}Y=tyb<bod-8?tyb:bod-8*Math.exp(-(tyb-bod+8)/8);if(fz>0&&Y>yz){var yl=Y-fz*(Y-yz),yr=Math.max(yl,Math.min(Y,P.sy+6));Y=yl+Math.max(d.ruh,d.rl)*(yr-yl);}/* yl: Hoehe auf dem Weg zum Rand; yr: Hoehe in Ruhe, eingetaucht wie beim Fang von oben, nie hoeher *//* 27.12 ruht die Hand unterwegs zum Rand, bleibt die Pommes nicht angehoben stehen: sie sinkt in die Sauce zurueck und steigt erst wieder, wenn die Hand weiterzieht */}
-    else{X=tx;d.rand=null;Y=ty<BODEN-4?ty:BODEN+4-8*Math.exp(-(ty-BODEN+4)/8);}
+    if(drin){P=POT[drin];X=weich(P,tx);var bod=P.sy+P.tief;Y=ty<bod-8?ty:bod-8*Math.exp(-(ty-bod+8)/8);if(fz>0&&Y>yz)Y-=fz*(Y-yz);}
+    else{X=tx;var hg=0;d.rand=null;
+      for(i=0;i<NAMEN.length;i++){n=NAMEN[i];P=POT[n];var ab=Math.abs(tx-P.cx),lim=P.sy-6,unten=P.sy+(P.vorn?66:26),fr=1;
+        /* der hintere Becher greift nicht, solange die Spitze ueber der Oeffnung eines vorderen steht */
+        if(!P.vorn)for(j=0;j<NAMEN.length;j++){var K=POT[NAMEN[j]];if(K.vorn&&ty<=K.sy+4)fr*=Math.max(0,Math.min(1,(Math.abs(tx-K.cx)-K.rx+10)/10));}
+        /* Sog: knapp ueber einer Sauce rueckt die Spitze in die Mitte, sie kommt nur innerhalb der Sauce an die Linie */
+        if(d.aus!==n&&ty>P.sy-32&&ty<=unten){var zg=Math.min(1,(ty-P.sy+32)/26)*Math.max(0,Math.min(1,(P.rx+20-ab)/16))*d.sog*fr;X+=(klemm(P,tx)-tx)*zg*zg*(3-2*zg);}
+        if(ty<=lim||ty>unten)continue;
+        var g=Math.max(0,Math.min(1,(P.rx+28-ab)/14))*fr,h=(lim-ty)*g;if(g>=1&&h<hg){hg=h;d.rand=n;}}
+      /* Decke gilt immer (auch weit unter den Bechern); beim Seitwaertsfahren aendert sie sich weich, die Pommes steigt im Bogen ueber den Rand */
+      /* vorausschauen: wohin die Hand in den naechsten 90 ms kommt, dort gilt die Decke schon jetzt (die Pommes ist oben, bevor sie den Becher erreicht) */
+      var C=Math.min(decke(tx),decke(tx+d.tvx*45),decke(tx+d.tvx*90));if(wechsel||d.dk===null)d.dk=C;else d.dk+=(C-d.dk)*(1-Math.exp(-dt/(C<d.dk?28:60)));
+      Y=ty<d.dk-8?ty:d.dk-8*Math.exp(-(ty-d.dk+8)/8);}
     if(wechsel){d.kx=d.nach!==null?d.nach:st.x-X;d.nach=null;d.ky=st.y-Y;d.wt=0;
-      if(!z0&&drin&&!d.hin&&d.ltx!==null){d.kx+=tx-d.ltx;d.ky+=ty-d.lty;}/* 27.12 Fang aus freier Fahrt: die Spitze laeuft in diesem Bild mit der Hand weiter, kein Stocken am Rand */
       if(z0==="r"){d.kvx=d.fvx;d.kvy=d.fvy;}/* nach dem Herausheben: sofort mit der Hand mit, die eigene Fahrt laeuft aus */
       else{d.kvx=d.fvx-d.tvx;d.kvy=d.fvy-d.tvy;}}
     if(z0!=="r")feder(d,dt);/* auch im Schritt des Wechsels weiterlaufen: kein stehendes Bild (nach dem Herausheben nicht: dort ist die Zeit schon verbraucht) */
     var nx=X+d.kx,ny=Y+d.ky;
     /* 23.12 die Decke gilt auch fuer die Pommes selbst (Feder, Rueckweg aus einem Becher): erst ueber den Rand steigen, dann seitlich weiter */
     /* 24.12 hinter dem Weg zur Seite, wenn dort ein hoeherer Becherrand kommt: die Hoehe folgt weiter allein dem Ort (Huelle), nicht der Feder */
-    /* 24.12 frei: keine Decke mehr */
+    if(!drin&&d.hp){var PH=POT[d.hp];
+      if(Math.abs(nx-PH.cx)>PH.rx+26||(tx-PH.cx)*d.hs<PH.w)d.hp=null;
+      else{var hu=Math.min(huelle(nx,d.hs),d.hg);ny=ty<hu-8?ty:hu-8*Math.exp(-(ty-hu+8)/8);d.ky=ny-Y;d.kvy=0;}}
+    if(!drin){var F=decke(nx),yb=st.y,l2,lo=0,hi=1,it,mf;
+      if(ny>F){l2=yb>F?yb+(F-yb)*(1-Math.exp(-dt/22)):F;if(ny>l2){ny=l2;d.ky=ny-Y;d.kvy=0;}}
+      if(ny>F+5){for(it=0;it<7;it++){mf=(lo+hi)/2;if(decke(st.x+(nx-st.x)*mf)+5>=ny)lo=mf;else hi=mf;}
+        nx=st.x+(nx-st.x)*lo;d.kx=nx-X;d.kvx*=lo;}}
     if(drin){P=POT[drin];ny=Math.min(ny,P.sy+P.tief);var y0=st.y;st.y=ny;var kx2=klemm(P,nx);st.y=y0;
       /* noch nicht ueber der Sauce-Mitte: erst hinruecken, dann eintauchen */
       var hoch=P.sy-6;/* unterwegs dorthin bleibt die Spitze ueber dem Rand eines vorderen Bechers, an dem sie vorbeikommt */
       for(j=0;j<NAMEN.length;j++){var K2=POT[NAMEN[j]];if(K2!==P&&K2.vorn&&K2.sy<P.sy)hoch-=(P.sy-K2.sy)*Math.max(0,Math.min(1,(K2.rx+30-Math.abs(nx-K2.cx))/14));}
-      if(d.hin&&y0<=P.sy-4){d.hin=0;d.sink=1;}/* 27.12 ueber dem Rand angekommen: von selbst einsinken */var da=Math.abs(nx-kx2)<=.6,war=!d.hin&&Math.abs(st.x-klemm(P,st.x))<=.7,nah=!d.hin&&Math.abs(nx-kx2)<=3&&(d.nah||y0<=P.sy-4);
-      if(war||(da&&y0<=P.sy-4)){nx=kx2;d.nah=0;if(d.halt){d.halt=0;d.wt=Math.min(d.wt,24);}}/* ueber der Sauce: sanft eintauchen */
-      else if(nah){d.nah=1;if(d.halt){d.halt=0;if(!d.vob)d.wt=Math.min(d.wt,24);}}/* 27.12 die Kante der Pommes liegt schon innerhalb des Saucenrandes: sie sinkt und rueckt dabei weiter zur Mitte */
-      else{d.nah=0;var gr=y0+(hoch-y0)*(1-Math.exp(-dt/45));if(d.hin){d.hv=Math.min(d.hv+.011*dt,.25+Math.sqrt(Math.max(0,.02*(y0-hoch))));gr=Math.max(gr,y0-d.hv*dt);}d.halt=1;/* weich auf die Hoehe ueber dem Rand, kein Anschlag */
+      var da=Math.abs(nx-kx2)<=.6,war=Math.abs(st.x-klemm(P,st.x))<=.7;
+      if(war||(da&&y0<=P.sy-4)){nx=kx2;if(d.halt){d.halt=0;d.wt=Math.min(d.wt,24);}}/* ueber der Sauce: sanft eintauchen */
+      else{var gr=y0+(hoch-y0)*(1-Math.exp(-dt/45));d.halt=1;/* weich auf die Hoehe ueber dem Rand, kein Anschlag */
         if(ny>gr||y0>hoch+.5){ny=gr;d.ky=ny-Y;d.kvy=0;}
         if(y0>P.sy-4){var fz=Math.max(0,Math.min(1,(P.sy+4-y0)/8));nx=st.x+(nx-st.x)*fz;d.kx=nx-X;d.kvx*=fz;}}/* neben dem Becher: erst hoch, dann hinueber */
-      if(!d.hin)benetzen(P,ny-P.sy);}
+      benetzen(P,ny-P.sy);}
     tempo(d,nx-st.x,ny-st.y);
     st.x=nx;st.y=ny;d.py=ty;d.ltx=tx;d.lty=ty;
     if(d.ueb&&(drin||st.y<=POT[d.ueb].sy-UEBER||st.y>POT[d.ueb].sy-.5||Math.abs(st.x-POT[d.ueb].cx)>POT[d.ueb].rx))d.ueb=null;
@@ -1975,7 +1930,7 @@ wacks.forEach(function(w){w.addEventListener("animationend",function(){w.classLi
   });
   function loslassen(e,abbruch){
     var d=drag;if(!d||(e&&e.pointerId!==undefined&&e.pointerId!==d.id))return;
-    var war=d.hin?null:(drin||d.raus||d.ueb||null),h=handPt(d),sk=d.hin?null:(drin&&st.y>POT[drin].sy?drin:(d.ueb||null)),steckt=sk&&Math.abs(h.x-POT[sk].cx)<=POT[sk].rx+3?sk:null;if(!steckt&&drin)steckt=drin;/* ein Becher hat die Spitze schon: sie steht in seiner Sauce, sinkt gerade hinein oder steigt gerade ueber seinen Rand. Sie bleibt in DIESEM Becher, wo auch immer die Hand ist: Loslassen endet dort, wo auch Halten endet */
+    var war=drin||d.raus||d.ueb||null,h=handPt(d),sk=drin&&st.y>POT[drin].sy?drin:(d.ueb||null),steckt=sk&&Math.abs(h.x-POT[sk].cx)<=POT[sk].rx+3?sk:null;
     drag=null;wzP=null;wz=0;cancelAnimationFrame(raf);try{fry.releasePointerCapture(d.id);}catch(x){}
     fry.classList.remove("zieht");document.documentElement.classList.remove("fry-zieht");
     drin=null;
