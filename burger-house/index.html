@@ -912,7 +912,7 @@ html[data-look="papier"] body .tunk{padding:70px 0 24px}
 </style>
 
 <style id="tal-weich-23-12">.tal .haeuser{stroke-width:2.2;stroke-linejoin:round}.tal .tal-tiefe,.tal .tal-tiefe path{fill:#211A14;stroke:none;opacity:.09;pointer-events:none}.tal g.tal-tiefe{opacity:1}.tal[data-zeit="nacht"] .tal-tiefe,.tal[data-zeit="nacht"] .tal-tiefe path{opacity:.16}.tal[data-zeit="nacht"] g.tal-tiefe{opacity:1}.tal .laden [stroke-width="2.5"]{stroke-width:2}.tal .laden rect,.tal .laden path{stroke-linejoin:round}</style>
-<style id="oeffnen-23-12">html.laedt body>*{opacity:0!important}@media (min-width:861px) and (max-height:620px){html[data-look="papier"] body .held .wrap{padding-top:22px}}@media (min-width:861px) and (max-height:620px){html:not([data-look="papier"]) body .held .wrap{padding-top:24px}}.status.wartet{visibility:hidden;animation:statusDa 0s 3s forwards}@keyframes statusDa{to{visibility:visible}}</style><style id="held-sofort-23-12">[data-look="papier"] .teller{opacity:0}[data-look="papier"] .buehne.da .teller{opacity:1}[data-look="papier"] .burger .schicht.setzt{animation:setzen .6s cubic-bezier(.3,.8,.4,1) both}@keyframes setzen{0%{transform:translateY(var(--hub,-40px))}64%{transform:translateY(0)}82%{transform:translateY(calc(var(--hub,-40px)*.1))}100%{transform:translateY(0)}}</style>
+<style id="oeffnen-23-12">html.laedt body>*{opacity:0!important}@media (min-width:861px) and (max-height:620px){html[data-look="papier"] body .held .wrap{padding-top:22px}}@media (min-width:861px) and (max-height:620px){html:not([data-look="papier"]) body .held .wrap{padding-top:24px}}.status.wartet{visibility:hidden;animation:statusDa 0s 3s forwards}@keyframes statusDa{to{visibility:visible}}</style><style id="held-fallen-28-12">html.laedt .burger .schicht.faellt{animation-play-state:paused}</style><style id="held-sofort-23-12">[data-look="papier"] .teller{opacity:0}[data-look="papier"] .buehne.da .teller{opacity:1}[data-look="papier"] .burger .schicht.setzt{animation:setzen .6s cubic-bezier(.3,.8,.4,1) both}@keyframes setzen{0%{transform:translateY(var(--hub,-40px))}64%{transform:translateY(0)}82%{transform:translateY(calc(var(--hub,-40px)*.1))}100%{transform:translateY(0)}}</style>
 <style id="reihenfolge-23-12">html[data-look="papier"] body .mitte>.abschnitt:first-child{padding-top:96px}html[data-look="papier"] body .tunk{padding:56px 0 40px}@media (max-width:860px){html[data-look="papier"] body .tunk{padding:40px 0 20px}}@media (max-width:760px){html[data-look="papier"] body .mitte>.abschnitt:first-child{padding-top:64px}}</style>
 <style id="pommes-bild-22-12">[data-look="papier"] .fry .fry-linie{vector-effect:non-scaling-stroke;stroke-width:3.2px}</style>
 <style id="sticker-umbruch-22-12">
@@ -1402,7 +1402,7 @@ function dampf(st,oben,klein){
 function heldBereit(){hb.classList.add("bereit");if(!ruhig)dampf();hinweis.classList.add("an");document.getElementById("sticker").classList.add("an");}
 if(ruhig){heldBereit();}
 else{
-  var n=hEl.length,sofort=document.documentElement.getAttribute("data-look")==="papier";
+  var n=hEl.length,sofort=false;
   hEl.forEach(function(el,i){
     var rang=n-1-i; /* unten zuerst */
     if(sofort){el.style.setProperty("--hub",(-(6+rang*12))+"px");el.style.animationDelay=(0.06+rang*0.045)+"s";el.classList.add("setzt");}
