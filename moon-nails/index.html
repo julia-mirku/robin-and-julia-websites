@@ -1215,16 +1215,35 @@ html #salons .infocard,html #programm .akt-stage,html #kritiken .kq{background-c
 <style id="erste-sekunden-24-12">/* 24.12.2026 */
 .hero.b .bgwall img{transition:transform 3s var(--ease),opacity .5s}html .hero.b .bgwall img.wartet{opacity:0!important}
 .hero.open .rise.d1{transition-delay:0s}.hero.open .rise.d2{transition-delay:.04s}.hero.open .rise.d3{transition-delay:.08s}.hero.open .rise.d4{transition-delay:.16s}.hero .ticket{transition-delay:.04s}</style>
-<style id="mond-telefon-27-12">/* Mond vor den Preisen am Telefon: fertige Ebenen, bewegt werden nur transform und opacity */
-.nacht.leicht>*{position:absolute}
-.nacht.leicht .nl-n{left:0;top:0;width:var(--w);height:var(--lh);background:
+<style id="mond-telefon-27-12">/* Mond vor den Preisen am Telefon: in Ruhe der Himmel als Teil der Seite, während der Bewegung eine einzige Zeichenfläche */
+.nacht.leicht>*{position:absolute;left:0;top:0;width:var(--w);height:var(--lh)}
+.nacht.leicht .nl-n{background:
  radial-gradient(circle,#fff 0 1px,transparent 1.6px) 0 0/173px 131px,radial-gradient(circle,rgba(255,241,190,.95) 0 1.3px,transparent 2px) 61px 47px/241px 187px,radial-gradient(circle,rgba(200,210,240,.8) 0 .8px,transparent 1.4px) 23px 83px/97px 113px,
  radial-gradient(calc(var(--w)*.7) calc(var(--h)*.9) at 50% calc(var(--h)/2),#343C58 0,#1D2130 62%,#151821 100%)}
-.nacht.leicht .nl-l{left:0;top:0;width:var(--w);height:var(--lh);transform-origin:50% calc(var(--h)/2);-webkit-mask-image:radial-gradient(circle at 50% calc(var(--h)/2),transparent calc(var(--r) - .5px),#000 var(--r));mask-image:radial-gradient(circle at 50% calc(var(--h)/2),transparent calc(var(--r) - .5px),#000 var(--r))}
-.nacht.leicht .nl-l .nl-n{position:absolute;transform-origin:50% calc(var(--h)/2)}
-.nacht.leicht .nacht-m,.nacht.leicht .nacht-r{top:calc(var(--h)/2)}
-.nah .nl-n,.nah .nl-l,.nah .nacht-r{will-change:transform,opacity}
+.nacht.leicht canvas{display:none}
+.nacht.leicht.mal canvas{display:block}.nacht.leicht.mal .nl-n{visibility:hidden}
 .jr-handy .mw:before{will-change:opacity}
+</style>
+<style id="leiste-zu-27-12">/* Leiste «Ihr Set»: Kreuz zum Schliessen, die Auswahl bleibt */
+.mini-x{display:none}
+@media (max-width:900px){
+  #mini{padding-right:6px;visibility:hidden;transition:opacity .35s var(--ease),transform .35s var(--ease),visibility 0s .35s}
+  #mini.show:not(.off):not(.zu){visibility:visible;transition-delay:0s}
+  #mini.zu{opacity:0!important;transform:translateY(16px) scale(.95)!important}
+  .mini-x{display:flex;flex:none;align-items:center;justify-content:center;width:48px;height:48px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;color:var(--tinte);cursor:pointer;pointer-events:none;-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s}
+  #mini.show:not(.off):not(.zu) .mini-x{pointer-events:auto}
+  .mini-x svg{width:20px;height:20px;display:block;pointer-events:none}
+  .mini-x:hover{background:var(--samt);color:var(--gold-3)}
+  .mini-x:active{background:var(--samt);color:var(--gold-3)}
+  .mini-x:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
+}
+</style>
+<style id="zusammen-30-12">/* Alles auf einmal: keine gestaffelten Blöcke */
+.reveal,.reveal.in{opacity:1;transform:none;transition:none}
+html .hero .rise,html .hero .regal{transition:opacity .45s ease!important;transition-delay:0s!important}
+html .hero .rise{transform:none}
+html .hero .ticket{opacity:1;transform:none;transition:none}
+html .hero.b .bgwall{opacity:0;transition:opacity .45s ease}html .hero.b.open .bgwall{opacity:1}
 </style>
 </head>
 <body>
@@ -1283,7 +1302,10 @@ html #salons .infocard,html #programm .akt-stage,html #kritiken .kq{background-c
     <span class="wand-no" id="wandNo" aria-live="polite"></span>
     <div class="regal-tip" id="regalTip" aria-hidden="true"><i></i><b data-en="Click to open the Set Studio">Klick führt ins Set-Studio</b></div>
   </div>
-</section><script>requestAnimationFrame(()=>requestAnimationFrame(()=>document.getElementById('hero').classList.add('open')))</script>
+</section><script>(()=>{const h=document.getElementById('hero');let da=0;const auf=()=>{if(da)return;da=1;requestAnimationFrame(()=>requestAnimationFrame(()=>h.classList.add('open')))};
+const fertig=i=>i.complete?Promise.resolve():new Promise(z=>{i.addEventListener('load',z,{once:true});i.addEventListener('error',z,{once:true})});
+Promise.all([...h.querySelectorAll('#heroBg,.portal img,.regal-in img')].map(i=>fertig(i).then(()=>i.decode?i.decode().catch(()=>{}):0))).then(auf);setTimeout(auf,1500);
+addEventListener('load',()=>setTimeout(()=>document.querySelectorAll('main img[loading="lazy"]').forEach(i=>{i.loading='eager'}),300))})()</script>
 
 
 <!-- SPIELSTÄTTEN -->
@@ -1389,7 +1411,7 @@ html #salons .infocard,html #programm .akt-stage,html #kritiken .kq{background-c
   
   </div>
 </section>
-<div class="mini" id="mini" aria-hidden="true"><img id="miniImg" src="/shared/nagelbilder/set_02.webp" alt=""><span class="mini-t"><small id="miniK">Ihr Set</small><b id="miniCap"></b></span><span class="mini-p" id="miniP"></span></div>
+<div class="mini" id="mini"><img id="miniImg" src="/shared/nagelbilder/set_02.webp" alt=""><span class="mini-t"><small id="miniK">Ihr Set</small><b id="miniCap"></b></span><span class="mini-p" id="miniP"></span><button type="button" class="mini-x" id="miniX" aria-label="Schliessen"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button></div>
 
 <!-- PROGRAMM -->
 <section class="sec grain" id="programm">
@@ -1540,7 +1562,6 @@ const shc=()=>{sh.classList.remove('open');sh.setAttribute('aria-hidden','true')
 
 /* Vorhang auf – Interaktion erst danach */
 const hero=$('#hero');
-requestAnimationFrame(()=>requestAnimationFrame(()=>hero.classList.add('open')));
 setTimeout(()=>hero.classList.add('live'),1900);
 if(matchMedia('(hover:hover)').matches){hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--sx',(e.clientX-r.left)+'px');hero.style.setProperty('--sy',(e.clientY-r.top)+'px')})}
 
@@ -1689,43 +1710,76 @@ if(H.classList.contains('sv')){(()=>{const stg=$('#aktStage');if(!stg)return;con
   /* Telefon: derselbe Mond aus fertigen Ebenen. Das Loch in der Nacht wächst als Ganzes, der Himmel darin wird zurückgerechnet und steht still */
   if(stg.animate&&(innerWidth<700||(innerHeight<500&&matchMedia('(pointer:coarse)').matches))){
     if(rm){stg.classList.add('vh-off');window.__svAkt=fn=>fn();return}
-    const AUF=1960,ZU=400,RZ=4,eng=v=>Math.max(0,Math.min(1,v)),kub=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-    const na=document.createElement('span');na.className='nacht leicht';na.innerHTML='<span class="nl-n"></span><span class="nl-l"><span class="nl-n"></span></span>'+'<span class="nacht-r"></span>'.repeat(RZ)+'<span class="nacht-m"></span>';stg.appendChild(na);
-    const T=[...na.children],voll=T[0],loch=T[1],him=loch.firstChild,ringe=T.slice(2,2+RZ),mond=T[2+RZ];
-    let w=0,h=0,lh=0,br=0,R0=0,RM=0,RB=[],cur=0,lauf=null,offen=false,nr=0;
+    const AUF=1960,AUF1=800,ZU=400,eng=v=>Math.max(0,Math.min(1,v)),kub=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+    const na=document.createElement('span');na.className='nacht leicht';na.innerHTML='<span class="nl-n"></span><canvas></canvas>';stg.appendChild(na);
+    const cv=na.lastChild,cx=cv.getContext('2d'),mb=new Image();
+    let w=0,h=0,lh=0,br=0,R0=0,RM=0,q=1,him=null,mk=null,rg=null,sg=null,MG=0,cur=0,lauf=null,offen=false,nr=0;
     /* Weg über die Zeit: sanft an, gleichmässig, lange weich aus */
     const WEG=(()=>{const a=[0];let c=0,i=0;while(1-c>.0008&&i<500){const d=1-c;c+=Math.min(.0095,d*.075)*Math.min(1,(++i)/9);a.push(c)}a.push(1);return a})();
     const weg=t=>{const x=eng(t)*(WEG.length-1),i=Math.min(WEG.length-2,Math.floor(x));return WEG[i]+(WEG[i+1]-WEG[i])*(x-i)},sanft=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
-    function bau(H,LH){w=na.getBoundingClientRect().width||stg.clientWidth;h=H;lh=Math.max(H,LH||0);br=innerWidth;R0=Math.min(w,h)*.27;RM=Math.hypot(w,h)/2+30;
-      for(const [k,v] of [['--w',w],['--h',h],['--lh',lh],['--r',R0-1.2]])na.style.setProperty(k,v+'px');
-      mond.style.width=mond.style.height=2*R0+'px';mond.style.margin=-R0+'px 0 0 '+-R0+'px';mond.style.opacity='0';
-      const q=Math.log(RM/R0)/RZ;RB=ringe.map((e,i)=>{const r=R0*Math.exp(q*(i+.5));e.style.width=e.style.height=2*r+'px';e.style.margin=-r+'px 0 0 '+-r+'px';e.style.opacity='0';return{r,a:R0*Math.exp(q*i),b:R0*Math.exp(q*(i+1))}})}
-    function bild(c){const a=kub(eng(c/.34)),b=kub(eng((c-.3)/.7)),R=R0+(RM-R0)*b,s=R/R0,/* das Loch bleibt knapp kleiner als der Mond, solange er es deckt, danach liegt sein Rand unter der goldenen Linie; der Himmel nie kleiner als die Karte */q=eng(b/.3),l=(R-1.2*(1-q)+Math.min(1.6,(s-1)*.9)*q)/(R0-1.2),ro=eng(b*12)*(1-eng((b-.75)/.25)),o=[];
-      o.push({transform:'none',opacity:b>0?0:1},{transform:'scale('+l.toFixed(5)+')',opacity:1},{transform:'scale('+(1/l).toFixed(6)+')',opacity:1});
-      RB.forEach((x,i)=>{const an=i?eng(Math.log(R/x.a)/.09+.5):1,aus=i<RZ-1?1-eng(Math.log(R/x.b)/.09-.5):1;o.push({transform:'scale('+(R/x.r).toFixed(4)+')',opacity:(ro*an*aus).toFixed(3)})});
-      o.push({transform:'translateY('+((1-a)*h*.42).toFixed(1)+'px) scale('+s.toFixed(4)+')',opacity:(eng(a*1.6)*(1-eng(b/.3))).toFixed(3)});return o}
-    function stand(){if(!lauf)return cur;return lauf.von+(lauf.bis-lauf.von)*lauf.f(eng((lauf.alle[0].currentTime||0)/lauf.d))}
-    function fahr(bis,d,f,da){const von=stand(),m=++nr,K=Math.max(24,Math.round(d/24)),B=[];for(let k=0;k<=K;k++)B.push(bild(von+(bis-von)*f(k/K)));
-      const alt=lauf?lauf.alle:[],o={duration:d,fill:'both',easing:'linear'},Z=[voll,loch,him,...ringe,mond];
-      const alle=Z.map((e,i)=>{let F=B.map((z,k)=>({...z[i],offset:k/K}));
-        /* der volle Himmel verschwindet in einem Schritt, sobald das Loch hinter dem Mond bereitsteht */
-        if(!i)F=F.flatMap((z,k)=>k&&F[k-1].opacity!==z.opacity?[{...F[k-1],offset:z.offset},z]:[z]);return e.animate(F,o)});
-      alt.forEach(a=>a.cancel());lauf={alle,d,f,von,bis};alle[0].onfinish=()=>{if(m!==nr)return;cur=bis;if(da)da()}}
-    const nah=()=>stg.classList.add('nah'),zwei=fn=>requestAnimationFrame(()=>requestAnimationFrame(fn));
-    const auf=()=>{fahr(1,AUF,weg,()=>{stg.classList.add('vh-off');stg.classList.remove('nah');lauf.alle.forEach(a=>a.cancel());lauf=null});
-      /* alles anlegen, solange die Nacht noch steht, zwei Bilder später geht der Mond auf */
-      const l=lauf;l.alle.forEach(a=>a.pause());zwei(()=>{if(lauf===l)l.alle.forEach(a=>a.play())})};
-    let da=null;const bereit=()=>da||(da=Promise.race([(()=>{const b=new Image();b.src='img/mond_14-12.webp';return b.decode().catch(()=>{})})(),new Promise(r=>setTimeout(r,1500))]));
-    const ziel=()=>{const r=stg.getBoundingClientRect(),v=innerHeight,a=v*.9,b=Math.max(v/2-r.height/2,v*.22);return eng((a-r.top)/Math.max(1,a-Math.max(b,-r.height)))},frisch=()=>{if(Math.abs(stg.clientHeight-h)>1||Math.abs(na.getBoundingClientRect().width-w)>.1)bau(stg.clientHeight)};
-    const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();if(!offen){frisch();nah()}bereit()}},{rootMargin:'120% 0px'});
-    const schau=()=>{if(offen||ziel()<=.12)return;offen=true;removeEventListener('scroll',schau);nah();frisch();bereit().then(auf)};
+    /* Fläche wieder hergeben, der Himmel der Seite steht wieder da */
+    const leer=()=>{na.classList.remove('mal');cv.width=cv.height=0;for(const z of [him,mk,sg,...(rg||[]).map(x=>x.c)])if(z)z.width=z.height=0;him=mk=sg=rg=null};
+    function bau(H,LH){w=na.getBoundingClientRect().width||stg.clientWidth;h=H;lh=Math.max(H,LH||0);br=innerWidth;R0=Math.min(w,h)*.27;RM=Math.hypot(w,h)/2+30;leer();
+      for(const [k,v] of [['--w',w],['--h',h],['--lh',lh]])na.style.setProperty(k,v+'px')}
+    /* Himmel einmal malen: Verlauf und Sterne genau wie im CSS */
+    function flaeche(){q=Math.min(window.devicePixelRatio||1,2,Math.sqrt(1.05e6/(w*lh)));cv.width=Math.ceil(w*q);cv.height=Math.ceil(lh*q);him=document.createElement('canvas');him.width=cv.width;him.height=cv.height;
+      const x=him.getContext('2d',{alpha:false});x.setTransform(q,0,0,q,0,0);x.save();x.translate(w/2,h/2);x.scale(w*.7,h*.9);const v=x.createRadialGradient(0,0,0,0,0,1);v.addColorStop(0,'#343C58');v.addColorStop(.62,'#1D2130');v.addColorStop(1,'#151821');x.fillStyle=v;x.fillRect(-9,-9,18,18);x.restore();
+      for(const [f,o,r0,r1,ox,oy,tw,th] of [['200,210,240',.8,.8,1.4,23,83,97,113],['255,241,190',.95,1.3,2,61,47,241,187],['255,255,255',1,1,1.6,0,0,173,131]])for(let X=ox-tw/2;X<w+3;X+=tw)for(let Y=oy-th/2;Y<lh+3;Y+=th){const g=x.createRadialGradient(X,Y,0,X,Y,r1);g.addColorStop(0,'rgba('+f+','+o+')');g.addColorStop(r0/r1,'rgba('+f+','+o+')');g.addColorStop(1,'rgba('+f+',0)');x.fillStyle=g;x.fillRect(X-r1,Y-r1,2*r1,2*r1)}
+      /* Mond samt Schein und goldener Ring als fertige Bilder, der Schein ist derselbe Schatten wie im CSS */
+      const bl=(gr,k)=>{const c=document.createElement('canvas');c.width=c.height=Math.ceil(2*gr*k);const y=c.getContext('2d');y.setTransform(k,0,0,k,c.width/2,c.height/2);return[c,y]},rund=(y,r)=>{y.beginPath();y.arc(0,0,r,0,2*Math.PI)};
+      const schein=(y,k,r,f,u)=>{y.save();y.shadowColor=f;y.shadowBlur=u*k;y.shadowOffsetX=4000;y.fillStyle='#000';y.beginPath();y.arc(-4000/k,0,r,0,2*Math.PI);y.fill();y.restore()};
+      const frei=(y,r)=>{y.save();y.globalCompositeOperation='destination-out';y.fillStyle='#000';rund(y,r);y.fill();y.restore()};
+      {const [c,y]=bl(MG=R0+190,.8);sg=c;schein(y,.8,R0+34,'rgba(255,236,170,.22)',120);schein(y,.8,R0+6,'rgba(255,240,186,.5)',34);const [d,x]=bl(R0+2,q*1.2);mk=d;rund(x,R0);x.clip();if(mb.naturalWidth)x.drawImage(mb,-R0,-R0,2*R0,2*R0)}
+      /* Schein um den goldenen Rand in vier Grössen, damit er nie weit vergrössert wird; die feine Linie selbst wird jedes Mal frisch gezogen */
+      const e=Math.log(RM/R0)/4,rr=[0,1,2,3].map(z=>R0*Math.exp(e*(z+.5))),rk=Math.min(.75,Math.sqrt(6e5/rr.reduce((s,r)=>s+4*(r+64)*(r+64),0)));rg=rr.map((r,z)=>{const [c,y]=bl(r+64,rk);schein(y,rk,r+8,'rgba(255,236,170,.55)',34);frei(y,r);const g=y.createRadialGradient(0,0,Math.max(0,r-66),0,0,r);for(let i=0;i<=14;i++){const u=Math.max(0,r-66)+Math.min(66,r)*i/14;g.addColorStop(i/14,'rgba(255,240,190,'+(.35*(1-gl(u,r-6,20))*eng((u-r+66)/12)).toFixed(4)+')')}y.fillStyle=g;rund(y,r);y.fill();return{c,r,a:R0*Math.exp(e*z),b:R0*Math.exp(e*(z+1))}})}
+    /* weicher Rand wie box-shadow: Rand bei e, Unschärfe 2*s */
+    const gl=(r,e,s)=>{const z=(e-r)/s*.7071,t=1/(1+.3275911*Math.abs(z)),y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-z*z);return .5*(1+(z<0?-y:y))};
+    function bild(c,z){const a=z?1:kub(eng(c/.34)),b=z?z.b:kub(eng((c-.3)/.7)),Y=z?z.y:h/2,R=R0+((z?z.rm:RM)-R0)*b,s=R/R0,ro=eng(b*12)*(1-eng((b-.75)/.25)),mo=(z?z.m:eng(a*1.6))*(1-eng(b/.3)),g=eng(b/.3),l=R-1.2*(1-g)+Math.min(1.6,(s-1)*.9)*g;
+      cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;cx.globalCompositeOperation='copy';cx.drawImage(him,0,0,cv.width,cv.height);cx.setTransform(q,0,0,q,w/2*q,Y*q);
+      if(b>.0008){cx.globalCompositeOperation='destination-out';cx.fillStyle='#000';cx.beginPath();cx.arc(0,0,l,0,2*Math.PI);cx.fill()}
+      cx.globalCompositeOperation='source-over';
+      if(ro>0)rg.forEach((x,i)=>{const o=ro*(i?eng(Math.log(R/x.a)/.09+.5):1)*(i<3?1-eng(Math.log(R/x.b)/.09-.5):1);if(!(o>0))return;const f=R/x.r,g=(x.r+64)*f;cx.globalAlpha=o;cx.drawImage(x.c,-g,-g,2*g,2*g);cx.strokeStyle='rgba(255,240,190,.9)';cx.lineWidth=2*f;cx.beginPath();cx.arc(0,0,R+f,0,2*Math.PI);cx.stroke()});
+      if(mo>0){const g=MG*s,k=(R0+2)*s;cx.globalAlpha=mo;cx.translate(0,(1-a)*h*.42);cx.save();cx.beginPath();cx.rect(-g,-g,2*g,2*g);cx.arc(0,0,R,0,2*Math.PI);cx.clip('evenodd');cx.drawImage(sg,-g,-g,2*g,2*g);cx.restore();cx.drawImage(mk,-k,-k,2*k,2*k)}}
+    function stand(){return lauf?lauf.c:cur}
+    /* der Stand richtet sich nach der Uhr, nicht nach der Zahl der Bilder; ein kurzes Stocken wird aufgefangen, zusammen höchstens 0,12 s. Stockt es öfter, wird gröber gemalt */
+    function fahr(bis,d,f,da){const von=stand(),m=++nr;if(!him)flaeche();bild(von);na.classList.add('mal');const l=lauf={alle:[],c:von},da0=performance.now();let t0=0,zt=0,zaeh=0,off=120;
+      const vor=t=>{if(m!==nr)return;const dt=t0?t-t0:0;if(!t0)zt=Math.max(0,Math.min(200,t-da0-17));t0=t;{const x=Math.min(off,Math.max(0,dt-34));off-=x;zt+=dt-x}if(dt>30&&++zaeh===3&&q>1){q*=.6;cv.width=Math.ceil(w*q);cv.height=Math.ceil(lh*q)}const k=eng(zt/d);l.c=von+(bis-von)*f(k);bild(l.c);if(k<1)requestAnimationFrame(vor);else{cur=bis;if(da)da()}};requestAnimationFrame(()=>requestAnimationFrame(vor))}
+    const nah=()=>stg.classList.add('nah');
+    const auf=()=>{fahr(1,AUF,weg,()=>{stg.classList.add('vh-off');stg.classList.remove('nah');lauf=null;leer()})};
+    let da=null;const bereit=()=>da||(da=Promise.race([(()=>{mb.src='img/mond_14-12.webp';return mb.decode().catch(()=>{})})(),new Promise(r=>setTimeout(r,1500))]));
+    const frisch=()=>{if(Math.abs(stg.clientHeight-h)>1||Math.abs(na.getBoundingClientRect().width-w)>.1)bau(stg.clientHeight)};
+    const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();if(!offen){frisch();nah()}bereit().then(()=>{if(!offen&&!him){frisch();flaeche();bild(.5);bild(0)}})}},{rootMargin:'120% 0px'});
+    /* Sobald ein Streifen Himmel im Bild ist, steigt der Mond am unteren Bildschirmrand auf und bleibt beim Weiterrollen ganz zu sehen.
+       Geöffnet wird, wenn die Karte gut ein Drittel des Bildschirms füllt, wenn das Rollen kurz ruht oder nach einem Sprung aus dem Menü. So steht der Himmel nie leer, und die Preise bleiben nie verdeckt */
+    let sprung=false,steigt=false,still=0;
+    /* Himmel und Mond sind sofort deckend da, ohne das langsame Einblenden */
+    {const e=stg.closest('.reveal');if(e)e.style.cssText+=';opacity:1;transform:none;transition:none'}
+    const blick=()=>{const r=stg.getBoundingClientRect(),v=innerHeight,o=Math.max(0,-r.top),u=Math.min(h,v-r.top);return{o,u,s:u-o,v,oben:r.top<0}};
+    const reif=k=>{const ruht=performance.now()-still>150;return k.s>=k.v*.36||k.s>=h*.5||ruht&&(sprung||k.oben&&k.s>40||k.s>=k.v*.2)};
+    const steig=()=>{if(offen||steigt)return;steigt=true;nah();frisch();bereit().then(()=>{if(offen||!steigt)return;if(!him)flaeche();const m=++nr;let t0=0,za=0,zb=-1,y=0,ziel=0,rm=RM,alt='',zaeh=0;
+      const lauft=t=>{if(m!==nr)return;const roh=t0?t-t0:16,dt=Math.min(roh,50);t0=t;const k=blick();
+        if(zb<0&&k.s<=0){steigt=false;nr++;na.classList.remove('mal');return}
+        if(roh>30&&++zaeh===3&&q>1){q*=.6;cv.width=Math.ceil(w*q);cv.height=Math.ceil(lh*q);alt=''}
+        const rand=R0+14;if(zb<0)ziel=k.s>2*rand?Math.max(k.o+rand,Math.min(k.u-rand,h/2)):(k.o>0&&k.u>=h?k.o-R0*.1+Math.min(1,k.s/rand)*R0*.3:k.u-Math.min(k.s*.5,rand));
+        if(!za)y=k.o>0&&k.u>=h?ziel:k.u+R0*.5;
+        za+=dt;y+=(ziel-y)*(1-Math.exp(-dt/75));
+        if(zb<0&&za>=190&&reif(k)){zb=0;offen=true;removeEventListener('scroll',schau);rm=Math.hypot(w/2,Math.max(ziel,h-ziel))+30}
+        else if(zb>=0)zb+=dt;
+        const u=eng(zb/AUF1),b=zb<0?0:kub(u),n=y.toFixed(1)+' '+b;lauf=zb<0?null:{alle:[],c:.3+.7*u};
+        if(n!==alt){alt=n;bild(0,{b,y,rm,m:1});na.classList.add('mal')}
+        if(u<1||zb<0)requestAnimationFrame(lauft);else{cur=1;lauf=null;steigt=false;stg.classList.add('vh-off');stg.classList.remove('nah');leer()}};
+      requestAnimationFrame(lauft)})};
+    const schau=()=>{if(offen)return;still=performance.now();const k=blick();if(k.s>=12)steig()};
+    /* auch ohne Rollen: wenn sich die Seite darüber verschiebt */
+    {const w=new IntersectionObserver(()=>{offen?w.disconnect():schau()},{threshold:[0,.1,.2,.3,.4,.5,.6,.7,.8,.9,1]});w.observe(stg)}
+    document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(a&&!offen){sprung=a.getAttribute('href')==='#'+(stg.closest('section')||{}).id;schau()}});
     bau(stg.clientHeight);io.observe(stg);addEventListener('scroll',schau,{passive:true});schau();
     /* nur bei neuer Breite neu bauen, nicht wenn die Adressleiste ein- oder ausfährt */
-    addEventListener('resize',()=>{if(innerWidth===br)return;nr++;if(lauf){lauf.alle.forEach(a=>a.cancel());lauf=null}bau(stg.clientHeight);if(offen){cur=1;stg.classList.add('vh-off');stg.classList.remove('nah')}else{cur=0;schau()}});
+    addEventListener('resize',()=>{if(innerWidth===br)return;nr++;lauf=null;steigt=false;bau(stg.clientHeight);if(offen){cur=1;stg.classList.add('vh-off');stg.classList.remove('nah')}else{cur=0;schau()}});
     /* Aktwechsel: kurz zu, Inhalt tauschen, wieder auf */
-    window.__svAkt=fn=>{offen=true;nah();if(!lauf)frisch();stg.classList.remove('vh-off');fahr(0,ZU,sanft);
+    window.__svAkt=fn=>{offen=true;steigt=false;nah();if(!lauf)frisch();stg.classList.remove('vh-off');fahr(0,ZU,sanft);
       setTimeout(()=>{const h0=stg.clientHeight;fn();let h1=stg.clientHeight;stg.getAnimations().forEach(a=>{const k=a.effect.getKeyframes().map(x=>parseFloat(x.height)).filter(x=>x>0);if(k.length)h1=k[k.length-1]});
-        nr++;lauf.alle.forEach(a=>a.cancel());lauf=null;cur=0;bau(h1,h0);bereit().then(auf)},430)};
+        nr++;lauf=null;cur=0;bau(h1,h0);bereit().then(auf)},430)};
     return}
   /* 14.12 Mond statt Vorhang: der Mond geht auf und öffnet sich über der Preisliste */
   const na=document.createElement('span');na.className='nacht';na.innerHTML='<span class="nacht-h"></span><span class="nacht-r"></span><span class="nacht-m"></span>';stg.appendChild(na);
@@ -4463,6 +4517,8 @@ function showPhoto(){
 let stageVis=true,setVis=false;
 const upMini=()=>$('#mini').classList.toggle('show',setVis&&!stageVis);
 addEventListener('scroll',upMini,{passive:true});
+/* Kreuz: Leiste zu, Auswahl bleibt; bei der nächsten Wahl ist sie wieder da */
+{const mz=$('#mini'),wahl=e=>{if(e.target.closest&&e.target.closest('.ctrl button,.ctrl input'))mz.classList.remove('zu')};$('#miniX').addEventListener('click',()=>mz.classList.add('zu'));for(const a of ['click','input'])$('#setgrid').addEventListener(a,wahl)}
 new IntersectionObserver(es=>es.forEach(e=>{stageVis=e.isIntersecting;upMini()}),{threshold:.15,rootMargin:'-76px 0px 0px 0px'}).observe($('#stage .frame'));
 new IntersectionObserver(es=>es.forEach(e=>{setVis=e.isIntersecting;upMini()}),{threshold:0,rootMargin:'-160px 0px -40px 0px'}).observe($('#setgrid>div:last-child'));
 // alle Fotos vorladen und dekodieren, damit beim Wechsel nichts aufblitzt
