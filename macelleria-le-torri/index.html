@@ -252,13 +252,13 @@ disegna();if(Math.abs(T-x)+Math.abs(v)*.05+Math.abs(wob)+Math.abs(wv)*.05+Math.a
 function sveglia(){if(!raf&&vivo){if(!prima||performance.now()-prima>60)prima=performance.now()-16;raf=requestAnimationFrame(giro)}}
 // tirare: dito e mouse
 const avv=m=>window.avviso&&avviso(m);
-function trascina(el,scala,clic){let id=null,x0=0,c0=0,mosso=0,oltre=0;
-el.addEventListener('pointerdown',e=>{if(e.button)return;id=e.pointerId;x0=e.clientX;c0=T;mosso=0;oltre=0;if(clic)c0=clic(e);if(e.pointerType==='mouse'){el.setPointerCapture(id);e.preventDefault();el.focus&&el.tabIndex>=0&&el.focus({preventScroll:true})}scena.classList.add('preso')});
-el.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const dx=e.clientX-x0;if(Math.abs(dx)>3)mosso=1;let n=c0+dx/scala();if(n>MAX+.5&&oltre!==1){oltre=1;avv('Più alta di 10 cm? Chiedetecelo al telefono')}else if(n<MIN-.5&&oltre!==-1){oltre=-1;avv('Più sottile di 4 cm? Ditecelo al telefono')}if(mosso)imposta(n)});
-const fine=e=>{if(e.pointerId!==id)return;id=null;scena.classList.remove('preso');if(!mosso&&!clic&&e.type==='pointerup'){wv+=3.4;sveglia()}imposta(cm);T=cm;sveglia()};el.addEventListener('pointerup',fine);el.addEventListener('pointercancel',fine)}
+function trascina(el,scala,clic){let id=null,x0=0,y0=0,c0=0,mosso=0,oltre=0;
+el.addEventListener('pointerdown',e=>{if(e.button)return;id=e.pointerId;x0=e.clientX;y0=e.clientY;c0=T;mosso=0;oltre=0;if(clic)c0=clic(e);if(e.pointerType==='mouse'){if(clic)imposta(c0);el.setPointerCapture(id);e.preventDefault();el.focus&&el.tabIndex>=0&&el.focus({preventScroll:true})}scena.classList.add('preso')});
+el.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const dx=e.clientX-x0;if(Math.abs(dx)>3&&Math.abs(dx)>Math.abs(e.clientY-y0))mosso=1;if(!mosso)return;let n=c0+dx/scala();if(n>MAX+.5&&oltre!==1){oltre=1;avv('Più alta di 10 cm? Chiedetecelo al telefono')}else if(n<MIN-.5&&oltre!==-1){oltre=-1;avv('Più sottile di 4 cm? Ditecelo al telefono')}imposta(n)});
+const fine=e=>{if(e.pointerId!==id)return;id=null;scena.classList.remove('preso');if(!mosso&&clic&&e.type==='pointerup')imposta(c0);if(!mosso&&!clic&&e.type==='pointerup'){wv+=3.4;sveglia()}imposta(cm);T=cm;sveglia()};el.addEventListener('pointerup',fine);el.addEventListener('pointercancel',fine)}
 trascina(scena,()=>Math.max(26,Math.min(60,S*90)));
 const rg=document.getElementById('righello'),lin=()=>{const r=spillo.getBoundingClientRect();return r};
-trascina(rg,()=>lin().width/(MAX-MIN),e=>{const r=lin(),n=MIN+(e.clientX-r.left)/r.width*(MAX-MIN);imposta(n);return Math.max(MIN,Math.min(MAX,n))});
+trascina(rg,()=>lin().width/(MAX-MIN),e=>{const r=lin(),n=MIN+(e.clientX-r.left)/r.width*(MAX-MIN);return Math.max(MIN,Math.min(MAX,n))});
 rg.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(!k)return;e.preventDefault();if(cm+k>MAX)avv('Più alta di 10 cm? Chiedetecelo al telefono');else if(cm+k<MIN)avv('Più sottile di 4 cm? Ditecelo al telefono');imposta(cm+k)});
 if(matchMedia('(hover:hover)').matches){const u=document.getElementById('uno');u.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;ya=Math.max(-1,Math.min(1,(e.clientX/innerWidth-.62)*2.2));sveglia()},{passive:true});u.addEventListener('pointerleave',()=>{ya=0;sveglia()})}
 addEventListener('resize',()=>{misura();disegna()});new IntersectionObserver(a=>{vivo=a[0].isIntersecting;if(vivo){prima=0;sveglia()}}).observe(scena);
